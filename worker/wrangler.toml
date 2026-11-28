@@ -16,7 +16,8 @@ database_name = "ullswater-ai"
 database_id = "5d2c792c-7fb2-4f6a-91ef-5b717e216266"
 
 # Secret (set in the dashboard or with `wrangler secret put`): ANTHROPIC_API_KEY
-# Optional vars: DAILY_CLAUDE_LIMIT (default 400 Claude answers per day), CLAUDE_MODEL
+# Optional vars: DAILY_CLAUDE_LIMIT (default 400 Claude answers per day), CLAUDE_MODEL,
+# QA_MODEL (model for QA requests with X-QA-Key, default claude-haiku-5-5), QA_DAILY_LIMIT (default 120 QA questions per day)
 
 # Daily purge of the questions log older than 12 months (RETENTION_MONTHS in ullswater-ai.js)
 [triggers]
