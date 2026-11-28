@@ -1,0 +1,211 @@
+{
+ "schema": 1,
+ "id": "20982913",
+ "reviewed": "2026-11-28",
+ "title": "Sistema de monitorización de polen para la UCLM (Toledo)",
+ "buyer": "Universidad de Castilla-La Mancha",
+ "buyer_key": "Gerencia de la Universidad de Castilla-La Mancha",
+ "province": "Toledo",
+ "cpv": "35125100",
+ "ref": "SU13826004975",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=caESbnshts3gL1BHd3qjQA%3D%3D",
+ "deadline": "2026-12-08",
+ "deadline_time": "23:59",
+ "questions_until": "2026-11-26",
+ "questions_cite": "PCAP p.27",
+ "opening_days": null,
+ "opening_cite": "El pliego no fija plazo de apertura",
+ "platform": "Plataforma de licitación electrónica de la UCLM (licitacion.uclm.es)",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Sistema SwisensPoleno Mars con atomizador, instalación, formación y garantía",
+   "budget": 148300,
+   "months": 5
+  }
+ ],
+ "lots_cite": "PCAP p.4 · PCAP p.6–7",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Solo hay un lote y solo se admite una oferta por empresa.",
+ "lots_rule_cite": "PCAP p.4 · PCAP p.10",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos el importe del contrato en uno de los tres últimos ejercicios",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.8–9",
+   "proof": "Declaración y cuentas anuales depositadas o liquidaciones fiscales"
+  },
+  {
+   "id": "similar",
+   "kind": "yesno",
+   "label": "Suministros similares",
+   "rule": "Relación de suministros de igual o similar naturaleza de los últimos 3 años, con importe, fecha y destinatario",
+   "question": "¿Has suministrado en los últimos 3 años equipos de medida ambiental o científica similares?",
+   "cite": "PCAP p.9",
+   "proof": "Relación con importe, fecha y destinatario"
+  },
+  {
+   "id": "exclusivity",
+   "kind": "yesno",
+   "label": "Certificado de exclusividad",
+   "rule": "Certificado vigente de único distribuidor autorizado para venta, instalación y servicio en España",
+   "question": "¿Tienes un certificado vigente del fabricante que te acredite como único distribuidor autorizado en España?",
+   "cite": "PCAP p.9 · PPT p.5",
+   "proof": "Certificado del fabricante"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (único criterio identificado)",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "El pliego no publica puntos ni fórmula. Se asume que gana la oferta de precio más bajo sin IVA, sin superar 148.300 €. Confirmar con la UCLM.",
+   "cite": "PCAP p.32–33",
+   "note": "Dato no publicado en el pliego; confirmar antes de presentar oferta."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": null,
+  "cite": "El pliego no regula la baja anormal",
+  "note": "No aplica según el pliego. Se deja sin umbral."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 120,
+  "note": "Estimación nuestra (no del pliego): certificado, documentación, oferta técnica y económica"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.10 · PCAP p.24",
+  "note": "Garantía definitiva de 7.415 €. La complementaria no se marca con claridad en el cuadro."
+ },
+ "risk_flags": [
+  {
+   "id": "exclusivity",
+   "label": "Solo puede ganar quien tenga el certificado de exclusividad; sin él no hay oferta válida",
+   "cite": "PCAP p.9 · PPT p.5",
+   "weight": 3
+  },
+  {
+   "id": "single_payment",
+   "label": "Pago único tras la entrega y la recepción conforme; el cobro puede tardar varios meses",
+   "cite": "PCAP p.7 · PCAP p.39–40",
+   "weight": 2
+  },
+  {
+   "id": "hosting",
+   "label": "Hosting de datos en el servidor del contratista y soporte de 1 año",
+   "cite": "PPT p.2 · PPT p.5",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora y por cumplimiento defectuoso (5 %); hasta el 50 % por subcontrato",
+   "cite": "PCAP p.14 · PCAP p.44",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite integrar solvencia con medios de otra empresa",
+  "ute": true,
+  "subcontracting": "Permitida en general; el cuadro no fija porcentaje",
+  "cite": "PCAP p.22 · PCAP p.30 · PCAP p.45"
+ },
+ "specific_checks": [
+  {
+   "text": "Solo se admite una oferta por licitador y no puedes figurar en dos uniones temporales",
+   "cite": "PCAP p.10 · PCAP p.26"
+  },
+  {
+   "text": "El certificado de único distribuidor en España debe ir en la oferta",
+   "cite": "PPT p.5"
+  },
+  {
+   "text": "Si hay tratamiento de datos, debes declarar la ubicación de los servidores antes de formalizar (10 días hábiles)",
+   "cite": "PCAP p.38"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Pregunta a la UCLM antes del 26 de noviembre: criterios con puntos, garantía provisional, anualidad, órgano de recurso y fecha de publicación",
+   "cite": "PCAP p.27",
+   "help": "Preguntas tipo (próximamente)"
+  },
+  {
+   "when": -10,
+   "task": "Pide al fabricante el certificado de único distribuidor autorizado en España",
+   "cite": "PPT p.5",
+   "help": ""
+  },
+  {
+   "when": -7,
+   "task": "Reúne la relación de suministros de los últimos 3 años y las cuentas anuales",
+   "cite": "PCAP p.9",
+   "help": ""
+  },
+  {
+   "when": -4,
+   "task": "Prepara la oferta técnica (componentes, referencias, cantidades) y la oferta económica sin IVA",
+   "cite": "PPT p.5",
+   "help": "Lo que te falta según este diagnóstico"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Los pliegos no indican la fecha de publicación; la de 23 de noviembre de 2026 es un cálculo a partir del plazo de 15 días naturales",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "El título del PCAP habla de caracterización mecánica y el cuadro de monitorización de bioaerosoles",
+   "cite": "PCAP p.1 · PCAP p.4"
+  },
+  {
+   "text": "El número de expediente aparece escrito de dos formas (SU1382604975 y SU13826004975)",
+   "cite": "PCAP p.1 · PCAP p.65"
+  },
+  {
+   "text": "La anualidad se asigna a 2027, pero el plazo es de 5 meses y la licitación es de 2026",
+   "cite": "PCAP p.6 · PCAP p.7"
+  },
+  {
+   "text": "El certificado de exclusividad se describe de forma distinta en el PCAP y en el PPT",
+   "cite": "PCAP p.9 · PPT p.5"
+  },
+  {
+   "text": "El PCAP habla de un sobre único, pero describe una solicitud de participación y una invitación",
+   "cite": "PCAP p.10 · PCAP p.26 · PCAP p.28"
+  },
+  {
+   "text": "No hay criterios con puntos publicados; la adjudicación se describe como mejor calidad-precio",
+   "cite": "PCAP p.13 · PCAP p.33"
+  },
+  {
+   "text": "La solvencia se pide sobre el valor estimado anualizado, pero el contrato dura 5 meses",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "El órgano de recurso citado (TACRC) conviene confirmarlo para una universidad",
+   "cite": "PCAP p.52 · PCAP p.54"
+  }
+ ]
+}

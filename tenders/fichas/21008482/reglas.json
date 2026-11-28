@@ -1,0 +1,411 @@
+{
+ "schema": 1,
+ "id": "21008482",
+ "reviewed": "2026-11-28",
+ "title": "Equipo técnico de apoyo y soporte informático de Fundae (3 años)",
+ "buyer": "Fundae",
+ "buyer_key": "Fundación Estatal para la Formación en el Empleo, F.S.P.",
+ "province": "Madrid",
+ "cpv": "72600000",
+ "ref": "2026/3120014884/234",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=ZpDvttFLkugtm4eBPtV6eQ%3D%3D",
+ "deadline": "2026-12-28",
+ "deadline_time": "15:00",
+ "questions_until": "2026-12-16",
+ "questions_cite": "ANX p.7 · PCAP p.12",
+ "opening_days": null,
+ "opening_cite": "PCAP p.24",
+ "platform": "Plataforma Vortal de Fundae",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Equipo base, guardias y bolsa de horas (todo el servicio)",
+   "budget": 3666146.0,
+   "months": 36
+  }
+ ],
+ "lots_cite": "ANX p.1–3",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Un único lote: no se puede dividir la oferta por partes.",
+ "lots_rule_cite": "ANX p.1",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor año de los últimos 3 de al menos 1.833.073 € (una vez y media el valor anual medio del contrato)",
+   "question": "¿Cuál fue tu volumen de negocios en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "ANX p.5",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 855434,
+   "label": "Solvencia técnica",
+   "rule": "Servicios de igual o similar naturaleza por al menos 855.434 € en el año de mayor ejecución de los últimos 3 años",
+   "question": "¿Cuánto facturaste en servicios de informática similares en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "ANX p.5–6",
+   "proof": "Relación de servicios con descripción y certificados de buena ejecución"
+  },
+  {
+   "id": "iso",
+   "kind": "yesno",
+   "label": "ISO 9001 (o equivalente)",
+   "rule": "Certificado de calidad vigente para la empresa mejor puntuada",
+   "question": "¿Tienes certificado ISO 9001 vigente o equivalente?",
+   "cite": "ANX p.6",
+   "proof": "Certificado vigente"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificado ENS nivel medio",
+   "rule": "Certificado del Esquema Nacional de Seguridad de nivel medio para la empresa mejor puntuada",
+   "question": "¿Tienes certificado ENS de nivel medio?",
+   "cite": "ANX p.6 · ANX p.33",
+   "proof": "Certificado emitido por entidad acreditada"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo base con experiencia mínima",
+   "rule": "Responsable (4 años, y 10 como administrador), administrador de sistemas (8), técnico de sistemas (4), administrador de bases de datos (6), técnico de comunicaciones (6), técnico de soporte (3)",
+   "question": "¿Tienes una persona para cada puesto del equipo base con los años de experiencia que pide el pliego?",
+   "cite": "PPT p.27–42",
+   "proof": "Currículos y certificados de experiencia"
+  },
+  {
+   "id": "certs",
+   "kind": "yesno",
+   "label": "Certificaciones de perfil",
+   "rule": "Técnico de comunicaciones con CCNA de Cisco o 40 horas de formación; técnico de seguridad con Microsoft Certified Security Operations Analyst Associate",
+   "question": "¿Tienes el CCNA (o 40 horas de formación) para comunicaciones y la certificación Microsoft de analista de operaciones de seguridad?",
+   "cite": "PPT p.40 · PPT p.49",
+   "proof": "Títulos de certificación"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Póliza de 200.000 € por siniestro, suscrita o comprometida antes de la contratación",
+   "question": "¿Tienes (o te comprometes a contratar antes de firmar) un seguro de responsabilidad civil de 200.000 € por siniestro?",
+   "cite": "ANX p.18",
+   "proof": "Póliza o compromiso de suscripción"
+  },
+  {
+   "id": "equality",
+   "kind": "yesno",
+   "label": "Plan de igualdad",
+   "rule": "Obligatorio si la empresa tiene 50 o más trabajadores; inscrito en el registro laboral",
+   "question": "Si tienes 50 o más trabajadores, ¿tienes el plan de igualdad inscrito?",
+   "cite": "ANX p.18 · PCAP p.20",
+   "proof": "Resolución de inscripción del plan de igualdad"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price_base",
+   "kind": "price",
+   "name": "Precio del equipo base y guardias",
+   "pts": 65,
+   "formula": "quadratic_min",
+   "how": "65 × [1 − ((oferta − mejor oferta) / (máximo admisible − mejor oferta))²]. Ninguna tarifa puede ser 0 €.",
+   "note": "Fórmula cuadrática del pliego. El máximo admisible (Omax) no está concretado en el Anexo II: ver known_issues.",
+   "cite": "ANX p.8–9"
+  },
+  {
+   "id": "price_opt",
+   "kind": "price",
+   "name": "Precio de optimización y mejora (bolsa)",
+   "pts": 5,
+   "formula": "quadratic_min",
+   "how": "Misma fórmula aplicada a las tarifas de la bolsa de 12 categorías.",
+   "note": "Igual que el precio base.",
+   "cite": "ANX p.8–9"
+  },
+  {
+   "id": "green",
+   "kind": "choice",
+   "name": "Medidas verdes, digitales, de innovación y sociales",
+   "pts": 5,
+   "question": "¿Qué medidas puedes acreditar con certificado o documentación?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "Una medida de 1 punto (ambiental, digital o social)",
+     "pts": 1
+    },
+    {
+     "label": "Innovación tecnológica (2) o dos medidas de 1 punto",
+     "pts": 2
+    },
+    {
+     "label": "Innovación + una medida de 1 punto",
+     "pts": 3
+    },
+    {
+     "label": "Innovación + dos medidas de 1 punto",
+     "pts": 4
+    },
+    {
+     "label": "Las cuatro medidas",
+     "pts": 5
+    }
+   ],
+   "cite": "ANX p.12–15"
+  },
+  {
+   "id": "adapt",
+   "kind": "choice",
+   "name": "Formación técnica anual por recurso",
+   "pts": 5,
+   "question": "¿Cuántas horas anuales de formación técnica puedes comprometer por cada recurso?",
+   "options": [
+    {
+     "label": "25 horas (mínimo obligatorio, 0 puntos)",
+     "pts": 0
+    },
+    {
+     "label": "40 horas (≈2,1 puntos)",
+     "pts": 2.1
+    },
+    {
+     "label": "60 horas o más (5 puntos)",
+     "pts": 5
+    }
+   ],
+   "cite": "ANX p.9"
+  },
+  {
+   "id": "certs",
+   "kind": "choice",
+   "name": "Certificaciones oficiales del equipo al año",
+   "pts": 5,
+   "question": "¿Cuántas certificaciones oficiales de fabricante puede obtener tu equipo cada año?",
+   "options": [
+    {
+     "label": "Ninguna (0 puntos)",
+     "pts": 0
+    },
+    {
+     "label": "3 al año (2,5 puntos)",
+     "pts": 2.5
+    },
+    {
+     "label": "6 al año o más (5 puntos)",
+     "pts": 5
+    }
+   ],
+   "cite": "ANX p.10"
+  },
+  {
+   "id": "formation_staff",
+   "kind": "choice",
+   "name": "Formación al personal interno de Fundae (sin coste)",
+   "pts": 10,
+   "question": "¿Qué importe (sin IVA) destinas a formar al personal interno de Fundae durante el contrato?",
+   "options": [
+    {
+     "label": "0 € (0 puntos)",
+     "pts": 0
+    },
+    {
+     "label": "18.330,73 € (5 puntos)",
+     "pts": 5
+    },
+    {
+     "label": "36.661,46 € o más (10 puntos)",
+     "pts": 10
+    }
+   ],
+   "cite": "ANX p.10–11"
+  },
+  {
+   "id": "stability",
+   "kind": "choice",
+   "name": "Estabilidad del equipo (rotación anual máxima)",
+   "pts": 5,
+   "question": "¿Qué rotación anual máxima del equipo base puedes comprometer?",
+   "options": [
+    {
+     "label": "20 % (0 puntos; por encima queda excluido)",
+     "pts": 0
+    },
+    {
+     "label": "12,5 % (2,5 puntos)",
+     "pts": 2.5
+    },
+    {
+     "label": "5 % o menos (5 puntos)",
+     "pts": 5
+    }
+   ],
+   "cite": "ANX p.12"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "ANX p.16–17",
+  "note": "Con 3 o más ofertas: 10 puntos porcentuales bajo la media (y más de 25 puntos, siempre desproporcionada). Con 2 ofertas el pliego usa 20 puntos sobre la otra oferta. Además debe cumplirse el parámetro técnico (nota técnica + 5 igual o superior a la media del resto). Confirmar con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours_year": 20908,
+  "note": "Horas anuales del equipo base y guardias. La bolsa de 3.840 horas es opcional para Fundae.",
+  "cite": "PPT 12–13"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "ANX p.19 · PCAP p.31",
+  "note": "No hay garantía complementaria para baja anormal en el pliego."
+ },
+ "risk_flags": [
+  {
+   "id": "no_min",
+   "label": "Fundae no tiene obligación de consumir horas: solo paga las horas realmente prestadas",
+   "cite": "PPT p.13 · PPT p.19",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por equipo incompleto (1.500 €/día), guardias (500 €) e incumplir compromisos ofertados (hasta 5 % anual cada uno)",
+   "cite": "ANX p.21–25",
+   "weight": 3
+  },
+  {
+   "id": "timesheet",
+   "label": "Cobro mensual solo de horas certificadas y con sistema de fichajes auditable",
+   "cite": "ANX p.19–20 · PPT p.21–22",
+   "weight": 2
+  },
+  {
+   "id": "security",
+   "label": "Requisitos de seguridad: ENS nivel medio, incidentes en 2 o 4 horas, datos en la UE",
+   "cite": "ANX p.33–35",
+   "weight": 2
+  },
+  {
+   "id": "suspend",
+   "label": "Fundae puede suspender recursos con 5 días hábiles de aviso y sin pago",
+   "cite": "PPT p.13",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite. La entidad externa debe prestar los servicios cuya experiencia se utiliza. Una empresa no puede completar la solvencia de dos licitadores.",
+  "ute": true,
+  "ute_note": "Admitida. Compromiso de constitución y firma de todas las partes en la plataforma.",
+  "subcontracting": true,
+  "subcontracting_note": "Procede. Indicar parte, importe y nombre del subcontratista. La administración de sistemas y el acceso remoto requieren autorización previa.",
+  "cite": "PCAP p.11 · PCAP p.21 · ANX p.20 · ANX p.34"
+ },
+ "specific_checks": [
+  {
+   "text": "Puedes aportar los 6 perfiles del equipo base y los de la bolsa, y cumples la experiencia de cada uno",
+   "cite": "PPT p.3 · PPT p.27–49"
+  },
+  {
+   "text": "Una tarifa a 0 € o fuera de los límites deja la oferta sin puntos en precio",
+   "cite": "ANX p.9 · ANX p.42"
+  },
+  {
+   "text": "El acceso remoto a los sistemas de Fundae solo se hace desde equipos gestionados por Fundae",
+   "cite": "ANX p.2"
+  },
+  {
+   "text": "El equipo ofertado es obligación esencial: cambiarlo sin autorización puede resolver el contrato",
+   "cite": "ANX p.6 · PCAP p.12 · PCAP p.46"
+  },
+  {
+   "text": "Póliza de responsabilidad civil de 200.000 € por siniestro, suscrita antes de la contratación",
+   "cite": "ANX p.18–19"
+  },
+  {
+   "text": "Declaración de ausencia de conflicto de intereses (DACI) tras la adjudicación",
+   "cite": "ANX p.39 · ANX p.56"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Envía tus preguntas por la Plataforma antes del 16 de diciembre",
+   "cite": "ANX p.7 · PCAP p.12",
+   "help": "Respuesta garantizada hasta el 22 de diciembre"
+  },
+  {
+   "when": -8,
+   "task": "Prepara el archivo 1: DEUC, Anexo III, Anexo IV si procede, Anexo X, compromiso de adscripción de medios, póliza de seguro y plan de igualdad",
+   "cite": "ANX p.17–18 · PCAP p.19–22",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el archivo 2: Anexo II con tarifas de todos los perfiles, formación, certificaciones, rotación y medidas acreditadas",
+   "cite": "ANX p.40–44",
+   "help": "Simulador de tarifas (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Prueba la firma electrónica y la subida en la Plataforma Vortal (Java y Chrome no son compatibles)",
+   "cite": "PCAP p.16–18",
+   "help": "Guía de firma (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La fecha de publicación del anuncio no aparece en los datos recibidos. En la ficha figura la fecha de revisión (2026-11-28); confirmar la fecha real en la Plataforma",
+   "cite": ""
+  },
+  {
+   "text": "La modificación prevista se calcula como 1.222.049 € (33 % del presupuesto) y el texto dice 20 %",
+   "cite": "ANX p.4 · ANX p.36–37"
+  },
+  {
+   "text": "IVA: 769.890,26 € en el texto y 769.890,30 € en la tabla; el 21 % exacto es 769.890,66 €",
+   "cite": "ANX p.2–3"
+  },
+  {
+   "text": "La fórmula de precio usa un máximo admisible (Omax) que el Anexo II no concreta (solo tarifas máximas por perfil)",
+   "cite": "ANX p.8 · ANX p.41–42"
+  },
+  {
+   "text": "El Anexo I dice que no hay programa de trabajo, pero el PPTP exige Plan de Transición y Plan de Gestión",
+   "cite": "ANX p.20 · PPT p.9–11"
+  },
+  {
+   "text": "El PCAP califica el contrato como privado, pero el Anexo I lo declara de regulación armonizada",
+   "cite": "PCAP p.5 · ANX p.7"
+  },
+  {
+   "text": "El contrato dura 3 años desde la firma, pero la transición debe acabar antes del fin del contrato anterior (20 de abril de 2027, orientativo)",
+   "cite": "ANX p.2 · PPT p.9"
+  },
+  {
+   "text": "El pliego no indica la hora ni el día de apertura; la fecha de cierre (28 de diciembre, 15:00) viene del anuncio de la Plataforma",
+   "cite": ""
+  },
+  {
+   "text": "Baja anormal con 2 ofertas: el pliego usa 20 puntos sobre la otra oferta, no la media; confirmar cómo se aplica",
+   "cite": "ANX p.16"
+  }
+ ]
+}
