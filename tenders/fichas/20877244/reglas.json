@@ -2,8 +2,8 @@
  "schema": 1,
  "id": "20877244",
  "reviewed": "2026-11-28",
- "title": "Servicio de alimentación a pacientes de los dos hospitales de Albacete",
- "buyer": "SESCAM - Gerencia de Atención Integrada de Albacete",
+ "title": "Servicio de alimentación a pacientes de los hospitales de Albacete",
+ "buyer": "SESCAM – Gerencia de Atención Integrada de Albacete",
  "buyer_key": "Gerencia de Atención Integrada de Albacete",
  "province": "Albacete",
  "cpv": "55322000",
@@ -21,17 +21,16 @@
  "lots": [
   {
    "n": 1,
-   "label": "Servicio único de alimentación a pacientes (Hospital General y Perpetuo Socorro)",
+   "label": "Servicio completo de alimentación a pacientes (contrato único)",
    "budget": 7119924.32,
-   "buildings": 2,
    "months": 48
   }
  ],
  "lots_cite": "ANX p.5 · ANX p.13",
  "max_lots_award": 1,
  "max_lots_per_team": 1,
- "lots_rule": null,
- "lots_rule_cite": null,
+ "lots_rule": "No hay lotes: se presenta una única oferta.",
+ "lots_rule_cite": "ANX p.5",
  "requirements": [
   {
    "id": "turnover",
@@ -39,8 +38,8 @@
    "basis": "budget",
    "factor": 0.25,
    "label": "Solvencia económica",
-   "rule": "Facturación del mejor de los 3 últimos años de al menos 1.779.981,08 € sin IVA",
-   "question": "¿Cuál fue tu facturación en tu mejor año de los últimos tres?",
+   "rule": "Facturación anual del mejor de los 3 últimos años de al menos 1.779.981,08 € sin IVA",
+   "question": "¿Cuál fue tu facturación en tu mejor año entre los 3 últimos ejercicios cerrados?",
    "unit": "€",
    "cite": "ANX p.21–22",
    "proof": "Cuentas anuales depositadas en el Registro Mercantil y declaración responsable"
@@ -51,29 +50,29 @@
    "basis": "budget",
    "factor": 0.175,
    "label": "Solvencia técnica",
-   "rule": "Servicios similares por al menos 1.245.986,76 € sin IVA en el año de mayor ejecución de los últimos 3",
-   "question": "¿Cuánto facturaste en servicios de alimentación o restauración colectiva en tu mejor año de los últimos tres?",
+   "rule": "Servicios similares (restauración o alimentación colectiva) por al menos 1.245.986,76 € sin IVA en el año de mayor ejecución de los últimos 3",
+   "question": "¿Cuánto has facturado, en tu mejor año de los últimos 3, en servicios de alimentación o restauración colectiva?",
    "unit": "€",
    "cite": "ANX p.22",
-   "proof": "Certificados de buena ejecución (el pliego dice 2 certificados)"
+   "proof": "2 certificados de buena ejecución de los clientes"
   },
   {
    "id": "iso",
    "kind": "yesno",
-   "label": "Certificaciones ISO",
-   "rule": "ISO 9001:2015, ISO 14001:2015, ISO 45001 e ISO 22000:2018 vigentes, o equivalentes",
-   "question": "¿Tienes vigentes las certificaciones ISO 9001, 14001, 45001 y 22000?",
+   "label": "Certificaciones de calidad",
+   "rule": "ISO 9001, ISO 14001, ISO 45001 e ISO 22000 (o equivalentes) vigentes",
+   "question": "¿Tu empresa tiene vigentes las certificaciones ISO 9001, 14001, 45001 y 22000 (o equivalentes)?",
    "cite": "ANX p.24 · PPT p.3",
    "proof": "Certificados vigentes"
   },
   {
    "id": "team",
    "kind": "yesno",
-   "label": "Equipo mínimo adscrito",
-   "rule": "1 encargado, 6 dietistas (FP2 Dietética-Nutrición o superior, con manipulador de alimentos) y 3 almaceneros, en jornada completa equivalente",
-   "question": "¿Puedes aportar o subrogar el equipo mínimo: 1 encargado, 6 dietistas y 3 almaceneros?",
-   "cite": "PPT p.23–24 · ANX p.23",
-   "proof": "Compromiso de adscripción de medios (Anexo III) y fichas del personal"
+   "label": "Equipo mínimo",
+   "rule": "10 personas a jornada completa: 1 encargado, 3 almaceneros y 6 dietistas (FP-2 de Dietética o superior, con carné de manipulador)",
+   "question": "¿Puedes adscribir al contrato 1 encargado con experiencia hospitalaria, 3 almaceneros y 6 dietistas con titulación y carné de manipulador, subrogando a la plantilla actual?",
+   "cite": "PPT p.23–25",
+   "proof": "Compromiso de adscripción (Anexo III), titulaciones y contratos"
   },
   {
    "id": "insurance",
@@ -85,13 +84,13 @@
    "proof": "Certificado de la aseguradora"
   },
   {
-   "id": "dept",
+   "id": "visit",
    "kind": "yesno",
-   "label": "Departamento propio de Dietética, Nutrición y Calidad",
-   "rule": "La empresa debe tener un departamento propio con personal cualificado",
-   "question": "¿Tu empresa tiene un departamento propio de dietética, nutrición y calidad?",
-   "cite": "PPT p.19",
-   "proof": "Organigrama y titulaciones"
+   "label": "Visita técnica",
+   "rule": "La tabla de anexos pide un certificado de visita técnica, pero el PPT no la regula (pendiente de aclarar)",
+   "question": "¿Puedes hacer la visita técnica a las cocinas si el órgano la confirma?",
+   "cite": "ANX p.40",
+   "proof": "Certificado de visita, si se confirma"
   }
  ],
  "classification": {
@@ -102,57 +101,34 @@
   "cite": "ANX p.23"
  },
  "roles": [],
- "roles_question": null,
+ "roles_question": "",
  "criteria": [
   {
    "id": "price",
    "kind": "price",
-   "name": "Oferta económica (precio de dietas y extras)",
+   "name": "Precio de las dietas completas y de los extras",
    "pts": 45,
-   "formula": "quadratic_min",
-   "exponent": 2,
-   "how": "En cada dieta o extra: puntos = peso − peso × [(tu oferta − oferta más baja) / (precio de licitación − oferta más baja)]². La oferta más baja saca el máximo y el precio de licitación saca 0. 40 puntos por dietas y 5 por extras.",
+   "formula": "linear_min",
+   "power": 2,
+   "how": "Cada precio puntúa más cuanto más cerca esté de la oferta más baja. Quien ofrece el precio de licitación saca 0. La caída es cuadrática. Dietas completas 40 puntos (basal 15, terapéutica 14, túrmix 8, líquida 3) y 12 extras 5 puntos.",
    "cite": "ANX p.28–29",
-   "note": "El pliego no aclara con qué año de precios se aplica la fórmula."
-  },
-  {
-   "id": "improvements",
-   "kind": "choice",
-   "name": "Mejoras técnicas",
-   "pts": 7,
-   "question": "¿Qué valor de mejoras técnicas (mobiliario, almacenaje, dispensadores de agua...) puedes ofrecer durante el contrato?",
-   "options": [
-    {
-     "label": "Ninguna mejora",
-     "pts": 0
-    },
-    {
-     "label": "Mejoras por unos 15.000 € (la mitad del valor de referencia)",
-     "pts": 3.5
-    },
-    {
-     "label": "Mejoras por 30.000 € o más (valor de referencia)",
-     "pts": 7
-    }
-   ],
-   "cite": "ANX p.29–30",
-   "note": "El pliego da 7 puntos a la mejor oferta y el resto «inversamente proporcional». Los puntos de las opciones son orientativos."
+   "note": "Fórmula real: Six − Six × [(Oi − Om) / (Tl − Om)]². Se aproxima con «linear_min» de exponente 2 desde la oferta más baja hasta el presupuesto."
   },
   {
    "id": "jv_quality",
    "kind": "judgement",
-   "name": "Calidad del servicio ofertado (fichas, menús, organización, proveedores)",
+   "name": "Calidad del servicio ofertado (fichas técnicas, organización, dietas terapéuticas, proveedores)",
    "pts": 39,
-   "threshold": 19,
-   "how": "Fichas técnicas 27, memoria de organización 6, dietas terapéuticas extra 3, gestión de proveedores 3. Umbral de 19 puntos.",
+   "how": "Un comité técnico valora con coeficientes 0 / 0,25 / 0,5 / 0,75 / 1. Hay que sacar al menos 19 puntos.",
+   "min_pts": 19,
    "cite": "ANX p.25–28"
   },
   {
-   "id": "jv_warehouse",
+   "id": "jv_stock",
    "kind": "judgement",
    "name": "Programa de gestión de almacén",
    "pts": 3,
-   "how": "Plataforma informática, trazabilidad y compatibilidad con el sistema de la Gerencia",
+   "how": "Plataforma informática, control de stock y trazabilidad, compatible con el sistema de la Gerencia.",
    "cite": "ANX p.26–27"
   },
   {
@@ -160,170 +136,193 @@
    "kind": "judgement",
    "name": "Plan de formación del personal",
    "pts": 3,
-   "how": "Cursos, cronograma y sustituciones",
+   "how": "Cursos, quién los imparte, duración, cronograma y sistema de sustitución.",
    "cite": "ANX p.27"
   },
   {
    "id": "jv_contingency",
    "kind": "judgement",
-   "name": "Plan de contingencia",
+   "name": "Plan de contingencia del servicio",
    "pts": 3,
-   "how": "Garantizar almuerzo y cena ante fallos de suministro",
+   "how": "Garantizar al menos almuerzo y cena con requisitos nutricionales ante cualquier incidencia.",
    "cite": "ANX p.27"
+  },
+  {
+   "id": "improvements",
+   "kind": "choice",
+   "name": "Mejoras técnicas (valor de referencia 30.000 €)",
+   "pts": 7,
+   "question": "¿Qué valor de mejoras (mobiliario, almacenaje, dispensadores de agua, etc.) puedes ofrecer durante el contrato?",
+   "options": [
+    {
+     "label": "Ninguna mejora",
+     "pts": 0
+    },
+    {
+     "label": "Unos 15.000 € en mejoras",
+     "pts": 3.5
+    },
+    {
+     "label": "30.000 € o más (la mejor oferta)",
+     "pts": 7
+    }
+   ],
+   "cite": "ANX p.29–30",
+   "note": "El pliego da 7 puntos a la mejor oferta y el resto «inversamente proporcional». Las opciones son orientativas."
   }
  ],
+ "thresholds": {
+  "judgement_min": 19,
+  "global_min_without_price": 28,
+  "cite": "ANX p.30"
+ },
  "abnormal": {
   "kind": "below_mean_pp",
-  "pp": 25,
-  "reference": "budget",
-  "single_pct": null,
+  "pp": 20,
+  "single_pct": 25,
+  "threshold_pct_of_budget": [
+   75,
+   80
+  ],
   "accept_rate": 0.5,
   "cite": "ANX p.30",
-  "note": "No funciona sobre la media: es oferta anormal si el precio ≤ (5 % × C + 75 %) × presupuesto, con C la proporción de puntos de calidad. El umbral va del 75 % (25 puntos por debajo) al 80 % (20 puntos) del presupuesto según la calidad. 25 es el caso más bajo."
- },
- "umbrals": {
-  "judgement_min": 19,
-  "global_min": 28,
-  "global_scope": "juicio de valor y mejoras técnicas (sin precio)",
-  "cite": "ANX p.30"
+  "note": "La regla real es Pi ≤ (5 % × C + 75 %) × presupuesto base, con C = puntos de calidad sobre su máximo. El umbral queda entre el 75 % y el 80 % del presupuesto (rebaja del 20 % al 25 %). Los valores de pp y single_pct son aproximaciones. Nunca se admite por debajo de los costes salariales del convenio."
  },
  "effort": {
   "kind": "hours",
-  "hours": 150,
-  "note": "Estimación de Ullswater (memoria de hasta 200 páginas, fichas de platos, DEUC, anexos y precios por año), no es un dato del pliego"
+  "hours": 120,
+  "note": "Estimación nuestra: memoria de hasta 200 páginas, fichas técnicas de los menús, tablas de precios de 5 años y extras, y preparación de la documentación"
  },
  "guarantee": {
   "definitive_pct": 5,
+  "basis": "presupuesto base sin IVA (precios unitarios)",
+  "definitive_amount": 355996.22,
   "abnormal_extra_pct": null,
   "cite": "ANX p.31"
  },
  "risk_flags": [
   {
-   "id": "price_fixed",
-   "label": "Precios fijados con subida del 3 % anual y extras invariables, sin fórmula de revisión legible",
-   "cite": "ANX p.18 · ANX p.20",
+   "id": "demand",
+   "label": "Se cobra por menú servido: los 170.000 menús al año son una estimación sin mínimo garantizado",
+   "cite": "ANX p.4 · ANX p.14",
    "weight": 3
   },
   {
    "id": "penalties",
-   "label": "Penalidades acumulables: 5 % de la facturación mensual por incumplir criterios ofertados, y 5 % o 10 % por actas de no conformidad",
+   "label": "Penalidades de hasta el 5 % de la factura mensual, acumulables, y por incumplir lo ofertado",
    "cite": "ANX p.36–37",
    "weight": 3
   },
   {
    "id": "staff",
-   "label": "Subrogación de la plantilla actual y obligación de cubrir ausencias, con convenio sin actualizar",
-   "cite": "ANX p.4–7 · PPT p.25",
+   "label": "Subrogación de plantilla, con dotación mínima de 10 personas y cobertura de ausencias por cuenta propia",
+   "cite": "PPT p.24–27",
    "weight": 3
   },
   {
-   "id": "volume",
-   "label": "Se cobra por dieta servida; el volumen de 170.000 dietas es una previsión",
-   "cite": "ANX p.14 · PPT p.10",
+   "id": "prices",
+   "label": "Precios máximos cerrados por año, sin fórmula de revisión; los extras fijos 5 años",
+   "cite": "ANX p.18 · ANX p.20",
    "weight": 2
   },
   {
-   "id": "nosub",
-   "label": "Prohibida la subcontratación de cualquier parte del servicio",
-   "cite": "ANX p.35",
-   "weight": 2
+   "id": "start",
+   "label": "Expediente con resolución de inicio pendiente de autorización de los SS.CC.",
+   "cite": "ANX p.2",
+   "weight": 1
+  },
+  {
+   "id": "free",
+   "label": "Servicios sin coste (menús especiales, cumpleaños, extras no pedidos, equipos informáticos)",
+   "cite": "PPT p.15–16 · PPT p.22–23",
+   "weight": 1
   }
  ],
  "solvency_paths": {
   "integration": true,
-  "integration_note": "Se admite recurrir a la solvencia de otras entidades con su compromiso y con DEUC de cada una",
+  "integration_note": "Se puede recurrir a la solvencia de otras entidades con compromiso de disposición",
   "ute": true,
   "subcontracting": false,
   "cite": "PCAP p.20–22 · ANX p.35"
  },
  "specific_checks": [
   {
-   "text": "Los precios unitarios de cada dieta, año y extra no pueden superar los máximos; superarlos es causa de exclusión o resolución",
-   "cite": "ANX p.46 · ANX p.51–52"
+   "text": "Ningún precio unitario ofertado puede superar el máximo del pliego; si lo supera, la oferta se rechaza",
+   "cite": "ANX p.46 · PCAP p.31"
   },
   {
-   "text": "El sobre 2 no puede contener datos de precio (exclusión)",
-   "cite": "PCAP p.30"
-  },
-  {
-   "text": "Certificados ISO 9001, 14001, 45001 y 22000 vigentes al presentar la oferta",
-   "cite": "ANX p.24"
-  },
-  {
-   "text": "Certificado de visita técnica y Anexo A (cumplimiento del PPT) en el sobre 1",
-   "cite": "ANX p.40"
-  },
-  {
-   "text": "Superar los umbrales de 19 puntos (juicio de valor) y 28 puntos (sin precio) para que se abra tu precio",
+   "text": "No se admiten ofertas por debajo de los costes salariales mínimos del convenio",
    "cite": "ANX p.30"
   },
   {
-   "text": "Compromiso de adscripción de medios: es obligación esencial",
-   "cite": "ANX p.23 · ANX p.37"
+   "text": "No incluir datos del precio en el sobre 2: provoca la exclusión",
+   "cite": "PCAP p.30"
+  },
+  {
+   "text": "Hay que superar 19 puntos de juicio de valor y 28 puntos de global (sin precio) para que se abra tu precio",
+   "cite": "ANX p.30"
+  },
+  {
+   "text": "Estar dado de alta en la plataforma de notificaciones de la Junta antes del cierre",
+   "cite": "PCAP p.16"
+  },
+  {
+   "text": "Los certificados ISO 9001, 14001, 45001 y 22000 deben estar vigentes",
+   "cite": "ANX p.24"
   }
  ],
  "docs_envelopes": [
   {
    "when": -12,
-   "task": "Último día para pedir aclaraciones por la Plataforma: visita técnica, año de precios que se puntúa y mejoras técnicas",
-   "cite": "ANX p.6",
-   "help": "Preguntas sugeridas"
+   "task": "Envía por la Plataforma las dudas sobre la visita técnica, las ISO exigidas y la plantilla a subrogar (plazo para respuesta garantizada)",
+   "cite": "ANX p.6 · ANX p.40",
+   "help": "Preguntas recomendadas"
   },
   {
-   "when": -10,
-   "task": "Reúne cuentas anuales, certificados de buena ejecución, ISO 9001, 14001, 45001 y 22000 y la póliza de responsabilidad civil",
+   "when": -14,
+   "task": "Reúne certificados ISO, cuentas anuales, 2 certificados de buena ejecución y la póliza de seguro",
    "cite": "ANX p.21–24 · ANX p.34",
    "help": "Lo que te falta según este diagnóstico"
   },
   {
-   "when": -9,
-   "task": "Pide y confirma la visita técnica y su certificado, si es obligatoria",
-   "cite": "ANX p.40",
-   "help": "Pendiente de confirmar"
+   "when": -10,
+   "task": "Prepara DEUC, Anexos II, III, A y D (y XI si hay UTE) para el sobre 1",
+   "cite": "ANX p.40–41",
+   "help": "Borrador del DEUC (próximamente)"
   },
   {
    "when": -7,
-   "task": "Redacta la memoria de calidad (máximo 200 páginas) y las fichas de los platos (sobre 2)",
+   "task": "Redacta la memoria de calidad (máximo 200 páginas), fichas de los menús y los planes de almacén, formación y contingencia (sobre 2)",
    "cite": "ANX p.25–28",
-   "help": "Estructura por criterios"
+   "help": "Estructura de la memoria según los apartados a valorar"
   },
   {
-   "when": -4,
-   "task": "Rellena el Anexo IV con precios por año y extras, y el Anexo V con las mejoras técnicas (sobre 3)",
-   "cite": "ANX p.29–30 · ANX p.46–52",
-   "help": "Rebaja recomendada"
-  },
-  {
-   "when": -2,
-   "task": "Prepara el DEUC, Anexo II, Anexo III, Anexo A, Anexo D y Anexo XI si hay UTE (sobre 1)",
-   "cite": "ANX p.40–41",
-   "help": "Borrador del DEUC (próximamente)"
+   "when": -3,
+   "task": "Rellena el Anexo IV con precios unitarios de 2027 a 2031 y de los extras, y el Anexo V de mejoras técnicas (sobre 3)",
+   "cite": "ANX p.46–54 · ANX p.29",
+   "help": "Rebaja recomendada por tipo de dieta"
   }
  ],
  "known_issues": [
   {
-   "text": "El PPT exige ISO 9001 y 14001; el cuadro del PCAP añade ISO 45001 e ISO 22000",
+   "text": "La tabla de anexos pide un certificado de visita técnica «del apartado 12 del PPT», pero ese apartado no existe",
+   "cite": "ANX p.40 · PPT p.2"
+  },
+  {
+   "text": "El PPT exige ISO 9001 e ISO 14001 al licitar; el Anexo I exige además ISO 45001 e ISO 22000",
    "cite": "PPT p.3 · ANX p.24"
   },
   {
-   "text": "No se aclara con qué año de precios (2027 a 2031) se aplica la fórmula de precio",
-   "cite": "ANX p.28–29 · ANX p.46–50"
+   "text": "La plantilla actual figura como 8 personas en el texto, 6 dietistas en la tabla de salarios y 11 contratos en el PPT",
+   "cite": "ANX p.5 · ANX p.7 · PPT p.90"
   },
   {
-   "text": "Las mejoras técnicas puntúan «inversamente proporcional» sin aclarar cómo se mide la mejor oferta ni si hay tope sobre los 30.000 €",
-   "cite": "ANX p.30"
+   "text": "El cacao en polvo es «sobre 18 g» en el criterio de precio y «sobre 15 g» en la lista de extras",
+   "cite": "ANX p.29 · ANX p.11"
   },
   {
-   "text": "El cacao en polvo figura de 18 g en el criterio de precio y de 15 g en la lista de precios",
-   "cite": "ANX p.29 · ANX p.10"
-  },
-  {
-   "text": "El certificado de visita técnica remite al apartado 12 del PPT, que no está en las páginas leídas (1 a 28 de 92)",
-   "cite": "ANX p.40"
-  },
-  {
-   "text": "Varias casillas del cuadro no se leen (revisión de precios, garantías provisional y complementaria, regulación armonizada, menores)",
-   "cite": "ANX p.20 · ANX p.31 · ANX p.39"
+   "text": "Modificaciones: el importe previsto es 0 € pero el apartado 27 dice que se prevén circunstancias sin describirlas",
+   "cite": "ANX p.14 · ANX p.35"
   }
  ]
 }
