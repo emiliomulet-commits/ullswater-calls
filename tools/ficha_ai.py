@@ -478,7 +478,11 @@ def finish_ficha(f, eid, idx, entry, cfs, parts, cut):
     f["reviewed"] = date.today().isoformat()
     f["official_url"] = idx["link"] or f.get("official_url", "")
     f["updated"] = S.first(entry, "updated")[:10]
-    f.setdefault("published", f["updated"])
+    try:  # the model sometimes writes it as dd/mm/yyyy or leaves it empty: the feed has the real date
+        date.fromisoformat(f.get("published") or "")
+    except ValueError:
+        iss = sorted(x.text[:10] for x in cfs.iter() if S.local(x.tag) == "IssueDate" and x.text and re.match(r"\d{4}-\d{2}-\d{2}", x.text))
+        f["published"] = iss[0] if iss else f["updated"]
     file_of = {p["code"]: p for p in parts}
     docs = {}
     for k, v in (f.get("docs") or {}).items():
