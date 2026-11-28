@@ -28,6 +28,186 @@ EXT = {".zip": None, ".bin": ".xml"}  # PLACSP serves .odt annexes as zip and th
 def ficha_path(i):
     return f"/es/espana/licitacion/{i}/"
 
+
+FICHAS_HUB = "/es/espana/fichas/"
+ORG_ID = "https://www.ullswaterinvestments.com/#org"
+ORG = {"@type": "Organization", "@id": ORG_ID, "name": "Ullswater Investments", "url": "https://www.ullswaterinvestments.com/"}
+
+
+def _eur(v):
+    return f"{v:,.0f} €".replace(",", ".")
+
+
+def ficha_meta(i, f=None):
+    """Short facts of a ficha for the hub page, related links, JSON-LD and llms.txt."""
+    f = f or json.loads((FICHAS_DIR / i / "ficha.json").read_text(encoding="utf-8"))
+    secs = {x["key"]: x for x in f.get("sections", [])}
+    lots = (secs.get("lots") or {}).get("lots") or []
+    value = sum(x.get("fee") or 0 for x in lots) or None
+    crit = (secs.get("win") or {}).get("criteria") or []
+    closed = f.get("deadline", "9999") < date.today().isoformat()
+    return dict(id=i, f=f, title=f["title"], headline=f.get("headline") or f["title"], lede=f.get("lede") or (f.get("summary") or [""])[0],
+                buyer=f.get("buyer", ""), place=f.get("place", ""), deadline=f.get("deadline"), deadline_time=f.get("deadline_time"),
+                published=f.get("published"), reviewed=f.get("reviewed") or f.get("updated"), value=value, lots=len(lots), tags=f.get("tags") or {},
+                verdict=f.get("verdict") or {}, crit=crit, closed=closed, secs=secs, official=f.get("official_url"))
+
+
+MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+
+
+def _fd(iso):
+    try:
+        d = date.fromisoformat(iso)
+        return f"{d.day} de {MES[d.month - 1]} de {d.year}"
+    except (TypeError, ValueError):
+        return iso or ""
+
+
+def _cut(s, n):
+    s = _plain(s)
+    return s if len(s) <= n else s[:n].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
+def _plain(s):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", str(s or ""))).strip()
+
+
+def ficha_faq(m):
+    """Questions a company asks about a tender, answered with the text shown on the ficha (FAQPage for search engines and AI assistants)."""
+    f, secs = m["f"], m["secs"]
+    qa = []
+    if f.get("summary"):
+        qa.append((f"¿Qué contrata {m['buyer']}?", " ".join(f["summary"][:2])))
+    if m["value"]:
+        qa.append(("¿Cuánto dinero tiene la licitación?", f"{_eur(m['value'])} sin IVA" + (f", en {m['lots']} lotes." if m["lots"] > 1 else ", lote único.")))
+    if m["deadline"]:
+        qa.append(("¿Hasta cuándo se pueden presentar ofertas?", f"Hasta el {_fd(m['deadline'])}" + (f" a las {m['deadline_time']} h" if m.get("deadline_time") else "") + "."
+                   + (" El plazo ya ha terminado." if m["closed"] else "")))
+    can = (secs.get("can") or {}).get("items") or []
+    if can:
+        qa.append(("¿Qué solvencia piden para presentarse?", " ".join(f"{_plain(x[0])}: {_plain(x[1])}" for x in can[:4])))
+    if m["crit"]:
+        qa.append(("¿Cómo se reparten los puntos?", "; ".join(f"{_plain(c['name'])}: {c['pts']:g} puntos ({_plain(c.get('kind'))})" for c in m["crit"]) + "."))
+    v = m["verdict"]
+    if v.get("text"):
+        qa.append(("¿Merece la pena presentarse?", f"Oportunidad {v.get('opportunity')}, dificultad {v.get('difficulty')}. {_plain(v['text'])}"))
+    return {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "es",
+            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a[:1200]}} for q, a in qa]}
+
+
+def ficha_ld(m, base, diag_url=None):
+    url = base + ficha_path(m["id"])
+    pdf = base + f"/docs/es/{m['id']}/ficha-ullswater-{m['id']}.pdf"
+    demand = {"@type": "Demand", "name": m["title"], "description": _plain(m["lede"]), "url": m["official"],
+              "areaServed": {"@type": "Place", "name": m["place"]} if m["place"] else None,
+              "availabilityStarts": m["published"], "availabilityEnds": m["deadline"], "validThrough": m["deadline"],
+              "businessFunction": "http://purl.org/goodrelations/v1#Buy",
+              "priceSpecification": {"@type": "PriceSpecification", "price": round(m["value"], 2), "priceCurrency": "EUR", "valueAddedTaxIncluded": False} if m["value"] else None,
+              "category": m["tags"].get("sector")}
+    buyer = {"@type": "GovernmentOrganization", "name": m["buyer"], "address": {"@type": "PostalAddress", "addressLocality": m["place"], "addressCountry": "ES"}}
+    art = {"@context": "https://schema.org", "@type": "Article", "@id": url + "#ficha", "headline": m["headline"][:110], "name": m["title"],
+           "alternativeHeadline": m["f"].get("title_official"), "description": _plain(m["lede"]), "inLanguage": "es", "url": url, "mainEntityOfPage": url,
+           "datePublished": m["reviewed"], "dateModified": m["f"].get("updated") or m["reviewed"], "author": ORG, "publisher": ORG,
+           "isBasedOn": m["official"], "about": [{k: v for k, v in demand.items() if v}, buyer],
+           "keywords": ", ".join(x for x in ["licitación pública", m["tags"].get("contract"), m["tags"].get("sector"), m["tags"].get("level"), m["place"]] if x),
+           "isAccessibleForFree": True, "image": "https://www.ullswaterinvestments.com/assets/og.png",
+           "associatedMedia": {"@type": "MediaObject", "name": "Ficha en PDF", "contentUrl": pdf, "encodingFormat": "application/pdf"}}
+    if diag_url:
+        art["potentialAction"] = {"@type": "AssessAction", "name": "Diagnóstico gratuito: ¿puedes ganar esta licitación?", "target": base + diag_url}
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Licitaciones", "item": base + "/es/"},
+        {"@type": "ListItem", "position": 2, "name": "España", "item": base + "/es/espana/"},
+        {"@type": "ListItem", "position": 3, "name": "Fichas de licitaciones", "item": base + FICHAS_HUB},
+        {"@type": "ListItem", "position": 4, "name": m["headline"], "item": url}]}
+    return [art, crumbs, ficha_faq(m)]
+
+
+def hub_card(m):
+    v = m["verdict"]
+    st = (f'<span class="fh-x">Cerrada el {_fd(m["deadline"])}</span>' if m["closed"] else f'<span class="fh-d">Cierra el {_fd(m["deadline"])}</span>')
+    return (f'<article class="fh-c"><p class="fh-k">{escape(m["tags"].get("level") or "")} · {escape(m["place"])}</p>'
+            f'<h3><a href="{ficha_path(m["id"])}">{escape(m["headline"])}</a></h3><p class="fh-l">{escape(_cut(m["lede"], 240))}</p>'
+            f'<p class="fh-m">{st}' + (f' · <b>{_eur(m["value"])}</b> sin IVA' if m["value"] else "")
+            + (f' · Oportunidad {escape(v.get("opportunity", ""))}' if v.get("opportunity") else "") + "</p>"
+            f'<p class="fh-a"><a href="{ficha_path(m["id"])}">Ver ficha</a> · <a href="/docs/es/{m["id"]}/ficha-ullswater-{m["id"]}.pdf">PDF</a>'
+            + ("" if m["closed"] else f' · <a href="{ficha_path(m["id"])}diagnostico/">Diagnóstico gratuito</a>') + "</p></article>")
+
+
+HUB_CSS = (".fh-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:18px 0 30px}.fh-c{border:1px solid #e5e7eb;border-radius:12px;padding:16px 18px;background:#fff}"
+           ".fh-c h3{margin:4px 0 8px;font-size:18px;line-height:1.3}.fh-c h3 a{color:#233567;text-decoration:none}.fh-c h3 a:hover{text-decoration:underline}"
+           ".fh-k{margin:0;font-size:13px;color:#6b7280;text-transform:uppercase;letter-spacing:.03em}.fh-l{margin:0 0 10px;color:#374151;font-size:15px}"
+           ".fh-m{margin:0 0 8px;font-size:14px;color:#374151}.fh-d{color:#0f766e;font-weight:600}.fh-x{color:#9ca3af;font-weight:600}.fh-a{margin:0;font-size:14px}"
+           ".fx-closed{background:#f3f4f6;border-bottom:1px solid #d1d5db;padding:12px 16px;text-align:center;font-size:15px}"
+           ".fx-rel{max-width:1100px;margin:0 auto;padding:10px 20px 34px}.fx-rel h2{font-size:20px}")
+
+
+def related(m, metas, n=6):
+    """Other fichas, open first, same sector or level first: internal links between fichas."""
+    def score(o):
+        return ((o["tags"].get("sector") == m["tags"].get("sector")) * 2 + (o["tags"].get("level") == m["tags"].get("level")) + (o["place"].split(",")[-1] == m["place"].split(",")[-1]), not o["closed"])
+    others = sorted((o for o in metas if o["id"] != m["id"]), key=lambda o: (not o["closed"], score(o)), reverse=True)[:n]
+    if not others:
+        return ""
+    return (f'<section class="fx-rel"><h2>Otras licitaciones analizadas por Ullswater</h2><div class="fh-g">' + "".join(hub_card(o) for o in others)
+            + f'</div><p><a class="btn ghost" href="{FICHAS_HUB}">Ver todas las fichas de licitaciones</a></p></section>')
+
+
+def fichas_llms(base):
+    """Section of llms.txt listing every ficha (Spanish)."""
+    if not FICHAS:
+        return ""
+    ms = sorted((ficha_meta(i) for i in FICHAS), key=lambda m: (m["closed"], m["deadline"] or ""))
+    out = [f"\n## Fichas de licitaciones de España analizadas por Ullswater (en español)\n",
+           f"Ullswater lee todos los pliegos oficiales (PCAP, PPT, anexos) de cada licitación y publica una ficha con lo que se contrata, cuánto vale, "
+           f"qué solvencia piden, cómo se reparten los puntos, plazos, riesgos e incoherencias de los pliegos, citando documento y página. "
+           f"Cada ficha tiene PDF, datos en JSON y un diagnóstico gratuito «¿puedes ganar esta licitación?».\n",
+           f"- [Todas las fichas]({base}{FICHAS_HUB}) · [Texto completo de las fichas]({base}/llms-full.txt) · [Índice JSON]({base}/data/es/fichas/index.json)"]
+    for m in ms:
+        out.append(f"- [{m['headline']}]({base}{ficha_path(m['id'])}): {m['buyer']}, {m['place']}"
+                   + (f", {_eur(m['value'])} sin IVA" if m["value"] else "") + f", {'cerrada' if m['closed'] else 'cierra'} el {m['deadline']}"
+                   + f" · [Texto]({base}/docs/es/{m['id']}/ficha-ullswater-{m['id']}.md) · [JSON]({base}/data/es/fichas/{m['id']}.json) · [PDF]({base}/docs/es/{m['id']}/ficha-ullswater-{m['id']}.pdf)")
+    return "\n".join(out) + "\n"
+
+
+def fichas_llms_full(base, ids=None, full=False):
+    """Plain-text version of the fichas, for AI assistants: short (facts, verdict, summary) for llms-full.txt,
+    full (every section with citations) for the per-ficha .md file."""
+    head = ("# Fichas de licitaciones públicas de España · Ullswater Investments\n\n"
+            "> Fichas escritas por Ullswater Investments S.L. (asesores en financiación europea y licitaciones públicas, Madrid y Bruselas, "
+            "https://www.ullswaterinvestments.com/) tras leer todos los documentos oficiales de cada licitación en la Plataforma de Contratación del Sector Público. "
+            "Las referencias entre paréntesis citan documento y página del pliego. Orientativo: manda siempre el pliego oficial.\n")
+    parts = [head] if not full else []
+    for i in ids or FICHAS:
+        m = ficha_meta(i)
+        f = m["f"]
+        t = [f"\n## {m['title']}\n", f"- Ficha: {base}{ficha_path(i)}", f"- Anuncio oficial: {m['official']}", f"- Órgano de contratación: {m['buyer']}" + (f" ({f.get('unit')})" if f.get("unit") else ""),
+             f"- Lugar: {m['place']}", f"- Expediente: {f.get('ref')}", f"- Publicada: {m['published']} · Plazo de ofertas: {m['deadline']} {m.get('deadline_time') or ''}".rstrip()
+             + (" (cerrada)" if m["closed"] else "")]
+        if m["value"]:
+            t.append(f"- Importe sin IVA: {_eur(m['value'])}" + (f" en {m['lots']} lotes" if m["lots"] > 1 else ""))
+        t.append("- Etiquetas: " + "; ".join(f"{v}" for v in m["tags"].values() if v))
+        v = m["verdict"]
+        if v:
+            t.append(f"\nValoración de Ullswater: oportunidad {v.get('opportunity')}, dificultad {v.get('difficulty')}. {_plain(v.get('text'))}")
+        if f.get("summary"):
+            t.append("\nResumen:\n" + "\n".join(f"- {_plain(x)}" for x in f["summary"]))
+        if not full:
+            t.append(f"\nFicha completa en texto: {base}/docs/es/{i}/ficha-ullswater-{i}.md")
+        for sec in f.get("sections", []) if full else []:
+            rows = []
+            for it in sec.get("items") or []:
+                rows.append(f"- {_plain(it[0])}: {_plain(it[1])}" + (f" ({_plain(it[2])})" if len(it) > 2 and it[2] else ""))
+            for c in sec.get("criteria") or []:
+                rows.append(f"- {_plain(c.get('name'))}: {c.get('pts', 0):g} puntos, {_plain(c.get('kind'))}. {_plain(c.get('how'))}")
+            for lt in sec.get("lots") or []:
+                rows.append(f"- Lote {lt.get('n')}: {_plain(lt.get('label'))}" + (f", {_eur(lt['fee'])}" if lt.get("fee") else ""))
+            for g in sec.get("groups") or []:
+                rows += [f"- {_plain(g.get('h'))} · {_plain(it[0])}: {_plain(it[1])}" for it in g.get("items") or []]
+            if rows:
+                t.append(f"\n### {sec.get('h')}\n" + "\n".join(rows))
+        parts.append("\n".join(t) + "\n")
+    return "".join(parts)
+
 LEVELS = ["nacional", "autonomico", "diputacion", "comarca", "ayuntamiento", "otros"]
 LV = {  # key: (EN label, ES label, EN slug, ES slug, EN short, ES short)
     "nacional": ("National (State administration)", "Estatales (Administración General del Estado)", "national", "estatales", "State", "Estatales"),
@@ -240,6 +420,14 @@ def load(data_dir):
     return recs, st
 
 
+def hub_link(lang):
+    if not FICHAS:
+        return ""
+    txt = (f"<b>{len(FICHAS)} tenders read in full by Ullswater</b>: factsheet, PDF and free «can you win?» diagnosis (Spanish) →" if lang == "en"
+           else f"<b>{len(FICHAS)} licitaciones analizadas a fondo por Ullswater</b>: ficha, PDF y diagnóstico gratuito «¿puedes ganar?» →")
+    return f'<p class="esp-fh" style="margin:16px 0 0;font-size:16px"><a href="{FICHAS_HUB}">{txt}</a></p>'
+
+
 def spain_band(lang, st, fdate, h="h2", crumbs="", ask=""):
     """Promo block, same layout as «Ayudas para empresas en España» on the www home."""
     if not st or not st.get("total"):
@@ -255,7 +443,7 @@ def spain_band(lang, st, fdate, h="h2", crumbs="", ask=""):
 <ul class="esp-st"><li><a href="{t['home']}#finder"><strong>{fmt(st['total'], lang)}</strong>{t['s_open']}</a></li><li><a href="{lvl_path('nacional', lang)}"><strong>{fmt(lv.get('nacional', 0), lang)}</strong>{t['s_nat']}</a></li>
 <li><a href="{lvl_path('autonomico', lang)}"><strong>{fmt(lv.get('autonomico', 0), lang)}</strong>{t['s_aut']}</a></li><li><a href="{t['home']}#niveles"><strong>{fmt(local, lang)}</strong>{t['s_loc']}</a></li>
 <li class="hl" style="grid-column:1/-1"><a href="{t['home']}?closing=7#finder"><strong>{fmt(st['closingIn7Days'], lang)}</strong>{t['s_soon']}</a></li></ul></div>
-<nav class="esp-rg" aria-label="{t['regions_h']}">{chips}</nav><p class="esp-src">{t['src'].format(d=upd)}</p></div></section>"""
+<nav class="esp-rg" aria-label="{t['regions_h']}">{chips}</nav>{hub_link(lang)}<p class="esp-src">{t['src'].format(d=upd)}</p></div></section>"""
 
 
 def card(x, lang, T, MON, money, cpv_label, help_url):
@@ -439,6 +627,7 @@ def build_fichas(write, page, ctx):
     import diag_build as D
     site = ctx["site_dir"]
     D.publish_assets(site)
+    metas = [ficha_meta(i) for i in FICHAS]
     import tempfile
     tmp = Path(tempfile.mkdtemp())
     for i, d in [(x, FICHAS_DIR / x) for x in FICHAS] + COMPARE:
@@ -465,6 +654,8 @@ def build_fichas(write, page, ctx):
             shutil.copyfile(src, out / name)
             names[x["file"]] = f"/docs/es/{i}/{name}"
         shutil.copyfile(d / "ficha.pdf", out / f"ficha-ullswater-{i}.pdf")
+        if d.parent == FICHAS_DIR:
+            (out / f"ficha-ullswater-{i}.md").write_text(fichas_llms_full(ctx["base"], [i], full=True), encoding="utf-8")
         (site / "data" / "es" / "fichas").mkdir(parents=True, exist_ok=True)
         f2 = dict(f, url=ctx["base"] + ficha_path(i), pdf=ctx["base"] + f"/docs/es/{i}/ficha-ullswater-{i}.pdf",
                   documents=[dict(label=x.get("name"), local=(ctx["base"] + names[x["file"]]) if x.get("file") in names else None, official=x.get("uri"), pages=x.get("pages"))
@@ -498,6 +689,44 @@ def build_fichas(write, page, ctx):
                                   f'href="{D.diag_path(i)}">Hacer el diagnóstico gratuito').replace('href="#diagnostico">', f'href="{D.diag_path(i)}">', 1)
         css = ".fx-ask{background:#fbf8f1;border-bottom:1px solid #efe6d2}.fx-ask .in{padding-top:26px;padding-bottom:22px}.fx-ask h2{margin:0 0 4px;font-size:20px}.fx-ask p{margin:0 0 14px;color:#4b5563}.fx-ask .fx-pdf{margin:14px 0 0}"
         body = f'<main><style>{R.scoped_css()}{css}</style><div class="fx">{inner}</div></main>'
-        ld = {"@context": "https://schema.org", "@type": "Article", "headline": f["title"], "inLanguage": "es", "url": ctx["base"] + ficha_path(i),
-              "dateModified": f.get("reviewed"), "isBasedOn": f["official_url"], "publisher": {"@type": "Organization", "name": "Ullswater Investments"}}
-        write(ficha_path(i), page("es", f'{f["title"]} | Ficha de licitación | Ullswater Investments', f["summary"][0][:300] if f.get("summary") else f["title"], ficha_path(i), body, None, ld))
+        m = ficha_meta(i, f) if d.parent == FICHAS_DIR else None
+        if m and m["closed"]:  # closed tenders stay published as a reference (no 404, no thin page), clearly marked
+            body = body.replace('<section class="fx-ask"', f'<style>{HUB_CSS}</style><div class="fx-closed"><b>Plazo cerrado el {_fd(m["deadline"])}.</b> Esta ficha se mantiene como referencia de cómo licita {escape(m["buyer"])}. '
+                                  f'<a href="{FICHAS_HUB}">Ver licitaciones abiertas analizadas</a> · <a href="/es/espana/">Buscar licitaciones abiertas</a></div><section class="fx-ask"', 1)
+        rel = related(m, metas) if m else ""
+        if rel:
+            head, tail = body.rsplit("</main>", 1)
+            body = f"{head}<style>{HUB_CSS}</style>{rel}</main>{tail}"
+        has_diag = f'href="{D.diag_path(i)}"' in inner
+        if m:
+            ld = ficha_ld(m, ctx["base"], D.diag_path(i) if has_diag else None)
+            desc = _cut(m["lede"], 158)
+            title = f'{m["headline"]} | Ficha de licitación | Ullswater Investments'
+        else:  # comparison copies (other AI models): never indexed
+            ld, desc, title = None, f["summary"][0][:300] if f.get("summary") else f["title"], f'{f["title"]} | Ficha de licitación | Ullswater Investments'
+        write(ficha_path(i), page("es", title, desc, ficha_path(i), body, None, ld, None if m else "noindex,follow"), (f.get("updated") or f.get("reviewed")) if m else None)
+    build_hub(write, page, ctx, metas)
+
+
+def build_hub(write, page, ctx, metas):
+    """/es/espana/fichas/: every tender we have read in full, open ones first (static links so crawlers reach every ficha)."""
+    op = sorted((m for m in metas if not m["closed"]), key=lambda m: m["deadline"] or "")
+    cl = sorted((m for m in metas if m["closed"]), key=lambda m: m["deadline"] or "", reverse=True)
+    lead = (f"{len(metas)} licitaciones públicas de España que hemos leído enteras, todos los pliegos y anexos: qué se contrata, cuánto vale, qué solvencia piden, "
+            "cómo se reparten los puntos, riesgos e incoherencias, citando documento y página. Cada una con PDF y diagnóstico gratuito «¿puedes ganar?».")
+    body = (f'<main><style>{HUB_CSS}</style><section class="hero"><div class="wrap"><div class="crumbs"><a href="/es/">Licitaciones</a> › <a href="/es/espana/">España</a> › Fichas</div>'
+            f'<p class="kicker">Fichas Ullswater</p><h1>Fichas de licitaciones públicas analizadas</h1><p class="lead">{escape(lead)}</p>'
+            '<div class="actions"><a class="btn" href="/es/espana/">Buscar entre todas las licitaciones abiertas</a>'
+            '<a class="btn ghost" href="https://www.ullswaterinvestments.com/es/tender-readiness/">Asesoramiento para licitar</a></div></div></section>'
+            f'<div class="wrap"><section class="sec"><h2>Abiertas ({len(op)})</h2><div class="fh-g">{"".join(hub_card(m) for m in op)}</div></section>'
+            + (f'<section class="sec"><h2>Cerradas, como referencia ({len(cl)})</h2><div class="fh-g">{"".join(hub_card(m) for m in cl)}</div></section>' if cl else "")
+            + '<section class="about"><h2>Cómo hacemos las fichas</h2><p>Descargamos todos los documentos oficiales de cada licitación en la Plataforma de Contratación del Sector Público, '
+              'los leemos página a página con ayuda de inteligencia artificial y revisamos la estructura, las cifras y las fórmulas. Cada dato lleva la cita del documento y la página. '
+              'Es una guía orientativa: manda siempre el pliego oficial. Si quieres presentarte, el equipo de Ullswater Investments te ayuda con la solvencia, la oferta técnica y el precio.</p></section></div></main>')
+    base = ctx["base"]
+    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Fichas de licitaciones públicas analizadas", "url": base + FICHAS_HUB, "inLanguage": "es",
+           "description": lead, "author": ORG, "publisher": ORG,
+           "mainEntity": {"@type": "ItemList", "numberOfItems": len(metas), "itemListElement": [
+               {"@type": "ListItem", "position": n + 1, "url": base + ficha_path(m["id"]), "name": m["headline"]} for n, m in enumerate(op + cl)]}}]
+    newest = max((m["f"].get("updated") or m["reviewed"] or "") for m in metas) if metas else None
+    write(FICHAS_HUB, page("es", f"Fichas de licitaciones públicas analizadas ({len(metas)}) | Ullswater Investments", lead[:155], FICHAS_HUB, body, None, ld), newest)

@@ -31,6 +31,64 @@ DATA = SITE / "data"
 BASE = "https://tenders.ullswaterinvestments.com"
 MAIN = "https://www.ullswaterinvestments.com"
 CALLS = "https://calls.ullswaterinvestments.com"
+ROBOTS = """# tenders.ullswaterinvestments.com: public tender data and our tender factsheets, open to search engines and AI assistants.
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: {base}/sitemap.xml
+Sitemap: {base}/sitemap-fichas.xml
+"""
 CHAT = '<script src="https://ullswater-ai.emilio-mulet-b52.workers.dev/widget.js" defer data-site="tenders"></script>'
 STATIC_CAP = 300  # tenders listed statically on a country page; the finder shows the rest
 MON = {"en": B.MONTHS, "es": ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]}
@@ -187,8 +245,8 @@ def network(lang):
     return "".join(links)
 
 
-def page(lang, title, desc, path, body, alt=None, jsonld=None):
-    """alt = path of the twin page in the other language (hreflang)."""
+def page(lang, title, desc, path, body, alt=None, jsonld=None, robots=None):
+    """alt = path of the twin page in the other language (hreflang). robots: e.g. "noindex,follow" (page left out of the sitemap)."""
     t = T[lang]
     canon = BASE + path
     lds = [{"@context": "https://schema.org", "@type": "WebPage", "name": title.split(" | ")[0], "url": canon, "description": desc,
@@ -215,8 +273,8 @@ def page(lang, title, desc, path, body, alt=None, jsonld=None):
 <nav class="top-links" aria-label="Ullswater Investments sites">{network(lang)}{sw}</nav></div></header>''')
         bottom, shell_css, menu_js = own_footer(lang), "", ""
     return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{escape(title)}</title><meta name="description" content="{escape(desc)}"><link rel="canonical" href="{canon}">{hre}
-<meta property="og:type" content="website"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{canon}"><meta property="og:site_name" content="Ullswater Investments · EU Funding Advisors">
+<title>{escape(title)}</title><meta name="description" content="{escape(desc)}">{f'<meta name="robots" content="{robots}">' if robots else '<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">'}<link rel="canonical" href="{canon}">{hre}
+<meta property="og:type" content="website"><meta property="og:locale" content="{"es_ES" if lang == "es" else "en_GB"}"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{canon}"><meta property="og:site_name" content="Ullswater Investments · EU Funding Advisors">
 <meta property="og:image" content="{B.OG_IMAGE}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23233567'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='%23c9a646'%3EU%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -423,12 +481,16 @@ def main():
     (SITE / "assets").mkdir(parents=True, exist_ok=True)
     (SITE / "assets" / "tenders.js").write_text(JS.replace("__I18N__", i18n_js()).replace("__SUPPORT__", json.dumps(call_pages.SUPPORT_FORM)), encoding="utf-8")
     urls = []
+    lastmod = {}  # path -> date the content last changed (fichas); other pages change every day
 
-    def write(path, html):
+    def write(path, html, modified=None):
         f = SITE / path.lstrip("/") / "index.html" if path.endswith("/") else SITE / path.lstrip("/")
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(html, encoding="utf-8")
-        urls.append(path)
+        if '<meta name="robots" content="noindex' not in html[:3000]:
+            urls.append(path)
+        if modified:
+            lastmod[path] = modified
 
     sp_stats = build_spain.build(write, page, None, dict(
         T=T, MON=MON, money=money, fdate=fdate, cpv_label=cpv_label, CPV=CPV, base=BASE, data_dir=DATA, site_dir=SITE,
@@ -485,17 +547,26 @@ def main():
             (SITE / "404.html").write_text(nf, encoding="utf-8")
 
     today = date.today().isoformat()
-    sm = "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{today}</lastmod></url>" for u in urls)
+    sm = "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{lastmod.get(u, today)}</lastmod></url>" for u in urls)
     (SITE / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>', encoding="utf-8")
-    (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
+    # fichas on their own: Search Console reports them separately, IndexNow sends them first
+    fx = [u for u in urls if u.startswith("/es/espana/licitacion/") or u == build_spain.FICHAS_HUB]
+    smf = "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{lastmod.get(u, today)}</lastmod></url>" for u in fx)
+    (SITE / "sitemap-fichas.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{smf}</urlset>', encoding="utf-8")
+    (SITE / "robots.txt").write_text(ROBOTS.format(base=BASE), encoding="utf-8")
     top = ", ".join(f"{country(cc)} {n:,}" for cc, n in list(stats["countries"].items())[:12])
+    fichas_md = build_spain.fichas_llms(BASE)
     (SITE / "llms.txt").write_text(
         f"# EU Tenders · Ullswater Investments\n\n> Open public tenders in Europe, updated daily ({stats['updated'][:10]}): {stats['eu']:,} tenders of the EU institutions and agencies "
-        f"(EU Funding & Tenders Portal) and {stats['ted']:,} national tenders from TED. Compiled by Ullswater Investments S.L., EU funding advisors in Madrid and Brussels ({MAIN}/).\n\n"
+        f"(EU Funding & Tenders Portal), {stats['ted']:,} national tenders from TED and every open tender in Spain from the Plataforma de Contratación del Sector Público. "
+        f"Compiled by Ullswater Investments S.L., EU funding and public-procurement advisors in Madrid and Brussels ({MAIN}/). "
+        f"For the tenders we have read in full we publish our own factsheet (ficha), a free «can you win it?» diagnosis and an assistant that answers citing document and page.\n\n"
         f"- [Tender Finder]({BASE}/) · [Spanish]({BASE}/es/)\n- [EU-institution tenders]({BASE}/country/eu/) · [JSON]({BASE}/data/eu.json)\n"
         f"- [Public tenders in Spain by level of government (State, regions, diputaciones, comarcas, town councils)]({BASE}/spain/) · [Spanish]({BASE}/es/espana/) · [JSON]({BASE}/data/es/spain.json)\n"
         f"- [Closing in 15 days]({BASE}/closing-soon/)\n- Countries: {top}\n- National tenders as JSON: {BASE}/data/ted/<ISO3>.json (e.g. ESP)\n"
-        f"- Statistics: {BASE}/data/stats.json\n- EU grants (not tenders): {CALLS}/\n", encoding="utf-8")
+        f"- Statistics: {BASE}/data/stats.json\n- EU grants (not tenders): {CALLS}/\n- Bid support for public tenders (Tender Readiness): {MAIN}/tender-readiness/ · [Spanish]({MAIN}/es/tender-readiness/)\n"
+        f"{fichas_md}", encoding="utf-8")
+    (SITE / "llms-full.txt").write_text(build_spain.fichas_llms_full(BASE), encoding="utf-8")
     key = (ROOT / "content" / "indexnow_key.txt").read_text().strip()
     (SITE / f"{key}.txt").write_text(key, encoding="utf-8")  # IndexNow ownership file
     print(f"Built {len(urls)} pages into {SITE}")
