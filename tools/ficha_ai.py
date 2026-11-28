@@ -35,7 +35,7 @@ FICHAS = ROOT / os.environ.get("FICHA_OUT", "tenders/fichas")  # comparisons wit
 MODEL = os.environ.get("FICHA_MODEL", "claude-opus-5-5")
 EFFORT = os.environ.get("FICHA_EFFORT", "high")
 BATCH = os.environ.get("FICHA_BATCH", "") in ("1", "true", "yes")  # Message Batches API: half price, answer within hours
-MAX_CHARS = int(os.environ.get("FICHA_MAX_CHARS", "520000"))  # ~150k tokens of document text per tender
+MAX_CHARS = int(os.environ.get("FICHA_MAX_CHARS", "2400000"))  # ~700k tokens of document text per tender (Claude: 1M context); Emilio 28-11: read long pliegos in full
 PRICES = {  # $ per million tokens: input, output, cache read (cache write = 1.25 x input)
     "claude-opus-5-5": (4.0, 20.0, 0.20), "claude-sonnet-5-5": (2.0, 10.0, 0.10), "claude-haiku-5-5": (0.10, 0.50, 0.01),
 }
