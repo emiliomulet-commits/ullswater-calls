@@ -1,0 +1,402 @@
+{
+ "schema": 1,
+ "id": "21009532",
+ "reviewed": "2026-11-28",
+ "title": "Comunicaciones por satélite y mantenimiento de la flota de SASEMAR",
+ "buyer": "SASEMAR",
+ "buyer_key": "Dirección de la Sociedad de Salvamento y Seguridad Marítima",
+ "province": "Madrid",
+ "cpv": "64220000",
+ "ref": "EM 26-959",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=kR6n%2F7VGP0XjHF5qKI4aaw%3D%3D",
+ "deadline": "2027-01-11",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.3",
+ "opening_days": null,
+ "opening_cite": "PCAP p.12–13",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio completo de comunicaciones y mantenimiento de toda la flota (sin lotes)",
+   "budget": 161000,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.1 · PCAP p.3",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "El pliego no divide el contrato en lotes; un solo contrato.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios igual o superior a 161.000 €. El pliego no aclara si basta un año o hay que cumplirlo en las tres anualidades.",
+   "question": "¿Cuál fue tu volumen anual de negocios en el mejor de los tres últimos años?",
+   "unit": "€",
+   "cite": "PCAP p.2",
+   "proof": "Declaración responsable con el volumen anual de negocios de las tres últimas anualidades"
+  },
+  {
+   "id": "iso9001",
+   "kind": "yesno",
+   "label": "ISO 9001 específica",
+   "rule": "Certificado ISO 9001 específico para esta actividad, de certificadora acreditada y en vigor",
+   "question": "¿Tienes un certificado ISO 9001 en vigor, específico para esta actividad?",
+   "cite": "PCAP p.2",
+   "proof": "Certificado ISO 9001 de certificadora acreditada"
+  },
+  {
+   "id": "similar_services",
+   "kind": "yesno",
+   "label": "Servicios similares de los últimos 3 años",
+   "rule": "Relación de servicios de igual o similar naturaleza de los últimos 3 años, con importe, fecha, destinatario y equipos (nombre, marca y modelo). No hay importe mínimo fijado.",
+   "question": "¿Puedes listar servicios de comunicaciones satelitales o mantenimiento naval de los últimos 3 años, con importe, fecha, cliente y equipos (marca y modelo)?",
+   "cite": "PCAP p.2",
+   "proof": "Relación firmada, contratos o certificados de buena ejecución"
+  },
+  {
+   "id": "psa_inmarsat",
+   "kind": "yesno",
+   "label": "PSA autorizado por Inmarsat",
+   "rule": "Certificado de Proveedor de Servicios Autorizado (PSA) de Inmarsat",
+   "question": "¿Tienes el certificado de Proveedor de Servicios Autorizado (PSA) de Inmarsat?",
+   "cite": "PCAP p.2",
+   "proof": "Certificado PSA de Inmarsat"
+  },
+  {
+   "id": "dgmm",
+   "kind": "yesno",
+   "label": "Inscripción DGMM (categoría M1)",
+   "rule": "Empresa instaladora de reparación y mantenimiento autorizada por la DGMM, al menos en categoría M1",
+   "question": "¿Estás inscrito como empresa instaladora y de mantenimiento autorizada por la Dirección General de la Marina Mercante, al menos en categoría M1?",
+   "cite": "PCAP p.2",
+   "proof": "Número de registro DGMM"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "ENS categoría Alta",
+   "rule": "Certificado ENS en categoría Alta del Centro Criptológico Nacional, concedido antes de la apertura y mantenido todo el contrato. Se admite un equivalente de otro Estado miembro de la UE.",
+   "question": "¿Tienes certificado ENS en categoría Alta, concedido antes de la apertura de ofertas?",
+   "cite": "PCAP p.2",
+   "proof": "Certificado publicado en la web del CCN o equivalente de otro Estado de la UE"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica: índice de coste fijo mensual (O1)",
+   "pts": 60,
+   "formula": "proportional",
+   "how": "Índice O1 = 21×X1 + 4×Y1 + 10×Z1 + 23×A1 + 10×C1 + 20×W1 + 10×F1. Índice más bajo 60 puntos; el resto en proporción (mínimo del índice dividido entre el suyo, por 60)",
+   "cite": "PCAP p.17",
+   "note": "Es un índice ponderado de tarifas, no un precio único. El motor lo trata como criterio proporcional al mínimo."
+  },
+  {
+   "id": "data_incl",
+   "kind": "choice",
+   "name": "Datos incluidos en la línea (O2)",
+   "pts": 6,
+   "question": "¿Qué volumen de datos incluido en la línea ofreces, comparado con el resto?",
+   "options": [
+    {
+     "label": "La mejor oferta del criterio (o ilimitado)",
+     "pts": 6
+    },
+    {
+     "label": "Resto de ofertas, proporcional hasta 4",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.17–18",
+   "note": "El reparto es proporcional y el motor no lo calcula: el resto se trata como 0, es una cota inferior. El pliego es incoherente: 6 puntos para el mejor pero la fórmula da 4 como máximo para los demás."
+  },
+  {
+   "id": "voice_incl",
+   "kind": "choice",
+   "name": "Minutos de voz incluidos (O3)",
+   "pts": 6,
+   "question": "¿Qué minutos de voz incluidos ofreces, comparado con el resto?",
+   "options": [
+    {
+     "label": "La mejor oferta del criterio (o ilimitado)",
+     "pts": 6
+    },
+    {
+     "label": "Resto de ofertas, proporcional hasta 4",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.18",
+   "note": "Mismo caso que los datos. El motor no calcula la parte proporcional."
+  },
+  {
+   "id": "vsat_fixed",
+   "kind": "choice",
+   "name": "Tarifa fija de operación de VSAT (€/día)",
+   "pts": 3,
+   "question": "¿Cuál es tu coste fijo diario de operación de los equipos VSAT?",
+   "options": [
+    {
+     "label": "La oferta más barata",
+     "pts": 3
+    },
+    {
+     "label": "Resto de ofertas, proporcional",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.18",
+   "note": "El motor no calcula la parte proporcional."
+  },
+  {
+   "id": "extra_data",
+   "kind": "choice",
+   "name": "Datos extra por encima de lo incluido (O4)",
+   "pts": 1,
+   "question": "¿Cuál es tu tarifa de datos extra (€/Mb)?",
+   "options": [
+    {
+     "label": "La oferta más barata",
+     "pts": 1
+    },
+    {
+     "label": "Resto de ofertas, proporcional",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.18–19",
+   "note": "El motor no calcula la parte proporcional."
+  },
+  {
+   "id": "extra_min",
+   "kind": "choice",
+   "name": "Minutos extra por encima de lo incluido (O5)",
+   "pts": 1,
+   "question": "¿Cuál es tu tarifa de minutos extra (€/min)?",
+   "options": [
+    {
+     "label": "La oferta más barata",
+     "pts": 1
+    },
+    {
+     "label": "Resto de ofertas, proporcional",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.19",
+   "note": "El motor no calcula la parte proporcional."
+  },
+  {
+   "id": "swap",
+   "kind": "choice",
+   "name": "Desinstalación e instalación al cambiar de unidad",
+   "pts": 3,
+   "question": "¿Cuánto cobras por desinstalar e instalar un equipo al cambiar de unidad, a partir del sexto cambio?",
+   "options": [
+    {
+     "label": "La valoración más baja",
+     "pts": 3
+    },
+    {
+     "label": "Resto de ofertas, proporcional",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.19",
+   "note": "El motor no calcula la parte proporcional."
+  },
+  {
+   "id": "assistance",
+   "kind": "choice",
+   "name": "Tarifa de asistencia (mano de obra y desplazamiento)",
+   "pts": 10,
+   "question": "¿Cuál es tu tarifa de asistencia por hora normal, extra y festivo, y de desplazamiento?",
+   "options": [
+    {
+     "label": "El menor coste de tarifa (del Excel)",
+     "pts": 10
+    },
+    {
+     "label": "Resto de ofertas, proporcional",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.19",
+   "note": "Depende del Excel adjunto, que no está en los documentos. Hay que rellenar las 6 casillas."
+  },
+  {
+   "id": "equipment",
+   "kind": "choice",
+   "name": "Suministro medio de equipos de sustitución",
+   "pts": 10,
+   "question": "¿Cuál es el valor medio de los equipos de la tabla de sustitución?",
+   "options": [
+    {
+     "label": "El menor valor medio",
+     "pts": 10
+    },
+    {
+     "label": "Resto de ofertas, proporcional",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.19–20",
+   "note": "Solo puntúa si la tabla está completa. Depende del Excel adjunto."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.13",
+  "note": "El pliego remite al apartado 15 del cuadro, que no fija umbral. Sin umbral no calculamos la baja anormal."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de dedicación. Se trata de un servicio de tarifas y asistencias."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.3 · PCAP p.13",
+  "note": "Garantía provisional: no se exige. La garantía complementaria no se menciona expresamente."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 10 % del pedido o de la asistencia por retraso o informe tardío",
+   "cite": "PCAP p.4–5",
+   "weight": 2
+  },
+  {
+   "id": "titularity",
+   "label": "Costes de cambio de titularidad y migración de Inmarsat C a cargo del adjudicatario",
+   "cite": "PPT p.1",
+   "weight": 2
+  },
+  {
+   "id": "response_times",
+   "label": "Acuse en 24 horas y asistencia en 5 días, sin penalidad fijada",
+   "cite": "PPT p.3",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Pago a 30 días desde la factura, tramitada por FACe",
+   "cite": "PCAP p.3–4",
+   "weight": 1
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía de un año sin coste en repuestos y trabajos",
+   "cite": "PCAP p.4",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admiten medios de otras entidades (art. 75 LCSP) con responsabilidad solidaria de todas ellas",
+  "ute": true,
+  "subcontracting": null,
+  "cite": "PCAP p.2 · PCAP p.8 · PCAP p.14"
+ },
+ "specific_checks": [
+  {
+   "text": "Tienes el PSA de Inmarsat, la inscripción DGMM y el ENS en categoría Alta antes de presentar la oferta",
+   "cite": "PCAP p.2"
+  },
+  {
+   "text": "No puedes presentar más de una oferta ni estar en dos UTE",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "Si no formalizas tras ser requerido, te penalizan con el 3 % del presupuesto sin IVA (4.830 €)",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "No inicies ningún trabajo sin la aceptación previa del Servicio de Flota",
+   "cite": "PPT p.3"
+  },
+  {
+   "text": "Las empresas extranjeras deben tener sucursal en España inscrita en el Registro Mercantil",
+   "cite": "PCAP p.9–10"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -20,
+   "task": "Reúne los certificados de PSA Inmarsat, inscripción DGMM, ENS Alta e ISO 9001 (sobre 1)",
+   "cite": "PCAP p.2",
+   "help": "Lista de habilitaciones (próximamente)"
+  },
+  {
+   "when": -18,
+   "task": "Solicita la visita técnica a las unidades a plataforma@sasemar.es, si la necesitas para cotizar",
+   "cite": "PPT p.6",
+   "help": "Modelo de solicitud (próximamente)"
+  },
+  {
+   "when": -15,
+   "task": "Prepara la relación de servicios de los últimos 3 años con importe, fecha, destinatario y equipos (marca y modelo) (sobre 1)",
+   "cite": "PCAP p.2",
+   "help": "Plantilla (próximamente)"
+  },
+  {
+   "when": -12,
+   "task": "Pide por la Plataforma el Excel de valoración que falta en el expediente (sobre 3)",
+   "cite": "PCAP p.19–20",
+   "help": ""
+  },
+  {
+   "when": -5,
+   "task": "Rellena la oferta en la plantilla del Anexo I con IVA desglosado y los criterios automáticos (sobre 3)",
+   "cite": "PCAP p.11–12 · PCAP p.16",
+   "help": "Rebaja recomendada (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El cuadro dice que los trabajos están exentos de IVA, pero el pliego pide que la oferta desglose el IVA",
+   "cite": "PCAP p.1 · PCAP p.11"
+  },
+  {
+   "text": "El pliego general prevé 3 sobres y un sobre de juicio de valor, pero el Anexo II no tiene criterios de juicio de valor. El número de sobres depende del anuncio",
+   "cite": "PCAP p.8 · PCAP p.11 · PCAP p.17"
+  },
+  {
+   "text": "El umbral de baja anormal no se define: el pliego remite a un apartado del cuadro que no lo fija",
+   "cite": "PCAP p.13 · PCAP p.4–5"
+  },
+  {
+   "text": "Los criterios de datos y voz valen 6 puntos, pero las fórmulas dan como máximo 4 a los demás",
+   "cite": "PCAP p.17–18"
+  },
+  {
+   "text": "Los criterios de asistencia y suministro de equipos remiten a un Excel que no está en los documentos",
+   "cite": "PCAP p.19–20 · PPT p.1"
+  },
+  {
+   "text": "No queda claro si la solvencia de 161.000 € debe cumplirse en un solo año o en las tres anualidades",
+   "cite": "PCAP p.2"
+  },
+  {
+   "text": "La fecha límite de preguntas no aparece en los pliegos. La fecha de cierre (11 de enero de 2027, 14:00) viene del anuncio de licitación",
+   "cite": "PCAP p.3 · PCAP p.8"
+  }
+ ]
+}

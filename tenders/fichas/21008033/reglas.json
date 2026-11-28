@@ -1,0 +1,275 @@
+{
+ "schema": 1,
+ "id": "21008033",
+ "reviewed": "2026-11-28",
+ "title": "Renting de 318 ordenadores y portátiles para la Agencia Tributaria de Sevilla",
+ "buyer": "Agencia Tributaria de Sevilla (ATSE)",
+ "buyer_key": "Consejo Rector de la Agencia Tributaria de Sevilla",
+ "province": "Sevilla",
+ "cpv": "30213300 (y 30213000)",
+ "ref": "2026/ASU/000982",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=W2Y4jvMxt%2Bx6nTs9LZ9RhQ%3D%3D",
+ "deadline": "2026-12-20",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-08",
+ "questions_cite": "PCAP p.8",
+ "opening_days": 20,
+ "opening_cite": "ANX2 p.17",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Arrendamiento de todo el parque (mini-PC, portátiles y monitores), no dividido",
+   "budget": 402048.0,
+   "months": 48
+  }
+ ],
+ "lots_cite": "ANX2 p.1–2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se adjudica un único contrato. Cada empresa presenta una sola oferta.",
+ "lots_rule_cite": "ANX2 p.1 · PCAP p.8",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 113076,
+   "label": "Solvencia económica",
+   "rule": "Volumen de negocios del mejor año de los tres últimos de al menos 113.076 €",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año de los tres últimos ejercicios?",
+   "unit": "€",
+   "cite": "ANX2 p.8",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 101768.4,
+   "label": "Solvencia técnica",
+   "rule": "Suministros de igual naturaleza (CPV 302) en los últimos 3 años, incluido 2026, por al menos 101.768,40 €",
+   "question": "¿Cuánto has suministrado de equipos informáticos a clientes públicos o privados en los últimos 3 años?",
+   "unit": "€",
+   "cite": "ANX2 p.8–9",
+   "proof": "Relación de suministros con importe, fecha y destinatario; certificados si se piden"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificado ENS de nivel medio",
+   "rule": "Certificación de conformidad con el Esquema Nacional de Seguridad, nivel medio, con alcance que cubra lo que suministras",
+   "question": "¿Tu empresa tiene el certificado ENS de nivel medio vigente, con alcance que cubra estos productos?",
+   "cite": "ANX2 p.9–10 · PPT p.12",
+   "proof": "Certificado ENS vigente"
+  },
+  {
+   "id": "technical_docs",
+   "kind": "yesno",
+   "label": "Fichas técnicas de los modelos",
+   "rule": "Fichas o catálogos de cada modelo ofertado que demuestren todas las características mínimas del PPT",
+   "question": "¿Tienes las fichas técnicas de los modelos que ofrecerías y cumplen todas las características mínimas del pliego?",
+   "cite": "ANX2 p.7–9 · PPT p.3",
+   "proof": "Fichas técnicas o catálogos"
+  },
+  {
+   "id": "iso",
+   "kind": "yesno",
+   "label": "ISO 9001 e ISO 14001",
+   "rule": "Mantener ISO 9001 e ISO 14001 durante todo el contrato (el pliego no aclara si se exige al licitador o al fabricante)",
+   "question": "¿Tu empresa o el fabricante de los equipos tiene ISO 9001 e ISO 14001 vigentes?",
+   "cite": "PPT p.11",
+   "proof": "Certificados ISO vigentes"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (cuota de arrendamiento 48 meses)",
+   "pts": 80,
+   "formula": "mean_k",
+   "k_pct": 15,
+   "single_k_pct": 20,
+   "budget": 402048,
+   "how": "0 puntos si igualas el presupuesto de 402.048 €. Máximo si tu oferta es un 15 % inferior a la media (o la más baja, si alguna baja más de ese límite). Reparto lineal.",
+   "cite": "ANX2 p.13–14"
+  },
+  {
+   "id": "option",
+   "kind": "price",
+   "name": "Precio de la opción de compra",
+   "pts": 10,
+   "formula": "mean_k",
+   "k_pct": 15,
+   "single_k_pct": 20,
+   "budget": 50256,
+   "how": "0 puntos si igualas 50.256 €. Máximo si tu precio de compra es un 15 % inferior a la media (o la más baja). Reparto lineal.",
+   "cite": "ANX2 p.14–15"
+  },
+  {
+   "id": "epeat",
+   "kind": "choice",
+   "name": "Registro EPEAT de los modelos ofertados",
+   "pts": 10,
+   "question": "¿Qué nivel EPEAT tienen los modelos concretos que ofertas?",
+   "options": [
+    {
+     "label": "Oro (Gold)",
+     "pts": 10
+    },
+    {
+     "label": "Plata (Silver)",
+     "pts": 5
+    },
+    {
+     "label": "Bronce (Bronze), mínimo exigido",
+     "pts": 0
+    }
+   ],
+   "cite": "ANX2 p.16–17"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 15,
+  "single_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "ANX2 p.11–12",
+  "note": "Interpretamos «15 puntos porcentuales» sobre la media de las ofertas aceptadas. Conviene confirmarlo con la ATSE. El pliego no aclara si el umbral se aplica también a la opción de compra."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 480,
+  "note": "Estimación nuestra, no del pliego: unas 1,5 horas por equipo para instalar, copiar datos y etiquetar (318 equipos), más maqueta y portátiles. Se reparte entre al menos 5 técnicos durante el mes de instalación."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "ANX2 p.4 · PCAP p.21"
+ },
+ "risk_flags": [
+  {
+   "id": "plurianual",
+   "label": "Contrato plurianual 2027–2031: sin crédito cada año, se resuelve sin indemnización",
+   "cite": "ANX2 p.3 · PCAP p.4",
+   "weight": 2
+  },
+  {
+   "id": "plazo_instalacion",
+   "label": "Instalación de 318 equipos en un mes desde el 15/03/2027, con mínimo 5 técnicos",
+   "cite": "PPT p.6–8",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por incidencias (50–100 €) y por equipos no sustituidos (100 € al día)",
+   "cite": "ANX2 p.17 · PPT p.10",
+   "weight": 2
+  },
+  {
+   "id": "ens_loss",
+   "label": "Pérdida del ENS de nivel medio: penalidad del 2 % del precio anual",
+   "cite": "ANX2 p.18",
+   "weight": 3
+  },
+  {
+   "id": "retirada",
+   "label": "Retirada de equipos y borrado seguro a coste del adjudicatario",
+   "cite": "PPT p.11–12",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con medios de otra empresa, con compromiso escrito; si es solvencia económica, responde solidariamente. No se puede completar la solvencia de dos licitadores.",
+  "ute": true,
+  "subcontracting": "Parcial: el servicio técnico de mantenimiento no puede subcontratarse",
+  "cite": "PCAP p.5 · PCAP p.12 · ANX2 p.9 · ANX2 p.18"
+ },
+ "specific_checks": [
+  {
+   "text": "Certificado ENS de nivel medio vigente y con alcance que cubra los productos que vas a suministrar (también subcontratistas)",
+   "cite": "ANX2 p.9–10 · PPT p.12–13"
+  },
+  {
+   "text": "Servicio técnico propio de la empresa, ubicado en la provincia de Sevilla",
+   "cite": "PPT p.9"
+  },
+  {
+   "text": "Cada modelo ofertado cumple todas las características mínimas del PPT (con la versión corregida por la diligencia)",
+   "cite": "PPT p.2–6 · ANX4 p.1"
+  },
+  {
+   "text": "Muestra de cada equipo y certificados antes de adjudicar",
+   "cite": "PPT p.3"
+  },
+  {
+   "text": "Registro EPEAT del modelo concreto ofertado, vigente al cierre del plazo",
+   "cite": "ANX2 p.16–17"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Reúne el certificado ENS de nivel medio y las ISO 9001 e ISO 14001",
+   "cite": "ANX2 p.9–10 · PPT p.11–12",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -8,
+   "task": "Revisa y firma el DEUC y el Anexo IV con las declaraciones (sobre 1)",
+   "cite": "ANX2 p.6 · ANX p.1",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -6,
+   "task": "Prepara la relación de suministros de los últimos 3 años y las fichas técnicas de cada modelo (sobre 1)",
+   "cite": "ANX2 p.7–9",
+   "help": "Calculadora de solvencia técnica (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Rellena el Anexo III A (precio de 48 meses) y el Anexo III B (opción de compra) con los precios unitarios (sobre 2)",
+   "cite": "ANX3 p.1 · ANX2 p.13–16",
+   "help": "Rebaja recomendada por modelo"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Anualidad 2031: el Anexo I da 40.539,84 € con IVA, y el PPT da 101.349,60 € con IVA porque incluye la opción de compra",
+   "cite": "ANX2 p.3 · PPT p.15"
+  },
+  {
+   "text": "Entrega: el Anexo I pide la instalación completa el 15/03/2027; el PPT da un mes desde esa fecha y 10 días hábiles para los portátiles",
+   "cite": "ANX2 p.4 · PPT p.6–8"
+  },
+  {
+   "text": "Tramitación: el Anexo I dice «anticipada», y el PCAP dice ordinaria o urgente según el Anexo",
+   "cite": "ANX2 p.1 · PCAP p.7"
+  },
+  {
+   "text": "El PPT contiene errores (disco «SSB», puertos USB 3.0), corregidos por diligencia firmada el 26/11/2026. Confirmar la versión y si amplía plazos",
+   "cite": "PPT p.3 · ANX4 p.1"
+  },
+  {
+   "text": "Número de sobres: el PCAP describe tres sobres y el Anexo I fija dos",
+   "cite": "PCAP p.11–13 · ANX2 p.5–6"
+  },
+  {
+   "text": "Tope de la opción de compra: PPT (medio año de renta por equipo) y Anexo I (50.256 € en total)",
+   "cite": "PPT p.11 · ANX2 p.14"
+  },
+  {
+   "text": "ISO 9001 e ISO 14001: el PPT las exige al adjudicatario, pero describe la fabricación",
+   "cite": "PPT p.11"
+  },
+  {
+   "text": "La fecha de cierre (20/12/2026 23:59) no aparece en los pliegos; viene del anuncio de licitación",
+   "cite": "ANX2 p.5 · PCAP p.9"
+  }
+ ]
+}
