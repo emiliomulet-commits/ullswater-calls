@@ -114,4 +114,7 @@ jobs:
       - name: Notify IndexNow of new pages
         if: github.ref == 'refs/heads/main' && github.event_name != 'push'
         continue-on-error: true
-        run: python scripts/indexnow.py site-tenders/sitemap.xml tenders.ullswaterinvestments.com
+        # new fichas first (own sitemap), then any other new page; the list of URLs already sent lives in the actions cache
+        run: |
+          python scripts/indexnow.py site-tenders/sitemap-fichas.xml tenders.ullswaterinvestments.com .cache/tenders/indexnow_seen.txt
+          python scripts/indexnow.py site-tenders/sitemap.xml tenders.ullswaterinvestments.com .cache/tenders/indexnow_seen.txt

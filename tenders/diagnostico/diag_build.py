@@ -2,6 +2,7 @@
 Called from build_spain.build_fichas. The page is static: the questions, the calculator (engine.js) and the report (ui.js)
 run in the visitor's browser; only the name, company, email and a summary go to the Worker when they ask for the full report."""
 import json
+from datetime import date
 import shutil
 from pathlib import Path
 
@@ -90,10 +91,11 @@ def build(write, page, ctx, fichas_dir, i, ficha, ficha_url):
             + f'</div></div><script>window.UDIAG_CFG={cfg_js};</script><script src="/assets/diagnostico.js" defer></script></main>')
     ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": "Diagnóstico gratuito de licitación", "inLanguage": "es",
           "url": ctx["base"] + diag_path(i), "applicationCategory": "BusinessApplication", "isBasedOn": rules["official_url"],
-          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Ullswater Investments"}}
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "@id": "https://www.ullswaterinvestments.com/#org", "name": "Ullswater Investments"}}
     write(diag_path(i), page("es", f'Diagnóstico gratuito: {rules["title"]} | Ullswater Investments',
                              f'¿Puedes ganar «{rules["title"]}»? Requisitos, puntuación, rebaja recomendada y hoja de ruta, gratis y en 5 minutos.',
-                             diag_path(i), body, None, ld))
+                             diag_path(i), body, None, ld,
+                             "noindex,follow" if (rules.get("deadline") or "9999") < date.today().isoformat() else None))
     return True
 
 
