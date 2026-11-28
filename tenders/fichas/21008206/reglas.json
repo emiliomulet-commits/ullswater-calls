@@ -1,0 +1,376 @@
+{
+ "schema": 1,
+ "id": "21008206",
+ "reviewed": "2026-11-28",
+ "title": "Desarrollo y mantenimiento de la plataforma de venta de entradas online de los Centros de Lanzarote",
+ "buyer": "Centros de Arte, Cultura y Turismo de Lanzarote",
+ "buyer_key": "Entidad Pública Empresarial Local Centros de Arte, Cultura y Turismo de Lanzarote",
+ "province": "Las Palmas",
+ "cpv": "72212110",
+ "ref": "2490/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=8AUIIlmCP5PLIx6q1oPaMg%3D%3D",
+ "deadline": "2026-12-29",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "PCAP p.19",
+ "opening_days": null,
+ "opening_cite": "PCAP p.25–27",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 60,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Contrato único: Fase 1 desarrollo (290.000 €) y Fase 2 mantenimiento inicial (40.716 €)",
+   "budget": 330716,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.3 · PCAP p.54",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: el contrato es único.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.535,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos 176.933,06 € (el precio medio de una anualidad)",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos ejercicios?",
+   "unit": "€",
+   "cite": "PCAP p.55",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "insurance",
+   "kind": "number_min",
+   "min": 176933.06,
+   "label": "Seguro de riesgos profesionales",
+   "rule": "Seguro de indemnización por riesgos profesionales de al menos 176.933,06 €",
+   "question": "¿Qué importe cubre tu seguro de responsabilidad o de riesgos profesionales?",
+   "unit": "€",
+   "cite": "PCAP p.55",
+   "proof": "Póliza y último recibo"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.535,
+   "label": "Solvencia técnica: importe",
+   "rule": "Al menos 3 proyectos de e-commerce o integración de sistemas en los últimos 3 años, por un importe conjunto de al menos 176.933,06 €",
+   "question": "¿Cuánto has facturado en los últimos 3 años en proyectos de venta online o integración de sistemas (ERP, CRM, pasarelas de pago)?",
+   "unit": "€",
+   "cite": "PCAP p.56",
+   "proof": "Relación de proyectos con importe, fecha y cliente, y certificados de buena ejecución"
+  },
+  {
+   "id": "projects",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Solvencia técnica: número de proyectos",
+   "rule": "Al menos 3 proyectos de referencia en los últimos 3 años, que sumen venta online con inventario en tiempo real, integración con ERP, CRM o pasarela de pago y volumen relevante de usuarios",
+   "question": "¿Cuántos proyectos de e-commerce o integración de sistemas has hecho en los últimos 3 años?",
+   "unit": "",
+   "cite": "PCAP p.56",
+   "proof": "Ficha de cada proyecto con cliente, tecnologías, volumen, sistemas integrados, URL verificable y metodología de pruebas"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Un jefe de proyecto con más de 5 años en metodologías ágiles y un responsable técnico con más de 5 años en Symfony y APIs RESTful, personas distintas",
+   "question": "¿Tienes un jefe de proyecto con más de 5 años en metodologías ágiles y, otra persona, un responsable técnico con más de 5 años en Symfony y APIs RESTful?",
+   "cite": "PCAP p.57 · PCAP p.60",
+   "proof": "Certificado de la empresa donde adquirieron la experiencia más informe de vida laboral"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "judg_arch",
+   "kind": "judgement",
+   "name": "Propuesta técnica y arquitectura",
+   "pts": 30,
+   "how": "Arquitectura API-first (7), integraciones (7), tecnologías (6), CI/CD y despliegue (5) y calidad y pruebas (5). Se aplica una escala de 100, 75, 50, 25 o 0 %",
+   "cite": "PCAP p.72–73 · PCAP p.75"
+  },
+  {
+   "id": "judg_plan",
+   "kind": "judgement",
+   "name": "Metodología y planificación",
+   "pts": 15,
+   "how": "Plan de proyecto (5), realismo de plazos de los hitos (4), metodología ágil (1), coordinación (1) y riesgos (4)",
+   "cite": "PCAP p.73–74"
+  },
+  {
+   "id": "judg_exp",
+   "kind": "judgement",
+   "name": "Metodología y experiencia en proyectos similares",
+   "pts": 15,
+   "how": "Desempeño en proyectos análogos (5), problema técnico resuelto (5) y proyecto de integración o migración Drupal 10–Symfony en los últimos 5 años (5)",
+   "cite": "PCAP p.74–75"
+  },
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 30,
+   "formula": "linear_min",
+   "single_k_pct": 25,
+   "how": "0 puntos si ofreces el presupuesto máximo y 30 puntos la oferta más barata admitida; reparto lineal entre ambos. El precio es Fase 1 más 702 horas por tu precio/hora de Fase 2",
+   "cite": "PCAP p.66"
+  },
+  {
+   "id": "google",
+   "kind": "choice",
+   "name": "Certificación Google Partner",
+   "pts": 4,
+   "question": "¿Tu empresa es Google Partner (o Premier) en vigor a la fecha de cierre?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 4
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.67"
+  },
+  {
+   "id": "iso",
+   "kind": "choice",
+   "name": "ISO/IEC 27001 o equivalente",
+   "pts": 2,
+   "question": "¿Tienes certificado ISO 27001 emitido por entidad acreditada?",
+   "options": [
+    {
+     "label": "Sí, con alcance en desarrollo, implantación, integración o mantenimiento de software",
+     "pts": 2
+    },
+    {
+     "label": "Sí, de ámbito general",
+     "pts": 1
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.67–68"
+  },
+  {
+   "id": "cmp",
+   "kind": "choice",
+   "name": "Partner de plataforma de cookies (CMP)",
+   "pts": 1,
+   "question": "¿Eres partner oficial de una plataforma de gestión de cookies (OneTrust, Usercentrics, Didomi, Cookiebot...)?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 1
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.68"
+  },
+  {
+   "id": "ecom",
+   "kind": "choice",
+   "name": "Partner de plataforma de comercio electrónico",
+   "pts": 1,
+   "question": "¿Eres partner oficial de una plataforma de e-commerce (Shopify, Adobe Commerce, PrestaShop, WooCommerce, BigCommerce...)?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 1
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.68"
+  },
+  {
+   "id": "sla5h",
+   "kind": "choice",
+   "name": "Resolución de incidencias críticas en 5 horas",
+   "pts": 2,
+   "question": "¿Te comprometes a resolver las incidencias críticas en 5 horas como máximo (el pliego exige 6 horas)?",
+   "options": [
+    {
+     "label": "Sí, 5 horas",
+     "pts": 2
+    },
+    {
+     "label": "No, me quedo en las 6 horas",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.68–69"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.69–70",
+  "note": "Con 4 o más ofertas, anormal si está más de 10 puntos porcentuales por debajo de la media (con ajuste de ofertas muy altas). Con 3 ofertas también 10 puntos, y desproporcionada por encima de 25. Con 2 ofertas, más de 20 puntos por debajo de la otra. Con 1 sola, más de 25 puntos por debajo del presupuesto."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 5702,
+  "note": "Fase 1: 5.000 horas estimadas por la entidad. Fase 2 inicial: 702 horas de bolsa (222 + 480)"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.4 · PCAP p.31–32"
+ },
+ "risk_flags": [
+  {
+   "id": "hito1",
+   "label": "Si no se supera el Hito 1 en 28 semanas, la entidad puede rescindir el contrato",
+   "cite": "PCAP p.81 · PPT p.8",
+   "weight": 4
+  },
+  {
+   "id": "price_closed",
+   "label": "Fase 1 a precio cerrado, máximo 290.000 €, sin revisión de precios y con dependencias del ERP y el CRM de terceros",
+   "cite": "PPT p.73",
+   "weight": 3
+  },
+  {
+   "id": "sla",
+   "label": "SLA exigente: incidencias críticas con respuesta en 1 hora y resolución en 6 horas, de 8:00 a 22:00 todos los días",
+   "cite": "PPT p.49",
+   "weight": 3
+  },
+  {
+   "id": "bag",
+   "label": "Fase 2: bolsa de horas sin consumo mínimo garantizado, y horas de transición descontadas de la bolsa",
+   "cite": "PPT p.73 · PPT p.75–76",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Plazo de pago poco claro: 30 días naturales según el PCAP y hasta 60 días según el PPT",
+   "cite": "PCAP p.36 · PPT p.74",
+   "weight": 1
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía de 12 meses sin coste para cada hito validado",
+   "cite": "PPT p.53",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a medios de otras empresas (art. 75) con compromiso por escrito. Una empresa no puede completar la solvencia de dos licitadores",
+  "ute": true,
+  "subcontracting": true,
+  "subcontracting_note": "Permitida salvo dirección técnica y arquitectura, integraciones con ERP, CRM y pasarela de pago, y datos personales",
+  "cite": "PCAP p.21 · PCAP p.29 · PCAP p.61 · PPT p.60"
+ },
+ "specific_checks": [
+  {
+   "text": "La memoria técnica no pasa de 100 páginas A4 con fuente de 11 puntos como mínimo",
+   "cite": "PCAP p.71"
+  },
+  {
+   "text": "No metas en el Sobre 2 (memoria) nada que sea del Sobre 3 (precio y certificados): es causa de exclusión",
+   "cite": "PCAP p.24 · PCAP p.27"
+  },
+  {
+   "text": "El precio/hora de la Fase 2 no supera 58 €/h y el importe de la Fase 1 no supera 290.000 €, sin IGIC",
+   "cite": "PCAP p.63 · PPT p.73"
+  },
+  {
+   "text": "El importe global de la Fase 2 coincide exactamente con 702 horas × tu precio/hora; si no, te excluyen",
+   "cite": "PCAP p.63"
+  },
+  {
+   "text": "En caso de discrepancia entre cifras y letras, prevalecen las letras. No se admiten tachaduras ni enmiendas",
+   "cite": "PCAP p.63"
+  },
+  {
+   "text": "Los certificados puntuables están en vigor a la fecha de cierre y los emite una entidad acreditada (ENAC o equivalente)",
+   "cite": "PCAP p.67–68"
+  },
+  {
+   "text": "El equipo comprometido es el que de verdad ejecutará el contrato y no son la misma persona; cambiarlo puede llevar a la resolución",
+   "cite": "PCAP p.60"
+  },
+  {
+   "text": "No presentes oferta sola y a la vez en UTE, ni en dos UTE",
+   "cite": "PCAP p.19"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -14,
+   "task": "Pregunta por la Plataforma las dudas sobre el modelo de oferta de la Fase 1 y la garantía provisional",
+   "cite": "PCAP p.19",
+   "help": "Consultas recomendadas"
+  },
+  {
+   "when": -10,
+   "task": "Reúne las referencias de los 3 proyectos, las cuentas anuales, la póliza y los certificados del equipo (vida laboral incluida)",
+   "cite": "PCAP p.55–57",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -7,
+   "task": "Prepara y firma el DEUC (indicando si eres pyme) y el Anexo I, con el compromiso de adscripción de medios (Sobre 1)",
+   "cite": "PCAP p.21 · PCAP p.49–52",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Termina la memoria técnica de 100 páginas como máximo, siguiendo el orden del Anexo XI (Sobre 2)",
+   "cite": "PCAP p.71–75",
+   "help": "Estructura recomendada de la memoria"
+  },
+  {
+   "when": -2,
+   "task": "Rellena el Anexo VIII con el precio de la Fase 1, el precio/hora, el total y los certificados puntuables (Sobre 3)",
+   "cite": "PCAP p.62–64",
+   "help": "Rebaja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El Anexo VIII pone «NO APLICA» en el precio unitario de la Fase 1 y el PPT pide un precio total cerrado de la Fase 1. Conviene preguntar cómo se rellena",
+   "cite": "PCAP p.63 · PPT p.78"
+  },
+  {
+   "text": "El cuadro resumen no marca con claridad si hay garantía provisional ni revisión de precios",
+   "cite": "PCAP p.4–5"
+  },
+  {
+   "text": "La prórroga figura como «2 años aplicables anualmente» en el PCAP y como 1+1 años en el PPT",
+   "cite": "PCAP p.4 · PPT p.7"
+  },
+  {
+   "text": "El plazo de pago es de 30 días naturales según el PCAP y de hasta 60 días (30 + 30) según el PPT",
+   "cite": "PCAP p.36 · PPT p.74"
+  },
+  {
+   "text": "Las preguntas se admiten hasta la fecha del anuncio o 3 días hábiles antes del cierre; el pliego no da fecha exacta",
+   "cite": "PCAP p.19"
+  }
+ ]
+}

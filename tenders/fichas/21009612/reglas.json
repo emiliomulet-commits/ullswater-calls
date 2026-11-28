@@ -1,0 +1,440 @@
+{
+ "schema": 1,
+ "id": "21009612",
+ "reviewed": "2026-11-28",
+ "title": "Suministro e integración de ciudad inteligente (TIPS) en Coria del Río, 5 lotes",
+ "buyer": "Ayuntamiento de Coria del Río",
+ "buyer_key": "Alcaldía del Ayuntamiento de Coria del Río",
+ "province": "Sevilla",
+ "cpv": "48000000",
+ "ref": "PCA 463/2026 MOAD 2026/TAB_01/000258",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=emg7X5g3yjydkQsA7ROvsg%3D%3D",
+ "deadline": "2026-12-28",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-16",
+ "questions_cite": "PCAP p.54",
+ "opening_days": null,
+ "opening_cite": "PCAP p.24",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 20,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Lote A: Movilidad y seguridad vial",
+   "budget": 248036.77,
+   "months": 3
+  },
+  {
+   "n": 2,
+   "label": "Lote B: Seguridad electrónica y control de accesos",
+   "budget": 121551.44,
+   "months": 3
+  },
+  {
+   "n": 3,
+   "label": "Lote C: Redes, comunicaciones e información ciudadana",
+   "budget": 68471.13,
+   "months": 3
+  },
+  {
+   "n": 4,
+   "label": "Lote D: Alumbrado solar, riego y eficiencia de recursos",
+   "budget": 140902.09,
+   "months": 3
+  },
+  {
+   "n": 5,
+   "label": "Lote E: Plataforma Municipal de Gestión Urbana",
+   "budget": 96038.57,
+   "months": 3
+  }
+ ],
+ "lots_cite": "PCAP p.50 · PPT p.43",
+ "max_lots_award": 5,
+ "max_lots_per_team": 5,
+ "lots_rule": "Sin límite: se puede ofertar y ganar los 5 lotes. No hay oferta integradora.",
+ "lots_rule_cite": "PCAP p.51",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos 1,5 veces el importe del lote",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.59 · PCAP p.74 · PCAP p.89 · PCAP p.104 · PCAP p.119",
+   "proof": "Declaración responsable o cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Trabajos de igual o similar naturaleza (mismos 3 primeros dígitos del CPV) en el mejor de los 3 últimos años por al menos el 70 % del lote",
+   "question": "¿Cuánto facturaste en tu mejor año de los 3 últimos en trabajos similares (instalación, redes, seguridad electrónica, software o equipamiento urbano)?",
+   "unit": "€",
+   "cite": "PCAP p.60 · PCAP p.75 · PCAP p.90 · PCAP p.105 · PCAP p.120",
+   "proof": "Relación de trabajos con certificados del cliente"
+  },
+  {
+   "id": "project_lead",
+   "kind": "yesno",
+   "label": "Técnico comprometido",
+   "rule": "Compromiso de adscripción: jefe/a de proyecto con 3 años de experiencia (lotes A y D) o técnico con formación en ciberseguridad o ENS (lotes B, C y E)",
+   "question": "¿Tienes un técnico que puedas comprometer: jefe de proyecto con 3 años de experiencia (A y D) o con formación en ciberseguridad o ENS (B, C y E)?",
+   "cite": "PCAP p.61 · PCAP p.76 · PCAP p.91 · PCAP p.106 · PCAP p.121",
+   "proof": "Títulos, certificados de formación y compromiso firmado"
+  },
+  {
+   "id": "habilitation",
+   "kind": "yesno",
+   "label": "Habilitación empresarial",
+   "rule": "Instaladora de baja tensión (A, B, C y D). B además: Registro Nacional de Empresas de Seguridad. C: CNMC si explota la red. E: ENS o compromiso de adecuación",
+   "question": "¿Cumples las habilitaciones del lote o lotes que te interesan (instaladora de baja tensión, empresa de seguridad inscrita, CNMC o ENS según el lote)?",
+   "cite": "PCAP p.61 · PCAP p.76 · PCAP p.91 · PCAP p.106 · PCAP p.121",
+   "proof": "Certificados de inscripción en el registro correspondiente"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Póliza de 350.000 € (A), 200.000 € (B), 120.000 € (C), 200.000 € (D) o 150.000 € (E), antes de la adjudicación. El PPT pide más (600.000 € y 300.000 €)",
+   "question": "¿Tienes o puedes contratar un seguro de responsabilidad civil por el importe del lote (entre 120.000 € y 350.000 €)?",
+   "cite": "PCAP p.61 · PCAP p.77 · PCAP p.91 · PCAP p.107 · PCAP p.122",
+   "proof": "Póliza y recibo vigentes"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 45,
+   "formula": "linear_min",
+   "how": "45 × (1 − (tu precio − precio más bajo no anormal) / precio más bajo no anormal). La oferta más baja gana los 45 puntos",
+   "cite": "PCAP p.63"
+  },
+  {
+   "id": "judgement",
+   "kind": "judgement",
+   "name": "Memoria técnica",
+   "pts": 20,
+   "min_pts": 10,
+   "how": "Memoria de 20 páginas. Se necesitan al menos 10 puntos de 20 para seguir en la licitación",
+   "cite": "PCAP p.62–63"
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Ampliación de la garantía",
+   "pts": 8,
+   "question": "¿Cuántos años completos de garantía extra puedes ofrecer sobre los 3 exigidos?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "1 año",
+     "pts": 2
+    },
+    {
+     "label": "2 años",
+     "pts": 4
+    },
+    {
+     "label": "3 años",
+     "pts": 6
+    },
+    {
+     "label": "4 años",
+     "pts": 8
+    }
+   ],
+   "cite": "PCAP p.64"
+  },
+  {
+   "id": "response",
+   "kind": "choice",
+   "name": "Tiempos de respuesta a la mitad",
+   "pts": 5,
+   "question": "¿Puedes reducir a la mitad los tiempos máximos de respuesta y resolución de incidencias?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Solo en incidencias críticas",
+     "pts": 2.5
+    },
+    {
+     "label": "Solo en incidencias graves",
+     "pts": 2.5
+    },
+    {
+     "label": "En críticas y graves",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.64"
+  },
+  {
+   "id": "term",
+   "kind": "choice",
+   "name": "Reducción del plazo de ejecución",
+   "pts": 4,
+   "question": "¿Cuántas semanas puedes recortar sobre el máximo de 3 meses?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "1 semana",
+     "pts": 2
+    },
+    {
+     "label": "2 semanas",
+     "pts": 4
+    }
+   ],
+   "cite": "PCAP p.64"
+  },
+  {
+   "id": "lot_improvement",
+   "kind": "choice",
+   "name": "Mejora específica del lote (autonomía, respaldo o disponibilidad)",
+   "pts": 3,
+   "question": "¿Hasta dónde puedes ampliar la mejora propia del lote (días de autonomía, horas de respaldo o disponibilidad sobre el 97 %)?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "Una unidad (1 punto)",
+     "pts": 1
+    },
+    {
+     "label": "Dos unidades (2 puntos)",
+     "pts": 2
+    },
+    {
+     "label": "Tres unidades, el máximo",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.64 · PCAP p.79 · PCAP p.94 · PCAP p.109 · PCAP p.124"
+  },
+  {
+   "id": "hours",
+   "kind": "choice",
+   "name": "Horas extra de asistencia y formación",
+   "pts": 3,
+   "question": "¿Cuántas horas extra de asistencia técnica y formación puedes dar sobre las 8 mínimas?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "10 horas",
+     "pts": 1
+    },
+    {
+     "label": "20 horas",
+     "pts": 2
+    },
+    {
+     "label": "30 horas",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.64"
+  },
+  {
+   "id": "extra_units",
+   "kind": "choice",
+   "name": "Unidades adicionales gratuitas",
+   "pts": 12,
+   "question": "¿Qué parte de las unidades adicionales gratuitas del lote puedes ofertar (hasta 12 puntos según el lote)?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "Una parte pequeña",
+     "pts": 4
+    },
+    {
+     "label": "Una parte importante",
+     "pts": 8
+    },
+    {
+     "label": "Todas las ofertables",
+     "pts": 12
+    }
+   ],
+   "cite": "PCAP p.64–65 · PCAP p.80 · PCAP p.95 · PCAP p.110 · PCAP p.125",
+   "note": "Varía por lote: A (paso nº 12 y pantallas), B (puntos de captación e identificación de usuarios), C (puntos wifi y certificado de accesibilidad), D (puntos de energía y segunda estación) y E (NGSI-LD, 2 sistemas y despliegue municipal). Todas suman 12 puntos."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.65",
+  "note": "Se calcula sobre la media aritmética de las ofertas. Con una sola oferta, anormal si es menos del 75 % del presupuesto. Justificación en 7 días hábiles."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 250,
+  "note": "Estimación nuestra por lote: replanteo, proyecto de instalación, preparación de la memoria y de los 3 sobres, y reuniones de arranque. El pliego no la fija"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 1,
+  "cite": "PCAP p.61"
+ },
+ "risk_flags": [
+  {
+   "id": "short_term",
+   "label": "Plazo de solo 3 meses para suministrar, instalar, integrar y formar",
+   "cite": "PPT p.45",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por retraso, integración, disponibilidad y compromisos ofertados",
+   "cite": "PCAP p.68–69",
+   "weight": 3
+  },
+  {
+   "id": "integration",
+   "label": "La integración con la plataforma es obligación esencial y condición de recepción",
+   "cite": "PPT p.11 · PPT p.18",
+   "weight": 2
+  },
+  {
+   "id": "no_recurring",
+   "label": "Licencias indefinidas y conectividad pagada 3 años sin cuota recurrente",
+   "cite": "PPT p.12 · PPT p.38",
+   "weight": 2
+  },
+  {
+   "id": "suspensive",
+   "label": "Adjudicación sujeta a crédito en el presupuesto de 2027",
+   "cite": "PCAP p.58",
+   "weight": 2
+  },
+  {
+   "id": "feder",
+   "label": "Obligaciones FEDER: facturación por acción, visibilidad y conservación documental",
+   "cite": "PPT p.48–49",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite apoyarse en medios de otras empresas; en experiencia solo si esa empresa ejecuta la instalación",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.10 · PCAP p.20 · PCAP p.67"
+ },
+ "specific_checks": [
+  {
+   "text": "El sobre 3 (precio y mejoras) no debe incluirse en el sobre 1 ni en el 2: es causa de exclusión",
+   "cite": "PCAP p.23"
+  },
+  {
+   "text": "En el Anexo II hay que rellenar cada mejora con valor o Sí/No; lo que queda en blanco cuenta como no ofertado",
+   "cite": "PCAP p.132"
+  },
+  {
+   "text": "Se excluye automáticamente la oferta que supere el presupuesto del lote",
+   "cite": "PCAP p.132"
+  },
+  {
+   "text": "El equipo no puede incluir reconocimiento facial ni biometría; hay que entregarlo desactivado",
+   "cite": "PPT p.24"
+  },
+  {
+   "text": "La plataforma debe ofrecerse con licencias indefinidas, sin suscripción ni coste recurrente",
+   "cite": "PPT p.38"
+  },
+  {
+   "text": "Los equipos no pueden proceder de fabricantes excluidos por seguridad nacional o europea",
+   "cite": "PPT p.13"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -14,
+   "task": "Revisa los pliegos y envía tus preguntas por la Plataforma (límite 16 de diciembre)",
+   "cite": "PCAP p.54",
+   "help": "Preguntas sobre seguros, garantía definitiva y valor del Lote E"
+  },
+  {
+   "when": -10,
+   "task": "Pide a fabricantes los plazos de entrega y los compromisos escritos para la reducción de plazo",
+   "cite": "PPT p.45",
+   "help": "Compromiso del fabricante"
+  },
+  {
+   "when": -8,
+   "task": "Prepara y firma el DEUC y el Anexo V (sobre 1), con el compromiso de adscripción y de UTE si la hay",
+   "cite": "PCAP p.18–22",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -6,
+   "task": "Redacta la memoria técnica de 20 páginas por lote (sobre 2)",
+   "cite": "PCAP p.62–63",
+   "help": "Guion de memoria según los criterios del lote"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el Anexo II de cada lote con el precio y todas las mejoras (sobre 3)",
+   "cite": "PCAP p.131–140",
+   "help": "Rebaja recomendada por lote"
+  },
+  {
+   "when": -1,
+   "task": "Sube las ofertas a la Plataforma y comprueba el recibo electrónico",
+   "cite": "PCAP p.16–17",
+   "help": "Evita subirlo en el último momento"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El Anexo I del Lote E da un valor estimado de 96.068,57 €, y el resto del pliego usa 96.038,57 €",
+   "cite": "PCAP p.117 · PCAP p.50"
+  },
+  {
+   "text": "Los seguros de responsabilidad civil del PCAP (120.000 € a 350.000 €) no coinciden con los del PPT (600.000 € y 300.000 €)",
+   "cite": "PCAP p.61 · PPT p.15"
+  },
+  {
+   "text": "La garantía definitiva se pide en 7 días hábiles en una cláusula y en 10 días hábiles en otra",
+   "cite": "PCAP p.13 · PCAP p.25"
+  },
+  {
+   "text": "El PPT dice que el PCAP fijará una fecha de inicio no anterior al 1 de enero de 2027, pero el PCAP cuenta los 3 meses desde la formalización",
+   "cite": "PPT p.45 · PCAP p.58"
+  },
+  {
+   "text": "El modelo DNSH del pliego se refiere a un servicio de consultoría distinto, y los anexos DACI y DNSH están numerados distinto en la cláusula",
+   "cite": "PCAP p.30 · PCAP p.153–155"
+  }
+ ]
+}

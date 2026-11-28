@@ -1,0 +1,221 @@
+{
+ "schema": 1,
+ "id": "21009714",
+ "reviewed": "2026-11-28",
+ "title": "Sistema de inteligencia artificial generativa para la Universidad de Granada",
+ "buyer": "Universidad de Granada",
+ "buyer_key": "Rectorado de la Universidad de Granada",
+ "province": "Granada",
+ "cpv": "30211100",
+ "ref": "El pliego no lo indica",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Lkw%2BhGjukMjECtSnloz%2BZQ%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "23:59",
+ "questions_until": "2026-11-27",
+ "questions_cite": "PCAP p.15",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.20",
+ "platform": "Plataforma PLYCA de la Universidad de Granada",
+ "envelopes": 3,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Sistema completo de IA generativa: 8 nodos GPU, almacenamiento, red, software y 3 años de soporte",
+   "budget": 5000000,
+   "months": 36
+  }
+ ],
+ "lots_cite": "ANUNCIO · PPT p.3–4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: es un único contrato.",
+ "lots_rule_cite": "PPT p.3",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica (orientativa)",
+   "rule": "Por defecto del PCAP: volumen anual de negocios del mejor de los 3 últimos años de al menos 1,5 veces el valor anual medio. La cifra real está en el Cuadro Resumen, no disponible. Aquí se usa 1,5 veces el presupuesto como valor prudente.",
+   "question": "¿Cuál fue tu facturación en tu mejor año entre 2023 y 2025?",
+   "unit": "€",
+   "cite": "PCAP p.9–10",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica (orientativa)",
+   "rule": "Por defecto del PCAP: suministros similares en los últimos 3 años por al menos el 70 % de la anualidad media. Aquí se usa el 70 % del presupuesto como valor prudente.",
+   "question": "¿Cuánto has facturado en los últimos 3 años en suministros o proyectos de informática de alto rendimiento, IA o centros de datos?",
+   "unit": "€",
+   "cite": "PCAP p.11–12",
+   "proof": "Certificados de buena ejecución de los clientes"
+  },
+  {
+   "id": "vendor_cert",
+   "kind": "yesno",
+   "label": "Respaldo del fabricante de las GPU",
+   "rule": "El almacenamiento debe estar certificado por el fabricante de las GPU y la red y los servidores deben formar una arquitectura de referencia validada por él",
+   "question": "¿Puedes ofrecer una arquitectura (servidores, red y almacenamiento) certificada por el fabricante de las GPU?",
+   "cite": "PPT p.6 · PPT p.8",
+   "proof": "Certificados del fabricante y datasheets oficiales"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo técnico de integración",
+   "rule": "CV de los responsables técnicos de instalación e integración y relación de proyectos similares",
+   "question": "¿Tienes técnicos con experiencia acreditada en instalar clústeres de GPU y redes InfiniBand?",
+   "cite": "PPT p.20 · PPT p.22",
+   "proof": "CV y relación de proyectos con importe, fecha y cliente"
+  },
+  {
+   "id": "power",
+   "kind": "yesno",
+   "label": "Límites de potencia",
+   "rule": "El sistema completo debe consumir un máximo de 200 kW y 35 kW por rack con refrigeración por aire",
+   "question": "¿Tu solución cumple 200 kW en total y 35 kW por rack, con aire forzado?",
+   "cite": "PPT p.10 · PPT p.14",
+   "proof": "Balance de potencia y declaración en la oferta"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (reparto provisional)",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "Los puntos exactos no se conocen: el Cuadro Resumen no estaba entre los documentos leídos. El PPT confirma que puntúan con fórmula el número de nodos, la capacidad de ambos almacenamientos y las horas de formación. Se usa el precio con 100 puntos como supuesto provisional.",
+   "cite": "PPT p.20 · PCAP p.12"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.23",
+  "note": "Los parámetros están en el apartado 12 del Cuadro Resumen, no disponible. Los valores son ilustrativos y hay que confirmarlos."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 160,
+  "note": "Estimación nuestra para preparar sobres A, B y C con memoria técnica, benchmarks y CV. No sale del pliego."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.24–25",
+  "note": "Posible garantía complementaria de hasta otro 5 % si lo fija el Cuadro Resumen."
+ },
+ "risk_flags": [
+  {
+   "id": "sat",
+   "label": "Pruebas de aceptación (SAT): 72 horas continuas a máxima carga y 90 % del rendimiento MLPerf ofertado por nodo. Si fallan, se repite el ciclo sin coste",
+   "cite": "PPT p.16–17",
+   "weight": 4
+  },
+  {
+   "id": "power",
+   "label": "Límite de 200 kW y 35 kW por rack con refrigeración por aire",
+   "cite": "PPT p.10 · PPT p.14",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por defecto: 2 %, 5 % o 10 % del presupuesto, y 0,60 € por cada 1.000 € y día de demora",
+   "cite": "PCAP p.39",
+   "weight": 3
+  },
+  {
+   "id": "payment",
+   "label": "Pago a 30 días de la conformidad, con factura obligatoria por FACe. Se paga contra recepción",
+   "cite": "PCAP p.31–32",
+   "weight": 2
+  },
+  {
+   "id": "air_gap",
+   "label": "Entorno aislado (air-gap) con repositorios locales y actualizaciones sin conexión",
+   "cite": "PPT p.9",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite apoyarse en la solvencia de otras entidades (art. 75 LCSP) con compromiso por escrito",
+  "ute": true,
+  "subcontracting": "Hasta el 60 % del importe si el Cuadro Resumen no fija otro límite",
+  "cite": "PCAP p.8–9 · PCAP p.35"
+ },
+ "specific_checks": [
+  {
+   "text": "La memoria técnica no puede revelar el número de nodos, la capacidad de los almacenamientos ni las horas de formación (van solo en el sobre de la oferta económica)",
+   "cite": "PPT p.20 · PPT p.22"
+  },
+  {
+   "text": "Si ofreces algo distinto de NVIDIA B300, debes demostrar equivalencia con datasheets, certificados del fabricante y benchmarks (MLPerf, SPECaccel)",
+   "cite": "PPT p.5"
+  },
+  {
+   "text": "No se admiten ofertas con importe superior al presupuesto de licitación",
+   "cite": "PCAP p.19"
+  },
+  {
+   "text": "Incluir documentos del sobre C en el sobre B es causa de exclusión",
+   "cite": "PCAP p.18"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -9,
+   "task": "Descarga el Cuadro Resumen y confirma puntos, solvencia y baja anormal. Pide las certificaciones al fabricante de las GPU",
+   "cite": "PCAP p.52",
+   "help": "Preguntas de aclaración"
+  },
+  {
+   "when": -6,
+   "task": "Prepara el sobre A: DEUC, DACI y compromiso de UTE si hay",
+   "cite": "PCAP p.17–18",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Redacta la memoria técnica del sobre B con datasheets, diagrama sin cantidades, CV y modelo MLPerf",
+   "cite": "PPT p.20 · PPT p.22",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -2,
+   "task": "Rellena la oferta económica del sobre C (Anexo VI) con precios unitarios, nodos, capacidades y horas de formación",
+   "cite": "PCAP p.19",
+   "help": "Rebaja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El Cuadro Resumen y los anexos del PCAP no estaban entre los documentos leídos: faltan los puntos de adjudicación, la solvencia concreta, el plazo de entrega y la baja anormal. Los valores de criterios, solvencia y baja anormal de esta hoja son provisionales",
+   "cite": "PCAP p.52"
+  },
+  {
+   "text": "El anuncio da un valor estimado de 6.050.000 €, igual al presupuesto con IVA, aunque el PCAP dice que se calcula sin IVA",
+   "cite": "ANUNCIO · PCAP p.5"
+  },
+  {
+   "text": "El plazo de presentación (23 días desde la firma del pliego técnico) es inferior al mínimo de 35 días (30 por vía electrónica) que indica el PCAP, salvo urgencia o anuncio previo que constarían en el Cuadro Resumen",
+   "cite": "PPT p.1 · PCAP p.14–15"
+  },
+  {
+   "text": "El plazo de preguntas calculado (27 de noviembre) ya ha pasado. Aun así conviene preguntar por la plataforma",
+   "cite": "PCAP p.15"
+  }
+ ]
+}

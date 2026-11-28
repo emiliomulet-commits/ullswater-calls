@@ -1,0 +1,415 @@
+{
+ "schema": 1,
+ "id": "21009806",
+ "reviewed": "2026-11-28",
+ "title": "Servicio integral de telecomunicaciones del Gobierno de Cantabria",
+ "buyer": "Gobierno de Cantabria (Consejería de Presidencia, Justicia, Seguridad y Simplificación Administrativa)",
+ "buyer_key": "Consejería de Presidencia, Justicia, Seguridad y Simplificación Administrativa de la Comunidad Autónoma de Cantabria",
+ "province": "Cantabria",
+ "cpv": "64200000",
+ "ref": "2.4.1011/26",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=WqMXItr316LzAq95uGTrDQ%3D%3D",
+ "deadline": "2026-12-23",
+ "deadline_time": "13:00",
+ "questions_until": "2026-12-11",
+ "questions_cite": "PCAP p.40",
+ "opening_days": null,
+ "opening_cite": "PCAP p.49",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 40,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio integral de telecomunicaciones (lote único)",
+   "budget": 20577260.5,
+   "buildings": null,
+   "months": 60
+  }
+ ],
+ "lots_cite": "PCAP p.2–5",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no hay límites de lotes.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.36,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos 7.407.813,78 € (1,5 veces el valor anual medio estimado)",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos?",
+   "unit": "€",
+   "cite": "PCAP p.9",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.168,
+   "label": "Solvencia técnica",
+   "rule": "En el año de mayor ejecución de los últimos 3, servicios de telecomunicaciones (CPV 642) por al menos 3.456.979,76 €",
+   "question": "¿Cuánto facturaste en servicios de telecomunicaciones en tu mejor año de los 3 últimos?",
+   "unit": "€",
+   "cite": "PCAP p.9",
+   "proof": "Certificados de buena ejecución de clientes públicos o privados"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Esquema Nacional de Seguridad",
+   "rule": "Declaración o certificación ENS de categoría ALTA en los sistemas que sostienen el servicio y declaración responsable (Anexo V)",
+   "question": "¿Tu empresa tiene declaración o certificación ENS de categoría alta para los sistemas del servicio?",
+   "cite": "PCAP p.10 · PPT p.94 · PPT p.102",
+   "proof": "Certificado ENS y política de seguridad aprobada"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo exclusivo",
+   "rule": "Coordinador general (15 años), gestor técnico (más de 10 años), 2 coordinadores técnicos (10 años, ITIL 4) y un técnico (3 años, ITIL 4), con dedicación exclusiva",
+   "question": "¿Puedes adscribir los 5 perfiles exigidos con sus certificaciones y años de experiencia?",
+   "cite": "PPT p.130–138",
+   "proof": "Currículos con títulos, certificados y certificados de experiencia"
+  },
+  {
+   "id": "cpstic",
+   "kind": "yesno",
+   "label": "Productos de seguridad certificados",
+   "rule": "Firewall y plataforma de logs incluidos en el catálogo CCN-STIC (CPSTIC) al presentar la oferta",
+   "question": "¿Tu solución de firewall y de logs está en el catálogo CCN-STIC?",
+   "cite": "PPT p.23",
+   "proof": "Referencia del catálogo CPSTIC"
+  }
+ ],
+ "classification": {
+  "group": "V",
+  "subgroup": "4",
+  "category": "5",
+  "substitutes_solvency": true,
+  "cite": "PCAP p.8"
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 40,
+   "formula": "proportional",
+   "how": "Puntos = 40 × (oferta más baja ÷ tu oferta). La más barata saca 40",
+   "cite": "PCAP p.15–16"
+  },
+  {
+   "id": "judgement",
+   "kind": "judgement",
+   "name": "Oferta técnica (juicio de valor)",
+   "pts": 40,
+   "how": "Soporte estándar 3, mantenimiento hardware 1, soporte avanzado 1, red de datos 9, voz fija 4, móviles 10, colegios 5 y seguridad 7. Hace falta un mínimo de 20 puntos para seguir",
+   "cite": "PCAP p.12–15"
+  },
+  {
+   "id": "bw",
+   "kind": "choice",
+   "name": "Ancho de banda de las sedes",
+   "pts": 3,
+   "question": "¿Qué ampliación de ancho de banda ofreces?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "Subir las sedes a la columna Mejora línea principal",
+     "pts": 1
+    },
+    {
+     "label": "Duplicar el ancho de banda de los CPD con la red MPLS",
+     "pts": 2
+    },
+    {
+     "label": "Las dos cosas",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.16"
+  },
+  {
+   "id": "inet",
+   "kind": "choice",
+   "name": "Duplicar Internet GOBCAN",
+   "pts": 2,
+   "question": "¿Duplicas el acceso a Internet en los dos CPD?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.16"
+  },
+  {
+   "id": "dwdm",
+   "kind": "choice",
+   "name": "Ampliar el enlace DWDM entre CPD",
+   "pts": 2,
+   "question": "¿Despliegas 4 enlaces 32G FC, 1 de 100G y 1 de 1G por circuito?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.16"
+  },
+  {
+   "id": "backup",
+   "kind": "choice",
+   "name": "Más sedes con línea de backup",
+   "pts": 1,
+   "question": "¿Instalas backup en las sedes de la columna Mejora backup?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 1
+    }
+   ],
+   "cite": "PCAP p.16–17"
+  },
+  {
+   "id": "gov",
+   "kind": "choice",
+   "name": "Móviles de perfil 1 ante cambio de gobierno",
+   "pts": 2,
+   "question": "¿Renuevas automáticamente los terminales de perfil 1 ante un cambio de gobierno?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.16–17"
+  },
+  {
+   "id": "baseline",
+   "kind": "choice",
+   "name": "Ampliar la línea base",
+   "pts": 4,
+   "question": "¿Qué ampliación global de líneas ofreces sin coste?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "2 %",
+     "pts": 1
+    },
+    {
+     "label": "4 %",
+     "pts": 2
+    },
+    {
+     "label": "6 %",
+     "pts": 3
+    },
+    {
+     "label": "8 % o más",
+     "pts": 4
+    }
+   ],
+   "cite": "PCAP p.17"
+  },
+  {
+   "id": "tariffs",
+   "kind": "choice",
+   "name": "Reducir tarifas de modificación",
+   "pts": 4,
+   "question": "¿Qué reducción de las tarifas de modificación ofreces?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "12,5 %",
+     "pts": 1
+    },
+    {
+     "label": "25 %",
+     "pts": 2
+    },
+    {
+     "label": "37,5 %",
+     "pts": 3
+    },
+    {
+     "label": "50 % o más",
+     "pts": 4
+    }
+   ],
+   "cite": "PCAP p.17"
+  },
+  {
+   "id": "coord",
+   "kind": "choice",
+   "name": "Coordinador técnico para Educación",
+   "pts": 2,
+   "question": "¿Incorporas un coordinador técnico exclusivo para EDUCAN?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.17"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.17",
+  "note": "El pliego solo remite al art. 149 LCSP y al art. 85 del Reglamento (RD 1098/2001) y no da cifras. Los 10 puntos son un supuesto orientativo nuestro: conviene confirmarlo con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 400,
+  "note": "Estimación nuestra para preparar la oferta: sobre B de hasta 30.000 palabras, DEUC, Anexos III a V y economía."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.8"
+ },
+ "risk_flags": [
+  {
+   "id": "penalties_ans",
+   "label": "Penalidades por niveles de servicio de hasta el 20 % de la factura mensual",
+   "cite": "PCAP p.35",
+   "weight": 3
+  },
+  {
+   "id": "no_revision",
+   "label": "Sin revisión de precios en 5 años y mejoras de capacidad sin coste",
+   "cite": "PCAP p.7 · PCAP p.38",
+   "weight": 3
+  },
+  {
+   "id": "critical_tasks",
+   "label": "Red, móviles, gestión y perfiles no se pueden subcontratar",
+   "cite": "PCAP p.20",
+   "weight": 2
+  },
+  {
+   "id": "daily_penalty",
+   "label": "Penalidad del 0,5 % del precio por día en condiciones especiales de ejecución",
+   "cite": "PCAP p.34",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a la solvencia de otras empresas, con su DEUC",
+  "ute": true,
+  "subcontracting": "Solo tareas no críticas, declaradas en el Anexo IV",
+  "cite": "PCAP p.10 · PCAP p.20 · PCAP p.42–43"
+ },
+ "specific_checks": [
+  {
+   "text": "Firewall y logs deben estar en el catálogo CCN-STIC en el momento de presentar la oferta",
+   "cite": "PPT p.23"
+  },
+  {
+   "text": "Los sistemas del servicio necesitan declaración o certificación ENS de categoría alta",
+   "cite": "PPT p.94 · PPT p.102"
+  },
+  {
+   "text": "No se pueden subcontratar red, móviles, gestión del contrato ni los perfiles adscritos",
+   "cite": "PCAP p.20"
+  },
+  {
+   "text": "Documentación de un sobre en otro provoca exclusión",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "Declarar dónde estarán los servidores y desde dónde se presta el servicio",
+   "cite": "PCAP p.39"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Envía por la Plataforma tus preguntas al órgano, incluida la del Anexo III del PPT",
+   "cite": "PCAP p.40",
+   "help": "Preguntas sugeridas"
+  },
+  {
+   "when": -10,
+   "task": "Reúne las cuentas anuales y los certificados de servicios similares, o la clasificación V-4-5",
+   "cite": "PCAP p.9",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -8,
+   "task": "Prepara el sobre A: DEUC, Anexo III, Anexo IV y Anexo V del ENS",
+   "cite": "PCAP p.10",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -6,
+   "task": "Escribe la oferta técnica del sobre B (máximo 30.000 palabras, PDF firmado y Word)",
+   "cite": "PCAP p.17",
+   "help": "Estructura por criterios"
+  },
+  {
+   "when": -2,
+   "task": "Rellena el sobre C: Anexo I.A (precio con IVA aparte), Anexo I.B (mejoras) y declaración de confidencialidad",
+   "cite": "PCAP p.10–11",
+   "help": "Rebaja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La penalidad ANS tipo B entre 40 y 60 % es del 2 % en el PCAP y del 4 % en el Anexo I del PPT",
+   "cite": "PCAP p.35 · PPT p.128"
+  },
+  {
+   "text": "Los plazos de los incidentes de seguridad difieren entre el apartado 7.1 del PPT y su Anexo I",
+   "cite": "PPT p.93 · PPT p.122"
+  },
+  {
+   "text": "El pliego dice que el sobre C se abre en acto público y que no habrá acto público",
+   "cite": "PCAP p.49"
+  },
+  {
+   "text": "El Anexo III del PPT (sedes, velocidades y mejoras) no figura entre los documentos revisados",
+   "cite": "PCAP p.16"
+  }
+ ]
+}
