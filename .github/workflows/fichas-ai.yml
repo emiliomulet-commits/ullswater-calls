@@ -11,12 +11,13 @@ on:
       min_value: { description: "Only tenders from this amount in euros (empty = small varied test)", required: false, default: "" }
       workers: { description: "Tenders processed at the same time", required: false, default: "3" }
       out: { description: "Output folder (tenders/fichas publishes; anything else is a comparison)", required: false, default: "tenders/fichas" }
+      ti: { description: "Add the «Servicios TI, IA y digitales» section (yes | no)", required: false, default: "no" }
 
 permissions:
   contents: write
 
 concurrency:
-  group: fichas-ai-${{ github.ref }}
+  group: fichas-ai-${{ github.ref }}-${{ github.event.inputs.model }}
   cancel-in-progress: false
 
 jobs:
@@ -55,6 +56,7 @@ jobs:
           FICHA_MIN_VALUE: ${{ github.event.inputs.min_value }}
           FICHA_WORKERS: ${{ github.event.inputs.workers || '3' }}
           FICHA_OUT: ${{ github.event.inputs.out || 'tenders/fichas' }}
+          FICHA_TI: ${{ github.event.inputs.ti || 'no' }}
         run: python tools/ficha_ai.py
       - name: Delete the temporary Worker
         if: always() && startsWith(github.event.inputs.model, '@cf/')

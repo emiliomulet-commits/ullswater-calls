@@ -39,8 +39,36 @@ MAX_CHARS = int(os.environ.get("FICHA_MAX_CHARS", "2400000"))  # ~700k tokens of
 PRICES = {  # $ per million tokens: input, output, cache read (cache write = 1.25 x input)
     "claude-opus-5-5": (4.0, 20.0, 0.20), "claude-sonnet-5-5": (2.0, 10.0, 0.10), "claude-haiku-5-5": (0.10, 0.50, 0.01),
 }
+LONG = {"claude-haiku-5-5": (100_000, 5.0)}  # Haiku 5.5: prompts over 100k tokens cost 5x ($0.50 / $2.50 per M)
 EUR_PER_USD = float(os.environ.get("EUR_PER_USD", "0.92"))
 CODE = {"Legal": "PCAP", "Technical": "PPT", "General": "ANU"}
+TI = os.environ.get("FICHA_TI", "") in ("1", "true", "yes")  # add the «Servicios TI, IA y digitales» section (V-Valley partners)
+TI_CATS = {"cloud": "Nube, Azure y centro de datos", "hw": "Servidores, almacenamiento y puestos", "net": "Redes, wifi y comunicaciones",
+           "sec": "Ciberseguridad", "data": "Datos, analítica e IA", "sw": "Software y licencias", "dev": "Desarrollo y servicios digitales",
+           "ops": "Soporte, mantenimiento y outsourcing TI", "cctv": "Videovigilancia y seguridad IP"}
+# vendors seen at the V-Valley Tech Summit 2025 (press release), plus xFusion / StorONE from esprinet.com: examples, not an official catalogue
+VV_BRANDS = ("Microsoft, HPE, HPE Aruba, Dell, Lenovo, xFusion, Huawei, Juniper, Alcatel, Allied Telesis, EnGenius, Synology, Hitachi, Quantum, Scality, "
+             "StorONE, Syneto, ExaGrid, Object First, Veeam, Cohesity, Arctera, Acronis, Check Point, WatchGuard, Kaspersky, Trellix, CyberArk, A10, "
+             "Cloudflare, Ivanti, Red Hat, Canonical, Elastic, OpenText, Adobe, Foxit, Zebra, APC, Eaton, Wasabi, Flexxible")
+TI_PROMPT = f"""
+
+SECCIÓN EXTRA «ti» (Servicios TI, IA y digitales), OBLIGATORIA en esta tanda
+Esta ficha la leerán integradores y distribuidores informáticos (partners de un mayorista de tecnología). Añade a la ficha la clave «ti»:
+"ti": {{
+ "score": nota de interés TI de 0 a 100 (100 = todo el contrato es tecnología; 50 = una parte clara del contrato es TI; 10 = TI anecdótica; 0 = nada),
+ "cats": lista de claves de categoría TI presentes, solo de: {json.dumps(TI_CATS, ensure_ascii=False)},
+ "why": una frase que explica la nota,
+ "share": qué parte del contrato es TI, en palabras y con % o importe si se puede (ej. «Todo el contrato», «Lote 3 de 5 (≈18 %)»),
+ "buys": lista de [etiqueta, texto, cita] con la tecnología concreta que se compra o se presta: equipos y cantidades, software y licencias, consumo de nube (Azure, AWS, M365…), máquinas virtuales, redes, wifi, comunicaciones, datos, IA, ciberseguridad, servicios digitales, con requisitos técnicos mínimos (capacidades, prestaciones, niveles de servicio),
+ "amounts": lista de {{"label", "eur" (número sin IVA o null), "estimate" (true si es estimación tuya, false si sale del pliego), "text" (explicación corta, con horquilla si es estimación), "cite" (cita, vacía si es estimación)}}: importe de cada bloque TI. Si el pliego no desglosa, estima un reparto razonable y márcalo estimate=true,
+ "brands_named": marcas, productos o tecnologías que el pliego nombra (literal, con «o equivalente» si lo dice); lista vacía si no nombra ninguna,
+ "brands_fit": fabricantes que podrían cumplir lo pedido, sin recomendar uno en exclusiva. Prioriza, si encajan, los de este ecosistema: {VV_BRANDS}; puedes añadir otros si el pliego lo exige (ej. una tecnología concreta),
+ "reqs": lista de [etiqueta, texto, cita] con lo que filtra a un partner TI: solvencia y experiencia TI, certificaciones (ENS, ISO 27001, ISO 20000, partner de fabricante…), perfiles técnicos exigidos, si se permite subcontratar, UTE, plazos de entrega, garantías y SLA,
+ "win": cómo se gana la parte TI (qué criterios puntúan la tecnología y dónde está la ventaja), 1–3 frases,
+ "partners": oportunidad para el ecosistema de partners y para un mayorista (qué tipo de partner encaja, qué puede aportar el mayorista: precio especial de fabricante, preventa, financiación, socio para UTE), 1–3 frases
+}}
+Si la licitación no tiene contenido TI real, pon score bajo, explica por qué y deja listas cortas; no inventes tecnología que no está en los documentos.
+"""
 
 
 # ---------- 1. which tenders ----------
@@ -260,7 +288,7 @@ lots[].budget sin IVA y que cuadre con la ficha, deadline igual que en la ficha.
 
 === EJEMPLO: reglas.json de la licitación 20957771 ===
 {ex_r}
-"""
+""" + (TI_PROMPT if TI else "")
 
 
 def price(usage):
@@ -270,6 +298,8 @@ def price(usage):
         return round(((usage.get("input_tokens", 0) - c) * pin + c * pc + usage.get("output_tokens", 0) * pout) / 1e6, 4)
     if MODEL.startswith("@cf/"):  # Workers AI: free daily allowance, then ~0.27 $/M input and 0.85 $/M output (llama-4-scout)
         return round((usage.get("input_tokens", 0) * 0.27 + usage.get("output_tokens", 0) * 0.85) / 1e6, 4)
+    if "usd_calls" in usage:  # priced call by call (long-context tiers)
+        return round(usage["usd_calls"] / (2 if BATCH else 1), 4)
     pin, pout, pcache = PRICES.get(MODEL, PRICES["claude-opus-5-5"])
     u = usage
     usd = (u["input_tokens"] * pin + u["cache_creation_input_tokens"] * pin * 1.25 + u["cache_read_input_tokens"] * pcache + u["output_tokens"] * pout) / 1e6
@@ -421,6 +451,13 @@ def call(client, system, messages, usage):
     for k in ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"):
         usage[k] = usage.get(k, 0) + (getattr(u, k, 0) or 0)
     usage["calls"] = usage.get("calls", 0) + 1
+    pin, pout, pcache = PRICES.get(MODEL, PRICES["claude-opus-5-5"])
+    g = lambda k: getattr(u, k, 0) or 0  # noqa: E731
+    prompt = g("input_tokens") + g("cache_creation_input_tokens") + g("cache_read_input_tokens")
+    lim, mult = LONG.get(MODEL, (10**12, 1))
+    m = mult if prompt > lim else 1
+    usage["usd_calls"] = usage.get("usd_calls", 0) + m * (g("input_tokens") * pin + g("cache_creation_input_tokens") * pin * 1.25
+                                                          + g("cache_read_input_tokens") * pcache + g("output_tokens") * pout) / 1e6
     if msg.stop_reason == "refusal":
         raise RuntimeError("refusal")
     text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
@@ -475,6 +512,12 @@ def check_ficha(f, idx):
             date.fromisoformat(f.get(k) or "")
         except ValueError:
             errs.append(f"{k} no es una fecha AAAA-MM-DD")
+    if TI:
+        t = f.get("ti")
+        if not isinstance(t, dict) or not isinstance(t.get("score"), (int, float)) or not isinstance(t.get("buys"), list):
+            errs.append("falta la sección ti (score numérico y buys como lista)")
+        else:
+            t["cats"] = [c for c in (t.get("cats") or []) if c in TI_CATS]
     if not errs:
         try:
             R.body(f, idx)
