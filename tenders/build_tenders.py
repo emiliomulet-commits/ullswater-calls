@@ -26,6 +26,7 @@ import call_pages  # noqa: E402  (support form)
 from labels import COUNTRIES, CPV, NATURE, country, country_slug, cpv_label  # noqa: E402
 import build_spain  # noqa: E402
 import build_italy  # noqa: E402
+import build_italy_it  # noqa: E402  (/it/italia/, Italian pages of the Italy section)
 
 SITE = ROOT / "site-tenders"
 DATA = SITE / "data"
@@ -496,6 +497,7 @@ def main():
     ctx_common = dict(
         T=T, MON=MON, money=money, fdate=fdate, cpv_label=cpv_label, CPV=CPV, base=BASE, data_dir=DATA, site_dir=SITE,
         support=call_pages.SUPPORT_FORM, help_url=lambda ref, path: help_url(ref, path), ask=ask_bar)
+    build_italy_it.build(write, page, dict(ctx_common, shell=www_shell))  # first: it writes the finder script under the Italy names too
     it_stats = build_italy.build(write, page, None, dict(ctx_common))  # before Spain: both write assets/spain.js, Spain's must win
     sp_stats = build_spain.build(write, page, None, dict(
         T=T, MON=MON, money=money, fdate=fdate, cpv_label=cpv_label, CPV=CPV, base=BASE, data_dir=DATA, site_dir=SITE,
