@@ -57,8 +57,9 @@ function cors(req) {
 function json(data, req, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...cors(req) } });
 }
+let PREVIEW_SVC = null; // service binding to the tenders preview Worker: a Worker cannot fetch another workers.dev Worker of the same account by URL
 async function getJSON(url, ttl = 3600) {
-  const r = await fetch(url, { cf: { cacheTtl: ttl, cacheEverything: true } });
+  const r = PREVIEW_SVC && url.startsWith(TENDERS_PREVIEW) ? await PREVIEW_SVC.fetch(url) : await fetch(url, { cf: { cacheTtl: ttl, cacheEverything: true } });
   if (!r.ok) throw new Error("fetch " + url + " " + r.status);
   return r.json();
 }
@@ -1334,6 +1335,7 @@ export default {
       env.DB.prepare("DELETE FROM topic_cache WHERE ts < ?1").bind(Math.floor(Date.now() / 1000) - 2 * 86400).run().catch(() => null)]).catch(e => console.log("purge: " + (e.message || e))));
   },
   async fetch(req, env, ctx) {
+    PREVIEW_SVC = env.PREVIEW || null;
     if (req.method === "OPTIONS") return new Response(null, { headers: cors(req) });
     const path = new URL(req.url).pathname;
     if (req.method === "GET" && path === "/widget.js")
