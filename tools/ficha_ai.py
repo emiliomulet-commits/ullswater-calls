@@ -27,7 +27,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-import sample_ficha as S  # noqa: E402  (feed reading and document download, already proven against PLACSP's WAF)
+import sample_ficha as S  # noqa: E402
+sys.path.insert(0, str(ROOT / "tenders" / "ti"))
+import ti_rules  # noqa: E402  (the selector's CPV/title rules keep the AI's «interés TI» score honest)  (feed reading and document download, already proven against PLACSP's WAF)
 import ficha_render as R  # noqa: E402
 
 EXAMPLE = ROOT / "tenders" / "fichas" / "20957771"
@@ -68,6 +70,12 @@ Esta ficha la leerán integradores y distribuidores informáticos (partners de u
  "partners": oportunidad para el ecosistema de partners y para un mayorista (qué tipo de partner encaja, qué puede aportar el mayorista: precio especial de fabricante, preventa, financiación, socio para UTE), 1–3 frases
 }}
 Si la licitación no tiene contenido TI real, pon score bajo, explica por qué y deja listas cortas; no inventes tecnología que no está en los documentos.
+
+CLAVE EXTRA «faq» en la ficha, OBLIGATORIA: las 8 a 10 preguntas que de verdad haría una empresa o un partner TI antes de presentarse a ESTA licitación
+(qué se compra, importes por lote, solvencia y cómo se acredita, criterios y dónde se ganan los puntos, plazos y garantías, tecnología o marcas exigidas,
+subcontratación o UTE, penalidades, dudas o contradicciones de los pliegos…), contestadas solo con lo que dicen los documentos.
+"faq": lista de {{"q": pregunta corta, "a": respuesta clara de 1 a 4 frases con cifras exactas, "cite": cita en el formato de la ficha (ej. «PCAP 12 · PPT 3»)}}.
+No repitas la misma pregunta con otras palabras. Si el pliego no lo dice, no hagas la pregunta.
 """
 
 
@@ -118,19 +126,37 @@ def candidates(n):
     return picked
 
 
+AGG_FEED = "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores.atom"
+
+
 def by_ids(ids):
-    want, found, url, pages = set(ids), [], S.FEED, 0
-    while url and want and pages < 60:
-        raw, _, _ = S.get(url); pages += 1
-        root = ET.fromstring(raw)
-        for entry in (e for e in root if S.local(e.tag) == "entry"):
+    """The feed entries of these ids: PLACSP profiles first, then the regional platforms (feed 1044).
+    FICHA_ENTRIES=<file> reads them from a file written before by FICHA_COLLECT=<file> (one feed walk for many parallel jobs)."""
+    want, found = set(ids), []
+    if os.environ.get("FICHA_ENTRIES"):
+        root = ET.parse(os.environ["FICHA_ENTRIES"]).getroot()
+        for entry in root:
             eid = S.first(entry, "id").rsplit("/", 1)[-1]
             if eid in want:
                 cfs = next(e for e in entry if S.local(e.tag) == "ContractFolderStatus")
                 found.append((eid, entry, cfs, S.docs_of(cfs))); want.discard(eid)
-        url = next((l.get("href") for l in root if S.local(l.tag) == "link" and l.get("rel") == "next"), None)
+    else:
+        maxp = int(os.environ.get("FICHA_MAX_PAGES") or 400)
+        for feed in (S.FEED, AGG_FEED):
+            url, pages = feed, 0
+            while url and want and pages < maxp:
+                raw, _, _ = S.get(url); pages += 1
+                root = ET.fromstring(raw)
+                for entry in (e for e in root if S.local(e.tag) == "entry"):
+                    eid = S.first(entry, "id").rsplit("/", 1)[-1]
+                    if eid in want:
+                        cfs = next((e for e in entry if S.local(e.tag) == "ContractFolderStatus"), None)
+                        if cfs is not None:
+                            found.append((eid, entry, cfs, S.docs_of(cfs))); want.discard(eid)
+                url = next((l.get("href") for l in root if S.local(l.tag) == "link" and l.get("rel") == "next"), None)
+            print(f"feed {feed.rsplit('/', 2)[-2]}: {pages} pages, {len(found)} found", flush=True)
     if want:
-        print("not found in the feed:", ", ".join(sorted(want)))
+        print(f"not found ({len(want)}):", ", ".join(sorted(want)[:50]))
     return found
 
 
@@ -498,6 +524,16 @@ def finish_ficha(f, eid, idx, entry, cfs, parts, cut):
                    "pages": x.get("pages"), "bytes": x.get("bytes", 0)} for x in idx["docs"] if x.get("file")]
     if cut:
         f["not_read"] = cut
+    if TI and isinstance(f.get("ti"), dict):
+        pp = next((e for e in cfs if S.local(e.tag) == "ProcurementProject"), cfs)
+        cpvs = list(dict.fromkeys((e.text or "").strip()[:8] for e in S.deep(pp, "ItemClassificationCode") if (e.text or "").strip()))
+        vals = []
+        for n in ("TaxExclusiveAmount", "EstimatedOverallContractAmount"):
+            try:
+                vals.append(float(S.first(pp, n) or 0))
+            except ValueError:
+                pass
+        ti_rules.adjust(f["ti"], S.first(pp, "Name") or f.get("title_official") or f.get("title"), cpvs, max(vals or [0]) or None)
     return f
 
 
@@ -522,6 +558,9 @@ def check_ficha(f, idx):
             errs.append("falta la sección ti (score numérico y buys como lista)")
         else:
             t["cats"] = [c for c in (t.get("cats") or []) if c in TI_CATS]
+        fq = f.get("faq")
+        if not isinstance(fq, list) or len(fq) < 4 or not all(isinstance(x, dict) and x.get("q") and x.get("a") for x in fq):
+            errs.append("falta faq: lista de al menos 4 objetos con q, a y cite")
     if not errs:
         try:
             R.body(f, idx)
@@ -617,6 +656,21 @@ def process(client, system, item):
 def main():
     global MAX_CHARS
     client = None
+    ids = [x.strip() for x in os.environ.get("FICHA_IDS", "").split(",") if x.strip()]
+    if os.environ.get("FICHA_IDS_FILE"):  # a JSON list of ids; FICHA_SHARD="i/n" keeps every n-th one from i
+        ids = [str(x) for x in json.loads(Path(os.environ["FICHA_IDS_FILE"]).read_text(encoding="utf-8"))]
+        ids = [x for x in ids if not (FICHAS / x / "ficha.json").exists()]
+        if os.environ.get("FICHA_SHARD"):
+            i, n = map(int, os.environ["FICHA_SHARD"].split("/"))
+            ids = ids[i::n]
+        print(len(ids), "ids to do", flush=True)
+    if os.environ.get("FICHA_COLLECT"):  # only walk the feeds once and save the entries for the parallel jobs
+        items = by_ids(ids)
+        root = ET.Element("entries")
+        root.extend(e for _, e, _, _ in items)
+        ET.ElementTree(root).write(os.environ["FICHA_COLLECT"], encoding="utf-8")
+        print("saved", len(items), "entries to", os.environ["FICHA_COLLECT"])
+        return
     if MODEL.startswith("@cf/"):  # free comparison: Cloudflare Workers AI reads at most ~131k tokens
         MAX_CHARS = min(MAX_CHARS, int(os.environ.get("FICHA_CF_MAX_CHARS", "280000")))
     elif MODEL.startswith("kimi"):  # 256k-token context
@@ -642,7 +696,6 @@ def main():
             client.messages.create(model=MODEL, max_tokens=16, messages=[{"role": "user", "content": "ok"}])
         except anthropic.AuthenticationError:
             sys.exit("The Claude API rejects ANTHROPIC_API_KEY (401): the key in GitHub secrets is not valid")
-    ids = [x.strip() for x in os.environ.get("FICHA_IDS", "").split(",") if x.strip()]
     items = by_ids(ids) if ids else candidates(int(os.environ.get("FICHA_N", "10")))
     system = system_prompt()
     with ThreadPoolExecutor(int(os.environ.get("FICHA_WORKERS", "3"))) as ex:

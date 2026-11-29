@@ -85,7 +85,7 @@ def ti_section(t, docs_url, pdf=False):
     fit = "".join(f'<span class="br">{e(x)}</span>' for x in t.get("brands_fit") or [])
     return f"""<section class="ti" id="servicios-ti"><div class="in">
  <div class="ti-h"><h2>Servicios TI, IA y digitales</h2><span class="lt {lv}">Interés TI {sc}/100</span></div>
- <p class="ti-why">{e(t.get("why") or "")}{(" <b>Parte TI:</b> " + e(t["share"])) if t.get("share") else ""}</p>
+ <p class="ti-why">{e(t.get("why") or "")}{(" <i>Nota ajustada de " + str(t.get("score_ai")) + " a " + str(sc) + ": " + e(t["score_note"]) + ".</i>") if t.get("score_note") else ""}{(" <b>Parte TI:</b> " + e(t["share"])) if t.get("share") else ""}</p>
  <div class="tcs">{cats}</div>
  <div class="ti-g"><div><h3>Qué tecnología se compra</h3><dl>{rows(t.get("buys") or [], docs_url, pdf)}</dl></div>
  <div><h3>Importes orientativos</h3>{f'<div class="tw"><table class="files"><tbody>{am}</tbody></table></div>' if am else '<p class="note">El pliego no permite separar importes.</p>'}
@@ -95,6 +95,15 @@ def ti_section(t, docs_url, pdf=False):
  <div class="ti-g2"><p class="insight"><b>Cómo se gana la parte TI.</b> {e(t.get("win") or "")}</p>
  <p class="insight"><b>Oportunidad para partners.</b> {e(t.get("partners") or "")}</p></div>
 </div></section>"""
+
+
+def faq_section(fq, docs_url, pdf=False):
+    """Preguntas frecuentes de la licitación, written by the AI from the pliegos (fichas made with FICHA_TI)."""
+    if not fq:
+        return ""
+    items = "".join(f'<details class="fq"{" open" if pdf else ""}><summary>{e(x.get("q") or "")}</summary><p>{e(x.get("a") or "")} {cites(x.get("cite"), docs_url, pdf) if x.get("cite") else ""}</p></details>'
+                    for x in fq if isinstance(x, dict) and x.get("q"))
+    return f'<section id="preguntas-frecuentes"><h2>Preguntas frecuentes</h2><div class="fqs">{items}</div></section>'
 
 
 def body(f, idx, pdf=False, local=None, logo=True, pdf_url=None, today=None):
@@ -212,6 +221,7 @@ def body(f, idx, pdf=False, local=None, logo=True, pdf_url=None, today=None):
  <section><h2>Documentos oficiales</h2><p class="note">Copia de los documentos publicados en la Plataforma de Contratación del Sector Público. La versión válida es siempre la de la Plataforma.</p>
   <div class="tw"><table class="files"><thead><tr><th>Documento</th><th>Formato</th><th class="num">Tamaño</th>{'' if pdf else '<th></th>'}</tr></thead><tbody>{files}</tbody></table></div>
   <p class="note">Anuncio, pliegos y rectificaciones en la <a href="{e(f['official_url'])}" target="_blank" rel="noopener">ficha oficial de la licitación</a>.</p></section>
+ {faq_section(f.get("faq"), docs_url, pdf)}
  <!--ASK2-->
 </main>
 <section class="diag fin" id="diagnostico-fin"><div class="in dg">
@@ -228,6 +238,7 @@ def body(f, idx, pdf=False, local=None, logo=True, pdf_url=None, today=None):
 
 
 CSS = """
+.fqs{display:grid;gap:8px}.fq{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#fff}.fq summary{font-weight:600;cursor:pointer}.fq p{margin:8px 0 0}
 .ti{background:var(--soft);border-bottom:1px solid var(--line)}.ti .in{padding-top:26px;padding-bottom:22px}
 .ti-h{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.ti-h h2{margin:0;font-size:22px}.ti-why{margin:8px 0 10px}
 .tcs,.brs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.tc{background:var(--navy);color:#fff;border-radius:999px;padding:3px 10px;font-size:13px}
