@@ -1,0 +1,299 @@
+{
+ "schema": 1,
+ "id": "20957708",
+ "reviewed": "2026-11-29",
+ "title": "Expertos para definir requisitos y diseñar sistemas de ciberseguridad en Ucrania",
+ "buyer": "FIAP (Fundación para la Internacionalización de las Administraciones Públicas)",
+ "buyer_key": "Dirección de la Fundación para la Internacionalización de las Administraciones Públicas",
+ "province": "Madrid",
+ "cpv": "71356200",
+ "ref": "DEMA-2026-049",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=YIeVMyH9L%2FLXOjazN1Dw9Q%3D%3D",
+ "deadline": "2026-12-03",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": null,
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": null,
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio completo de asistencia técnica (sin lotes)",
+   "budget": 179900,
+   "works": null,
+   "buildings": null,
+   "months": 26
+  }
+ ],
+ "lots_cite": "PCAP p.1",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "El contrato no se divide en lotes (PCAP p.1).",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 49818,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor de los 3 últimos años de al menos el 50 % del valor medio anual del contrato",
+   "question": "¿Cuál fue tu volumen anual de negocios en tu mejor año de los 3 últimos disponibles?",
+   "unit": "€",
+   "cite": "PCAP p.3 · PCAP p.16",
+   "proof": "Cuentas anuales aprobadas y depositadas en el registro",
+   "note": "Cálculo nuestro: valor medio anual = 215.880 € × 12 / 26 ≈ 99.637 €; 50 % ≈ 49.818 €. El pliego no da esta cifra en euros."
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 24909,
+   "label": "Solvencia técnica",
+   "rule": "Contratos de naturaleza similar en los últimos 3 años por al menos el 25 % del valor medio anual (≈ 24.909 €)",
+   "question": "¿Cuánto has facturado en contratos de consultoría técnica en sistemas o ciberseguridad en los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.3",
+   "proof": "Facturas, contratos o certificados de buena ejecución",
+   "note": "Cálculo nuestro sobre el valor medio anual de ≈ 99.637 €. Ver known_issues sobre si el contrato es armonizado."
+  },
+  {
+   "id": "experts",
+   "kind": "yesno",
+   "label": "Equipo mínimo de 5 expertos",
+   "rule": "5 expertos con titulación TI, 5 años de experiencia general, 3 años en requisitos o especificaciones y 3 años en implantación o soporte",
+   "question": "¿Tienes 5 expertos con titulación TI y la experiencia mínima pedida (5 años generales y 3 + 3 años en tareas concretas)?",
+   "cite": "PCAP p.4",
+   "proof": "CVs y titulaciones"
+  },
+  {
+   "id": "languages",
+   "kind": "yesno",
+   "label": "Idiomas del equipo",
+   "rule": "Inglés profesional B2 y ucraniano C1 con 5 años de experiencia profesional en ucraniano, o ser nativo de alguno de los idiomas",
+   "question": "¿Tienes expertos con inglés B2 y ucraniano C1 (con 5 años de experiencia profesional en ucraniano)?",
+   "cite": "PCAP p.4",
+   "proof": "Certificado de idiomas o CV acreditativo"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil (si el contrato es armonizado)",
+   "rule": "Seguro de responsabilidad civil por el mismo importe que la solvencia económica, solo en contratos de regulación armonizada",
+   "question": "¿Tienes un seguro de responsabilidad civil de al menos 49.818 €? (solo si el contrato es armonizado)",
+   "cite": "PCAP p.3",
+   "proof": "Póliza y recibo",
+   "note": "El pliego no aclara si el contrato es armonizado."
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "exp",
+   "label": "Experto/a adscrito/a (mínimo 5)",
+   "short": "experto"
+  }
+ ],
+ "roles_question": "¿Cuántos años de experiencia adicional sobre los 5 exigidos tiene de media cada uno de tus expertos?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 40,
+   "formula": "proportional",
+   "how": "0 puntos si ofreces el presupuesto máximo; el máximo (40) para la oferta más baja. Fórmula 40 × oferta más baja / tu oferta. El precio máximo es 350 € por día y experto.",
+   "cite": "PCAP p.5"
+  },
+  {
+   "id": "exp_years",
+   "kind": "choice",
+   "name": "Calidad del personal: años de experiencia adicional",
+   "pts": 30,
+   "question": "¿Cuántos años de experiencia adicional sobre los 5 exigidos tienen tus expertos, de media por experto?",
+   "options": [
+    {
+     "label": "0 años",
+     "pts": 0
+    },
+    {
+     "label": "1 año de media",
+     "pts": 10
+    },
+    {
+     "label": "2 años de media",
+     "pts": 20
+    },
+    {
+     "label": "3 años o más de media",
+     "pts": 30
+    }
+   ],
+   "cite": "PCAP p.5–6",
+   "note": "El pliego da 2 puntos por año por experto con tope de 3 años (6 por experto). La tabla llega a 15 años; aquí usamos el tope de 3 años (ver known_issues)."
+  },
+  {
+   "id": "exp_count",
+   "kind": "choice",
+   "name": "Cantidad de personal adscrito: expertos adicionales",
+   "pts": 30,
+   "question": "¿Cuántos expertos adicionales a los 5 mínimos puedes adscribir, cumpliendo el perfil completo?",
+   "options": [
+    {
+     "label": "0 expertos adicionales",
+     "pts": 0
+    },
+    {
+     "label": "1 experto adicional",
+     "pts": 6
+    },
+    {
+     "label": "2 expertos adicionales",
+     "pts": 12
+    },
+    {
+     "label": "3 expertos adicionales",
+     "pts": 18
+    },
+    {
+     "label": "4 expertos adicionales",
+     "pts": 24
+    },
+    {
+     "label": "5 o más expertos adicionales",
+     "pts": 30
+    }
+   ],
+   "cite": "PCAP p.6"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.7",
+  "note": "Con dos ofertas el umbral es 20 puntos frente a la otra; con una sola oferta, 25 puntos por debajo del presupuesto. Además, la puntuación de los criterios no precio debe ser superior al 85 %, pero el texto no lo aclara. Se usa la regla de media con 10 puntos."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 4112,
+  "note": "514 días/experto × 8 horas (supuesto nuestro; el pliego no indica horas por día)."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.7 · PCAP p.9",
+  "note": "5 % del presupuesto máximo de 179.900 € = 8.995 € (cálculo nuestro). El pliego no indica garantía provisional ni complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "no_volume",
+   "label": "Importe máximo estimativo sin compromiso de encargo",
+   "cite": "PCAP p.2",
+   "weight": 2
+  },
+  {
+   "id": "delay_penalty",
+   "label": "Penalidad de hasta el 25 % de la orden de trabajo por semana de retraso",
+   "cite": "PCAP p.10",
+   "weight": 2
+  },
+  {
+   "id": "faulty_penalty",
+   "label": "Hasta el 50 % por trabajo defectuoso; tres sanciones implican extinción",
+   "cite": "PCAP p.10",
+   "weight": 1
+  },
+  {
+   "id": "overexperience",
+   "label": "Ofertar más experiencia de la acreditable supone exclusión",
+   "cite": "PCAP p.6",
+   "weight": 2
+  },
+  {
+   "id": "kyiv",
+   "label": "Posible trabajo presencial en Kiev con condiciones de seguridad",
+   "cite": "PPT p.6",
+   "weight": 1
+  },
+  {
+   "id": "quarterly_payment",
+   "label": "Cobro trimestral condicionado a la aceptación de productos y días confirmados",
+   "cite": "PCAP p.9",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite basarse en la solvencia de otra empresa (declaración del Anexo I.A); el pliego no fija condiciones adicionales.",
+  "ute": true,
+  "subcontracting": null,
+  "cite": "PCAP p.15 · PCAP p.10"
+ },
+ "specific_checks": [
+  {
+   "text": "Si ofreces más experiencia de la que puedes acreditar, te excluyen aunque la diferencia sea pequeña",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "El precio por día y experto no puede superar 350 € (redondeo incluido); superarlo es motivo de exclusión",
+   "cite": "PCAP p.21"
+  },
+  {
+   "text": "El ucraniano C1 con 5 años de experiencia debe acreditarse antes de la adjudicación",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "Código ético de FIAP y declaración de titularidad real; incumplir el código puede suponer exclusión durante 10 años",
+   "cite": "PCAP p.12–13"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -5,
+   "task": "Revisa y firma el DEUC y los Anexos I.A y I.B (sobre 1)",
+   "cite": "PCAP p.3 · PCAP p.12–18",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el Anexo II con el precio por día (máximo 350 €) y las opciones de experiencia y expertos (sobre 2)",
+   "cite": "PCAP p.20–21",
+   "help": "Simulador de precio (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Reúne CVs, titulaciones y certificados de idiomas de los 5 expertos",
+   "cite": "PCAP p.4 · PCAP p.6",
+   "help": "Lo que te falta según este diagnóstico"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El pliego no indica plazo para preguntas ni canal de presentación; la fecha de cierre (3 de diciembre de 2026 a las 23:59) viene del anuncio, y el pliego dice «15 días»",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "El tope de experiencia adicional dice 3 años por experto (6 puntos), pero la tabla llega a 15 años (30 puntos). Se usa el tope de 3 años",
+   "cite": "PCAP p.5–6"
+  },
+  {
+   "text": "No se indica si el contrato es armonizado; afecta al seguro de responsabilidad civil y a la relación de contratos",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "El sobre 1 dice «Alternativamente» y lista DEUC, Anexo I.A y Anexo I.B; no queda claro si se presentan todos",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "No queda claro si todos los expertos deben tener ucraniano C1 o solo el equipo en conjunto",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "La condición de baja anormal «superior en un 85 %» sobre los criterios no precio no está clara",
+   "cite": "PCAP p.7"
+  }
+ ]
+}

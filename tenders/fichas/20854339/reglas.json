@@ -1,0 +1,346 @@
+{
+ "schema": 1,
+ "id": "20854339",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento de URJCx, la plataforma de cursos de la URJC",
+ "buyer": "Universidad Rey Juan Carlos",
+ "buyer_key": "Rectorado de la Universidad Rey Juan Carlos",
+ "province": "Madrid",
+ "cpv": "72500000",
+ "ref": "2026075SERA",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=xbP5sjJpNvsZDGvgaZEVxQ%3D%3D",
+ "deadline": "2029-03-31",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.26",
+ "opening_days": 2,
+ "opening_cite": "PCAP p.14",
+ "opening_note": "Días hábiles tras el cierre (sobre 1)",
+ "platform": "Plataforma electrónica de la URJC (PLYCA)",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Mantenimiento y soporte de URJCx (contrato completo)",
+   "budget": 115500.0,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.7",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: una sola oferta por licitador.",
+ "lots_rule_cite": "PCAP p.25",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 88087.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor año de los tres últimos de al menos 88.087,50 €",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los tres últimos cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.10",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 41107.5,
+   "label": "Solvencia técnica",
+   "rule": "Servicios similares en los últimos tres años por al menos 41.107,50 €",
+   "question": "¿Cuánto has facturado en servicios similares a este en los últimos tres años?",
+   "unit": "€",
+   "cite": "PCAP p.11",
+   "proof": "Relación de servicios con importe, fechas y destinatario, y certificados de buena ejecución"
+  },
+  {
+   "id": "certs_company",
+   "kind": "yesno",
+   "label": "Certificaciones de la empresa",
+   "rule": "ISO 9001 vigente, CMMI nivel 2 o superior y ENS categoría media vigente (o similares)",
+   "question": "¿Tu empresa tiene vigentes ISO 9001, CMMI nivel 2 o superior y la certificación ENS de categoría media?",
+   "cite": "PCAP p.11",
+   "proof": "Certificados vigentes"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Siete perfiles con experiencia mínima, cubriendo las áreas A (Moodle), B (WordPress) y C (sistemas y bases de datos) con personas distintas; mínimo tres personas",
+   "question": "¿Tienes un equipo de al menos tres personas que cubra los siete perfiles con la experiencia exigida?",
+   "cite": "PCAP p.11–12 · PPT p.19–20",
+   "proof": "Currículums y documentación que acredite la experiencia"
+  },
+  {
+   "id": "staff_certs",
+   "kind": "yesno",
+   "label": "Certificaciones de personas",
+   "rule": "Responsable con ITIL Foundation o equivalente; administrador Moodle con MAQ o equivalente; sistemas con RHCSA, LPIC-1 o equivalente; todas vigentes",
+   "question": "¿Tus perfiles tienen las certificaciones exigidas y vigentes (ITIL, MAQ y RHCSA o LPIC-1)?",
+   "cite": "PCAP p.11–12 · PPT p.20",
+   "proof": "Copias de certificados a nombre de cada persona o insignias digitales"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 70,
+   "formula": "linear_min",
+   "how": "0 puntos a la oferta igual al presupuesto y 70 a la oferta más baja. El pliego usa una fórmula parabólica con bajas mínima y máxima sin definir; el diagnóstico la aproxima con reparto lineal.",
+   "note": "Confirmar con la Universidad la fórmula exacta y cómo se combinan los dos precios del Anexo III (PCAP p.15 y p.58).",
+   "cite": "PCAP p.14–15"
+  },
+  {
+   "id": "coverage",
+   "kind": "choice",
+   "name": "Cobertura de incidencias fuera de horario",
+   "pts": 11,
+   "question": "¿Hasta dónde puede cubrir tu equipo las incidencias críticas fuera del horario ordinario?",
+   "options": [
+    {
+     "label": "Ninguna cobertura ampliada",
+     "pts": 0
+    },
+    {
+     "label": "Nivel 1: lunes a viernes hasta las 21:00 h",
+     "pts": 3
+    },
+    {
+     "label": "Nivel 2: además sábados, domingos y festivos de 9:00 a 21:00 h",
+     "pts": 7
+    },
+    {
+     "label": "Nivel 3: además, el resto de horas con acuse, diagnóstico y contención",
+     "pts": 11
+    }
+   ],
+   "cite": "PCAP p.15"
+  },
+  {
+   "id": "rhce",
+   "kind": "choice",
+   "name": "Certificación RHCE en el perfil de sistemas",
+   "pts": 4,
+   "question": "¿Hay alguna persona del perfil de sistemas con Red Hat Certified Engineer (RHCE) o equivalente?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 4
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.15 · PCAP p.59"
+  },
+  {
+   "id": "autom",
+   "kind": "choice",
+   "name": "Certificación de automatización y monitorización",
+   "pts": 4,
+   "question": "¿Hay alguna persona del perfil de sistemas con certificación vigente en automatización, despliegue continuo, monitorización u operación de plataformas?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 4
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.16 · PCAP p.59"
+  },
+  {
+   "id": "response",
+   "kind": "choice",
+   "name": "Mejora de tiempos de respuesta y resolución",
+   "pts": 5,
+   "question": "¿Cuánto reduces los tiempos máximos del pliego técnico en todas las prioridades?",
+   "options": [
+    {
+     "label": "Sin mejora",
+     "pts": 0
+    },
+    {
+     "label": "Reducción del 10 %",
+     "pts": 1.5
+    },
+    {
+     "label": "Reducción del 20 %",
+     "pts": 3
+    },
+    {
+     "label": "Reducción del 30 % o más",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.16 · PCAP p.59"
+  },
+  {
+   "id": "predictive",
+   "kind": "choice",
+   "name": "Monitorización predictiva, alertas e informes",
+   "pts": 6,
+   "question": "¿Cuántas de estas tres mejoras ofreces? (herramienta de alertas, umbrales predictivos e informes mensuales automáticos; 2 puntos cada una)",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "Una",
+     "pts": 2
+    },
+    {
+     "label": "Dos",
+     "pts": 4
+    },
+    {
+     "label": "Las tres",
+     "pts": 6
+    }
+   ],
+   "cite": "PCAP p.16–17 · PCAP p.59–60"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.17",
+  "note": "Con varios licitadores, más de 20 puntos por debajo de la media de bajas. Con un solo licitador, más de 25 puntos por debajo del presupuesto."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de dedicación del equipo. El cálculo de esfuerzo queda pendiente de una estimación del equipo."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.9 · PCAP p.33",
+  "note": "Garantía complementaria: no. Garantía provisional: no."
+ },
+ "risk_flags": [
+  {
+   "id": "no_subcontract",
+   "label": "Los siete perfiles no se pueden subcontratar",
+   "cite": "PCAP p.19",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora (0,60 € por 1.000 € al día) y por faltas del 1 % al 10 %",
+   "cite": "PCAP p.42 · PCAP p.48",
+   "weight": 2
+  },
+  {
+   "id": "cees",
+   "label": "Condiciones especiales: 5 % de contrataciones de personas desempleadas; incumplimiento penalizable del 10 % al 50 %",
+   "cite": "PCAP p.18 · PCAP p.37",
+   "weight": 2
+  },
+  {
+   "id": "sla",
+   "label": "Disponibilidad del 99,7 % mensual y tiempos de resolución de 1 a 16 horas",
+   "cite": "PPT p.15–18",
+   "weight": 3
+  },
+  {
+   "id": "ip",
+   "label": "Los desarrollos a medida pasan a ser propiedad de la Universidad, con código fuente",
+   "cite": "PPT p.12 · PPT p.22",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a los medios de otra empresa, que deben estar efectivamente disponibles",
+  "ute": true,
+  "subcontracting": true,
+  "subcontracting_note": "Solo los resto de tareas; los siete perfiles no se pueden subcontratar",
+  "cite": "PCAP p.25 · PCAP p.32 · PCAP p.19"
+ },
+ "specific_checks": [
+  {
+   "text": "Los siete perfiles deben ejecutarse directamente por tu empresa; no se pueden subcontratar",
+   "cite": "PCAP p.19"
+  },
+  {
+   "text": "Las tres áreas (Moodle, WordPress, sistemas y bases de datos) deben estar cubiertas por personas distintas",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "Cambiar personal sin permiso o sin 10 días hábiles de aviso puede resolver el contrato",
+   "cite": "PCAP p.12 · PPT p.20"
+  },
+  {
+   "text": "Las certificaciones deben estar vigentes en la fecha de acreditación",
+   "cite": "PPT p.20"
+  },
+  {
+   "text": "Hay que comprometerse a un 5 % de contrataciones de personas desempleadas",
+   "cite": "PCAP p.18"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -8,
+   "task": "Revisa y firma el DEUC, el Anexo I y el Anexo II (sobre 1)",
+   "cite": "PCAP p.13 · PCAP p.27",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo III con el precio y los criterios de fórmula (sobre 2)",
+   "cite": "PCAP p.13 · PCAP p.58–60",
+   "help": "Simulador de precio (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Prepara el Anexo IV con el equipo, los currículums y los certificados de cada perfil (antes de la adjudicación)",
+   "cite": "PCAP p.12 · PCAP p.61–64",
+   "help": "Lo que te falta según este diagnóstico"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El anuncio en la Plataforma indica un plazo de 2029-03-31 a las 14:00. Esa fecha es posterior al inicio previsto del contrato (1 de abril de 2027) y coincide con el fin de los 24 meses de ejecución, por lo que parece un error del anuncio. Confirmar la fecha de cierre antes de presentarse",
+   "cite": "Datos del anuncio · PCAP p.9 · PCAP p.13–14"
+  },
+  {
+   "text": "El PCAP dice 31 cursos, más de 13.400 personas usuarias y más de 2.300 certificados; el PPT dice 32 cursos, 13.840 cuentas y 2.449 certificados",
+   "cite": "PCAP p.6 · PPT p.3"
+  },
+  {
+   "text": "La solvencia técnica se describe con el volumen anual de negocios en el pliego, pero el Anexo II pide servicios similares y certificados. Preguntar cuál aplica",
+   "cite": "PCAP p.10–11 · PCAP p.55"
+  },
+  {
+   "text": "La fórmula del precio (parábola con bajas mínima y máxima sin definir) no reparte 0 puntos al presupuesto. No se aclara cómo se combinan el precio de mantenimiento y el precio por hora",
+   "cite": "PCAP p.14–15 · PCAP p.58"
+  },
+  {
+   "text": "El compromiso de adscripción se llama Anexo II en el PCAP, pero el Anexo II es la declaración responsable",
+   "cite": "PCAP p.12 · PCAP p.55–57"
+  },
+  {
+   "text": "El cuerpo del pliego cita apartados del Cuadro con letras que no coinciden (por ejemplo, apartado K para condiciones especiales, que en el Cuadro es L.3)",
+   "cite": "PCAP p.18 · PCAP p.36–37"
+  },
+  {
+   "text": "El cuerpo del pliego ofrece varios procedimientos; el Cuadro fija el abierto con regulación armonizada",
+   "cite": "PCAP p.5 · PCAP p.22"
+  }
+ ]
+}

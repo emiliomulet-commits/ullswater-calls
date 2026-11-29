@@ -1,0 +1,396 @@
+{
+ "schema": 1,
+ "id": "20854283",
+ "reviewed": "2026-11-29",
+ "title": "Renovación del centro de datos del Ayuntamiento de Massanassa",
+ "buyer": "Ayuntamiento de Massanassa",
+ "buyer_key": "Junta de Gobierno del Ayuntamiento de Massanassa",
+ "province": "Valencia",
+ "cpv": "30200000",
+ "ref": "4505/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Vqcyu7x6A%2FY2wEhQbcAqug%3D%3D",
+ "deadline": "2026-12-07",
+ "deadline_time": "15:00",
+ "questions_until": null,
+ "questions_cite": null,
+ "opening_days": null,
+ "opening_cite": "PCAP p.16",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 25,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suministro, implantación, réplica en nube, pentesting, anti-phishing y soporte del CPD (lote único)",
+   "budget": 260000,
+   "months": 48
+  }
+ ],
+ "lots_cite": "PPT p.2–3 · PCAP p.5–6",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: el contrato no se divide porque es el sistema principal del Ayuntamiento.",
+ "lots_rule_cite": "PPT p.2–3",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 312000,
+   "unit": "€",
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos 312.000 €, o seguro de responsabilidad profesional por ese importe",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los últimos tres en suministro informático o servicios de TI?",
+   "cite": "PCAP p.10",
+   "proof": "Cuentas anuales en el Registro Mercantil o póliza de seguro"
+  },
+  {
+   "id": "technical",
+   "kind": "number_min",
+   "min": 312000,
+   "unit": "€",
+   "label": "Solvencia técnica",
+   "rule": "Suministros similares de los últimos 3 años que sumen al menos 312.000 €",
+   "question": "¿Cuánto has suministrado en los últimos tres años en equipos y sistemas parecidos (servidores, almacenamiento, backup, licencias)?",
+   "cite": "PCAP p.10 · PCAP p.18",
+   "proof": "Certificados de los clientes públicos y declaraciones o certificados de los privados"
+  },
+  {
+   "id": "implantations",
+   "kind": "number_min",
+   "min": 3,
+   "unit": "",
+   "label": "Implantaciones de referencia",
+   "rule": "Al menos 3 implantaciones con todo el equipamiento propuesto",
+   "question": "¿Cuántas implantaciones con todo el equipamiento que propondrías puedes acreditar?",
+   "cite": "PCAP p.10 · PCAP p.18",
+   "proof": "Relación de implantaciones marcada, con certificados"
+  },
+  {
+   "id": "certs",
+   "kind": "yesno",
+   "label": "Certificados obligatorios",
+   "rule": "ENS categoría MEDIA, ISO 22031, ISO 27701:2022, ISO 27017, ISO 27018 y NIS 2, todos vigentes",
+   "question": "¿Tienes vigentes el ENS categoría media, las ISO 22031, 27701:2022, 27017 y 27018, y la certificación NIS 2?",
+   "cite": "PPT p.18 · ANX2 p.1",
+   "proof": "Certificados en vigor"
+  },
+  {
+   "id": "partner",
+   "kind": "yesno",
+   "label": "Partner del fabricante actual",
+   "rule": "Nivel partner Platinum en vigor del fabricante del equipamiento actual, con capacitaciones en Data Protection, Server y Storage",
+   "question": "¿Tienes nivel partner Platinum del fabricante del equipamiento actual y técnicos con las capacitaciones exigidas?",
+   "cite": "PPT p.18 · ANX2 p.1",
+   "proof": "Certificado del fabricante y títulos de los técnicos"
+  },
+  {
+   "id": "capabilities",
+   "kind": "yesno",
+   "label": "Capacitación del nuevo fabricante",
+   "rule": "Certificaciones Advanced de Storage y Enterprise Services and Software, y al menos 2 técnicos con HCIA y HCIP",
+   "question": "¿Tu equipo tiene las certificaciones Advanced y al menos dos técnicos con HCIA y HCIP del fabricante que propones?",
+   "cite": "PPT p.19 · ANX2 p.1",
+   "proof": "Certificados de los técnicos y del fabricante"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 35,
+   "formula": "proportional",
+   "how": "Pi = 35 × oferta más baja / tu oferta. La más barata saca 35 puntos.",
+   "cite": "PCAP p.11"
+  },
+  {
+   "id": "m_ram",
+   "kind": "choice",
+   "name": "Mejora: RAM de los servidores a 384 GB",
+   "pts": 5,
+   "question": "¿Ofreces 384 GB de RAM por servidor?",
+   "options": [
+    {
+     "label": "No la ofreces",
+     "pts": 0
+    },
+    {
+     "label": "Sí, la ofreces",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.11 · ANX3 p.1",
+   "note": "El Anexo 3 la marca Sí o No. Se asume que el Sí da los puntos máximos."
+  },
+  {
+   "id": "m_cabina",
+   "kind": "choice",
+   "name": "Mejora: cabina de 6 discos y 9 TiB netos",
+   "pts": 7,
+   "question": "¿Ofreces la cabina con 6 discos de 3,84 TB y 9 TiB netos en RAID 6 más hot spare?",
+   "options": [
+    {
+     "label": "No la ofreces",
+     "pts": 0
+    },
+    {
+     "label": "Sí, la ofreces",
+     "pts": 7
+    }
+   ],
+   "cite": "PCAP p.11 · ANX3 p.1"
+  },
+  {
+   "id": "m_backup",
+   "kind": "choice",
+   "name": "Mejora: backup convergente de 32 TB netos",
+   "pts": 7,
+   "question": "¿Ofreces el appliance de backup ampliado a 32 TB netos?",
+   "options": [
+    {
+     "label": "No la ofreces",
+     "pts": 0
+    },
+    {
+     "label": "Sí, la ofreces",
+     "pts": 7
+    }
+   ],
+   "cite": "PCAP p.11 · ANX3 p.1"
+  },
+  {
+   "id": "m_cal_win",
+   "kind": "choice",
+   "name": "Mejora: CAL Windows Server a 30",
+   "pts": 3,
+   "question": "¿Ofreces 30 licencias CAL de Windows Server Datacenter 2025?",
+   "options": [
+    {
+     "label": "No la ofreces",
+     "pts": 0
+    },
+    {
+     "label": "Sí, la ofreces",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.11–12 · ANX3 p.1"
+  },
+  {
+   "id": "m_cal_rds",
+   "kind": "choice",
+   "name": "Mejora: CAL RDS a 30",
+   "pts": 3,
+   "question": "¿Ofreces 30 licencias CAL de Remote Desktop Services 2025?",
+   "options": [
+    {
+     "label": "No la ofreces",
+     "pts": 0
+    },
+    {
+     "label": "Sí, la ofreces",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.12 · ANX3 p.1"
+  },
+  {
+   "id": "m_b_r",
+   "kind": "choice",
+   "name": "Mejora: réplica en nube de 6 TB durante 5 años",
+   "pts": 5,
+   "question": "¿Ofreces la réplica en nube a 6 TB durante 5 años?",
+   "options": [
+    {
+     "label": "No la ofreces",
+     "pts": 0
+    },
+    {
+     "label": "Sí, la ofreces",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.12 · ANX3 p.1"
+  },
+  {
+   "id": "m_soporte",
+   "kind": "choice",
+   "name": "Mejora: soporte del fabricante a 5 años",
+   "pts": 5,
+   "question": "¿Ofreces soporte del fabricante del equipamiento de 5 años?",
+   "options": [
+    {
+     "label": "No la ofreces",
+     "pts": 0
+    },
+    {
+     "label": "Sí, la ofreces",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.12 · ANX3 p.1"
+  },
+  {
+   "id": "m_horas",
+   "kind": "choice",
+   "name": "Mejora: 30 horas de soporte reactivo y soporte preactivo de 5 años",
+   "pts": 5,
+   "question": "¿Ofreces 30 horas anuales de soporte reactivo y soporte preactivo durante 5 años?",
+   "options": [
+    {
+     "label": "No la ofreces",
+     "pts": 0
+    },
+    {
+     "label": "Sí, la ofreces",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.12 · ANX3 p.1"
+  },
+  {
+   "id": "judgement",
+   "kind": "judgement",
+   "name": "Calidad técnica del proyecto (memoria)",
+   "pts": 25,
+   "how": "Exactitud y detalle (0–5), plan de implantación (0–10), plan de formación (0–5), servicio técnico (0–5). Mínimo 12,5 para seguir.",
+   "cite": "PCAP p.12",
+   "note": "Juicio de valor sobre la memoria técnica del sobre B. Hace falta un mínimo de 12,5 puntos."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.17",
+  "note": "El pliego no fija el umbral de baja anormal; remite al artículo 149.4 LCSP. Conviene confirmarlo con el órgano antes de presentar la oferta."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de dedicación para la oferta."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.15 · PCAP p.30",
+  "note": "El pliego no prevé garantía complementaria por baja anormal."
+ },
+ "risk_flags": [
+  {
+   "id": "payments",
+   "label": "Cobro por fases: 60 % y 40 % en el suministro, y pagos anuales en servicios",
+   "cite": "PCAP p.27",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por faltas, con remisión a una cláusula del PPT que no contiene penalidades",
+   "cite": "PCAP p.26 · PPT p.28",
+   "weight": 2
+  },
+  {
+   "id": "anticipated",
+   "label": "Tramitación anticipada: la adjudicación depende de consolidar el crédito del ejercicio siguiente",
+   "cite": "PCAP p.4",
+   "weight": 2
+  },
+  {
+   "id": "timeline",
+   "label": "Plazo ajustado: 20 semanas de suministro y 10 semanas de puesta en marcha",
+   "cite": "PCAP p.4–5 · PPT p.20",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se puede usar la solvencia de otra entidad si se demuestra que se dispone de sus medios. No puede completar la solvencia de dos licitadores.",
+  "ute": true,
+  "subcontracting": false,
+  "cite": "PCAP p.18 · PCAP p.26"
+ },
+ "specific_checks": [
+  {
+   "text": "Si el equipamiento o la solución incumple un mínimo técnico del PPT, la oferta queda excluida",
+   "cite": "PPT p.4 · PPT p.22"
+  },
+  {
+   "text": "El hipervisor, la cabina y el appliance de backup deben ser del mismo fabricante, y los componentes de nueva fabricación",
+   "cite": "PPT p.4"
+  },
+  {
+   "text": "El sobre B (memoria) no puede contener precios ni las mejoras evaluables",
+   "cite": "PCAP p.15"
+  },
+  {
+   "text": "Cada licitador solo presenta una oferta; ir en dos uniones temporales o presentar una oferta individual y otra en UTE supone inadmitir todas",
+   "cite": "PCAP p.13"
+  },
+  {
+   "text": "Si no presentas la documentación en el requerimiento, se exige el 3 % del presupuesto sin IVA como penalidad",
+   "cite": "PCAP p.20"
+  },
+  {
+   "text": "No formalizar el contrato por causa propia supone una penalidad del 3 % del presupuesto sin IVA",
+   "cite": "PCAP p.22"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Reúne los certificados ENS, ISO 22031, ISO 27701:2022, ISO 27017, ISO 27018 y NIS 2, y las capacitaciones de fabricante",
+   "cite": "PPT p.18–19 · ANX2 p.1",
+   "help": "Lista de certificados (próximamente)"
+  },
+  {
+   "when": -6,
+   "task": "Prepara la relación de suministros de 3 años (importe, fecha y destinatario) y la lista de 3 implantaciones con todo el equipamiento",
+   "cite": "PCAP p.10 · PCAP p.18",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -5,
+   "task": "Redacta la memoria técnica: máximo 200 caras, letra 10, interlínea 1,5, Arial, sin precios",
+   "cite": "PCAP p.14 · PPT p.22",
+   "help": "Esquema de la memoria según el PPT (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el Anexo 3 con el precio y el Sí o No de las 8 mejoras (sobre C)",
+   "cite": "PCAP p.14–15 · ANX3 p.1",
+   "help": "Simulador de la puntuación de precio (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Firma el DEUC, el Anexo 1 y el Anexo 2 (sobre A)",
+   "cite": "PCAP p.14 · ANX p.1 · ANX2 p.1",
+   "help": "Borrador del DEUC (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El anuncio da 314.600 € como importe sin IVA, pero en el PCAP es el total con IVA. El presupuesto sin IVA es 260.000 €.",
+   "cite": "PCAP p.5–6"
+  },
+  {
+   "text": "El PCAP remite las penalidades a la cláusula 10 del PPT, que trata de formación; el PPT no tiene régimen de penalidades.",
+   "cite": "PCAP p.26 · PPT p.28"
+  },
+  {
+   "text": "Tiempo de presencia in situ en incidencia crítica: 2 horas (PCAP y PPT 5.6.9) frente a menos de 1 hora (PPT, apartado 9).",
+   "cite": "PCAP p.24 · PPT p.19 · PPT p.23"
+  },
+  {
+   "text": "El PCAP no fija umbral de baja anormal.",
+   "cite": "PCAP p.17"
+  },
+  {
+   "text": "Plazo: el PCAP habla de 30 días naturales desde el envío del anuncio al DOUE; el anuncio indica el 7 de diciembre de 2026 a las 15:00.",
+   "cite": "PCAP p.13 · Anuncio"
+  }
+ ]
+}

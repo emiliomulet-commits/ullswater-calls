@@ -1,0 +1,344 @@
+{
+ "schema": 1,
+ "id": "20849807",
+ "reviewed": "2026-11-29",
+ "title": "Nuevo sistema de comunicaciones IP en el aeropuerto de Lleida-Alguaire",
+ "buyer": "Aeroports Públics de Catalunya, SLU",
+ "buyer_key": "Aeroports Públics de Catalunya, SLU",
+ "province": "Lleida",
+ "cpv": "32500000",
+ "ref": "2026 LEDA CPUB SUB 11",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/fbb7c32f-90bd-410a-8e49-1ed76c089d37/300940761",
+ "deadline": "2027-01-05",
+ "deadline_time": "11:00",
+ "questions_until": "2026-12-24",
+ "questions_cite": "PCAP p.23 (cálculo: 12 días antes del cierre)",
+ "opening_days": null,
+ "opening_cite": "PCAP p.29",
+ "platform": "Plataforma de contratación de Aeroports de Catalunya (Sobre Digital)",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Sistema completo T/T y T/A para 8 nodos, con equipos, integración, formación y garantía",
+   "budget": 315082.56,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no se puede licitar por partes.",
+ "lots_rule_cite": "PCAP p.4",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Facturación anual en el mejor de los últimos 3 años cerrados de al menos 1,5 veces el presupuesto del lote (472.623,84 €)",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los últimos tres cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.7",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 1,
+   "label": "Proyecto similar",
+   "rule": "Al menos 1 proyecto similar (IP en entorno aeroportuario o equivalente) ejecutado en los últimos 5 años, con importe, fechas y destinatario",
+   "question": "¿Cuántos proyectos similares de comunicaciones IP en entorno aeroportuario (o equivalente) has ejecutado en los últimos 5 años?",
+   "unit": "",
+   "cite": "PCAP p.7",
+   "proof": "Certificados del cliente con importe, fechas y destinatario"
+  },
+  {
+   "id": "scv",
+   "kind": "yesno",
+   "label": "Experiencia en SCV",
+   "rule": "Experiencia acreditada en integración con sistemas de comunicaciones de voz aeroportuarios (SCV) o equivalentes",
+   "question": "¿Tu empresa ha integrado antes un sistema de comunicaciones de voz aeroportuario (SCV) o equivalente?",
+   "cite": "PCAP p.7",
+   "proof": "Certificados del cliente o declaración responsable con documentos"
+  },
+  {
+   "id": "ed137",
+   "kind": "yesno",
+   "label": "Conocimiento de ED-137",
+   "rule": "Conocimiento y experiencia en EUROCAE ED-137 o equivalente en entornos ATC",
+   "question": "¿Tu empresa tiene experiencia en sistemas de radio terra-aire conforme a EUROCAE ED-137 o equivalente en entornos de control de tráfico aéreo?",
+   "cite": "PCAP p.7",
+   "proof": "Certificados del cliente o declaración responsable con documentos"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Responsabilidad civil de al menos 600.000 € por siniestro durante todo el contrato",
+   "question": "¿Tienes un seguro de responsabilidad civil de al menos 600.000 € por siniestro?",
+   "cite": "PPT p.9",
+   "proof": "Póliza y recibo en vigor"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 50,
+   "formula": "linear_min",
+   "how": "Puntuación = 50 − (bmax − b) × 150, con b = 1 − (O/T). La oferta más baja obtiene 50. Cada 1 % de diferencia sobre el presupuesto resta 1,5 puntos. Negativo = 0.",
+   "note": "Fórmula lineal respecto a la oferta más baja, no respecto a la media.",
+   "cite": "PCAP p.8 · PPT p.14"
+  },
+  {
+   "id": "response_time",
+   "kind": "choice",
+   "name": "Reducción del plazo de ejecución",
+   "pts": 10,
+   "question": "¿Cuántos meses tardarías en completar el sistema desde la firma?",
+   "options": [
+    {
+     "label": "Menos de 10 meses",
+     "pts": 10
+    },
+    {
+     "label": "Entre 10 y 11 meses",
+     "pts": 5
+    },
+    {
+     "label": "12 meses (máximo)",
+     "pts": 0
+    }
+   ],
+   "note": "El pliego no aclara 10 exactos ni 11 a 12 meses. Confirmar con el órgano.",
+   "cite": "PCAP p.8"
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Aumento del plazo de garantía",
+   "pts": 10,
+   "question": "¿Cuántos años de garantía adicionales al mínimo legal ofreces?",
+   "options": [
+    {
+     "label": "Mínimo legal",
+     "pts": 0
+    },
+    {
+     "label": "1 año adicional",
+     "pts": 4
+    },
+    {
+     "label": "2 años adicionales",
+     "pts": 7
+    },
+    {
+     "label": "3 años o más adicionales",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.8 · PPT p.12"
+  },
+  {
+   "id": "training",
+   "kind": "choice",
+   "name": "Formación de refresco ATS/CNS y TIC",
+   "pts": 10,
+   "question": "¿Te comprometes a una sesión de formación de refresco al año de la recepción definitiva, con programa de contenidos por perfil?",
+   "options": [
+    {
+     "label": "Sí, con programa por perfil",
+     "pts": 10
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.9 · PPT p.14"
+  },
+  {
+   "id": "women",
+   "kind": "choice",
+   "name": "Mujeres en el equipo técnico",
+   "pts": 10,
+   "question": "¿Qué porcentaje de personas técnicas asignadas al contrato son mujeres?",
+   "options": [
+    {
+     "label": "50 % o más",
+     "pts": 10
+    },
+    {
+     "label": "Entre el 25 % y el 49 %",
+     "pts": 5
+    },
+    {
+     "label": "Menos del 25 %",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.9 · PPT p.14"
+  },
+  {
+   "id": "social",
+   "kind": "choice",
+   "name": "Ventajas sociales para el personal",
+   "pts": 10,
+   "question": "¿Ofreces mejoras sobre el convenio para el personal del contrato (seguro de salud, ayudas a formación, tiques de transporte o comedor, conciliación)?",
+   "options": [
+    {
+     "label": "Sí, con detalle",
+     "pts": 10
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.9 · PPT p.14"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.9 · PCAP p.31–32",
+  "note": "El pliego dice «un 20% inferior a la mitjana». Interpretamos 20 puntos porcentuales sobre la media. No hay regla para una sola oferta: confirmar con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas ni presencia en obra; el diagnóstico no puede estimar el esfuerzo."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.10 · PCAP p.34",
+  "note": "No hay garantía complementaria por oferta anormal."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidad de 1,00 € por cada 1.000 € del precio al día por retraso (aprox. 0,1 % diario)",
+   "cite": "PPT p.12 · PCAP p.38",
+   "weight": 3
+  },
+  {
+   "id": "milestones",
+   "label": "Pago por fitas: 40 % al entregar y 10 % al final tras la recepción definitiva",
+   "cite": "PPT p.13",
+   "weight": 2
+  },
+  {
+   "id": "modification",
+   "label": "Modificaciones hasta el 20 % del presupuesto base (63.016,51 €) por causas listadas",
+   "cite": "PCAP p.10",
+   "weight": 2
+  },
+  {
+   "id": "security",
+   "label": "Sanciones de seguridad en plataforma (150 €, 300 €, 600 € o rescisión) y acreditaciones AVSEC",
+   "cite": "PPT p.9–10",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite apoyarse en otras entidades con compromiso de recursos. Para títulos y experiencia profesional, solo si esas entidades prestan los servicios.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.17–18 · PCAP p.25 · PCAP p.49–50"
+ },
+ "specific_checks": [
+  {
+   "text": "Visita obligatoria a Lleida-Alguaire antes de presentar la oferta. Sin certificado de visita, la oferta se excluye",
+   "cite": "PPT p.4 · PCAP p.82"
+  },
+  {
+   "text": "Guardar las contraseñas de cada sobre de Sobre Digital: la plataforma no las recuerda y sin ellas no se puede desencriptar la oferta",
+   "cite": "PCAP p.19–21"
+  },
+  {
+   "text": "Personal y vehículos con acreditaciones AVSEC y PCP antes de trabajar en el lado aire",
+   "cite": "PPT p.8–9"
+  },
+  {
+   "text": "Penalidad del 3 % del presupuesto base si no presentas la documentación en plazo o no formalizas el contrato",
+   "cite": "PCAP p.34 · PCAP p.37"
+  },
+  {
+   "text": "Quien participó en preparar las especificaciones puede presentarse solo si no falsea la competencia",
+   "cite": "PCAP p.18"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -30,
+   "task": "Pide cita para la visita a Lleida-Alguaire (acreditacions@leda.cat o 973 032 700; máximo 3 fechas)",
+   "cite": "PPT p.4",
+   "help": "Datos necesarios: empresa (nombre, NIF, dirección) y asistentes (nombre y DNI)"
+  },
+  {
+   "when": -12,
+   "task": "Último día para enviar preguntas por la plataforma (24 de diciembre de 2026)",
+   "cite": "PCAP p.23",
+   "help": "Preguntas públicas; respuesta antes del 30 de diciembre"
+  },
+  {
+   "when": -10,
+   "task": "Prepara el DEUC, el Anexo 1 y los anexos 3 y 4 firmados",
+   "cite": "PCAP p.22–23 · PCAP p.57–76",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo 5 (precio por partida) y el Anexo 6 (compromisos automáticos)",
+   "cite": "PCAP p.26 · PCAP p.78–81",
+   "help": "Simulador de precio según la fórmula (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Prepara el Sobre Digital: contraseñas guardadas, archivos sin virus y partición manual si pasan de 25 MB",
+   "cite": "PCAP p.20–22",
+   "help": "Guía de uso de la plataforma"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP menciona un sobre único con Sobre Digital y, en otra parte, sobre A y sobre B",
+   "cite": "PCAP p.20 · PCAP p.25–26"
+  },
+  {
+   "text": "El PCAP cita los anexos 7 (seguros) y 8 (certificado de visita), pero el Anexo 7 es el certificado de visita y el Anexo 8 es el modelo de garantía",
+   "cite": "PCAP p.26 · PCAP p.82–84"
+  },
+  {
+   "text": "El cuadro de características dice «no» a condiciones especiales de ejecución, pero las cláusulas éticas y laborales se declaran condiciones especiales de ejecución con penalidades",
+   "cite": "PCAP p.10 · PCAP p.42 · PCAP p.45–46"
+  },
+  {
+   "text": "El PPT remite al PCAP para penalizar el incumplimiento del tiempo de respuesta, pero el PCAP no fija importes",
+   "cite": "PPT p.12 · PCAP p.38"
+  },
+  {
+   "text": "El PPT dice que las ofertas con menor tiempo de respuesta obtienen puntos, pero el PCAP no tiene ese criterio",
+   "cite": "PPT p.8 · PCAP p.8–9"
+  },
+  {
+   "text": "Las franjas de plazo (menos de 10, 10–11 y 12 meses) no cubren con claridad 10 exactos ni 11 a 12 meses",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "La regla de baja anormal dice «un 20 % inferior a la media»: puede ser 20 % o 20 puntos. Y no hay regla para oferta única",
+   "cite": "PCAP p.9 · PCAP p.31–32"
+  }
+ ]
+}

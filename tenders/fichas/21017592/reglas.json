@@ -1,0 +1,207 @@
+{
+ "schema": 1,
+ "id": "21017592",
+ "reviewed": "2026-11-29",
+ "title": "Soporte NVIDIA de dos DGX A100 y un switch InfiniBand del Hospital La Fe",
+ "buyer": "Fundación para la Investigación del Hospital Universitario y Politécnico La Fe",
+ "buyer_key": "Dirección General de la Fundación para la Investigación del Hospital Universitario de la Fe",
+ "province": "Valencia",
+ "cpv": "50312000",
+ "ref": "CMAYOR/2026/HLAFE/0026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=THU7q7yjXf%2B7JOCXkOhcDg%3D%3D",
+ "deadline": "2026-12-14",
+ "deadline_time": "20:00",
+ "questions_until": "2026-12-02",
+ "questions_cite": "PCAP p.18",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.24",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Garantía y soporte de 2 DGX A100 y 1 switch InfiniBand (no se divide)",
+   "budget": 41500.0,
+   "months": 12
+  }
+ ],
+ "lots_cite": "ANX p.2 · ANX p.5",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Un único lote: no se puede dividir ni adjudicar más de uno.",
+ "lots_rule_cite": "ANX p.2",
+ "requirements": [
+  {
+   "id": "nvidia_partner",
+   "kind": "yesno",
+   "label": "Partner autorizado de NVIDIA",
+   "rule": "Ser partner autorizado de NVIDIA Partner Network para vender el soporte oficial de DGX e InfiniBand",
+   "question": "¿Eres partner autorizado de NVIDIA para vender el soporte oficial de sistemas DGX y de equipos InfiniBand, y tienes el certificado del fabricante?",
+   "cite": "PPT p.3",
+   "proof": "Certificado del fabricante o documento equivalente"
+  },
+  {
+   "id": "ens_audit",
+   "kind": "yesno",
+   "label": "Auditoría ENS para acceso remoto",
+   "rule": "Si hay acceso remoto: equipos que superen la auditoría ENS de categoría ALTA con más del 70 % (CLARA)",
+   "question": "Si la resolución de incidencias necesita acceso remoto, ¿tus equipos superan la auditoría ENS de categoría ALTA con más del 70 % con la herramienta CLARA?",
+   "cite": "PPT p.2",
+   "proof": "Informe de la herramienta CLARA"
+  },
+  {
+   "id": "digital_cert",
+   "kind": "yesno",
+   "label": "Certificado digital para acceso remoto",
+   "rule": "Certificado digital de la ACCV o DNIe para acceso por VPN",
+   "question": "¿Dispones de certificado digital de la ACCV o DNIe para el acceso remoto por VPN?",
+   "cite": "PPT p.2",
+   "proof": "Copia del certificado"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "Px = 100 × (A/Xp): la oferta más baja recibe 100 puntos y las demás, en proporción al precio. Se compara el importe global sin IVA.",
+   "cite": "ANX p.10"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "ANX p.11",
+  "note": "El pliego no fija umbral numérico: remite a la Ley 9/2017 y al RD 1098/2001. El diagnóstico no calcula baja anormal."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de dedicación ni personal; el diagnóstico no calcula el esfuerzo."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "ANX p.12",
+  "note": "El Anexo I dice que no se requiere garantía definitiva. El PCAP p.26 pide un 5 %; prevalece el Anexo I (PCAP p.7)."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties_ens",
+   "label": "Penalidades por ciberincidentes atribuibles: 5 %, 10 % o 15 % de la facturación del periodo",
+   "cite": "ANX p.14–15",
+   "weight": 2
+  },
+  {
+   "id": "resolution_ens",
+   "label": "Resolución por ciberincidentes graves o por no localizar el punto de contacto en 24 horas",
+   "cite": "PCAP p.43",
+   "weight": 2
+  },
+  {
+   "id": "no_advance",
+   "label": "Sin abonos a cuenta: cobro solo tras la conformidad del servicio",
+   "cite": "ANX p.16",
+   "weight": 2
+  },
+  {
+   "id": "delay",
+   "label": "Penalidad por retraso de 0,60 € por cada 1.000 € al día",
+   "cite": "PCAP p.34",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": false,
+  "integration_note": "No aplica: la solvencia no se exige.",
+  "ute": true,
+  "subcontracting": "Permitida, salvo las tareas críticas que señala el PPT",
+  "cite": "PCAP p.9 · PCAP p.44–45 · ANX p.12"
+ },
+ "specific_checks": [
+  {
+   "text": "Sin partner autorizado de NVIDIA, con certificado del fabricante, no se puede presentar oferta",
+   "cite": "PPT p.3"
+  },
+  {
+   "text": "El soporte debe estar registrado a nombre de la Fundación sobre los números de serie indicados; el pliego deja sin rellenar algunos números",
+   "cite": "PPT p.1–2"
+  },
+  {
+   "text": "Si la cobertura vigente ya caducó, activar en 15 días naturales desde la adjudicación; el coste de reactivación lo asume el adjudicatario",
+   "cite": "PPT p.2"
+  },
+  {
+   "text": "Declaración de no haber participado en las especificaciones técnicas ni asesorado a la Fundación",
+   "cite": "PCAP p.14 · ANX2 p.1"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Envía las preguntas por la Plataforma antes del 2 de diciembre",
+   "cite": "PCAP p.18",
+   "help": "Lista de preguntas sugeridas (próximamente)"
+  },
+  {
+   "when": -10,
+   "task": "Consigue el certificado de partner NVIDIA del fabricante",
+   "cite": "PPT p.3",
+   "help": "Lista de comprobaciones (próximamente)"
+  },
+  {
+   "when": -6,
+   "task": "Reúne DEUC, certificado ROLECE, Anexos VIII, XII, XIV, XVI y Anexo II (si hay 50 o más trabajadores, plan de igualdad)",
+   "cite": "ANX p.3–4 · ANX2 p.1",
+   "help": "Checklist de documentos (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el Anexo III con el precio sin IVA y la declaración, fírmalo electrónicamente y súbelo a la Plataforma",
+   "cite": "ANX p.4 · ANX2 p.1",
+   "help": "Simulador de precio (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El anuncio de la Plataforma dice «Dirección General de la Fundación», pero los pliegos hablan de la Fundación y de la directora gerente como órgano de contratación",
+   "cite": "ANX p.2–3 · PCAP p.5"
+  },
+  {
+   "text": "El PCAP pide garantía definitiva del 5 %; el Anexo I dice que no se requiere. Prevalece el Anexo I",
+   "cite": "PCAP p.26 · ANX p.12 · PCAP p.7"
+  },
+  {
+   "text": "El PPT exige partner de NVIDIA, pero el Anexo I exime de solvencia y de habilitación",
+   "cite": "PPT p.3 · ANX p.9"
+  },
+  {
+   "text": "El PCAP describe dos sobres; el Anexo I fija un único sobre",
+   "cite": "PCAP p.20–22 · ANX p.4 · ANX p.10"
+  },
+  {
+   "text": "El apartado G dice que no hay fondos comunitarios ni otros fondos, pero la nota al pie describe financiación de la Conselleria",
+   "cite": "ANX p.7–8"
+  },
+  {
+   "text": "El Anexo II bis cita el expediente CMAYOR/2026/HLAFE/0009; el expediente es el 0026",
+   "cite": "ANX2 p.1"
+  },
+  {
+   "text": "El apartado Q dice que no hay subcontratación, pero el PCAP la permite con límites",
+   "cite": "ANX p.12 · PCAP p.44"
+  },
+  {
+   "text": "El Anexo I fija 10 días hábiles desde la publicación, pero no indica la fecha de publicación; el cierre del 14 de diciembre viene del anuncio",
+   "cite": "ANX p.5"
+  }
+ ]
+}

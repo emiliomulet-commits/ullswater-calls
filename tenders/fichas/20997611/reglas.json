@@ -1,0 +1,263 @@
+{
+ "schema": 1,
+ "id": "20997611",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento de servidores, librerías, centralita y entorno HPE del Parlamento Vasco",
+ "buyer": "Parlamento Vasco",
+ "buyer_key": "Mesa del Parlamento Vasco",
+ "province": "Álava",
+ "cpv": "50323000",
+ "ref": "962/2026",
+ "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso766292/es_doc/index.html",
+ "deadline": "2026-12-10",
+ "deadline_time": "14:00",
+ "questions_until": "2026-12-04",
+ "questions_cite": "PCAP p.14",
+ "opening_days": null,
+ "opening_cite": "PCAP p.26–27",
+ "platform": "Plataforma de Contratación Pública de Euskadi (Kontratazio Publikoa Euskadin)",
+ "envelopes": 2,
+ "judgement_pts": 25,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servidores HUAWEI RH2288H (4 uds.) con soporte hardware",
+   "budget": 3700,
+   "months": 12
+  },
+  {
+   "n": 2,
+   "label": "Librerías de cintas IBM TS3200 (2) y TS4300 (1)",
+   "budget": 12000,
+   "months": 12
+  },
+  {
+   "n": 3,
+   "label": "Centralita Shoretel/Mitel con bolsa de 10 horas",
+   "budget": 17000,
+   "months": 12
+  },
+  {
+   "n": 4,
+   "label": "Renovación mantenimiento HPE SimpliVity (2 nodos)",
+   "budget": 13000,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.5 · PPT p.2–4",
+ "max_lots_award": 4,
+ "max_lots_per_team": 4,
+ "lots_rule": "Sin límite de lotes por empresa ni por equipo; no cabe oferta integradora.",
+ "lots_rule_cite": "PCAP p.11",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.15,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios en 2023, 2024 y 2025 de al menos 1,15 veces el presupuesto del lote (4.255 / 13.800 / 19.550 / 14.950 €)",
+   "question": "¿Cuál es tu volumen anual de negocios (cifra neta) en 2023, 2024 y 2025 en mantenimiento informático?",
+   "unit": "€",
+   "cite": "PCAP p.11",
+   "proof": "Cuentas anuales depositadas o declaración de volumen de negocios"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "min_by_lot",
+   "min_by_lot": {
+    "1": 2500,
+    "2": 8000,
+    "3": 11500,
+    "4": 8500
+   },
+   "factor": 1.0,
+   "label": "Solvencia técnica",
+   "rule": "Al menos un servicio de igual o similar naturaleza entre 2023 y 2025 por encima de: lote 1 2.500 €; lote 2 8.000 €; lote 3 11.500 €; lote 4 8.500 €. Los importes no son un porcentaje fijo del presupuesto, por eso se usan importes exactos por lote",
+   "question": "¿Cuál es el importe de tu mejor servicio de mantenimiento informático similar entre 2023 y 2025?",
+   "unit": "€",
+   "cite": "PCAP p.11–12",
+   "proof": "Relación de servicios con importe, fecha y cliente, y certificados si el cliente es público"
+  },
+  {
+   "id": "registro",
+   "kind": "yesno",
+   "label": "Inscripción en registro de licitadores",
+   "rule": "Inscrito en el Registro Oficial de Licitadores o en el de Euskadi en la fecha final de presentación, o solicitud de inscripción presentada antes de esa fecha. Puede sustituirse por la clasificación",
+   "question": "¿Estás inscrito en el Registro Oficial de Licitadores o en el de Euskadi?",
+   "cite": "PCAP p.11–12",
+   "proof": "Número de inscripción o acuse de la solicitud"
+  },
+  {
+   "id": "personal",
+   "kind": "yesno",
+   "label": "Personal responsable",
+   "rule": "Nombres y cualificación profesional del personal responsable de ejecutar el servicio, presentados en el sobre A",
+   "question": "¿Tienes identificado el personal que ejecutaría el servicio y su cualificación profesional?",
+   "cite": "PCAP p.12–13",
+   "proof": "Relación de personal con titulación y experiencia"
+  }
+ ],
+ "classification": {
+  "group": "V",
+  "subgroup": 3,
+  "category": 1,
+  "alt": true,
+  "cite": "PCAP p.12",
+  "note": "Puede sustituir a la solvencia económica y técnica"
+ },
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 75,
+   "formula": "proportional",
+   "how": "La oferta más barata obtiene 75 puntos; las demás, en proporción (POE / POV × 75). Las ofertas que superen el presupuesto de su lote se rechazan.",
+   "cite": "PCAP p.12 · PCAP p.6"
+  },
+  {
+   "id": "technical",
+   "kind": "judgement",
+   "name": "Calidad técnica de la oferta",
+   "pts": 25,
+   "how": "5 puntos por cada uno de 5 apartados: índice, versión, autor y contacto; equipamiento a mantener; alcance del servicio; procedimiento de escalado de incidencias; medios humanos y técnicos con certificaciones.",
+   "cite": "PCAP p.12",
+   "note": "Se valora en el sobre A con la oferta técnica."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.12–13",
+  "note": "El pliego no fija un porcentaje ni un umbral numérico. La baja anormal se refiere a si la oferta garantiza las condiciones salariales del personal. No podemos calcular un límite."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de dedicación. Depende de la intervención en cada lote."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.6 · PCAP p.18",
+  "note": "Sin garantía provisional ni complementaria"
+ },
+ "risk_flags": [
+  {
+   "id": "payments",
+   "label": "Pagos semestrales con 30 días de certificación y 30 de pago",
+   "cite": "PCAP p.6 · PCAP p.43",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades del 1 % al 10 % por incumplir compromisos ofertados u obligaciones esenciales",
+   "cite": "PCAP p.42",
+   "weight": 2
+  },
+  {
+   "id": "no_subcontract",
+   "label": "Tareas críticas que no se pueden subcontratar",
+   "cite": "PCAP p.9",
+   "weight": 2
+  },
+  {
+   "id": "response",
+   "label": "Tiempo de respuesta de 8 horas laborales en el lote 1",
+   "cite": "PPT p.2",
+   "weight": 1
+  },
+  {
+   "id": "data",
+   "label": "Obligaciones de protección de datos y licencias de software",
+   "cite": "PCAP p.38–42",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a la solvencia de otra entidad con el compromiso del Anexo V.1",
+  "ute": true,
+  "subcontracting": null,
+  "cite": "PCAP p.24 · PCAP p.71",
+  "note": "Subcontratación limitada por tareas críticas; el alcance exacto es confuso"
+ },
+ "specific_checks": [
+  {
+   "text": "Las tareas críticas no se pueden subcontratar: el soporte de la infraestructura lo hace la propia empresa",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "No se obliga a tener soporte del fabricante, pero sí tiempo de respuesta de 8 horas laborales en el lote 1",
+   "cite": "PPT p.4 · PPT p.2"
+  },
+  {
+   "text": "Quien presente oferta individual no puede firmar otra en UTE ni presentar dos ofertas",
+   "cite": "PCAP p.21"
+  },
+  {
+   "text": "Si hay datos personales, hay que declarar la ubicación de servidores (Anexo V.6)",
+   "cite": "PCAP p.79 · PCAP p.31"
+  },
+  {
+   "text": "Cumplir el convenio colectivo y los salarios de cada categoría; el incumplimiento grave se penaliza",
+   "cite": "PCAP p.8 · PCAP p.42"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -6,
+   "task": "Envía tus preguntas por escrito sobre las dudas de los pliegos",
+   "cite": "PCAP p.14",
+   "help": "Plazo máximo: 4 de diciembre de 2026"
+  },
+  {
+   "when": -5,
+   "task": "Prepara el sobre A: declaración responsable (Anexo II.1), compromiso de adscripción de medios (II.2), declaraciones y lotes (II.7) y oferta técnica",
+   "cite": "PCAP p.23 · PCAP p.58 · PCAP p.60 · PCAP p.66",
+   "help": "Lista de documentos del sobre A"
+  },
+  {
+   "when": -3,
+   "task": "Prepara la oferta económica por lote con el Anexo III.1 (sobre B)",
+   "cite": "PCAP p.13 · PCAP p.70",
+   "help": "Precio por lote, sin superar el presupuesto de cada lote"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El lote 1 dice «durante el año 2025», pero el punto 2.1 dice 2027 y la duración empieza el 1 de enero de 2027",
+   "cite": "PPT p.2 · PPT p.4 · PCAP p.6"
+  },
+  {
+   "text": "La fecha de cierre (10/12/2026 14:00) viene del anuncio; los pliegos no la indican",
+   "cite": "PCAP p.14 · Anuncio"
+  },
+  {
+   "text": "El anuncio se identifica como PLACSP, pero los pliegos usan la Plataforma de Euskadi",
+   "cite": "PCAP p.22 · Anuncio"
+  },
+  {
+   "text": "La cláusula 18.3 dice que no se permite subcontratar, pero no aclara si es total o parcial",
+   "cite": "PCAP p.8–9"
+  },
+  {
+   "text": "La cláusula 18.2 dice que no hay datos personales, pero la cláusula 29 y los anexos VII.2 y V.6 los regulan",
+   "cite": "PCAP p.9 · PCAP p.38 · PCAP p.86"
+  },
+  {
+   "text": "La cláusula 21.6 dice que la adscripción de medios no es obligatoria, pero el Anexo II.2 la exige",
+   "cite": "PCAP p.12 · PCAP p.60–61"
+  },
+  {
+   "text": "No se aclara si la solvencia económica debe cumplirse cada año o en promedio",
+   "cite": "PCAP p.11"
+  }
+ ]
+}

@@ -1,0 +1,317 @@
+{
+ "schema": 1,
+ "id": "20914004",
+ "reviewed": "2026-11-29",
+ "title": "Licencias y soporte de la plataforma Exact de la Fundación EOI",
+ "buyer": "Fundación EOI",
+ "buyer_key": "Dirección General de la Fundación EOI",
+ "province": "Madrid",
+ "cpv": "72000000",
+ "ref": "2026_040_SARA",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=GSpez1Mmxz6cTfjQf3USOg%3D%3D",
+ "deadline": "2026-12-14",
+ "deadline_time": "10:00",
+ "questions_until": "2026-12-08",
+ "questions_cite": "PCAP p.18",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.18",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 35,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suministro de licencias Exact, mantenimiento y entorno de test (1 año)",
+   "budget": 88666.34,
+   "months": 12
+  },
+  {
+   "n": 2,
+   "label": "Soporte, mantenimiento y desarrollo evolutivo de Exact (1 año)",
+   "budget": 99040,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.2–3",
+ "max_lots_award": 2,
+ "max_lots_per_team": 2,
+ "lots_rule": "El pliego no limita cuántos lotes puede ganar un licitador.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor de los últimos 3 ejercicios de al menos 132.999,81 € (lote 1) o 148.560,00 € (lote 2)",
+   "question": "¿Cuál fue tu volumen de negocios en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil (o declaración del IRPF en personas físicas)"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Suministros de igual o similar naturaleza en los últimos 3 años por al menos 62.066,57 € (lote 1) o 69.328,00 € (lote 2)",
+   "question": "¿Cuánto has facturado en suministros o servicios similares a este contrato en los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.5–6",
+   "proof": "Relación de trabajos con importe, fechas y cliente, y certificados de buena ejecución"
+  },
+  {
+   "id": "iso9001",
+   "kind": "yesno",
+   "label": "Certificado ISO 9001",
+   "rule": "Certificado UNE-EN ISO/IEC 9001 para las actividades de cada lote (se admite equivalente de la UE)",
+   "question": "¿Tienes certificado ISO 9001 (o equivalente de la UE) para estos servicios?",
+   "cite": "PCAP p.6",
+   "proof": "Certificado en vigor"
+  },
+  {
+   "id": "exact_partner",
+   "kind": "yesno",
+   "label": "Partner certificado de Exact",
+   "rule": "Certificado de partner de EXACT en Insight, Synergy y Globe para cada lote",
+   "question": "¿Tienes certificado de partner de Exact en Insight, Synergy y Globe?",
+   "cite": "PCAP p.6",
+   "proof": "Certificado del fabricante"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo del lote 2",
+   "rule": "Responsable (5 años en proyectos TIC y 5 en Exact), técnico de soporte (2 años en Exact) y desarrollador (1 año en Exact)",
+   "question": "¿Tienes un responsable con 5 años en proyectos TIC y Exact, un técnico con 2 años en Exact y un desarrollador con 1 año en Exact?",
+   "cite": "PPT p.15–16",
+   "proof": "Currículos con proyectos, tecnologías, rol, cliente y periodo"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificado ENS nivel medio",
+   "rule": "Condición especial de ejecución: certificado ENS nivel medio, exigible también a subcontratistas",
+   "question": "¿Tienes el certificado ENS de nivel medio?",
+   "cite": "PCAP p.11",
+   "proof": "Certificado ENS en vigor"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "resp",
+   "label": "Responsable del servicio",
+   "short": "responsable del servicio"
+  },
+  {
+   "id": "sop",
+   "label": "Soporte técnico y mantenimiento",
+   "short": "soporte técnico"
+  },
+  {
+   "id": "dev",
+   "label": "Desarrollador",
+   "short": "desarrollador"
+  }
+ ],
+ "roles_question": "¿Cuántos años de experiencia en Exact tiene cada perfil del equipo del lote 2?",
+ "criteria": [
+  {
+   "id": "price_support",
+   "kind": "price",
+   "name": "Precio mensual de soporte (lote 2)",
+   "pts": 35,
+   "formula": "linear_min",
+   "how": "Puntos = 35 × [1 − (precio anual − el más bajo) / el más bajo], precio anual = 12 × precio mensual. Si es el doble o más, 0. Pliego: 3,5 sobre 10.",
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "price_hour",
+   "kind": "price",
+   "name": "Precio hora de desarrollo evolutivo (lote 2)",
+   "pts": 20,
+   "formula": "linear_min",
+   "how": "Puntos = 20 × [1 − (precio hora − el más bajo) / el más bajo]. Máximo 80 €/hora. Pliego: 2 sobre 10.",
+   "cite": "PCAP p.9–10"
+  },
+  {
+   "id": "exp_rpa",
+   "kind": "choice",
+   "name": "Experiencia del desarrollador en Exact RPA",
+   "pts": 10,
+   "question": "¿Cuántos años de experiencia en Exact RPA tiene el desarrollador que propones?",
+   "options": [
+    {
+     "label": "2 años o menos",
+     "pts": 0
+    },
+    {
+     "label": "3 años o más",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.10 · PCAP p.16",
+   "note": "El pliego da 1 punto por año adicional por encima de 2 años, con máximo de 1 punto sobre 10. Lo traducimos a 10 puntos en esta escala."
+  },
+  {
+   "id": "plan_start",
+   "kind": "judgement",
+   "name": "Plan de puesta en marcha",
+   "pts": 15,
+   "how": "Hasta 1,50 puntos sobre 10. Valora el arranque del servicio con el menor impacto para el usuario.",
+   "cite": "PCAP p.8 · PPT p.12",
+   "note": "Umbral mínimo de juicio de valor: 1,75 de 3,50 (50 %), equivalente a 17,5 de 35 puntos de juicio."
+  },
+  {
+   "id": "plan_exec",
+   "kind": "judgement",
+   "name": "Plan de ejecución y mejora continua",
+   "pts": 20,
+   "how": "Hasta 2,00 puntos sobre 10. Valora herramientas y acciones para reducir tiempos, tiques repetidos y mejorar rendimiento.",
+   "cite": "PCAP p.8 · PPT p.19"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.7 · PCAP p.18",
+  "note": "El pliego no fija el umbral: remite al artículo 85 del RGLC. Confirmar con el órgano antes de presentar la oferta."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours_month": 88,
+  "dev_hours_year": 410,
+  "cite": "PPT p.7 · PCAP p.3",
+  "note": "Soporte estimado en 88 horas al mes; desarrollo evolutivo estimado en 410 horas al año, pagado por horas aceptadas."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.10 · PCAP p.15",
+  "note": "El pliego no menciona garantía provisional ni complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "ans",
+   "label": "Penalidades por ANS: 90 % de incidencias dentro de plazo; si no, 5 % de la cuota mensual",
+   "cite": "PCAP p.25 · PPT p.14",
+   "weight": 3
+  },
+  {
+   "id": "team_change",
+   "label": "Cambios en el equipo: preaviso de 15 días hábiles y penalidad diaria del 0,25 %",
+   "cite": "PPT p.17 · PCAP p.25",
+   "weight": 2
+  },
+  {
+   "id": "milestones",
+   "label": "El desarrollo evolutivo se cobra solo tras la aceptación de cada entrega",
+   "cite": "PCAP p.4 · PPT p.10–11",
+   "weight": 2
+  },
+  {
+   "id": "data_ens",
+   "label": "Tratamiento de datos como encargado y ENS nivel medio: obligaciones esenciales",
+   "cite": "PCAP p.11 · PCAP p.27–32",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a la capacidad de otras entidades con su DEUC y compromiso (art. 75 LCSP).",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.13–14 · PCAP p.17 · PCAP p.21"
+ },
+ "specific_checks": [
+  {
+   "text": "El equipo del lote 2 es obligación esencial: cambiarlo sin justificación puede resolver el contrato",
+   "cite": "PCAP p.6 · PPT p.17"
+  },
+  {
+   "text": "Antes de formalizar hay que declarar dónde están los servidores y desde dónde se presta el servicio",
+   "cite": "PCAP p.19 · PCAP p.31"
+  },
+  {
+   "text": "Si presentas oferta individual, no puedes figurar en una UTE del mismo lote",
+   "cite": "PCAP p.17"
+  },
+  {
+   "text": "Si otra empresa de tu grupo presenta oferta, hay que declararlo",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "No metas información de precio en los sobres 1 o 2",
+   "cite": "PCAP p.8 · PCAP p.15"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Regístrate en PLACSP con certificado electrónico y añade la licitación a «Mis Licitaciones»",
+   "cite": "PCAP p.16–17",
+   "help": "Guía de licitación electrónica de PLACSP"
+  },
+  {
+   "when": -8,
+   "task": "Reúne la ISO 9001 y el certificado de partner de Exact para cada lote",
+   "cite": "PCAP p.6",
+   "help": "Qué te falta según este diagnóstico"
+  },
+  {
+   "when": -6,
+   "task": "Envía las preguntas por la Plataforma antes del 8 de diciembre",
+   "cite": "PCAP p.18",
+   "help": "Preguntas sobre presupuesto con/sin IVA y lote 1"
+  },
+  {
+   "when": -5,
+   "task": "Prepara el sobre 1: DEUC y declaración responsable (Anexo 1)",
+   "cite": "PCAP p.13–14",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Redacta el sobre 2: resumen, oferta técnica (máximo 30 páginas), anexos (50) y confidencialidad",
+   "cite": "PCAP p.15 · PPT p.19",
+   "help": "Estructura del sobre 2"
+  },
+  {
+   "when": -2,
+   "task": "Rellena el sobre 3: Anexo 2 con precios de cada lote y CV del desarrollador",
+   "cite": "PCAP p.16 · PCAP p.38–39",
+   "help": "Rebaja recomendada por lote"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP rotula el presupuesto y el valor estimado como IVA incluido, pero el valor estimado es sin IVA según el texto y las cifras",
+   "cite": "PCAP p.2"
+  },
+  {
+   "text": "El lote 1 aparece como «máximo 8 puntos» en el encabezado y «máximo 10» en el desglose",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "El CPV del anuncio (72000000) no coincide con el primero del PCAP (48451000-4)",
+   "cite": "PCAP p.2 · anuncio PLACSP"
+  },
+  {
+   "text": "Las solvencias económica y técnica del lote 1 no coinciden exactamente con el 150 % y 70 % del precio sin IVA (diferencias de 0,30 € y 0,13 €). Se usan las cifras del pliego.",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "El umbral de baja anormal no está fijado en el pliego (remite al art. 85 RGLC)",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "El lote 1 puntúa solo precio; esta hoja modela los criterios del lote 2, que es el de mayor peso técnico",
+   "cite": "PCAP p.6–9"
+  }
+ ]
+}

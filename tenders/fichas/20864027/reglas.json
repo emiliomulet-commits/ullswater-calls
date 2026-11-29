@@ -1,0 +1,586 @@
+{
+ "schema": 1,
+ "id": "20864027",
+ "reviewed": "2026-11-29",
+ "title": "Software de gestión para los CAI de la Complutense (Madrid)",
+ "buyer": "Universidad Complutense de Madrid",
+ "buyer_key": "Rectorado de la Universidad Complutense de Madrid",
+ "province": "Madrid",
+ "cpv": "48781000",
+ "ref": "S-AB/2026/000413",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=2M%2FD6izMUAxq1DdmE7eaXg%3D%3D",
+ "deadline": "2026-12-10",
+ "deadline_time": "14:00",
+ "questions_until": "2026-11-28",
+ "questions_cite": "PCAP p.13",
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 20,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Licencias, implantación e integración (contrato único)",
+   "budget": 420000,
+   "months": null
+  }
+ ],
+ "lots_cite": "PCAP p.3–4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: no aplica límite por lotes.",
+ "lots_rule_cite": "PCAP p.2–3",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos 420.000 €",
+   "question": "¿Cuál fue tu facturación en tu mejor año entre los 3 últimos ejercicios cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.4",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Trabajos similares en 3 años por al menos el 70 % de la anualidad media (294.000 € con una sola anualidad; cálculo nuestro sobre los 420.000 €)",
+   "question": "¿Cuánto facturaste en trabajos similares (software de gestión, implantación o servicios TI) en el año de mayor ejecución de los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Certificados de los clientes, facturas o documentos que acrediten naturaleza e importe"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Esquema Nacional de Seguridad",
+   "rule": "Declaración de conformidad (básica) o certificación (media o alta) del ENS",
+   "question": "¿Tienes la declaración o certificación del Esquema Nacional de Seguridad que corresponde a la categoría del sistema?",
+   "cite": "PCAP p.85",
+   "proof": "Declaración de conformidad o certificación ENS"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 20,
+   "formula": "linear_min",
+   "k_pct": null,
+   "single_k_pct": null,
+   "how": "Fórmula lineal: 20 × (presupuesto base − tu oferta) / (presupuesto base − mejor oferta)",
+   "cite": "PCAP p.8"
+  },
+  {
+   "id": "j_ux",
+   "kind": "judgement",
+   "name": "Juicio: experiencia de usuario",
+   "pts": 6,
+   "how": "Memoria con capturas y ejemplos. Baremo: deficiente 0; insuficiente hasta 20 %; suficiente hasta 40 %; buena hasta 60 %; muy buena hasta 80 %; excelente hasta 100 %.",
+   "cite": "PCAP p.6–7"
+  },
+  {
+   "id": "j_data",
+   "kind": "judgement",
+   "name": "Juicio: explotación y analítica de datos",
+   "pts": 7,
+   "how": "Mismo baremo que el apartado anterior sobre 7 puntos.",
+   "cite": "PCAP p.7"
+  },
+  {
+   "id": "j_admin",
+   "kind": "judgement",
+   "name": "Juicio: administración y configuración",
+   "pts": 7,
+   "how": "Mismo baremo que el apartado anterior sobre 7 puntos.",
+   "cite": "PCAP p.7–8"
+  },
+  {
+   "id": "a1_1",
+   "kind": "choice",
+   "name": "Inventario de equipos y documentación técnica",
+   "pts": 2,
+   "question": "¿Tu solución permite inventariar equipos y asociarles su documentación técnica?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "a1_2",
+   "kind": "choice",
+   "name": "Trazabilidad del ciclo de vida de equipos",
+   "pts": 1.5,
+   "question": "¿Guarda el histórico de altas, puestas en servicio y cambios de ubicación de los equipos?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 1.5
+    }
+   ],
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "a1_3",
+   "kind": "choice",
+   "name": "Mantenimiento preventivo y correctivo",
+   "pts": 5,
+   "question": "¿Planifica, ejecuta y registra incidencias, averías y mantenimientos?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "a1_4",
+   "kind": "choice",
+   "name": "Calibraciones y verificaciones",
+   "pts": 5,
+   "question": "¿Gestiona calibraciones, verificaciones y cualificaciones con histórico y planificación?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "a1_5",
+   "kind": "choice",
+   "name": "Componentes, repuestos y consumibles",
+   "pts": 4,
+   "question": "¿Controla componentes, repuestos y consumibles asociados a cada equipo?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 4
+    }
+   ],
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "a1_6",
+   "kind": "choice",
+   "name": "Avisos y alertas de mantenimientos",
+   "pts": 2.5,
+   "question": "¿Configura avisos automáticos para mantenimientos y calibraciones?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 2.5
+    }
+   ],
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "a2_1",
+   "kind": "choice",
+   "name": "Fichas de materiales configurables",
+   "pts": 2,
+   "question": "¿Permite fichas de materiales con atributos configurables por el administrador?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "a2_2",
+   "kind": "choice",
+   "name": "Lotes y caducidades",
+   "pts": 2,
+   "question": "¿Controla lotes, fechas de caducidad y bloquea materiales caducados?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "a2_3",
+   "kind": "choice",
+   "name": "Preparaciones y reactivos internos",
+   "pts": 2,
+   "question": "¿Registra preparaciones internas y descuenta automáticamente materias primas?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "a2_4",
+   "kind": "choice",
+   "name": "Incidencias de calidad y cuarentena",
+   "pts": 2,
+   "question": "¿Registra incidencias de calidad y puede poner lotes en cuarentena?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.9–10"
+  },
+  {
+   "id": "a2_5",
+   "kind": "choice",
+   "name": "Existencias por ubicación jerárquica",
+   "pts": 2,
+   "question": "¿Gestiona existencias por ubicaciones jerárquicas (estanterías, neveras, almacenes)?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "a2_6",
+   "kind": "choice",
+   "name": "Entradas, salidas y consumos en tiempo real",
+   "pts": 2,
+   "question": "¿Actualiza el stock en tiempo real con entradas, salidas y consumos?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "a2_7",
+   "kind": "choice",
+   "name": "Stocks mínimos y alertas",
+   "pts": 2,
+   "question": "¿Configura stocks mínimos o de seguridad con alertas automáticas?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "a2_8",
+   "kind": "choice",
+   "name": "Reservas de material a solicitudes",
+   "pts": 2,
+   "question": "¿Permite reservar materiales para solicitudes, trabajos o muestras concretas?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "a2_9",
+   "kind": "choice",
+   "name": "Historial y exportación del inventario",
+   "pts": 2,
+   "question": "¿Guarda el historial completo de movimientos y exporta a CSV o Excel?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "a2_10",
+   "kind": "choice",
+   "name": "Códigos de barras y bidimensionales",
+   "pts": 2,
+   "question": "¿Lee e imprime códigos de barras o bidimensionales para artículos, lotes y ubicaciones?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "b1",
+   "kind": "choice",
+   "name": "Etiquetas para muestras",
+   "pts": 3,
+   "question": "¿Genera etiquetas con código de barras o bidimensional y se integra con lectores?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "b2",
+   "kind": "choice",
+   "name": "Acceso móvil nativo",
+   "pts": 2.5,
+   "question": "¿Ofrece apps nativas para iOS y Android, sin depender solo de una web adaptada?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 2.5
+    }
+   ],
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "b3",
+   "kind": "choice",
+   "name": "Otros gestores de bases de datos",
+   "pts": 2.5,
+   "question": "¿Es compatible con otros gestores de base de datos además de PostgreSQL, sin pérdida funcional?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 2.5
+    }
+   ],
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "support",
+   "kind": "choice",
+   "name": "Extensión del plazo de soporte",
+   "pts": 12,
+   "question": "¿Cuánto amplías el soporte más allá del año mínimo?",
+   "options": [
+    {
+     "label": "Sin ampliación",
+     "pts": 0
+    },
+    {
+     "label": "6 meses (prorrata)",
+     "pts": 6
+    },
+    {
+     "label": "1 año",
+     "pts": 12
+    }
+   ],
+   "cite": "PCAP p.11 · PCAP p.59"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.11",
+  "note": "El pliego remite al art. 149 LCSP y no fija un porcentaje. Pendiente de confirmar con la UCM antes de aplicar un umbral."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de dedicación. Lo fija el programa de trabajo que presenta el adjudicatario (PCAP p.20)."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.14"
+ },
+ "risk_flags": [
+  {
+   "id": "payments",
+   "label": "Dos pagos: al suministrar licencias y al terminar de conformidad la implantación",
+   "cite": "PCAP p.15",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades del 5 %, 10 % y demora de 0,60 € por cada 1.000 € diarios",
+   "cite": "PCAP p.17–18",
+   "weight": 3
+  },
+  {
+   "id": "servers",
+   "label": "Servidores: declarar ubicación y subcontratación, y cumplir el ENS",
+   "cite": "PCAP p.21 · PCAP p.85–87",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso por escrito de disponer de la solvencia durante todo el contrato",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.5 · PCAP p.11–12 · PCAP p.14–15"
+ },
+ "specific_checks": [
+  {
+   "text": "Indica en la oferta si subcontratas los servidores o sus servicios asociados, y declara dónde están ubicados y desde dónde se prestan",
+   "cite": "PCAP p.21 · PCAP p.91"
+  },
+  {
+   "text": "Asume el Protocolo de Acoso Sexual de la UCM y aplícalo a tu personal y subcontratistas",
+   "cite": "PCAP p.19"
+  },
+  {
+   "text": "Ofrece licencias perpetuas, no de suscripción, y entrégalas al día siguiente de la firma",
+   "cite": "PPT p.2–3"
+  },
+  {
+   "text": "Borra la información de los equipos que aportes y devuelve los datos al final del contrato",
+   "cite": "PCAP p.16 · PCAP p.92"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Reúne la declaración o certificación del ENS y las pruebas de solvencia económica y técnica (sobre 1)",
+   "cite": "PCAP p.11–12 · PCAP p.85",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -5,
+   "task": "Escribe la memoria técnica del juicio de valor, con ejemplos y capturas por apartado (sobre 2)",
+   "cite": "PCAP p.6–8 · PCAP p.12",
+   "help": "Estructura de apartados (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Rellena el Anexo I con el precio y las funcionalidades marcadas Sí/No, más la extensión del soporte (sobre 3)",
+   "cite": "PCAP p.56–59",
+   "help": "Simulador de precio (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La carátula dice que no hay que indicar subcontrataciones en la oferta, pero el pliego pide indicar si se subcontratan los servidores o servicios asociados",
+   "cite": "PCAP p.14 · PCAP p.21 · PCAP p.91"
+  },
+  {
+   "text": "El pliego exige instalación on-premise, pero también declarar dónde están los servidores y desde dónde se prestan los servicios",
+   "cite": "PPT p.2 · PPT p.6–7 · PCAP p.21"
+  },
+  {
+   "text": "No hay porcentaje para la baja anormal: solo se remite al art. 149 LCSP",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "No se sabe si ampliar el soporte más de un año suma más puntos",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "El pliego no indica la categoría del ENS (básica, media o alta)",
+   "cite": "PCAP p.85"
+  },
+  {
+   "text": "La cláusula 13 remite a la cláusula 7 para el desempate, pero el desempate está en las cláusulas 9 y 13",
+   "cite": "PCAP p.34 · PCAP p.27–28"
+  },
+  {
+   "text": "Los pliegos no indican fecha ni hora de cierre; se toma del anuncio (10 de diciembre a las 14:00). El plazo de preguntas terminó el 28 de noviembre",
+   "cite": "ANU · PCAP p.13 · PCAP p.28"
+  }
+ ]
+}

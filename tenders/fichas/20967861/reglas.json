@@ -1,0 +1,170 @@
+{
+ "schema": 1,
+ "id": "20967861",
+ "reviewed": "2026-11-29",
+ "title": "Renovación de 64 licencias VMware vSphere para SEITT",
+ "buyer": "SEITT (Sociedad Estatal de Infraestructuras del Transporte Terrestre)",
+ "buyer_key": "Sociedad Estatal de Infraestructuras del Transporte Terrestre, S.M.E., S.A.",
+ "province": "Madrid",
+ "cpv": "48218000",
+ "ref": "20264068-V",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=4mJXkmmdXLmLAncw3qdZkA%3D%3D",
+ "deadline": "2026-12-04",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": null,
+ "opening_days": null,
+ "opening_cite": "PCAP p.26",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Renovación de 64 licencias VMware vSphere (R3/R5 y AP-41)",
+   "budget": 16640,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.5–6",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Un único lote: el suministro no se divide y lo gana un solo adjudicatario.",
+ "lots_rule_cite": "PCAP p.5–6",
+ "requirements": [
+  {
+   "id": "rolece",
+   "kind": "yesno",
+   "label": "Inscripción en el ROLECE",
+   "rule": "Estar inscrito en el Registro Oficial de Licitadores y Empresas Clasificadas en la fecha final de presentación de ofertas, o haber pedido la inscripción antes",
+   "question": "¿Estás inscrito en el ROLECE, o pediste la inscripción antes del cierre?",
+   "cite": "PCAP p.18 · PCAP p.27",
+   "proof": "Certificado del ROLECE y acuse de la solicitud"
+  },
+  {
+   "id": "objeto_social",
+   "kind": "yesno",
+   "label": "Objeto social",
+   "rule": "El objeto social debe cubrir el suministro de licencias de software",
+   "question": "¿El objeto social de tu empresa incluye la venta de licencias de software?",
+   "cite": "PCAP p.7 · PCAP p.42",
+   "proof": "Escritura o estatutos inscritos en el Registro Mercantil"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (precio)",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "La oferta más baja recibe 100 puntos. Las demás, 100 × oferta más baja / su oferta. Ninguna oferta puede superar el presupuesto de 16.640 € sin IVA ni el precio máximo de 260 € por licencia.",
+   "cite": "PCAP p.29 · PCAP p.10 · PCAP p.20"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.9–10 · PCAP p.28",
+  "note": "El pliego remite al artículo 85 del RGLCAP sin escribir las cifras. Los valores 10 y 25 son supuestos orientativos que hay que confirmar con el órgano de contratación."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 8,
+  "note": "Estimación nuestra: declaración responsable, anexos y subida a la Plataforma. El pliego no fija horas de trabajo porque es un suministro de licencias."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.32",
+  "note": "El pliego no exige garantía provisional ni definitiva."
+ },
+ "risk_flags": [
+  {
+   "id": "activation",
+   "label": "Activación obligatoria el 16 de enero de 2027, con penalidades si se retrasa",
+   "cite": "PPT p.7 · PCAP p.38",
+   "weight": 3
+  },
+  {
+   "id": "payment",
+   "label": "Pago único anual, a 30 días de la factura, solo tras la activación",
+   "cite": "PCAP p.10 · PPT p.6",
+   "weight": 2
+  },
+  {
+   "id": "post_changes",
+   "label": "Cambios obligatorios tras la activación sin indicar si se pagan",
+   "cite": "PPT p.7 · PCAP p.37",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": false,
+  "integration_note": "El pliego no fija solvencia que integrar.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.18–19 · PCAP p.32 · PCAP p.39"
+ },
+ "specific_checks": [
+  {
+   "text": "Las licencias deben estar activas el 16 de enero de 2027. Si no, hay penalidades y el retraso puede llevar a la resolución.",
+   "cite": "PPT p.7 · PCAP p.34"
+  },
+  {
+   "text": "La entrega es solo electrónica, sin soportes físicos ni papel, y debes aportar una declaración responsable de cumplimiento.",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "Si participaste en la elaboración de las especificaciones técnicas, no puedes presentarte.",
+   "cite": "PCAP p.20"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -5,
+   "task": "Revisa el ROLECE y la declaración responsable (Anexo I) y confirma tu objeto social",
+   "cite": "PCAP p.21 · PCAP p.42",
+   "help": "Declaración responsable (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Prepara la oferta económica (Anexo II): precio por licencia y total sin IVA, con IVA aparte",
+   "cite": "PCAP p.44 · PCAP p.26",
+   "help": "Calculadora de precio (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Firma electrónicamente el archivo único y súbelo a la Plataforma antes de las 14:00",
+   "cite": "PCAP p.21–23",
+   "help": "Lista de comprobación (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP dice que las licencias de R3/R5 y AP-41 se licitan también en el expediente 20254079-V. Parece el mismo objeto: preguntar si hay duplicidad.",
+   "cite": "PCAP p.3 · PPT p.2"
+  },
+  {
+   "text": "La cláusula 29 indica que no hay modificaciones, pero el PPT obliga a hacer cambios tras la activación sin indicar si se pagan.",
+   "cite": "PCAP p.37 · PPT p.7"
+  },
+  {
+   "text": "Las cifras de la baja anormal no aparecen en el pliego (remite al artículo 85 del RGLCAP). Los valores de la regla son orientativos.",
+   "cite": "PCAP p.9–10 · PCAP p.28"
+  },
+  {
+   "text": "El pliego no fija plazo para preguntas. La fecha de cierre (4 de diciembre a las 14:00) viene del anuncio publicado en la Plataforma.",
+   "cite": "PCAP p.21 · PCAP p.23"
+  },
+  {
+   "text": "La cita del artículo de inscripción en el ROLECE no coincide entre la cláusula 18 (159.4.a) y el Anexo I (159.4.c).",
+   "cite": "PCAP p.27 · PCAP p.42"
+  }
+ ]
+}

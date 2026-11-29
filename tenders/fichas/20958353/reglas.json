@@ -1,0 +1,192 @@
+{
+ "schema": 1,
+ "id": "20958353",
+ "reviewed": "2026-11-29",
+ "title": "Ampliación de almacenamiento NetApp en la Autoridad Portuaria de Santa Cruz de Tenerife",
+ "buyer": "Autoridad Portuaria de Santa Cruz de Tenerife",
+ "buyer_key": "Presidencia de la Autoridad Portuaria de Santa Cruz de Tenerife",
+ "province": "Santa Cruz de Tenerife",
+ "cpv": "30200000",
+ "ref": "C2026-00060",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=cn%2FkytJt%2Bw5QFSeKCRun4Q%3D%3D",
+ "deadline": "2026-12-03",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "El pliego no lo indica",
+ "opening_days": null,
+ "opening_cite": "PCAP p.31",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suministro de 4 bandejas, 24 discos de 10 TB, licencias, soporte e instalación",
+   "budget": 99004.82,
+   "months": 6
+  }
+ ],
+ "lots_cite": "PCAP p.1–2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no hay división ni límite de lotes",
+ "lots_rule_cite": "PCAP p.1–2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 148507.22,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 148.507,22 € en el mejor de los 3 últimos ejercicios",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 69303.38,
+   "label": "Solvencia técnica",
+   "rule": "Suministros similares (CPV 302) por al menos 69.303,38 € sin IGIC en el año de mayor ejecución de los últimos 3 años",
+   "question": "¿Cuánto facturaste en suministros similares (informática o equipos de almacenamiento) en tu año de mayor ejecución de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Relación de suministros con importe, fecha y destinatario; certificados de buena ejecución"
+  },
+  {
+   "id": "two_contracts",
+   "kind": "yesno",
+   "label": "Dos contratos similares (versión más exigente, a confirmar)",
+   "rule": "La memoria pide dos contratos similares de al menos 69.303,38 € cada uno",
+   "question": "¿Tienes al menos dos contratos similares de almacenamiento o equipos informáticos de 69.303,38 € o más en los últimos 3 años?",
+   "cite": "ANX3 p.9",
+   "proof": "Certificados de buena ejecución de los dos contratos"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (precio sin IGIC)",
+   "pts": 100,
+   "formula": "log10",
+   "how": "100 puntos a la oferta más baja. Las demás: 100 × (1 + log10 de la mejor oferta dividida entre la tuya). Una oferta un 1 % más cara pierde unos 0,4 puntos.",
+   "note": "Fórmula logarítmica, no lineal. Debe aplicarse tal cual; no está entre las fórmulas habituales.",
+   "cite": "PCAP p.72–73 · ANX3 p.11"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 30,
+  "single_pct": 30,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.74 · ANX3 p.12",
+  "note": "Con 3 o más ofertas: más de un 30 % por debajo de la media. Con 2: más de un 30 % por debajo de la otra. Con 1: más de un 30 % por debajo del presupuesto sin IGIC. El pliego dice «un 30 %», no puntos porcentuales: confirmar con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 30,
+  "note": "Estimación de la preparación de la oferta (no sale de los pliegos)"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.4 · PCAP p.41–42",
+  "note": "Garantía complementaria: no se exige según el cuadro."
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Pago único al final, tras la instalación y el Acta de Recepción",
+   "cite": "ANX3 p.8",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidad por retraso de 0,60 € por cada 1.000 € y día (unos 59 € diarios)",
+   "cite": "PCAP p.47",
+   "weight": 2
+  },
+  {
+   "id": "no_signing",
+   "label": "Si no formalizas o no presentas garantía: penalidad del 3 % del presupuesto (unos 2.970 €)",
+   "cite": "PCAP p.41 · PCAP p.43",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito de la entidad, que no puede estar incursa en prohibición de contratar. El órgano puede exigir responsabilidad solidaria.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.18–19 · PCAP p.21 · PCAP p.51–52 · ANX3 p.13"
+ },
+ "specific_checks": [
+  {
+   "text": "Si tu empresa o una vinculada participó en preparar las especificaciones técnicas, no puedes concurrir salvo que no haya otra forma de garantizar la igualdad",
+   "cite": "PCAP p.19"
+  },
+  {
+   "text": "El equipo debe proceder de NetApp o de un distribuidor oficial autorizado, nuevo, sin uso y en embalaje original",
+   "cite": "PPT p.3"
+  },
+  {
+   "text": "Solo puedes presentar una oferta, individual o en UTE",
+   "cite": "PCAP p.23"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Reúne las cuentas anuales de los 3 últimos ejercicios y la relación de suministros similares con importes, fechas y destinatarios",
+   "cite": "PCAP p.5",
+   "help": "Checklist de solvencia (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Prepara el Anexo 1 con el importe sin IGIC y la declaración responsable",
+   "cite": "PCAP p.60",
+   "help": "Rebaja recomendada (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Pide por escrito al fabricante o al mayorista el precio de 4 bandejas, 24 discos de 10 TB, licencias y soporte hasta 2031",
+   "cite": "PPT p.3 · ANX3 p.7",
+   "help": "Comparador de precios (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Solvencia técnica: el PCAP pide 69.303,38 € en el año de mayor ejecución; la memoria pide dos contratos similares de esa cifra",
+   "cite": "PCAP p.5 · ANX3 p.9"
+  },
+  {
+   "text": "Obligaciones esenciales: el cuadro dice «No procede»; la memoria califica la protección de datos como obligación esencial",
+   "cite": "PCAP p.7 · ANX3 p.12–13"
+  },
+  {
+   "text": "Desempate: el Anexo 5 remite al art. 147.2 LCSP; la cláusula 22 usa criterios sociales distintos (discapacidad, temporalidad, mujeres, sorteo)",
+   "cite": "PCAP p.73 · PCAP p.32–34"
+  },
+  {
+   "text": "Soporte del fabricante hasta el 28/02/2031 con un contrato de 6 meses sin prórroga; el presupuesto no separa licencias ni soporte",
+   "cite": "PCAP p.3 · PPT p.4 · ANX3 p.5–7"
+  },
+  {
+   "text": "La solvencia técnica de la memoria habla de «electrónica de red», no de almacenamiento",
+   "cite": "ANX3 p.9–10"
+  },
+  {
+   "text": "Las partidas del presupuesto suman 99.004,81 €, no 99.004,82 €",
+   "cite": "ANX3 p.7 · PCAP p.2"
+  },
+  {
+   "text": "El pliego habla de un plazo de entrega e instalación fijado, pero no indica cuántos días son",
+   "cite": "ANX3 p.11"
+  }
+ ]
+}

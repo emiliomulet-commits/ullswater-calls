@@ -1,0 +1,262 @@
+{
+ "schema": 1,
+ "id": "20997673",
+ "reviewed": "2026-11-29",
+ "title": "Anonimización de documentos de transparencia en la Generalitat de Catalunya",
+ "buyer": "Departament de la Presidència (Generalitat de Catalunya)",
+ "buyer_key": "Departament de la Presidència",
+ "province": "Barcelona",
+ "cpv": "72512000",
+ "ref": "PR-2027-50",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/c95c7518-40bc-4aed-bf2d-e391ddb591e5/300948211",
+ "deadline": "2026-12-09",
+ "deadline_time": "14:00",
+ "questions_until": "2026-11-27",
+ "questions_cite": "PCAP p.15",
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "Plataforma de Serveis de Contractació Pública de la Generalitat",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Anonimización de resoluciones y comunicaciones SAIP (todo el contrato)",
+   "budget": 14235.8,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.1–2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se adjudica el contrato completo.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.8,
+   "label": "Solvencia económica",
+   "rule": "Volumen de negocios del mejor de los 3 últimos años de al menos 25.624,44 € (1,8 veces el presupuesto)",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los últimos tres disponibles?",
+   "unit": "€",
+   "cite": "PCAP p.3",
+   "proof": "No indicado en el pliego"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia técnica",
+   "rule": "Servicios iguales o similares en el año de mayor ejecución de los últimos 3 años de al menos 14.235,80 € sin IVA",
+   "question": "¿Cuánto facturaste en servicios de gestión documental o similares en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.3",
+   "proof": "No indicado en el pliego"
+  },
+  {
+   "id": "new_company",
+   "kind": "yesno",
+   "label": "Empresa de nueva creación",
+   "rule": "Si tiene menos de 5 años: plantilla mínima de 3 trabajadores y un directivo, sin declarar servicios concretos",
+   "question": "Si tu empresa tiene menos de 5 años, ¿tienes al menos 3 trabajadores y un directivo?",
+   "cite": "PCAP p.3",
+   "proof": "Declaración responsable (Anexo 1)"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (precio unitario)",
+   "pts": 50,
+   "formula": "linear_min",
+   "ref_max_price": 2.12,
+   "how": "50 puntos a la mejor oferta; se restan puntos según la distancia a la mejor, con referencia al precio máximo de 2,12 €. Las ofertas por encima de 2,12 € quedan excluidas",
+   "note": "Pv = 50 × [1 − (Ov − Om) / IL], con IL = 2,12 € y VP = 1. Es una fórmula lineal respecto al precio máximo, no respecto a la media.",
+   "cite": "PCAP p.4–5 · PCAP p.39"
+  },
+  {
+   "id": "delivery",
+   "kind": "choice",
+   "name": "Reducción del plazo de entrega",
+   "pts": 30,
+   "question": "¿En cuántos días puedes entregar el documento anonimizado?",
+   "options": [
+    {
+     "label": "5 días o menos",
+     "pts": 30
+    },
+    {
+     "label": "6 días",
+     "pts": 20
+    },
+    {
+     "label": "7 días",
+     "pts": 15
+    },
+    {
+     "label": "8 días",
+     "pts": 10
+    },
+    {
+     "label": "9 días",
+     "pts": 5
+    },
+    {
+     "label": "10 días",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.4–5 · PCAP p.39"
+  },
+  {
+   "id": "response",
+   "kind": "choice",
+   "name": "Capacidad de respuesta ante incidencias",
+   "pts": 20,
+   "question": "¿En cuántas horas corriges un error de anonimización que detecte el Departamento?",
+   "options": [
+    {
+     "label": "24 horas o menos",
+     "pts": 20
+    },
+    {
+     "label": "48 horas",
+     "pts": 15
+    },
+    {
+     "label": "72 horas",
+     "pts": 10
+    },
+    {
+     "label": "96 horas",
+     "pts": 5
+    },
+    {
+     "label": "Más de 96 horas",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.5 · PCAP p.40"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 35,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.5",
+  "note": "Con 3 o más ofertas, el pliego combina la puntuación de los demás criterios con la media del precio (fórmula compleja de PCAP p.5); aquí se simplifica a un 20 % por debajo de la media. Con 2 ofertas: diferencia superior al 20 % en precio y en el resto de puntos. Con una oferta: más de un 35 % por debajo de 2,12 €. Confirmar con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 1119,
+  "cite": "PPT p.1–2",
+  "note": "Estimación: 6.715 documentos × 10 minutos de revisión (PPT p.1–2). El pliego no fija horas del adjudicatario; el cálculo es orientativo."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.3",
+  "note": "Garantía definitiva exenta. El pliego no indica garantía provisional ni complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "volume",
+   "label": "Sin volumen garantizado: solo se paga lo que se sirva; estimación de 6.715 documentos en 2027",
+   "cite": "PCAP p.2 · PPT p.2",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidad por demora de 0,60 € por cada 1.000 € del precio al día",
+   "cite": "PCAP p.21",
+   "weight": 2
+  },
+  {
+   "id": "ethics",
+   "label": "Penalidades por incumplir principios éticos: mínimo 0,60 € por cada 1.000 €, hasta el 10 % por penalidad y el 50 % del total",
+   "cite": "PCAP p.34",
+   "weight": 2
+  },
+  {
+   "id": "essential",
+   "label": "Incumplir obligaciones de datos personales puede resolver el contrato",
+   "cite": "PCAP p.27–28 · PCAP p.31",
+   "weight": 3
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no regula la integración de solvencia",
+  "ute": true,
+  "subcontracting": false,
+  "cite": "PCAP p.6 · PCAP p.14 · PCAP p.21"
+ },
+ "specific_checks": [
+  {
+   "text": "Firmar el acuerdo de encargo del tratamiento de datos antes de empezar y formar al personal en protección de datos",
+   "cite": "PCAP p.6–7 · PPT p.3"
+  },
+  {
+   "text": "Declarar la ubicación de los servidores y desde dónde se prestan los servicios, y comunicar cualquier cambio",
+   "cite": "PCAP p.37 · PCAP p.27–28"
+  },
+  {
+   "text": "Al menos el 20 % de las nuevas contrataciones para el contrato, en colectivos especialmente protegidos",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "Revisar los archivos con antivirus: si llegan con virus, la empresa queda excluida",
+   "cite": "PCAP p.15"
+  },
+  {
+   "text": "Declarar la ausencia de conflicto de interés al presentar la oferta",
+   "cite": "PCAP p.17 · PCAP p.28–29"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -3,
+   "task": "Firma la declaración responsable (Anexo 1) y designa a las personas autorizadas para las notificaciones electrónicas",
+   "cite": "PCAP p.36–38",
+   "help": "Borrador (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Rellena la oferta económica (Anexo 2): precio unitario y casillas de plazo y de incidencias",
+   "cite": "PCAP p.39–40",
+   "help": "Rebaja recomendada por documento"
+  },
+  {
+   "when": -5,
+   "task": "Confirma que tu equipo puede entregar en 5 días y corregir errores en 24 horas",
+   "cite": "PPT p.3–4",
+   "help": "Lo que te falta según este diagnóstico"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El procedimiento dice que se exime de acreditar solvencia, pero el apartado F fija cifras de solvencia económica y técnica",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "La hora de cierre aparece como XX:X0 / XX:X1 en el PCAP; el anuncio indica las 14:00",
+   "cite": "PCAP p.15 · anuncio"
+  },
+  {
+   "text": "El plazo de corrección de errores llega a 120 horas (PPT), pero el criterio no puntúa por encima de 96 horas",
+   "cite": "PPT p.3 · PCAP p.5"
+  },
+  {
+   "text": "Idioma de los documentos anonimizados no aclarado: PPT admite aranés, catalán, castellano e inglés; PCAP exige entregar al menos en catalán",
+   "cite": "PPT p.3 · PCAP p.25"
+  }
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "schema": 1,
+ "id": "21008881",
+ "reviewed": "2026-11-29",
+ "title": "Renovación de las licencias Qlik de umivale Activa para 2027",
+ "buyer": "umivale Activa",
+ "buyer_key": "Gerencia umivale Activa, Mutua Colaboradora con la Seguridad Social número 3",
+ "province": "Valencia",
+ "cpv": "48000000",
+ "ref": "SUM-26-0381-MEI",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=1%2Fo8TgOV6AMS7pcxhTeWOg%3D%3D",
+ "deadline": "2026-12-15",
+ "deadline_time": "14:00",
+ "questions_until": "2026-12-09",
+ "questions_cite": "PCAP p.12",
+ "opening_days": 10,
+ "opening_cite": "PCAP p.24",
+ "platform": "Portal de licitación de umivale Activa (Plyca)",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Renovación de mantenimiento y soporte de todas las licencias Qlik (único contrato)",
+   "budget": 76500,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.3–4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: el contrato se adjudica como un único suministro.",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios en el mejor de los últimos 3 años de al menos 114.750 € (una vez y media el valor estimado)",
+   "question": "¿Cuál fue tu volumen anual de negocios en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Extracto de cuentas anuales depositadas en el Registro Mercantil o modelo oficial presentado en la Agencia Tributaria"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Suministros de igual o similar naturaleza en los últimos 3 años, con importe anual acumulado de al menos 53.550 € en el mejor año (70 % del valor estimado, cálculo nuestro)",
+   "question": "¿Cuánto facturaste en suministros de igual o similar naturaleza en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Declaración responsable y al menos 3 certificados de buena ejecución (los suministros a umivale Activa no cuentan)"
+  },
+  {
+   "id": "qlik_partner",
+   "kind": "yesno",
+   "label": "Partner oficial de Qlik",
+   "rule": "Partner oficial del fabricante Qlik, en vigor, con capacidad para comercializar y gestionar renovaciones de estos productos",
+   "question": "¿Eres partner oficial de Qlik, con certificado en vigor que cubra la gestión de renovaciones de estos productos?",
+   "cite": "PCAP p.6 · PPT p.5",
+   "proof": "Certificado de Qlik o documentación oficial del fabricante"
+  },
+  {
+   "id": "rolece",
+   "kind": "yesno",
+   "label": "Inscripción en ROLECE",
+   "rule": "Inscrito en el Registro Oficial de Licitadores y Empresas Clasificadas, o con solicitud de inscripción presentada antes del cierre",
+   "question": "¿Estás inscrito en ROLECE, o presentaste la solicitud de inscripción antes del cierre?",
+   "cite": "PCAP p.8 · PCAP p.23",
+   "proof": "Certificado de ROLECE o acuse de recibo de la solicitud"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "La oferta más baja obtiene 100 puntos. El resto: (oferta más baja ÷ tu oferta) × 100, con dos decimales redondeados al alza. El precio máximo es 76.500,00 € sin IVA.",
+   "cite": "PCAP p.6–7"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 25,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.7",
+  "note": "Con 3 o más ofertas: más de 25 unidades porcentuales por debajo de la media aritmética. Con 2 ofertas el pliego fija 20 unidades porcentuales sobre la otra oferta, que el motor no calcula igual. Una oferta única no se considera anormal. Conviene confirmarlo con la mutua."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 20,
+  "note": "Estimación nuestra, no sale del pliego: gestión de las renovaciones y de la documentación de acreditación."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.5"
+ },
+ "risk_flags": [
+  {
+   "id": "single_payment",
+   "label": "Pago único tras acreditar la renovación de todas las licencias",
+   "cite": "PPT p.6",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora (0,60 € por cada 1.000 € al día) y por ejecución defectuosa (hasta el 10 % y el 50 % en total)",
+   "cite": "PCAP p.41–42",
+   "weight": 2
+  },
+  {
+   "id": "partner_dependency",
+   "label": "Sin ser partner oficial de Qlik no se puede presentar oferta, y hay que mantenerlo durante el contrato",
+   "cite": "PCAP p.6 · PPT p.6",
+   "weight": 3
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "El pliego permite basarse en la solvencia de otras entidades con compromiso escrito de disponer de sus medios durante todo el contrato. El partner de Qlik no cuenta como subcontratación.",
+  "ute": true,
+  "subcontracting": false,
+  "cite": "PCAP p.5 · PCAP p.20–21"
+ },
+ "specific_checks": [
+  {
+   "text": "El certificado de partner de Qlik debe estar en vigor y cubrir los productos de la licitación",
+   "cite": "PCAP p.6 · PPT p.5"
+  },
+  {
+   "text": "Los suministros hechos a umivale Activa no cuentan para la solvencia técnica",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "La prestación principal no se puede subcontratar",
+   "cite": "PCAP p.5"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Consigue o renueva el certificado de partner oficial de Qlik (sin él no puedes presentar oferta)",
+   "cite": "PCAP p.6 · PPT p.5",
+   "help": "Lista de comprobación (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Reúne las cuentas anuales depositadas o el modelo oficial de la AEAT para acreditar el volumen de negocios",
+   "cite": "PCAP p.5",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -6,
+   "task": "Envía preguntas por el Portal de licitación antes del 9 de diciembre (sobre la cuestión del pago y de los sobres)",
+   "cite": "PCAP p.12",
+   "help": "Borrador de preguntas (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Prepara la declaración de suministros similares y los 3 certificados de buena ejecución",
+   "cite": "PCAP p.6",
+   "help": "Borrador de declaración (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Completa el sobre único: Anexo I, oferta en Plyca, ROLECE y certificado de cuenta bancaria",
+   "cite": "PCAP p.8 · PCAP p.23–24",
+   "help": "Revisión de sobre (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP habla de un sobre único (C), pero también describe un sobre A y un sobre C",
+   "cite": "PCAP p.8 · PCAP p.22–23"
+  },
+  {
+   "text": "El pago es único al final (PPT), pero el PCAP menciona facturas mensuales y pagos en cada vencimiento",
+   "cite": "PPT p.6 · PCAP p.17–18"
+  },
+  {
+   "text": "El cuadro resumen dice que no cabe recurso especial, pero el texto general lo describe para los actos del art. 44 LCSP",
+   "cite": "PCAP p.3 · PCAP p.13"
+  },
+  {
+   "text": "La solvencia técnica se acredita en la oferta (sobre C) y también se comprueba en el Registro de Licitadores",
+   "cite": "PCAP p.8 · PCAP p.20"
+  },
+  {
+   "text": "El plazo de presentación se fija en 15 días naturales desde la publicación, pero el pliego no indica la fecha de publicación; la fecha de cierre procede de los datos del anuncio",
+   "cite": "PCAP p.7"
+  }
+ ]
+}
