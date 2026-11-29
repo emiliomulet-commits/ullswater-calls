@@ -43,12 +43,9 @@ MAX_CHARS = int(os.environ.get("FICHA_MAX_CHARS", "2400000"))  # ~700k tokens of
 PRICES = {  # $ per million tokens: input, output, cache read (cache write = 1.25 x input)
     "claude-opus-5-5": (4.0, 20.0, 0.20), "claude-sonnet-5-5": (2.0, 10.0, 0.10), "claude-haiku-5-5": (0.10, 0.50, 0.01),
 }
-FLUENCE = MODEL.startswith("anthropic/")  # Fluence (inference.fluence.cloud): reseller with an Anthropic-compatible API, model ids like anthropic/claude-sonnet-5.5
-FLUENCE_PRICES = {  # $ per million tokens quoted on 29-11-2026 (input, output, cache read); quoted, the bill can differ
-    "anthropic/claude-opus-5.5": (0.90, 4.50, 0.045), "anthropic/claude-sonnet-5.5": (0.45, 2.25, 0.0225), "anthropic/claude-haiku-5.5": (0.0554, 0.277, 0.0055),
-}
+FLUENCE = MODEL.startswith("fluence:")  # FICHA_MODEL="fluence:<catalog id>": any model through Fluence Inference (OpenAI-compatible)
 if FLUENCE:
-    BATCH = False  # Fluence has no batch API
+    BATCH = False  # the Batch API is Anthropic's; Fluence answers each request directly
 LONG = {"claude-haiku-5-5": (100_000, 5.0)}  # Haiku 5.5: prompts over 100k tokens cost 5x ($0.50 / $2.50 per M)
 EUR_PER_USD = float(os.environ.get("EUR_PER_USD", "0.92"))
 CODE = {"Legal": "PCAP", "Technical": "PPT", "General": "ANU"}
@@ -520,17 +517,16 @@ lots[].budget sin IVA y que cuadre con la ficha, deadline igual que en la ficha.
 
 
 def price(usage):
+    if FLUENCE:  # Fluence prices vary by route: FLUENCE_PRICES="in,out,cache" ($/M) for the estimate; the real spend is on the Fluence panel (Uso)
+        pin, pout, pc = (float(x) for x in os.environ.get("FLUENCE_PRICES", "0,0,0").split(","))
+        c = usage.get("cache_read_input_tokens", 0)
+        return round(((usage.get("input_tokens", 0) - c) * pin + c * pc + usage.get("output_tokens", 0) * pout) / 1e6, 4)
     if MODEL.startswith("kimi"):  # Moonshot list price, $ per million tokens (override with KIMI_PRICES="in,out,cache")
         pin, pout, pc = (float(x) for x in os.environ.get("KIMI_PRICES", "2.00,10.00,0.20").split(","))
         c = usage.get("cache_read_input_tokens", 0)
         return round(((usage.get("input_tokens", 0) - c) * pin + c * pc + usage.get("output_tokens", 0) * pout) / 1e6, 4)
     if MODEL.startswith("@cf/"):  # Workers AI: free daily allowance, then ~0.27 $/M input and 0.85 $/M output (llama-4-scout)
         return round((usage.get("input_tokens", 0) * 0.27 + usage.get("output_tokens", 0) * 0.85) / 1e6, 4)
-    if FLUENCE:
-        pin, pout, pc = FLUENCE_PRICES.get(MODEL, FLUENCE_PRICES["anthropic/claude-sonnet-5.5"])
-        u = usage
-        return round((u.get("input_tokens", 0) * pin + u.get("cache_creation_input_tokens", 0) * pin * 1.25
-                      + u.get("cache_read_input_tokens", 0) * pc + u.get("output_tokens", 0) * pout) / 1e6, 4)
     if "usd_calls" in usage:  # priced call by call (long-context tiers)
         return round(usage["usd_calls"] / (2 if BATCH else 1), 4)
     pin, pout, pcache = PRICES.get(MODEL, PRICES["claude-opus-5-5"])
@@ -609,15 +605,23 @@ def call_cf(system, messages, usage):
     return out, "end"
 
 
+def oa_conf():
+    """(name, key, base URL, model id, max output tokens) of the OpenAI-compatible provider: Fluence Inference or Kimi."""
+    if FLUENCE:
+        return ("fluence", os.environ.get("FLUENCE_API_KEY", "").strip(), os.environ.get("FLUENCE_BASE_URL", "https://api.fluence.cloud/v1"),
+                MODEL.split(":", 1)[1], int(os.environ.get("FLUENCE_MAX_TOKENS", "64000")))
+    return ("kimi", os.environ.get("KIMI_API_KEY", "").strip(), os.environ.get("KIMI_BASE_URL", "https://api.moonshot.ai/v1"),
+            MODEL, int(os.environ.get("KIMI_MAX_TOKENS", "32000")))
+
+
 def call_kimi(system, messages, usage):
-    """Kimi (Moonshot AI) through its OpenAI-compatible API, same prompts. Streamed so long answers do not time out."""
+    """Kimi (Moonshot AI) or Fluence Inference through the OpenAI-compatible API, same prompts. Streamed so long answers do not time out."""
     import urllib.request
     import urllib.error
-    key = os.environ["KIMI_API_KEY"].strip()
-    base = os.environ.get("KIMI_BASE_URL", "https://api.moonshot.ai/v1")
+    name, key, base, model_id, max_out = oa_conf()
     flat = [{"role": "system", "content": system}] + [
         {"role": m["role"], "content": m["content"] if isinstance(m["content"], str) else "".join(b["text"] for b in m["content"])} for m in messages]
-    body = json.dumps({"model": MODEL, "messages": flat, "max_tokens": int(os.environ.get("KIMI_MAX_TOKENS", "32000")),
+    body = json.dumps({"model": model_id, "messages": flat, "max_tokens": max_out,
                        "stream": True, "stream_options": {"include_usage": True}}).encode()
     for attempt in range(4):
         try:
@@ -640,12 +644,12 @@ def call_kimi(system, messages, usage):
             break
         except urllib.error.HTTPError as e:
             msg = e.read()[:300].decode("utf-8", "replace")
-            print("kimi http", e.code, msg, flush=True)
+            print(name, "http", e.code, msg, flush=True)
             if e.code in (400, 401, 402, 403, 404) or attempt == 3:
-                raise RuntimeError(f"kimi {e.code}: {msg}")
+                raise RuntimeError(f"{name} {e.code}: {msg}")
             time.sleep(30 * (attempt + 1))
         except Exception as e:  # noqa: BLE001
-            print("kimi retry", attempt, type(e).__name__, str(e)[:200], flush=True)
+            print(name, "retry", attempt, type(e).__name__, str(e)[:200], flush=True)
             if attempt == 3:
                 raise
             time.sleep(30 * (attempt + 1))
@@ -656,45 +660,8 @@ def call_kimi(system, messages, usage):
     return "".join(text), ("max_tokens" if stop == "length" else stop)
 
 
-def call_fluence(client, system, messages, usage):
-    """Fluence's Anthropic-compatible /v1/messages. No batch, no beta headers, at most 20,000 output tokens per answer:
-    when an answer is cut, ask the model to go on and glue the pieces together."""
-    sysb = [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}]
-    msgs, pieces, stop = list(messages), [], "end_turn"
-    for part in range(int(os.environ.get("FLUENCE_PARTS", "4"))):
-        for attempt in range(4):
-            try:
-                kw = dict(model=MODEL, max_tokens=int(os.environ.get("FLUENCE_MAX_TOKENS", "20000")), system=sysb, messages=msgs)
-                if os.environ.get("FLUENCE_EFFORT", "yes") == "yes":
-                    kw["extra_body"] = {"output_config": {"effort": EFFORT}}
-                msg = client.messages.create(**kw)
-                break
-            except Exception as e:  # noqa: BLE001
-                print("fluence retry", attempt, type(e).__name__, str(e)[:300], flush=True)
-                if attempt == 3:
-                    raise
-                time.sleep(20 * (attempt + 1))
-        u = msg.usage
-        for k in ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"):
-            usage[k] = usage.get(k, 0) + (getattr(u, k, 0) or 0)
-        usage["calls"] = usage.get("calls", 0) + 1
-        if msg.stop_reason == "refusal":
-            raise RuntimeError("refusal")
-        piece = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
-        pieces.append(piece)
-        stop = msg.stop_reason
-        if stop != "max_tokens":
-            break
-        usage["fluence_continued"] = usage.get("fluence_continued", 0) + 1
-        msgs = list(messages) + [{"role": "assistant", "content": "".join(pieces)},
-                                 {"role": "user", "content": "Tu respuesta se cortó. Continúa EXACTAMENTE desde el último carácter, sin repetir nada ni añadir comentarios."}]
-    return "".join(pieces), stop
-
-
 def call(client, system, messages, usage):
-    if FLUENCE:
-        return call_fluence(client, system, messages, usage)
-    if MODEL.startswith("kimi"):
+    if FLUENCE or MODEL.startswith("kimi"):
         return call_kimi(system, messages, usage)
     if MODEL.startswith("@cf/"):
         return call_cf(system, messages, usage)
@@ -954,6 +921,22 @@ def main():
         return
     if MODEL.startswith("@cf/"):  # free comparison: Cloudflare Workers AI reads at most ~131k tokens
         MAX_CHARS = min(MAX_CHARS, int(os.environ.get("FICHA_CF_MAX_CHARS", "280000")))
+    elif FLUENCE:  # context depends on the model: FICHA_FLUENCE_MAX_CHARS (default ~170k tokens, fits a 256k model with room to answer)
+        if not os.environ.get("FLUENCE_API_KEY", "").strip():
+            sys.exit("FLUENCE_API_KEY is empty: add it in GitHub › Settings › Secrets › Actions")
+        print("FLUENCE_API_KEY: set", flush=True)
+        import urllib.request
+        import urllib.error
+        _, key, base, model_id, _ = oa_conf()
+        try:  # the models this key can call, so a wrong name shows up in the log before any download
+            req = urllib.request.Request(base + "/models", headers={"Authorization": "Bearer " + key})
+            names = [m["id"] for m in json.load(urllib.request.urlopen(req, timeout=60)).get("data", [])]
+            print(f"fluence: {len(names)} models; {model_id} {'listed' if model_id in names else 'NOT listed'}", flush=True)
+            if model_id not in names:
+                sys.exit(f"Fluence does not list {model_id} for this key. Some ids: {', '.join(sorted(names)[:40])}")
+        except urllib.error.HTTPError as e:
+            sys.exit(f"Fluence rejects FLUENCE_API_KEY or is unreachable: {e.code} {e.read()[:200]!r}")
+        MAX_CHARS = min(MAX_CHARS, int(os.environ.get("FICHA_FLUENCE_MAX_CHARS", "520000")))
     elif MODEL.startswith("kimi"):  # 256k-token context
         if not os.environ.get("KIMI_API_KEY", "").strip():
             sys.exit("KIMI_API_KEY is empty: add it in GitHub › Settings › Secrets › Actions")
@@ -966,24 +949,6 @@ def main():
         except Exception as e:  # noqa: BLE001
             sys.exit(f"Kimi rejects KIMI_API_KEY or is unreachable: {type(e).__name__} {str(e)[:200]}")
         MAX_CHARS = min(MAX_CHARS, int(os.environ.get("FICHA_KIMI_MAX_CHARS", "520000")))
-    elif FLUENCE:
-        import anthropic
-        key = os.environ.get("FLUENCE_API_KEY", "").strip()
-        print("FLUENCE_API_KEY:", "set" if key else "NOT SET", flush=True)
-        if not key:
-            sys.exit("FLUENCE_API_KEY is empty: add it in GitHub › Settings › Secrets › Actions")
-        client = anthropic.Anthropic(api_key=key, base_url=os.environ.get("FLUENCE_BASE_URL", "https://api.fluence.cloud"), max_retries=4, timeout=1800)
-        try:
-            client.messages.create(model=MODEL, max_tokens=16, messages=[{"role": "user", "content": "ok"}])
-        except anthropic.AuthenticationError:
-            sys.exit("Fluence rejects FLUENCE_API_KEY (401): the key in GitHub secrets is not valid")
-        try:  # which Claude models this key can use, so the log shows the right names
-            import urllib.request
-            req = urllib.request.Request(os.environ.get("FLUENCE_BASE_URL", "https://api.fluence.cloud") + "/v1/models", headers={"Authorization": "Bearer " + key})
-            names = [m["id"] for m in json.load(urllib.request.urlopen(req, timeout=60)).get("data", []) if "claude" in m.get("id", "")]
-            print("fluence claude models:", ", ".join(sorted(names)), flush=True)
-        except Exception as e:  # noqa: BLE001
-            print("fluence /v1/models:", type(e).__name__, str(e)[:200], flush=True)
     else:
         import anthropic
         key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
@@ -1006,7 +971,7 @@ def main():
            "avg_cost_eur_per_ok": round(tot * EUR_PER_USD / max(len(ok), 1), 3), "results": res}
     out = ROOT / "tenders" / "fichas_batches"
     out.mkdir(exist_ok=True)
-    (out / f"{date.today().isoformat()}_{MODEL.replace('/', '_').lstrip('@_')}_{int(time.time())}.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / f"{date.today().isoformat()}_{MODEL.replace('/', '_').replace(':', '_').lstrip('@_')}_{int(time.time())}.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
     lines = [f"## Fichas IA: {len(ok)} de {len(res)} hechas · modelo {MODEL} ({EFFORT}{', por lotes -50 %' if BATCH else ''})", "",
              f"Coste total: **{rep['cost_eur']} €** ({rep['cost_usd']} $) · media por ficha: **{rep['avg_cost_eur_per_ok']} €**", "",
              "| id | órgano | págs. | tokens entrada | tokens salida | € | estado |", "|---|---|---|---|---|---|---|"]
