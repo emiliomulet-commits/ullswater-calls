@@ -153,6 +153,27 @@ CLAVE EXTRA «pro» en la ficha, OBLIGATORIA en esta tanda: lo que necesita quie
 }
 Las estimaciones (coste de ofertar, margen) márcalas como tales en text; el resto, solo lo que dicen los documentos.
 """
+RICH = os.environ.get("FICHA_RICH", "") in ("1", "true", "yes")  # models below Claude (DeepSeek…): add a top-quality works example made by Opus and a detailed style guide
+RICH_EXAMPLE = ROOT / "tenders" / "fichas_compare" / "opus-pro" / "20705985"  # Ávila, works «pro» ficha written by Claude Opus 5.5 (Emilio liked it, 29-11)
+RICH_PROMPT = """
+
+=== GUÍA DE CALIDAD (OBLIGATORIA): cómo escribe nuestro mejor analista ===
+Tu ficha se publica junto a otras escritas por nuestro mejor analista. Debe estar a su altura. Abajo tienes una ficha suya COMPLETA de otra obra
+(Ávila, licitación 20705985) con las claves «obras», «pro» y «faq»: úsala como patrón de estructura, extensión, tono y detalle. NO copies sus datos: todo lo de tu ficha sale de los documentos de TU licitación.
+
+1. EXTENSIÓN MÍNIMA (si los documentos lo permiten):
+   - sections: what 5–8 filas; money 6–10; can 5–8; win una fila por criterio con sus puntos y cómo se reparten; when 5–8; risk 3–5 grupos con 2–4 filas cada uno; errors todas las contradicciones que veas.
+   - pro.traps 7–10 (al menos 2 «rojo» y 1 «verde»); pro.envelopes todos los sobres con TODOS sus documentos; pro.memoria un objeto por cada criterio de juicio de valor, con 4–8 apartados; pro.exec.plan 6–7 hitos con fechas reales entre hoy y el cierre; partners 2–4 perfiles y el correo completo.
+   - obras.trades 6–10 capítulos con importes y % si el presupuesto los da; obras.materials 6–10 productos con cantidades; faq 8–10.
+2. CADA FRASE DICE ALGO CONCRETO: cifra, plazo, porcentaje, página. Prohibido el relleno («es importante revisar el pliego», «conviene estudiar bien la oferta»). Mal: «Hay penalidades por retraso». Bien: «0,60 € por cada 1.000 € de precio y día de retraso; a partir del 5 % del precio, el Ayuntamiento puede resolver el contrato (PCAP 24)».
+3. CITAS: cada fila, trampa, documento del sobre, criterio, apartado y FAQ lleva su cita «CÓDIGO página» copiada de las marcas «--- [CÓDIGO p.N] ---». Si no encuentras la página, no inventes el dato.
+4. VEREDICTO Y RESUMEN EJECUTIVO: verdict.text empieza por PARA QUIÉN es (tipo de empresa, clasificación, tamaño) y sigue con dónde se gana (puntos) y el riesgo principal, 4–6 frases. pro.exec.why da razones decisivas con números. go = «depende» si la respuesta cambia según la empresa.
+5. «Dónde se decide»: explica qué criterios conseguirá casi todo el mundo (por ejemplo plazos o garantías con puntos máximos fáciles) y cuáles marcan la diferencia, con los puntos de cada uno.
+6. TRAMPAS: cada una con el hecho del pliego + por qué cuesta dinero o excluye + qué hacer, en 1–2 frases. Busca en anexos y cláusulas finales: precio cerrado, sin revisión de precios, errores del proyecto a cargo del contratista, marcas sin «o equivalente», adelantar datos de un sobre en otro, plazos y garantías ofrecidos que luego son obligatorios, mano de obra publicada, visita, tramitación anticipada.
+7. COHERENCIA (compruébalo antes de responder): los puntos de reglas.criteria suman 100 y coinciden con sections.win y con el gráfico; judgement_pts = suma de los criterios de juicio de valor; importes con y sin IVA cuadran; la fecha de cierre es la misma en ficha, reglas y plan; ninguna fecha del plan es posterior al cierre; las rutas de capacity coinciden con verdict y partners.
+8. LENGUAJE: español de España, frases cortas, de tú en la ficha y de usted en el correo; explica las siglas la primera vez (UTE, PEM, LCSP, DEUC). Titular periodístico con verbo y cifra.
+9. JSON: un único objeto válido y COMPLETO, sin comentarios, sin comas finales, comillas dobles, números sin separador de miles (7255862.55). Termina siempre de cerrar todas las llaves.
+"""
 OBRAS_HINT_WORDS = {  # page selection: words that make a page worth sending (lower case, no accents)
     "budget": r"resumen (general )?de(l)? presupuesto|presupuesto de ejecucion material|ejecucion material|resumen por capitulos|capitulo [0-9ivx]+|total capitulo|p\.?e\.?m\b|gastos generales|beneficio industrial",
     "capacity": r"clasificacion|grupo [a-k]\b|subgrupo|categoria [1-6]\b|solvencia|volumen anual de negocios|obras (de igual o similar|similares)|jefe de obra|subcontrat",
@@ -517,7 +538,16 @@ lots[].budget sin IVA y que cuadre con la ficha, deadline igual que en la ficha.
 
 === EJEMPLO: reglas.json de la licitación 20957771 ===
 {ex_r}
-""" + (TI_PROMPT if TI else "") + (OBRAS_PROMPT if OBRAS else "") + (PRO_PROMPT if PRO else "")
+""" + (TI_PROMPT if TI else "") + (OBRAS_PROMPT if OBRAS else "") + (PRO_PROMPT if PRO else "") + (rich_block() if RICH else "")
+
+
+def rich_block():
+    ex = json.loads((RICH_EXAMPLE / "ficha.json").read_text(encoding="utf-8"))
+    for k in ("files", "pages_selected", "reviewed", "updated"):
+        ex.pop(k, None)
+    return (RICH_PROMPT + "\n=== FICHA DE CALIDAD MÁXIMA (obra de Ávila 20705985, mismo formato que debes devolver en «ficha») ===\n"
+            + json.dumps(ex, ensure_ascii=False, indent=1)
+            + "\n\n=== SUS REGLAS (reglas.json de Ávila 20705985) ===\n" + (RICH_EXAMPLE / "reglas.json").read_text(encoding="utf-8"))
 
 
 def price(usage):
@@ -617,7 +647,7 @@ def oa_conf():
     """(name, key, base URL, model id, max output tokens) of the OpenAI-compatible provider: Fluence Inference or Kimi."""
     if FLUENCE:
         return ("fluence", os.environ.get("FLUENCE_API_KEY", "").strip(), os.environ.get("FLUENCE_BASE_URL", "https://api.fluence.cloud/v1"),
-                MODEL.split(":", 1)[1], int(os.environ.get("FLUENCE_MAX_TOKENS", "64000")))
+                MODEL.split(":", 1)[1], int(os.environ.get("FLUENCE_MAX_TOKENS") or "64000"))
     return ("kimi", os.environ.get("KIMI_API_KEY", "").strip(), os.environ.get("KIMI_BASE_URL", "https://api.moonshot.ai/v1"),
             MODEL, int(os.environ.get("KIMI_MAX_TOKENS", "32000")))
 
@@ -683,7 +713,7 @@ def call_fluence(client, system, messages, usage):
     for part in range(int(os.environ.get("FLUENCE_PARTS", "4"))):
         for attempt in range(4):
             try:
-                kw = dict(model=MODEL, max_tokens=int(os.environ.get("FLUENCE_MAX_TOKENS", "20000")), system=sysb, messages=msgs)
+                kw = dict(model=MODEL, max_tokens=int(os.environ.get("FLUENCE_MAX_TOKENS") or "20000"), system=sysb, messages=msgs)
                 if os.environ.get("FLUENCE_EFFORT", "yes") == "yes":
                     kw["extra_body"] = {"output_config": {"effort": EFFORT}}
                 msg = client.messages.create(**kw)
@@ -710,7 +740,23 @@ def call_fluence(client, system, messages, usage):
     return "".join(pieces), stop
 
 
+def call_oa_parts(system, messages, usage):
+    """OpenAI-compatible Fluence models (DeepSeek…): when the answer is cut by the output limit, ask to go on and glue the pieces."""
+    msgs, pieces, stop = list(messages), [], "end"
+    for _ in range(int(os.environ.get("FLUENCE_PARTS", "4"))):
+        piece, stop = call_kimi(system, msgs, usage)
+        pieces.append(piece)
+        if stop != "max_tokens":
+            break
+        usage["fluence_continued"] = usage.get("fluence_continued", 0) + 1
+        msgs = list(messages) + [{"role": "assistant", "content": "".join(pieces)},
+                                 {"role": "user", "content": "Tu respuesta se cortó. Continúa EXACTAMENTE desde el último carácter, sin repetir nada ni añadir comentarios."}]
+    return "".join(pieces), stop
+
+
 def call(client, system, messages, usage):
+    if FLUENCE:
+        return call_oa_parts(system, messages, usage)
     if FLUENCE_A:
         return call_fluence(client, system, messages, usage)
     if FLUENCE or MODEL.startswith("kimi"):
@@ -990,7 +1036,8 @@ def main():
             names = [m["id"] for m in json.load(urllib.request.urlopen(req, timeout=60)).get("data", [])]
             print(f"fluence: {len(names)} models; {model_id} {'listed' if model_id in names else 'NOT listed'}", flush=True)
             if model_id not in names:
-                sys.exit(f"Fluence does not list {model_id} for this key. Some ids: {', '.join(sorted(names)[:40])}")
+                near = [n for n in names if n.split("/")[0] == model_id.split("/")[0]] or sorted(names)[:40]
+                sys.exit(f"Fluence does not list {model_id} for this key. Similar ids: {', '.join(sorted(near)[:80])}")
         except urllib.error.HTTPError as e:
             sys.exit(f"Fluence rejects FLUENCE_API_KEY or is unreachable: {e.code} {e.read()[:200]!r}")
         MAX_CHARS = min(MAX_CHARS, int(os.environ.get("FICHA_FLUENCE_MAX_CHARS", "520000")))

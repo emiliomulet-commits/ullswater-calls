@@ -14,6 +14,8 @@ on:
       obras: { description: "Works tenders: add «Para quién es esta obra» (5 ways) + FAQ and send only the useful pages (yes | no | pro = also executive report, traps, envelopes, technical-report guide, partners)", required: false, default: "no" }
       ti: { description: "Add the «Servicios TI, IA y digitales» section and FAQ (yes | no)", required: false, default: "no" }
       ids_file: { description: "JSON list of ids in the repo, e.g. tenders/ti/pendientes.json (instead of ids)", required: false, default: "" }
+      rich: { description: "Add a top-quality Opus works example and a detailed style guide to the prompt, for cheaper models (yes | no)", required: false, default: "no" }
+      max_out: { description: "Max output tokens per answer for Fluence models (empty = default)", required: false, default: "" }
       jobs: { description: "Parallel jobs when ids_file is set (1-12)", required: false, default: "1" }
 
 permissions:
@@ -95,6 +97,8 @@ jobs:
           FICHA_OUT: ${{ github.event.inputs.out || 'tenders/fichas' }}
           FICHA_TI: ${{ github.event.inputs.ti || 'no' }}
           FICHA_OBRAS: ${{ github.event.inputs.obras || 'no' }}
+          FICHA_RICH: ${{ github.event.inputs.rich || 'no' }}
+          FLUENCE_MAX_TOKENS: ${{ github.event.inputs.max_out }}
           FICHA_IDS_FILE: ${{ github.event.inputs.ids_file }}
           FICHA_ENTRIES: ${{ github.event.inputs.ids_file != '' && 'entries.xml' || '' }}
           FICHA_SHARD: ${{ github.event.inputs.ids_file != '' && matrix.shard || '' }}
