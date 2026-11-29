@@ -106,6 +106,12 @@ def faq_section(fq, docs_url, pdf=False):
     return f'<section id="preguntas-frecuentes"><h2>Preguntas frecuentes</h2><div class="fqs">{items}</div></section>'
 
 
+DOCS_NOTE_ES = "Copia de los documentos publicados en la Plataforma de Contratación del Sector Público. La versión válida es siempre la de la Plataforma."
+DOCS_NOTE_IT = "Documentos leídos: el anuncio oficial en ANAC (y en TED si se publicó allí) y los documentos públicos de la plataforma de contratación de la licitación. La versión válida es siempre la oficial."
+ONLY_NOTICE = ('<p class="note"><b>Ficha hecha con el anuncio oficial.</b> No hemos podido descargar los pliegos desde la plataforma de esta licitación (muchas piden registrarse), '
+               'así que esta ficha resume el anuncio. Lee el disciplinare y el capitolato en la plataforma antes de presentarte.</p>')
+
+
 def body(f, idx, pdf=False, local=None, logo=True, pdf_url=None, today=None):
     """Design B («historia visual»): hero with the key figures, calendar, the 100 points as a bar, lots as tiles; detail below."""
     docs_url = {}
@@ -218,9 +224,9 @@ def body(f, idx, pdf=False, local=None, logo=True, pdf_url=None, today=None):
  <section><h2>{e(secs['when']['h'])}</h2><dl>{rows(secs['when']['items'], docs_url, pdf)}</dl></section>
  <section><h2>{e(risk['h'])}</h2><div class="rgs">{risk_html}</div></section>
  {f'<section class="errs" id="incoherencias"><h2>{e(err["h"])}</h2><dl>{rows(err["items"], docs_url, pdf)}</dl><p class="note">{e(err.get("advice") or "")}</p></section>' if err.get("items") else ''}
- <section><h2>Documentos oficiales</h2><p class="note">Copia de los documentos publicados en la Plataforma de Contratación del Sector Público. La versión válida es siempre la de la Plataforma.</p>
+ <section><h2>Documentos oficiales</h2><p class="note">{DOCS_NOTE_IT if f.get("country") == "it" else DOCS_NOTE_ES}</p>
   <div class="tw"><table class="files"><thead><tr><th>Documento</th><th>Formato</th><th class="num">Tamaño</th>{'' if pdf else '<th></th>'}</tr></thead><tbody>{files}</tbody></table></div>
-  <p class="note">Anuncio, pliegos y rectificaciones en la <a href="{e(f['official_url'])}" target="_blank" rel="noopener">ficha oficial de la licitación</a>.</p></section>
+  <p class="note">Anuncio, pliegos y rectificaciones en la <a href="{e(f['official_url'])}" target="_blank" rel="noopener">ficha oficial de la licitación</a>{f' y en la <a href="{e(f["platform_url"])}" target="_blank" rel="noopener">plataforma de contratación</a>' if f.get("platform_url") else ""}.</p>{ONLY_NOTICE if f.get("only_notice") else ""}</section>
  {faq_section(f.get("faq"), docs_url, pdf)}
  <!--ASK2-->
 </main>
