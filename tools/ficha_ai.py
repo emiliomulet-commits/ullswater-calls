@@ -29,7 +29,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import sample_ficha as S  # noqa: E402
 sys.path.insert(0, str(ROOT / "tenders" / "ti"))
-import ti_rules  # noqa: E402  (the selector's CPV/title rules keep the AI's «interés TI» score honest)  (feed reading and document download, already proven against PLACSP's WAF)
+import ti_rules  # noqa: E402
+sys.path.insert(0, str(ROOT / "tenders" / "obras"))
+import obras_rules  # noqa: E402  (free labels of the 5 ways to read a works tender, given to the AI as hints)  (the selector's CPV/title rules keep the AI's «interés TI» score honest)  (feed reading and document download, already proven against PLACSP's WAF)
 import ficha_render as R  # noqa: E402
 
 EXAMPLE = ROOT / "tenders" / "fichas" / "20957771"
@@ -77,6 +79,59 @@ subcontratación o UTE, penalidades, dudas o contradicciones de los pliegos…),
 "faq": lista de {{"q": pregunta corta, "a": respuesta clara de 1 a 4 frases con cifras exactas, "cite": cita en el formato de la ficha (ej. «PCAP 12 · PPT 3»)}}.
 No repitas la misma pregunta con otras palabras. Si el pliego no lo dice, no hagas la pregunta.
 """
+
+OBRAS = os.environ.get("FICHA_OBRAS", "") in ("1", "true", "yes")  # add the «Para quién es esta obra» section: the 5 ways (oficio, material, capacidad, tipo, tecnología)
+# token saver: send only the pages that matter so the whole prompt stays under ~100k tokens (Haiku 5.5 costs 5x above 100k)
+SMART = OBRAS or os.environ.get("FICHA_SMART", "") in ("1", "true", "yes")
+SMART_CHARS = int(os.environ.get("FICHA_SMART_CHARS", "150000"))  # pliego text runs ~2.2 characters per token: ~70k tokens of documents + ~15k of instructions (29-11 test: 240k chars gave 120k-tokens prompts)
+TRADE_KEYS = {k: v[0] for k, v in obras_rules.TRADES.items()}
+TECH_KEYS = {k: v[0] for k, v in obras_rules.TECH.items()}
+KIND_KEYS = ["nueva", "rehabilitacion", "reforma", "ampliacion", "urbanizacion", "carreteras", "agua", "instalaciones", "mantenimiento", "demolicion"]
+GREEN_KEYS = ["eficiencia", "renovables", "accesibilidad", "patrimonio", "vivienda", "educativo", "sanitario", "deportivo", "economia_circular", "adaptacion_climatica"]
+OBRAS_PROMPT = f"""
+
+SECCIÓN EXTRA «obras» (Para quién es esta obra), OBLIGATORIA en esta tanda
+Esta ficha la leerán constructoras, subcontratas, instaladores, fabricantes y distribuidores de materiales e integradores de tecnología.
+Lee el presupuesto del proyecto (resumen por capítulos), las mediciones y la memoria si vienen en los documentos, y añade a la ficha la clave «obras»:
+"obras": {{
+ "who": lista de 3 a 6 tipos de empresa a los que interesa esta obra, en orden (ej. «Constructora general con clasificación C», «Instalador de climatización», «Fabricante de carpintería de aluminio»),
+ "budget_source": de dónde salen los importes por partida (ej. «Resumen de presupuesto por capítulos, PRES p.2») o «Los documentos no incluyen el presupuesto por capítulos»,
+ "pem": presupuesto de ejecución material en euros (número) o null; "pem_cite",
+ "trades": FORMA 1, por oficio o partida: lista de {{"key" (solo de {json.dumps(TRADE_KEYS, ensure_ascii=False)}, o "otros"), "label" (nombre del capítulo tal como lo llama el proyecto),
+   "eur" (importe del capítulo en PEM, número o null), "pct" (% sobre el PEM, número o null), "estimate" (true si es estimación tuya), "text" (qué incluye, 1 frase), "cite"}}, de mayor a menor importe.
+   Si no hay presupuesto por capítulos, estima las partidas principales con estimate=true y dilo en text. No dejes la lista vacía si es una obra.
+ "materials": FORMA 2, por producto o material: lista (máx. 10) de {{"label" (producto), "qty" (cantidad con unidad, texto, o «»), "eur" (número o null), "spec" (requisito técnico clave), "brands" (marcas o modelos que cita el proyecto, literal, con «o equivalente» si lo dice; lista vacía si no cita), "cite"}}: los productos que un fabricante o distribuidor querría vender (ascensores, placas solares, aerotermia, aislamiento, carpintería, luminarias, prefabricados, mezclas bituminosas, tuberías…),
+ "capacity": FORMA 3, por capacidad de la empresa: {{
+   "classification": lista de {{"group", "subgroup", "category", "text" (qué significa en sencillo, ej. «C2 categoría 4: estructuras de fábrica u hormigón, obras de 840.000 a 2.400.000 € al año»), "cite"}}; vacía si no se exige,
+   "classification_required": true si es obligatoria, false si es alternativa a la solvencia o no se pide,
+   "solvency": lista de [etiqueta, texto, cita] (volumen de negocio, obras similares en los últimos 5–10 años, jefe de obra y equipo, medios, certificados ISO),
+   "routes": lista de 3 {{"route": «solo» | «UTE» | «subcontrata», "fit": «sí» | «depende» | «difícil», "text": para qué empresa es viable esa vía y por qué (1–2 frases)}},
+   "subcontracting": límites y condiciones de subcontratación (porcentaje máximo, partes críticas, pagos a subcontratistas), con cita, o «El pliego no lo limita»
+ }},
+ "kind": FORMA 4, tipo de obra y sostenibilidad: {{"main": una de {json.dumps(KIND_KEYS)}, "tags": lista de las que apliquen de {json.dumps(GREEN_KEYS)},
+   "funds": {{"source": «NextGenerationEU / PRTR» | «FEDER» | «FEADER» | «Otros fondos UE» | «Fondos propios» | «No consta», "text" (programa, obligaciones como DNSH, publicidad, etiquetado, hitos), "cite"}},
+   "green": lista de [etiqueta, texto, cita] (calificación energética antes y después, ahorro de energía o CO2, residuos, criterios ambientales que puntúan), "text": 1–2 frases para un especialista en rehabilitación o eficiencia}},
+ "tech": FORMA 5, tecnología dentro de la obra: {{"score" (0–100: 0 nada; 20 instalaciones básicas de telecomunicaciones; 50 una parte clara es tecnología; 80+ la obra es sobre todo tecnología),
+   "items": lista de {{"key" (solo de {json.dumps(TECH_KEYS, ensure_ascii=False)}), "label", "eur" (número o null), "estimate" (bool), "text" (qué se instala, con cantidades y requisitos), "cite"}},
+   "text": 1–2 frases para un integrador TI o de seguridad (qué puede ofrecer y a quién: a la constructora como subcontrata o en UTE)}}
+}}
+Usa solo lo que dicen los documentos; si una forma no aplica (ej. no hay tecnología), deja la lista vacía y explícalo en text. Nada de marcas que el proyecto no cite.
+Los importes del presupuesto por capítulos son de ejecución material (PEM); dilo si es así. Las pistas «Etiquetas previas» de abajo son automáticas y pueden fallar: corrígelas.
+
+CLAVE EXTRA «faq» en la ficha, OBLIGATORIA: las 8 a 10 preguntas que de verdad haría una constructora, una subcontrata o un fabricante antes de presentarse a ESTA obra
+(clasificación y solvencia, importes por capítulo, plazo de ejecución, materiales exigidos, subcontratación, criterios y mejoras que puntúan, penalidades, revisión de precios, visita a la obra…),
+contestadas solo con lo que dicen los documentos. "faq": lista de {{"q", "a" (1 a 4 frases con cifras exactas), "cite"}}. Si el pliego no lo dice, no hagas la pregunta.
+"""
+OBRAS_HINT_WORDS = {  # page selection: words that make a page worth sending (lower case, no accents)
+    "budget": r"resumen (general )?de(l)? presupuesto|presupuesto de ejecucion material|ejecucion material|resumen por capitulos|capitulo [0-9ivx]+|total capitulo|p\.?e\.?m\b|gastos generales|beneficio industrial",
+    "capacity": r"clasificacion|grupo [a-k]\b|subgrupo|categoria [1-6]\b|solvencia|volumen anual de negocios|obras (de igual o similar|similares)|jefe de obra|subcontrat",
+    "award": r"criterios? de adjudicacion|puntuacion|puntos|formula|oferta anormal|desproporcionad|mejoras",
+    "funds": r"next ?generation|prtr|mrr|plan de recuperacion|feder|feader|fondos europeos|dnsh|danos significativos|etiquetado (verde|digital)",
+    "green": r"calificacion energetica|certificado de eficiencia|demanda energetica|emisiones|co2|kwh|residuos de construccion|economia circular",
+    "tech": r"domotic|bms\b|gestion tecnica|cableado estructurado|red de datos|wifi|fibra optica|videovigilancia|cctv|control de accesos|intrusion|megafonia|\bbim\b|sensor|telegestion|scada|knx|ict\b",
+    "materials": r"o equivalente|marca|modelo|fabricante|ascensor|fotovolt|aerotermia|bomba de calor|aislamiento|carpinteria|luminaria|prefabricad|mezcla bituminosa|tuberia",
+    "time": r"plazo de ejecucion|plazo de garantia|programa de trabajo|revision de precios|penalidad|visita",
+}
 
 
 # ---------- 1. which tenders ----------
@@ -304,8 +359,67 @@ def fetch(eid, entry, cfs, ds):
     return idx, parts
 
 
+def select_pages(parts, budget):
+    """Token saver for long works projects: keep every page of the announcement, the PCAP and its annexes (requirements,
+    criteria, money), then the pages of the rest (PPT, project: memoria, mediciones, presupuesto) that carry the facts the
+    ficha needs (budget by chapters, classification, funds, technology, materials), best first, until the budget is used.
+    Pages with almost no text (plans, covers) are skipped. -> {code: set(page numbers)}, and what was left out, per document."""
+    keep, used, cand = {}, 0, []
+    if sum(len(re.sub(r"[ \t]{2,}", " ", t)) for p in parts for t in p["pages"]) <= budget:  # small file: send it all
+        return {p["code"]: set(range(1, len(p["pages"]) + 1)) for p in parts}, {}
+    # short documents (1-3 pages: summary of the budget, cuadro de características, DEUC notes) always go whole: cheap and often the key numbers
+    core = [p for p in parts if p["code"].startswith(("PCAP", "ANU")) or len(p["pages"]) <= 3]
+    rest = [p for p in parts if p not in core]
+    for p in core:
+        for i, t in enumerate(p["pages"], 1):
+            n = len(re.sub(r"[ \t]{2,}", " ", t))
+            if n < 150:
+                continue
+            if used + n > budget * 0.6:  # a huge PCAP never eats the whole budget: the rest competes below
+                cand.append((1, p["code"], i, n))
+                continue
+            keep.setdefault(p["code"], set()).add(i); used += n
+    for p in rest:
+        for i, t in enumerate(p["pages"], 1):
+            tt = obras_rules.norm(t)
+            n = len(re.sub(r"[ \t]{2,}", " ", t))
+            if n < 200:
+                continue
+            sc = sum(6 if k == "budget" else 3 if k in ("capacity", "funds") else 2 if k in ("tech", "award", "green") else 1
+                     for k, rx in OBRAS_HINT_WORDS.items() if re.search(rx, tt))
+            if i <= 3:  # first pages: index, object, summary of the project
+                sc += 2
+            if p["code"].startswith("PPT") and i <= 15:
+                sc += 1
+            if sc:
+                cand.append((sc, p["code"], i, n))
+    for sc, code, i, n in sorted(cand, key=lambda x: (-x[0], x[3])):
+        if used + n > budget:
+            continue
+        keep.setdefault(code, set()).add(i); used += n
+    skipped = {}
+    for p in parts:
+        k = keep.get(p["code"], set())
+        if len(k) < len(p["pages"]):
+            skipped[p["code"]] = (len(p["pages"]) - len(k), len(p["pages"]))
+    return keep, skipped
+
+
 def doc_block(parts):
-    """All the text, page by page, inside the character budget. Anything left out is listed (never silently cut)."""
+    """All the text, page by page, inside the character budget. Anything left out is listed (never silently cut).
+    With SMART, only the pages chosen by select_pages (each page keeps its real number, so citations stay right)."""
+    if SMART:
+        keep, skipped = select_pages(parts, min(SMART_CHARS, MAX_CHARS))
+        out = []
+        for p in sorted(parts, key=lambda p: (0 if p["code"].startswith("ANU") else 1 if p["code"].startswith("PCAP") else 2 if p["code"].startswith("ANX") else 3)):
+            pages = sorted(keep.get(p["code"], ()))
+            sk = skipped.get(p["code"])
+            out.append(f'\n\n===== DOCUMENTO {p["code"]}: {p["name"]} ({len(p["pages"])} páginas'
+                       + (f'; se incluyen {len(pages)}, el resto son planos, portadas o páginas sin datos para la ficha' if sk else '') + ') =====\n')
+            for i in pages:
+                t = re.sub(r"[ \t]{2,}", " ", p["pages"][i - 1]).strip()  # layout spaces cost tokens and say nothing
+                out.append(f"\n--- [{p['code']} p.{i}] ---\n{t}")
+        return "".join(out), [], {k: f"{v[1] - v[0]} de {v[1]} páginas" for k, v in skipped.items()}
     order = sorted(parts, key=lambda p: (0 if p["code"].startswith("PCAP") else 1 if p["code"].startswith("ANX") else 2 if p["code"].startswith("PPT") else 3))
     left, out, cut = MAX_CHARS, [], []
     for p in order:
@@ -319,7 +433,7 @@ def doc_block(parts):
                 break
             out.append(f"\n--- [{p['code']} p.{i}] ---\n{t}")
             left -= len(t) + 20
-    return "".join(out), cut
+    return "".join(out), cut, {}
 
 
 # ---------- 3. the model ----------
@@ -372,7 +486,7 @@ lots[].budget sin IVA y que cuadre con la ficha, deadline igual que en la ficha.
 
 === EJEMPLO: reglas.json de la licitación 20957771 ===
 {ex_r}
-""" + (TI_PROMPT if TI else "")
+""" + (TI_PROMPT if TI else "") + (OBRAS_PROMPT if OBRAS else "")
 
 
 def price(usage):
@@ -619,6 +733,19 @@ def check_ficha(f, idx):
         fq = f.get("faq")
         if not isinstance(fq, list) or len(fq) < 4 or not all(isinstance(x, dict) and x.get("q") and x.get("a") for x in fq):
             errs.append("falta faq: lista de al menos 4 objetos con q, a y cite")
+    if OBRAS:
+        o = f.get("obras")
+        if not isinstance(o, dict) or not isinstance(o.get("trades"), list) or not isinstance(o.get("capacity"), dict) \
+                or not isinstance(o.get("kind"), dict) or not isinstance(o.get("tech"), dict) or not isinstance(o.get("materials"), list):
+            errs.append("falta la sección obras (trades y materials como listas; capacity, kind y tech como objetos)")
+        else:
+            for x in o["trades"]:
+                if isinstance(x, dict) and x.get("key") not in TRADE_KEYS:
+                    x["key"] = "otros"
+            o["tech"]["items"] = [x for x in (o["tech"].get("items") or []) if isinstance(x, dict) and x.get("key") in TECH_KEYS]
+        fq = f.get("faq")
+        if not isinstance(fq, list) or len(fq) < 4 or not all(isinstance(x, dict) and x.get("q") and x.get("a") for x in fq):
+            errs.append("falta faq: lista de al menos 4 objetos con q, a y cite")
     if not errs:
         try:
             R.body(f, idx)
@@ -643,13 +770,25 @@ def process(client, system, item):
         idx, parts = fetch(eid, entry, cfs, ds)
         if not parts:
             return {"id": eid, "status": "sin documentos legibles"}
-        text, cut = doc_block(parts)
+        text, cut, sel = doc_block(parts)
         usage["doc_chars"] = len(text)
+        if sel:
+            usage["pages_sent"] = sel
         usage["doc_pages"] = sum(len(p["pages"]) for p in parts)
         meta = (f"Licitación PLACSP id {eid}. Título oficial: {idx['title']}. Órgano: {idx['buyer']}. Enlace: {idx['link']}. "
                 f"Fecha de hoy: {date.today().isoformat()}. Datos del anuncio: plazo {S.first(cfs, 'EndDate')} {S.first(cfs, 'EndTime')}, "
                 f"importe sin IVA {S.first(cfs, 'TaxExclusiveAmount')} €, valor estimado {S.first(cfs, 'EstimatedOverallContractAmount')} €, "
                 f"CPV {S.first(cfs, 'ItemClassificationCode')}, tipo {S.first(cfs, 'TypeCode')}, procedimiento {S.first(cfs, 'ProcedureCode')}.")
+        if OBRAS:
+            pp = next((e for e in cfs if S.local(e.tag) == "ProcurementProject"), cfs)
+            cpvs = list(dict.fromkeys((e.text or "").strip()[:8] for e in S.deep(pp, "ItemClassificationCode") if (e.text or "").strip()))
+            try:
+                val = float(S.first(cfs, "TaxExclusiveAmount") or 0)
+            except ValueError:
+                val = 0
+            pre = obras_rules.labels(idx["title"], cpvs, val)
+            usage["obras_pre"] = pre
+            meta += " Etiquetas previas automáticas (pistas, corrígelas): " + json.dumps(pre, ensure_ascii=False) + "."
         user = [{"type": "text", "text": "DOCUMENTOS OFICIALES:" + text, "cache_control": {"type": "ephemeral"}},
                 {"type": "text", "text": meta + "\nEscribe ahora el JSON {\"ficha\": …, \"reglas\": …} de esta licitación."}]
         msgs = [{"role": "user", "content": user}]
@@ -664,6 +803,8 @@ def process(client, system, item):
                 f, rules = None, None
             if f is not None:
                 f = finish_ficha(f, eid, idx, entry, cfs, parts, cut)
+                if sel:
+                    f["pages_selected"] = sel  # shown in the disclaimer: which part of each long document was read
                 problems = check_ficha(f, idx)
                 if rules and not problems:
                     d.mkdir(parents=True, exist_ok=True)
