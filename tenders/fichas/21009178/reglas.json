@@ -1,0 +1,217 @@
+{
+ "schema": 1,
+ "id": "21009178",
+ "reviewed": "2026-11-29",
+ "title": "Licencias de seguridad Fortinet para cortafuegos y filtro web del Puerto de Barcelona",
+ "buyer": "Autoridad Portuaria de Barcelona",
+ "buyer_key": "Presidencia del Consejo de Administración de la Autoridad Portuaria de Barcelona (PORT DE BARCELONA)",
+ "province": "Barcelona",
+ "cpv": "48000000",
+ "ref": "2026R320059",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=gqBvuYa0K%2FU3vLk2DU2Ddg%3D%3D",
+ "deadline": "2026-12-11",
+ "deadline_time": "12:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.6",
+ "opening_days": null,
+ "opening_cite": "PCAP p.13",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Todas las licencias de los 4 equipos (sin lotes)",
+   "budget": 59900,
+   "months": 6
+  }
+ ],
+ "lots_cite": "PCAP p.1 · PCAP p.7",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Un único lote: no hay división en lotes.",
+ "lots_rule_cite": "PCAP p.7",
+ "requirements": [
+  {
+   "id": "art71",
+   "kind": "yesno",
+   "label": "Sin prohibiciones de contratar",
+   "rule": "No estar incurso en el artículo 71 de la LCSP, estar al corriente con Hacienda y la Seguridad Social, y tener relación con el objeto según los estatutos",
+   "question": "¿Tu empresa no está incursa en ninguna prohibición para contratar y está al corriente con Hacienda y la Seguridad Social?",
+   "cite": "PCAP p.2 · PCAP p.11",
+   "proof": "Declaración responsable (Anejo 2) y certificados de estar al corriente"
+  },
+  {
+   "id": "igualdad",
+   "kind": "yesno",
+   "label": "Plan de igualdad (si tienes 50 o más trabajadores)",
+   "rule": "Plan de igualdad inscrito antes de cerrar el plazo, o solicitud de inscripción con más de tres meses de antelación",
+   "question": "Si tienes 50 o más trabajadores, ¿tienes el plan de igualdad inscrito o lo pediste con más de tres meses de antelación?",
+   "cite": "PCAP p.2–3 · ANX2 p.2",
+   "proof": "Plan de igualdad inscrito o justificante de la solicitud"
+  },
+  {
+   "id": "fabricante",
+   "kind": "yesno",
+   "label": "Licencias oficiales Fortinet",
+   "rule": "Las licencias deben ser oficiales del fabricante Fortinet, acreditadas por el fabricante, distribuidor o partner autorizado",
+   "question": "¿Puedes suministrar licencias oficiales Fortinet y acreditarlo con documento del fabricante, distribuidor o partner autorizado?",
+   "cite": "PPT p.3–4",
+   "proof": "Acreditación de compra del fabricante, distribuidor o partner"
+  },
+  {
+   "id": "activacion",
+   "kind": "yesno",
+   "label": "Activación y vigencia",
+   "rule": "Activar las licencias en un máximo de dos meses desde la formalización, con seis meses completos de cobertura",
+   "question": "¿Puedes activar las licencias en un máximo de dos meses desde la formalización y mantenerlas seis meses completos?",
+   "cite": "PCAP p.2",
+   "proof": "Documentación de activación y vigencia por equipo"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (precio global sin IVA)",
+   "pts": 100,
+   "formula": "quadratic_bmax",
+   "k_pct": null,
+   "single_k_pct": null,
+   "how": "Fórmula cuadrática: PE = 100 × [2 × (Bo/Bmax) − (Bo/Bmax)²]; Bmax es la mayor baja admisible (la de la oferta más económica no anormal)",
+   "cite": "PCAP p.49–51",
+   "note": "La fórmula es cuadrática, no está en la lista de formulas del motor. Hay que implementarla; el texto de la copia está parcialmente ilegible y conviene confirmarlo con el órgano."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 4,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.50–51",
+  "note": "Umbral: BO > BR + 4 si hay cinco o más ofertas contemplables; BO > BM + 4 si hay menos de cinco. Interpretamos los 4 puntos sobre la baja de referencia o la media."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no estima horas de trabajo. El esfuerzo es sobre todo administrativo: oferta, SKU por equipo y acreditación del fabricante."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.3 · PCAP p.6",
+  "note": "No se exige garantía provisional ni definitiva ni seguro."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades por retraso en la activación (0,60 € por cada 1.000 € y día) y por licencias incompletas (hasta 1.500 €), con tope del 10 %",
+   "cite": "PCAP p.4–5",
+   "weight": 3
+  },
+  {
+   "id": "payment",
+   "label": "Cobro en una única factura, tras acreditar la activación y la conformidad; pago en treinta días",
+   "cite": "PCAP p.8–9 · PCAP p.20",
+   "weight": 2
+  },
+  {
+   "id": "security",
+   "label": "Requisitos de seguridad (ENS), accesos revocados al final y comunicación de incidentes sin demora",
+   "cite": "PPT p.5–6",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no exige solvencia, por lo que no se regula la integración.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.4 · PCAP p.9 · PCAP p.21"
+ },
+ "specific_checks": [
+  {
+   "text": "Confirma que tus licencias son oficiales Fortinet y puedes acreditarlo con documento del fabricante, distribuidor o partner",
+   "cite": "PPT p.3–4"
+  },
+  {
+   "text": "Confirma que puedes activar en un máximo de dos meses y mantener seis meses completos para los cuatro equipos",
+   "cite": "PCAP p.2"
+  },
+  {
+   "text": "Prepara el SKU y la correspondencia con cada número de serie de los cuatro equipos",
+   "cite": "PPT p.3–4 · PCAP p.48"
+  },
+  {
+   "text": "No incluyas componente hardware en la oferta",
+   "cite": "PPT p.4"
+  },
+  {
+   "text": "El plazo del certificado de residencia fiscal es contradictorio (dos o cinco meses)",
+   "cite": "PCAP p.7 · ANX2 p.3"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Reúne la declaración responsable (Anejo 2) y el DEUC",
+   "cite": "PCAP p.3–4 · PCAP p.45",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Prepara la oferta económica (Anejo 4) con el precio global sin IVA y el SKU por equipo",
+   "cite": "PCAP p.48",
+   "help": "Rebaja recomendada según la baja anormal"
+  },
+  {
+   "when": -3,
+   "task": "Reúne la acreditación del fabricante y la correspondencia licencia-número de serie",
+   "cite": "PPT p.4–5",
+   "help": "Lista de entregables mínimos"
+  },
+  {
+   "when": -1,
+   "task": "Simula la presentación en la Plataforma y sube el archivo único",
+   "cite": "PCAP p.43–44",
+   "help": "Guía de la Plataforma"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La partida presupuestaria es R32I1004 916000 en el pliego y en la justificación, pero R32I1004 921000 en el certificado de crédito",
+   "cite": "PCAP p.1 · ANX2 p.4 · ANX p.1"
+  },
+  {
+   "text": "El certificado de residencia fiscal tiene un plazo de dos meses en el pliego y de cinco meses en la justificación",
+   "cite": "PCAP p.7 · ANX2 p.3"
+  },
+  {
+   "text": "El recurso es ante el Ministerio de Transportes en el pliego general, y ante el Ministerio de Fomento para contratos menores de 100.000 €",
+   "cite": "PCAP p.7 · PCAP p.32"
+  },
+  {
+   "text": "El órgano de contratación en el anuncio es la Presidencia del Consejo de Administración, pero el pliego y la resolución indican el Director General",
+   "cite": "anuncio PLACSP · PCAP p.6 · ANX3 p.2"
+  },
+  {
+   "text": "El pliego general fija un año mínimo de garantía, pero el objeto son licencias de seis meses",
+   "cite": "PCAP p.19 · PCAP p.5"
+  },
+  {
+   "text": "La justificación reconoce que la licitación no se incluyó en el Plan Anual 2026 por error material",
+   "cite": "ANX2 p.1"
+  },
+  {
+   "text": "La fórmula de puntuación es parcialmente ilegible en la copia consultada",
+   "cite": "PCAP p.49"
+  },
+  {
+   "text": "El pliego no fija solvencia económica ni técnica ni fecha límite para preguntas; la fecha de cierre procede del anuncio",
+   "cite": "PCAP p.2–3 · PCAP p.6 · anuncio PLACSP"
+  }
+ ]
+}

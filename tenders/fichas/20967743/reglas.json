@@ -1,0 +1,330 @@
+{
+ "schema": 1,
+ "id": "20967743",
+ "reviewed": "2026-11-29",
+ "title": "Automatizar las comunicaciones previas de Urbanismo en Los Realejos con RPA",
+ "buyer": "Gerencia Municipal de Urbanismo de Los Realejos",
+ "buyer_key": "Gerencia Municipal de Urbanismo de Los Realejos",
+ "province": "Santa Cruz de Tenerife",
+ "cpv": "72000000",
+ "ref": "El pliego no lo indica",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=DKWBmEn5ghGP%2Bo96UAV7cQ%3D%3D",
+ "deadline": "2026-12-05",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-02",
+ "questions_cite": "PCAP p.18",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.22",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 45,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio único: RPA para comunicaciones previas",
+   "budget": 37383.18,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.2 · PCAP p.8",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: un único contrato que se adjudica a un solo licitador.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 45000,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor año de los últimos 3 de al menos 45.000 €",
+   "question": "¿Cuál fue tu volumen anual de negocios en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.7",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 12000,
+   "label": "Solvencia técnica (RPA)",
+   "rule": "Al menos un servicio de RPA o tecnología equivalente de 12.000 € o más, sin impuestos, en los últimos 3 años. El pliego no dice cuántos servicios hacen falta.",
+   "question": "¿Cuál es el importe de tu mayor servicio de automatización RPA de los últimos tres años?",
+   "unit": "€",
+   "cite": "PCAP p.7",
+   "proof": "Certificación de los servicios (importe, fecha y destinatario)"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Un responsable de proyecto y un técnico especialista en implantación y desarrollo RPA, disponibles durante todo el contrato",
+   "question": "¿Tienes dos personas (responsable de proyecto y técnico especialista en RPA) que puedas dedicar al contrato durante todo el periodo?",
+   "cite": "PCAP p.7",
+   "proof": "Compromiso de adscripción y currículos"
+  },
+  {
+   "id": "means",
+   "kind": "yesno",
+   "label": "Medios materiales",
+   "rule": "Declaración firmada de medios, herramientas y soporte tecnológico suficientes",
+   "question": "¿Puedes declarar que tienes medios técnicos y de soporte para ejecutar el servicio?",
+   "cite": "PCAP p.7–8",
+   "proof": "Declaración responsable firmada"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 40,
+   "formula": "proportional",
+   "how": "40 puntos para la oferta más baja; las demás, en proporción (oferta más baja dividida por tu oferta). Las ofertas por encima del presupuesto quedan excluidas.",
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "bolsa",
+   "kind": "choice",
+   "name": "Bolsa adicional de horas para ajustes menores",
+   "pts": 5,
+   "question": "¿Cuántas horas de ajuste menor sin coste puedes ofrecer durante el primer año?",
+   "options": [
+    {
+     "label": "0 horas",
+     "pts": 0
+    },
+    {
+     "label": "10 horas",
+     "pts": 1.25
+    },
+    {
+     "label": "20 horas",
+     "pts": 2.5
+    },
+    {
+     "label": "30 horas",
+     "pts": 3.75
+    },
+    {
+     "label": "40 horas o más",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.12 · PCAP p.63"
+  },
+  {
+   "id": "sla_response",
+   "kind": "choice",
+   "name": "Primera respuesta en incidencias críticas",
+   "pts": 4,
+   "question": "¿En cuánto tiempo puedes dar la primera respuesta a una incidencia crítica?",
+   "options": [
+    {
+     "label": "4 horas laborables (el mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "2 horas laborables",
+     "pts": 2
+    },
+    {
+     "label": "1 hora laborable",
+     "pts": 4
+    }
+   ],
+   "cite": "PCAP p.13 · PCAP p.64"
+  },
+  {
+   "id": "sla_restore",
+   "kind": "choice",
+   "name": "Restauración o solución provisional",
+   "pts": 6,
+   "question": "¿En cuánto tiempo puedes restaurar el servicio o dar una solución provisional segura?",
+   "options": [
+    {
+     "label": "2 días laborables (el mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "1 día laborable",
+     "pts": 3
+    },
+    {
+     "label": "4 horas laborables",
+     "pts": 6
+    }
+   ],
+   "cite": "PCAP p.13 · PCAP p.64"
+  },
+  {
+   "id": "b1",
+   "kind": "judgement",
+   "name": "Solución funcional y técnica",
+   "pts": 20,
+   "how": "Seis aspectos valorados por calidad y por concreción; cada uno se multiplica por el porcentaje de la combinación (100 % a 0 %).",
+   "cite": "PCAP p.13–14"
+  },
+  {
+   "id": "b2",
+   "kind": "judgement",
+   "name": "Plan de implantación, pruebas y aceptación",
+   "pts": 15,
+   "how": "Cinco aspectos valorados por calidad y por concreción; mismo método.",
+   "cite": "PCAP p.14–15"
+  },
+  {
+   "id": "b3",
+   "kind": "judgement",
+   "name": "Soporte, mantenimiento y transferencia",
+   "pts": 10,
+   "how": "Cinco aspectos valorados por calidad y por concreción; mismo método.",
+   "cite": "PCAP p.15"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 35,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.27–28",
+  "note": "Con un solo licitador, más de 35 unidades porcentuales bajo presupuesto. Con dos, más de 30 por debajo de la otra oferta (no media). Con tres o más, más de 20 por debajo de la media (la baja de más de 35 se considera desproporcionada)."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 600,
+  "note": "Estimación orientativa de Ullswater, no del pliego: análisis, desarrollo, pruebas, formación y 12 meses de soporte."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.34 · PCAP p.37",
+  "note": "El pliego da dos bases: importe de adjudicación (p.37) y presupuesto base del lote (p.34)."
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Cobro: factura en 30 días y pago en 30 días tras la conformidad; suspensión si hay más de 4 meses de demora",
+   "cite": "PCAP p.47–48",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora (0,60 € por cada 1.000 € al día) y por incumplir niveles de servicio, hasta el 10 %",
+   "cite": "PCAP p.49–50",
+   "weight": 3
+  },
+  {
+   "id": "ens_data",
+   "label": "ENS BÁSICA y encargo de datos: notificar brechas en 24 h (PPT) o 72 h (anexo)",
+   "cite": "PPT p.11 · PCAP p.74",
+   "weight": 2
+  },
+  {
+   "id": "dependence",
+   "label": "Dependencia de los gestores de Berger-Levrault y de la máquina virtual municipal; posible cambio de gestor",
+   "cite": "PCAP p.3 · PPT p.5–7",
+   "weight": 2
+  },
+  {
+   "id": "scope",
+   "label": "Alcance cerrado: ampliar a otro procedimiento o variantes documentales exige avisar antes y no da derecho a precio extra",
+   "cite": "PPT p.8–9",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito; una empresa no puede prestar su solvencia a dos licitadores.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.6 · PCAP p.21 · PCAP p.51–52"
+ },
+ "specific_checks": [
+  {
+   "text": "Una oferta por encima de 37.383,18 € sin IGIC queda excluida",
+   "cite": "PCAP p.8 · PCAP p.22"
+  },
+  {
+   "text": "La memoria técnica no puede llevar precio ni horas, y máximo 30 páginas A4 (lo que exceda no se valora)",
+   "cite": "PCAP p.15"
+  },
+  {
+   "text": "Las horas y tiempos ofertados son exigibles durante el contrato y deben tener seguimiento y penalidades",
+   "cite": "PCAP p.13 · PCAP p.17"
+  },
+  {
+   "text": "No se puntúan capacidades fuera del caso de uso (segundo procedimiento, OCR avanzado o IA) salvo que el PPT las incluya",
+   "cite": "PCAP p.16 · PPT p.5"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -6,
+   "task": "Pregunta por la Plataforma antes del 2 de diciembre: presupuesto y valor estimado, base de la garantía, plazo de brechas, archivo de la memoria y objeto heredado de accesibilidad",
+   "cite": "PCAP p.18–19",
+   "help": "Lista de preguntas sugeridas"
+  },
+  {
+   "when": -4,
+   "task": "Prepara el archivo 1: declaración responsable (Anexo I), confidencialidad, integración de solvencia y, si procede, UTE",
+   "cite": "PCAP p.20–21 · PCAP p.56–62",
+   "help": "Borrador de declaraciones (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Redacta la memoria técnica (máximo 30 páginas) y el Anexo VII con precio, bolsa de horas y tiempos",
+   "cite": "PCAP p.15 · PCAP p.63–64",
+   "help": "Rebaja y tramos recomendados"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El anuncio indica 36.666,67 € sin IVA, que es la anualidad de 2027 con IGIC. El total sin IGIC es 37.383,18 €",
+   "cite": "PCAP p.8 · anuncio PLACSP"
+  },
+  {
+   "text": "Valor estimado: 44.859,81 € en el texto frente a 54.205,61 € en el cuadro y el anuncio; la prórroga del cuadro (16.822,43 €) no coincide con la anualidad inicial",
+   "cite": "PCAP p.9 · PCAP p.11"
+  },
+  {
+   "text": "Garantía definitiva: base en el importe de adjudicación (p.37) y en el presupuesto base del lote (p.34)",
+   "cite": "PCAP p.34 · PCAP p.37"
+  },
+  {
+   "text": "Brechas de seguridad: 24 horas en el PPT y 72 horas en el anexo de encargo de datos",
+   "cite": "PPT p.11 · PCAP p.74"
+  },
+  {
+   "text": "Memoria técnica: el archivo 1 la incluye, pero la letra B aparece en el archivo 2",
+   "cite": "PCAP p.21 · PCAP p.22"
+  },
+  {
+   "text": "Varias cláusulas del PCAP describen auditorías de accesibilidad digital, no RPA; probablemente son restos de otro pliego",
+   "cite": "PCAP p.4 · PCAP p.8 · PCAP p.43–44"
+  },
+  {
+   "text": "El PCAP admite un posible cambio de gestor de expedientes; el PPT da por fijo Berger-Levrault",
+   "cite": "PCAP p.3 · PPT p.5"
+  },
+  {
+   "text": "La solvencia técnica no dice si basta un servicio de 12.000 € o hacen falta varios",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "El umbral de 22,50 puntos en juicio de valor se propone, no se fija; la cifra debe confirmarse",
+   "cite": "PCAP p.16"
+  },
+  {
+   "text": "El cuadro presupuestario reparte 2026 (1 mes) y 2027 (11 meses), mientras que la duración se cuenta desde la formalización",
+   "cite": "PCAP p.8 · PCAP p.10"
+  },
+  {
+   "text": "Hora de cierre: 23:59 peninsular, que son las 22:59 en Canarias; la fecha de publicación del anuncio no aparece en los pliegos",
+   "cite": "PCAP p.18"
+  }
+ ]
+}

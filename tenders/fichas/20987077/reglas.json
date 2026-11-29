@@ -1,0 +1,214 @@
+{
+ "schema": 1,
+ "id": "20987077",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento y licencias de la copia de seguridad Dell de la UB",
+ "buyer": "Universitat de Barcelona",
+ "buyer_key": "Universitat de Barcelona",
+ "province": "Barcelona",
+ "cpv": "50312600",
+ "ref": "2026/162",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/99c86acc-3e11-4e38-8987-ea18a6478d63/300947509",
+ "deadline": "2028-03-25",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.17–18",
+ "opening_days": null,
+ "opening_cite": "PCAP p.19 · PCAP p.27",
+ "platform": "Plataforma de Serveis de Contractació Pública de la Generalitat de Catalunya (PCSP)",
+ "envelopes": 3,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Mantenimiento y licencias de todo el sistema (contrato único)",
+   "budget": 57024.8,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.1–2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Contrato único; no se divide en lotes.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 85500,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocio del mejor de los últimos 3 años cerrados de al menos 85.500 €",
+   "question": "¿Cuál fue tu volumen de negocio anual en tu mejor año de los últimos tres años cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.4",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Servicios similares",
+   "rule": "Al menos 3 servicios de igual o similar naturaleza en los últimos 3 años (coinciden los dos primeros dígitos del CPV 50)",
+   "question": "¿Cuántos servicios de mantenimiento de tecnología similares has realizado en los últimos 3 años?",
+   "unit": "",
+   "cite": "PCAP p.4",
+   "proof": "El pliego no concreta el documento; conviene preguntar a la UB"
+  },
+  {
+   "id": "dell_partner",
+   "kind": "yesno",
+   "label": "Certificado Partner Dell Titanium (Data Protection)",
+   "rule": "Solo pueden acceder las empresas con certificado Partner DELL EMC Titanium en Data Protection; hay que mantenerlo durante la ejecución",
+   "question": "¿Tienes el certificado Partner Dell EMC Titanium con cualificación Data Protection?",
+   "cite": "PCAP p.4 · PCAP p.6 · PCAP p.10",
+   "proof": "Certificado del fabricante"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "100 × (oferta más barata / tu oferta). La mejor oferta que no sea anormal obtiene 100 puntos.",
+   "cite": "PCAP p.7"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 15,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "budget_threshold_eur": 48471.08,
+  "cite": "PCAP p.7 · PCAP p.27",
+  "note": "El pliego mide el 15 % sobre el presupuesto de licitación (48.471,08 € sin IVA), no sobre la media de ofertas. El umbral debe calcularse desde el presupuesto."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de dedicación; el esfuerzo depende de desglosar el precio por componente (PPT p.1)."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.8 · PCAP p.25",
+  "note": "Garantía provisional: no se exige (PCAP p.9 y p.24)."
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Pago: contradicción entre pago único tras la firma y pago a 30 días del servicio",
+   "cite": "PCAP p.9 · PCAP p.33",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 10 % por incumplimiento y 0,07 % diario por retraso en la entrega",
+   "cite": "PCAP p.8 · PCAP p.9",
+   "weight": 2
+  },
+  {
+   "id": "dell_only",
+   "label": "Solo empresas con certificado Dell Titanium (Data Protection) pueden participar",
+   "cite": "PCAP p.4",
+   "weight": 3
+  },
+  {
+   "id": "guarantee_return",
+   "label": "Garantía definitiva del 5 % con fecha de devolución contradictoria",
+   "cite": "PCAP p.8 · PCAP p.10 · PCAP p.25",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a la solvencia de terceros con compromiso escrito. El pliego no aclara si el certificado Dell Titanium puede aportarse por un tercero.",
+  "ute": true,
+  "subcontracting": null,
+  "cite": "PCAP p.14–16 · PCAP p.10 · PCAP p.47"
+ },
+ "specific_checks": [
+  {
+   "text": "Tener el certificado Partner Dell EMC Titanium en Data Protection al presentar el sobre A y mantenerlo durante toda la ejecución",
+   "cite": "PCAP p.4 · PCAP p.6 · PCAP p.10"
+  },
+  {
+   "text": "Presentar el desglose de precios unitarios de cada componente, que el pliego llama requisito imprescindible",
+   "cite": "PPT p.1"
+  },
+  {
+   "text": "Declaración responsable de que el personal en contacto habitual con menores no tiene condenas por delitos contra la libertad sexual, antes de empezar",
+   "cite": "PCAP p.36"
+  },
+  {
+   "text": "Completar la coordinación de actividades preventivas con la OSSMA antes de iniciar y de formalizar el contrato",
+   "cite": "PCAP p.29 · PCAP p.37"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Reúne el DEUC, el anexo 1, el anexo 2, el certificado Partner Titanium y la documentación de solvencia (sobre A)",
+   "cite": "PCAP p.6 · PCAP p.22–23 · PCAP p.43–47",
+   "help": "Lista de documentos de la fase 1"
+  },
+  {
+   "when": -5,
+   "task": "Calcula el precio de cada componente y la oferta total para el sobre de la fase 2 (anexo 3)",
+   "cite": "PPT p.1 · PCAP p.48",
+   "help": "Desglose unitario y umbral de anormalidad (48.471,08 €)"
+  },
+  {
+   "when": -1,
+   "task": "Ten preparadas las contraseñas del sobre digital; se introducen entre 24 horas después del cierre y 72 horas antes de la apertura",
+   "cite": "PCAP p.19",
+   "help": "Guarda las contraseñas: la Plataforma no las recuerda"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP califica el contrato como de servicios (art. 17) y como mixto (art. 18)",
+   "cite": "PCAP p.1 · PCAP p.11"
+  },
+  {
+   "text": "El desglose de costes del PCAP (total 285.000 €) no cuadra con el presupuesto base de 57.024,80 €",
+   "cite": "PCAP p.2"
+  },
+  {
+   "text": "El PPT exige precios unitarios por componente, pero el anexo 3 solo pide base imponible, IVA y total",
+   "cite": "PPT p.1 · PCAP p.48"
+  },
+  {
+   "text": "El sobre B contiene la oferta económica según un apartado y los criterios de juicio de valor según otro",
+   "cite": "PCAP p.6 · PCAP p.23"
+  },
+  {
+   "text": "El pago es pago único tras la firma según un apartado y a 30 días del servicio según otro",
+   "cite": "PCAP p.9 · PCAP p.33"
+  },
+  {
+   "text": "No se prevé subcontratación en el apartado R, pero el anexo 2 permite declarar subcontratistas",
+   "cite": "PCAP p.10 · PCAP p.47"
+  },
+  {
+   "text": "La devolución de la garantía definitiva se fija a 2 meses desde el fin del contrato o desde el fin del periodo de garantía",
+   "cite": "PCAP p.10 · PCAP p.25"
+  },
+  {
+   "text": "La fecha de cierre (2028-03-25 14:00) procede de los datos del anuncio de la Plataforma; los pliegos no la indican y coincide con el fin del contrato. Confirmar antes de presentar nada",
+   "cite": "PCAP p.2 · PCAP p.6"
+  },
+  {
+   "text": "El apartado T remite a la cláusula 28 para las condiciones especiales, que en realidad están en la cláusula 29",
+   "cite": "PCAP p.10 · PCAP p.34–37"
+  },
+  {
+   "text": "El PCAP remite a un anexo 4 (modelo de oferta del sobre C) que no aparece en los documentos",
+   "cite": "PCAP p.24"
+  }
+ ]
+}

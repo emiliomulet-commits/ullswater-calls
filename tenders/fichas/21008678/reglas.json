@@ -1,0 +1,395 @@
+{
+ "schema": 1,
+ "id": "21008678",
+ "reviewed": "2026-11-29",
+ "title": "Equipos de laboratorio para analizar drogas de la Policía Canaria",
+ "buyer": "Dirección General de Seguridad (Gobierno de Canarias)",
+ "buyer_key": "Dirección General de Seguridad del Gobierno de Canarias",
+ "province": "Las Palmas",
+ "cpv": "38430000",
+ "ref": "SUM/2026/0000215337",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=EFopz7%2Bm7JyKeVWTb9Scog%3D%3D",
+ "deadline": "2026-12-31",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-27",
+ "questions_cite": "PCAP p.11",
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Todo el equipamiento (no se divide en lotes)",
+   "budget": 168224.3
+  }
+ ],
+ "lots_cite": "PCAP p.1–2 · PCAP p.6",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: un único contrato que se adjudica completo a un solo licitador.",
+ "lots_rule_cite": "PCAP p.1–2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor de los 3 últimos ejercicios de al menos 168.224,30 €",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.4",
+   "proof": "El pliego no detalla el documento; consulta al órgano (habitualmente cuentas anuales)"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Suministros de igual o similar naturaleza por al menos el 70 % del valor estimado (117.757,01 €) en el año de mayor ejecución de los últimos 3 años",
+   "question": "¿Cuánto facturaste en tu mejor año en suministros de equipos de cromatografía, espectrometría o análisis (CPV 384 o 385)?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Certificados de buena ejecución del cliente público; o certificado o declaración del cliente privado"
+  },
+  {
+   "id": "registro",
+   "kind": "yesno",
+   "label": "Inscripción en el Registro de Licitadores",
+   "rule": "Inscrito en el ROLECE en la fecha final de presentación de ofertas",
+   "question": "¿Está tu empresa inscrita en el Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público?",
+   "cite": "PCAP p.5",
+   "proof": "Certificado de inscripción en el ROLECE"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 60,
+   "formula": "log_min",
+   "how": "Fórmula logarítmica: 60 × (1 + log10(mejor oferta ÷ tu oferta)). La más barata saca 60; sale 0 si tu oferta es diez veces la mejor.",
+   "note": "El pliego usa una fórmula logarítmica. El precio se compara con el IGIC incluido (Anexo I). Confirmar la base de comparación con el órgano.",
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "c1_plazo",
+   "kind": "choice",
+   "name": "Reducción del plazo de entrega",
+   "pts": 10,
+   "question": "¿En cuántos días puedes entregar el equipo desde la firma?",
+   "options": [
+    {
+     "label": "120 días (sin reducir): 0 puntos",
+     "pts": 0
+    },
+    {
+     "label": "La entrega más corta del concurso: 10 puntos",
+     "pts": 10
+    }
+   ],
+   "note": "En el pliego es una proporción inversa: 10 × mejor plazo ÷ tu plazo. La hoja solo distingue dos casos; el cálculo exacto necesita el plazo de la mejor oferta.",
+   "cite": "PCAP p.9–10"
+  },
+  {
+   "id": "c2_torre",
+   "kind": "choice",
+   "name": "Segunda torre para el muestreador automático del GC-MS",
+   "pts": 7,
+   "question": "¿Incluyes una segunda torre para el muestreador automático del GC-MS?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 7
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.9 · PCAP p.28–29"
+  },
+  {
+   "id": "c3_mezclas",
+   "kind": "choice",
+   "name": "Módulo de software del FT-IR para mezclas con estimación de concentración",
+   "pts": 5,
+   "question": "¿Incluyes el módulo de software del FT-IR para mezclas con estimación de concentración?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 5
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.9 · PCAP p.29"
+  },
+  {
+   "id": "c4_masas",
+   "kind": "choice",
+   "name": "Rango de masas hasta 1200 uma en el GC-MS",
+   "pts": 5,
+   "question": "¿Ofreces rango de masas hasta 1200 uma en el GC-MS?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 5
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.9 · PCAP p.29"
+  },
+  {
+   "id": "c5_garantia",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 3,
+   "question": "¿Cuántos años añades a la garantía mínima de 2 años?",
+   "options": [
+    {
+     "label": "Sin ampliación: 0 puntos",
+     "pts": 0
+    },
+    {
+     "label": "+1 año: 1 punto",
+     "pts": 1
+    },
+    {
+     "label": "+2 años: 2 puntos",
+     "pts": 2
+    },
+    {
+     "label": "+3 años: 3 puntos",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.9–10 · PCAP p.29"
+  },
+  {
+   "id": "c6_formacion",
+   "kind": "choice",
+   "name": "Horas de formación (8 h FT-IR-ATR y 16 h GC-MS)",
+   "pts": 3,
+   "question": "¿Incluyes las 8 horas de formación del FT-IR y las 16 del GC-MS?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 3
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.9 · PCAP p.29"
+  },
+  {
+   "id": "c7_diseno",
+   "kind": "choice",
+   "name": "Diseño óptico del FT-IR sin humedad durante 3 años",
+   "pts": 3,
+   "question": "¿Tu FT-IR garantiza ausencia de humedad durante 3 años sin cambiar desecantes?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 3
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.9 · PCAP p.29"
+  },
+  {
+   "id": "c8_mantenimiento",
+   "kind": "choice",
+   "name": "Mantenimiento preventivo anual durante la garantía",
+   "pts": 2,
+   "question": "¿Incluyes una revisión de mantenimiento cada año de garantía, al final de año (diciembre)?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 2
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.9 · PCAP p.29"
+  },
+  {
+   "id": "c9_electrica",
+   "kind": "choice",
+   "name": "Protección eléctrica un 30 % por encima del consumo",
+   "pts": 2,
+   "question": "¿Incluyes un sistema de protección eléctrica dimensionado un 30 % por encima de la potencia consumida?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 2
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.9 · PCAP p.29"
+  }
+ ],
+ "abnormal": {
+  "kind": "single_pct",
+  "pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.15",
+  "note": "Se presume anormal una reducción de más del 20 % del presupuesto base. El pliego no aclara si la base incluye IGIC; la hoja usa 168.224,30 € (sin IGIC)."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de dedicación para el suministro; la hoja no calcula esfuerzo."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 3,
+  "cite": "PCAP p.16",
+  "note": "Definitiva: 5 % del precio final sin IGIC. Complementaria: 3 % si la oferta es anormalmente baja. No se menciona garantía provisional."
+ },
+ "risk_flags": [
+  {
+   "id": "credit_2027",
+   "label": "Adjudicación condicionada a crédito en 2027",
+   "cite": "PCAP p.7",
+   "weight": 3
+  },
+  {
+   "id": "payment",
+   "label": "Pago contra factura tras la conformidad (1 mes para recibir y 30 días para pagar)",
+   "cite": "PCAP p.20–21",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por retraso (0,60 € por cada 1.000 € y día) y por incumplir lo ofertado (5 %)",
+   "cite": "PCAP p.22–23",
+   "weight": 2
+  },
+  {
+   "id": "compromises",
+   "label": "Compromisos ofertados como obligación esencial, con resolución posible",
+   "cite": "PCAP p.18 · PCAP p.23",
+   "weight": 2
+  },
+  {
+   "id": "warranty",
+   "label": "Responsabilidad por vicios durante la garantía de 2 años (ampliable)",
+   "cite": "PCAP p.19 · PCAP p.26",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite el uso de medios de otras empresas si los tienes disponibles durante todo el contrato y no están prohibidas para contratar.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.5 · PCAP p.12 · PCAP p.23–24"
+ },
+ "specific_checks": [
+  {
+   "text": "La visita previa a las instalaciones de Las Palmas es obligatoria: sin declaración de visita, la oferta queda excluida",
+   "cite": "PCAP p.13"
+  },
+  {
+   "text": "Debes estar inscrito en el ROLECE a la fecha final de presentación de ofertas",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "Sin fichas técnicas, matriz de cumplimiento y declaración de marcado CE, la oferta se excluye",
+   "cite": "PCAP p.10 · PCAP p.13"
+  },
+  {
+   "text": "Si tienes 50 o más trabajadores, declara el plan de igualdad en el Anexo I",
+   "cite": "PCAP p.13 · PCAP p.30"
+  },
+  {
+   "text": "Compromiso de retirar y reciclar envases y residuos, con justificación en 5 días hábiles tras la entrega",
+   "cite": "PCAP p.19"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Pide la visita previa y programa la visita a las instalaciones de Las Palmas cuando se publique",
+   "cite": "PCAP p.13",
+   "help": "El órgano publicará fechas y contacto en la Plataforma"
+  },
+  {
+   "when": -7,
+   "task": "Prepara la ficha técnica, la matriz de cumplimiento, la lista de software y licencias y la declaración de marcado CE",
+   "cite": "PCAP p.13 · PPT p.5",
+   "help": "Lo que pide el pliego, punto por punto"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo I con el precio (IGIC aparte) y las mejoras técnicas que ofreces",
+   "cite": "PCAP p.28–29",
+   "help": "Simulador de precio según la fórmula logarítmica (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Último día para enviar preguntas por la Plataforma: 27 de diciembre",
+   "cite": "PCAP p.11",
+   "help": "Preguntas tipo sobre plazo de garantía, CPV y base de la baja"
+  },
+  {
+   "when": -3,
+   "task": "Reúne cuentas anuales, certificados de suministros similares y el Anexo IV de visita",
+   "cite": "PCAP p.5 · PCAP p.13",
+   "help": "Lo que te falta según este diagnóstico"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El CPV difiere entre la cláusula 1 (38432210-7, 38544000-0) y la solvencia técnica (38432200-8, 38544000-8)",
+   "cite": "PCAP p.1 · PCAP p.5"
+  },
+  {
+   "text": "El PCAP dice «tramitación anticipada» y el PPT «tramitación ordinaria»",
+   "cite": "PCAP p.1 · PPT p.1"
+  },
+  {
+   "text": "El plazo para constituir la garantía definitiva es de 7 días hábiles (17.1) o de 10 días hábiles (18.1)",
+   "cite": "PCAP p.16"
+  },
+  {
+   "text": "Los costes directos aparecen como 76 % en el texto y 70 % en la tabla; los indirectos como 11 % (18.504,67 €) y como 21.869,16 €",
+   "cite": "PCAP p.6–7"
+  },
+  {
+   "text": "La cláusula 12.2.2 usa 180.000 € como precio de referencia; la solvencia y el valor estimado usan 168.224,30 €",
+   "cite": "PCAP p.4 · PCAP p.7 · PCAP p.10"
+  },
+  {
+   "text": "El criterio 1 (plazo de entrega) se calcula con proporción inversa; la hoja lo simplifica a dos opciones",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "La fecha de cierre (31 de diciembre de 2026) no aparece en los pliegos; procede del anuncio",
+   "cite": "ANUNCIO · PCAP p.11"
+  }
+ ]
+}

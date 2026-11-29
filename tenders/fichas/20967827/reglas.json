@@ -1,0 +1,363 @@
+{
+ "schema": 1,
+ "id": "20967827",
+ "reviewed": "2026-11-29",
+ "title": "Software de venta de entradas en 4 cajeros y punto de información con IA en la Cueva de Nerja",
+ "buyer": "Fundación Pública de Servicios Cueva de Nerja",
+ "buyer_key": "Cuevadenerja",
+ "province": "Málaga",
+ "cpv": "72212110",
+ "ref": null,
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=joGrz%2FWqidiAAM7L03kM8A%3D%3D",
+ "deadline": "2026-12-11",
+ "deadline_time": "23:59",
+ "questions_until": "2026-11-29",
+ "questions_cite": "PCAP p.7",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.15",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Software de cajeros, punto de información con IA, gestión administrativa y mantenimiento de 4 años",
+   "budget": 170000,
+   "months": 48
+  }
+ ],
+ "lots_cite": "PCAP p.2 · PCAP p.5",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Contrato sin lotes: se presenta una única oferta por el conjunto",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 55500,
+   "label": "Solvencia económica",
+   "rule": "Facturación del año de mayor volumen de los 3 últimos cerrados de al menos 55.500 €",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los tres últimos cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.8",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 25900,
+   "label": "Solvencia técnica",
+   "rule": "Servicios de software similares de los 3 últimos años por al menos 25.900 € en el año de mayor ejecución",
+   "question": "¿Cuánto facturaste en desarrollo, implantación o mantenimiento de software similar en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.9",
+   "proof": "Relación de servicios con importe, fechas y destinatario, y certificados de buena ejecución"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificación ENS",
+   "rule": "Certificación de Conformidad con el Esquema Nacional de Seguridad de nivel MEDIA o ALTA, con alcance de desarrollo, soporte y mantenimiento de software, vigente durante todo el contrato",
+   "question": "¿Tienes la certificación de conformidad con el Esquema Nacional de Seguridad de nivel MEDIA o ALTA, con alcance de desarrollo y mantenimiento de software?",
+   "cite": "PCAP p.9 · PPT p.7",
+   "proof": "Certificado expedido por entidad acreditada"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Jefe de proyecto de tu plantilla y técnicos de desarrollo con experiencia en integración con plataformas de venta y pagos, con soporte 24 horas",
+   "question": "¿Tienes un jefe de proyecto de tu plantilla y técnicos de desarrollo con experiencia en integración con plataformas de venta y pagos?",
+   "cite": "PCAP p.18 · PPT p.18–19",
+   "proof": "Currículos y titulaciones del equipo"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Póliza con cobertura mínima de 150.000 € por siniestro, vigente durante todo el contrato",
+   "question": "¿Tienes un seguro de responsabilidad civil de al menos 150.000 € por siniestro?",
+   "cite": "PCAP p.16 · PCAP p.19",
+   "proof": "Póliza y justificante de pago"
+  },
+  {
+   "id": "servers",
+   "kind": "yesno",
+   "label": "Servidores en el Espacio Económico Europeo",
+   "rule": "Servidores y servicios asociados ubicados en el Espacio Económico Europeo, con declaración del anexo VI",
+   "question": "¿Tus servidores y servicios asociados estarán en el Espacio Económico Europeo?",
+   "cite": "PCAP p.16 · PCAP p.30",
+   "proof": "Declaración del anexo VI"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 49,
+   "formula": "proportional",
+   "how": "Precio total valorable (implantación de cajeros + implantación del punto de información + 4 × mantenimiento anual, sin IVA). La oferta más barata obtiene 49 puntos y el resto, 49 × (oferta más barata / tu oferta)",
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "delivery",
+   "kind": "choice",
+   "name": "Reducción del plazo de entrega",
+   "pts": 20,
+   "question": "¿En cuántos días naturales entregarías el software instalado y funcionando?",
+   "options": [
+    {
+     "label": "90 días o no indicas plazo",
+     "pts": 0
+    },
+    {
+     "label": "Entre 60 y 89 días",
+     "pts": 7
+    },
+    {
+     "label": "Entre 45 y 59 días",
+     "pts": 14
+    },
+    {
+     "label": "Entre 30 y 44 días",
+     "pts": 20
+    },
+    {
+     "label": "Menos de 30 días",
+     "pts": 20
+    }
+   ],
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "response",
+   "kind": "choice",
+   "name": "Tiempos de incidencias críticas",
+   "pts": 20,
+   "question": "¿Qué tiempos de respuesta y de resolución de incidencias críticas ofreces?",
+   "options": [
+    {
+     "label": "Respuesta de 15 minutos o menos y resolución de 2 horas o menos",
+     "pts": 20
+    },
+    {
+     "label": "Respuesta de 15 minutos o menos y resolución de más de 2 h y hasta 3 h",
+     "pts": 14
+    },
+    {
+     "label": "Respuesta de 15 minutos o menos y resolución de más de 3 h",
+     "pts": 7
+    },
+    {
+     "label": "Respuesta de más de 15 minutos y resolución de 2 horas o menos",
+     "pts": 13
+    },
+    {
+     "label": "Respuesta de más de 15 minutos y resolución de más de 2 h y hasta 3 h",
+     "pts": 7
+    },
+    {
+     "label": "Ninguna mejora (30 minutos y 4 horas, el máximo)",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "extra_hours",
+   "kind": "choice",
+   "name": "Bolsa anual de horas de desarrollo evolutivo sin coste",
+   "pts": 6,
+   "question": "¿Cuántas horas anuales de desarrollo evolutivo sin coste ofreces?",
+   "options": [
+    {
+     "label": "Menos de 20 horas",
+     "pts": 0
+    },
+    {
+     "label": "De 20 a 39 horas",
+     "pts": 3
+    },
+    {
+     "label": "40 horas o más",
+     "pts": 6
+    }
+   ],
+   "cite": "PCAP p.13"
+  },
+  {
+   "id": "visits",
+   "kind": "choice",
+   "name": "Visitas presenciales mensuales en lugar de bimestrales",
+   "pts": 2,
+   "question": "¿Ofreces visitas presenciales de mantenimiento preventivo mensuales?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.13"
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Ampliación de la garantía en 12 meses",
+   "pts": 2,
+   "question": "¿Ofreces ampliar el plazo de garantía en 12 meses adicionales?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.13"
+  },
+  {
+   "id": "training",
+   "kind": "choice",
+   "name": "Formación adicional al personal",
+   "pts": 1,
+   "question": "¿Ofreces 4 horas o más de formación adicional al personal de la Fundación?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí, 4 horas o más",
+     "pts": 1
+    }
+   ],
+   "cite": "PCAP p.13"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.13–14",
+  "note": "Con 3 o más ofertas, la baja se mide frente a la media (10 puntos porcentuales). Con 2 ofertas, 20 puntos porcentuales sobre la otra oferta, y con una sola, 25 % sobre el presupuesto. También hay presunción si el plazo es inferior a 30 días o la resolución crítica inferior a 1 hora. El pliego habla de unidades porcentuales; interpretamos puntos porcentuales."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de dedicación; el diagnóstico no estima el esfuerzo para esta licitación"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.10"
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades por incidencias, disponibilidad y compromisos ofertados",
+   "cite": "PCAP p.18–19",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Cobro por hitos (50 % y 50 % de la implantación) y mantenimiento por trimestres vencidos",
+   "cite": "PCAP p.20–21 · PPT p.23",
+   "weight": 2
+  },
+  {
+   "id": "ip",
+   "label": "Cesión exclusiva del código fuente y de los derechos de propiedad intelectual a la Fundación",
+   "cite": "PCAP p.19 · PPT p.20",
+   "weight": 2
+  },
+  {
+   "id": "ens_keep",
+   "label": "Certificado ENS que hay que mantener durante todo el contrato",
+   "cite": "PCAP p.9 · PCAP p.23",
+   "weight": 2
+  },
+  {
+   "id": "costs_out",
+   "label": "Costes fuera del precio: nube de IA y voz, servidores, comunicaciones y comisiones bancarias",
+   "cite": "PCAP p.5 · PPT p.24",
+   "weight": 1
+  },
+  {
+   "id": "ai_act",
+   "label": "Obligaciones de proveedor de IA (Reglamento 2024/1689) desde el 2 de agosto de 2026",
+   "cite": "PPT p.11",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite basarse en la solvencia de otras entidades si demuestras que tendrás sus medios durante todo el contrato. El pliego no dice si la certificación ENS puede aportarla otra entidad",
+  "ute": true,
+  "subcontracting": "Parcial. La dirección del proyecto y el soporte técnico 24 horas deben hacerse directamente por el contratista principal",
+  "cite": "PCAP p.9 · PCAP p.22"
+ },
+ "specific_checks": [
+  {
+   "text": "Si participaste en preparar las especificaciones o asesoraste a la Fundación, debes justificar que no falseas la competencia",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "Los compromisos de plazo, tiempos y mejoras que ofertes son exigibles y penalizables: oferta solo lo que puedas cumplir",
+   "cite": "PCAP p.11 · PCAP p.13"
+  },
+  {
+   "text": "Declara la ubicación de servidores y servicios asociados (anexo VI). Cambiarla sin comunicarlo es obligación esencial",
+   "cite": "PCAP p.23 · PCAP p.30"
+  },
+  {
+   "text": "El equipo adscrito es obligación esencial: cambiar a alguien exige 15 días naturales de aviso, justificación y aceptación de la Fundación",
+   "cite": "PPT p.19 · PCAP p.10"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -8,
+   "task": "Revisa y firma el DEUC y el anexo II con las declaraciones (archivo 1)",
+   "cite": "PCAP p.14 · PCAP p.25",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el anexo III con el precio y los compromisos de plazo, tiempos y mejoras (archivo 2)",
+   "cite": "PCAP p.27",
+   "help": "Compromisos recomendados según este diagnóstico"
+  },
+  {
+   "when": -4,
+   "task": "Prepara el anexo IV con la descripción técnica y el anexo VI con la ubicación de servidores (archivo 2)",
+   "cite": "PCAP p.28 · PCAP p.30",
+   "help": "Lista de requisitos mínimos del PPT"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP dice que el presupuesto base incluye IVA; el PPT y el anexo III fijan el tope de la oferta en 170.000 € sin IVA",
+   "cite": "PCAP p.5 · PPT p.24 · PCAP p.27"
+  },
+  {
+   "text": "La prórroga se cuenta hasta 5 años desde la formalización, pero el mantenimiento empieza con la recepción; el importe de la prórroga (9 meses) no cuadra con los plazos máximos",
+   "cite": "PCAP p.3 · PCAP p.6–7"
+  },
+  {
+   "text": "El anuncio no indica la fecha de publicación, por lo que no se puede comprobar que el plazo de 20 días naturales coincida con el cierre del 11 de diciembre",
+   "cite": "PCAP p.11"
+  }
+ ]
+}

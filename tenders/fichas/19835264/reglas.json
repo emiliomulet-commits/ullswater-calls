@@ -1,0 +1,275 @@
+{
+ "schema": 1,
+ "id": "19835264",
+ "reviewed": "2026-11-29",
+ "title": "Grabación y streaming de plenos y actos de los distritos de Barcelona",
+ "buyer": "Ayuntamiento de Barcelona",
+ "buyer_key": "Ajuntament de Barcelona",
+ "province": "Barcelona",
+ "cpv": "64228100",
+ "ref": "001_26004249",
+ "official_url": "https://contractaciopublica.cat/es/detall-publicacio/546f8615-e45f-4b0b-b07b-65b121846742/300950149",
+ "deadline": "2029-03-09",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.16",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.22",
+ "platform": "Plataforma de Contratación Pública de Cataluña",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Streaming con equipos del Ayuntamiento y mantenimiento",
+   "budget": 223528.8,
+   "months": 24
+  },
+  {
+   "n": 2,
+   "label": "Streaming con equipos alquilados por la empresa",
+   "budget": 262497.6,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.3 · PCAP p.5–6",
+ "max_lots_award": 2,
+ "max_lots_per_team": null,
+ "lots_rule": "Una misma empresa puede licitar a todos los lotes, pero como máximo le pueden adjudicar 2.",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.5,
+   "label": "Solvencia económica",
+   "rule": "Facturación anual del mejor de los 3 últimos años de al menos la mitad del presupuesto del lote (lote 1: 111.764,40 €; lote 2 según el pliego: 131.326,80 €)",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.11",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.375,
+   "label": "Solvencia técnica",
+   "rule": "Importe anual de servicios similares en el año de mayor ejecución de los últimos 3 años de al menos el 75 % del presupuesto anual del lote (lote 1: 83.823,30 €; lote 2 según el pliego: 98.495,10 €)",
+   "question": "¿Cuánto facturaste en tu mejor año de los últimos tres en servicios de grabación, realización o streaming de audiovisual?",
+   "unit": "€",
+   "cite": "PCAP p.12",
+   "proof": "Certificados de buena ejecución con importe y fechas"
+  },
+  {
+   "id": "streaming_exp",
+   "kind": "yesno",
+   "label": "Personal con experiencia en streaming",
+   "rule": "Personal técnico con título de imagen o sonido (o experiencia equivalente) y al menos 3 años en retransmisiones por streaming",
+   "question": "¿Tienes técnicos de sonido y de vídeo con al menos 3 años de experiencia en retransmisiones por streaming y título de imagen o sonido (o experiencia equivalente)?",
+   "cite": "PCAP p.12 · PPT p.8",
+   "proof": "Títulos y certificados de las retransmisiones"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Póliza de responsabilidad civil de 600.000 €, acreditada a más tardar al formalizar",
+   "question": "¿Tienes, o puedes contratar antes de firmar, una póliza de responsabilidad civil de 600.000 €?",
+   "cite": "PCAP p.35",
+   "proof": "Póliza y recibo"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 55,
+   "formula": "linear_min",
+   "how": "El máximo para la oferta más baja admisible; el resto en proporción al presupuesto neto del lote",
+   "cite": "PCAP p.18–19"
+  },
+  {
+   "id": "response",
+   "kind": "choice",
+   "name": "Reducción del plazo de encargos ordinarios",
+   "pts": 25,
+   "question": "¿Con cuántos días laborables de antelación puede tu equipo aceptar un encargo ordinario?",
+   "options": [
+    {
+     "label": "Sin mejora (mínimo de 5 días hábiles)",
+     "pts": 0
+    },
+    {
+     "label": "4 días laborables de antelación",
+     "pts": 10
+    },
+    {
+     "label": "3 días laborables de antelación",
+     "pts": 15
+    },
+    {
+     "label": "2 días laborables de antelación",
+     "pts": 25
+    }
+   ],
+   "cite": "PCAP p.19–20"
+  },
+  {
+   "id": "experience",
+   "kind": "choice",
+   "name": "Experiencia del personal en streaming",
+   "pts": 20,
+   "question": "¿Cuántos años de experiencia en streaming tiene el perfil con menos experiencia de tu equipo?",
+   "options": [
+    {
+     "label": "Más de 10 años",
+     "pts": 20
+    },
+    {
+     "label": "Más de 8 y hasta 10 años",
+     "pts": 15
+    },
+    {
+     "label": "Más de 5 y hasta 8 años",
+     "pts": 10
+    },
+    {
+     "label": "Más de 3 y hasta 5 años",
+     "pts": 5
+    },
+    {
+     "label": "Menos de 3 años (no cumple el mínimo)",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.20 · PCAP p.51",
+   "note": "El Anexo 2 marca una sola opción para todos los perfiles; el pliego no aclara si se valora el perfil con menos experiencia. Se usa esa lectura."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.19",
+  "note": "El pliego dice «un diferencial d'un 10 %»; interpretamos 10 puntos porcentuales por debajo de la media. Con más de 10 ofertas se descarta la más alta o la más baja si hay un salto del 5 %. Conviene confirmarlo con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 5761.8,
+  "note": "Horas totales de técnicos en 24 meses (ambos lotes): 1.235,30 h/año en el lote 1 y 1.645,60 h/año en el lote 2 (estimado, varía con las sesiones).",
+  "cite": "PCAP p.6 · PPT p.19"
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "basado_definitive_pct": 5,
+  "cite": "PCAP p.24 · PCAP p.29",
+  "note": "Acuerdo marco: sin garantía definitiva. Contratos basados de más de 15.000 € sin IVA: 5 %."
+ },
+ "risk_flags": [
+  {
+   "id": "no_volume",
+   "label": "Sin volumen garantizado: el acuerdo solo selecciona empresas y los encargos llegan según necesidades",
+   "cite": "PCAP p.26",
+   "weight": 3
+  },
+  {
+   "id": "quality_penalties",
+   "label": "Deducciones de la factura por calidad (2 %, 5 % o 10 %) y penalidades por demora",
+   "cite": "PCAP p.39–41",
+   "weight": 2
+  },
+  {
+   "id": "labour",
+   "label": "No pagar salarios inferiores al convenio de referencia es causa de resolución",
+   "cite": "PCAP p.32 · PCAP p.34 · PCAP p.42",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Cobro mensual solo de lo validado; la factura se revisa en 10 días y puede devolverse",
+   "cite": "PCAP p.36",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite integrar la solvencia de otra empresa presentando un DEUC separado",
+  "ute": true,
+  "subcontracting": "La grabación, realización y streaming no puede subcontratarse; el resto sí, con comunicación previa",
+  "cite": "PCAP p.11 · PCAP p.14 · PCAP p.38"
+ },
+ "specific_checks": [
+  {
+   "text": "Personal con título de imagen o sonido y al menos 3 años en retransmisiones por streaming, por cada técnico",
+   "cite": "PCAP p.12 · PPT p.8"
+  },
+  {
+   "text": "Póliza de responsabilidad civil de 600.000 € antes de formalizar",
+   "cite": "PCAP p.35"
+  },
+  {
+   "text": "La grabación, realización y streaming debe hacerla la empresa directamente, sin subcontratar",
+   "cite": "PCAP p.38"
+  },
+  {
+   "text": "Plan, protocolo o medidas contra el acoso en 10 días naturales desde la formalización",
+   "cite": "PCAP p.32 · PCAP p.54"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Consigue la póliza de responsabilidad civil de 600.000 € (sobre 1, antes de formalizar)",
+   "cite": "PCAP p.35",
+   "help": "Próximamente"
+  },
+  {
+   "when": -8,
+   "task": "Revisa y firma el DEUC y el Anexo 1 con las declaraciones (sobre A)",
+   "cite": "PCAP p.14–15 · PCAP p.47–49",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo 2 de cada lote con la oferta económica y los criterios automáticos (sobre B)",
+   "cite": "PCAP p.51–52",
+   "help": "Simulador de rebaja por lote (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Prepara la declaración de experiencia del personal (importe, fechas y lugar de cada servicio)",
+   "cite": "PCAP p.20",
+   "help": "Lo que te falta según este diagnóstico"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La fecha de cierre no consta: el pliego fija solo la hora (14:00) y el anuncio indica 9 de marzo de 2029, incoherente con la vigencia del acuerdo",
+   "cite": "PCAP p.16 · PPT p.19"
+  },
+  {
+   "text": "La solvencia económica del lote 2 es 131.326,80 € en el pliego, pero el presupuesto anual del lote es 131.248,80 €; la solvencia técnica del lote 2 (98.495,10 €) se calcula sobre la primera cifra",
+   "cite": "PCAP p.11 · PCAP p.6 · PCAP p.12"
+  },
+  {
+   "text": "El PCAP lista 8 distritos y el título habla de nueve; el PPT incluye Nou Barris en el Anexo 2",
+   "cite": "PCAP p.3 · PPT p.19"
+  },
+  {
+   "text": "El importe del anuncio es 0 € sin IVA, mientras la portada del PCAP indica 588.091,94 € con IVA",
+   "cite": "PCAP p.1 · PPT p.19"
+  },
+  {
+   "text": "No se fija fecha límite para las preguntas",
+   "cite": "PCAP p.16"
+  }
+ ]
+}

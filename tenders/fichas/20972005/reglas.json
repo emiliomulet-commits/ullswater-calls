@@ -1,0 +1,348 @@
+{
+ "schema": 1,
+ "id": "20972005",
+ "reviewed": "2026-11-29",
+ "title": "Soporte informático para el Ayuntamiento de Galdakao (2 años)",
+ "buyer": "Ayuntamiento de Galdakao",
+ "buyer_key": "Ayuntamiento de Galdakao-Alcalde",
+ "province": "Bizkaia",
+ "cpv": "72590000",
+ "ref": "1223/2026",
+ "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso765570/es_doc/index.html",
+ "deadline": "2026-12-07",
+ "deadline_time": "18:00",
+ "questions_until": "2026-11-25",
+ "questions_cite": "PCAP p.17",
+ "opening_days": null,
+ "opening_cite": "PCAP p.31–33 (sin fecha fijada)",
+ "platform": "Plataforma de Contratación Pública de Euskadi",
+ "envelopes": 2,
+ "judgement_pts": 25,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Asistencia técnica integral al Departamento de Informática (sin lotes)",
+   "budget": 66115.7,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.2 · PCAP p.3",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Contrato único sin lotes: el licitador solo puede presentar una oferta.",
+ "lots_rule_cite": "PCAP p.2 · PCAP p.11",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 3.0,
+   "label": "Solvencia económica",
+   "rule": "Facturación en el mejor de los 3 últimos años concluidos de al menos 198.347,10 € sin IVA",
+   "question": "¿Cuál fue tu facturación sin IVA en tu mejor año de los 3 últimos cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.11–12",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.525,
+   "label": "Solvencia técnica",
+   "rule": "Servicios iguales o similares en los 3 últimos años: al menos 34.710,74 € sin IVA en el año de mayor ejecución",
+   "question": "¿Cuánto facturaste sin IVA en servicios de informática similares en tu año de mayor volumen de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.12",
+   "proof": "Certificados de buena ejecución de los clientes"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificación ENS",
+   "rule": "Certificada al menos en el nivel medio del Esquema Nacional de Seguridad",
+   "question": "¿Tu empresa tiene la certificación ENS de nivel medio?",
+   "cite": "PCAP p.12 · PPT p.12",
+   "proof": "Certificado ENS (se comprueba de oficio)"
+  },
+  {
+   "id": "pm_years",
+   "kind": "number_min",
+   "min": 10,
+   "label": "Jefe de proyecto: experiencia",
+   "rule": "Titulación superior en informática o ingeniería, ITIL v4 y más de 10 años de experiencia en trabajos similares",
+   "question": "¿Cuántos años de experiencia en trabajos similares tiene tu jefe de proyecto?",
+   "unit": "años",
+   "cite": "PCAP p.12 · PPT p.10",
+   "proof": "Currículum, título e ITIL v4"
+  },
+  {
+   "id": "team_certs",
+   "kind": "yesno",
+   "label": "Equipo y certificaciones",
+   "rule": "Personas con más de 5 años de experiencia que entre todas acrediten VMware VCP, Windows Server (MCSE o Hybrid Administrator o Administrator Associate o superior), Veeam VMTSP, LFCS o LPIC-2 y una certificación de monitorización",
+   "question": "¿Tu equipo acredita entre todos estas 5 certificaciones (VMware VCP, Windows Server, Veeam VMTSP, LFCS o LPIC-2 y monitorización), con personas de más de 5 años de experiencia?",
+   "cite": "PCAP p.12–13 · PPT p.10–11",
+   "proof": "Certificados y títulos"
+  },
+  {
+   "id": "manager",
+   "kind": "yesno",
+   "label": "Responsable del contrato",
+   "rule": "Interlocutor único con titulación superior en informática o ingeniería y dedicación de 50 h al año",
+   "question": "¿Puedes asignar un responsable con titulación superior en informática o ingeniería y 50 horas al año para este contrato?",
+   "cite": "PPT p.11",
+   "proof": "Título y compromiso de dedicación"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 45,
+   "formula": "proportional",
+   "how": "Puntos = 45 × (tu baja / la mayor baja de todas las ofertas)",
+   "cite": "PCAP p.15"
+  },
+  {
+   "id": "hours_tech",
+   "kind": "choice",
+   "name": "Horas extra de asistencia técnica y asesoría",
+   "pts": 10,
+   "question": "¿Cuántas horas al año por encima de las 60 mínimas ofreces para asistencia técnica y asesoría tecnológica?",
+   "options": [
+    {
+     "label": "Ninguna (mínimo de 60 h)",
+     "pts": 0,
+     "hours_extra": 0
+    },
+    {
+     "label": "+10 h al año",
+     "pts": 5,
+     "hours_extra": 10
+    },
+    {
+     "label": "+20 h al año",
+     "pts": 10,
+     "hours_extra": 20
+    }
+   ],
+   "cite": "PCAP p.15 · PPT p.8"
+  },
+  {
+   "id": "hours_extra",
+   "kind": "choice",
+   "name": "Horas extra de soporte extraordinario presencial",
+   "pts": 10,
+   "question": "¿Cuántas horas al año por encima de las 30 mínimas ofreces de soporte presencial extraordinario?",
+   "options": [
+    {
+     "label": "Ninguna (mínimo de 30 h)",
+     "pts": 0,
+     "hours_extra": 0
+    },
+    {
+     "label": "+10 h al año",
+     "pts": 5,
+     "hours_extra": 10
+    },
+    {
+     "label": "+20 h al año",
+     "pts": 10,
+     "hours_extra": 20
+    }
+   ],
+   "cite": "PCAP p.15 · PPT p.10"
+  },
+  {
+   "id": "hours_micro",
+   "kind": "choice",
+   "name": "Horas extra de soporte presencial de microinformática",
+   "pts": 10,
+   "question": "¿Cuántas horas al año por encima de las 50 mínimas ofreces de microinformática presencial?",
+   "options": [
+    {
+     "label": "Ninguna (mínimo de 50 h)",
+     "pts": 0,
+     "hours_extra": 0
+    },
+    {
+     "label": "+10 h al año",
+     "pts": 5,
+     "hours_extra": 10
+    },
+    {
+     "label": "+20 h al año",
+     "pts": 10,
+     "hours_extra": 20
+    }
+   ],
+   "cite": "PCAP p.15 · PPT p.10"
+  },
+  {
+   "id": "j1",
+   "kind": "judgement",
+   "name": "Soporte IT: gestión de solicitudes (correctivo)",
+   "pts": 5,
+   "how": "Excelente 5 · Bueno 3 · Suficiente 2 · Insuficiente 0",
+   "cite": "PCAP p.13–14"
+  },
+  {
+   "id": "j2",
+   "kind": "judgement",
+   "name": "Soporte IT: mantenimiento preventivo",
+   "pts": 5,
+   "how": "Excelente 5 · Bueno 3 · Suficiente 2 · Insuficiente 0",
+   "cite": "PCAP p.14"
+  },
+  {
+   "id": "j3",
+   "kind": "judgement",
+   "name": "Asistencia técnica y asesoría tecnológica",
+   "pts": 5,
+   "how": "Excelente 5 · Bueno 3 · Suficiente 2 · Insuficiente 0",
+   "cite": "PCAP p.14"
+  },
+  {
+   "id": "j4",
+   "kind": "judgement",
+   "name": "Plan de devolución del servicio",
+   "pts": 5,
+   "how": "Excelente 5 · Bueno 3 · Suficiente 2 · Insuficiente 0",
+   "cite": "PCAP p.14 · PPT p.13"
+  },
+  {
+   "id": "j5",
+   "kind": "judgement",
+   "name": "Equipo de trabajo, organización y gestión",
+   "pts": 5,
+   "how": "Excelente 5 · Bueno 3 · Suficiente 2 · Insuficiente 0",
+   "cite": "PCAP p.14–15"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.15–16",
+  "note": "El pliego no fija el umbral: remite al artículo 85 RGLCAP y al artículo 149 LCSP. El 10 es una referencia que hay que confirmar con el órgano. Con la fórmula de precio proporcional a la mayor baja, el riesgo está en las ofertas muy bajas."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 190,
+  "note": "Horas mínimas anuales: asistencia técnica 60, soporte extraordinario 30, microinformática 50 y gestión del contrato 50 (PPT 8, 10–11). No incluye la atención de incidencias."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.5 · PCAP p.22"
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades de 1 % a 10 % del precio por incumplir compromisos ofertados u obligaciones esenciales",
+   "cite": "PCAP p.53–54",
+   "weight": 2
+  },
+  {
+   "id": "no_price_review",
+   "label": "Precio fijo sin revisión y sin modificaciones previstas durante 2 años",
+   "cite": "PCAP p.4 · PCAP p.8",
+   "weight": 3
+  },
+  {
+   "id": "data_destruction",
+   "label": "Destrucción certificada de datos en 10 días naturales para cerrar el contrato y devolver la garantía",
+   "cite": "PCAP p.107",
+   "weight": 2
+  },
+  {
+   "id": "breach_notice",
+   "label": "Aviso de brechas de seguridad en 24 horas (el resto del pliego dice 72 horas)",
+   "cite": "PCAP p.103 · PCAP p.48",
+   "weight": 1
+  },
+  {
+   "id": "team_lock",
+   "label": "Equipo adscrito como obligación esencial: cambiarlo sin permiso puede resolver el contrato",
+   "cite": "PCAP p.13 · PCAP p.41",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la solvencia de otra entidad con compromiso escrito y disponibilidad durante todo el contrato",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.25 · PCAP p.36 · PCAP p.57"
+ },
+ "specific_checks": [
+  {
+   "text": "Sin certificado ENS de nivel medio no puedes presentarte: se comprueba de oficio y, si no puede, se pide",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "La memoria no puede incluir datos de la oferta económica (sobre B): si los incluye, la oferta queda excluida",
+   "cite": "PCAP p.15–16"
+  },
+  {
+   "text": "Lo que exceda de 50 páginas en la memoria no se valora",
+   "cite": "PCAP p.13"
+  },
+  {
+   "text": "Las horas extra que ofreces son obligación: si no las cumples, penalidad del 1 % al 10 %",
+   "cite": "PCAP p.53–54"
+  },
+  {
+   "text": "La oferta económica no puede declararse confidencial",
+   "cite": "PCAP p.27"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -6,
+   "task": "Redacta la memoria técnica (5 apartados, máximo 50 páginas) y firma la declaración responsable (Anexo II.1), el compromiso de adscripción de medios (II.2) y la declaración de conflicto de intereses (II.8) para el sobre A",
+   "cite": "PCAP p.13–14 · PCAP p.28–29",
+   "help": "Checklist del sobre A (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Rellena el Anexo III.1 con el precio anual sin IVA (máximo 33.057,85 €) y las horas extra que ofreces en el sobre B",
+   "cite": "PCAP p.83–84",
+   "help": "Simulador de baja y horas (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Reúne el certificado ENS, las cuentas anuales, los certificados de clientes y las certificaciones del equipo",
+   "cite": "PCAP p.11–13 · PPT p.10–12",
+   "help": "Lista de documentos de solvencia (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El anuncio muestra 33.057,85 € sin IVA, pero el presupuesto total de 2 años es 66.115,70 € sin IVA. 33.057,85 € es el precio máximo anual.",
+   "cite": "PCAP p.3 · PCAP p.83"
+  },
+  {
+   "text": "Procedimiento: el pliego habla de abierto simplificado con juicio de valor y dos sobres, pero algunas cláusulas remiten al art. 159.6 LCSP (abreviado sin juicio de valor)",
+   "cite": "PCAP p.1 · PCAP p.32 · PCAP p.38"
+  },
+  {
+   "text": "Notificación de brechas: 72 horas en las condiciones generales y 24 horas en el anexo de datos",
+   "cite": "PCAP p.48 · PCAP p.103"
+  },
+  {
+   "text": "El plazo de preguntas venció el 25 de noviembre de 2026. Las fechas de cierre (7 de diciembre, 18:00) vienen del anuncio, no del pliego",
+   "cite": "PCAP p.17 · Anuncio"
+  },
+  {
+   "text": "El modelo de oferta pide precio anual, pero el presupuesto está expresado en total de 2 años",
+   "cite": "PCAP p.83"
+  }
+ ]
+}

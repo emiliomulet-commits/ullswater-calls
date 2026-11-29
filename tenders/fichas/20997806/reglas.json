@@ -1,0 +1,242 @@
+{
+ "schema": 1,
+ "id": "20997806",
+ "reviewed": "2026-11-29",
+ "title": "Dinamización, mantenimiento y helpdesk de la plataforma de simbiosis industrial de Cataluña",
+ "buyer": "Agència de Residus de Catalunya (ARC)",
+ "buyer_key": "Agència de Residus de Catalunya",
+ "province": "Barcelona",
+ "cpv": "72267000",
+ "ref": "ARC-2027-48",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/ee9458f7-78e0-491f-ac53-42ec37f08a92/300946741",
+ "deadline": "2026-12-23",
+ "deadline_time": "14:00",
+ "questions_until": "2026-12-11",
+ "questions_cite": "PCAP p.24",
+ "opening_days": 1,
+ "opening_cite": "PCAP p.30–31",
+ "platform": "Herramienta de Sobre Digital de la Plataforma de Contratación de Cataluña",
+ "envelopes": 3,
+ "judgement_pts": 45,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Dinamización, mantenimiento informático, helpdesk y comunicación de la PSIC (lote único)",
+   "budget": 125000
+  }
+ ],
+ "lots_cite": "PCAP p.4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no hay límite de lotes porque no hay lotes.",
+ "lots_rule_cite": "PCAP p.4 · PCAP p.10",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocio, en el mejor de los últimos 3 años, de al menos el importe del lote",
+   "question": "¿Cuál fue tu facturación en tu mejor año entre los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.6–7",
+   "proof": "El pliego no concreta el documento; normalmente se usan las cuentas anuales"
+  },
+  {
+   "id": "similar",
+   "kind": "yesno",
+   "label": "Solvencia técnica",
+   "rule": "Servicios de igual o similar naturaleza ejecutados en los últimos 3 años, con importe, fechas y destinatario. El pliego no fija importe mínimo",
+   "question": "¿Tienes al menos un servicio de dinamización, mantenimiento de plataformas digitales o similar ejecutado en los últimos 3 años, con importe, fechas y destinatario?",
+   "cite": "PCAP p.7",
+   "proof": "Certificados del destinatario público o certificado/declaración del privado"
+  },
+  {
+   "id": "coord_degree",
+   "kind": "yesno",
+   "label": "Coordinador con titulación",
+   "rule": "Coordinador con licenciatura o grado en ciencias, ciencias de la salud, ciencias sociales y jurídicas, ingeniería o arquitectura",
+   "question": "¿Tu coordinador tiene licenciatura o grado en alguna de estas ramas: ciencias, ciencias de la salud, ciencias sociales y jurídicas, ingeniería o arquitectura?",
+   "cite": "PCAP p.8 · PPT p.3",
+   "proof": "Título universitario"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 35,
+   "formula": "linear_min",
+   "k_pct": null,
+   "single_k_pct": null,
+   "how": "35 × [1 − (oferta − oferta más baja) / oferta más baja]. Cada 1 % por encima resta 0,35 puntos",
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "coord_projects",
+   "kind": "choice",
+   "name": "Proyectos de economía circular del coordinador",
+   "pts": 20,
+   "question": "¿Cuántos proyectos de economía circular, simbiosis industrial o subproducto ha coordinado tu coordinador?",
+   "options": [
+    {
+     "label": "Menos de 1 proyecto (no puntúa)",
+     "pts": 0
+    },
+    {
+     "label": "1 a 3 proyectos",
+     "pts": 5
+    },
+    {
+     "label": "4 a 6 proyectos",
+     "pts": 10
+    },
+    {
+     "label": "7 a 10 proyectos",
+     "pts": 20
+    }
+   ],
+   "cite": "PCAP p.9 · PPT p.11"
+  },
+  {
+   "id": "judgement",
+   "kind": "judgement",
+   "name": "Memoria técnica (juicio de valor)",
+   "pts": 45,
+   "how": "Cuatro apartados: mejora de la plataforma y del helpdesk (10), usuarios potenciales y dinamización (5), estrategia de comunicación y marketing (20), jornadas o webinars (10). No hay mínimo de puntos",
+   "cite": "PCAP p.8 · PCAP p.10"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 15,
+  "single_pct": 35,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.9–10",
+  "note": "Con más de dos empresas, la regla exige además que la puntuación no precio supere la media más la desviación media. El diagnóstico solo calcula la parte de precio; conviene confirmarlo con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 1455,
+  "note": "Horas del PCAP (830 + 485 + 140). El PPT añade 580 h de comunicación: ver known_issues"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.11 · PCAP p.38"
+ },
+ "risk_flags": [
+  {
+   "id": "milestones",
+   "label": "Cobro por hitos: 30 %, 50 % y 20 %, con el 50 % ligado a la primera jornada presencial",
+   "cite": "PPT p.10",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidad del 10 % del precio y de 0,60 € por cada 1.000 € de demora",
+   "cite": "PCAP p.12 · PCAP p.42",
+   "weight": 2
+  },
+  {
+   "id": "catalan",
+   "label": "Entregables y atención en catalán, y datos personales con encargo de tratamiento",
+   "cite": "PCAP p.46–47",
+   "weight": 2
+  },
+  {
+   "id": "hosting",
+   "label": "Hosting de la ARC: si tus cambios exigen otro servicio, lo asumes tú",
+   "cite": "PPT p.5–6",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito de la otra entidad. Cada empresa de la UTE debe acreditar su solvencia",
+  "ute": true,
+  "subcontracting": "Permitida solo para el mantenimiento de la plataforma y la estrategia de comunicación",
+  "cite": "PCAP p.20–21 · PCAP p.11"
+ },
+ "specific_checks": [
+  {
+   "text": "Guardar las palabras clave de Sobre Digital: sin ellas no se puede abrir el sobre cifrado",
+   "cite": "PCAP p.22"
+  },
+  {
+   "text": "El coordinador debe tener titulación en las ramas indicadas y el compromiso de adscripción es obligación esencial",
+   "cite": "PCAP p.8 · PCAP p.20"
+  },
+  {
+   "text": "Los entregables deben estar en catalán y el personal debe atender en catalán",
+   "cite": "PCAP p.46–47"
+  },
+  {
+   "text": "Hay tratamiento de datos personales: firma del acuerdo de encargo de tratamiento",
+   "cite": "PCAP p.47"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Presenta las preguntas por la Plataforma (último día: 11 de diciembre)",
+   "cite": "PCAP p.24",
+   "help": "Preguntas sugeridas en known_issues"
+  },
+  {
+   "when": -8,
+   "task": "Prepara el sobre A: DEUC y declaraciones firmadas",
+   "cite": "PCAP p.25–26",
+   "help": "Lista de declaraciones (próximamente)"
+  },
+  {
+   "when": -6,
+   "task": "Redacta la memoria técnica (sobre B), con los cuatro apartados",
+   "cite": "PCAP p.8",
+   "help": "Esquema por apartado (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Rellena la oferta económica (Anexo 4) y el anexo de proyectos del coordinador (sobre C)",
+   "cite": "PCAP p.9 · PPT p.11",
+   "help": "Cálculo de la puntuación de precio (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Guarda las palabras clave de cada sobre y confirma el envío de la oferta",
+   "cite": "PCAP p.22–23",
+   "help": "Checklist de envío (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La tabla de honorarios suma 125.000 €, pero el helpdesk (140 h) no tiene importe propio; a 65 €/h serían 9.100 €, y el total no cuadraría",
+   "cite": "PCAP p.5 · PPT p.9"
+  },
+  {
+   "text": "El PPT añade una fila de comunicación de 580 h y 46.800 €, que el PCAP atribuye a helpdesk",
+   "cite": "PCAP p.5 · PPT p.9"
+  },
+  {
+   "text": "El plazo base termina el 31 de diciembre de 2027 sin meses exactos; con formalización en 2027, el primer año sería corto",
+   "cite": "PCAP p.5 · PPT p.8"
+  },
+  {
+   "text": "El cuadro marca «Sí» y «No» en contrato armonizado",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "El PPT pide añadir francés e inglés, pero el Anexo 2 ya lista catalán, castellano e inglés",
+   "cite": "PPT p.5 · PPT p.13"
+  },
+  {
+   "text": "La fecha de cierre (23-12-2026, 14:00) no aparece en el pliego; se toma del anuncio",
+   "cite": "Anuncio (PLACSP)"
+  }
+ ]
+}

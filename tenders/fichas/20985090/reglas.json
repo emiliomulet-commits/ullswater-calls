@@ -1,0 +1,307 @@
+{
+ "schema": 1,
+ "id": "20985090",
+ "reviewed": "2026-11-29",
+ "title": "Soporte informático de primer nivel para ACCIÓ en Barcelona",
+ "buyer": "ACCIÓ (Agència per a la Competitivitat de l’Empresa)",
+ "buyer_key": "Agència per a la Competitivitat de l’Empresa",
+ "province": "Barcelona",
+ "cpv": "72250000",
+ "ref": "ACCIO-2027-13",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/d7d70b3c-67b7-4f00-abf4-e121ffa5faf0/300950842",
+ "deadline": "2027-09-30",
+ "deadline_time": "12:00",
+ "deadline_cite": "anuncio (PLACSP id 20985090); los pliegos no indican fecha de cierre",
+ "questions_until": null,
+ "questions_cite": "PCAP p.25",
+ "opening_days": null,
+ "opening_cite": "PCAP p.29",
+ "platform": "Plataforma de Serveis de Contractació Pública de la Generalitat",
+ "envelopes": 2,
+ "judgement_pts": 20,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio completo de soporte de primer nivel (sin lotes)",
+   "budget": 29400,
+   "months": 9
+  }
+ ],
+ "lots_cite": "PCAP p.2–4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: un único contrato.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 39200,
+   "unit": "€",
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 39.200 € en el mejor de los últimos 3 años",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los últimos 3?",
+   "cite": "PCAP p.5–6",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 39200,
+   "unit": "€",
+   "label": "Solvencia técnica",
+   "rule": "Al menos 3 servicios de igual o similar naturaleza en los últimos 3 años que sumen 39.200 €",
+   "question": "¿Cuánto has facturado en servicios de soporte informático en los últimos 3 años?",
+   "cite": "PCAP p.5",
+   "proof": "Declaración con importe, fecha y destinatario (público o privado)"
+  },
+  {
+   "id": "years",
+   "kind": "number_min",
+   "min": 2,
+   "unit": "años",
+   "label": "Experiencia mínima del técnico",
+   "rule": "Al menos 2 años como técnico informático en un servicio de atención al usuario",
+   "question": "¿Cuántos años lleva tu técnico propuesto en un servicio de atención a usuarios?",
+   "cite": "PPT p.2",
+   "proof": "Currículum y tabla de experiencia"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Perfil del técnico",
+   "rule": "Office 365, ofimática avanzada, atención al cliente, herramientas de ticketing, Windows 11 y catalán",
+   "question": "¿Tu técnico domina Office 365, Windows 11 y herramientas de ticketing, y se comunica en catalán?",
+   "cite": "PPT p.2 · PCAP p.14",
+   "proof": "Currículum y certificados de formación"
+  },
+  {
+   "id": "commit",
+   "kind": "yesno",
+   "label": "Compromiso de adscripción",
+   "rule": "Comprometer por escrito al equipo durante todo el contrato (Anexo 5)",
+   "question": "¿Puedes comprometer por escrito al técnico durante todo el contrato?",
+   "cite": "PCAP p.6 · p.60",
+   "proof": "Anexo 5 firmado"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "tech",
+   "label": "Técnico de soporte",
+   "short": "técnico de soporte"
+  }
+ ],
+ "roles_question": "¿Cuántos años de experiencia en atención a usuarios tiene tu técnico propuesto?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 50,
+   "formula": "proportional",
+   "how": "Máximo para la mejor oferta; el resto en proporción inversa a su precio por hora. Precio máximo 28 €/h sin IVA; por encima queda excluida. La fórmula exacta aparece como imagen en el pliego.",
+   "cite": "PCAP p.6–7 · p.4"
+  },
+  {
+   "id": "exp_tech",
+   "kind": "choice",
+   "name": "Experiencia del técnico en atención al usuario",
+   "pts": 25,
+   "question": "¿Cuántos años de experiencia tiene tu técnico en servicios de atención al usuario como técnico informático on site?",
+   "options": [
+    {
+     "label": "Los mismos años que la mejor oferta",
+     "pts": 25
+    },
+    {
+     "label": "La mitad de años que la mejor oferta",
+     "pts": 12.5
+    },
+    {
+     "label": "Solo 2 años (el mínimo)",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.7",
+   "note": "El pliego da 25 × (tus años / años de la mejor oferta). Las opciones son aproximaciones; el resultado real depende de las demás ofertas."
+  },
+  {
+   "id": "exp_admin",
+   "kind": "choice",
+   "name": "Experiencia en la Administración pública",
+   "pts": 5,
+   "question": "¿Cuántos años de experiencia tiene tu técnico en atención al usuario en la Administración pública?",
+   "options": [
+    {
+     "label": "Los mismos años que la mejor oferta",
+     "pts": 5
+    },
+    {
+     "label": "La mitad de años que la mejor oferta",
+     "pts": 2.5
+    },
+    {
+     "label": "Ninguno",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.7–8",
+   "note": "Igual que el criterio anterior: 5 × tus años / años de la mejor oferta."
+  },
+  {
+   "id": "training",
+   "kind": "judgement",
+   "name": "Plan de formación",
+   "pts": 10,
+   "how": "Hasta 10 puntos. Debe incluir Office 365, sistemas operativos de usuario, cloud y redes locales. Mínimo para no quedar excluido: 50 % del total de juicio de valor.",
+   "cite": "PCAP p.8"
+  },
+  {
+   "id": "management",
+   "kind": "judgement",
+   "name": "Gestión del servicio",
+   "pts": 10,
+   "how": "Hasta 10 puntos: relación con ACCIÓ, plan de sustitución del técnico y cobertura ante bajas.",
+   "cite": "PCAP p.8"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.10 · p.30",
+  "note": "Con tres o más ofertas, el pliego usa un 10 % por encima de la media de puntos de precio y la desviación media del resto de criterios. Con una oferta: 25 % bajo presupuesto. Con dos: 20 % de diferencia en precio y en el resto de criterios."
+ },
+ "effort": {
+  "kind": "presence",
+  "weeks": 39,
+  "default_hours_week": 35,
+  "note": "Presencia de lunes a viernes de 8:00 a 15:00 (PPT p.3). El presupuesto solo prevé 1.050 horas: pregunta por el número de horas."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.11–12",
+  "note": "Exenta de garantía definitiva; no hay garantía provisional."
+ },
+ "risk_flags": [
+  {
+   "id": "hours",
+   "label": "Pago por horas: ACCIÓ no está obligada a agotar el presupuesto",
+   "cite": "PCAP p.3–4",
+   "weight": 2
+  },
+  {
+   "id": "tech_change",
+   "label": "Dos o más cambios de técnico son causa de resolución",
+   "cite": "PPT p.2",
+   "weight": 3
+  },
+  {
+   "id": "language",
+   "label": "Catalán en todas las comunicaciones y entregables",
+   "cite": "PCAP p.14 · p.40",
+   "weight": 2
+  },
+  {
+   "id": "convenio",
+   "label": "Condiciones del convenio: tablas salariales por debajo del mercado",
+   "cite": "PCAP p.3 · p.13",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades según el art. 192 LCSP, sin importes fijados",
+   "cite": "PCAP p.37",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito; la experiencia del técnico solo si la otra entidad presta el servicio.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.21–22 · p.14 · p.44"
+ },
+ "specific_checks": [
+  {
+   "text": "Inscripción en el RELIC o en el ROLECE: es obligatoria",
+   "cite": "PCAP p.26"
+  },
+  {
+   "text": "El precio va solo en el sobre B (Anexo 2); incluirlo en el sobre A excluye",
+   "cite": "PCAP p.27"
+  },
+  {
+   "text": "Presencia de lunes a viernes, de 8:00 a 15:00, en Barcelona; no se puede prestar a distancia",
+   "cite": "PPT p.3 · PCAP p.1"
+  },
+  {
+   "text": "Documentos en PDF no editable y firmados con certificado electrónico cualificado",
+   "cite": "PCAP p.25 · p.20"
+  },
+  {
+   "text": "El técnico no puede cambiarse sin autorización previa; dos cambios son causa de resolución",
+   "cite": "PCAP p.13 · PPT p.2"
+  },
+  {
+   "text": "Catalán en comunicaciones y entregables",
+   "cite": "PCAP p.14 · p.40"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Inscríbete en el RELIC o el ROLECE y revisa las declaraciones (Anexos 1 y 4)",
+   "cite": "PCAP p.26 · p.50 · p.59",
+   "help": "Próximamente"
+  },
+  {
+   "when": -7,
+   "task": "Redacta la memoria técnica (máximo 20 páginas, Arial 11): plan de formación y gestión del servicio",
+   "cite": "PCAP p.8–9",
+   "help": "Próximamente"
+  },
+  {
+   "when": -5,
+   "task": "Compromiso de adscripción del técnico (Anexo 5) y tabla de experiencia con currículum (sobre B)",
+   "cite": "PCAP p.60 · p.56–57",
+   "help": "Próximamente"
+  },
+  {
+   "when": -2,
+   "task": "Anexo 2 con el precio por hora (máximo 28 €) y firma electrónica del resumen de la oferta",
+   "cite": "PCAP p.27–28 · p.56",
+   "help": "Próximamente"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Los pliegos no dan la fecha de cierre; el anuncio indica 30/09/2027 a las 12:00, misma fecha que el fin del contrato. Confirmar en la Plataforma.",
+   "cite": "PCAP p.23 · anuncio"
+  },
+  {
+   "text": "Exención de solvencia por valor ≤ 35.000 € frente a un valor estimado de 39.200 € con criterios de solvencia",
+   "cite": "PCAP p.2 · p.5–6"
+  },
+  {
+   "text": "Experiencia del técnico: «más de dos años» (criterio) frente a «mínimo 2 años» (PPT y Anexo 2)",
+   "cite": "PCAP p.7 · p.56 · PPT p.2"
+  },
+  {
+   "text": "1.050 horas presupuestadas frente a unas 1.365 con el horario de 8:00 a 15:00 durante 9 meses",
+   "cite": "PCAP p.3–4 · PPT p.3"
+  },
+  {
+   "text": "Menciona recurso especial pero el importe queda por debajo del umbral de 100.000 € para servicios",
+   "cite": "PCAP p.48"
+  },
+  {
+   "text": "Fórmulas de precio y experiencia en imagen, sin texto legible",
+   "cite": "PCAP p.6–7"
+  }
+ ]
+}

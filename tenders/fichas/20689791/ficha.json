@@ -1,0 +1,865 @@
+{
+ "id": "20689791",
+ "ref": "CSE/99/1126052446/26/PA",
+ "reviewed": "2026-11-29",
+ "title": "Desarrollo, implantación y mantenimiento de SEYMA, la nueva aplicación del cribado de mama de Extremadura",
+ "title_official": "Contratación de los Servicios de Desarrollo, Implantación, Soporte y Mantenimiento de la nueva aplicación para el programa de Detección Precoz de Cáncer de mama de Extremadura (SEYMA)",
+ "buyer": "Servicio Extremeño de Salud (Junta de Extremadura)",
+ "unit": "Dirección General de Planificación Económica",
+ "place": "Mérida (Extremadura)",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=CDjdV%2FlVw9WdkQsA7ROvsg%3D%3D",
+ "published": "2026-10-14",
+ "updated": "2026-11-27",
+ "deadline": "2026-12-09",
+ "deadline_time": "23:59",
+ "questions_until": "2026-11-27",
+ "docs": {
+  "PCAP": {
+   "label": "Pliego de cláusulas administrativas particulares (PCAP)",
+   "file": "01_Legal.pdf",
+   "pages": 54
+  },
+  "ANX": {
+   "label": "Anexos II a VIII (modelos de oferta, declaraciones y compromisos)",
+   "file": "03_Additional.pdf",
+   "pages": 32
+  },
+  "ANX2": {
+   "label": "Anexo I: cuadro resumen de características (CRC)",
+   "file": "05_Additional.pdf",
+   "pages": 33
+  },
+  "PPT": {
+   "label": "Pliego de prescripciones técnicas (PPT)",
+   "file": "02_Technical.pdf",
+   "pages": 58
+  }
+ },
+ "tags": {
+  "level": "Comunidad autónoma",
+  "where": "Mérida, Extremadura",
+  "contract": "Servicios",
+  "sector": "Desarrollo de software médico (CPV 72212180)",
+  "size": "Mediano (100.000 € – 1 M€)",
+  "deadline": "Cierra en 10 días",
+  "procedure": "Abierto",
+  "funds": "Sin fondos europeos (100 % Comunidad)",
+  "lots": "1 lote",
+  "award": "Precio + juicio de valor (45 pts)"
+ },
+ "verdict": {
+  "opportunity": "media",
+  "difficulty": "alta",
+  "text": "Buena oportunidad para integradores y empresas de software con experiencia en sistemas sanitarios (cribado, HL7, FHIR, migraciones de datos clínicos) que puedan reunir un equipo de 12 personas con la experiencia exigida. Para una pyme sin referencias sanitarias es difícil: 45 puntos dependen de juicio de valor y por debajo de 22,5 la oferta queda excluida. Se gana con una propuesta técnica clara, un equipo con referencias sanitarias, un plan de formación sólido y mejoras medibles en tiempos de respuesta y garantía. Ojo a la solvencia (406.846,32 € de facturación en un año), a los pagos por hitos y a las penalidades."
+ },
+ "summary": [
+  "El Servicio Extremeño de Salud busca una empresa, o una unión temporal, que desarrolle, implante y mantenga SEYMA, la nueva aplicación del cribado de mama que sustituirá a SIGMACE (ANX2 2–3).",
+  "Es un único contrato de 813.692,65 € sin IVA (984.568,11 € con IVA) y 36 meses: 12 de desarrollo e implantación y 24 de soporte y mantenimiento (ANX2 3, 23).",
+  "Para entrar hay que acreditar una facturación de al menos 406.846,32 € en el mejor de los 3 últimos años y servicios similares por 189.861,62 € en el año de mayor ejecución (ANX2 5–6).",
+  "Se puntúa el precio (30 puntos), 25 puntos de mejoras automáticas en tiempos de respuesta y resolución y de garantía, y 45 puntos de juicio de valor sobre equipo, propuesta técnica y formación (ANX2 8–17).",
+  "Las ofertas se presentan por la Plataforma de Contratación hasta el 9 de diciembre de 2026 a las 23:59, en 3 sobres electrónicos (ANX2 23)."
+ ],
+ "sections": [
+  {
+   "key": "what",
+   "h": "Qué se contrata y para quién",
+   "items": [
+    [
+     "Objeto",
+     "Desarrollo, implantación, puesta en funcionamiento, soporte y mantenimiento de SEYMA (Sistema Extremeño de Citación y Seguimiento de Mama), la aplicación que gestionará el cribado de mama del SES y sustituirá a SIGMACE. Incluye migración de datos, documentación y formación.",
+     "PPT 5–7 · ANX2 2–3"
+    ],
+    [
+     "Código CPV",
+     "72212180-4 «Servicios de desarrollo de software médico».",
+     "ANX2 3"
+    ],
+    [
+     "Órgano",
+     "Junta de Extremadura, a través del Servicio Extremeño de Salud. La competencia para contratar es de la Dirección General de Planificación Económica del SES.",
+     "ANX2 2"
+    ],
+    [
+     "Responsable del contrato",
+     "La Dirección General de Salud Pública del SES, que informa de incumplimientos y propone penalidades o resolución.",
+     "PPT 45"
+    ],
+    [
+     "Lugar",
+     "Mérida (Extremadura). El trabajo es en remoto y en las instalaciones del SES cuando se requiera presencia. Las unidades móviles son usuarios externos con acceso por VPN.",
+     "ANX2 3 · PPT 22, 44"
+    ],
+    [
+     "Usuarios",
+     "Unos 50 usuarios intensivos (auxiliares y técnicos), unos 100 de TER, radiólogos y coordinadores, supervisores y menos de una docena de usuarios externos de unidades móviles.",
+     "PPT 29–30"
+    ],
+    [
+     "Por qué se contrata",
+     "SIGMACE es tecnología antigua (VB6, ASP, SQL Server 2016), no se integra con CIVITAS, Jara AS ni RIS y su seguridad no cumple la normativa actual. El SES quiere un sistema nuevo con integraciones reales.",
+     "PPT 7–9"
+    ]
+   ]
+  },
+  {
+   "key": "lots",
+   "h": "Lotes",
+   "lots": [
+    {
+     "n": 1,
+     "label": "Servicio completo: desarrollo, implantación, soporte y mantenimiento de SEYMA",
+     "fee": 813692.65,
+     "months": 36
+    }
+   ],
+   "cite": "ANX2 3–4",
+   "note": "El pliego no divide el contrato en lotes (División en lotes: NO). Hay un único contrato que se adjudica a una sola oferta."
+  },
+  {
+   "key": "money",
+   "h": "Cuánto vale",
+   "items": [
+    [
+     "Presupuesto base",
+     "813.692,65 € sin IVA. IVA al 21 %: 170.875,46 €. Total con IVA: 984.568,11 €.",
+     "ANX2 3"
+    ],
+    [
+     "Valor estimado",
+     "813.692,65 € sin IVA. Para calcularlo se usan gastos generales del 17,7 % y beneficio industrial del 7,8 %, según la Resolución de 25/02/2022 de precios de referencia de TIC.",
+     "ANX2 3–4"
+    ],
+    [
+     "Desglose",
+     "Costes directos (salariales): 641.305,80 €. Costes indirectos: 172.386,85 €.",
+     "ANX2 3"
+    ],
+    [
+     "Sistema de precio",
+     "A tanto alzado.",
+     "ANX2 4"
+    ],
+    [
+     "Anualidades (con IVA)",
+     "2027: 761.214,26 €. 2028: 111.676,93 €. 2029: 111.676,92 €.",
+     "ANX2 4"
+    ],
+    [
+     "Financiación",
+     "100 % Comunidad Autónoma de Extremadura. Proyecto de gasto 20170454, aplicación 39.01.211A. Sin fondos europeos ni PRTR.",
+     "ANX2 1, 4"
+    ],
+    [
+     "Duración",
+     "36 meses desde la formalización, con inicio estimado el 1 de enero de 2027. Fase de desarrollo e implantación de hasta 12 meses y fase de soporte y mantenimiento de 24 meses tras la puesta en producción.",
+     "ANX2 23 · PPT 45, 49"
+    ],
+    [
+     "Prórrogas",
+     "No.",
+     "ANX2 23"
+    ],
+    [
+     "Revisión de precios",
+     "No procede (artículo 103 LCSP).",
+     "ANX2 23"
+    ],
+    [
+     "Modificaciones previstas",
+     "No.",
+     "ANX2 24"
+    ],
+    [
+     "Subrogación de personal",
+     "No procede.",
+     "ANX2 30"
+    ]
+   ]
+  },
+  {
+   "key": "can",
+   "h": "¿Puedo presentarme?",
+   "items": [
+    [
+     "Clasificación",
+     "No se exige. Se puede acreditar la solvencia con clasificación, pero el CRC indica «No procede».",
+     "ANX2 6 · PCAP 6"
+    ],
+    [
+     "Solvencia económica",
+     "Volumen anual de negocios del mejor ejercicio de los 3 últimos disponibles de al menos 406.846,32 € (1,5 veces la anualidad media de 271.230,88 €). Se acredita con cuentas anuales depositadas en el Registro Mercantil.",
+     "ANX2 5"
+    ],
+    [
+     "Solvencia técnica",
+     "Relación de servicios de igual o similar naturaleza (CPV 722) en los últimos 3 años, con un importe ejecutado en el año de mayor ejecución de al menos 189.861,62 € (70 % de la anualidad media). Se acredita con certificados de los clientes; si el cliente es público, deben estar expedidos o visados por el órgano competente.",
+     "ANX2 5–6"
+    ],
+    [
+     "Equipo mínimo (fase de desarrollo)",
+     "12 personas: jefe de proyecto, analista, analista-programador, arquitecto de software, integrador de sistemas, experto DevOps, especialista en datos, especialista en ciberseguridad y 2 programadores backend y 2 frontend. Unas 14.580 horas.",
+     "PPT 38"
+    ],
+    [
+     "Equipo mínimo (soporte y mantenimiento)",
+     "7 personas: jefe de proyecto, analista, analista-programador, integrador, experto DevOps y 2 programadores (backend y frontend). Unas 4.392 horas.",
+     "PPT 38–39"
+    ],
+    [
+     "Experiencia del equipo",
+     "Jefe de proyecto: 3 años como jefe de proyecto TIC y 1 proyecto sanitario comparable. Analista: 3 años y 1 proyecto sanitario comparable. Arquitecto: 3 años. Integrador, DevOps, datos, ciberseguridad y programador: 2 años. Un proyecto sanitario comparable debe tener al menos dos de estos elementos: procesos asistenciales o de salud pública, datos de salud, integración sanitaria, HL7 o FHIR, migración clínica, gestión de cribados.",
+     "PPT 40–43"
+    ],
+    [
+     "Titulación",
+     "Titulación universitaria oficial en informática, telecomunicaciones o disciplinas equivalentes. Para el programador y el experto DevOps también vale FP de grado superior de informática. Las titulaciones extranjeras deben estar homologadas.",
+     "PPT 39–40"
+    ],
+    [
+     "Experiencia acreditada",
+     "No vale la declaración propia del profesional: hay que aportar certificados, contratos, certificados de buena ejecución o vida laboral.",
+     "ANX2 7–8 · PPT 43–44"
+    ],
+    [
+     "Adscripción de medios",
+     "Obligación esencial: si se cambia el equipo sin comunicarlo antes al responsable del contrato, puede ser causa de resolución. Penalidades: no.",
+     "ANX2 6 · ANX 21 · PPT 43, 45"
+    ],
+    [
+     "Habilitación empresarial",
+     "No procede.",
+     "ANX2 6"
+    ],
+    [
+     "Seguro de responsabilidad",
+     "El pliego no lo indica.",
+     "—"
+    ],
+    [
+     "UTE e integración de solvencia",
+     "Se admiten las uniones temporales. También se puede integrar la solvencia de otra entidad si demuestras que la tendrás durante todo el contrato.",
+     "PCAP 5 · PCAP 7 · ANX 22–23"
+    ],
+    [
+     "Subcontratación",
+     "No se permite. Todas las prestaciones deben hacerse por el propio adjudicatario, y el personal debe ser plantilla propia.",
+     "ANX2 24 · PPT 45"
+    ],
+    [
+     "Prohibiciones de contratar",
+     "Incluye empresas de 50 o más trabajadores sin plan de igualdad o sin cumplir el 2 % de empleo de personas con discapacidad (o medidas alternativas).",
+     "PCAP 6 · ANX 19"
+    ]
+   ]
+  },
+  {
+   "key": "win",
+   "h": "Cómo se gana",
+   "criteria": [
+    {
+     "name": "Oferta económica",
+     "pts": 30,
+     "kind": "fórmula",
+     "how": "El precio se puntúa con la fórmula C del CRC. La puntuación máxima se da hasta una baja máxima (Bmáx), que es el umbral de anormalidad si ninguna oferta lo supera. El reparto es proporcional; el texto exacto de la fórmula está en imagen en el pliego."
+    },
+    {
+     "name": "Mejora del tiempo de respuesta (niveles 1 a 4)",
+     "pts": 5,
+     "kind": "fórmula",
+     "how": "Se mide la reducción respecto al tiempo máximo del PPT para cada nivel (N1 2 pts, N2 1,5, N3 1, N4 0,5). La máxima puntuación se alcanza con una reducción del 50 %. Sin mejora, 0 puntos."
+    },
+    {
+     "name": "Mejora del tiempo de resolución (niveles 1 a 4)",
+     "pts": 10,
+     "kind": "fórmula",
+     "how": "Mismo sistema: N1 4 pts, N2 3, N3 2, N4 1. Máximo con reducción del 50 %. Los tiempos mínimos del PPT son N1 8 h, N2 24 h, N3 3 días laborables, N4 5 días laborables."
+    },
+    {
+     "name": "Ampliación del plazo de garantía",
+     "pts": 5,
+     "kind": "fórmula",
+     "how": "0,5 puntos por cada mes adicional a los 6 meses del PPT, hasta un máximo de 5 puntos (10 meses)."
+    },
+    {
+     "name": "Mejora del tiempo de resolución en garantía",
+     "pts": 5,
+     "kind": "fórmula",
+     "how": "Mismo sistema que la resolución en soporte: N1 2 pts, N2 1,5, N3 1, N4 0,5. Máximo con una reducción del 50 %."
+    },
+    {
+     "name": "Equipo de trabajo",
+     "pts": 15,
+     "kind": "juicio de valor",
+     "how": "Excelente (10–15), muy buena (5 a menos de 10), buena (1 a menos de 5), conforme al pliego (0). Se valora la composición, la experiencia conjunta y la especialización."
+    },
+    {
+     "name": "Propuesta técnica",
+     "pts": 15,
+     "kind": "juicio de valor",
+     "how": "Excelente (10–15), muy buena (5 a menos de 10), buena (1 a menos de 5), conforme al pliego (0). Se valora la comprensión del proyecto, la arquitectura, la interoperabilidad, la migración y la seguridad."
+    },
+    {
+     "name": "Plan de formación",
+     "pts": 15,
+     "kind": "juicio de valor",
+     "how": "Excelente (10–15), muy buena (5 a menos de 10), buena (1 a menos de 5), conforme al pliego (0). Se valora la adaptación a los distintos perfiles de usuario."
+    }
+   ],
+   "cite": "ANX2 8–17",
+   "items": [
+    [
+     "Juicio de valor",
+     "Suma 45 puntos. Umbral: las ofertas con menos de 22,5 puntos de los 45 quedan excluidas. La documentación no puede pasar de 50 páginas A4 (sin portadas, índices ni anexos) y debe ir en PDF, Arial 11, interlineado 1,5.",
+     "ANX2 16–17"
+    ],
+    [
+     "Baja anormal",
+     "Con 2 a 4 ofertas: baja mayor que la media más 7 puntos (umbral de temeridad del 7 %). Con 5 o más: se usa una baja de referencia y el mismo margen de 7 puntos. Si solo hay una oferta, es anormal si baja más de 25 unidades porcentuales del presupuesto.",
+     "ANX2 18–20"
+    ],
+    [
+     "Desempate",
+     "Por orden: empresa con más del 2 % de trabajadores con discapacidad (la de mayor porcentaje), empresa de inserción, empresa socialmente responsable de Extremadura y, si persiste, art. 147.2 LCSP.",
+     "PCAP 13"
+    ]
+   ],
+   "insight": "Los 25 puntos automáticos de mejoras (respuesta, resolución y garantía) pueden copiarlos casi todos, así que la diferencia la marcan el juicio de valor (45 puntos, con el umbral de 22,5) y el precio (30). Ojo: el CRC dice que no se admiten mejoras, aunque el Anexo II bis las puntúa (ver incoherencias)."
+  },
+  {
+   "key": "when",
+   "h": "Qué entregar y cuándo",
+   "items": [
+    [
+     "Plazo",
+     "Hasta el 9 de diciembre de 2026 a las 23:59, solo por la Plataforma de Contratación del Sector Público. Presentación en 30 días naturales desde el envío del anuncio a la Oficina de Publicaciones de la UE.",
+     "ANX2 15 · PCAP 9"
+    ],
+    [
+     "Preguntas",
+     "Hasta el 27 de noviembre de 2026 (12 días antes del cierre). Las respuestas se publican como muy tarde el 3 de diciembre (6 días antes).",
+     "PCAP 8"
+    ],
+    [
+     "Sobre 1 (documentación administrativa)",
+     "Declaración responsable (Anexo III), con declaración por cada empresa de la UTE o de la solvencia externa; compromiso de UTE si la hay; compromiso de adscripción de medios (Anexo V); compromiso de integración de solvencia (Anexo VII). No se admite el DEUC. Garantía provisional: no.",
+     "PCAP 10–11 · ANX 6–23 · ANX2 14, 22"
+    ],
+    [
+     "Sobre 2 (juicio de valor)",
+     "Propuesta técnica en PDF, máximo 50 páginas: equipo, propuesta técnica y plan de formación. No puede contener datos del Sobre 3 (precio o mejoras de SLA y garantía).",
+     "ANX2 13–17, 23 · PPT 35–36"
+    ],
+    [
+     "Sobre 3 (oferta económica y automáticos)",
+     "Anexo II (proposición económica, sin IVA y con IVA) y Anexo II bis (mejoras de niveles de servicio y ampliación de garantía), firmados con firma electrónica avanzada.",
+     "ANX 1–5 · ANX2 22–23"
+    ],
+    [
+     "Garantías",
+     "Provisional: no procede. Definitiva: 5 % del precio final ofertado sin IVA, con posibilidad de retención en el precio. Complementaria: no.",
+     "ANX2 21–22"
+    ],
+    [
+     "Apertura",
+     "La primera sesión de la Mesa abre el Sobre 1. Sobre 2 y 3 se abren según el procedimiento; el Sobre 3 en un plazo de 20 días.",
+     "ANX2 8 · PCAP 17–18"
+    ],
+    [
+     "Adjudicación",
+     "Plazo de 2 meses desde la apertura de las proposiciones (ampliable en 15 días hábiles si hay trámite de anormalidad).",
+     "PCAP 24"
+    ],
+    [
+     "Formalización",
+     "No antes de 15 días hábiles desde la notificación de la adjudicación (recurso especial), y en un plazo máximo de 15 días hábiles.",
+     "PCAP 29"
+    ],
+    [
+     "Programa de trabajo",
+     "Entrega en 30 días naturales desde la formalización del contrato.",
+     "ANX2 23 · PPT 52"
+    ],
+    [
+     "Recurso especial",
+     "Sí, potestativo. El valor estimado supera el límite del artículo 44.1.a LCSP.",
+     "PCAP 53 · ANX2 33"
+    ]
+   ]
+  },
+  {
+   "key": "risk",
+   "h": "Riesgos y letra pequeña",
+   "groups": [
+    {
+     "h": "Cobro",
+     "items": [
+      [
+       "Pago por hitos",
+       "Seis hitos con certificación previa de la DPSES: 15 %, 15 %, 35 %, 20 %, 10 % y 5 %. El hito 6 (estabilización) solo se certifica tras el periodo de estabilización.",
+       "ANX2 28–29"
+      ],
+      [
+       "Soporte mensual",
+       "Las mensualidades se pagan tras acreditar la prestación, los informes y el cumplimiento de niveles de servicio, con conformidad del responsable.",
+       "ANX2 29"
+      ],
+      [
+       "Recepción y facturación",
+       "Para cobrar hacen falta la formación ejecutada, la transferencia de conocimiento, el inventario de activos y las versiones finales aprobadas.",
+       "PPT 55"
+      ],
+      [
+       "Pago",
+       "Factura electrónica obligatoria para sociedades y UTE. Plazos de pago según el artículo 198.4 LCSP.",
+       "PCAP 42"
+      ]
+     ]
+    },
+    {
+     "h": "Ejecución y penalidades",
+     "items": [
+      [
+       "Demora",
+       "Penalidad diaria de 0,60 € por cada 1.000 € del precio sin IVA (unos 488 € al día sobre el total), con límite del 7 %. Puede llevar a resolución.",
+       "ANX2 26–27 · PCAP 49"
+      ],
+      [
+       "Incumplimiento total o parcial",
+       "5 % del precio (infracción grave).",
+       "ANX2 26"
+      ],
+      [
+       "Ejecución defectuosa",
+       "7 % del precio si no se cumple lo ofertado en los criterios de adjudicación (infracción muy grave).",
+       "ANX2 26"
+      ],
+      [
+       "Órdenes del responsable",
+       "7 % del precio.",
+       "ANX2 27"
+      ],
+      [
+       "Límite total",
+       "50 % del precio. Si las penalidades superan el 10 % del importe, el SES puede resolver el contrato.",
+       "PCAP 49 · ANX2 27"
+      ],
+      [
+       "Niveles de servicio",
+       "Incumplir los tiempos mínimos del PPT (respuesta y resolución) puede acarrear penalidades según el PCAP.",
+       "PPT 50–51"
+      ],
+      [
+       "Horario fuera de producción",
+       "Despliegues, migraciones y pruebas de rendimiento fuera de horario y sin coste adicional.",
+       "PPT 44–45"
+      ],
+      [
+       "Gastos",
+       "Viajes, dietas, seguros y cualquier coste adicional corren a cargo del adjudicatario.",
+       "PPT 51"
+      ]
+     ]
+    },
+    {
+     "h": "Obligaciones y personal",
+     "items": [
+      [
+       "Seguridad ENS",
+       "El sistema debe cumplir el ENS en categoría alta, con medidas del Anexo II y CCN-STIC. Si se usa IA, hace falta explicabilidad, documentación y evaluación de impacto en protección de datos.",
+       "PPT 56–57"
+      ],
+      [
+       "Protección de datos",
+       "Obligación contractual esencial. Confidencialidad de datos personales de forma indefinida.",
+       "ANX2 25 · PPT 56"
+      ],
+      [
+       "Plantilla propia",
+       "El personal del servicio debe ser plantilla propia y no se puede subcontratar. La sustitución de cualquier profesional debe comunicarse antes.",
+       "PPT 43, 45"
+      ],
+      [
+       "Accesibilidad",
+       "Cumplimiento del Real Decreto 1112/2018 y de la norma UNE-EN 301549 (WCAG 2.1).",
+       "PPT 57–58"
+      ],
+      [
+       "Convenio y SST",
+       "Afiliación y alta en la Seguridad Social, convenio sectorial y formación en prevención. Condición especial de ejecución.",
+       "ANX2 24–25"
+      ],
+      [
+       "Garantía",
+       "Plazo mínimo de 6 meses tras la recepción. Corrección sin coste y con los tiempos ofertados. Las actuaciones de garantía no se facturan.",
+       "ANX2 30 · PPT 50–51"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "errors",
+   "h": "Incoherencias en los pliegos",
+   "items": [
+    [
+     "Mejoras",
+     "El CRC dice «Admisión de mejoras: NO», pero el Anexo II bis puntúa mejoras de tiempos de respuesta, resolución y garantía.",
+     "ANX2 13 · ANX 2–5"
+    ],
+    [
+     "Formato de la propuesta técnica",
+     "El PPT dice que no presentarla en el formato pedido excluye automáticamente. El CRC dice que el incumplimiento de forma no excluye por sí mismo, salvo que impida valorar la oferta.",
+     "PPT 36 · ANX2 17"
+    ],
+    [
+     "DEUC",
+     "El PCAP dice que el Anexo III sigue el modelo del DEUC. El CRC dice «No se admite DEUC».",
+     "PCAP 10–11 · ANX2 22"
+    ],
+    [
+     "Fórmula del precio",
+     "La fórmula C aparece como imagen y no hay texto legible. El propio PCAP indica que la certificación excluye la fórmula C de su informe de conformidad.",
+     "ANX2 8–9, 19–20 · PCAP 54"
+    ],
+    [
+     "Plantilla del PCAP",
+     "El PCAP tiene una cabecera genérica de financiación PRTR, mientras el CRC dice que el contrato no es PRTR.",
+     "PCAP 2 · ANX2 1"
+    ],
+    [
+     "Hitos de la planificación",
+     "El PPT sitúa el hito 6 en noviembre y diciembre de 2027; el CRC solo indica noviembre de 2027.",
+     "PPT 48 · ANX2 29"
+    ]
+   ],
+   "advice": "Antes del 3 de diciembre pide al órgano por la Plataforma: confirmación del uso de mejoras (si las admite o no), la fórmula del precio escrita, el formato exacto de la propuesta técnica y si se acepta DEUC. Estas respuestas cambian el resultado de las puntuaciones."
+  }
+ ],
+ "headline": "Extremadura busca quien desarrolle el software del cribado de mama",
+ "headline_em": "quien desarrolle el software",
+ "lede": "El Servicio Extremeño de Salud contrata el desarrollo, la implantación y el mantenimiento de SEYMA, la aplicación que sustituye a SIGMACE en el cribado de mama. Es un único contrato de 813.692,65 € sin IVA y 36 meses.",
+ "crumbs": "Licitaciones › España › Comunidades autónomas › Extremadura",
+ "max_lots_per_bidder": 1,
+ "ti": {
+  "score": 95,
+  "cats": [
+   "dev",
+   "data",
+   "sec",
+   "ops",
+   "cloud"
+  ],
+  "why": "Todo el contrato es software: desarrollo, integraciones, migración de datos, seguridad y soporte. No hay compra de hardware ni licencias, porque la base de datos y la infraestructura las pone el SES.",
+  "share": "Todo el contrato (100 % del objeto es servicio TIC). No hay lotes ni partidas de hardware.",
+  "buys": [
+   [
+    "Desarrollo de la aplicación SEYMA",
+    "Aplicación web sin instalación en cliente, con capa de presentación, negocio, interoperabilidad y acceso a datos. Arquitectura modular por microservicios comunicados mediante APIs REST versionadas, JSON sobre HTTPS con TLS 1.2 o superior.",
+    "PPT 27, 31"
+   ],
+   [
+    "Base de datos",
+    "Oracle Enterprise 19c en Oracle RAC. La licencia la pone el SES.",
+    "PPT 28"
+   ],
+   [
+    "Servidor de aplicaciones",
+    "Open source: WildFly o Apache Tomcat.",
+    "PPT 28–29"
+   ],
+   [
+    "Despliegue",
+    "En la plataforma de contenedores OpenShift del SES, on-premise en los CPD del SES (desarrollo, preproducción y producción). Preparado para cloud híbrida o pública.",
+    "PPT 29–30"
+   ],
+   [
+    "Integraciones",
+    "HL7 v2.x (RIS, movimientos demográficos) a través de Mirth Connect 4.4.2 o 4.6.1; recursos FHIR R4; CIVITAS, Jara AS y RIS/PACS (peticiones ORM/SIU, accession number, visor de imagen por URL).",
+    "PPT 22–24, 31"
+   ],
+   [
+    "Identidad y acceso",
+    "SSO con Active Directory y OpenID Connect, OAuth 2.0, control de acceso basado en roles configurable y perfil de auditor.",
+    "PPT 24–25, 31–32"
+   ],
+   [
+    "Almacenamiento documental",
+    "Repositorio de objetos tipo S3 para documentos del cribado, con acceso solo a través de la aplicación.",
+    "PPT 20"
+   ],
+   [
+    "Auditoría y logs",
+    "Registro centralizado de eventos, envío de logs a la plataforma de logs del SES, trazabilidad completa y sin usuarios genéricos.",
+    "PPT 25–26, 32"
+   ],
+   [
+    "Ciclo de vida del código",
+    "Maven, JFrog, Gogs, Jenkins, SonarQube y Ansible.",
+    "PPT 30"
+   ],
+   [
+    "Seguridad",
+    "Categoría alta del ENS (Anexo II), CCN-STIC y, si hay IA, explicabilidad y EIPD.",
+    "PPT 56–57"
+   ],
+   [
+    "Migración",
+    "Migración de SIGMACE con al menos una prueba piloto completa y una final. Se considera correcta con el 99,5 % de los registros transferidos.",
+    "PPT 26–27"
+   ],
+   [
+    "Soporte",
+    "Niveles de servicio N1 a N4. N1 de 8:00 a 22:00 y el resto de 8:00 a 15:00 en días laborables. Ticketing, correo y teléfono.",
+    "PPT 49–50"
+   ]
+  ],
+  "amounts": [
+   {
+    "label": "Desarrollo e implantación (año 2027)",
+    "eur": 629102.69,
+    "estimate": false,
+    "text": "Anualidad 2027 con IVA (761.214,26 €) dividida entre 1,21. Es un cálculo sobre el reparto de anualidades del pliego.",
+    "cite": "ANX2 4"
+   },
+   {
+    "label": "Soporte y mantenimiento (2028–2029)",
+    "eur": 184589.96,
+    "estimate": false,
+    "text": "Anualidades 2028 y 2029 con IVA (223.353,85 €) divididas entre 1,21. Cálculo sobre el reparto del pliego.",
+    "cite": "ANX2 4"
+   },
+   {
+    "label": "Licencias de software y hardware",
+    "eur": 0,
+    "estimate": false,
+    "text": "El pliego no compra licencias ni hardware: la base de datos Oracle y la infraestructura las pone el SES.",
+    "cite": "PPT 28, 30"
+   }
+  ],
+  "brands_named": [
+   "Oracle Enterprise 19c",
+   "Oracle RAC",
+   "OpenShift",
+   "Kubernetes",
+   "WildFly",
+   "Apache Tomcat",
+   "Mirth Connect 4.4.2 / 4.6.1",
+   "HL7 v2.x",
+   "FHIR R4",
+   "Active Directory",
+   "OpenID Connect",
+   "OAuth 2.0",
+   "S3",
+   "Maven",
+   "JFrog",
+   "Gogs",
+   "Jenkins",
+   "SonarQube",
+   "Ansible",
+   "UNE-EN 301549",
+   "WCAG 2.1"
+  ],
+  "brands_fit": [
+   "Red Hat (OpenShift y contenedores)",
+   "Microsoft (Active Directory y SSO)",
+   "Scality, Hitachi, Quantum o Wasabi (almacenamiento de objetos tipo S3, si el SES lo necesita)",
+   "Veeam, Cohesity, Arctera o Acronis (backup y recuperación ante desastres, complementario al backup corporativo del SES)",
+   "CyberArk (cuentas privilegiadas de administración)",
+   "Trellix o Check Point (seguridad en el ámbito ENS)",
+   "Elastic (centralización de logs si se propone)"
+  ],
+  "reqs": [
+   [
+    "Solvencia técnica",
+    "Servicios similares (CPV 722) por al menos 189.861,62 € en el año de mayor ejecución de los últimos 3 años.",
+    "ANX2 5–6"
+   ],
+   [
+    "Solvencia económica",
+    "Volumen de negocios de al menos 406.846,32 € en el mejor año de los 3 últimos.",
+    "ANX2 5"
+   ],
+   [
+    "Experiencia sanitaria",
+    "Jefe de proyecto y analista: 1 proyecto sanitario comparable. Resto: experiencia TIC de 2 a 3 años.",
+    "PPT 41–43"
+   ],
+   [
+    "Certificaciones",
+    "El pliego no exige ISO 27001, ISO 20000 ni ENS certificado de la empresa ni partner de fabricante. Sí exige que las certificaciones del personal sean coherentes con su perfil.",
+    "ANX2 6 · PPT 44"
+   ],
+   [
+    "Subcontratación",
+    "No permitida. El personal debe ser plantilla propia.",
+    "ANX2 24 · PPT 45"
+   ],
+   [
+    "UTE",
+    "Admitida. Cada empresa presenta su declaración responsable y el compromiso de UTE.",
+    "PCAP 5 · ANX 22"
+   ],
+   [
+    "Plazos",
+    "Desarrollo de 12 meses con 6 hitos y soporte de 24 meses. Programa de trabajo en 30 días desde la formalización.",
+    "PPT 45–49 · ANX2 23"
+   ],
+   [
+    "Garantía y SLA",
+    "Garantía de 6 meses, mejorable hasta 10. Los tiempos ofertados son contractuales durante la garantía.",
+    "PPT 51 · ANX2 30"
+   ]
+  ],
+  "win": "La parte TI se gana en el juicio de valor (equipo, propuesta técnica y plan de formación, 45 puntos con umbral de 22,5) y en las mejoras de tiempos y garantía (25 puntos). Lo que más pesa es demostrar experiencia en sistemas sanitarios y en integración con CIVITAS, Jara AS y RIS.",
+  "partners": "Encaja un integrador o software house con experiencia en HL7, FHIR y sistemas sanitarios, y un mayorista que aporte preventa de OpenShift, almacenamiento S3, backup y seguridad. No se puede subcontratar el personal: el partner solo entra como socio de UTE o como proveedor de tecnología si el SES lo pide. No se compra hardware ni licencias, así que el atractivo comercial es menor que en un suministro.",
+  "share_pct": 100,
+  "score_ai": 95,
+  "signal": 3,
+  "score_note": ""
+ },
+ "faq": [
+  {
+   "q": "¿Qué se compra exactamente?",
+   "a": "El desarrollo, la implantación, el soporte y el mantenimiento de SEYMA, la aplicación que sustituirá a SIGMACE en el cribado de mama. Incluye migración de datos, documentación y formación de usuarios.",
+   "cite": "PPT 5–7 · ANX2 2–3"
+  },
+  {
+   "q": "¿Cuánto vale y cómo se paga?",
+   "a": "813.692,65 € sin IVA y 984.568,11 € con IVA. La fase de desarrollo se paga en seis hitos validados por el SES, con porcentajes del 15, 15, 35, 20, 10 y 5 %. El soporte se paga por mensualidades en 2028 y 2029.",
+   "cite": "ANX2 3–4, 28–29"
+  },
+  {
+   "q": "¿Qué solvencia me piden?",
+   "a": "Facturación de al menos 406.846,32 € en el mejor año de los 3 últimos y servicios similares (CPV 722) por al menos 189.861,62 € en el año de mayor ejecución. Se acredita con cuentas anuales y certificados de los clientes.",
+   "cite": "ANX2 5–6"
+  },
+  {
+   "q": "¿Qué equipo hay que presentar?",
+   "a": "Doce personas para la fase de desarrollo y siete para el soporte, con experiencia mínima de 2 a 3 años según el perfil. Jefe de proyecto y analista deben tener también un proyecto sanitario comparable.",
+   "cite": "PPT 38–43"
+  },
+  {
+   "q": "¿Dónde se ganan los puntos?",
+   "a": "El precio vale 30 puntos. El juicio de valor vale 45 (equipo 15, propuesta técnica 15 y formación 15), con umbral de 22,5 para no quedar excluido. Las mejoras automáticas de tiempos y garantía suman 25.",
+   "cite": "ANX2 8–17"
+  },
+  {
+   "q": "¿Qué pasa si mi oferta es muy baja?",
+   "a": "Es anormal si supera en 7 puntos la baja media (o la de referencia con 5 o más ofertas). Si solo hay una oferta, es anormal si baja más de 25 unidades porcentuales del presupuesto.",
+   "cite": "ANX2 18–20"
+  },
+  {
+   "q": "¿Puedo subcontratar parte del servicio?",
+   "a": "No. Todas las prestaciones deben hacerse por el propio adjudicatario y el personal debe ser plantilla propia. Sí se admite la UTE.",
+   "cite": "ANX2 24 · PPT 45 · PCAP 5"
+  },
+  {
+   "q": "¿Hay tecnologías o marcas obligatorias?",
+   "a": "El pliego pide Oracle 19c licenciado por el SES, despliegue en OpenShift, Mirth Connect, WildFly o Tomcat y estándares HL7, FHIR y OAuth 2.0. No se pide certificación ENS de la empresa, aunque el sistema debe cumplir el ENS de categoría alta.",
+   "cite": "PPT 28–30, 56"
+  },
+  {
+   "q": "¿Qué penalidades hay?",
+   "a": "Por demora, 0,60 € por cada 1.000 € diarios, hasta un 7 %. Incumplimientos: 5 % (total o parcial), 7 % (ejecución defectuosa u órdenes). El límite total es el 50 % del precio.",
+   "cite": "ANX2 26–27 · PCAP 49"
+  },
+  {
+   "q": "¿Qué garantía hay que dar?",
+   "a": "Garantía definitiva del 5 % del precio final ofertado sin IVA, que puede retenerse del pago. La garantía de funcionamiento es de 6 meses y puede ampliarse hasta 10 para puntuar.",
+   "cite": "ANX2 21–23, 30 · PPT 51"
+  }
+ ],
+ "files": [
+  {
+   "name": "Pliego de cláusulas administrativas particulares (PCAP)",
+   "file": "01_Legal.pdf",
+   "type": "PDF",
+   "pages": 54,
+   "bytes": 1503417
+  },
+  {
+   "name": "Pliego de prescripciones técnicas (PPT)",
+   "file": "02_Technical.pdf",
+   "type": "PDF",
+   "pages": 58,
+   "bytes": 1623789
+  },
+  {
+   "name": "Anexos II a VIII (modelos de oferta, declaraciones y compromisos)",
+   "file": "03_Additional.pdf",
+   "type": "PDF",
+   "pages": 32,
+   "bytes": 1337137
+  },
+  {
+   "name": "4 ANEXOS II A VIII SEYMA.doc",
+   "file": "04_Additional.bin",
+   "type": "XML",
+   "pages": null,
+   "bytes": 440320
+  },
+  {
+   "name": "Anexo I: cuadro resumen de características (CRC)",
+   "file": "05_Additional.pdf",
+   "type": "PDF",
+   "pages": 33,
+   "bytes": 1187597
+  },
+  {
+   "name": "2026-d8ed0e2a-5e13-4be5-b167-62386a3f00e1",
+   "file": "06_GeneralDocument.html",
+   "type": "HTML",
+   "pages": null,
+   "bytes": 244
+  },
+  {
+   "name": "2026-434204f1-1af5-48cf-9436-8f1c1831b3fa",
+   "file": "07_GeneralDocument.html",
+   "type": "HTML",
+   "pages": null,
+   "bytes": 244
+  },
+  {
+   "name": "2026-f745dc7b-3e21-488b-81c0-7710590cbdb2",
+   "file": "08_GeneralDocument.html",
+   "type": "HTML",
+   "pages": null,
+   "bytes": 244
+  },
+  {
+   "name": "2026-70300a01-b27b-40ca-8782-21b291afd1d4",
+   "file": "09_GeneralDocument.html",
+   "type": "HTML",
+   "pages": null,
+   "bytes": 244
+  },
+  {
+   "name": "2026-f2050708-daea-409c-aaaf-0da35c050e00",
+   "file": "10_GeneralDocument.html",
+   "type": "HTML",
+   "pages": null,
+   "bytes": 244
+  },
+  {
+   "name": "2026-a1b41f32-bca2-4658-bfe7-72aafa14e90d",
+   "file": "11_GeneralDocument.html",
+   "type": "HTML",
+   "pages": null,
+   "bytes": 244
+  },
+  {
+   "name": "2026-2648df9b-bd8b-4837-880e-858e1cd39441",
+   "file": "12_GeneralDocument.html",
+   "type": "HTML",
+   "pages": null,
+   "bytes": 244
+  },
+  {
+   "name": "2026-70b3e78c-1353-46f6-b572-0f0625f41d30",
+   "file": "13_GeneralDocument.html",
+   "type": "HTML",
+   "pages": null,
+   "bytes": 244
+  }
+ ]
+}

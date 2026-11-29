@@ -1,0 +1,353 @@
+{
+ "schema": 1,
+ "id": "20689791",
+ "reviewed": "2026-11-29",
+ "title": "Desarrollo, implantación y mantenimiento de SEYMA (cribado de mama, Extremadura)",
+ "buyer": "Servicio Extremeño de Salud",
+ "buyer_key": "Servicio Extremeño de Salud (Junta de Extremadura)",
+ "province": "Badajoz",
+ "cpv": "72212180",
+ "ref": "CSE/99/1126052446/26/PA",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=CDjdV%2FlVw9WdkQsA7ROvsg%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "23:59",
+ "questions_until": "2026-11-27",
+ "questions_cite": "PCAP p.8",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.17–18",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 45,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio completo: desarrollo, implantación, soporte y mantenimiento de SEYMA",
+   "budget": 813692.65,
+   "months": 36
+  }
+ ],
+ "lots_cite": "ANX2 p.3–4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: un único contrato.",
+ "lots_rule_cite": "ANX2 p.3",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 406846.32,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos 406.846,32 €",
+   "question": "¿Cuál fue tu facturación en tu mejor año entre los 3 últimos ejercicios?",
+   "unit": "€",
+   "cite": "ANX2 p.5",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 189861.62,
+   "label": "Solvencia técnica",
+   "rule": "Servicios similares (CPV 722) por al menos 189.861,62 € en el año de mayor ejecución de los últimos 3 años",
+   "question": "¿Cuánto has facturado en servicios de desarrollo de software o similares (CPV 722) en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "ANX2 p.5–6",
+   "proof": "Certificados de buena ejecución de los clientes"
+  },
+  {
+   "id": "team_size",
+   "kind": "number_min",
+   "min": 12,
+   "label": "Equipo de desarrollo",
+   "rule": "Equipo mínimo de 12 personas para la fase de desarrollo",
+   "question": "¿Cuántas personas con dedicación a SEYMA podrías adscribir a la fase de desarrollo?",
+   "unit": "personas",
+   "cite": "PPT p.38",
+   "proof": "Contratos o compromiso de adscripción firmado"
+  },
+  {
+   "id": "health_exp",
+   "kind": "yesno",
+   "label": "Experiencia sanitaria",
+   "rule": "Jefe de proyecto y analista con al menos 1 proyecto sanitario comparable (dos de los seis elementos del pliego)",
+   "question": "¿Tu jefe de proyecto y tu analista han participado en al menos un proyecto sanitario de desarrollo, integración o migración de datos clínicos o de cribado?",
+   "cite": "PPT p.40–41",
+   "proof": "Certificados que identifiquen proyecto, periodo y funciones"
+  },
+  {
+   "id": "exp_years",
+   "kind": "yesno",
+   "label": "Años de experiencia del equipo",
+   "rule": "Jefe de proyecto y analista: 3 años; integrador, DevOps, datos, ciberseguridad y programador: 2 años; arquitecto: 3 años",
+   "question": "¿Cada perfil del equipo cumple los años de experiencia que pide el pliego?",
+   "cite": "PPT p.41–43",
+   "proof": "Certificados de empresa, contratos, vida laboral"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 30,
+   "formula": "proportional",
+   "k_pct": null,
+   "single_k_pct": null,
+   "how": "0 puntos al presupuesto; el máximo para la oferta con la baja máxima (Bmáx), que es el umbral de anormalidad si nadie lo supera. Reparto proporcional.",
+   "cite": "ANX2 p.8–9",
+   "note": "El texto de la fórmula C está en imagen en el pliego. Se aproxima como proporcional a Bmáx; confirmar con el órgano."
+  },
+  {
+   "id": "sla_resp",
+   "kind": "choice",
+   "name": "Mejora del tiempo de respuesta",
+   "pts": 5,
+   "question": "¿Cuánto reduces el tiempo de respuesta máximo en los 4 niveles de criticidad?",
+   "options": [
+    {
+     "label": "Igual al mínimo del PPT",
+     "pts": 0
+    },
+    {
+     "label": "Reducción media del 25 %",
+     "pts": 2.5
+    },
+    {
+     "label": "Reducción del 50 % o más en todos los niveles",
+     "pts": 5
+    }
+   ],
+   "cite": "ANX2 p.9–10",
+   "note": "El cálculo real es por nivel (N1 2 pts, N2 1,5, N3 1, N4 0,5) con saciedad al 50 %. Las opciones son una aproximación."
+  },
+  {
+   "id": "sla_res",
+   "kind": "choice",
+   "name": "Mejora del tiempo de resolución",
+   "pts": 10,
+   "question": "¿Cuánto reduces el tiempo máximo de resolución en los 4 niveles de criticidad?",
+   "options": [
+    {
+     "label": "Igual al mínimo del PPT",
+     "pts": 0
+    },
+    {
+     "label": "Reducción media del 25 %",
+     "pts": 5
+    },
+    {
+     "label": "Reducción del 50 % o más en todos los niveles",
+     "pts": 10
+    }
+   ],
+   "cite": "ANX2 p.10–11",
+   "note": "Por nivel: N1 4 pts, N2 3, N3 2, N4 1. Saciedad al 50 %. Las opciones son una aproximación. El CRC dice que no se admiten mejoras: confirmar."
+  },
+  {
+   "id": "guar_months",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 5,
+   "question": "¿Cuántos meses de garantía ofreces por encima de los 6 del pliego?",
+   "options": [
+    {
+     "label": "Solo los 6 meses del pliego",
+     "pts": 0
+    },
+    {
+     "label": "+5 meses",
+     "pts": 2.5
+    },
+    {
+     "label": "+10 meses o más",
+     "pts": 5
+    }
+   ],
+   "cite": "ANX2 p.11",
+   "note": "0,5 puntos por mes adicional, máximo 5 puntos (10 meses)."
+  },
+  {
+   "id": "guar_res",
+   "kind": "choice",
+   "name": "Tiempo de resolución en garantía",
+   "pts": 5,
+   "question": "¿Cuánto reduces el tiempo de resolución de incidencias durante la garantía?",
+   "options": [
+    {
+     "label": "Igual al mínimo del PPT",
+     "pts": 0
+    },
+    {
+     "label": "Reducción media del 25 %",
+     "pts": 2.5
+    },
+    {
+     "label": "Reducción del 50 % o más",
+     "pts": 5
+    }
+   ],
+   "cite": "ANX2 p.11–12",
+   "note": "Mismo sistema que la resolución en soporte (N1 2 pts, N2 1,5, N3 1, N4 0,5)."
+  },
+  {
+   "id": "judg_team",
+   "kind": "judgement",
+   "name": "Equipo de trabajo",
+   "pts": 15,
+   "how": "Excelente (10–15), muy buena (5 a menos de 10), buena (1 a menos de 5), conforme al pliego (0).",
+   "cite": "ANX2 p.13–14",
+   "note": "Parte del juicio de valor de 45 puntos. Umbral conjunto: 22,5 puntos de los 45."
+  },
+  {
+   "id": "judg_tech",
+   "kind": "judgement",
+   "name": "Propuesta técnica",
+   "pts": 15,
+   "how": "Excelente (10–15), muy buena (5 a menos de 10), buena (1 a menos de 5), conforme al pliego (0).",
+   "cite": "ANX2 p.14–15",
+   "note": "Parte del juicio de valor de 45 puntos."
+  },
+  {
+   "id": "judg_training",
+   "kind": "judgement",
+   "name": "Plan de formación",
+   "pts": 15,
+   "how": "Excelente (10–15), muy buena (5 a menos de 10), buena (1 a menos de 5), conforme al pliego (0).",
+   "cite": "ANX2 p.15–16",
+   "note": "Parte del juicio de valor de 45 puntos."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 7,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "ANX2 p.18–19",
+  "note": "Fórmula C: umbral de temeridad del 7 % sobre la baja media (2 a 4 ofertas) o sobre la baja de referencia (5 o más). Con una sola oferta, más de 25 unidades porcentuales."
+ },
+ "effort": {
+  "kind": "hours",
+  "dev_hours": 14580,
+  "support_hours": 4392,
+  "note": "Horas del equipo mínimo del PPT (desarrollo 14.580 h y soporte 4.392 h). Son horas de referencia del pliego, no obligación de la oferta."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "complementary": false,
+  "retention_allowed": true,
+  "cite": "ANX2 p.21–22"
+ },
+ "risk_flags": [
+  {
+   "id": "milestones",
+   "label": "Cobro por seis hitos validados por la DPSES (15, 15, 35, 20, 10 y 5 %)",
+   "cite": "ANX2 p.28–29",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidad de demora de 0,60 € por cada 1.000 € diarios y penalidades del 5 % al 7 %",
+   "cite": "ANX2 p.26–27",
+   "weight": 2
+  },
+  {
+   "id": "sla_contract",
+   "label": "Tiempos ofertados contractuales durante la garantía; incumplimiento penalizable",
+   "cite": "PPT p.51 · ANX2 p.30",
+   "weight": 2
+  },
+  {
+   "id": "team_essential",
+   "label": "Equipo como obligación esencial: cambiar personal sin comunicarlo puede resolver el contrato",
+   "cite": "ANX2 p.6 · PPT p.43, 45",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite integrar la solvencia de otra entidad si demuestras que la tendrás durante todo el contrato (art. 75 LCSP).",
+  "ute": true,
+  "subcontracting": false,
+  "cite": "PCAP p.5–7 · ANX p.22–23 · ANX2 p.24"
+ },
+ "specific_checks": [
+  {
+   "text": "Los perfiles ofertados son obligación esencial: cualquier cambio debe comunicarse antes al responsable del contrato",
+   "cite": "ANX2 p.6 · PPT p.43"
+  },
+  {
+   "text": "El personal debe ser plantilla propia y no se puede subcontratar",
+   "cite": "PPT p.45 · ANX2 p.24"
+  },
+  {
+   "text": "Si el juicio de valor suma menos de 22,5 de 45, la oferta queda excluida",
+   "cite": "ANX2 p.17"
+  },
+  {
+   "text": "La propuesta técnica tiene máximo 50 páginas A4, PDF, Arial 11 e interlineado 1,5",
+   "cite": "ANX2 p.16"
+  },
+  {
+   "text": "El sistema debe cumplir el ENS de categoría alta y CCN-STIC",
+   "cite": "PPT p.56"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -6,
+   "task": "Revisa las respuestas del órgano a las preguntas (publicadas hasta el 3 de diciembre)",
+   "cite": "PCAP p.8",
+   "help": "Lista de preguntas clave (fórmula C, mejoras, formato de la propuesta técnica, DEUC)"
+  },
+  {
+   "when": -5,
+   "task": "Prepara el Sobre 1: declaración responsable (Anexo III), compromiso de adscripción (Anexo V) y, si procede, UTE (Anexo VI) e integración de solvencia (Anexo VII)",
+   "cite": "ANX p.6–23 · ANX2 p.22",
+   "help": "Borrador de declaración responsable (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Redacta la propuesta técnica en PDF (máximo 50 páginas): equipo, propuesta técnica y plan de formación (Sobre 2)",
+   "cite": "ANX2 p.13–17 · PPT p.35–36",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -2,
+   "task": "Rellena el Anexo II (oferta económica) y el Anexo II bis (mejoras de SLA y garantía) y fírmalos (Sobre 3)",
+   "cite": "ANX p.1–5 · ANX2 p.22–23",
+   "help": "Rebaja recomendada y tiempos ofertados"
+  },
+  {
+   "when": -1,
+   "task": "Sube los tres sobres a la Plataforma de Contratación con firma electrónica avanzada antes de las 23:59",
+   "cite": "ANX2 p.23 · PCAP p.9",
+   "help": "Guía de subida en PLACSP"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El CRC dice que no se admiten mejoras, pero el Anexo II bis puntúa mejoras de tiempos y garantía",
+   "cite": "ANX2 p.13 · ANX p.2–5"
+  },
+  {
+   "text": "El PPT excluye automáticamente si la propuesta técnica no sigue el formato; el CRC solo excluye si impide valorarla",
+   "cite": "PPT p.36 · ANX2 p.17"
+  },
+  {
+   "text": "El PCAP habla de un Anexo III tipo DEUC; el CRC dice que no se admite DEUC",
+   "cite": "PCAP p.10–11 · ANX2 p.22"
+  },
+  {
+   "text": "La fórmula C del precio está en imagen y no es legible; el PCAP indica que la certificación no cubre la fórmula C",
+   "cite": "ANX2 p.8–9 · PCAP p.54"
+  },
+  {
+   "text": "El PCAP tiene una cabecera de financiación PRTR que no aplica (el CRC dice que no es PRTR)",
+   "cite": "PCAP p.2 · ANX2 p.1"
+  }
+ ]
+}

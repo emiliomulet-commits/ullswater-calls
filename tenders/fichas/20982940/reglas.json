@@ -1,0 +1,371 @@
+{
+ "schema": 1,
+ "id": "20982940",
+ "reviewed": "2026-11-29",
+ "title": "Plataforma de tramitación de compras con Sistemas Dinámicos para TITSA",
+ "buyer": "TITSA",
+ "buyer_key": "Gerencia de Transportes Interurbanos de Tenerife S.A.U.",
+ "province": "Santa Cruz de Tenerife",
+ "cpv": "48000000",
+ "ref": "T-SU 90.23/11.2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=jZdkr0I9rbctm4eBPtV6eQ%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-03",
+ "questions_cite": "PCAP p.8",
+ "opening_days": null,
+ "opening_cite": "PCAP p.19",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 10,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Plataforma SDA: suministro, implantación, mantenimiento y soporte (sin lotes)",
+   "budget": 35000,
+   "months": 26
+  }
+ ],
+ "lots_cite": "PCAP p.3 · PCAP p.13",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: se adjudica un único contrato.",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 17500,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 17.500 € en alguno de los últimos tres años",
+   "question": "¿Cuál fue tu volumen anual de negocios en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Declaración del volumen anual de negocios de los tres últimos ejercicios (PCAP p.20)"
+  },
+  {
+   "id": "similar",
+   "kind": "yesno",
+   "label": "Solvencia técnica",
+   "rule": "Servicios de igual o similar naturaleza ejecutados en los tres últimos ejercicios (sin importe mínimo)",
+   "question": "¿Has prestado en los últimos tres años servicios o plataformas de igual o similar naturaleza?",
+   "cite": "PCAP p.6",
+   "proof": "Relación de servicios con descripción, destinatario, año e importe (PCAP p.20)"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificación ENS",
+   "rule": "Esquema Nacional de Seguridad de categoría MEDIA como mínimo, con alcance que cubra los servicios",
+   "question": "¿Tienes certificación ENS de categoría MEDIA que cubra la plataforma y los servicios de este contrato?",
+   "cite": "PCAP p.21 · PCAP p.29 · PPT p.3",
+   "proof": "Certificado ENS con alcance (se aporta antes de la adjudicación)"
+  },
+  {
+   "id": "cpd",
+   "kind": "yesno",
+   "label": "Centro de datos Tier 3",
+   "rule": "Alojamiento en CPD Tier 3 o superior, acreditado por auditora si TITSA lo pide",
+   "question": "¿Tu plataforma está alojada en un centro de datos Tier 3 o superior, con auditoría que lo acredite?",
+   "cite": "PPT p.2–3",
+   "proof": "Certificado de auditora (solo si TITSA lo requiere)"
+  },
+  {
+   "id": "adscripcion",
+   "kind": "yesno",
+   "label": "Recursos adscritos",
+   "rule": "Compromiso de adscribir todos los recursos humanos y materiales necesarios",
+   "question": "¿Te comprometes a adscribir al contrato todos los recursos humanos y materiales que hagan falta?",
+   "cite": "PCAP p.6",
+   "proof": "Anexo I (declaración responsable) (no incluido en los documentos recibidos)"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 75,
+   "formula": "proportional",
+   "how": "75 × oferta más económica / tu oferta. La oferta más barata obtiene 75 puntos.",
+   "cite": "PCAP p.15"
+  },
+  {
+   "id": "api_mod",
+   "kind": "choice",
+   "name": "Funcionalidad API: modificación de expedientes",
+   "pts": 4,
+   "question": "¿Qué funcionalidades de modificación por API acreditas y demuestras?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "Solo modificar datos generales del expediente",
+     "pts": 2
+    },
+    {
+     "label": "Datos generales y datos de lotes, artículos y cantidades",
+     "pts": 4
+    }
+   ],
+   "cite": "PCAP p.15"
+  },
+  {
+   "id": "api_hist",
+   "kind": "choice",
+   "name": "Funcionalidad API: histórico y extracción incremental",
+   "pts": 3,
+   "question": "¿Qué funcionalidades de histórico y extracción incremental acreditas y demuestras?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "Solo una de las dos",
+     "pts": 1.5
+    },
+    {
+     "label": "Las dos",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.15"
+  },
+  {
+   "id": "api_int",
+   "kind": "choice",
+   "name": "Funcionalidad API: integración con sistemas internos",
+   "pts": 3,
+   "question": "¿Cuántas de las tres funcionalidades de integración por API acreditas y demuestras?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "Una",
+     "pts": 1
+    },
+    {
+     "label": "Dos",
+     "pts": 2
+    },
+    {
+     "label": "Las tres",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.16"
+  },
+  {
+   "id": "api_placsp",
+   "kind": "choice",
+   "name": "Funcionalidad API: automatización de la publicación en PLACSP",
+   "pts": 3,
+   "question": "¿Cuántas de las tres mejoras de publicación en PLACSP acreditas y demuestras?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "Una",
+     "pts": 1
+    },
+    {
+     "label": "Dos",
+     "pts": 2
+    },
+    {
+     "label": "Las tres",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.16"
+  },
+  {
+   "id": "api_post",
+   "kind": "choice",
+   "name": "Funcionalidad API: cambios posteriores a la adjudicación",
+   "pts": 2,
+   "question": "¿Cuántas de las dos operaciones posteriores a la adjudicación por API acreditas y demuestras?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "Una",
+     "pts": 1
+    },
+    {
+     "label": "Las dos",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.16"
+  },
+  {
+   "id": "judg_a",
+   "kind": "judgement",
+   "name": "Propuesta técnica: plan de implantación y formación",
+   "pts": 5,
+   "how": "Excelente 5, notable 3, aceptable 2, insuficiente 0",
+   "cite": "PCAP p.17"
+  },
+  {
+   "id": "judg_b",
+   "kind": "judgement",
+   "name": "Propuesta técnica: mantenimiento y soporte",
+   "pts": 5,
+   "how": "Excelente 5, notable 3, aceptable 2, insuficiente 0",
+   "cite": "PCAP p.17–18"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.9–10",
+  "note": "El umbral depende de la puntuación total: con dos o más ofertas, 10 pp por debajo de la media si la puntuación es 90 o más, 15 si es 80 o más, 20 si es 70 o más, 25 si es menos de 70. Con oferta única, 20 % (95 o más), 25 % (90 o más) y 30 % (menos de 90) por debajo del presupuesto. Aquí usamos 10 pp, el umbral más exigente para quien puntúa alto. La tasa de aceptación es un supuesto nuestro."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 120,
+  "note": "Estimación nuestra, no del pliego: memoria técnica, documentación de las funcionalidades API y preparación de la demo."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.21",
+  "note": "No hay garantía provisional ni complementaria en el pliego."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades: hasta el 10 % del precio por incumplimiento, con tope del 50 %; 100 o 150 € por día en la implantación",
+   "cite": "PCAP p.31–32",
+   "weight": 3
+  },
+  {
+   "id": "sla",
+   "label": "Niveles de servicio con respuesta de 1 a 12 horas; incumplimientos penalizables",
+   "cite": "PCAP p.31",
+   "weight": 2
+  },
+  {
+   "id": "ens",
+   "label": "Certificación ENS MEDIA obligatoria; sin ella no hay adjudicación",
+   "cite": "PCAP p.21 · PCAP p.29",
+   "weight": 2
+  },
+  {
+   "id": "demo",
+   "label": "Demo presencial obligatoria; si falla un requisito mínimo, exclusión",
+   "cite": "PCAP p.11 · PCAP p.17",
+   "weight": 3
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con un medio externo (Anexo III.A) que aporta su propia documentación de solvencia.",
+  "ute": true,
+  "subcontracting": "Solo parcial y con autorización previa de TITSA (Anexo III.B). El principal responde de la solvencia del subcontratista.",
+  "cite": "PCAP p.6 · PCAP p.7 · PCAP p.34"
+ },
+ "specific_checks": [
+  {
+   "text": "No asistir a la demo es causa de exclusión; si falla un requisito mínimo en la demo, la propuesta se rechaza",
+   "cite": "PCAP p.11 · PCAP p.17"
+  },
+  {
+   "text": "Lo que sea requisito mínimo no suma puntos; solo las funcionalidades opcionales, bien acreditadas y demostradas",
+   "cite": "PCAP p.16–17 · PPT p.4"
+  },
+  {
+   "text": "Ninguna información de criterios objetivos puede ir en el Sobre A; si aparece, exclusión",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "Si la oferta es anormalmente baja, hay 3 días hábiles para justificarla; si no, se rechaza",
+   "cite": "PCAP p.10–11"
+  },
+  {
+   "text": "La memoria técnica no puede superar 15 folios (Arial 10); lo que exceda no se valora",
+   "cite": "PCAP p.8–9"
+  },
+  {
+   "text": "La oferta queda vinculada 3 meses desde el cierre del plazo",
+   "cite": "PCAP p.7"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Revisa si tu certificado ENS MEDIA cubre la plataforma y los servicios de este contrato",
+   "cite": "PCAP p.21 · PPT p.3",
+   "help": "Comprueba el alcance del certificado"
+  },
+  {
+   "when": -6,
+   "task": "Envía las preguntas por la Plataforma antes del 3 de diciembre (preguntar sobre precio anual frente a total y sobre los lotes del PPT)",
+   "cite": "PCAP p.8 · PPT p.6–7",
+   "help": "Preguntas tipo para TITSA"
+  },
+  {
+   "when": -4,
+   "task": "Redacta la memoria técnica del Sobre A (máximo 15 folios): plan de implantación, formación y soporte",
+   "cite": "PCAP p.8–9",
+   "help": "Plantilla de memoria (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Prepara la demo: cada funcionalidad API ofertada debe poder mostrarse y tener documentación técnica",
+   "cite": "PCAP p.16–17 · PPT p.4",
+   "help": "Lista de funcionalidades a demostrar"
+  },
+  {
+   "when": -2,
+   "task": "Prepara el Sobre B: oferta económica (Anexo I) y declaración de funcionalidades API",
+   "cite": "PCAP p.9 · PCAP p.15–16",
+   "help": "Rebaja recomendada según el perfil de tu oferta"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PPT habla de lotes, artículos y precios por unidad; el PCAP dice que no hay lotes y que el precio es anual",
+   "cite": "PPT p.6–7 · PPT p.9 · PCAP p.3"
+  },
+  {
+   "text": "El criterio de precio puntúa el precio anual, pero el presupuesto de licitación es para dos años",
+   "cite": "PCAP p.10 · PCAP p.13"
+  },
+  {
+   "text": "Faltan los Anexos I, II, III.A, III.B, IV y VI citados en el pliego; solo llega el Anexo V",
+   "cite": "PCAP p.6 · PCAP p.9 · PCAP p.21"
+  },
+  {
+   "text": "El órgano aparece como Consejera Delegada de TITSA en el PCAP y como Gerencia de Transportes Interurbanos de Tenerife S.A.U. en el pie del PPT",
+   "cite": "PCAP p.3 · PPT p.18"
+  },
+  {
+   "text": "El anuncio habla de importes sin IVA y el pliego usa el IGIC canario",
+   "cite": "PCAP p.13 · PPT p.18"
+  },
+  {
+   "text": "El PCAP menciona impugnación ante el Cabildo, pero el valor estimado (52.500 €) está por debajo del umbral del recurso especial (100.000 €, cálculo nuestro)",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "La fecha límite para preguntas se calcula descontando el festivo del 8 de diciembre (cálculo nuestro); el pliego no define días hábiles",
+   "cite": "PCAP p.8"
+  }
+ ]
+}

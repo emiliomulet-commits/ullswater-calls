@@ -1,0 +1,217 @@
+{
+ "schema": 1,
+ "id": "20867500",
+ "reviewed": "2026-11-29",
+ "title": "Suministro de licencias VMware vSphere Foundation para la Autoridad Portuaria de Las Palmas",
+ "buyer": "Autoridad Portuaria de Las Palmas",
+ "buyer_key": "Presidencia de la Autoridad Portuaria de Las Palmas",
+ "province": "Las Palmas",
+ "cpv": "48000000",
+ "ref": "G-2026/46",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=cpB%2FkSlI1R67JOCXkOhcDg%3D%3D",
+ "deadline": "2026-12-10",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.14 (no fija plazo de preguntas)",
+ "opening_days": null,
+ "opening_cite": "PCAP p.19–20 (no fija plazo de apertura)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suministro de licencias VMware vSphere Foundation para 224 cores durante 4 años",
+   "budget": 134400,
+   "months": 48
+  }
+ ],
+ "lots_cite": "PCAP p.1–3",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no hay reparto de lotes.",
+ "lots_rule_cite": "PCAP p.9 · PCAP p.59",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 50400,
+   "label": "Solvencia económica",
+   "rule": "Cifra anual de negocios de al menos 50.400 € en el año de mayor volumen de los 3 últimos disponibles",
+   "question": "¿Cuál fue tu cifra anual de negocios en tu mejor año de los 3 últimos cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.61",
+   "proof": "Cuentas anuales de los últimos 3 años depositadas en el Registro Mercantil (PCAP p.63)"
+  },
+  {
+   "id": "supplies",
+   "kind": "number_min",
+   "min": 23520,
+   "label": "Solvencia técnica (suministros similares)",
+   "rule": "Suministros de igual o similar naturaleza: en el año de mayor ejecución de los 3 últimos, al menos 23.520 € (70 % de la anualidad media)",
+   "question": "¿Cuál fue tu mayor importe anual en suministros de licencias o software similares en los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.60",
+   "proof": "Listado de suministros y certificados de buena ejecución (PCAP p.62)"
+  },
+  {
+   "id": "channel",
+   "kind": "yesno",
+   "label": "Canal autorizado y licencias originales",
+   "rule": "Suministro original, para uso empresarial y por canal autorizado por el fabricante",
+   "question": "¿Suministras licencias originales de VMware por canal autorizado por el fabricante?",
+   "cite": "PPT p.4",
+   "proof": "Acreditación de canal o partner de VMware"
+  },
+  {
+   "id": "support",
+   "kind": "yesno",
+   "label": "Soporte oficial del fabricante",
+   "rule": "Soporte oficial del fabricante durante los 4 años, con la modalidad identificada y documentada",
+   "question": "¿Puedes garantizar soporte oficial del fabricante durante los 4 años y acreditar la modalidad?",
+   "cite": "PPT p.4",
+   "proof": "Documentación de la modalidad de soporte"
+  },
+  {
+   "id": "tax",
+   "kind": "yesno",
+   "label": "Al corriente con Hacienda y Seguridad Social",
+   "rule": "No estar incurso en prohibiciones de contratar y estar al corriente de obligaciones tributarias y con la Seguridad Social",
+   "question": "¿Estás al corriente con Hacienda y la Seguridad Social, y no estás incurso en prohibiciones de contratar?",
+   "cite": "PCAP p.61",
+   "proof": "Certificados de la Agencia Tributaria y de la Tesorería (PCAP p.63)"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "Puntos = 100 × baja de la oferta / mayor baja. La mayor baja recibe 100 puntos y una oferta igual al presupuesto recibe 0. La baja se calcula sobre el presupuesto sin IGIC.",
+   "cite": "PCAP p.73"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.20–21",
+  "note": "Con solo precio: una oferta, baja superior al 25 %; dos, la que supere a la otra en más de 20 puntos; tres o más, la que supere la media en más de 10 puntos. Aquí se usa la regla de la media más 10 puntos. Conviene confirmar con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 10,
+  "note": "Estimación orientativa para preparar la documentación y la oferta; el pliego no lo indica"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.3 · PCAP p.26–27",
+  "note": "Garantía definitiva igual al 5 % del precio ofertado (fórmula 5 × (100 − baja) × presupuesto / 10.000). No se prevé garantía complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "single_payment",
+   "label": "Pago único al final de la entrega de las licencias, con penalidades descontadas",
+   "cite": "PPT p.7",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de 0,60 € por cada 1.000 € al día de retraso y 1.500 € por día de paralización",
+   "cite": "PCAP p.40–41",
+   "weight": 2
+  },
+  {
+   "id": "vendor",
+   "label": "Niveles de soporte y denominación comercial dependen del fabricante",
+   "cite": "PPT p.4",
+   "weight": 2
+  },
+  {
+   "id": "liability",
+   "label": "Responsabilidad civil ilimitada del adjudicatario",
+   "cite": "PCAP p.29",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a la capacidad de otras empresas, pero el pliego no fija condiciones concretas",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.26 · PCAP p.45–46 · PCAP p.60 · PCAP p.66"
+ },
+ "specific_checks": [
+  {
+   "text": "Hay que licenciar 224 cores: 14 CPU con menos de 16 núcleos se cuentan como 16 cada una",
+   "cite": "PPT p.5"
+  },
+  {
+   "text": "Solo se puede presentar una oferta por licitador y no ir en más de una UTE",
+   "cite": "PCAP p.17"
+  },
+  {
+   "text": "No pueden concurrir las empresas que participaron en elaborar las especificaciones si eso da ventaja",
+   "cite": "PCAP p.60"
+  },
+  {
+   "text": "La oferta no puede superar el presupuesto de licitación, pero el pliego no deja claro si el tope es con o sin IGIC",
+   "cite": "PCAP p.71 · PCAP p.73"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Date de alta en la Plataforma de Contratación del Sector Público y en la sede de la APLP, y ten el certificado electrónico listo",
+   "cite": "PCAP p.14",
+   "help": "Requisito inexcusable: sin alta no se admite la oferta"
+  },
+  {
+   "when": -8,
+   "task": "Rellena el DEUC (declaración responsable) y el Anexo 5 del sobre 1",
+   "cite": "PCAP p.66–67 · ANX2 p.1–26",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -6,
+   "task": "Prepara el sobre 3: precio total en tanto alzado (Anexo 11) y declaración de confidencialidad",
+   "cite": "PCAP p.71–74",
+   "help": "Cálculo de baja y tope por IGIC (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Prepara el estudio económico por si tu oferta sale anormal (4 días hábiles para justificar)",
+   "cite": "PCAP p.22 · PCAP p.72",
+   "help": "Lista de justificaciones habituales (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El tope de la oferta no está claro: el Anexo 9 usa el presupuesto con IGIC (143.808 €), mientras la cláusula 4ª y el Anexo 10 usan el neto (134.400 €)",
+   "cite": "PCAP p.9 · PCAP p.71 · PCAP p.73"
+  },
+  {
+   "text": "El plazo de cierre de 14:00 puede ser hora peninsular; en Canarias serían las 13:00",
+   "cite": "PCAP p.17 (nota 5) · anuncio de la Plataforma"
+  },
+  {
+   "text": "El cuadro define un suministro en arrendamiento, pero el pliego técnico habla de suscripción, soporte y mantenimiento durante 4 años",
+   "cite": "PCAP p.1 · PPT p.3–4 · PPT p.6"
+  },
+  {
+   "text": "El inicio de los 4 años se cuenta desde la activación en el cuadro y en el pliego técnico, y desde la conformidad en el artículo 41",
+   "cite": "PCAP p.5 · PCAP p.33 · PPT p.6"
+  },
+  {
+   "text": "El cuadro incluye la cadena de suministro como solvencia económica; el Anexo 3 la sitúa como técnica",
+   "cite": "PCAP p.3 · PCAP p.60"
+  }
+ ]
+}

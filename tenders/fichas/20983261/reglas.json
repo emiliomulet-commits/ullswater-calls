@@ -1,0 +1,344 @@
+{
+ "schema": 1,
+ "id": "20983261",
+ "reviewed": "2026-11-29",
+ "title": "Servicio de implementación digital de la red de rutas de Corullón",
+ "buyer": "Ayuntamiento de Corullón",
+ "buyer_key": "Alcaldía del Ayuntamiento de Corullón",
+ "province": "León",
+ "cpv": "72212000",
+ "ref": "737/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=EHT0Um8Fu3T%2B3JAijKO%2Bkg%3D%3D",
+ "deadline": "2026-12-29",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "PCAP p.5",
+ "opening_days": null,
+ "opening_cite": "PCAP p.7",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Todo el servicio (prestaciones A a E)",
+   "budget": 41808.7,
+   "months": null
+  }
+ ],
+ "lots_cite": "PCAP p.3",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: un único contrato.",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "rolece",
+   "kind": "yesno",
+   "label": "Inscripción en ROLECE",
+   "rule": "Estar inscrito en el ROLECE o en el registro autonómico a la fecha final de presentación (o acreditar la solicitud previa con la documentación completa)",
+   "question": "¿Estás inscrito en el ROLECE o en el registro autonómico de licitadores?",
+   "cite": "PCAP p.4–5",
+   "proof": "Certificado de inscripción o acuse de la solicitud"
+  },
+  {
+   "id": "tax",
+   "kind": "yesno",
+   "label": "Al corriente con Hacienda y Seguridad Social",
+   "rule": "Estar al corriente de las obligaciones tributarias y con la Seguridad Social",
+   "question": "¿Estás al corriente de tus obligaciones tributarias y con la Seguridad Social?",
+   "cite": "ANX p.1",
+   "proof": "Certificados de Hacienda y Seguridad Social"
+  },
+  {
+   "id": "iae",
+   "kind": "yesno",
+   "label": "Alta en el IAE",
+   "rule": "Alta en el impuesto de actividades económicas en un epígrafe relacionado con el objeto (se pide tras la adjudicación)",
+   "question": "¿Tienes el alta en el IAE en un epígrafe relacionado con el desarrollo de software o web?",
+   "cite": "PCAP p.8",
+   "proof": "Último recibo del IAE o declaración de exención"
+  },
+  {
+   "id": "servers",
+   "kind": "yesno",
+   "label": "Ubicación de servidores en el EEE",
+   "rule": "Declarar dónde se alojan los datos y los servicios asociados (servidores en el Espacio Económico Europeo) y los subcontratistas de esos servicios",
+   "question": "¿Puedes alojar los datos en servidores del Espacio Económico Europeo y declararlo?",
+   "cite": "ANX p.1 · PCAP p.8",
+   "proof": "Declaración de ubicación del proveedor de alojamiento"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Conformidad ENS (categoría básica)",
+   "rule": "El proveedor de alojamiento debe tener declaración o certificación de conformidad con el Esquema Nacional de Seguridad en categoría básica antes de la puesta en producción",
+   "question": "¿Tu proveedor de alojamiento tiene conformidad con el Esquema Nacional de Seguridad (categoría básica)?",
+   "cite": "PPT p.17",
+   "proof": "Declaración o certificación ENS del proveedor"
+  },
+  {
+   "id": "no_prohibition",
+   "kind": "yesno",
+   "label": "Sin prohibición de contratar",
+   "rule": "Ni la empresa ni sus administradores o representantes están en prohibición de contratar (art. 71 LCSP)",
+   "question": "¿Ni tu empresa ni sus administradores están en ninguna prohibición de contratar?",
+   "cite": "ANX p.1",
+   "proof": "Declaración responsable (Anexo I)"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (precio)",
+   "pts": 35,
+   "formula": "linear_min",
+   "how": "35 × (presupuesto − tu precio) / (presupuesto − precio más bajo). La más baja obtiene 35; una oferta igual al presupuesto, 0. Las que superen el presupuesto se rechazan.",
+   "cite": "PCAP p.6"
+  },
+  {
+   "id": "warranty_ext",
+   "kind": "choice",
+   "name": "Ampliación de la garantía (meses)",
+   "pts": 15,
+   "question": "¿Cuántos meses completos extra de garantía ofreces (de 0 a 24)?",
+   "options": [
+    {
+     "label": "0 meses",
+     "pts": 0
+    },
+    {
+     "label": "6 meses",
+     "pts": 3.75
+    },
+    {
+     "label": "12 meses",
+     "pts": 7.5
+    },
+    {
+     "label": "18 meses",
+     "pts": 11.25
+    },
+    {
+     "label": "24 meses o más",
+     "pts": 15
+    }
+   ],
+   "note": "La fórmula es 15 × meses / 24: cada mes completo suma 0,625 puntos. Las cifras intermedias se calculan igual.",
+   "cite": "PCAP p.5–6"
+  },
+  {
+   "id": "fix_critical",
+   "kind": "choice",
+   "name": "Corrección de defectos que impiden el uso",
+   "pts": 15,
+   "question": "¿En cuántos días hábiles corriges un defecto que impide usar la app, la web o la audioguía?",
+   "options": [
+    {
+     "label": "1 día hábil",
+     "pts": 15
+    },
+    {
+     "label": "2 días hábiles (el máximo del pliego)",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.6"
+  },
+  {
+   "id": "fix_rest",
+   "kind": "choice",
+   "name": "Corrección del resto de defectos",
+   "pts": 10,
+   "question": "¿En cuántos días hábiles corriges el resto de defectos?",
+   "options": [
+    {
+     "label": "5 días hábiles",
+     "pts": 10
+    },
+    {
+     "label": "7 días hábiles",
+     "pts": 5
+    },
+    {
+     "label": "10 días hábiles (el máximo del pliego)",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.6"
+  },
+  {
+   "id": "h6",
+   "kind": "choice",
+   "name": "Adelanto de la entrega final (H6)",
+   "pts": 25,
+   "question": "¿Qué fecha ofreces para la entrega final (hito H6)?",
+   "options": [
+    {
+     "label": "29/12/2026 (la fecha del pliego)",
+     "pts": 0
+    },
+    {
+     "label": "28/12/2026",
+     "pts": 6.25
+    },
+    {
+     "label": "24/12/2026",
+     "pts": 12.5
+    },
+    {
+     "label": "23/12/2026",
+     "pts": 18.75
+    },
+    {
+     "label": "22/12/2026",
+     "pts": 25
+    }
+   ],
+   "note": "Cada día hábil de adelanto suma 6,25 puntos, hasta 4 días. Si la fecha no está en la lista, se valora la siguiente más tardía de la lista, pero la fecha ofertada es exigible.",
+   "cite": "PCAP p.6"
+  }
+ ],
+ "abnormal": {
+  "kind": "single_pct",
+  "single_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.7",
+  "note": "Umbral fijo sobre el presupuesto: más de un 20 % por debajo (33.446,96 € sin IVA), no sobre la media de ofertas. Se trata con la regla de un solo porcentaje; confirmar con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de trabajo. Las actuaciones presenciales en Corullón están en PPT p.14; el plazo va de la formalización al 29/12/2026."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.8 · PCAP p.11"
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Pago único tras la recepción conforme; las penalidades se descuentan del pago",
+   "cite": "PCAP p.10",
+   "weight": 3
+  },
+  {
+   "id": "deadlines",
+   "label": "Plazos esenciales (H4, H6 y recepción): su incumplimiento puede llevar a la resolución",
+   "cite": "PCAP p.4 · PCAP p.12",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidad de demora de 0,60 € por cada 1.000 € al día, con límites del 10 % y del 50 %",
+   "cite": "PCAP p.10–11",
+   "weight": 2
+  },
+  {
+   "id": "warranty",
+   "label": "36 meses de garantía sin garantía definitiva: corrección sin coste y penalidades si llega tarde",
+   "cite": "PCAP p.11–12 · PPT p.18",
+   "weight": 2
+  },
+  {
+   "id": "stores",
+   "label": "Publicación en tiendas a nombre del Ayuntamiento, condición para la recepción",
+   "cite": "PPT p.15–16",
+   "weight": 2
+  },
+  {
+   "id": "subsidy",
+   "label": "Financiación por subvención que no admite ampliación del plazo",
+   "cite": "PCAP p.4 · PCAP p.11",
+   "weight": 2
+  },
+  {
+   "id": "ip",
+   "label": "Cesión total de los derechos de propiedad intelectual y del código fuente",
+   "cite": "PCAP p.9",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": false,
+  "integration_note": "No aplica: el pliego exime de solvencia",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.4 · PCAP p.5 · PCAP p.11"
+ },
+ "specific_checks": [
+  {
+   "text": "El 29/12/2026 es el cierre del anuncio y también el fin de la ejecución. Confirma cuándo se presenta la oferta antes de planificar",
+   "cite": "PCAP p.4–5"
+  },
+  {
+   "text": "Declarar los servidores en el EEE y tener conformidad ENS en categoría básica del alojamiento",
+   "cite": "PPT p.17 · ANX p.1"
+  },
+  {
+   "text": "Presencia en Corullón: reunión de inicio, rodajes, pruebas de H4 y H6, formación, recepción y reuniones",
+   "cite": "PPT p.14"
+  },
+  {
+   "text": "Cuentas de desarrollador, dominio y alojamiento a nombre del Ayuntamiento; el alta y las cuotas hasta 31/12/2026 corren por tu cuenta",
+   "cite": "PPT p.5 · PPT p.15"
+  },
+  {
+   "text": "Sin solvencia exigida, el filtro es cumplir los requisitos mínimos obligatorios de la cláusula 5 del PPT",
+   "cite": "PPT p.4"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Confirma tu inscripción en el ROLECE y reúne los certificados de Hacienda y Seguridad Social",
+   "cite": "PCAP p.4–5 · ANX p.1",
+   "help": "Lista de documentos (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Prepara el Anexo I (declaración responsable) y la declaración de ubicación de servidores",
+   "cite": "ANX p.1 · PCAP p.8",
+   "help": "Borrador del Anexo I (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Completa el Anexo II: meses de garantía, plazos de corrección, fecha H6 y precio",
+   "cite": "ANX2 p.1 · PCAP p.5–6",
+   "help": "Simulador de puntos (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Sube todo como un único archivo electrónico firmado a la Plataforma",
+   "cite": "PCAP p.5",
+   "help": "Checklist de envío (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El pliego no fija la fecha de presentación. El anuncio (29/12/2026 23:59) coincide con el fin de la ejecución y con el hito H6. Conviene preguntar antes de ofertar.",
+   "cite": "PCAP p.4–5 · PPT p.14–15"
+  },
+  {
+   "text": "El responsable del contrato: el PCAP lo designa en el acuerdo de adjudicación; el PPT, antes de formalizar.",
+   "cite": "PCAP p.2–3 · PPT p.15–16"
+  },
+  {
+   "text": "Hay 29 códigos QR con página de destino y solo 8 vídeos. El pliego no dice qué mostrar en los demás.",
+   "cite": "PPT p.9–10"
+  },
+  {
+   "text": "El recorrido de la ruta «Sabores e Historia» debe estar hecho antes del hito H3 (5 días hábiles desde la formalización).",
+   "cite": "PPT p.6 · PPT p.14"
+  },
+  {
+   "text": "El umbral de baja anormal es un porcentaje sobre el presupuesto (20 %), no sobre la media de ofertas. Lo tratamos con la regla de un solo porcentaje; confirmar con el órgano.",
+   "cite": "PCAP p.7"
+  }
+ ]
+}
