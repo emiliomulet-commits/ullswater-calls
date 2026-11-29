@@ -129,6 +129,52 @@ def candidates(n):
 AGG_FEED = "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores.atom"
 
 
+def by_ids_zips(want, months=int(os.environ.get("FICHA_ZIP_MONTHS") or 14)):
+    """Latest entry of each wanted id from <feed>_YYYYMM.zip, newest month first; stops when all are found
+    (an id found in a month keeps its newest entry of that month: later months were read before)."""
+    import zipfile
+    import urllib.request
+    out, t0 = [], time.time()
+    d = date.today().replace(day=1)
+    yms = []
+    for _ in range(months):
+        yms.append(f"{d.year}{d.month:02d}")
+        d = (d - timedelta(days=1)).replace(day=1)
+    for feed in (S.FEED, AGG_FEED):
+        for ym in yms:
+            if not want:
+                break
+            zurl = feed.replace(".atom", f"_{ym}.zip")
+            try:
+                with tempfile.TemporaryFile() as tmp:
+                    with urllib.request.urlopen(urllib.request.Request(zurl, headers={"User-Agent": S.UA}), timeout=900) as r:
+                        while True:
+                            ch = r.read(1 << 20)
+                            if not ch:
+                                break
+                            tmp.write(ch)
+                    tmp.seek(0)
+                    zf = zipfile.ZipFile(tmp)
+                    best = {}
+                    for m in (m for m in zf.namelist() if m.endswith(".atom")):
+                        root = ET.fromstring(zf.read(m))
+                        for entry in (e for e in root if S.local(e.tag) == "entry"):
+                            eid = S.first(entry, "id").rsplit("/", 1)[-1]
+                            if eid in want:
+                                upd = S.first(entry, "updated")
+                                if upd >= best.get(eid, ("",))[0]:
+                                    best[eid] = (upd, entry)
+            except Exception as e:  # noqa: BLE001  (the current month may not be zipped yet)
+                print("zip", zurl.rsplit("/", 1)[-1], type(e).__name__, str(e)[:120], flush=True)
+                continue
+            for eid, (_, entry) in best.items():
+                cfs = next((e for e in entry if S.local(e.tag) == "ContractFolderStatus"), None)
+                if cfs is not None:
+                    out.append((eid, entry, cfs, S.docs_of(cfs))); want.discard(eid)
+            print(f"zip {feed.rsplit('/', 2)[-2]} {ym}: +{len(best)} ({len(want)} left, {time.time() - t0:.0f}s)", flush=True)
+    return out
+
+
 def by_ids(ids):
     """The feed entries of these ids: PLACSP profiles first, then the regional platforms (feed 1044).
     FICHA_ENTRIES=<file> reads them from a file written before by FICHA_COLLECT=<file> (one feed walk for many parallel jobs)."""
@@ -141,7 +187,7 @@ def by_ids(ids):
                 cfs = next(e for e in entry if S.local(e.tag) == "ContractFolderStatus")
                 found.append((eid, entry, cfs, S.docs_of(cfs))); want.discard(eid)
     else:
-        maxp = int(os.environ.get("FICHA_MAX_PAGES") or 400)
+        maxp = int(os.environ.get("FICHA_MAX_PAGES") or 25)  # recent pages: the latest state of tenders updated lately
         for feed in (S.FEED, AGG_FEED):
             url, pages = feed, 0
             while url and want and pages < maxp:
@@ -155,6 +201,8 @@ def by_ids(ids):
                             found.append((eid, entry, cfs, S.docs_of(cfs))); want.discard(eid)
                 url = next((l.get("href") for l in root if S.local(l.tag) == "link" and l.get("rel") == "next"), None)
             print(f"feed {feed.rsplit('/', 2)[-2]}: {pages} pages, {len(found)} found", flush=True)
+        if want:  # older ones: the monthly zips of each feed (every Atom page of the month), much faster than paging back
+            found += by_ids_zips(want)
     if want:
         print(f"not found ({len(want)}):", ", ".join(sorted(want)[:50]))
     return found
