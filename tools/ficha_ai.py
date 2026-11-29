@@ -742,16 +742,33 @@ def call_fluence(client, system, messages, usage):
 
 def call_oa_parts(system, messages, usage):
     """OpenAI-compatible Fluence models (DeepSeek…): when the answer is cut by the output limit, ask to go on and glue the pieces."""
-    msgs, pieces, stop = list(messages), [], "end"
-    for _ in range(int(os.environ.get("FLUENCE_PARTS", "4"))):
+    msgs, text, stop = list(messages), "", "end"
+    for _ in range(int(os.environ.get("FLUENCE_PARTS", "8"))):
         piece, stop = call_kimi(system, msgs, usage)
-        pieces.append(piece)
+        text = glue(text, piece)
         if stop != "max_tokens":
             break
         usage["fluence_continued"] = usage.get("fluence_continued", 0) + 1
-        msgs = list(messages) + [{"role": "assistant", "content": "".join(pieces)},
-                                 {"role": "user", "content": "Tu respuesta se cortó. Continúa EXACTAMENTE desde el último carácter, sin repetir nada ni añadir comentarios."}]
-    return "".join(pieces), stop
+        msgs = list(messages) + [{"role": "assistant", "content": text},
+                                 {"role": "user", "content": "Tu respuesta se cortó. Sigue con el mismo JSON: empieza repitiendo LITERALMENTE los últimos 80 caracteres que escribiste "
+                                  "(para que yo pueda empalmar) y continúa desde ahí, sin comentarios ni ``` ni empezar de nuevo."}]
+    return text, stop
+
+
+def glue(text, piece):
+    """Join a continuation to the text so far: the model was asked to repeat the last characters, so find the overlap and cut it."""
+    if not text:
+        return piece
+    piece = re.sub(r"^\s*```(?:json)?\s*", "", piece)
+    tail = text[-400:]
+    for n in range(min(len(tail), len(piece), 300), 11, -1):  # longest suffix of text that starts the new piece
+        if tail.endswith(piece[:n]):
+            return text + piece[n:]
+    k = piece[:40]
+    i = tail.rfind(k) if len(k) >= 12 else -1  # the repeat starts a bit earlier than the cut
+    if i >= 0:
+        return text[:len(text) - len(tail) + i] + piece
+    return text + piece
 
 
 def call(client, system, messages, usage):
@@ -803,7 +820,20 @@ def parse(text):
     t = text.strip()
     t = re.sub(r"^```(?:json)?\s*|\s*```$", "", t)
     a, b = t.find("{"), t.rfind("}")
-    return json.loads(t[a:b + 1])
+    try:
+        return json.loads(t[a:b + 1])
+    except json.JSONDecodeError:
+        if not (FLUENCE or MODEL.startswith("kimi")):
+            raise
+        try:  # cheaper models sometimes drop a quote or a brace: repair, and keep it only if nothing is lost
+            import json_repair
+        except ImportError:
+            raise
+        j = json_repair.loads(t[a:b + 1])
+        if not (isinstance(j, dict) and isinstance(j.get("ficha"), dict) and j.get("reglas")):
+            raise
+        print("JSON repaired (json_repair)", flush=True)
+        return j
 
 
 # ---------- 4. checks ----------

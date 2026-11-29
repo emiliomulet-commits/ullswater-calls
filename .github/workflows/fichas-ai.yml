@@ -70,7 +70,7 @@ jobs:
         with: { node-version: "22" }
       - run: |
           sudo apt-get install -y -q poppler-utils libpango-1.0-0 libpangoft2-1.0-0 fonts-inter >/dev/null || sudo apt-get install -y -q poppler-utils libpango-1.0-0 libpangoft2-1.0-0 >/dev/null
-          pip install -q "anthropic>=1.0" weasyprint || pip install -q anthropic weasyprint
+          pip install -q "anthropic>=1.0" weasyprint json_repair || pip install -q anthropic weasyprint json_repair
       - name: Free-model comparison only - deploy a temporary Worker with the Workers AI binding
         if: startsWith(github.event.inputs.model, '@cf/')
         env:
