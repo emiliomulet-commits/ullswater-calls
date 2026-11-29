@@ -3,25 +3,25 @@
  "id": "20705985",
  "reviewed": "2026-11-29",
  "title": "Rehabilitación del firme de la AV-20 y la A-50 en Ávila",
- "buyer": "Dirección General de Carreteras",
+ "buyer": "Ministerio de Transportes y Movilidad Sostenible",
  "buyer_key": "Dirección General de Carreteras",
  "province": "Ávila",
  "cpv": "45233000",
- "ref": "OC-AV-26003",
+ "ref": "OC-AV-26003 · 54.721/26",
  "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=%2Bn83fUq0DIDE6P%2FuLemXRw%3D%3D",
  "deadline": "2026-12-11",
  "deadline_time": "15:00",
  "questions_until": null,
- "questions_cite": "El pliego no lo indica",
- "opening_days": 20,
- "opening_cite": "PCAP p.54",
+ "questions_cite": "PCAP p.52",
+ "opening_days": null,
+ "opening_cite": "No consta en el texto recibido",
  "platform": "Plataforma de Contratación del Sector Público",
  "envelopes": 3,
  "judgement_pts": 40,
  "lots": [
   {
    "n": 1,
-   "label": "Obra completa (sin lotes)",
+   "label": "Obra completa: rehabilitación del firme de la AV-20 y la A-50 (sin lotes)",
    "budget": 7009574.92,
    "months": 28
   }
@@ -29,34 +29,24 @@
  "lots_cite": "PCAP p.2 · PCAP p.5",
  "max_lots_award": 1,
  "max_lots_per_team": 1,
- "lots_rule": "No hay lotes: se adjudica la obra completa.",
- "lots_rule_cite": "PCAP p.5",
+ "lots_rule": "No se divide en lotes; una sola oferta, un solo adjudicatario.",
+ "lots_rule_cite": "PCAP p.2",
  "requirements": [
   {
    "id": "classification",
    "kind": "yesno",
-   "label": "Clasificación de obras",
+   "label": "Clasificación G4 f/5",
    "rule": "Estar clasificado en grupo G, subgrupo 4, categoría f/5 (firmes con mezclas bituminosas)",
-   "question": "¿Tu empresa tiene la clasificación G-4 f/5 vigente en el Registro de Licitadores?",
-   "cite": "PCAP p.6 · PCAP p.9",
+   "question": "¿Tu empresa tiene clasificación G4 f/5 vigente?",
+   "cite": "PCAP p.9",
    "proof": "Certificado de clasificación del Registro de Licitadores"
-  },
-  {
-   "id": "environment",
-   "kind": "yesno",
-   "label": "Sistema de gestión medioambiental",
-   "rule": "Sistema de gestión medioambiental (EMAS, ISO 14001 o equivalente) que incluya obras lineales viarias. En UTE basta con que lo tenga un miembro.",
-   "question": "¿Tu empresa tiene implantado un sistema de gestión medioambiental que incluya obras lineales viarias?",
-   "cite": "PCAP p.10 · PCAP p.57–58",
-   "proof": "Declaración medioambiental validada o certificado equivalente"
   }
  ],
  "classification": {
   "group": "G",
   "subgroup": "4",
   "category": "f/5",
-  "cite": "PCAP p.9",
-  "note": "Obligatoria: contrato con valor estimado de 500.000 € o más (PCAP p.6)."
+  "cite": "PCAP p.9"
  },
  "roles": [],
  "roles_question": null,
@@ -66,19 +56,19 @@
    "kind": "price",
    "name": "Oferta económica",
    "pts": 54,
-   "formula": "proportional",
-   "how": "90 puntos del pliego por el 60 % de fórmulas = 54. El presupuesto de licitación vale 0; la oferta con mayor baja recibe el máximo y las demás, en proporción a su baja. Las ofertas por encima del presupuesto quedan excluidas.",
-   "cite": "PCAP p.69–70"
+   "formula": "linear_min",
+   "how": "Puntuación lineal (60 % de 90 puntos). La oferta más baja recibe el máximo; una oferta igual al presupuesto recibe 0. Las ofertas por encima del presupuesto se excluyen.",
+   "cite": "PCAP p.13 · PCAP p.70"
   },
   {
-   "id": "ensayos",
+   "id": "mejora_ensayos",
    "kind": "choice",
-   "name": "Compromiso de ensayos a tu costa (mejora)",
+   "name": "Compromiso de ensayos (mejora)",
    "pts": 6,
    "question": "¿Qué porcentaje del precio de la obra te comprometes a dedicar a ensayos y análisis a tu costa?",
    "options": [
     {
-     "label": "Hasta 1 %",
+     "label": "Hasta el 1 % (0 puntos)",
      "pts": 0
     },
     {
@@ -90,183 +80,174 @@
      "pts": 6
     }
    ],
-   "how": "10 puntos de fórmula por el 60 %. Entre el 1 % y el 2 %, interpolación lineal.",
-   "cite": "PCAP p.70"
+   "cite": "PCAP p.13 · PCAP p.70"
   },
   {
-   "id": "j_memoria",
+   "id": "memoria",
    "kind": "judgement",
    "name": "Memoria y plan de obra",
    "pts": 20,
-   "how": "50 de 100 del bloque de juicio de valor, por 40 %. Extensión máxima de 10 páginas. La mejor oferta recibe el máximo y la peor que supere el umbral, 50 de 100.",
-   "cite": "PCAP p.12 · PCAP p.65 · PCAP p.67–68"
+   "how": "Hasta 20 puntos (50 de 100 en juicio de valor, peso 40 %). Máximo 10 páginas.",
+   "cite": "PCAP p.12 · PCAP p.61",
+   "note": "Juicio de valor: el reparto interno lo hace el órgano."
   },
   {
-   "id": "j_calidad",
+   "id": "calidad",
    "kind": "judgement",
    "name": "Plan de aseguramiento de la calidad",
    "pts": 4,
-   "how": "10 de 100 del bloque, por 40 %. Extensión máxima de 5 páginas.",
-   "cite": "PCAP p.12 · PCAP p.66"
+   "how": "Hasta 4 puntos (10 de 100). Máximo 5 páginas.",
+   "cite": "PCAP p.12",
+   "note": "Juicio de valor."
   },
   {
-   "id": "j_medio",
+   "id": "medioambiente",
    "kind": "judgement",
    "name": "Plan de actuaciones medioambientales",
    "pts": 6,
-   "how": "15 de 100 del bloque, por 40 %. Extensión máxima de 5 páginas.",
-   "cite": "PCAP p.12 · PCAP p.65–66"
+   "how": "Hasta 6 puntos (15 de 100). Máximo 5 páginas.",
+   "cite": "PCAP p.12",
+   "note": "Juicio de valor."
   },
   {
-   "id": "j_seg",
+   "id": "seguridad",
    "kind": "judgement",
    "name": "Memoria de seguridad y salud",
    "pts": 2,
-   "how": "5 de 100 del bloque, por 40 %. Extensión máxima de 5 páginas.",
-   "cite": "PCAP p.12 · PCAP p.66"
+   "how": "Hasta 2 puntos (5 de 100). Máximo 5 páginas.",
+   "cite": "PCAP p.12",
+   "note": "Juicio de valor."
   },
   {
-   "id": "j_tech",
+   "id": "tecnologia",
    "kind": "judgement",
    "name": "Tecnología e I+D+i",
    "pts": 2,
-   "how": "5 de 100 del bloque, por 40 %. Extensión máxima de 5 páginas.",
-   "cite": "PCAP p.12 · PCAP p.67"
+   "how": "Hasta 2 puntos (5 de 100). Máximo 5 páginas.",
+   "cite": "PCAP p.12",
+   "note": "Juicio de valor."
   },
   {
-   "id": "j_usuarios",
+   "id": "usuarios",
    "kind": "judgement",
-   "name": "Minimización del impacto a usuarios",
+   "name": "Minimización del impacto a los usuarios",
    "pts": 6,
-   "how": "15 de 100 del bloque, por 40 %. Extensión máxima de 5 páginas.",
-   "cite": "PCAP p.12 · PCAP p.67"
+   "how": "Hasta 6 puntos (15 de 100). Máximo 5 páginas.",
+   "cite": "PCAP p.12",
+   "note": "Juicio de valor."
   }
  ],
  "abnormal": {
   "kind": "below_mean_pp",
   "pp": null,
-  "formula": "UT = 100/(7·BR)",
   "single_pct": null,
   "accept_rate": 0.5,
-  "cite": "PCAP p.13 · PCAP p.70–72",
-  "note": "El umbral depende de la baja de referencia (BR) y no es un número fijo. Confirmar con el órgano antes de usarlo para calcular."
+  "cite": "PCAP p.13 · PCAP p.71–72",
+  "note": "El umbral de temeridad es 100/(7·BR), con BR calculada según la cláusula 28. No hay un punto fijo que aplicar: el diagnóstico no estima la anormalidad. Conviene confirmarlo con el órgano."
  },
  "effort": {
   "kind": "hours",
   "hours": null,
-  "note": "El pliego no fija horas de presencia; el cálculo de esfuerzo por presencia no aplica a esta obra."
+  "note": "El pliego no indica dedicación en horas; no se calcula"
  },
  "guarantee": {
   "definitive_pct": 5,
   "abnormal_extra_pct": 5,
-  "provisional": false,
   "cite": "PCAP p.11"
  },
  "risk_flags": [
   {
-   "id": "payments_years",
-   "label": "Cobros limitados por anualidades (2027–2029) y crédito condicionado",
-   "cite": "PCAP p.3–4 · PCAP p.75–76",
+   "id": "plan_obra",
+   "label": "Penalización del 5 % si la obra acumulada no llega al plan de obra aprobado",
+   "cite": "PCAP p.89",
    "weight": 3
   },
   {
-   "id": "penalties",
-   "label": "Penalidad diaria de 0,60 € por 1.000 € de retraso y 1 % por incumplir lo ofertado",
-   "cite": "PCAP p.82 · PCAP p.20",
+   "id": "umbral_jv",
+   "label": "Umbral del 50 % en juicio de valor: si no llegas, quedas excluido",
+   "cite": "PCAP p.12",
    "weight": 2
   },
   {
-   "id": "abnormal_guarantee",
-   "label": "Oferta anormal exige una garantía complementaria del 5 %",
-   "cite": "PCAP p.11",
+   "id": "temeridad",
+   "label": "Fórmula de baja anormal poco clara (100/(7·BR))",
+   "cite": "PCAP p.13",
+   "weight": 2
+  },
+  {
+   "id": "subcontrata_pagos",
+   "label": "Pagos a subcontratistas: obligación legal al llegar al 30 % de subcontratación",
+   "cite": "PCAP p.16",
+   "weight": 1
+  },
+  {
+   "id": "reciclado",
+   "label": "Porcentaje de material reciclado ofertado, sin campo en el Anexo IV",
+   "cite": "PCAP p.17 · PCAP p.95",
    "weight": 1
   }
  ],
  "solvency_paths": {
   "integration": false,
-  "integration_note": "No se admite integrar solvencia con medios externos (PCAP p.6, cuadro 8.3 p.9).",
+  "integration_note": "No se admite: en este contrato no se puede completar la solvencia con medios externos",
   "ute": true,
-  "ute_note": "Se admite UTE; la clasificación de la UTE se suma a partir de sus miembros.",
-  "subcontracting": true,
-  "subcontracting_note": "Sin porcentaje máximo ni obligación de ejecución directa. Cada subcontrato se comunica antes.",
-  "cite": "PCAP p.6 · PCAP p.21 · PCAP p.57 · PCAP p.84"
+  "subcontracting": null,
+  "cite": "PCAP p.9 · PCAP p.6"
  },
  "specific_checks": [
   {
-   "text": "Tienes la clasificación G-4 f/5 vigente, o te presentas en UTE con quien la tenga",
-   "cite": "PCAP p.9 · PCAP p.57"
+   "text": "Si tu empresa o una vinculada ha preparado el proyecto o asesorado al órgano, no puedes presentarte",
+   "cite": "PCAP p.53 · PCAP p.90"
   },
   {
-   "text": "Tienes un sistema de gestión medioambiental que incluya obras lineales viarias, o lo tiene un miembro de la UTE",
-   "cite": "PCAP p.57–58"
+   "text": "Debes llegar a 50 % de la valoración en juicio de valor, o quedas excluido",
+   "cite": "PCAP p.12"
   },
   {
-   "text": "Lo que ofreces en el sobre 2 y en los ensayos se convierte en obligación: incumplirlo cuesta el 1 % del precio por incumplimiento",
-   "cite": "PCAP p.82 · PCAP p.20"
-  },
-  {
-   "text": "Si otras empresas de tu grupo también se presentan, debes declararlo en la declaración responsable",
-   "cite": "PCAP p.72 · PCAP p.90"
-  },
-  {
-   "text": "Antes de formalizar: seguro de todo riesgo de construcción y responsabilidad civil de 5.000.000 €",
-   "cite": "PCAP p.18 · PCAP p.78–79"
+   "text": "Si la subcontratación llega al 30 % del precio, debes pagar a los subcontratistas y justificarlo",
+   "cite": "PCAP p.16 · PCAP p.97"
   }
  ],
  "docs_envelopes": [
   {
-   "when": -10,
-   "task": "Revisa la clasificación y el sistema de gestión medioambiental (sobre 1)",
-   "cite": "PCAP p.9–10 · PCAP p.57–58",
-   "help": "Lista de comprobación de solvencia (próximamente)"
-  },
-  {
-   "when": -7,
-   "task": "Prepara el DEUC y la declaración complementaria del Anexo I (sobre 1)",
-   "cite": "ANX2 p.1 · PCAP p.90–91",
+   "when": -8,
+   "task": "Prepara el DEUC electrónico y la declaración responsable complementaria (sobre 1)",
+   "cite": "ANX3 p.1 · PCAP p.90–91",
    "help": "Borrador del DEUC (próximamente)"
   },
   {
    "when": -5,
-   "task": "Redacta la memoria técnica y el plan de obra mensual, sin datos de precio (sobre 2)",
-   "cite": "PCAP p.60–62 · PCAP p.65",
-   "help": "Esquema de memoria por apartados (próximamente)"
+   "task": "Redacta la memoria y el plan de obra, con la calidad, el medio ambiente y la seguridad (sobre 2)",
+   "cite": "PCAP p.61",
+   "help": "Límite de páginas por apartado"
   },
   {
-   "when": -2,
-   "task": "Completa el Anexo IV con el presupuesto ofertado y el porcentaje de ensayos (sobre 3)",
-   "cite": "PCAP p.68 · PCAP p.95",
-   "help": "Calculadora de baja (próximamente)"
+   "when": -3,
+   "task": "Rellena el Anexo IV con el presupuesto, el IVA y el compromiso de ensayos (sobre 3)",
+   "cite": "PCAP p.95",
+   "help": "Simulador de baja (próximamente)"
   }
  ],
  "known_issues": [
   {
-   "text": "El cuadro marca «no procede» la comprobación de pagos a subcontratistas, pero la cláusula 46 la exige con más de 5 M€ y subcontratación del 30 %",
-   "cite": "PCAP p.16 · PCAP p.85"
-  },
-  {
-   "text": "Mejora de ensayos: el cuadro fija 1,00 % como máximo y la cláusula 27 da el máximo con el 2 %",
+   "text": "El cuadro fija el tramo de ensayos en 1,00 %, pero la cláusula 27 da el máximo al 2 %",
    "cite": "PCAP p.13 · PCAP p.70"
   },
   {
-   "text": "El umbral de temeridad UT = 100/(7·BR) depende de la baja de referencia; confirmar con el órgano",
-   "cite": "PCAP p.13 · PCAP p.70–72"
+   "text": "La fórmula de temeridad 100/(7·BR) es poco habitual y no está clara la forma de calcular BR",
+   "cite": "PCAP p.13 · PCAP p.71–72"
   },
   {
-   "text": "La nota aclaratoria de la cláusula 23 cambia cómo se valoran los estudios fuera del sobre 2",
-   "cite": "ANX p.1 · PCAP p.65"
+   "text": "La cláusula 23 fue corregida por nota de 11/09/2025; el texto original no viene en el texto recibido",
+   "cite": "ANX p.1"
   },
   {
-   "text": "Convenio: el cuadro dice «no aplica» y la cláusula 49 obliga al convenio sectorial aplicable",
-   "cite": "PCAP p.5 · PCAP p.86"
+   "text": "El desempate se anuncia sin lista de criterios en el texto recibido",
+   "cite": "PCAP p.59"
   },
   {
-   "text": "El plazo de presentación (11/12/2026, 15:00) viene de los datos del anuncio, no de los pliegos; confirmarlo en la Plataforma",
-   "cite": "PCAP p.28"
-  },
-  {
-   "text": "Proyecto, PPTP y presupuesto por capítulos no están en los documentos analizados",
-   "cite": "PCAP p.50 · PCAP p.4"
+   "text": "El cuadro marca «No procede» en pagos a subcontratistas, pero la ley lo impone si la subcontratación llega al 30 %",
+   "cite": "PCAP p.16 · PCAP p.97"
   }
  ]
 }
