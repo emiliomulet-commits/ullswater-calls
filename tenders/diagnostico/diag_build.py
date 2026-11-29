@@ -70,9 +70,9 @@ def check(i, fichas_dir=None):
     return r.returncode == 0
 
 
-def build(write, page, ctx, fichas_dir, i, ficha, ficha_url):
-    """Writes the page; returns False (and writes nothing) when the rule sheet fails the automatic check."""
-    if not check(i, fichas_dir):
+def build(write, page, ctx, fichas_dir, i, ficha, ficha_url, checked=False):
+    """Writes the page; returns False (and writes nothing) when the rule sheet fails the automatic check (skipped when checked=True)."""
+    if not checked and not check(i, fichas_dir):
         return False
     rules = json.loads((Path(fichas_dir) / i / "reglas.json").read_text(encoding="utf-8"))
     comp = competition(rules)

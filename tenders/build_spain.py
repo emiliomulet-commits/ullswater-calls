@@ -128,6 +128,17 @@ def ficha_ld(m, base, diag_url=None):
     return [art, crumbs, ficha_faq(m)]
 
 
+DIAG = {}  # ficha id -> True when its free diagnosis page is published (rule sheet present and passes check.js)
+
+
+def diag_ok(i):
+    if i not in DIAG:
+        sys.path.insert(0, str(FICHAS_DIR.parent / "diagnostico"))
+        import diag_build as D
+        DIAG[i] = bool(D.has_rules(FICHAS_DIR, i) and D.check(i, FICHAS_DIR))
+    return DIAG[i]
+
+
 def hub_card(m):
     v = m["verdict"]
     st = (f'<span class="fh-x">Cerrada el {_fd(m["deadline"])}</span>' if m["closed"] else f'<span class="fh-d">Cierra el {_fd(m["deadline"])}</span>')
@@ -136,7 +147,7 @@ def hub_card(m):
             f'<p class="fh-m">{st}' + (f' · <b>{_eur(m["value"])}</b> sin IVA' if m["value"] else "")
             + (f' · Oportunidad {escape(v.get("opportunity", ""))}' if v.get("opportunity") else "") + "</p>"
             f'<p class="fh-a"><a href="{ficha_path(m["id"])}">Ver ficha</a> · <a href="/docs/es/{m["id"]}/ficha-ullswater-{m["id"]}.pdf">PDF</a>'
-            + ("" if m["closed"] else f' · <a href="{ficha_path(m["id"])}diagnostico/">Diagnóstico gratuito</a>') + "</p></article>")
+            + ("" if m["closed"] or not diag_ok(m["id"]) else f' · <a href="{ficha_path(m["id"])}diagnostico/">Diagnóstico gratuito</a>') + "</p></article>")
 
 
 HUB_CSS = (".fh-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:18px 0 30px}.fh-c{border:1px solid #e5e7eb;border-radius:12px;padding:16px 18px;background:#fff}"
@@ -794,7 +805,8 @@ def build_fichas(write, page, ctx):
             alts = " · ".join(f'<a href="{ficha_path(c)}">{escape(COMPARE_SHOW[c.split("-", 1)[1]])}</a>' for c, _ in COMPARE if c.startswith(i + "-"))
             inner = inner.replace('<section class="fx-ask"', '<div style="background:#eef4ff;border-bottom:1px solid #c9d8f5;padding:12px 16px;text-align:center;font-size:15px">'
                                   f'<b>Prueba de comparación:</b> esta ficha la ha escrito Claude. Ver la misma licitación hecha con {alts}.</div><section class="fx-ask"', 1)
-        if D.has_rules(fdir, i) and D.build(write, page, ctx, fdir, i, f, ficha_path(i)):
+        ok = diag_ok(i) if d.parent == FICHAS_DIR else (D.has_rules(fdir, i) and D.check(i, fdir))
+        if ok and D.build(write, page, ctx, fdir, i, f, ficha_path(i), checked=True):
             inner = inner.replace('href="https://www.ullswaterinvestments.com/es/contacto/" target="_blank" rel="noopener">Pedir diagnóstico gratuito',
                                   f'href="{D.diag_path(i)}">Hacer el diagnóstico gratuito').replace('href="#diagnostico">', f'href="{D.diag_path(i)}">', 1)
         css = ".fx-ask{background:#fbf8f1;border-bottom:1px solid #efe6d2}.fx-ask .in{padding-top:26px;padding-bottom:22px}.fx-ask h2{margin:0 0 4px;font-size:20px}.fx-ask p{margin:0 0 14px;color:#4b5563}.fx-ask .fx-pdf{margin:14px 0 0}"

@@ -125,7 +125,7 @@ T = {
         open_finder="Open in the Tender Finder →", soon_h1="Public tenders closing in the next 15 days",
         soon_lead="{n} open tenders in Europe have a deadline within 15 days.", countries_h="Tenders by country",
         calls_link="Looking for EU grants instead? See the open EU funding calls →", lang_sw='<a href="/es/" hreflang="es">ES</a>',
-        nf="Page not found", nf_p="This tender may have closed. Go to the Tender Finder:",
+        nf="Page not found", nf_p="This tender may have closed, or its page is not published yet.", nf_go="Go to the Tender Finder →",
     ),
     "es": dict(
         brand="Licitaciones UE", home="/es/", tender="/es/licitacion/", ctry="/es/pais/", soon="/es/cierran-pronto/",
@@ -154,7 +154,7 @@ T = {
         open_finder="Abrir en el buscador →", soon_h1="Licitaciones públicas que cierran en los próximos 15 días",
         soon_lead="{n} licitaciones abiertas en Europa tienen plazo en los próximos 15 días.", countries_h="Licitaciones por país",
         calls_link="¿Buscas subvenciones de la UE? Mira las convocatorias abiertas →", lang_sw='<a href="/" hreflang="en">EN</a>',
-        nf="Página no encontrada", nf_p="Puede que esta licitación haya cerrado. Ve al buscador:",
+        nf="Página no encontrada", nf_p="Puede que esta licitación haya cerrado o que su página aún no esté publicada.", nf_go="Buscar licitaciones abiertas en España →",
     ),
 }
 
@@ -553,7 +553,19 @@ def main():
         for x in eu:
             path, alt, html = tender_page(x, lang)
             write(path, html)
-        nf = page(lang, t["nf"], t["nf"], "/404.html", f'<main><section class="hero"><div class="wrap"><h1>{t["nf"]}</h1><p class="lead">{t["nf_p"]} <a href="{t["home"]}">{t["home"]}</a></p></div></section></main>')
+        # one 404.html serves every path: English and Spanish text, the script keeps the visitor's language and the right finder
+        nf_body = ('<main><section class="hero"><div class="wrap">'
+                   f'<div id="nf-en" lang="en"><h1>{T["en"]["nf"]}</h1><p class="lead">{T["en"]["nf_p"]}</p>'
+                   f'<div class="actions"><a class="btn" href="{T["en"]["home"]}">{T["en"]["nf_go"]}</a></div></div>'
+                   f'<div id="nf-es" lang="es" style="margin-top:28px"><h2>{T["es"]["nf"]}</h2><p class="lead">{T["es"]["nf_p"]}</p>'
+                   f'<div class="actions"><a class="btn" id="nf-es-go" href="/es/espana/">{T["es"]["nf_go"]}</a> '
+                   '<a class="btn ghost" href="/es/espana/fichas/">Ver las fichas de licitaciones analizadas</a></div></div>'
+                   '</div></section></main>'
+                   "<script>(function(){var p=location.pathname,es=p.indexOf('/es/')===0,a=document.getElementById(es?'nf-en':'nf-es');"
+                   "if(a)a.style.display='none';if(es){var h=document.querySelector('#nf-es h2'),n=document.createElement('h1');n.textContent=h.textContent;h.replaceWith(n);"
+                   "document.getElementById('nf-es').style.marginTop='0';document.title=n.textContent;"
+                   "if(p.indexOf('/es/espana/')!==0){var g=document.getElementById('nf-es-go');g.href='/es/';g.textContent='Ir al buscador de licitaciones';}}})();</script>")
+        nf = page(lang, t["nf"], t["nf"], "/404.html", nf_body, robots="noindex,follow")
         if lang == "en":
             (SITE / "404.html").write_text(nf, encoding="utf-8")
 
