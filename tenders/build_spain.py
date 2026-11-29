@@ -19,7 +19,7 @@ FICHAS_DIR = Path(__file__).resolve().parent / "fichas"
 FICHAS = sorted(d.name for d in FICHAS_DIR.glob("*") if (d / "ficha.json").exists() and (d / "ficha.pdf").exists()) if FICHAS_DIR.exists() else []
 # temporary side-by-side tests asked by Emilio: the same tenders written by another AI model, at /es/espana/licitacion/<id>-<model>/
 COMPARE_ROOT = FICHAS_DIR.parent / "fichas_compare"
-COMPARE_SHOW = {"kimi": "Kimi (Moonshot AI)", "haiku-obras": "Claude Haiku 5.5 (modelo barato, prueba de obras)", "opus-pro": "Claude Opus 5.5 con las 10 mejoras (prueba)", "sonnet-pro": "Claude Sonnet 5.5 con las 10 mejoras (prueba)", "kimi-pro": "Kimi K3 con las 10 mejoras (prueba)", "opus-b": "Claude Opus 5.5 (prueba del diseño B)", "opus-fluence-b": "Claude Opus 5.5 vía Fluence (prueba del diseño B)"}  # only these comparison folders become pages
+COMPARE_SHOW = {"kimi": "Kimi (Moonshot AI)", "haiku-obras": "Claude Haiku 5.5 (modelo barato, prueba de obras)", "opus-pro": "Claude Opus 5.5 con las 10 mejoras (prueba)", "sonnet-pro": "Claude Sonnet 5.5 con las 10 mejoras (prueba)", "kimi-pro": "Kimi K3 con las 10 mejoras (prueba)", "opus-b": "Claude Opus 5.5 (prueba del diseño B)", "opus-fluence-b": "Claude Opus 5.5 vía Fluence (prueba del diseño B)", "sonnet-fluence-b": "Claude Sonnet 5.5 vía Fluence (prueba del diseño B)"}  # only these comparison folders become pages
 COMPARE = sorted((d.name + "-" + m, d) for m in COMPARE_SHOW for d in (COMPARE_ROOT / m).glob("*") if (d / "ficha.json").exists())
 FICHA_LBL = {"en": "Ullswater factsheet (ES)", "es": "Ficha Ullswater"}
 EXT = {".zip": None, ".bin": ".xml"}  # PLACSP serves .odt annexes as zip and the DEUC as octet-stream
