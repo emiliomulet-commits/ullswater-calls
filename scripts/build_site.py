@@ -572,9 +572,14 @@ def main():
                                                              {"@type": "ListItem", "position": 2, "name": "Spain", "item": BASE + "/spain/"},
                                                              {"@type": "ListItem", "position": 3, "name": c["title"][:120], "item": BASE + path}]}]
         (SITE / "spain" / c["id"]).mkdir(parents=True, exist_ok=True)
+        try:
+            body = extra_pages.spain_call_html(c, x, money, fmt_date)
+        except (AttributeError, TypeError, KeyError, ValueError) as err:  # extracted content in an unexpected shape: plain page instead of stopping the build
+            print(f"  warning: call {c['id']} extracted content skipped ({err})")
+            body = extra_pages.spain_call_html(c, None, money, fmt_date)
         (SITE / "spain" / c["id"] / "index.html").write_text(
             page(f"{c['title'][:110]} · Ayuda {('estatal' if c.get('level') == 'State' else c.get('region', ''))} | Ullswater Investments", dsc, path,
-                 nav(progs, "spain") + extra_pages.spain_call_html(c, x, money, fmt_date), ld, lang="es"), encoding="utf-8")
+                 nav(progs, "spain") + body, ld, lang="es"), encoding="utf-8")
         urls.append(path)
     print(f"  Spanish call pages: {len(spain['calls'])} ({sum(1 for c in spain['calls'] if c['id'] in spain_x)} with full content)")
     print(f"  partner board: {len(live_reqs)} approved requests")
