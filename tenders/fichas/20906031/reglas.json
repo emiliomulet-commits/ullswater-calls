@@ -1,0 +1,256 @@
+{
+ "schema": 1,
+ "id": "20906031",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento de cabinas Huawei de la Dirección General de la Policía 2027-2028",
+ "buyer": "Dirección General de la Policía",
+ "buyer_key": "Dirección General de la Policía",
+ "province": "Madrid",
+ "cpv": "50312000",
+ "ref": "Z27IN006/P40",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=AgvqY5h44BI7%2B9FIQYNjeQ%3D%3D",
+ "deadline": "2026-12-23",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "El pliego no indica plazo para preguntas",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.34",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Mantenimiento de las cabinas Huawei del Anexo I (dos equipos)",
+   "budget": 219991.91,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.2 · PPT p.18",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Contrato único: no hay lotes.",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 329.987,86 € sin IVA en el mejor de los tres últimos años",
+   "question": "¿Cuál fue tu facturación sin IVA en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.4",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Servicios de igual naturaleza (CPV 503) por al menos 153.994,34 € sin IVA en el año de mayor ejecución de los tres últimos años",
+   "question": "¿Cuánto facturaste en tu mejor año en servicios de mantenimiento informático similares?",
+   "unit": "€",
+   "cite": "PCAP p.4",
+   "proof": "Certificados de buena ejecución de los clientes"
+  },
+  {
+   "id": "staff",
+   "kind": "number_min",
+   "min": 2,
+   "label": "Personal propio mínimo",
+   "rule": "Al menos dos personas técnicas propias dedicadas al servicio",
+   "question": "¿Cuántas personas técnicas propias podrías dedicar al contrato?",
+   "unit": "personas",
+   "cite": "PCAP p.4–5",
+   "proof": "Contratos o nombramientos del personal"
+  },
+  {
+   "id": "coord_exp",
+   "kind": "number_min",
+   "min": 4,
+   "label": "Experiencia del coordinador con Huawei",
+   "rule": "Coordinador con al menos 4 años de experiencia demostrable en proyectos de mantenimiento o implantación Huawei como jefe de proyecto",
+   "question": "¿Cuántos años de experiencia Huawei demostrable tiene tu coordinador?",
+   "unit": "años",
+   "cite": "PPT p.7",
+   "proof": "Certificados de proyectos y currículum"
+  },
+  {
+   "id": "cert_manuf",
+   "kind": "yesno",
+   "label": "Certificado del fabricante",
+   "rule": "Certificado de Huawei que acredite la capacidad técnica durante toda la vida del contrato",
+   "question": "¿Tienes un certificado de Huawei que acredite tu capacidad para dar este servicio durante todo el contrato?",
+   "cite": "PPT p.5",
+   "proof": "Certificado del fabricante"
+  },
+  {
+   "id": "coord_cert",
+   "kind": "yesno",
+   "label": "Certificación del coordinador y titulación",
+   "rule": "Coordinador con certificación oficial en algún producto del contrato y grado universitario; personal técnico con 4 años y formación profesional de grado superior",
+   "question": "¿Tu coordinador tiene certificación oficial Huawei y grado universitario, y tu personal técnico tiene formación profesional de grado superior?",
+   "cite": "PPT p.7",
+   "proof": "Títulos y certificados oficiales"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 90,
+   "formula": "proportional",
+   "how": "Puntos = 90 × (precio más bajo ÷ tu precio). El texto del pliego añade que la oferta más económica recibe 70 puntos; confirmar con el órgano.",
+   "cite": "PCAP p.7"
+  },
+  {
+   "id": "training",
+   "kind": "choice",
+   "name": "Formación sin coste",
+   "pts": 10,
+   "question": "¿Ofreces formación sin coste (dos cursos de 16 horas para 7 alumnos cada uno)?",
+   "options": [
+    {
+     "label": "No ofreces formación",
+     "pts": 0
+    },
+    {
+     "label": "Ofreces la formación",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.7–8 · PPT p.17",
+   "note": "El pliego también menciona 10 × Af/Afmax por número de cursos; confirmar si se puntúa por cursos."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 15,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.8",
+  "note": "Con dos ofertas el umbral es 30 puntos sobre la otra; con tres o más, 15 puntos bajo la media (sin contar la oferta más cara si supera la media en más de 10). En cualquier caso, más de 30 puntos es desproporcionada. El pliego no dice qué pasa con una sola oferta. Confirmar con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 344,
+  "note": "Estimación: dos personas al 10 % de dedicación durante 12 meses (PCAP p.2), a una jornada completa de 1.720 horas anuales."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.5"
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades por respuesta, reparación, parches e informes fuera de plazo",
+   "cite": "PCAP p.10",
+   "weight": 2
+  },
+  {
+   "id": "replace",
+   "label": "Equipos irreparables a sustituir por otros iguales o superiores sin coste",
+   "cite": "PPT p.9–10",
+   "weight": 2
+  },
+  {
+   "id": "staff_lock",
+   "label": "Personal propio obligatorio; cambiar el equipo sin permiso puede resolver el contrato",
+   "cite": "PCAP p.5 · PCAP p.11",
+   "weight": 2
+  },
+  {
+   "id": "env",
+   "label": "Retirada de embalajes y componentes sustituidos con gestor autorizado (obligación esencial)",
+   "cite": "PCAP p.10",
+   "weight": 1
+  },
+  {
+   "id": "payment",
+   "label": "Cobro mensual vencido con conformidad del responsable",
+   "cite": "PCAP p.9",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite integrar solvencia de otras entidades; todas responden de forma solidaria",
+  "ute": true,
+  "subcontracting": null,
+  "cite": "PCAP p.10 · PCAP p.26 · PCAP p.6"
+ },
+ "specific_checks": [
+  {
+   "text": "Las tareas críticas (diagnóstico, incidencias, reparación o sustitución, actualizaciones y cualquier acceso a los sistemas) deben hacerlas tus técnicos propios; no se pueden subcontratar",
+   "cite": "PCAP p.11 · ANX4 p.6"
+  },
+  {
+   "text": "Sin certificado del fabricante Huawei vigente durante toda la vida del contrato no se puede presentar la oferta",
+   "cite": "PPT p.5"
+  },
+  {
+   "text": "El acceso remoto para evaluar los equipos queda fuera del contrato",
+   "cite": "PPT p.8"
+  },
+  {
+   "text": "Si hay acceso accidental a datos personales, avisar en 72 horas al responsable del contrato",
+   "cite": "PCAP p.13 · PPT p.16"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Descarga el DEUC (XML) de la Plataforma, cumplimentalo y fírmalo (sobre 1)",
+   "cite": "PCAP p.6 · PCAP p.20 · ANX p.1",
+   "help": "Instrucciones del DEUC"
+  },
+  {
+   "when": -7,
+   "task": "Rellena el Anexo III y el compromiso de adscripción de medios (sobre 1)",
+   "cite": "PCAP p.6–7 · PCAP p.15",
+   "help": "Declaración responsable"
+  },
+  {
+   "when": -5,
+   "task": "Prepara el Anexo II con el precio sin IVA y con IVA, y el Anexo IV con la descripción del servicio (sobre 2)",
+   "cite": "PCAP p.14 · PCAP p.18 · ANX5 p.1",
+   "help": "Precio y descripción del servicio"
+  },
+  {
+   "when": -2,
+   "task": "Confirma el certificado del fabricante y los títulos del coordinador, y firma electrónicamente antes de enviar en la Plataforma",
+   "cite": "PPT p.5 · PPT p.7 · ANX5 p.1",
+   "help": "Checklist de documentos"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El texto del criterio de precio dice que la oferta más económica recibe 70 puntos, pero el criterio fija 90",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "La formación se describe como sí o no, pero la fórmula usa el número de cursos ofertados",
+   "cite": "PCAP p.7–8 · ANX4 p.5"
+  },
+  {
+   "text": "La memoria habla de varias cabinas con garantía que termina, pero el Anexo I del pliego técnico solo lista dos equipos",
+   "cite": "ANX4 p.1 · PPT p.18"
+  },
+  {
+   "text": "La portada del pliego técnico dice 2026–2027, mientras el objeto y el Anexo I hablan de 2027–2028",
+   "cite": "PPT p.1 · PPT p.5"
+  },
+  {
+   "text": "El pliego no fija umbral de baja anormal para el caso de una sola oferta",
+   "cite": "PCAP p.8"
+  }
+ ]
+}

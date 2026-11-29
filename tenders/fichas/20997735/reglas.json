@@ -1,0 +1,192 @@
+{
+ "schema": 1,
+ "id": "20997735",
+ "reviewed": "2026-11-29",
+ "title": "Transporte de señales de TV y datos a la cabecera TDT de Collserola",
+ "buyer": "Badalona Comunicació, SA",
+ "buyer_key": "Badalona Comunicació, SA",
+ "province": "Barcelona",
+ "cpv": "64228000",
+ "ref": "202611-02",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/4215d27f-77d7-4c80-a4ab-66c16de2d219/300946940",
+ "deadline": "2027-12-31",
+ "deadline_time": "10:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.4",
+ "opening_days": null,
+ "opening_cite": "PCAP p.8",
+ "platform": "Plataforma de Serveis de Contractació Pública de Catalunya",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Transporte punto a punto de señales a la cabecera TDT (lote único)",
+   "budget": 10500,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no hay lotes que dividir.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "sector_habilitation",
+   "kind": "yesno",
+   "label": "Habilitación de telecomunicaciones",
+   "rule": "Comunicación previa, inscripción y habilitaciones de la Ley 11/2022 exigibles para prestar el servicio, mantenidas durante todo el contrato",
+   "question": "¿Tu empresa tiene las habilitaciones de telecomunicaciones necesarias para prestar este servicio?",
+   "cite": "PCAP p.8 · PCAP p.18",
+   "proof": "Comunicaciones previas e inscripciones en el registro correspondiente"
+  },
+  {
+   "id": "radio_rights",
+   "kind": "yesno",
+   "label": "Uso de radiofrecuencias",
+   "rule": "Derecho de uso de radiofrecuencias para el radioenlace en banda licenciada",
+   "question": "¿Tienes derecho de uso de radiofrecuencias para un radioenlace en banda licenciada?",
+   "cite": "PPT p.3 · PCAP p.8",
+   "proof": "Título habilitante de uso de espectro"
+  },
+  {
+   "id": "tech_capacity",
+   "kind": "yesno",
+   "label": "Capacidad técnica del servicio",
+   "rule": "Circuito de al menos 20 Mbps garantizados, disponibilidad mensual del 99,80 % y backup por internet",
+   "question": "¿Puedes garantizar 20 Mbps, una disponibilidad mensual del 99,80 % y un backup por internet con servicio 24 horas?",
+   "cite": "PPT p.3–4 · PCAP p.13",
+   "proof": "Diseño técnico del circuito y compromisos de nivel de servicio"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (cuota mensual sin IVA)",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "100 × (cuota más baja admisible / cuota de la oferta). La más barata obtiene 100 puntos; el resto, proporcionalmente. Máximo: 875 € al mes sin IVA.",
+   "cite": "PCAP p.21"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.9 · PCAP p.21",
+  "note": "El pliego remite al artículo 85 del Reglamento general de contratación, sin fijar un porcentaje propio. El diagnóstico no calcula la baja anormal; solo avisa de que puede pedirse justificación."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de dedicación: el servicio es de transporte de red, no de personal."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.2 · PCAP p.11"
+ },
+ "risk_flags": [
+  {
+   "id": "dependency_cellnex",
+   "label": "El inicio operativo depende de un test de calidad aprobado por Cellnex",
+   "cite": "PPT p.3–4",
+   "weight": 3
+  },
+  {
+   "id": "penalties_method",
+   "label": "Penalidades por disponibilidad sin método de cálculo definido en el pliego técnico",
+   "cite": "PCAP p.14 · PPT p.4",
+   "weight": 2
+  },
+  {
+   "id": "capacity_conflict",
+   "label": "Ampliación de capacidad con ajuste de cuota: el pliego técnico la pide y el administrativo la limita",
+   "cite": "PPT p.4 · PCAP p.15",
+   "weight": 2
+  },
+  {
+   "id": "termination",
+   "label": "Resolución por tres mensualidades seguidas o cinco alternas con disponibilidad insuficiente",
+   "cite": "PCAP p.14",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": false,
+  "integration_note": "No procede: la solvencia está exenta",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.7 · PCAP p.13"
+ },
+ "specific_checks": [
+  {
+   "text": "Tener las habilitaciones de telecomunicaciones y el derecho de uso de radiofrecuencias antes de presentar la oferta; pueden pedirse antes de adjudicar",
+   "cite": "PCAP p.8 · PCAP p.18"
+  },
+  {
+   "text": "El radioenlace debe tener una disponibilidad de propagación superior al 99,995 % y el servicio, un 99,80 % mensual, con 20 Mbps garantizados",
+   "cite": "PPT p.3–4"
+  },
+  {
+   "text": "El inicio requiere un test de calidad aprobado por Cellnex: planificar la coordinación y los plazos con ese operador",
+   "cite": "PPT p.3–4"
+  },
+  {
+   "text": "La cuota ofertada no puede superar 875 € al mes sin IVA ni 10.500 € al año; por encima se excluye",
+   "cite": "PCAP p.20 · PCAP p.6"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Revisa y firma la declaración responsable (Anexo 1) y la declaración de conflicto de interés (Anexo 10)",
+   "cite": "PCAP p.18–19 · PCAP p.30",
+   "help": "Borrador próximamente"
+  },
+  {
+   "when": -7,
+   "task": "Confirma con el operador de la cabecera el plan de coordinación y el test de calidad",
+   "cite": "PPT p.3–4",
+   "help": "Lista de verificación técnica (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Prepara la proposición económica (Anexo 2) con una cuota mensual de 875 € o menos, sin IVA",
+   "cite": "PCAP p.20",
+   "help": "Simulador de cuota con IVA (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La fecha de cierre (31/12/2027 a las 10:00) procede de los datos del anuncio y no figura en los pliegos. Es posterior al inicio previsto del 1/1/2027. Confirmar en el anuncio antes de usarla",
+   "cite": "PCAP p.2 · PCAP p.3 · PPT p.6"
+  },
+  {
+   "text": "El pliego técnico atribuye la cabecera a Tradia Telecom en unas páginas y a Cellnex en otras",
+   "cite": "PPT p.1–2"
+  },
+  {
+   "text": "Las penalidades por disponibilidad requieren un método de cálculo que el pliego técnico no define",
+   "cite": "PCAP p.14 · PPT p.4"
+  },
+  {
+   "text": "El pliego técnico pide ampliación de capacidad con ajuste de cuota; el administrativo exige que se describa antes de licitar y que actualice el valor estimado",
+   "cite": "PPT p.4 · PCAP p.15"
+  },
+  {
+   "text": "El anexo 6 (desglose de costes) está vacío, aunque el pliego exige justificar el presupuesto con él",
+   "cite": "PCAP p.5 · PCAP p.26"
+  },
+  {
+   "text": "El pliego no fija el porcentaje de baja anormal: remite al artículo 85 del Reglamento general de contratación",
+   "cite": "PCAP p.9 · PCAP p.21"
+  }
+ ]
+}

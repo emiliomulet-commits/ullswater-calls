@@ -1,0 +1,384 @@
+{
+ "schema": 1,
+ "id": "20823692",
+ "reviewed": "2026-11-29",
+ "title": "Transcripción de consulta médica con IA y capacidad Azure OpenAI (MAZ, 2 lotes)",
+ "buyer": "MAZ Mutua Colaboradora con la Seguridad Social nº 11",
+ "buyer_key": "Gerencia de MAZ Mútua de Accidentes de Trabajo y Enfermedades Profesionales de la Seguridad Social nº 11",
+ "province": "Zaragoza",
+ "cpv": "72212900",
+ "ref": "2026/A/ASC/0533",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=RmE1CWd1tGEaF6cS8TCh%2FA%3D%3D",
+ "deadline": "2026-12-18",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "PCAP p.7",
+ "opening_days": null,
+ "opening_cite": "PCAP p.10",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 50,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Transcripción de consulta con IA: licencias, instalación, integración, formación, soporte y micrófonos",
+   "budget": 76437.56,
+   "months": 12
+  },
+  {
+   "n": 2,
+   "label": "Capacidad en Azure OpenAI: PTU y consumo PAYG",
+   "budget": 75200.0,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.1–2",
+ "max_lots_award": 2,
+ "max_lots_per_team": null,
+ "lots_rule": "El pliego no fija límite de lotes a adjudicar. Cada licitador presenta una sola proposición y puede concurrir a los dos lotes.",
+ "lots_rule_cite": "PPT p.6 · PCAP p.9",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios en el mejor de los 3 últimos ejercicios igual o superior al presupuesto sin IVA del lote",
+   "question": "¿Cuál fue tu volumen de negocios anual en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.27",
+   "proof": "Declaración sobre volumen de negocios (Anexo IV)"
+  },
+  {
+   "id": "certs",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Certificados de buena ejecución",
+   "rule": "Tres certificados de 2023, 2024 y 2025 de importe igual o superior al presupuesto (sin IVA). El pliego no aclara si es por lote o total",
+   "question": "¿Cuántos certificados de buena ejecución de al menos el importe del lote tienes de 2023, 2024 o 2025?",
+   "unit": "",
+   "cite": "PCAP p.27",
+   "proof": "Tres certificados de buena ejecución"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Service Manager (3 años en sanitario), consultor funcional IA (2 años con usuarios clínicos), arquitecto de integración (3 años con HIS/HCE), responsable de seguridad (3 años con datos sensibles o ENS) y equipo de soporte (2 años)",
+   "question": "¿Tienes un equipo con esos perfiles y años de experiencia, acreditados con certificados?",
+   "cite": "PCAP p.28–29 · PPT p.25–26",
+   "proof": "CV en plantilla oficial y certificados de proyectos"
+  },
+  {
+   "id": "consultant_health",
+   "kind": "yesno",
+   "label": "Consultor funcional sanitario",
+   "rule": "Titulación universitaria en ciencias de la salud y 1 año de atención directa a pacientes",
+   "question": "¿Tu consultor funcional de IA tiene titulación sanitaria universitaria y al menos 1 año de atención directa a pacientes?",
+   "cite": "PCAP p.28 · PPT p.26",
+   "proof": "Título oficial y certificado de experiencia asistencial"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de riesgos profesionales",
+   "rule": "Póliza de riesgos profesionales vigente, o compromiso de suscribirla por importe no inferior al valor estimado del contrato (609.565,07 €)",
+   "question": "¿Tienes una póliza de riesgos profesionales o te comprometes a contratarla por al menos 609.565 €?",
+   "cite": "PCAP p.27",
+   "proof": "Póliza o compromiso vinculante"
+  },
+  {
+   "id": "no_link",
+   "kind": "yesno",
+   "label": "Sin vinculación con MAZ",
+   "rule": "No tener vinculación con la Junta Directiva de MAZ ni con su dirección",
+   "question": "¿Ni tu empresa ni sus administradores tienen vinculación con la Junta Directiva o la dirección de MAZ?",
+   "cite": "PCAP p.52",
+   "proof": "Declaración responsable (Anexo XX)"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "cfs",
+   "label": "Consultor funcional (IA)",
+   "short": "consultor funcional"
+  }
+ ],
+ "roles_question": "¿Cuántos años de experiencia en proyectos con usuarios clínicos tiene tu consultor funcional de IA?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 30,
+   "formula": "proportional",
+   "k_pct": 15,
+   "how": "Baja sobre el presupuesto máximo del lote 1. Proporcional hasta el 15 % de baja; 30 puntos a partir de ahí. Sin baja, 0 puntos.",
+   "cite": "PCAP p.38"
+  },
+  {
+   "id": "cert",
+   "kind": "choice",
+   "name": "Certificaciones (ISO 42001 o ENS nivel alto)",
+   "pts": 10,
+   "question": "¿Tienes ISO 42001 (o equivalente para el módulo de escriba médico) y/o ENS nivel alto?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "ISO 42001 o equivalente",
+     "pts": 5
+    },
+    {
+     "label": "ENS nivel alto",
+     "pts": 5
+    },
+    {
+     "label": "Ambas",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.38 · PCAP p.55"
+  },
+  {
+   "id": "exp_user",
+   "kind": "choice",
+   "name": "Experiencia con usuarios sanitarios (consultor)",
+   "pts": 3,
+   "question": "¿Cuántos años de experiencia con usuario final sanitario tiene tu consultor funcional?",
+   "options": [
+    {
+     "label": "Menos de 3 años o no acreditado",
+     "pts": 0
+    },
+    {
+     "label": "Más de 3 años",
+     "pts": 2
+    },
+    {
+     "label": "Más de 4 años",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.39"
+  },
+  {
+   "id": "exp_care",
+   "kind": "choice",
+   "name": "Atención directa a pacientes (consultor)",
+   "pts": 3,
+   "question": "¿Cuántos años de atención directa a pacientes acredita tu consultor?",
+   "options": [
+    {
+     "label": "Menos de 2 años o no acreditado",
+     "pts": 0
+    },
+    {
+     "label": "Más de 2 años",
+     "pts": 2
+    },
+    {
+     "label": "Más de 3 años",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.39"
+  },
+  {
+   "id": "med_degree",
+   "kind": "choice",
+   "name": "Titulación en Medicina (consultor)",
+   "pts": 2,
+   "question": "¿Tu consultor tiene grado o licenciatura en Medicina?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.39"
+  },
+  {
+   "id": "ai_training",
+   "kind": "choice",
+   "name": "Formación acreditada en IA (consultor)",
+   "pts": 2,
+   "question": "¿Tu consultor tiene formación acreditada en inteligencia artificial, con diploma con horas?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.39"
+  },
+  {
+   "id": "judgement",
+   "kind": "judgement",
+   "name": "Memoria técnica (juicio de valor)",
+   "pts": 50,
+   "how": "Solución propuesta 26 (funcional 10, técnica 8, seguridad 8), gestión del proyecto 8, modelo de gestión del servicio 10, formación 2 y roadmap 4. Mínimo de 25 puntos o la oferta queda fuera.",
+   "cite": "PCAP p.34–37"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 15,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.40",
+  "note": "Se aplica al lote 1. El pliego no fija umbral si hay una sola oferta. El lote 2 no tiene umbral propio."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 160,
+  "note": "Estimación nuestra para redactar la memoria técnica (hasta 90 páginas), los anexos y preparar la prueba piloto. No sale del pliego."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.2 · PCAP p.6",
+  "note": "Puede constituirse por retención en el precio (PCAP p.6). El pliego no indica garantía complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "usage_billing",
+   "label": "Facturación por usuario activo con informe de uso y conformidad previa de MAZ",
+   "cite": "PPT p.8 · PPT p.35",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por disponibilidad (hasta 20 %), incidencias y rendimiento; resolución tras varios incumplimientos",
+   "cite": "PCAP p.42–43",
+   "weight": 3
+  },
+  {
+   "id": "no_minimum",
+   "label": "Lote 2 sin consumo mínimo: el ingreso depende del uso real de Azure",
+   "cite": "PPT p.20–21",
+   "weight": 2
+  },
+  {
+   "id": "exit_plan",
+   "label": "Plan de salida obligatorio (mínimo 60 días hábiles) o exclusión",
+   "cite": "PPT p.34",
+   "weight": 2
+  },
+  {
+   "id": "security_norms",
+   "label": "Exigencias ENS e ISO contradictorias entre pliegos; resolución sin penalización si hay riesgo de incumplimiento",
+   "cite": "PPT p.17–18 · PCAP p.59 · PCAP p.67",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la solvencia por medios externos con compromiso de disposición (art. 75 LCSP).",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.8 · PCAP p.11 · PCAP p.31"
+ },
+ "specific_checks": [
+  {
+   "text": "Si un CV no acredita con certificados los años exigidos, el candidato no se valora y puede dar lugar a exclusión",
+   "cite": "PPT p.26"
+  },
+  {
+   "text": "Debes presentar el plan de salida; si falta, la oferta queda excluida",
+   "cite": "PPT p.34"
+  },
+  {
+   "text": "Debes superar la prueba piloto con «Apto» en todos los criterios, o la oferta queda fuera",
+   "cite": "PPT p.40 · PPT p.45–47"
+  },
+  {
+   "text": "Los precios unitarios no pueden superar el máximo; si lo superan, la oferta queda excluida",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "Los perfiles clave no pueden cambiarse sin comunicación previa y perfil equivalente",
+   "cite": "PPT p.27"
+  },
+  {
+   "text": "Los CV deben ir en la plantilla Excel oficial y con consentimiento y compromiso de permanencia",
+   "cite": "PPT p.24–25"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Prepara el plan de salida y reúne los certificados y CV de tu equipo en la plantilla oficial",
+   "cite": "PPT p.34 · PPT p.24–26",
+   "help": ""
+  },
+  {
+   "when": -7,
+   "task": "Redacta la memoria técnica del sobre 2 (máximo 90 páginas, estructura obligatoria)",
+   "cite": "PCAP p.34–37 · PPT p.37",
+   "help": ""
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo VII de cada lote con los precios unitarios y la rebaja (sobre 3)",
+   "cite": "PCAP p.32–33 · PCAP p.9",
+   "help": ""
+  },
+  {
+   "when": -3,
+   "task": "Firma el DEUC, los anexos de declaración (I, III, IV, V, XIX, XX, XXII, XXX, XXXI) y el compromiso de UTE si aplica (sobre 1)",
+   "cite": "PCAP p.8 · PCAP p.24–29 · PCAP p.52–67",
+   "help": ""
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Titulación del consultor funcional: el PCAP pide Medicina, Enfermería u otra titulación sanitaria equivalente; el PPT amplía la lista (Fisioterapia, Farmacia, Psicología General Sanitaria…)",
+   "cite": "PCAP p.28 · PPT p.25"
+  },
+  {
+   "text": "ENS: el PPT exige nivel medio y certificado ISO 27001; el Anexo XXV dice que el ENS no es requisito de participación; el Anexo XXXI declara nivel básico",
+   "cite": "PPT p.17–18 · PCAP p.59 · PCAP p.67"
+  },
+  {
+   "text": "Umbrales de precisión distintos (85 %, 90 % y 95–98 %). El PPT indica que miden cosas diferentes; conviene confirmarlo con el órgano",
+   "cite": "PPT p.18 · PPT p.30 · PPT p.43"
+  },
+  {
+   "text": "Lote 2: la tabla de estimación suma unos 48.125 € frente a un presupuesto de 75.200 €; el PAYG aparece con dos cifras distintas",
+   "cite": "PPT p.24 · PPT p.35"
+  },
+  {
+   "text": "Anexo XVI: el desglose suma 151.637,50 € frente a 151.637,56 € del cuadro",
+   "cite": "PCAP p.48 · PCAP p.1"
+  },
+  {
+   "text": "Solvencia y certificados: no queda claro si se miden por lote o por el total del contrato",
+   "cite": "PCAP p.27"
+  },
+  {
+   "text": "Este diagnóstico modela el lote 1. El lote 2 puntúa 90 puntos de precio (fórmula 90 × oferta más baja / oferta propia) y 10 de memoria, sin mínimo técnico fijado",
+   "cite": "PCAP p.37 · PCAP p.39"
+  },
+  {
+   "text": "Baja anormal: el umbral de 15 puntos porcentuales sobre la media debe confirmarse con el órgano; el pliego no fija umbral para una sola oferta",
+   "cite": "PCAP p.40"
+  },
+  {
+   "text": "Repositorio de documentación: el PCAP admite solo Dropbox o Swisstransfer; el PPT habla de zip y de límites de 5 MB por documento y 38 o 27 MB totales",
+   "cite": "PCAP p.9 · PPT p.37"
+  }
+ ]
+}

@@ -1,0 +1,569 @@
+{
+ "schema": 1,
+ "id": "21009010",
+ "reviewed": "2026-11-29",
+ "title": "Renting de 11 equipos multifunción y software de impresión segura en Callosa de Segura",
+ "buyer": "Ayuntamiento de Callosa de Segura",
+ "buyer_key": "Junta de Gobierno del Ayuntamiento de Callosa de Segura",
+ "province": "Alicante",
+ "cpv": "30120000",
+ "ref": "16753/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=2YT%2Fbgy8Kl87u6%2B%2FR7DUoA%3D%3D",
+ "deadline": "2026-12-10",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "El pliego no fija plazo para preguntas (PCAP p.33)",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.32",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Renting de 11 equipos (1 Tipo I, 6 Tipo II, 4 Tipo III) y solución de impresión segura, con mantenimiento",
+   "budget": 85488.0,
+   "buildings": 5,
+   "months": 48
+  }
+ ],
+ "lots_cite": "PCAP p.4 · PCAP p.8",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no hay límite de lotes por licitador.",
+ "lots_rule_cite": "PCAP p.4",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 36866.7,
+   "label": "Solvencia económica",
+   "rule": "Facturación del año de mayor volumen de los tres últimos cerrados de al menos 36.866,70 €",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año de los tres últimos cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.15",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 17204.46,
+   "label": "Solvencia técnica",
+   "rule": "Suministros similares (CPV 301) en los últimos 3 años: al menos 17.204,46 € en el año de mayor ejecución",
+   "question": "¿Cuánto facturaste en suministros de equipos de impresión o similares en tu año de mayor ejecución de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.16",
+   "proof": "Certificados de buena ejecución con importe, fechas y destinatario"
+  },
+  {
+   "id": "technical_minimum",
+   "kind": "yesno",
+   "label": "Prestaciones mínimas de los equipos",
+   "rule": "Los equipos ofertados cumplen todas las prestaciones mínimas del PPTP (velocidad, RAM, disco SSD, capacidad de papel, escaneo)",
+   "question": "¿Tu equipo Tipo I, II y III cumple todas las prestaciones mínimas del pliego técnico, con ficha oficial del fabricante?",
+   "cite": "PCAP p.22 · PPT p.2–5",
+   "proof": "Fichas técnicas oficiales del fabricante con página indicada"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Póliza de responsabilidad civil de al menos 300.000 € por siniestro, que se presenta al requerimiento",
+   "question": "¿Tienes una póliza de responsabilidad civil de al menos 300.000 € por siniestro?",
+   "cite": "PCAP p.36 · PCAP p.51",
+   "proof": "Póliza y justificante de pago de la prima"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price_rent",
+   "kind": "price",
+   "name": "Precio mensual del arrendamiento",
+   "pts": 26,
+   "formula": "linear_min",
+   "how": "Máximo a la renta más baja admitida; 0 puntos si ofreces 1.281,00 €. Fórmula lineal.",
+   "cite": "PCAP p.23"
+  },
+  {
+   "id": "price_bw",
+   "kind": "price",
+   "name": "Precio por página en blanco y negro",
+   "pts": 5,
+   "formula": "linear_min",
+   "how": "Máximo al precio más bajo; 0 puntos si ofreces 0,0060 €. Fórmula lineal.",
+   "cite": "PCAP p.24"
+  },
+  {
+   "id": "price_color",
+   "kind": "price",
+   "name": "Precio por página en color",
+   "pts": 8,
+   "formula": "linear_min",
+   "how": "Máximo al precio más bajo; 0 puntos si ofreces 0,0600 €. Fórmula lineal.",
+   "cite": "PCAP p.24"
+  },
+  {
+   "id": "f_a",
+   "kind": "choice",
+   "name": "Funcionalidad a) seguir imprimiendo en negro con tóner de color agotado (Tipo III)",
+   "pts": 3,
+   "question": "¿Tus equipos Tipo III permiten imprimir en negro con algún tóner de color agotado, y lo acredita la ficha oficial?",
+   "options": [
+    {
+     "label": "Sí, acreditado con ficha oficial o manual (con página)",
+     "pts": 3
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.25"
+  },
+  {
+   "id": "f_b",
+   "kind": "choice",
+   "name": "Funcionalidad b) memoria RAM superior a 4 GB (Tipos I, II y III)",
+   "pts": 3,
+   "question": "¿Tus equipos Tipos I, II y III tienen más de 4 GB de RAM, acreditado con ficha oficial?",
+   "options": [
+    {
+     "label": "Sí, acreditado con ficha oficial o manual (con página)",
+     "pts": 3
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.25",
+   "note": "El pliego dice «superior a 4 GB» pero el mínimo del PPTP es 4 GB. Conviene preguntar."
+  },
+  {
+   "id": "f_c",
+   "kind": "choice",
+   "name": "Funcionalidad c) resolución igual o superior a 4.800 x 2.400 ppp (Tipos I, II y III)",
+   "pts": 6,
+   "question": "¿Tu resolución de impresión es igual o superior a 4.800 x 2.400 ppp en los tres tipos, acreditado con ficha oficial?",
+   "options": [
+    {
+     "label": "Sí, acreditado con ficha oficial o manual (con página)",
+     "pts": 6
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.25"
+  },
+  {
+   "id": "f_d",
+   "kind": "choice",
+   "name": "Funcionalidad d) compartir documentos almacenados en formato original (Tipos I, II y III)",
+   "pts": 3,
+   "question": "¿Tus equipos permiten compartir documentos guardados en el disco en su formato original?",
+   "options": [
+    {
+     "label": "Sí, acreditado con ficha oficial o manual (con página)",
+     "pts": 3
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.25"
+  },
+  {
+   "id": "f_e",
+   "kind": "choice",
+   "name": "Funcionalidad e) escaneo superior a 250 ipm a doble cara en color (Tipo I)",
+   "pts": 3,
+   "question": "¿Tu Tipo I escanea a más de 250 ipm a doble cara en color, acreditado con ficha oficial?",
+   "options": [
+    {
+     "label": "Sí, acreditado con ficha oficial o manual (con página)",
+     "pts": 3
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.25",
+   "note": "El mínimo del PPTP para el Tipo I es 240 ipm. Conviene preguntar."
+  },
+  {
+   "id": "f_f",
+   "kind": "choice",
+   "name": "Funcionalidad f) eliminación automática de páginas en blanco al escanear (Tipos I, II y III)",
+   "pts": 2,
+   "question": "¿Tus equipos eliminan automáticamente las páginas en blanco al escanear?",
+   "options": [
+    {
+     "label": "Sí, acreditado con ficha oficial o manual (con página)",
+     "pts": 2
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.25"
+  },
+  {
+   "id": "f_g",
+   "kind": "choice",
+   "name": "Funcionalidad g) OCR en el envío con idioma por documento (Tipos I, II y III)",
+   "pts": 2,
+   "question": "¿Tus equipos ofrecen OCR al enviar, con selección de idioma por documento?",
+   "options": [
+    {
+     "label": "Sí, acreditado con ficha oficial o manual (con página)",
+     "pts": 2
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.25"
+  },
+  {
+   "id": "f_h",
+   "kind": "choice",
+   "name": "Funcionalidad h) PDF/A (A, B, U), Office Open XML y PDF/XPS con firma digital (todos a la vez)",
+   "pts": 3,
+   "question": "¿Tus equipos cumplen a la vez PDF/A niveles A, B y U, Office Open XML y PDF/XPS con firma digital?",
+   "options": [
+    {
+     "label": "Sí, acreditado con ficha oficial o manual (con página)",
+     "pts": 3
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.25"
+  },
+  {
+   "id": "f_i",
+   "kind": "choice",
+   "name": "Funcionalidad i) conexión remota con control de pantalla (Tipos I, II y III)",
+   "pts": 3,
+   "question": "¿Tus equipos permiten conexión remota con control de la pantalla?",
+   "options": [
+    {
+     "label": "Sí, acreditado con ficha oficial o manual (con página)",
+     "pts": 3
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.25"
+  },
+  {
+   "id": "f_j",
+   "kind": "choice",
+   "name": "Funcionalidad j) módulo de plataforma segura con antivirus integrado (Tipos I, II y III)",
+   "pts": 2,
+   "question": "¿Tus equipos llevan un módulo de plataforma segura con antivirus integrado?",
+   "options": [
+    {
+     "label": "Sí, acreditado con ficha oficial o manual (con página)",
+     "pts": 2
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.25–26"
+  },
+  {
+   "id": "f_k",
+   "kind": "choice",
+   "name": "Funcionalidad k) cifrado de disco FIPS 140-3 o equivalente con contraseña (Tipos I, II y III)",
+   "pts": 4,
+   "question": "¿Tus equipos cifran el disco con certificación FIPS 140-3 o equivalente y contraseña?",
+   "options": [
+    {
+     "label": "Sí, acreditado con ficha oficial o manual (con página)",
+     "pts": 4
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.26"
+  },
+  {
+   "id": "f_l",
+   "kind": "choice",
+   "name": "Funcionalidad l) inicio seguro con firmware autorizado (Tipos I, II y III)",
+   "pts": 2,
+   "question": "¿Tus equipos tienen inicio seguro que solo ejecuta firmware autorizado?",
+   "options": [
+    {
+     "label": "Sí, acreditado con ficha oficial o manual (con página)",
+     "pts": 2
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.26"
+  },
+  {
+   "id": "f_m",
+   "kind": "choice",
+   "name": "Funcionalidad m) integración de registros con sistemas SIEM (Tipos I, II y III)",
+   "pts": 2,
+   "question": "¿Tus equipos integran automáticamente sus registros con sistemas SIEM?",
+   "options": [
+    {
+     "label": "Sí, acreditado con ficha oficial o manual (con página)",
+     "pts": 2
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.26"
+  },
+  {
+   "id": "ens_alta",
+   "kind": "choice",
+   "name": "Certificación ENS categoría ALTA del sistema que presta la solución",
+   "pts": 4,
+   "question": "¿El sistema desde el que se presta la solución tiene certificación ENS en categoría ALTA vigente, y te comprometes a mantenerla?",
+   "options": [
+    {
+     "label": "Sí, certificado vigente y compromiso de mantenerlo",
+     "pts": 4
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.26"
+  },
+  {
+   "id": "cloud_only",
+   "kind": "choice",
+   "name": "Solución de gestión íntegramente en la nube, sin servidores municipales",
+   "pts": 10,
+   "question": "¿Tu solución de gestión de impresión funciona íntegramente en la nube, sin servidores en el Ayuntamiento?",
+   "options": [
+    {
+     "label": "Sí, acreditado con documentación técnica del fabricante",
+     "pts": 10
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.27"
+  },
+  {
+   "id": "driverless",
+   "kind": "choice",
+   "name": "Impresión sin controlador desde la web de la solución",
+   "pts": 6,
+   "question": "¿Se puede imprimir sin instalar controlador, directamente desde la web de la solución?",
+   "options": [
+    {
+     "label": "Sí, acreditado con documentación técnica del fabricante",
+     "pts": 6
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.27"
+  },
+  {
+   "id": "certified_techs",
+   "kind": "choice",
+   "name": "Técnicos con certificación del fabricante adscritos",
+   "pts": 3,
+   "question": "¿Cuántos técnicos con certificación del fabricante de los equipos puedes adscribir al contrato?",
+   "options": [
+    {
+     "label": "10 o más técnicos",
+     "pts": 3
+    },
+    {
+     "label": "De 7 a 9 técnicos",
+     "pts": 2
+    },
+    {
+     "label": "De 3 a 6 técnicos",
+     "pts": 1
+    },
+    {
+     "label": "Menos de 3 técnicos",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.27"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.33–34",
+  "note": "El pliego remite a los parámetros del artículo 85 RGLCAP sin cifras. El importe de comparación es 48 × renta + 1.600.000 × precio B/N + 240.000 × precio color. Hay que confirmar el umbral con el órgano de contratación."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 60,
+  "note": "Estimación nuestra: instalar 11 equipos y el software, y formar a usuarios y técnicos en el plazo de 1 mes. No es dato del pliego."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.31",
+  "note": "Garantía provisional: no se exige (PCAP p.30). El pliego no prevé garantía complementaria por baja anormal."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties_delay",
+   "label": "Penalidad de 1,50 € diarios por cada 1.000 € por demora en la entrega",
+   "cite": "PCAP p.51",
+   "weight": 2
+  },
+  {
+   "id": "penalties_service",
+   "label": "Penalidades por horas de exceso en respuesta, reparación, sustitución y consumibles",
+   "cite": "PCAP p.52–53",
+   "weight": 2
+  },
+  {
+   "id": "gdpr_encargo",
+   "label": "Encargado de datos: aviso de incidentes en 24 horas y borrado seguro de discos",
+   "cite": "PCAP p.47–49 · PCAP p.86–88",
+   "weight": 3
+  },
+  {
+   "id": "payment_terms",
+   "label": "Cobro mensual a 30 + 30 + 30 días tras la factura electrónica",
+   "cite": "PCAP p.43",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito de la entidad, que aporta el mejor clasificado; responden solidariamente",
+  "ute": true,
+  "subcontracting": "Permitida, salvo instalación y configuración del software e integración (tarea crítica del principal)",
+  "cite": "PCAP p.16–17 · PCAP p.59–60"
+ },
+ "specific_checks": [
+  {
+   "text": "La instalación y configuración del software y su integración no se pueden subcontratar",
+   "cite": "PCAP p.60"
+  },
+  {
+   "text": "Un único modelo por tipo de equipo y una sola marca para los Tipos I, II y III; ofertar varios modelos o marcas excluye la oferta",
+   "cite": "PCAP p.20–22"
+  },
+  {
+   "text": "Si una funcionalidad no consta en la ficha oficial del fabricante con página, no se valora",
+   "cite": "PCAP p.25–26"
+  },
+  {
+   "text": "Los precios unitarios o la renta iguales a cero, o que superen el tipo de licitación, se rechazan",
+   "cite": "PCAP p.10 · PCAP p.23"
+  },
+  {
+   "text": "El coordinador técnico debe ser de tu plantilla y el servicio técnico debe poder atender en los plazos del PPTP",
+   "cite": "PCAP p.17"
+  },
+  {
+   "text": "Si la solución es nube, los servidores deben estar en la UE y declararse antes de formalizar",
+   "cite": "PCAP p.48 · PPT p.7 · PCAP p.39–40"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -8,
+   "task": "Revisa la ficha oficial del fabricante de cada equipo y marca las 13 funcionalidades con su página (archivo único)",
+   "cite": "PCAP p.25–26 · PCAP p.72–73",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -7,
+   "task": "Reúne el certificado ENS de categoría ALTA si la solución se presta desde tus sistemas y los certificados nominales de técnicos",
+   "cite": "PCAP p.26–27",
+   "help": "Certificados del fabricante y relación de la Seguridad Social"
+  },
+  {
+   "when": -6,
+   "task": "Prepara las cuentas anuales depositadas y la relación de suministros de los tres últimos años",
+   "cite": "PCAP p.15–16",
+   "help": "Solvencia económica y técnica"
+  },
+  {
+   "when": -4,
+   "task": "Rellena el Anexo II con la renta mensual, el desglose por tipo y los precios por página",
+   "cite": "PCAP p.70–72",
+   "help": "Rebaja recomendada según el análisis de competencia"
+  },
+  {
+   "when": -2,
+   "task": "Ten lista la póliza de responsabilidad civil de 300.000 € y los certificados de borrado para la fase de requerimiento",
+   "cite": "PCAP p.36 · PCAP p.93",
+   "help": "Documentación del requerimiento"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El anuncio de la Plataforma indica 85.448 € sin IVA, pero el pliego fija 85.488,00 €",
+   "cite": "ANUNCIO · PCAP p.10"
+  },
+  {
+   "text": "El presupuesto base se define como incluido el IVA (103.440,48 €) y luego como 85.488 € sin IVA",
+   "cite": "PCAP p.9–10"
+  },
+  {
+   "text": "El PPTP pide solución multimarca, pero el PCAP exige una sola marca para los Tipos I, II y III",
+   "cite": "PPT p.7 · PCAP p.20 · PCAP p.28"
+  },
+  {
+   "text": "Horario de soporte de 08:00 a 18:00 en el PPTP frente a horas laborables de 08:00 a 15:00 para contar los tiempos en el PCAP",
+   "cite": "PPT p.9 · PCAP p.52"
+  },
+  {
+   "text": "El criterio 4b puntúa una RAM superior a 4 GB, pero el mínimo del PPTP es 4 GB",
+   "cite": "PCAP p.25 · PPT p.2–5"
+  },
+  {
+   "text": "El criterio 4e puntúa más de 250 ipm en el Tipo I, pero el mínimo del PPTP es 240 ipm",
+   "cite": "PCAP p.25 · PPT p.2"
+  },
+  {
+   "text": "El umbral de baja anormal no tiene cifras en el pliego: remite al artículo 85 RGLCAP",
+   "cite": "PCAP p.33–34"
+  },
+  {
+   "text": "El pliego no indica la fecha de publicación del anuncio ni fija plazo para preguntas",
+   "cite": "PCAP p.18 · PCAP p.33"
+  }
+ ]
+}

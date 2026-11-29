@@ -1,0 +1,225 @@
+{
+ "schema": 1,
+ "id": "20943876",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento de la infraestructura NetApp de la AHC (Barcelona)",
+ "buyer": "Agència de l’Habitatge de Catalunya (AHC)",
+ "buyer_key": "Agència de l’Habitatge de Catalunya",
+ "province": "Barcelona",
+ "cpv": "50312600",
+ "ref": "AHC-2027-15",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/cce77320-cf5b-491f-a4ae-29083744ac99/300940493",
+ "deadline": "2026-12-03",
+ "deadline_time": "14:00",
+ "questions_until": "2026-11-29",
+ "questions_cite": "PCAP p.17",
+ "opening_days": null,
+ "opening_cite": "PCAP p.34",
+ "platform": "Plataforma de Serveis de Contractació Pública de la Generalitat",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio completo de los 3 sistemas NetApp",
+   "budget": 38763.82,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.5–6",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: un único servicio. Cada empresa solo puede ser adjudicataria de este lote.",
+ "lots_rule_cite": "PCAP p.5",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 30000,
+   "label": "Solvencia económica",
+   "rule": "Facturación anual del mejor de los 3 últimos años de al menos 30.000 €",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.8–9",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Servicios similares en los últimos 3 años: en el año de mayor ejecución, al menos el 70 % del presupuesto",
+   "question": "¿Cuánto facturaste en servicios similares de mantenimiento de almacenamiento en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.9",
+   "proof": "Certificados de buena ejecución de clientes públicos; declaración y documentos si son privados"
+  },
+  {
+   "id": "netapp_cert",
+   "kind": "yesno",
+   "label": "Certificación NetApp",
+   "rule": "Certificación NetApp Preferred Partner Level",
+   "question": "¿Tienes la certificación NetApp Preferred Partner Level vigente?",
+   "cite": "PCAP p.16 · PPT p.2",
+   "proof": "Certificado emitido por NetApp"
+  },
+  {
+   "id": "newco_netapp",
+   "kind": "yesno",
+   "label": "Experiencia NetApp (empresas de menos de 5 años)",
+   "rule": "Si la empresa tiene menos de 5 años, la persona responsable del servicio debe tener al menos 1 año de experiencia en entornos NetApp",
+   "question": "Si tu empresa tiene menos de 5 años, ¿la persona responsable del servicio tiene al menos 1 año de experiencia en NetApp?",
+   "cite": "PCAP p.9",
+   "proof": "Currículum vitae del personal asignado"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "linear_min",
+   "how": "La oferta más baja obtiene 100 puntos; el resto, según la fórmula de la Directriu 1/2020 (en imagen en el pliego, no se puede leer en el texto)",
+   "cite": "PCAP p.10"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 35,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.11–12",
+  "note": "El pliego habla de un porcentaje superior al 20 % por debajo de la media, no de puntos porcentuales. Con dos ofertas se compara con la otra; con tres o más, con la media. Con tres ofertas se excluye la más cara si supera la media en más de 15 unidades porcentuales. Conviene confirmarlo con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de dedicación. El servicio es sobre todo remoto, con intervenciones presenciales cuando haga falta."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.12",
+  "note": "El cuadro dice que no se exige garantía definitiva ni complementaria. Hay cláusulas que dicen lo contrario: preguntar."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades: 5 % del precio por incumplir compromisos o condiciones especiales",
+   "cite": "PCAP p.15",
+   "weight": 2
+  },
+  {
+   "id": "no_sub",
+   "label": "Sin subcontratación: toda la ejecución corre a cargo de la empresa",
+   "cite": "PCAP p.13",
+   "weight": 2
+  },
+  {
+   "id": "essential",
+   "label": "Obligaciones esenciales (catalán, convenio, ética): su incumplimiento puede dar lugar a la resolución",
+   "cite": "PCAP p.12–13 · PCAP p.18",
+   "weight": 3
+  },
+  {
+   "id": "four_hours",
+   "label": "Reposición de piezas en 4 horas y soporte 24x7 sin excepciones",
+   "cite": "PPT p.1 · PPT p.4",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite integrar la solvencia de entidades que realmente prestan el servicio; no se puede usar la solvencia de otro licitador",
+  "ute": true,
+  "subcontracting": false,
+  "cite": "PCAP p.23–25 · PCAP p.13"
+ },
+ "specific_checks": [
+  {
+   "text": "Tienes la certificación NetApp Preferred Partner Level o te comprometes a conseguirla antes de la adjudicación",
+   "cite": "PCAP p.16 · PPT p.2"
+  },
+  {
+   "text": "Tu oferta es a la baja respecto de 38.763,82 € y respeta los precios unitarios del apartado 2.3; si no, queda excluida",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "Puedes activar y gestionar las coberturas de los 3 sistemas y verificar sus números de serie antes de activarlas",
+   "cite": "PPT p.2–3"
+  },
+  {
+   "text": "La oferta llega antes de las 14:00:00 del 3 de diciembre; las posteriores se consideran extemporáneas",
+   "cite": "PCAP p.17"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -4,
+   "task": "Envía tus preguntas por la Plataforma (último día: 29 de noviembre)",
+   "cite": "PCAP p.17",
+   "help": "Preguntas frecuentes de la ficha"
+  },
+  {
+   "when": -3,
+   "task": "Firma la declaración responsable (Anexo 1) y el Anexo 2 con tu oferta de precio",
+   "cite": "PCAP p.29–31 · PCAP p.65–66",
+   "help": "Rebaja recomendada (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Reúne el certificado NetApp Preferred Partner, los currículos del personal y la prueba de solvencia",
+   "cite": "PCAP p.9 · PCAP p.16",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -1,
+   "task": "Da de alta la oferta en la herramienta de la Plataforma, guarda la clave de cifrado y presenta antes de las 14:00",
+   "cite": "PCAP p.25–27",
+   "help": "Guía de presentación"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El cuadro dice que no hay garantía definitiva, pero otras cláusulas hablan de constituirla antes de la formalización",
+   "cite": "PCAP p.12 · PCAP p.40–42"
+  },
+  {
+   "text": "El cuadro no prevé garantía complementaria, pero las cláusulas de baja anormal permiten pedir hasta un 5 %",
+   "cite": "PCAP p.12 · PCAP p.39 · PCAP p.42"
+  },
+  {
+   "text": "El cuadro describe solo el sobre único; la cláusula 11 describe también una opción de dos sobres con juicio de valor",
+   "cite": "PCAP p.16 · PCAP p.29–33"
+  },
+  {
+   "text": "El cuadro prohíbe la subcontratación, pero las cláusulas 26.3 y 34 la regulan",
+   "cite": "PCAP p.13 · PCAP p.17 · PCAP p.58"
+  },
+  {
+   "text": "El cuadro dice que no hay adscripción de medios, pero el PPT exige un equipo con experiencia acreditada en NetApp",
+   "cite": "PCAP p.9 · PCAP p.24 · PPT p.3"
+  },
+  {
+   "text": "La certificación NetApp se pide a la mejor oferta en el PCAP y como requisito general en el PPT, sin indicar el momento",
+   "cite": "PCAP p.16 · PPT p.2"
+  },
+  {
+   "text": "La penalidad por demora (0,60 € por cada 1.000 €) no indica la unidad de tiempo",
+   "cite": "PCAP p.15"
+  },
+  {
+   "text": "El inventario no indica la fecha de fin de soporte (EOSL) del FAS 2750A",
+   "cite": "PPT p.5–7"
+  },
+  {
+   "text": "El pie del PPT cita un id de PLACSP y un enlace de contractaciopublica.cat; conviene confirmar que es el mismo expediente",
+   "cite": "PPT p.7"
+  }
+ ]
+}

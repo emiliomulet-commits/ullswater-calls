@@ -1,0 +1,369 @@
+{
+ "schema": 1,
+ "id": "21008025",
+ "reviewed": "2026-11-29",
+ "title": "Hosting y mantenimiento de la web y la app del Observatorio del Camino de la Plata",
+ "buyer": "Consorcio CEDER La Serena",
+ "buyer_key": "Presidencia del Centro de Desarrollo Rural La Serena",
+ "province": "Badajoz",
+ "cpv": "72000000",
+ "ref": "149/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=jA%2F67sCULAkeIBJRHQiPkQ%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "00:00",
+ "questions_until": "2026-11-27",
+ "questions_cite": "PCAP p.19",
+ "opening_days": 5,
+ "opening_cite": "PCAP p.28 (días hábiles)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Hosting, mantenimiento y actualización de la web y la app",
+   "budget": 6000,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.10–11",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Un único lote, no divisible.",
+ "lots_rule_cite": "PCAP p.10",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor año de los 3 últimos de al menos 6.000 €",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos (sin IVA)?",
+   "unit": "€",
+   "cite": "PCAP p.14",
+   "proof": "Cuentas anuales o certificado del asegurador",
+   "note": "Alternativa: seguro de responsabilidad civil de 6.000 € con compromiso de renovación (PCAP p.14)."
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.5,
+   "label": "Certificados de buena ejecución",
+   "rule": "Servicios similares en 3 años con certificados por al menos la mitad del valor estimado (3.000 €)",
+   "question": "¿Cuánto has facturado en servicios de hosting, mantenimiento o desarrollo web o de apps en los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.15",
+   "proof": "Certificados de buena ejecución y relación de servicios con importe, fecha y destinatario"
+  },
+  {
+   "id": "company_exp",
+   "kind": "yesno",
+   "label": "Experiencia de la empresa",
+   "rule": "Al menos un trabajo relacionado con el objeto en los últimos 3 años",
+   "question": "¿Has realizado al menos un trabajo de hosting, mantenimiento o desarrollo web o de apps en los últimos 3 años?",
+   "cite": "PCAP p.16",
+   "proof": "Relación de servicios y certificados"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo (6 perfiles)",
+   "rule": "Jefe de proyecto, arquitecto backend, desarrollador backend, desarrollador iOS, desarrollador Android y consultor de sistemas, cada uno con más de 3 años de experiencia, con CV firmado",
+   "question": "¿Tienes o puedes comprometer a estos 6 perfiles, cada uno con más de 3 años de experiencia?",
+   "cite": "PCAP p.16–17 · PPT p.10–11",
+   "proof": "CV firmados y títulos"
+  },
+  {
+   "id": "infra",
+   "kind": "yesno",
+   "label": "Infraestructura de alojamiento",
+   "rule": "Hosting dentro de la UE, soporte 24x7, SIEM, WAF, copias diarias y 20 IP dedicadas",
+   "question": "¿Tu hosting está dentro de la Unión Europea, con soporte 24x7, SIEM, WAF y copias diarias?",
+   "cite": "PCAP p.8 · PCAP p.16 · PPT p.7–9",
+   "proof": "Contrato con el proveedor de hosting y ubicación de los centros de datos"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 60,
+   "formula": "linear_min",
+   "how": "0 puntos si ofreces el presupuesto (6.000 € sin IVA) y 60 si ofreces la oferta más baja; reparto lineal entre ambas",
+   "note": "Fórmula del pliego: MPC = Pmax × (PBL − Oi) / (PBL − Mo)",
+   "cite": "PCAP p.20–21"
+  },
+  {
+   "id": "exp_profiles",
+   "kind": "choice",
+   "name": "Experiencia de los perfiles",
+   "pts": 5,
+   "question": "¿Cuántos años de experiencia acreditada tienen tus perfiles del proyecto?",
+   "options": [
+    {
+     "label": "Menos de 3 años (no puntúa)",
+     "pts": 0
+    },
+    {
+     "label": "De 3 a 4 años",
+     "pts": 2
+    },
+    {
+     "label": "De 5 a 9 años",
+     "pts": 3
+    },
+    {
+     "label": "10 años o más",
+     "pts": 5
+    }
+   ],
+   "note": "El pliego no aclara de qué perfil se miden los años; confirmar.",
+   "cite": "PCAP p.21"
+  },
+  {
+   "id": "infra_pts",
+   "kind": "choice",
+   "name": "Infraestructura de alojamiento",
+   "pts": 10,
+   "question": "¿Tienes infraestructura propia y SIEM?",
+   "options": [
+    {
+     "label": "Ni infraestructura propia ni SIEM",
+     "pts": 0
+    },
+    {
+     "label": "Una de las dos",
+     "pts": 5
+    },
+    {
+     "label": "Infraestructura propia y SIEM",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.21"
+  },
+  {
+   "id": "presence",
+   "kind": "choice",
+   "name": "Asistencia técnica cercana",
+   "pts": 15,
+   "question": "¿A qué distancia de la sede del CEDER está tu equipo técnico de asistencia?",
+   "options": [
+    {
+     "label": "150 km o menos",
+     "pts": 15
+    },
+    {
+     "label": "Entre 151 y 300 km",
+     "pts": 10
+    },
+    {
+     "label": "Más de 300 km",
+     "pts": 5
+    }
+   ],
+   "note": "El pliego pone 20 puntos en el primer tramo, pero el encabezado dice «hasta 15». Aquí usamos 15 para que la suma sea 100. Confirmar con el órgano.",
+   "cite": "PCAP p.21–22"
+  },
+  {
+   "id": "improvements",
+   "kind": "choice",
+   "name": "Mejoras funcionales",
+   "pts": 10,
+   "question": "¿Cuántas mejoras funcionales sobre las actuales propones?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "1 mejora",
+     "pts": 1
+    },
+    {
+     "label": "2 mejoras",
+     "pts": 2
+    },
+    {
+     "label": "3 mejoras",
+     "pts": 3
+    },
+    {
+     "label": "4 mejoras",
+     "pts": 4
+    },
+    {
+     "label": "5 mejoras",
+     "pts": 5
+    },
+    {
+     "label": "6 mejoras",
+     "pts": 6
+    },
+    {
+     "label": "7 mejoras",
+     "pts": 7
+    },
+    {
+     "label": "8 mejoras",
+     "pts": 8
+    },
+    {
+     "label": "9 mejoras",
+     "pts": 9
+    },
+    {
+     "label": "10 mejoras o más",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.22"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.26",
+  "note": "El pliego no fija el porcentaje de anormalidad: remite al artículo 85 del Reglamento de 2001 y a un informe técnico. Pendiente de confirmar con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de trabajo; no se calcula el esfuerzo."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.28",
+  "note": "Sin garantía provisional. No se prevé garantía complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "invoices",
+   "label": "Factura por cada socio (30) y pago en 3 anualidades; el pago exige el informe técnico anual",
+   "cite": "PCAP p.31",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora (0,60 € por cada 1.000 € y día) y del 5 % por incumplimientos muy graves",
+   "cite": "PCAP p.36",
+   "weight": 2
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía de 6 meses (PCAP) frente a 12 meses para desarrollos (PPT); garantía definitiva ligada al informe del tercer año",
+   "cite": "PCAP p.33 · PPT p.13 · PCAP p.31",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no menciona la integración de solvencia.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.13 · PCAP p.15–16 · PCAP p.44"
+ },
+ "specific_checks": [
+  {
+   "text": "Solo se admite una proposición por empresa. Si vas en UTE, no puedes presentarte sola ni en otra UTE",
+   "cite": "PCAP p.18"
+  },
+  {
+   "text": "Jefe de proyecto, arquitecto backend y desarrolladores iOS y Android deben estar disponibles en 36 horas para reuniones presenciales en el CEDER",
+   "cite": "PCAP p.18 · PPT p.11"
+  },
+  {
+   "text": "Coordinación, desarrollo y mantenimiento o monitorización de sistemas no pueden subcontratarse",
+   "cite": "PCAP p.16"
+  },
+  {
+   "text": "El hosting debe estar dentro de la Unión Europea; es requisito indispensable",
+   "cite": "PCAP p.8"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -6,
+   "task": "Prepara la documentación evaluable automáticamente: mejoras funcionales, asistencia técnica, SIEM e infraestructura propia",
+   "cite": "PCAP p.20–22",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -5,
+   "task": "Reúne los CV firmados de los 6 perfiles y sus títulos",
+   "cite": "PCAP p.15 · PCAP p.17",
+   "help": "Lista de perfiles y requisitos"
+  },
+  {
+   "when": -4,
+   "task": "Prepara la relación de servicios de 3 años y los certificados de buena ejecución (mínimo 3.000 €)",
+   "cite": "PCAP p.15–16",
+   "help": "Plantilla de relación de servicios (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Firma la declaración responsable (Anexo I) y la proposición económica (Anexo III) y súbelas en un único archivo",
+   "cite": "PCAP p.19–20 · PCAP p.43",
+   "help": "Borrador de la oferta económica (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El valor estimado del pliego es 6.000 € sin IVA, pero el anuncio lo recoge como 7.260 € (total con IVA)",
+   "cite": "PCAP p.11–12 · anuncio"
+  },
+  {
+   "text": "El valor estimado habla de «creación» de la plataforma, pero el contrato es hosting y mantenimiento",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "La financiación se atribuye al Plan de Recuperación en unas partes y a fondos propios de cada GAL en otras",
+   "cite": "PCAP p.1–3 · PCAP p.12 · PCAP p.44"
+  },
+  {
+   "text": "La garantía de los trabajos es de 6 meses en el PCAP y de 12 meses en el PPT",
+   "cite": "PCAP p.33 · PPT p.13"
+  },
+  {
+   "text": "El radio de asistencia da 20 puntos en el primer tramo y el encabezado dice «hasta 15»",
+   "cite": "PCAP p.21"
+  },
+  {
+   "text": "El cómputo del inicio y la vigencia difiere entre PCAP (adjudicación o firma) y PPT (notificación de resolución)",
+   "cite": "PCAP p.12–13 · PPT p.12"
+  },
+  {
+   "text": "No está claro si son 30 facturas o 90 (una por socio y por año)",
+   "cite": "PCAP p.30–31"
+  },
+  {
+   "text": "El Anexo I es un modelo para obras e instalaciones y no tiene campo para el plazo de respuesta que cita el PPT",
+   "cite": "PCAP p.40 · PPT p.5"
+  },
+  {
+   "text": "El PPT menciona «instrucciones de la Consejería», pero el contratante es el Consorcio",
+   "cite": "PPT p.9"
+  },
+  {
+   "text": "Los perfiles piden «más de 3 años» en unos casos y «mínimo de 3 años» en otro",
+   "cite": "PCAP p.16–17 · PPT p.10–11"
+  },
+  {
+   "text": "El plazo de presentación no indica hora en el pliego; el anuncio indica las 00:00",
+   "cite": "PCAP p.19 · anuncio"
+  },
+  {
+   "text": "El umbral de baja anormal no está fijado en el pliego; remite al artículo 85 del Reglamento de 2001",
+   "cite": "PCAP p.26"
+  }
+ ]
+}

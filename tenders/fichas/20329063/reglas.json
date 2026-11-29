@@ -1,0 +1,293 @@
+{
+ "schema": 1,
+ "id": "20329063",
+ "reviewed": "2026-11-29",
+ "title": "Desarrollo y mantenimiento de sistemas de la Tesorería de la Seguridad Social (2 lotes)",
+ "buyer": "Gerencia de Informática de la Seguridad Social",
+ "buyer_key": "Gerencia de Informática de la Seguridad Social",
+ "province": "Madrid",
+ "cpv": "72000000",
+ "ref": "2026/7029",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=1pE5JVVU6lbIGlsa0Wad%2Bw%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "23:59",
+ "questions_until": "2026-11-27",
+ "questions_cite": "PCAP p.9–10",
+ "opening_days": null,
+ "opening_cite": "PCAP p.21–22",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 40,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Cotización y recaudación de la TGSS",
+   "budget": 25755378.14,
+   "months": 24
+  },
+  {
+   "n": 2,
+   "label": "Afiliación y servicios transversales",
+   "budget": 28576092.26,
+   "months": 24
+  }
+ ],
+ "lots_cite": "ANX p.8–14",
+ "max_lots_award": 2,
+ "max_lots_per_team": null,
+ "lots_rule": "No hay límite de lotes por licitador ni por adjudicación. Una sola oferta por lote.",
+ "lots_rule_cite": "PCAP p.16 · ANX p.8",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 27165735.2,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor año de los tres últimos de al menos el valor anual medio del contrato (cálculo: presupuesto sin IVA entre dos años)",
+   "question": "¿Cuál fue tu volumen anual de negocios en tu mejor año de los tres últimos (en euros)?",
+   "unit": "€",
+   "cite": "ANX p.17–18",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 19016014.64,
+   "label": "Solvencia técnica",
+   "rule": "Servicios de igual naturaleza (CPV 720, 722 o 726) en el año de mayor ejecución de los tres últimos, por al menos el 70 % de la anualidad media (cálculo: 70 % de 27.165.735,20 €)",
+   "question": "¿Cuánto has facturado en servicios de desarrollo y mantenimiento TI (CPV 720, 722 o 726) en tu mejor año de los tres últimos (en euros)?",
+   "unit": "€",
+   "cite": "ANX p.18–19",
+   "proof": "Relación de servicios, importes, fechas y certificados de buena ejecución"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Perfiles del equipo",
+   "rule": "Cada perfil del equipo cumple los años de experiencia del Anexo T2 (por ejemplo, Jefe de proyecto: 8 años en TIC y 5 dirigiendo proyectos)",
+   "question": "¿Tienes personal que cumpla los años de experiencia del Anexo T2 para los perfiles que ofreces?",
+   "cite": "PPT p.26–81 · ANX p.75",
+   "proof": "CV firmados con experiencia por cliente y periodo"
+  },
+  {
+   "id": "iso",
+   "kind": "yesno",
+   "label": "Certificación de seguridad",
+   "rule": "Obligación del encargado de datos: certificación ISO 27001 y 27002 o equivalente del servicio (hay que demostrarlo; no es requisito de solvencia)",
+   "question": "¿Tienes certificación ISO 27001 y 27002 (o equivalente) para el servicio que ofreces?",
+   "cite": "PCAP p.36",
+   "proof": "Certificado vigente"
+  }
+ ],
+ "classification": {
+  "group": "V",
+  "subgroup": 5,
+  "category": 5,
+  "cite": "ANX p.20",
+  "note": "Alternativa a la solvencia por medios, mismo grupo y subgrupo en ambos lotes"
+ },
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Descuento único sobre precios unitarios",
+   "pts": 40,
+   "formula": "log_discount",
+   "how": "Máximo 40 puntos para el mayor descuento y 0 sin descuento. Curva logarítmica: 10 % = 26,2 puntos; 20 % = 34,75; 30 % = 40 (tabla del pliego). Se puntúa con el precio del Analista.",
+   "cite": "ANX p.24–29",
+   "note": "Fórmula logarítmica no soportada por el motor lineal; la fórmula exacta no es legible en el PDF. Usar la tabla de ejemplo del pliego hasta confirmarlo."
+  },
+  {
+   "id": "team_exp",
+   "kind": "choice",
+   "name": "Titulación o experiencia del equipo",
+   "pts": 15,
+   "question": "¿Qué nivel medio de titulación o experiencia tiene tu equipo según la tabla del pliego?",
+   "options": [
+    {
+     "label": "Ninguna titulación ni experiencia por encima de la exigida",
+     "pts": 0
+    },
+    {
+     "label": "Nivel medio (5 puntos por persona de media, sobre 10)",
+     "pts": 7.5
+    },
+    {
+     "label": "Nivel máximo (10 puntos por persona, hasta el 10 % del equipo)",
+     "pts": 15
+    }
+   ],
+   "how": "Tabla de 8 niveles con máximo 10 puntos por persona; se suman, se dividen entre el número de personas del equipo y se normalizan a 15 puntos. Solo se puntúa un ítem por persona.",
+   "cite": "ANX p.29–31",
+   "note": "Opciones aproximadas del criterio 1.2. La puntuación exacta depende de la fórmula del pliego."
+  },
+  {
+   "id": "stability",
+   "kind": "choice",
+   "name": "Estabilidad en el empleo",
+   "pts": 5,
+   "question": "¿Te comprometes a mantener las condiciones de al menos el 80 % del personal durante todo el contrato?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 5
+    }
+   ],
+   "how": "5 puntos si el compromiso es expreso; 0 si no. Penalidad anual si se incumple.",
+   "cite": "ANX p.31–32"
+  },
+  {
+   "id": "j_lb",
+   "kind": "judgement",
+   "name": "Calidad del servicio de Línea Base",
+   "pts": 10,
+   "how": "Plan de medición y mejora de la productividad (5) y modelo de seguimiento (5). Máximo 10 páginas. Escala 0, 1, 3 o 5 por apartado.",
+   "cite": "ANX p.33–34"
+  },
+  {
+   "id": "j_dbd",
+   "kind": "judgement",
+   "name": "Calidad del servicio de Desarrollo Bajo Demanda",
+   "pts": 15,
+   "how": "Cinco apartados de 5 puntos (productividad, seguimiento, salud del código, seguimiento de calidad y automatización de pruebas), normalizados a 15. Máximo 20 páginas.",
+   "cite": "ANX p.34–35"
+  },
+  {
+   "id": "j_training",
+   "kind": "judgement",
+   "name": "Plan de mejora de la formación continua",
+   "pts": 5,
+   "how": "Plan con al menos 20 horas anuales adicionales de formación. Máximo 5 páginas.",
+   "cite": "ANX p.35–36"
+  },
+  {
+   "id": "j_dt",
+   "kind": "judgement",
+   "name": "Plan de transformación digital",
+   "pts": 10,
+   "how": "5 puntos organizativos y 5 técnicos (salida de legacy, dominios funcionales, automatización, herramientas de desarrollo, calidad del código). Máximo 15 páginas.",
+   "cite": "ANX p.37–39"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "ANX p.39–40",
+  "note": "Umbral de descuento por encima de la media (más de 20 puntos); con un solo licitador, más de 25 %. El umbral baja 0,05 puntos por cada punto obtenido en los criterios 1.2, 1.3 y 2.1 a 2.4 (hasta 3 puntos con el máximo de 60). Confirmar la interpretación con el órgano."
+ },
+ "effort": {
+  "kind": "none",
+  "note": "Contrato de servicios por horas; el esfuerzo lo fija la GISS en cada petición."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "ANX p.40 · PCAP p.25–26",
+  "note": "Sobre el presupuesto sin IVA de LB, DBD y GP. Complementaria hasta el 10 % en total."
+ },
+ "risk_flags": [
+  {
+   "id": "invoicing_dbd",
+   "label": "Solo se cobra el 80 % de los sprints en el mes; el 20 % depende de la regularización trimestral",
+   "cite": "ANX p.47–51",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por equipo no incorporado, rotación, preaviso de sustituciones y formación; algunas fórmulas no son legibles",
+   "cite": "ANX p.97–104",
+   "weight": 2
+  },
+  {
+   "id": "knowledge",
+   "label": "Equipo de adquisición de conocimiento de 15 meses con penalidad de 25 horas de Consultor por recurso que se vaya",
+   "cite": "ANX p.72 · ANX p.101",
+   "weight": 2
+  },
+  {
+   "id": "staff_risk",
+   "label": "Riesgo de cesión ilegal y de responsabilidad por salarios impagados (la GISS puede retener pagos)",
+   "cite": "PCAP p.31–35",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a la solvencia de otra empresa (art. 75 LCSP), con responsabilidad solidaria en lo económico.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.13–14 · PCAP p.18–19 · ANX p.115"
+ },
+ "specific_checks": [
+  {
+   "text": "Confirma que tu empresa no participó en la elaboración de las especificaciones (el pliego dice que nadie lo hizo)",
+   "cite": "ANX p.19"
+  },
+  {
+   "text": "Los perfiles del equipo deben cumplir los años de experiencia del Anexo T2 desde el primer día; si no, hay que sustituirlos",
+   "cite": "ANX p.75–77 · PPT p.26–81"
+  },
+  {
+   "text": "Antes de firmar hay que declarar dónde están los servidores y desde dónde se presta el servicio; los sistemas deben estar en el EEE",
+   "cite": "PCAP p.37–39"
+  },
+  {
+   "text": "Demostrar certificación ISO 27001 y 27002, o equivalentes",
+   "cite": "PCAP p.36"
+  },
+  {
+   "text": "Si subcontratas, debes comunicarlo antes de iniciar la ejecución; el subcontratista no puede estar incurso en prohibiciones",
+   "cite": "PCAP p.43–44"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Prepara el sobre 1: DEUC (xml de la Plataforma) y declaración responsable",
+   "cite": "PCAP p.16–19",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Prepara el sobre 2 de cada lote: memoria técnica (máximo 50 páginas) con índice y planes de Línea Base, DBD, formación y transformación digital",
+   "cite": "PCAP p.20 · ANX p.32–39",
+   "help": "Plantilla de memoria (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Prepara el sobre 3 de cada lote: descuento único (Documento 3) y compromisos de titulación y estabilidad (Documento 4)",
+   "cite": "PCAP p.20–21 · PCAP p.51–56",
+   "help": "Simulador de descuento (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El anexo dice que no se usan servicios en nube, pero el lote 2 y los perfiles hablan de arquitectura Cloud",
+   "cite": "ANX p.5 · ANX p.7 · PPT p.56"
+  },
+  {
+   "text": "El equipo máximo es 1,3 veces el medio en un apartado y admite una ampliación del 50 % en otro",
+   "cite": "ANX p.79 · ANX p.114"
+  },
+  {
+   "text": "Penalidades y fórmula del criterio de precio no legibles en el PDF",
+   "cite": "ANX p.25–26 · ANX p.97–109"
+  },
+  {
+   "text": "El valor anual medio (umbral de solvencia) no está calculado en el pliego; la cifra de 27,2 M€ es nuestra",
+   "cite": "ANX p.17–18"
+  },
+  {
+   "text": "Penalidad de subcontratación: 5 % en el apartado 21, frente a 0,1 % y 1 % en el apartado 7.3",
+   "cite": "ANX p.108 · ANX p.20–22"
+  }
+ ]
+}

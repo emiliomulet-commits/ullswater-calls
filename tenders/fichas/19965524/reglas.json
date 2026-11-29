@@ -1,0 +1,286 @@
+{
+ "schema": 1,
+ "id": "19965524",
+ "reviewed": "2026-11-29",
+ "title": "Demolición de una vivienda y acondicionamiento de parcela en Molina de Segura",
+ "buyer": "Mancomunidad de los Canales del Taibilla",
+ "buyer_key": "Comité Ejecutivo de la Mancomunidad de los Canales del Taibilla",
+ "province": "Murcia",
+ "cpv": "45110000",
+ "ref": "O-12/24-08",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=tQFGILHe0x6AAM7L03kM8A%3D%3D",
+ "deadline": "2027-01-12",
+ "deadline_time": "13:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.45",
+ "opening_days": null,
+ "opening_cite": "PCAP p.15",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Demolición, caseta nueva y acondicionamiento de la parcela (lote único)",
+   "budget": 141788.69,
+   "months": 6
+  }
+ ],
+ "lots_cite": "PCAP p.6",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay división en lotes; un mismo licitador solo puede ganar este lote.",
+ "lots_rule_cite": "PCAP p.4",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor año de los 3 últimos de al menos 1,5 veces el presupuesto sin IVA (212.683,04 €)",
+   "question": "¿Cuál fue tu volumen anual de negocios en tu mejor año entre los 3 últimos?",
+   "unit": "€",
+   "cite": "PCAP p.13",
+   "proof": "Cuentas anuales y declaración del volumen de negocios (PCAP p.14)"
+  },
+  {
+   "id": "works_count",
+   "kind": "number_min",
+   "min": 2,
+   "label": "Solvencia técnica: número de obras",
+   "rule": "Al menos 2 obras similares ejecutadas en los últimos 5 años",
+   "question": "¿Cuántas obras de tipo similar (grupo C o I) has ejecutado en los últimos 5 años?",
+   "unit": "obras",
+   "cite": "PCAP p.14",
+   "proof": "Certificados de buena ejecución con importe, fechas y lugar"
+  },
+  {
+   "id": "works_amount",
+   "kind": "yesno",
+   "label": "Solvencia técnica: importe de cada obra",
+   "rule": "Cada una de las dos obras de al menos 99.252,08 €",
+   "question": "¿Las dos obras tienen un importe de al menos 99.252,08 € cada una?",
+   "cite": "PCAP p.14",
+   "proof": "Certificados de buena ejecución"
+  },
+  {
+   "id": "engineer",
+   "kind": "yesno",
+   "label": "Perfil técnico",
+   "rule": "Ingeniero de caminos, canales y puertos (o titulación que habilite), con 3 años de experiencia en obra civil",
+   "question": "¿Tienes un ingeniero de caminos, canales y puertos (o titulación que habilite) con al menos 3 años de experiencia en obra civil?",
+   "cite": "PCAP p.12",
+   "proof": "Titulación, vida laboral y currículum"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Seguro de responsabilidad civil profesional que cubra al menos 155.967,56 € durante la ejecución",
+   "question": "¿Tienes un seguro de responsabilidad civil profesional de al menos 155.967,56 €?",
+   "cite": "PCAP p.31",
+   "proof": "Póliza y recibo"
+  },
+  {
+   "id": "environment",
+   "kind": "yesno",
+   "label": "Gestión ambiental (opcional)",
+   "rule": "Declarar medidas de gestión ambiental basadas en ISO 14001 o equivalente",
+   "question": "¿Tienes sistema de gestión ambiental ISO 14001 o equivalente que puedas declarar?",
+   "cite": "PCAP p.16",
+   "proof": "Certificado emitido por entidad acreditada"
+  }
+ ],
+ "classification": {
+  "note": "Puedes sustituir la solvencia por clasificación igual o superior a estas. No es obligatoria.",
+  "cite": "PCAP p.16",
+  "groups": [
+   {
+    "g": "C",
+    "sg": "1",
+    "cat": "1"
+   },
+   {
+    "g": "I",
+    "sg": "7",
+    "cat": "1"
+   }
+  ]
+ },
+ "roles": [
+  {
+   "id": "ing",
+   "label": "Ingeniero de caminos, canales y puertos (o titulación que habilite)",
+   "short": "ingeniero de obra civil"
+  }
+ ],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 70,
+   "formula": "mean_k",
+   "k_pct": 5,
+   "pref": 75,
+   "pmax": 70,
+   "how": "La oferta con la mayor baja obtiene 70 puntos. La baja de referencia (media de bajas menos 5 unidades) vale 52,5 puntos. Por debajo se puntúa proporcional; por encima sube linealmente hasta 70.",
+   "note": "Aplicamos el procedimiento B del pliego (Pref = 75), porque el cuadro no marca A o B con claridad.",
+   "cite": "PCAP p.20–22"
+  },
+  {
+   "id": "warranty_extension",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 20,
+   "question": "¿Cuántos meses de garantía adicional ofreces para la obra?",
+   "options": [
+    {
+     "label": "Sin ampliación",
+     "pts": 0
+    },
+    {
+     "label": "6 meses",
+     "pts": 10
+    },
+    {
+     "label": "12 meses",
+     "pts": 20
+    }
+   ],
+   "note": "Entre 0 y 6 meses, proporcional (0 a 10); entre 6 y 12 meses, proporcional (11 a 20).",
+   "cite": "PCAP p.22"
+  },
+  {
+   "id": "materials",
+   "kind": "choice",
+   "name": "Materiales sostenibles de la caseta nueva",
+   "pts": 10,
+   "question": "¿Qué durabilidad garantizan los materiales de la caseta y sus instalaciones?",
+   "options": [
+    {
+     "label": "No supera 24 meses",
+     "pts": 0
+    },
+    {
+     "label": "Hasta 30 meses",
+     "pts": 5
+    },
+    {
+     "label": "Hasta 36 meses",
+     "pts": 10
+    }
+   ],
+   "note": "Entre 24 y 30 meses, proporcional (0 a 5); entre 30 y 36 meses, proporcional (6 a 10).",
+   "cite": "PCAP p.23"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 5,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.24",
+  "note": "Con una oferta: más de 25 puntos porcentuales por debajo del presupuesto. Con dos: más de 20 puntos por debajo de la otra. Con tres o más: más de 5 puntos por debajo de la media (con la regla de exclusión de la oferta más alta del pliego)."
+ },
+ "effort": {
+  "kind": "presence",
+  "weeks_per_building": 26,
+  "default_hours_week": null,
+  "note": "El pliego no fija horas de presencia. La obra dura 6 meses; hay que confirmar la dedicación con el director facultativo."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.9"
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 10 % del precio por incumplimiento, con tope del 50 % en total",
+   "cite": "PCAP p.33–34",
+   "weight": 2
+  },
+  {
+   "id": "no_daily_amount",
+   "label": "El importe diario de las penalidades por demora está en blanco en el pliego",
+   "cite": "PCAP p.34",
+   "weight": 2
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía de 24 meses desde la recepción, con posible ampliación",
+   "cite": "PCAP p.36 · p.22",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite integrar la solvencia de otras entidades sin responsabilidad conjunta marcada",
+  "ute": true,
+  "subcontracting": "Se admite. No se admite subcontratar los supuestos del art. 215.2 d) y e)",
+  "cite": "PCAP p.11 · p.13 · p.32"
+ },
+ "specific_checks": [
+  {
+   "text": "El plazo de ejecución es de 6 meses; ofertar un plazo distinto puede causar exclusión",
+   "cite": "PCAP p.27"
+  },
+  {
+   "text": "Las dos obras de referencia deben ser del mismo tipo que el grupo y subgrupo de clasificación",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "La ampliación de garantía que ofertes pasa a formar parte del contrato y no puede modificarse",
+   "cite": "PCAP p.22"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Reúne las dos obras certificadas (importe, fechas y lugar) y el currículum del ingeniero",
+   "cite": "PCAP p.12 · p.14",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -7,
+   "task": "Prepara el sobre único: Anexo I, UTE si procede, Anexo VII.1 si subcontratas y el Anexo V con precio, garantía y materiales",
+   "cite": "PCAP p.9 · p.25 · p.76",
+   "help": "Borrador de la oferta (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Revisa la presentación en la Plataforma y registra la firma electrónica con antelación",
+   "cite": "PCAP p.10",
+   "help": "Guía de la Plataforma"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "No tenemos el proyecto técnico ni la memoria justificativa a los que remite el pliego; solo la nota de publicación",
+   "cite": "PCAP p.2 · PPT p.1"
+  },
+  {
+   "text": "El cuadro marca el procedimiento abierto simplificado y el abreviado a la vez; el abreviado exime de garantía definitiva y de solvencia, pero el pliego las exige",
+   "cite": "PCAP p.2 · p.11 · p.57"
+  },
+  {
+   "text": "El pliego incluye la cláusula de sobre único (8.1) y la de dos sobres (8.2); como no hay juicio de valor, el sobre único es el correcto",
+   "cite": "PCAP p.9 · p.10 · p.25–26"
+  },
+  {
+   "text": "No queda claro si la fórmula del precio es la A o la B; el valor Pref = 75 solo tiene sentido en la B",
+   "cite": "PCAP p.20–21"
+  },
+  {
+   "text": "La casilla de fondos europeos, la de revisión de precios y la de modificaciones no están marcadas con claridad",
+   "cite": "PCAP p.3 · p.28 · p.33"
+  },
+  {
+   "text": "La cuantía de la solvencia de seguro está en blanco, aunque en ejecución se exige 155.967,56 €",
+   "cite": "PCAP p.13 · p.31"
+  }
+ ]
+}

@@ -1,0 +1,229 @@
+{
+ "schema": 1,
+ "id": "20897134",
+ "reviewed": "2026-11-29",
+ "title": "Suministro de 66 tabletas rugerizadas y reparaciones para Tragsatec",
+ "buyer": "Tragsatec (Grupo Tragsa)",
+ "buyer_key": "Tecnologías y Servicios Agrarios, S.A., S.M.E., M.P. (TRAGSATEC)",
+ "province": "Madrid",
+ "cpv": "30213200",
+ "ref": "TEC0007294",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=42NEQ6tycbnIGlsa0Wad%2Bw%3D%3D",
+ "deadline": "2026-12-14",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.55",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.18",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suministro de tabletas, accesorios, repuestos y reparaciones (lote único)",
+   "budget": 259605,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.38",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: solo se puede presentar una oferta por el contrato completo.",
+ "lots_rule_cite": "PCAP p.38 · PCAP p.40",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 389000,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 389.000 € sin IVA en el mejor año de 2023, 2024 o 2025",
+   "question": "¿Cuál fue tu volumen de negocios sin IVA en tu mejor año entre 2023 y 2025?",
+   "unit": "€",
+   "cite": "PCAP p.43",
+   "proof": "Declaración responsable y cuentas anuales depositadas en el Registro Mercantil (PCAP p.58)"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 181100,
+   "label": "Solvencia técnica",
+   "rule": "Suministros iguales o similares (mismo CPV 30213200) por al menos 181.100 € sin IVA en el mejor año de 2023 a 2025",
+   "question": "¿Cuánto has suministrado de equipos iguales o similares en tu mejor año entre 2023 y 2025, sin IVA?",
+   "unit": "€",
+   "cite": "PCAP p.43",
+   "proof": "Relación de suministros con destinatario, descripción, importe y fechas; certificados de buena ejecución (PCAP p.59)"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Esquema Nacional de Seguridad",
+   "rule": "Sistemas de información que dan el servicio de reparación, en categoría básica del ENS",
+   "question": "¿Tus sistemas de información cumplen el Esquema Nacional de Seguridad en categoría básica?",
+   "cite": "PCAP p.43 · PCAP p.70",
+   "proof": "Declaración responsable (Anexo VIII)"
+  },
+  {
+   "id": "specs",
+   "kind": "yesno",
+   "label": "Especificaciones técnicas mínimas",
+   "rule": "Todas las tabletas, accesorios y repuestos cumplen cada mínimo del PPT, con marca y modelo indicados",
+   "question": "¿Puedes garantizar que cada equipo y accesorio de tu oferta cumple todas las especificaciones mínimas del pliego técnico, con marca y modelo?",
+   "cite": "PPT p.1–4",
+   "proof": "Ficha técnica de todos los productos ofertados (si eres la mejor oferta)"
+  },
+  {
+   "id": "datasheets",
+   "kind": "yesno",
+   "label": "Fichas técnicas",
+   "rule": "Solo si eres la mejor oferta: presentar fichas técnicas de todos los productos",
+   "question": "¿Puedes presentar las fichas técnicas de todos los productos ofertados si resultas la mejor oferta?",
+   "cite": "PCAP p.43",
+   "proof": "Fichas técnicas del fabricante"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Precio de la oferta",
+   "pts": 100,
+   "formula": "linear_min",
+   "how": "100 puntos a la mejor oferta; la fórmula es lineal hasta la mejor oferta: Px = 100 × (Pr − Ox) / (Pr − Omo), con Pr = 259.605 €",
+   "cite": "PCAP p.45"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.46",
+  "note": "El pliego dice «un 20 % por debajo de la media» (no puntos). Con 2 ofertas, la regla es más de un 30 % por debajo de la otra; con una sola, más de un 25 % por debajo del presupuesto base. Conviene confirmar con Tragsatec."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 40,
+  "note": "Estimación de consultor para preparar la oferta, el sobre A y la ficha técnica; no sale del pliego"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.44",
+  "note": "La garantía definitiva pasa del 5 % al 10 % si la oferta es anormalmente baja (total 10 %, no 5 % más)."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades: 50 € por día de retraso en el suministro, 0,5 % por día en entregas parciales, resolución si superan el 5 % o el 10 %",
+   "cite": "PCAP p.56 · PCAP p.31",
+   "weight": 2
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía de fabricante de 3 años, con gastos de desplazamiento a cargo del proveedor y responsabilidad hasta el final de la vigencia",
+   "cite": "PCAP p.48 · PPT p.3",
+   "weight": 2
+  },
+  {
+   "id": "repair_payment",
+   "label": "Las reparaciones solo se cobran tras la devolución y verificación del equipo",
+   "cite": "PPT p.5",
+   "weight": 1
+  },
+  {
+   "id": "security",
+   "label": "Obligaciones de seguridad (ENS, notificación de incidentes en 24 o 72 horas, auditorías)",
+   "cite": "PCAP p.52–54",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a la solvencia de otra entidad con compromiso escrito y documentación que la acredite",
+  "ute": true,
+  "subcontracting": null,
+  "cite": "PCAP p.7–8 · PCAP p.59"
+ },
+ "specific_checks": [
+  {
+   "text": "Oferta de todos los precios unitarios del Anexo II; las ofertas parciales se excluyen, y ningún precio unitario puede superar el máximo de licitación",
+   "cite": "PCAP p.39–40 · PCAP p.61"
+  },
+  {
+   "text": "Todas las unidades de un mismo artículo deben ser de la misma marca y modelo; hay que indicar marca y modelo en la oferta",
+   "cite": "PPT p.1"
+  },
+  {
+   "text": "No se admiten variantes ni ofertas de cero euros",
+   "cite": "PCAP p.45 · PPT p.5"
+  },
+  {
+   "text": "Seguro de responsabilidad civil (300.000 € de productos y 150.000 € patronal) durante toda la vigencia del contrato",
+   "cite": "PCAP p.50"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Pide al fabricante o distribuidor la ficha técnica y el precio de cada una de las 11 líneas",
+   "cite": "PCAP p.39 · PPT p.1",
+   "help": "Lista de especificaciones del PPT (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Reúne el sobre A: DEUC, relación de suministros similares (2023–2025), declaración ENS y, si procede, compromiso de UTE",
+   "cite": "PCAP p.42–44 · PCAP p.70",
+   "help": "Checklist del sobre A (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo II del sobre B con los precios unitarios de las 11 líneas, sin superar el máximo de cada una, y firma electrónicamente",
+   "cite": "PCAP p.60–61",
+   "help": "Rebaja recomendada por línea (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Comprueba que el sobre B va cifrado y firmado por el representante legal, y que el total sin IVA está indicado",
+   "cite": "PCAP p.61",
+   "help": "Revisión final (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El presupuesto se presenta como «incluidos los impuestos» en el apartado 3, pero el Anexo I fija 259.605 € sin IVA como base",
+   "cite": "PCAP p.6 · PCAP p.39"
+  },
+  {
+   "text": "El 20 % de modificaciones previstas no cuadra con el importe de 4.560 € fijado (el 20 % de 259.605 € serían 51.921 €)",
+   "cite": "PCAP p.40–41"
+  },
+  {
+   "text": "El apartado 5.6 describe tres sobres (A, B y C), pero el Anexo I solo usa A y B porque no hay juicio de valor",
+   "cite": "PCAP p.14–15 · PCAP p.45"
+  },
+  {
+   "text": "El apartado 18 dice que la subcontratación solo aplica a suministros con instalación, pero el Anexo I (M.7) exige autorización previa para cualquier subcontrato",
+   "cite": "PCAP p.33 · PCAP p.53"
+  },
+  {
+   "text": "La garantía de fabricación es de 3 años, pero la responsabilidad por defectos se fija hasta el final de la vigencia del contrato (1 año)",
+   "cite": "PCAP p.48 · PCAP p.46"
+  },
+  {
+   "text": "El Anexo L dice que para reparar las tabletas existentes «se establece un plazo», pero no lo indica",
+   "cite": "PCAP p.48"
+  },
+  {
+   "text": "No hay plazo para preguntas: el pliego solo remite a la PLACSP",
+   "cite": "PCAP p.55"
+  },
+  {
+   "text": "La regla de baja anormal con 3 o más ofertas habla de «20 % a la media», que aquí se interpreta como 20 % por debajo de la media (no puntos). La regla de 2 ofertas (30 %) no está en el motor",
+   "cite": "PCAP p.46"
+  }
+ ]
+}
