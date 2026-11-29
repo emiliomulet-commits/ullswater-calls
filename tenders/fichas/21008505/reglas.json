@@ -1,0 +1,296 @@
+{
+ "schema": 1,
+ "id": "21008505",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento de aplicaciones operativas críticas del Ejército del Aire en Madrid",
+ "buyer": "Ministerio de Defensa (Ejército del Aire y del Espacio)",
+ "buyer_key": "Jefatura de la Sección Económico Administrativa 15 Agrupación del Cuartel General del Ejército del Aire",
+ "province": "Madrid",
+ "cpv": "72590000",
+ "ref": "2026/EA15/00003189",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=d54ZGXcjc5b9pbnDwlaUlg%3D%3D",
+ "deadline": "2027-03-31",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "PCAP p.18",
+ "opening_days": null,
+ "opening_cite": "PCAP p.54",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Mantenimiento de aplicaciones: 1 analista y 4 programadores senior",
+   "budget": 27698.45,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.49–51",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no aplica límite por lotes.",
+ "lots_rule_cite": "PCAP p.49–50",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 200000,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 200.000 € en el mejor de los últimos 3 años",
+   "question": "¿Cuál fue tu volumen anual de negocios en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.54",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil o inscripción en ROLECE"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 140000,
+   "label": "Solvencia técnica",
+   "rule": "Servicios iguales o similares de los últimos 3 años que sumen al menos 140.000 € en el año de mayor ejecución",
+   "question": "¿Cuánto facturaste en servicios similares en el año de más ejecución de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.54",
+   "proof": "Certificados de los clientes (públicos, visados; privados, firmados) o declaración con documentos de respaldo"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "1 analista (con certificación de la lista y 2 años de experiencia en análisis y diseño) y 4 programadores senior (Oracle Java SE 11 o superior y 3 años en Java)",
+   "question": "¿Tienes un analista y cuatro programadores senior que cumplan la titulación, los certificados y la experiencia del pliego?",
+   "cite": "PCAP p.55 · PPT p.9–10",
+   "proof": "Títulos, certificados y certificados de empresa con funciones, tecnologías y fechas"
+  },
+  {
+   "id": "hsem",
+   "kind": "yesno",
+   "label": "Habilitación de Seguridad de Empresa",
+   "rule": "HSEM vigente en grado Reservado en la fecha límite de ofertas, y mantenida durante el contrato",
+   "question": "¿Tu empresa tiene una Habilitación de Seguridad de Empresa (HSEM) vigente en grado Reservado?",
+   "cite": "PCAP p.55–56 · PPT p.15",
+   "proof": "Resolución de la Autoridad Nacional de Seguridad (sobre 1)"
+  },
+  {
+   "id": "hps",
+   "kind": "number_min",
+   "min": 5,
+   "label": "Habilitación Personal de Seguridad",
+   "rule": "5 personas con HPS vigente (se admite tramitación iniciada, sin acceso hasta la concesión)",
+   "question": "¿Cuántas personas de tu equipo tienen una Habilitación Personal de Seguridad (HPS) vigente?",
+   "unit": "",
+   "cite": "PCAP p.56 · PPT p.15",
+   "proof": "Certificados de habilitación o justificante de tramitación"
+  },
+  {
+   "id": "iso9001",
+   "kind": "yesno",
+   "label": "Calidad ISO 9001",
+   "rule": "Certificado ISO 9001 de la empresa con alcance adecuado y declaraciones de calidad (ISO 14001, PECAL/AQAP)",
+   "question": "¿Tu empresa tiene certificado ISO 9001 con un alcance que incluya servicios de desarrollo y mantenimiento de software?",
+   "cite": "PPT p.6",
+   "proof": "Certificado ISO 9001 y declaraciones firmadas (sobre 1)"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "an",
+   "label": "Analista (coordinador del servicio)",
+   "short": "analista"
+  },
+  {
+   "id": "ps",
+   "label": "Programador senior (4 puestos)",
+   "short": "programador senior"
+  }
+ ],
+ "roles_question": "¿Cuántos meses de experiencia tiene cada perfil por encima del mínimo exigido?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 60,
+   "formula": "linear_min",
+   "how": "Puntos según el importe de tu oferta sin IVA, comparado con la oferta más baja y la más alta admitidas. Precios máximos por hora: analista 40,62 €; programador senior 36,01 €.",
+   "cite": "PCAP p.56–57",
+   "max_hour_analyst": 40.62,
+   "max_hour_senior": 36.01,
+   "note": "La fórmula es una imagen en el pliego y el texto no la transcribe. Usamos la lineal entre la oferta más baja y la más alta admitidas hasta confirmarla con el órgano."
+  },
+  {
+   "id": "exp_team",
+   "kind": "choice",
+   "name": "Experiencia y conocimientos del equipo",
+   "pts": 40,
+   "question": "¿Qué experiencia extra y qué cursos o másteres aportan tus 5 perfiles por encima del mínimo?",
+   "options": [
+    {
+     "label": "Sin experiencia ni cursos por encima del mínimo",
+     "pts": 0
+    },
+    {
+     "label": "Experiencia extra media (unos 5 meses por perfil) y algún curso avanzado",
+     "pts": 20
+    },
+    {
+     "label": "Experiencia extra alta (10 meses o más por perfil) y varios cursos o másteres",
+     "pts": 40
+    }
+   ],
+   "cite": "PCAP p.56–59 · PCAP p.67–71",
+   "note": "El baremo real es por meses y por cursos concretos (máximo 8, 5 o 7 puntos por tipo de experiencia y 20 por cursos en cada perfil). La calculadora lo aproxima con tres escalones hasta implementar la fórmula exacta."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.60",
+  "note": "Con 3 o más ofertas: más de 10 puntos por debajo de la media. Con 2 ofertas: más de 20 puntos por debajo de la otra. Con 1 oferta: más de 25 % por debajo del presupuesto. Una baja superior a 25 puntos es desproporcionada. Además, los puntos no económicos al 75 % (30 de 40) también activan la revisión: no está claro, confirmar con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 788,
+  "note": "Estimación nuestra: 5 personas × 7,5 h × 21 días laborables al mes (jornada del PPT p.11). No incluye la bolsa de horas."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.31 · PCAP p.60",
+  "note": "No se exige garantía provisional ni complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "clearance",
+   "label": "Habilitación de seguridad de empresa: mantenerla durante todo el contrato, si se cancela el contrato se resuelve",
+   "cite": "PCAP p.15–16",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades del 10 % por incumplimiento y resolución por incumplir el compromiso de adscripción",
+   "cite": "PCAP p.61 · PCAP p.36",
+   "weight": 2
+  },
+  {
+   "id": "staff_change",
+   "label": "Sustituciones con 15 días de aviso, y el sustituto debe puntuar igual o más",
+   "cite": "PPT p.11–12",
+   "weight": 2
+  },
+  {
+   "id": "hours_bag",
+   "label": "Bolsa de horas: las ausencias pueden no cobrarse y el REC decide si se recuperan",
+   "cite": "PPT p.12–13",
+   "weight": 2
+  },
+  {
+   "id": "no_remote",
+   "label": "Trabajo presencial en Madrid; el remoto es solo excepcional",
+   "cite": "PPT p.10",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con responsabilidad solidaria; la experiencia profesional solo puede venir de quien prestará el servicio.",
+  "ute": true,
+  "subcontracting": {
+   "max_pct": 80,
+   "cite": "PCAP p.63"
+  },
+  "cite": "PCAP p.14–15 · PCAP p.54 · PCAP p.63"
+ },
+ "specific_checks": [
+  {
+   "text": "Los 5 perfiles deben cumplir por sí solos la titulación, las certificaciones y la experiencia; no se pueden sumar méritos de distintas personas",
+   "cite": "PPT p.8"
+  },
+  {
+   "text": "Solo puntúa lo declarado en el modelo de oferta (Anexo II), con periodo, entidad y tecnologías; lo que no esté declarado no cuenta",
+   "cite": "PCAP p.57–58"
+  },
+  {
+   "text": "Un mismo mérito no puede servir para el requisito mínimo y para puntuar",
+   "cite": "PCAP p.57"
+  },
+  {
+   "text": "Los cursos deben ser de entidad independiente y tener 50 horas (avanzados) o 20 horas; no valen certificados autoemitidos ni de tu grupo",
+   "cite": "PCAP p.59 · PPT p.9"
+  },
+  {
+   "text": "Tener HSEM vigente en la fecha de cierre y HPS para el personal que acceda a zonas clasificadas",
+   "cite": "PPT p.15"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -30,
+   "task": "Comprueba o solicita la HSEM y las HPS de tu equipo",
+   "cite": "PCAP p.55–56 · PPT p.15",
+   "help": "Plazo de tramitación: el pliego no lo indica"
+  },
+  {
+   "when": -10,
+   "task": "Certificado ISO 9001 y declaraciones de calidad (sobre 1)",
+   "cite": "PPT p.6",
+   "help": "Lista de documentos del sobre 1 (próximamente)"
+  },
+  {
+   "when": -8,
+   "task": "DEUC, Anexo IV, Anexo V (adscripción de medios) y Anexo VI (discapacidad y normativa laboral) (sobre 1)",
+   "cite": "PCAP p.19–20 · PCAP p.75–79",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Oferta económica por hora (Anexo II) y declaración de méritos de cada perfil (sobre 2)",
+   "cite": "PCAP p.56–57 · PCAP p.67–71",
+   "help": "Rebaja recomendada por hora"
+  },
+  {
+   "when": -4,
+   "task": "Certificados de experiencia y de cursos de cada perfil, con fechas y entidad",
+   "cite": "PCAP p.58–59 · PPT p.9",
+   "help": "Lo que te falta según este diagnóstico"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Los pliegos no fijan la fecha de cierre; el 31/03/2027 23:59 viene de la ficha de la Plataforma y coincide con el fin de la ejecución. Confirmarlo.",
+   "cite": "PCAP p.2 · PCAP p.17–18"
+  },
+  {
+   "text": "Presupuesto con IVA: 33.515,33 € en el PCAP p.3 y 33.515,13 € en los p.51 y p.53.",
+   "cite": "PCAP p.3 · PCAP p.51"
+  },
+  {
+   "text": "El presupuesto de 27.698,45 € corresponde a la anualidad de 2027 (un mes); las prórrogas solo aparecen en el valor estimado. No está claro si la adjudicación es por el total o por mes.",
+   "cite": "PCAP p.49 · PCAP p.51"
+  },
+  {
+   "text": "La cláusula 19 describe tres sobres con juicio de valor en el sobre 2; el Anexo I fija dos sobres y ningún juicio de valor.",
+   "cite": "PCAP p.19 · PCAP p.60–61"
+  },
+  {
+   "text": "Los criterios piden la oferta económica en el Anexo III; el modelo está en el Anexo II.",
+   "cite": "PCAP p.56 · PCAP p.67"
+  },
+  {
+   "text": "El PPT admite el acceso a datos personales; el PCAP dice que no hay tratamiento de datos y prohíbe el acceso si el contrato no lo implica.",
+   "cite": "PPT p.7 · PCAP p.42 · PCAP p.64"
+  },
+  {
+   "text": "La fórmula de precio y la de experiencia son imágenes en el pliego: no hay texto que las confirme.",
+   "cite": "PCAP p.56–57"
+  },
+  {
+   "text": "La regla de baja anormal por puntos no económicos (75 %) no está clara.",
+   "cite": "PCAP p.60"
+  }
+ ]
+}

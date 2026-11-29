@@ -1,0 +1,307 @@
+{
+ "schema": 1,
+ "id": "13797280",
+ "reviewed": "2026-11-29",
+ "title": "Sistema de compra de servicios TI y TO de Navantia durante 4 años",
+ "buyer": "Navantia, S.A., S.M.E.",
+ "buyer_key": "Comité de Dirección Corporativo de Navantia S.A., S.M.E.",
+ "province": "Madrid",
+ "cpv": "73000000",
+ "ref": "MAD-2023-10-31",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=OrXvTtvLlw6LAncw3qdZkA%3D%3D",
+ "deadline": "2027-11-27",
+ "deadline_time": "09:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.21",
+ "opening_days": null,
+ "opening_cite": "PCAP p.27",
+ "platform": "Ariba (Navantia) y Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Consultoría, desarrollo y mantenimiento TI/TO (3 categorías, sin lotes de compra)",
+   "budget": 4000000,
+   "months": 48
+  }
+ ],
+ "lots_cite": "PCAP p.2 · PCAP p.8",
+ "max_lots_award": 3,
+ "max_lots_per_team": null,
+ "lots_rule": "Sin límite de categorías (PCAP p.7). Solo puedes ofertar a los lotes en los que estés homologado en todas sus categorías (PCAP p.2).",
+ "lots_rule_cite": "PCAP p.2 · PCAP p.7",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 300000,
+   "label": "Solvencia económica",
+   "rule": "Cifra de negocio de al menos 300.000 € al año en el mejor de los 3 últimos ejercicios",
+   "question": "¿Cuál fue tu cifra de negocio en tu mejor año de los últimos 3 ejercicios?",
+   "unit": "€",
+   "cite": "PCAP p.10–11",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil y declaración responsable"
+  },
+  {
+   "id": "liquidity",
+   "kind": "yesno",
+   "label": "Ratios de liquidez y solvencia",
+   "rule": "Liquidez general y solvencia mayores que 1 en el último ejercicio aprobado",
+   "question": "En tu último ejercicio aprobado, ¿tu activo corriente supera a tu pasivo corriente, y tu activo total supera a tu pasivo total?",
+   "cite": "PCAP p.10–11",
+   "proof": "Cuentas anuales y declaración responsable de ratios"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Solvencia técnica",
+   "rule": "Al menos 3 contratos TI/TO de consultoría, desarrollo o mantenimiento de 75.000 € o más en los últimos 3 años",
+   "question": "¿Cuántos contratos de consultoría, desarrollo o mantenimiento TI/TO de 75.000 € o más has ejecutado en los últimos 3 años?",
+   "unit": "",
+   "cite": "PCAP p.10–11",
+   "proof": "Certificados de buena ejecución y relación de servicios por categoría"
+  },
+  {
+   "id": "iso9001",
+   "kind": "yesno",
+   "label": "Certificado ISO 9001",
+   "rule": "Certificado de gestión de calidad en vigor",
+   "question": "¿Tienes el certificado ISO 9001 en vigor?",
+   "cite": "PCAP p.11–12",
+   "proof": "Certificado vigente"
+  },
+  {
+   "id": "iso27001",
+   "kind": "yesno",
+   "label": "Certificado ISO 27001",
+   "rule": "Certificado de gestión de la seguridad de la información en vigor",
+   "question": "¿Tienes el certificado ISO 27001 en vigor?",
+   "cite": "PCAP p.11–12",
+   "proof": "Certificado vigente"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Esquema Nacional de Seguridad (ENS)",
+   "rule": "ENS de grado MEDIO en vigor. El compromiso de obtenerlo antes del 31/08/2024 ya no es válido por la fecha",
+   "question": "¿Tienes el ENS de grado MEDIO en vigor?",
+   "cite": "PCAP p.11–12 · PCAP p.23",
+   "proof": "Certificado ENS vigente"
+  },
+  {
+   "id": "new_company_staff",
+   "kind": "yesno",
+   "label": "Personal de empresas de nueva creación",
+   "rule": "Empresas de menos de 5 años: personal técnico indicado y 2 años de experiencia del personal asignado al contrato",
+   "question": "Si tu empresa tiene menos de 5 años, ¿el personal asignado tiene 2 años de experiencia en contratos de la misma naturaleza?",
+   "cite": "PCAP p.11",
+   "proof": "Relación de personal técnico y currículos"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 40,
+   "formula": "proportional",
+   "how": "40 puntos para la oferta más baja; el resto en proporción inversa a su importe",
+   "cite": "PCAP p.13 · PCAP p.25",
+   "note": "El pliego dice «hasta 100» en un apartado y «40» en otro. Usamos 40, que es la fórmula del apartado 15."
+  },
+  {
+   "id": "tech_team",
+   "kind": "choice",
+   "name": "Técnica: experiencia y formación del equipo",
+   "pts": 20,
+   "question": "¿Cuánta experiencia y formación acreditada aporta tu equipo para esta petición?",
+   "options": [
+    {
+     "label": "La más alta de las ofertas (máximo)",
+     "pts": 20
+    },
+    {
+     "label": "Experiencia de nivel medio",
+     "pts": 10
+    },
+    {
+     "label": "Sin experiencia adicional",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.12–13",
+   "note": "Simplificación: el pliego reparte la técnica de forma proporcional (Ptn = 60 × Vtn / Vtm), con un máximo de 20 por categoría. Los criterios concretos los fija cada petición de oferta."
+  },
+  {
+   "id": "tech_cert",
+   "kind": "choice",
+   "name": "Técnica: certificaciones específicas y programas del fabricante",
+   "pts": 20,
+   "question": "¿Qué certificaciones específicas de perfil o de fabricante aportas para esta petición?",
+   "options": [
+    {
+     "label": "Las más completas de las ofertas (máximo)",
+     "pts": 20
+    },
+    {
+     "label": "Algunas certificaciones",
+     "pts": 10
+    },
+    {
+     "label": "Ninguna específica",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.12–13",
+   "note": "Simplificación del reparto proporcional. Los criterios concretos los fija cada petición de oferta."
+  },
+  {
+   "id": "tech_plan",
+   "kind": "choice",
+   "name": "Técnica: plazos, plan de trabajo y garantía",
+   "pts": 20,
+   "question": "¿Qué plazos de implantación, plan de trabajo y garantía ofreces?",
+   "options": [
+    {
+     "label": "Los mejores de las ofertas (máximo)",
+     "pts": 20
+    },
+    {
+     "label": "Plazos y garantía estándar",
+     "pts": 10
+    },
+    {
+     "label": "Sin mejoras",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.13 · PCAP p.25",
+   "note": "Simplificación del reparto proporcional. Los criterios concretos los fija cada petición de oferta."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": null,
+  "note": "El pliego no fija umbral de baja anormal. No calculamos este riesgo."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas: dependen de cada contrato basado."
+ },
+ "guarantee": {
+  "definitive_pct": null,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.14 · PCAP p.16",
+  "note": "Sin garantía para adherirse. Cada contrato basado fijará la suya; el pliego no indica el porcentaje."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades de 1 %, 1 %, 3 % y 5 % por semana de retraso, con tope del 10 %",
+   "cite": "PCAP p.36",
+   "weight": 2
+  },
+  {
+   "id": "ans",
+   "label": "Penalizaciones por acuerdos de nivel de servicio que fija cada petición de oferta",
+   "cite": "PCAP p.5 · PCAP p.37",
+   "weight": 2
+  },
+  {
+   "id": "exclusion",
+   "label": "Exclusión del SDA por incumplimiento reiterado de plazos o por no ofertar en 4 licitaciones",
+   "cite": "PCAP p.23",
+   "weight": 3
+  },
+  {
+   "id": "no_minimum",
+   "label": "Sin volumen mínimo de compra: Navantia decide cada encargo",
+   "cite": "PCAP p.8 · PCAP p.18",
+   "weight": 3
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no regula la integración de solvencia de terceros; solo suma las cifras de negocio de las empresas de una UTE.",
+  "ute": true,
+  "subcontracting": "Consentimiento previo y por escrito de Navantia; el porcentaje máximo lo fijará el PPT, que no consta",
+  "cite": "PCAP p.10 · PCAP p.14 · PCAP p.19–20"
+ },
+ "specific_checks": [
+  {
+   "text": "Tener el ENS de grado MEDIO en vigor: el plazo del 31/08/2024 ya ha pasado y sin ENS se te excluye",
+   "cite": "PCAP p.11–12 · PCAP p.23"
+  },
+  {
+   "text": "Solo puedes ofertar a lotes en los que estés homologado en todas las categorías del lote",
+   "cite": "PCAP p.2"
+  },
+  {
+   "text": "Estar registrado en Ariba antes de presentar la oferta, y facturar también por Ariba",
+   "cite": "PCAP p.25 · PCAP p.34"
+  },
+  {
+   "text": "Cumplir las cláusulas anticorrupción y de conducta: si las incumples, el contrato se rescinde automáticamente",
+   "cite": "PCAP p.37–38"
+  },
+  {
+   "text": "Presentar el Acuerdo de Confidencialidad firmado junto con la solicitud de adhesión",
+   "cite": "PCAP p.9"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -30,
+   "task": "Presenta la solicitud de adhesión con el Anexo I y el Acuerdo de Confidencialidad firmados",
+   "cite": "PCAP p.8–9 · PCAP p.28",
+   "help": "Próximamente"
+  },
+  {
+   "when": -20,
+   "task": "Reúne cuentas anuales, ISO 9001, ISO 27001, ENS de grado MEDIO y 3 certificados de buena ejecución de al menos 75.000 €",
+   "cite": "PCAP p.10–12",
+   "help": "Próximamente"
+  },
+  {
+   "when": -10,
+   "task": "Firma la declaración responsable (Anexo II) y, si vas en UTE, el compromiso de constitución",
+   "cite": "PCAP p.29–30",
+   "help": "Próximamente"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Valor estimado: 4.000.000 € en el cuadro resumen y 2.400.000 € en el apartado 4.2",
+   "cite": "PCAP p.8 · PCAP p.18"
+  },
+  {
+   "text": "Peso del precio: 40 puntos en la fórmula del apartado 15, y «hasta 100» en el apartado de criterios",
+   "cite": "PCAP p.13 · PCAP p.25"
+  },
+  {
+   "text": "El ENS se acepta con compromiso antes del 31/08/2024, fecha que ya ha pasado",
+   "cite": "PCAP p.11–12 · PCAP p.23"
+  },
+  {
+   "text": "El Anexo V está redactado para suministro de bienes, aunque el objeto es un servicio",
+   "cite": "PCAP p.33–36"
+  },
+  {
+   "text": "La garantía de cada contrato basado se remite al Anexo V, que no fija porcentaje",
+   "cite": "PCAP p.16 · PCAP p.33–36"
+  },
+  {
+   "text": "La fecha de cierre 27/11/2027 a las 09:00 viene del anuncio de la Plataforma, no del pliego",
+   "cite": "PCAP p.8–9"
+  }
+ ]
+}

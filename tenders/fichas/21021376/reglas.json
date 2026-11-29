@@ -1,0 +1,224 @@
+{
+ "schema": 1,
+ "id": "21021376",
+ "reviewed": "2026-11-29",
+ "title": "Suministro de New Relic para monitorizar aplicaciones web (3 años)",
+ "buyer": "UPCnet Tech, SLU",
+ "buyer_key": "UPCnet Tech, SLU",
+ "province": "Barcelona",
+ "cpv": "48000000",
+ "ref": "LIC-2026-90",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/5dd1de7f-6b17-40b5-89fd-fdac5b8345cf/300953606",
+ "deadline": "2026-12-15",
+ "deadline_time": "12:00",
+ "questions_until": null,
+ "questions_cite": null,
+ "opening_days": 20,
+ "opening_cite": "PCAP p.14",
+ "platform": "eLicita (Sobre digital)",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suministro completo: 2 licencias PRO y 4.000 GB al mes, 3 años",
+   "budget": 61250,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.29",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: un único contrato indivisible.",
+ "lots_rule_cite": "PCAP p.29",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.2,
+   "label": "Solvencia económica",
+   "rule": "Volumen de negocio anual de al menos 73.500 € (valor estimado) en el mejor año de los últimos 3 cerrados",
+   "question": "¿Cuál fue tu facturación en tu mejor año entre 2023 y 2025?",
+   "unit": "€",
+   "cite": "PCAP p.30",
+   "proof": "Cuentas anuales depositadas o declaración de volumen de negocio"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Suministros similares",
+   "rule": "Al menos 3 suministros de igual o similar naturaleza en los últimos 3 años",
+   "question": "¿Cuántos suministros de la misma naturaleza has hecho en los últimos 3 años?",
+   "unit": "",
+   "cite": "PCAP p.30",
+   "proof": "Relación de suministros con importe, fecha y destino público o privado"
+  },
+  {
+   "id": "similar_big",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Un suministro grande",
+   "rule": "Uno de esos suministros de al menos el 70 % del presupuesto base (42.875 €)",
+   "question": "¿Cuál es tu mayor suministro similar de los últimos 3 años, en euros sin IVA?",
+   "unit": "€",
+   "cite": "PCAP p.31",
+   "proof": "Factura o certificado del cliente con importe y fecha"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "Puntos = precio de la oferta más baja ÷ tu precio × 100. La más barata saca 100 y las demás, proporcionalmente menos. Las ofertas por encima de 61.250 € sin IVA se excluyen.",
+   "note": "No hay umbrales ni media: la referencia es la oferta más barata.",
+   "cite": "PCAP p.31"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.15 · PCAP p.31",
+  "note": "El pliego remite al artículo 85 del RGLCAP y no fija porcentaje. Hasta confirmarlo, el diagnóstico no calcula la baja anormal."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 8,
+  "note": "Estimación nuestra para preparar la oferta; no sale del pliego."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.31 · PCAP p.15",
+  "note": "El cuadro I no exige definitiva, pero la cláusula 19.4 la pide. Confirmar."
+ },
+ "risk_flags": [
+  {
+   "id": "upfront",
+   "label": "Pago único al inicio de los 3 años",
+   "cite": "PCAP p.32",
+   "weight": 3
+  },
+  {
+   "id": "usd",
+   "label": "Precios en dólares sin tipo de cambio ni revisión",
+   "cite": "PCAP p.29",
+   "weight": 2
+  },
+  {
+   "id": "data_us",
+   "label": "Datos guardados en EE. UU., contrario a la cláusula de datos fuera del EEE sin autorización",
+   "cite": "PPT p.3 · PCAP p.23",
+   "weight": 3
+  },
+  {
+   "id": "ip",
+   "label": "Cesión en exclusiva de los resultados del trabajo a UPCnet",
+   "cite": "PCAP p.21",
+   "weight": 1
+  },
+  {
+   "id": "termination",
+   "label": "UPCnet puede resolver sin indemnización con 2 meses de preaviso",
+   "cite": "PCAP p.27",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a la solvencia de otras entidades si demuestras que la tendrás durante todo el contrato; ambas responden solidariamente.",
+  "ute": true,
+  "subcontracting": null,
+  "cite": "PCAP p.8 · PCAP p.7 · PCAP p.26 · PCAP p.32"
+ },
+ "specific_checks": [
+  {
+   "text": "Si presentas ofertas con empresas vinculadas, quedan excluidas todas",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "No pueden presentarse las empresas que participaron en preparar el pliego",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "Declarar posibles conflictos de interés al presentar la oferta",
+   "cite": "PCAP p.24"
+  },
+  {
+   "text": "Las ofertas por encima de 61.250 € sin IVA se excluyen; el IVA va en partida aparte",
+   "cite": "PCAP p.3 · PCAP p.12"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -5,
+   "task": "Pide por escrito la aclaración de la forma de pago, la divisa, el lugar de almacenamiento de datos y la subcontratación",
+   "cite": "PCAP p.32 · PPT p.3",
+   "help": "Lista de dudas para enviar (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Sobre 1: declaración responsable (Anexo 1), adscripción de medios (Anexo 2), solvencia y, si aplica, UTE",
+   "cite": "PCAP p.10–11 · PCAP p.33–34",
+   "help": "Borrador de declaraciones (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Sobre 3: Anexo 4 con la oferta en euros y el IVA en partida aparte",
+   "cite": "PCAP p.12 · PCAP p.36",
+   "help": "Calculadora de precio por dólar (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La Plataforma muestra como plazo el 12/01/2030, que es el fin del contrato; el cuadro M fija el cierre el 15/12/2026 a las 12:00",
+   "cite": "PCAP p.31"
+  },
+  {
+   "text": "Precios en dólares (66.528 $ en 3 años) frente a presupuesto en euros (61.250 €), sin tipo de cambio",
+   "cite": "PCAP p.29"
+  },
+  {
+   "text": "Pago único al inicio (cuadro S) frente a facturación mensual (PPT)",
+   "cite": "PCAP p.32 · PPT p.3"
+  },
+  {
+   "text": "Subcontratación: «No aplica» (cuadro R) frente a un 60 % por defecto (cláusula 32.6)",
+   "cite": "PCAP p.26 · PCAP p.32"
+  },
+  {
+   "text": "Garantía definitiva: «no se exige» (cuadro I) frente a la cláusula 19.4, que la pide",
+   "cite": "PCAP p.31 · PCAP p.16"
+  },
+  {
+   "text": "Desempate: cuadro K (trabajadores con discapacidad) frente a cláusula 19.2 (artículo 147.2 LCSP)",
+   "cite": "PCAP p.31 · PCAP p.15"
+  },
+  {
+   "text": "Datos en EE. UU. frente a la cláusula 28.4 (fuera del EEE solo con autorización escrita)",
+   "cite": "PPT p.3 · PCAP p.23"
+  },
+  {
+   "text": "Recurso especial anunciado con un valor estimado de 73.500 €; confirmar si aplica por importe",
+   "cite": "PCAP p.17 · PCAP p.27"
+  },
+  {
+   "text": "Partida «Manteniments 2027, 2028 i 2029» frente a un contrato que dura hasta el 12/01/2030",
+   "cite": "PCAP p.29–30"
+  },
+  {
+   "text": "El cuadro M menciona eLicita; la cláusula 13 y el anuncio remiten a contractaciopublica.cat",
+   "cite": "PCAP p.9 · PCAP p.31"
+  }
+ ]
+}

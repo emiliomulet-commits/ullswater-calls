@@ -1,0 +1,397 @@
+{
+ "schema": 1,
+ "id": "20906309",
+ "reviewed": "2026-11-29",
+ "title": "Herramienta software para facturar el Hospital Central de la Defensa",
+ "buyer": "Ministerio de Defensa (CESTIC)",
+ "buyer_key": "Subdirección General de Contratación de Tecnologías de la Información y las Comunicaciones (TIC)",
+ "province": "Madrid",
+ "cpv": "48180000",
+ "ref": "2026/SP03032007/00000759",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=QbJPCnZLxIWS81gZFETWmA%3D%3D",
+ "deadline": "2026-12-11",
+ "deadline_time": "11:00",
+ "questions_until": "2026-11-29",
+ "questions_cite": "PCAP p.20 · PCAP p.54",
+ "opening_days": null,
+ "opening_cite": "PCAP p.27",
+ "platform": "Plataforma de Contratación del Sector Público (PLACSP)",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Herramienta software de facturación, llave en mano",
+   "budget": 202400
+  }
+ ],
+ "lots_cite": "PCAP p.3 · PCAP p.53–54",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no hay límite de lotes que aplicar.",
+ "lots_rule_cite": "PCAP p.53–54",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor año de los tres últimos de al menos 101.200 € (la mitad del presupuesto sin IVA)",
+   "question": "¿Cuál fue tu volumen anual de negocios (cifra neta) en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.60",
+   "proof": "Cuentas anuales depositadas, certificado de la AEAT o copia del Modelo 200"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Suministros de igual naturaleza (CPV 481) por al menos 141.680 € en el año de mayor ejecución de los tres últimos",
+   "question": "¿Cuánto facturaste en suministros de software similares (CPV 481) en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.60",
+   "proof": "Relación del Anexo XVII con al menos 3 certificados de buena ejecución"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificado ENS",
+   "rule": "Certificado de conformidad ENS categoría media, vigente durante todo el contrato",
+   "question": "¿Tienes certificado de conformidad con el Esquema Nacional de Seguridad (categoría media) en vigor?",
+   "cite": "PPT p.12",
+   "proof": "Certificado emitido por entidad de certificación"
+  },
+  {
+   "id": "certs",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Certificados de buena ejecución",
+   "rule": "Al menos 3 certificados de buena ejecución de suministros similares",
+   "question": "¿Cuántos certificados de buena ejecución de suministros similares puedes aportar?",
+   "unit": "",
+   "cite": "PCAP p.60 · PCAP p.114",
+   "proof": "Certificados emitidos por el cliente"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 60,
+   "formula": "linear_min",
+   "vrv_pct": 75,
+   "vrv_value": 151800,
+   "how": "Fórmula lineal: 60 × (presupuesto base − oferta) / (presupuesto base − mínimo entre 151.800 € y la oferta más económica). Sin rebaja, 0 puntos.",
+   "cite": "PCAP p.63"
+  },
+  {
+   "id": "m1",
+   "kind": "choice",
+   "name": "Integración HL7 con otras aplicaciones del HCD",
+   "pts": 4,
+   "question": "¿Tu solución se integra con otras aplicaciones del HCD mediante mensajes HL7? (requisito valorable 1)",
+   "options": [
+    {
+     "label": "Sí, lo cumplo y lo justifico",
+     "pts": 4
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PPT p.5 · PCAP p.64"
+  },
+  {
+   "id": "m2",
+   "kind": "choice",
+   "name": "Importación programada periódica de archivos",
+   "pts": 2,
+   "question": "¿La solución importa archivos de forma periódica desde una ruta configurable, sin intervención del usuario? (requisito valorable 2)",
+   "options": [
+    {
+     "label": "Sí, lo cumplo y lo justifico",
+     "pts": 2
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PPT p.5 · PCAP p.64"
+  },
+  {
+   "id": "m3",
+   "kind": "choice",
+   "name": "Módulo para revisar y reintentar importaciones fallidas",
+   "pts": 8,
+   "question": "¿Hay un módulo para revisar los datos de archivos que fallaron, corregirlos y volver a importarlos? (requisito valorable 3)",
+   "options": [
+    {
+     "label": "Sí, lo cumplo y lo justifico",
+     "pts": 8
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PPT p.6 · PCAP p.64"
+  },
+  {
+   "id": "m4",
+   "kind": "choice",
+   "name": "Procedimiento para completar datos",
+   "pts": 2,
+   "question": "¿El sistema completa datos que faltan consultando el HIS? (requisito valorable 4)",
+   "options": [
+    {
+     "label": "Sí, lo cumplo y lo justifico",
+     "pts": 2
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PPT p.6 · PCAP p.64"
+  },
+  {
+   "id": "m5",
+   "kind": "choice",
+   "name": "Gestor de cambios de facturación",
+   "pts": 2,
+   "question": "¿Muestra las modificaciones posteriores de la facturación de un ejercicio? (requisito valorable 5)",
+   "options": [
+    {
+     "label": "Sí, lo cumplo y lo justifico",
+     "pts": 2
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PPT p.7 · PCAP p.64"
+  },
+  {
+   "id": "m6",
+   "kind": "choice",
+   "name": "Funcionalidad de simulaciones",
+   "pts": 6,
+   "question": "¿Permite recalcular la facturación con un cambio de condiciones y fechas dadas? (requisito valorable 6)",
+   "options": [
+    {
+     "label": "Sí, lo cumplo y lo justifico",
+     "pts": 6
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PPT p.7 · PCAP p.64"
+  },
+  {
+   "id": "m7",
+   "kind": "choice",
+   "name": "Exportación de tablas a CSV",
+   "pts": 6,
+   "question": "¿Puede exportar a CSV cualquier información de la interfaz en formato tabla? (requisito valorable 7)",
+   "options": [
+    {
+     "label": "Sí, lo cumplo y lo justifico",
+     "pts": 6
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PPT p.8 · PCAP p.64"
+  },
+  {
+   "id": "m8",
+   "kind": "choice",
+   "name": "Módulo de seguimiento y auditoría",
+   "pts": 8,
+   "question": "¿Hay un módulo de seguimiento y auditoría para contrastar la facturación con las muestras del SERMAS? (requisito valorable 8)",
+   "options": [
+    {
+     "label": "Sí, lo cumplo y lo justifico",
+     "pts": 8
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PPT p.8 · PCAP p.64"
+  },
+  {
+   "id": "m9",
+   "kind": "choice",
+   "name": "Módulo de liquidación",
+   "pts": 2,
+   "question": "¿Permite analizar y almacenar la liquidación de un periodo? (requisito valorable 9)",
+   "options": [
+    {
+     "label": "Sí, lo cumplo y lo justifico",
+     "pts": 2
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PPT p.8 · PCAP p.64"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 15,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.64–65",
+  "note": "Criterio (a): más de 15 puntos por debajo de la media; con una sola oferta, más de un 25 % bajo el presupuesto. Criterio (b): más de un 10 % bajo la media y mejoras técnicas un 25 % superiores a la media; con una sola oferta, más de un 20 % bajo el presupuesto y más de la mitad de los puntos técnicos. Hay 4 días hábiles para justificar la oferta. Interpretamos «más de un 15 %» como 15 puntos sobre la media; conviene confirmarlo con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 0,
+  "note": "El pliego no fija dedicación de personal ni horas de presencia para este contrato. Revisa el esfuerzo de instalación, integración y formación (PPT p.10–11) al preparar la oferta."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.35 · PCAP p.66–67",
+  "note": "Garantía definitiva en forma de retención en el precio. No se exige garantía complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "data_conflict",
+   "label": "Contradicción sobre datos personales: el pliego dice que no hay tratamiento, pero el software factura pacientes",
+   "cite": "PCAP p.68 · PCAP p.75 · PPT p.4",
+   "weight": 2
+  },
+  {
+   "id": "support_12m",
+   "label": "Soporte y actualizaciones solo durante 12 meses de garantía",
+   "cite": "PCAP p.74 · PPT p.11–12",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades del 2 % al 10 % del precio y demora de 0,60 € por cada 1.000 € al día",
+   "cite": "PCAP p.70 · PCAP p.40",
+   "weight": 2
+  },
+  {
+   "id": "single_payment",
+   "label": "Pago único a 30 días de la entrega y tramitación anticipada con condición de crédito",
+   "cite": "PCAP p.71 · PCAP p.59",
+   "weight": 2
+  },
+  {
+   "id": "security_audit",
+   "label": "Auditoría de seguridad y certificado ENS de categoría media vigente durante todo el contrato",
+   "cite": "PPT p.12–13",
+   "weight": 2
+  },
+  {
+   "id": "e_invoice",
+   "label": "Factura electrónica obligatoria a través de FACE",
+   "cite": "PCAP p.42–43",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a la solvencia económica de otra entidad con compromiso escrito. Para la experiencia técnica, solo si esa entidad hace la instalación o colocación.",
+  "ute": true,
+  "subcontracting": "Sin porcentaje máximo; declarar en el Anexo VIII con importe y datos del subcontratista. Sin pago directo.",
+  "cite": "PCAP p.15–16 · PCAP p.72–73 · PCAP p.79"
+ },
+ "specific_checks": [
+  {
+   "text": "Si presentas oferta individual, no puedes figurar en ninguna UTE, y viceversa",
+   "cite": "PCAP p.20"
+  },
+  {
+   "text": "El certificado ENS de categoría media debe estar vigente durante todo el contrato, no solo en trámite",
+   "cite": "PPT p.12"
+  },
+  {
+   "text": "Cada mejora sin documentación en la matriz de trazabilidad cuenta como no cumplida",
+   "cite": "PCAP p.64"
+  },
+  {
+   "text": "Si no superas la auditoría de seguridad no se puede instalar el software",
+   "cite": "PPT p.13"
+  },
+  {
+   "text": "Las condiciones de inserción (5 %) y de estabilidad en el empleo (60 % indefinidos) tienen penalidad del 2 % si no se cumplen",
+   "cite": "PCAP p.67 · PCAP p.70"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Haz hoy tus preguntas por la Plataforma: es el último día para hacerlas (datos personales, ENS, cálculo de la fórmula)",
+   "cite": "PCAP p.20 · PCAP p.54",
+   "help": "Lista de preguntas sugeridas"
+  },
+  {
+   "when": -6,
+   "task": "Revisa las respuestas del órgano, que se publican como muy tarde el 5 de diciembre",
+   "cite": "PCAP p.20 · PCAP p.54",
+   "help": "Resumen de respuestas"
+  },
+  {
+   "when": -5,
+   "task": "Prepara el sobre 1: DEUC con correo de notificaciones, Anexo IV, Anexo VI y, si aplica, Anexos III, VII y VIII",
+   "cite": "PCAP p.21–24 · PCAP p.79–85",
+   "help": "Checklist del sobre 1"
+  },
+  {
+   "when": -3,
+   "task": "Prepara el sobre 3: Anexo II con el precio sin IVA y la matriz de trazabilidad de las nueve mejoras, con documentación",
+   "cite": "PCAP p.24–25 · PCAP p.63–64 · PCAP p.77–78",
+   "help": "Matriz de trazabilidad (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Reúne el certificado ENS de categoría media, la relación de suministros (Anexo XVII) y los tres certificados de buena ejecución",
+   "cite": "PPT p.12 · PCAP p.60 · PCAP p.114",
+   "help": "Lo que te falta según este diagnóstico"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El anuncio de la Plataforma indica valor estimado 244.904 €, pero el pliego fija el valor estimado en 202.400 € sin IVA (244.904 € es el presupuesto con IVA). Confirmar la cifra en la Plataforma antes de presentar.",
+   "cite": "PCAP p.4 · PCAP p.56"
+  },
+  {
+   "text": "La justificación de solvencia económica dice «una vez y media» la anualidad, pero la cifra (101.200 €) es la mitad del presupuesto sin IVA. Usamos la cifra exigida.",
+   "cite": "PCAP p.60"
+  },
+  {
+   "text": "Contradicción sobre datos personales: el pliego dice que no hay tratamiento de datos personales, pero el software factura episodios de pacientes y el PPT exige cumplir el RGPD. Preguntar antes del último día.",
+   "cite": "PCAP p.68 · PCAP p.75 · PPT p.4 · PPT p.12"
+  },
+  {
+   "text": "El PPT exige certificado ENS de categoría media vigente, pero el PCAP solo pide la Política de Seguridad. No está claro si el certificado se presenta en el sobre 1 o antes de la adjudicación.",
+   "cite": "PPT p.12 · PCAP p.61–62 · PCAP p.21–24"
+  },
+  {
+   "text": "El PPT menciona «I3D» para la auditoría de seguridad, sin aclarar que se refiera al HCD o al CESTIC.",
+   "cite": "PPT p.13"
+  }
+ ]
+}

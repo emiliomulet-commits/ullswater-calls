@@ -1,0 +1,238 @@
+{
+ "schema": 1,
+ "id": "20957910",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento de la aplicación GOC para cinco universidades valencianas",
+ "buyer": "Universitat Jaume I de Castelló",
+ "buyer_key": "Rectorado de la Universidad Jaume I",
+ "province": "Castellón",
+ "cpv": "72262000",
+ "ref": "SE/046/26",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=KgfE6r1Jm%2BBrSd8H4b2soA%3D%3D",
+ "deadline": "2026-12-04",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "PCAP p.5",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.16",
+ "platform": "Plataforma de Contratación del Sector Público (PLACSP)",
+ "envelopes": 3,
+ "judgement_pts": 70,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Mantenimiento y nuevas funciones de GOC (lote único)",
+   "budget": 33250.0,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.1–2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no se divide en lotes.",
+ "lots_rule_cite": "PCAP p.1–2",
+ "requirements": [
+  {
+   "id": "equity",
+   "kind": "yesno",
+   "label": "Solvencia económica",
+   "rule": "Patrimonio neto positivo, o ratio activo/pasivo mayor que 1, al cierre del último ejercicio con cuentas aprobadas",
+   "question": "¿Tu patrimonio neto es positivo (o tu activo supera a tu pasivo exigible) en el último ejercicio con cuentas aprobadas?",
+   "cite": "PCAP p.5",
+   "proof": "Últimas cuentas anuales aprobadas o copia firmada de la declaración del impuesto de sociedades"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Facturación anual en servicios de desarrollo o mantenimiento de aplicaciones con el framework UJI, en el año de mayor ejecución de los últimos 3 años, de al menos 23.275 € sin IVA (70 % de la anualidad media)",
+   "question": "¿Cuánto facturaste en tu mejor año de los últimos 3 en desarrollo o mantenimiento de aplicaciones con tecnologías del framework de la UJI?",
+   "unit": "€",
+   "cite": "PCAP p.5–6",
+   "proof": "Certificados del cliente (si es público, visados por el órgano competente) o declaración si es privado"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Programador senior",
+   "rule": "Al menos un programador senior con conocimientos del framework UJI, comprometido a adscribirse al contrato durante toda la ejecución",
+   "question": "¿Tienes al menos un programador senior con conocimientos del framework de la UJI que puedas comprometer durante todo el contrato?",
+   "cite": "PCAP p.6",
+   "proof": "Compromiso de adscripción y relación de medios"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 30,
+   "formula": "linear_min",
+   "how": "La oferta más baja admitida obtiene 30 puntos. Una oferta igual al presupuesto obtiene 0. Fórmula lineal: Po = 30 × (Pl − Of) / (Pl − Oe).",
+   "cite": "PCAP p.7"
+  },
+  {
+   "id": "j_admin",
+   "kind": "judgement",
+   "name": "Experiencia en administración electrónica universitaria",
+   "pts": 10,
+   "how": "Lo puntúa el comité de expertos según la memoria de proyectos. El pliego no fija escala.",
+   "cite": "PCAP p.6–7"
+  },
+  {
+   "id": "j_tech",
+   "kind": "judgement",
+   "name": "Alineamiento de tecnologías con el Anexo III (incluido Java 21 e IA/MCP)",
+   "pts": 30,
+   "how": "Lo puntúa el comité según el encaje de las tecnologías del equipo con las del Anexo III. El pliego no fija escala.",
+   "cite": "PCAP p.6–7"
+  },
+  {
+   "id": "j_agile",
+   "kind": "judgement",
+   "name": "Metodologías ágiles y entornos colaborativos",
+   "pts": 10,
+   "how": "Lo puntúa el comité según la experiencia de la memoria. El pliego no fija escala.",
+   "cite": "PCAP p.6–7"
+  },
+  {
+   "id": "j_roles",
+   "kind": "judgement",
+   "name": "Experiencia y riqueza de los roles del equipo",
+   "pts": 20,
+   "how": "Lo puntúa el comité según los perfiles aportados. El pliego no fija escala.",
+   "cite": "PCAP p.6–7"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.4 · PCAP p.16",
+  "note": "El pliego remite a la fórmula del artículo 85 del RGLCAP sin dar una cifra. El diagnóstico no calcula el umbral hasta confirmarlo con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 950,
+  "note": "Total previsto de 950 horas (744 de tareas definidas y 206 de mantenimiento). El bloque 1 se paga por horas tipo y el bloque 2 por horas reales, hasta 206."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.4 · PCAP p.17",
+  "note": "La garantía complementaria no aparece en el pliego."
+ },
+ "risk_flags": [
+  {
+   "id": "fixed_hours",
+   "label": "El bloque 1 se paga por horas tipo (8, 24 u 80 h) aunque tardes más; corregir errores no da horas extra",
+   "cite": "PCAP p.4 · PPT p.1",
+   "weight": 3
+  },
+  {
+   "id": "cap_hours",
+   "label": "El bloque 2 tiene tope de 206 h; el presupuesto es máximo y no obliga a agotarlo",
+   "cite": "PCAP p.4",
+   "weight": 2
+  },
+  {
+   "id": "no_revision",
+   "label": "Precio por hora sin revisión durante el contrato",
+   "cite": "PCAP p.10",
+   "weight": 2
+  },
+  {
+   "id": "per_university",
+   "label": "Un contrato y una factura por universidad, con cobro tras validación de la UJI",
+   "cite": "PCAP p.4",
+   "weight": 2
+  },
+  {
+   "id": "open_licence",
+   "label": "Código bajo GPLv3 y EUPL 1.2 integrado en la rama principal; incumplirlo resuelve el contrato",
+   "cite": "PCAP p.7–8",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no lo indica.",
+  "ute": true,
+  "subcontracting": false,
+  "cite": "PCAP p.12 · PCAP p.8 · PCAP p.33"
+ },
+ "specific_checks": [
+  {
+   "text": "El programador senior del compromiso de adscripción es el que de verdad dedicarás; cambiarlo sin acuerdo es incumplimiento de obligación esencial",
+   "cite": "PCAP p.6 · PCAP p.23"
+  },
+  {
+   "text": "Los desarrollos deben publicarse bajo GPLv3 y EUPL 1.2 e integrarse en la rama principal; es condición especial de ejecución",
+   "cite": "PCAP p.7–8"
+  },
+  {
+   "text": "Antes de formalizar hay que declarar dónde estarán los servidores y desde dónde se prestará el servicio, y firmar el encargo de tratamiento de datos",
+   "cite": "PCAP p.17 · PCAP p.21"
+  },
+  {
+   "text": "Hay que presentar la declaración de ausencia de conflicto de intereses al formalizar, y también la de los subcontratistas",
+   "cite": "PCAP p.31"
+  },
+  {
+   "text": "Pagar nóminas, cumplir el convenio colectivo y dar de alta al personal en la Seguridad Social es condición especial de ejecución",
+   "cite": "PCAP p.23"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -4,
+   "task": "Revisa y firma el Anexo I (declaración LCSP) y el Anexo II (DEUC) del archivo 1, y la garantía provisional si se exige",
+   "cite": "PCAP p.14–15 · PCAP p.32–34",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Redacta la memoria del archivo 2: proyectos con el framework de la UJI, tecnologías del Anexo III, metodologías ágiles y roles del equipo, sin datos de precio",
+   "cite": "PCAP p.6–7 · PCAP p.15",
+   "help": "Guía de la memoria técnica (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Rellena el Anexo III con el precio sin IVA, el IVA como partida aparte y el importe total (archivo 3)",
+   "cite": "PCAP p.15 · PCAP p.35",
+   "help": "Calculadora de la oferta por horas (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El cuadro resumen indica «licitación electrónica», pero la cláusula 6.3 describe también la presentación en papel. Prevalece el cuadro (cláusula 2.3).",
+   "cite": "PCAP p.1 · PCAP p.13–14"
+  },
+  {
+   "text": "El cuadro dice que el contrato no es susceptible de recurso especial, pero la cláusula 20.1 incluye los dos apartados.",
+   "cite": "PCAP p.1 · PCAP p.30–31"
+  },
+  {
+   "text": "Duración: el pliego fija 1 año desde la formalización con tope el 31/12/2027; el PPT dice «doce meses a partir de la formalización».",
+   "cite": "PCAP p.2 · PPT p.1"
+  },
+  {
+   "text": "El apartado I del cuadro (modificaciones) aparece como «NO/», sin respuesta completa.",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "El bloque 2 se describe como «aproximadamente un 30 %» del bloque 1, pero 206/744 es un 27,7 %.",
+   "cite": "PCAP p.2 · PPT p.3"
+  },
+  {
+   "text": "El pliego no fija fecha límite para preguntas ni importe de garantía provisional.",
+   "cite": "PCAP p.5 · PCAP p.4"
+  }
+ ]
+}

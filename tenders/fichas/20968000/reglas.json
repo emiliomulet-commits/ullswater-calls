@@ -1,0 +1,269 @@
+{
+ "schema": 1,
+ "id": "20968000",
+ "reviewed": "2026-11-29",
+ "title": "Licencias Salesforce para la Fundación EOI",
+ "buyer": "Fundación EOI, F.S.P.",
+ "buyer_key": "Fundación EOI, F.S.P.",
+ "province": "Madrid",
+ "cpv": "48000000",
+ "ref": "2026_045_PAS",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=WzLV9Lc4N6WGCFcHcNGIlQ%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "10:00",
+ "questions_until": "2026-12-03",
+ "questions_cite": "PCAP p.14",
+ "opening_days": null,
+ "opening_cite": "PCAP p.15",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Licencias Salesforce y ampliación de Marketing Cloud (contrato único)",
+   "budget": 125305.76,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.1–2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Contrato único, sin lotes.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor de los últimos 3 ejercicios de al menos 187.958,64 €",
+   "question": "¿Cuál fue tu volumen anual de negocios en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.4",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil (o declaración del IRPF si eres persona física)"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Suministros similares de los últimos 3 años por al menos 87.714,03 € sin impuestos",
+   "question": "¿Cuánto has suministrado en licencias o software similar en los últimos 3 años, sin impuestos?",
+   "unit": "€",
+   "cite": "PCAP p.4–5",
+   "proof": "Certificados de los clientes; si el cliente es privado, declaración con documentos"
+  },
+  {
+   "id": "partner",
+   "kind": "yesno",
+   "label": "Partner y reseller de Salesforce",
+   "rule": "Ser partner de Salesforce en España y reseller autorizado para vender las licencias",
+   "question": "¿Eres partner de Salesforce en España y reseller autorizado para vender sus licencias?",
+   "cite": "PCAP p.5",
+   "proof": "Certificado de partner emitido por Salesforce Spain, S.L."
+  },
+  {
+   "id": "rolece",
+   "kind": "yesno",
+   "label": "Inscripción en el ROLECE",
+   "rule": "Inscripción en el ROLECE en la fecha límite; también vale una solicitud presentada antes con la documentación",
+   "question": "¿Estás inscrito en el ROLECE (registro oficial de licitadores) o has presentado la solicitud antes del cierre?",
+   "cite": "PCAP p.4 · PCAP p.8–9",
+   "proof": "Certificado de inscripción o acuse de recibo de la solicitud"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (precios unitarios)",
+   "pts": 90,
+   "formula": "linear_min",
+   "how": "Puntos = 90 × (1 − (Pi − Pb) ÷ Pb); la oferta más barata admitida obtiene el máximo; si el resultado es negativo, 0 puntos",
+   "cite": "PCAP p.5–6",
+   "note": "Escalado a 100: el pliego da 9 puntos sobre 10"
+  },
+  {
+   "id": "training",
+   "kind": "choice",
+   "name": "Formación especializada al personal de EOI",
+   "pts": 10,
+   "question": "¿Cuántas horas de formación especializada para el personal de EOI puedes comprometer?",
+   "options": [
+    {
+     "label": "Ninguna (0 puntos)",
+     "pts": 0
+    },
+    {
+     "label": "2 horas",
+     "pts": 2
+    },
+    {
+     "label": "4 horas",
+     "pts": 4
+    },
+    {
+     "label": "6 horas",
+     "pts": 6
+    },
+    {
+     "label": "8 horas",
+     "pts": 8
+    },
+    {
+     "label": "10 horas o más (máximo)",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.6 · PCAP p.31",
+   "note": "Escalado a 100: el pliego da 0,2 puntos por cada 2 horas completas, hasta 1 punto sobre 10"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.6 · PCAP p.15–16",
+  "note": "El pliego no fija el umbral: remite al artículo 85 del RGLCAP. Usamos 10 unidades porcentuales como hipótesis; conviene confirmarlo con EOI."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de trabajo; el coste de preparar la oferta depende de cada empresa."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.7 · PCAP p.20"
+ },
+ "risk_flags": [
+  {
+   "id": "payment_acceptance",
+   "label": "Cobro: el pago depende de la aceptación y recepción formal; pagar no supone conformidad",
+   "cite": "PCAP p.3 · PCAP p.19",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades: 100 € al mes por ENS o discriminación laboral; 3 % si no formalizas o no atiendes el requerimiento",
+   "cite": "PCAP p.21–22",
+   "weight": 2
+  },
+  {
+   "id": "vendor_terms",
+   "label": "El servicio se rige por el contrato estándar de Salesforce (MSA), versión de 15 de octubre de 2026",
+   "cite": "PPT p.4",
+   "weight": 3
+  },
+  {
+   "id": "fixed_price",
+   "label": "Precios unitarios vinculantes y sin revisión",
+   "cite": "PCAP p.3 · PCAP p.6",
+   "weight": 2
+  },
+  {
+   "id": "ens",
+   "label": "Certificado ENS nivel medio como condición de ejecución, con penalidad de 100 € al mes si no se mantiene",
+   "cite": "PCAP p.7 · PCAP p.22",
+   "weight": 3
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la capacidad de otras entidades (artículo 75 LCSP) con su compromiso; el pliego no dice si el certificado de partner puede aportarlo otra entidad",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.4 · PCAP p.10"
+ },
+ "specific_checks": [
+  {
+   "text": "Debes ser partner de Salesforce en España y reseller autorizado para vender las licencias; se acredita con el certificado de Salesforce Spain, S.L.",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "El pliego exige el certificado ENS nivel medio; no dice si debe tenerse al presentar la oferta o solo al ejecutar",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "Solo puedes presentar una oferta: si vas en solitario no puedes figurar en una UTE, y viceversa",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "Las ofertas con precio unitario superior al máximo del cuadro quedan excluidas",
+   "cite": "PCAP p.2"
+  },
+  {
+   "text": "Declarar si otras empresas de tu grupo empresarial presentan oferta",
+   "cite": "PCAP p.10"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Reúne las cuentas anuales de los 3 últimos años y comprueba tu inscripción en el ROLECE",
+   "cite": "PCAP p.4 · PCAP p.8–9",
+   "help": "Lista de comprobación (próximamente)"
+  },
+  {
+   "when": -9,
+   "task": "Pide a Salesforce Spain el certificado de partner y reúne certificados de suministros similares",
+   "cite": "PCAP p.5",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -6,
+   "task": "Envía las preguntas por la Plataforma antes del 3 de diciembre (ENS, licencias P10, baja anormal)",
+   "cite": "PCAP p.14",
+   "help": "Modelo de preguntas (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo 1 (declaración responsable) y el Anexo 2 (precios unitarios y horas de formación)",
+   "cite": "PCAP p.28–31 · PCAP p.11",
+   "help": "Rebaja recomendada por precio unitario"
+  },
+  {
+   "when": -2,
+   "task": "Firma electrónicamente todos los archivos y sube el archivo único a la Plataforma; revisa que se visualicen bien",
+   "cite": "PCAP p.13–14",
+   "help": "Checklist de envío (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El pliego pide 105 licencias (95 Sales Cloud y 10 P10), pero el precio solo cubre las 95 de Sales Cloud",
+   "cite": "PPT p.2 · PCAP p.2"
+  },
+  {
+   "text": "La declaración de formación se pide en el «sobre 2», pero el procedimiento es de archivo único",
+   "cite": "PCAP p.6 · PCAP p.9"
+  },
+  {
+   "text": "La subcontratación excluye las «tareas críticas definidas en el punto 1.k», pero el punto 1.k no define ninguna",
+   "cite": "PCAP p.10 · PCAP p.4"
+  },
+  {
+   "text": "Baja anormal: 3 días hábiles para justificar y 7 días en el requerimiento; el pliego no fija el umbral",
+   "cite": "PCAP p.16"
+  },
+  {
+   "text": "El certificado ENS: el pliego no dice si debe tenerse al presentar la oferta o solo al ejecutar",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "La hora de cierre (10:00) viene del anuncio de la Plataforma; los pliegos no la indican",
+   "cite": "PCAP p.13 · anuncio"
+  },
+  {
+   "text": "El precio de Data 360 (205,2) aparece sin símbolo de euro",
+   "cite": "PCAP p.2 · PCAP p.30"
+  }
+ ]
+}

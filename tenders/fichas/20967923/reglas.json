@@ -1,0 +1,288 @@
+{
+ "schema": 1,
+ "id": "20967923",
+ "reviewed": "2026-11-29",
+ "title": "Plataforma de regulación del estacionamiento en zona azul y naranja de Torrelavega",
+ "buyer": "Ayuntamiento de Torrelavega",
+ "buyer_key": "Alcaldía del Ayuntamiento de Torrelavega",
+ "province": "Cantabria",
+ "cpv": "72000000",
+ "ref": "2026/00012576X",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=DlwJUPasuGoQyBAnWzHfCg%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "PCAP p.2",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.18",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 40,
+ "judgement_min": {
+  "pts": 20,
+  "cite": "PCAP p.26"
+ },
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio completo de plataforma, apps, sensores y soporte (lote único)",
+   "budget": 29707.2,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.7–10",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único. No se divide el contrato.",
+ "lots_rule_cite": "PCAP p.7",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios en el mejor de los 3 últimos años de al menos 1,5 veces el valor anual (44.560,80 €)",
+   "question": "¿Cuál fue tu volumen de negocio anual en tu mejor año de los tres últimos, en servicios TI o digitales?",
+   "unit": "€",
+   "cite": "PCAP p.12–13",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil (o declaraciones tributarias si no hay obligación)"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Servicios similares de plataformas de estacionamiento regulado con apps y Bluetooth en los últimos 3 años, por al menos 20.795,04 € en el año de mayor ejecución (70 % de la anualidad media)",
+   "question": "¿Cuánto has facturado en servicios de plataformas de estacionamiento regulado o similares en el año de mayor ejecución de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.13–14",
+   "proof": "Relación de servicios y certificados de buena ejecución (los de clientes públicos los expide el órgano)"
+  },
+  {
+   "id": "apps",
+   "kind": "yesno",
+   "label": "Apps publicadas y operativas",
+   "rule": "App para conductores publicada en Google Play y App Store, y app para agentes en Google Play o equivalente, con identificación de zona por Bluetooth",
+   "question": "¿Tienes publicadas en Google Play y App Store una app para conductores y una app para agentes que detecte la zona por Bluetooth?",
+   "cite": "PCAP p.14",
+   "proof": "Enlaces de descarga y documentación técnica"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Precio mensual por plaza regulada",
+   "pts": 50,
+   "formula": "linear_min",
+   "how": "50 puntos a la oferta más barata; el resto, de forma proporcional según la fórmula del pliego (en imagen en el PCAP)",
+   "cite": "PCAP p.20–21",
+   "note": "La fórmula no se puede leer en el texto; el diagnóstico usa reparto lineal hasta la oferta más barata"
+  },
+  {
+   "id": "price_cancel",
+   "kind": "price",
+   "name": "Precio del cobro de cancelaciones o pago de multas por app",
+   "pts": 5,
+   "formula": "linear_min",
+   "how": "5 puntos a la oferta más barata; el resto, de forma proporcional",
+   "cite": "PCAP p.21"
+  },
+  {
+   "id": "start_days",
+   "kind": "choice",
+   "name": "Reducción del plazo de inicio del servicio",
+   "pts": 5,
+   "question": "¿Cuántos días naturales puedes reducir el plazo de inicio del servicio (el máximo es un mes)? Se cuentan hasta 20 días.",
+   "options": [
+    {
+     "label": "Sin reducción (mantener un mes)",
+     "pts": 0
+    },
+    {
+     "label": "Reducción de 20 días o más (máximo)",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.22",
+   "note": "La fórmula intermedia está en imagen en el PCAP; el diagnóstico solo calcula los extremos"
+  },
+  {
+   "id": "memoria",
+   "kind": "judgement",
+   "name": "Memoria técnica y funcional",
+   "pts": 20,
+   "how": "Detalle técnico de la plataforma y del dispositivo Bluetooth (hasta 6), app de conductores (hasta 8), app de vigilantes (hasta 3) y BackOffice (hasta 3)",
+   "cite": "PCAP p.22–25"
+  },
+  {
+   "id": "diseno",
+   "kind": "judgement",
+   "name": "Diseño gráfico de apps y BackOffice",
+   "pts": 17,
+   "how": "Pantallas de la app de conductores y accesibilidad (hasta 7), app de vigilantes (hasta 5) y BackOffice (hasta 5)",
+   "cite": "PCAP p.24–25"
+  },
+  {
+   "id": "formacion",
+   "kind": "judgement",
+   "name": "Plan de formación",
+   "pts": 1,
+   "how": "Formación del personal municipal antes de la puesta en marcha",
+   "cite": "PCAP p.25"
+  },
+  {
+   "id": "mantenimiento",
+   "kind": "judgement",
+   "name": "Plan de mantenimiento y soporte técnico",
+   "pts": 2,
+   "how": "Mantenimiento correctivo y preventivo con tareas, plazos y recursos",
+   "cite": "PCAP p.26"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.28",
+  "note": "El pliego remite al artículo 85 del RGLCAP sin reproducir el umbral. Usamos 10 puntos como referencia habitual de ese artículo; conviene confirmarlo con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija el equipo ni las horas de dedicación; no se calcula el esfuerzo."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.11",
+  "note": "5 % del valor estimado sin IVA (118.828,80 €), es decir 5.941,44 €. Sin garantía provisional. No se prevé complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties_start",
+   "label": "Penalidad de 500 € por día de retraso en la puesta en marcha",
+   "cite": "PCAP p.45",
+   "weight": 3
+  },
+  {
+   "id": "penalty_cap",
+   "label": "Penalidades graduadas hasta el 10 % del importe del contrato",
+   "cite": "PCAP p.46",
+   "weight": 2
+  },
+  {
+   "id": "ble_cover",
+   "label": "Cobertura Bluetooth a cargo del contratista, sin coste adicional aunque cambie el número de dispositivos",
+   "cite": "PPT p.10",
+   "weight": 2
+  },
+  {
+   "id": "offer_breach",
+   "label": "Incumplir compromisos ofertados (por ejemplo, plazo de inicio) es infracción grave",
+   "cite": "PCAP p.44",
+   "weight": 1
+  },
+  {
+   "id": "payment",
+   "label": "Pagos a cuenta, con deducciones por penalidades y conformidad previa del servicio",
+   "cite": "PCAP p.36",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no menciona la integración de solvencia de otra empresa",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.12 · PCAP p.38–40 · PCAP p.52–54"
+ },
+ "specific_checks": [
+  {
+   "text": "Las apps deben estar ya publicadas y operativas en Google Play y App Store antes de presentar la oferta",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "La oferta no puede superar los precios unitarios máximos: 5,00 € por plaza y mes y 1,20 € por cancelación (sin IVA)",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "La confidencialidad debe justificarse con memoria técnica motivada; no valen declaraciones genéricas",
+   "cite": "PCAP p.17"
+  },
+  {
+   "text": "El órgano puede pedir una demostración práctica de las funciones ofertadas al mejor clasificado; si no se acreditan, puede haber exclusión",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "La memoria y el resto de documentos del archivo 2 deben respetar el máximo de páginas y el formato (Arial 11, doble espacio, impresión a dos caras)",
+   "cite": "PCAP p.15–16"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -15,
+   "task": "Regístrate en la Plataforma de Contratación y añade la licitación a «Mis Licitaciones»",
+   "cite": "PCAP p.17",
+   "help": "Guía de la Plataforma (próximamente)"
+  },
+  {
+   "when": -8,
+   "task": "Prepara el archivo 1: DEUC o declaración responsable (Anexo I) firmada, con confidencialidad motivada si la hay",
+   "cite": "PCAP p.15 · PCAP p.17 · PCAP p.51–54",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -6,
+   "task": "Prepara el archivo 2: Anexo II, memoria técnica (20 páginas), pantallas (20), plan de formación (2) y plan de mantenimiento (4)",
+   "cite": "PCAP p.15–16 · PCAP p.57–59",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -4,
+   "task": "Prepara el archivo 3: Anexo III con precio por plaza, precio de cancelaciones, IVA y días de reducción",
+   "cite": "PCAP p.16–17 · PCAP p.59–60",
+   "help": "Rebaja recomendada por precio"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Presupuesto: el PCAP da 35.945,71 € con IVA (29.707,20 € sin IVA con modificaciones), mientras que su cálculo detallado da 24.756,00 € sin IVA y 29.954,76 € con IVA",
+   "cite": "PCAP p.9 · PCAP p.10"
+  },
+  {
+   "text": "El archivo del Anexo III: la cláusula 10 dice archivo 3 y el propio anexo dice archivo 1",
+   "cite": "PCAP p.16 · PCAP p.59"
+  },
+  {
+   "text": "El Anexo I remite a la cláusula 8 para la solvencia; la solvencia está en la cláusula 9",
+   "cite": "PCAP p.54 · PCAP p.12"
+  },
+  {
+   "text": "El PCAP y el PPT usan un Anexo II distinto (el del PPT es el acta de inicio)",
+   "cite": "PCAP p.57 · PPT p.27"
+  },
+  {
+   "text": "La tabla de plazas del Anexo III tiene columnas sin cabecera clara; el total de 403 sí cuadra con el PCAP",
+   "cite": "PPT p.28"
+  },
+  {
+   "text": "Las fórmulas de precio y plazo están en imágenes y no se pueden leer en el texto",
+   "cite": "PCAP p.21–22"
+  },
+  {
+   "text": "El umbral de baja anormal no aparece en el pliego, que remite al artículo 85 del RGLCAP",
+   "cite": "PCAP p.28"
+  },
+  {
+   "text": "No hay fecha límite para preguntas indicada en el pliego",
+   "cite": "PCAP p.2"
+  }
+ ]
+}

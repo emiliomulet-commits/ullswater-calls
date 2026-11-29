@@ -1,0 +1,254 @@
+{
+ "schema": 1,
+ "id": "20901040",
+ "reviewed": "2026-11-29",
+ "title": "Software de costes por paciente en el Hospital Sant Joan de Reus",
+ "buyer": "Salut Sant Joan de Reus – Baix Camp",
+ "buyer_key": "Salut Sant Joan de Reus - Baix Camp",
+ "province": "Tarragona",
+ "cpv": "72263000",
+ "ref": "1027/25",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/cd6140ab-3bcc-4466-9661-e8e40b31ca2f/300943601",
+ "deadline": "2026-12-21",
+ "deadline_time": "14:00",
+ "questions_until": "2026-12-09",
+ "questions_cite": "PCAP p.37",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.43–44",
+ "platform": "Plataforma de serveis de contractació pública de la Generalitat (Sobre Digital)",
+ "envelopes": 3,
+ "judgement_pts": 45,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Sistema completo de costes: consultoría, implantación, formación, mantenimiento y licencias",
+   "budget": 227405.0,
+   "months": 18
+  }
+ ],
+ "lots_cite": "PCAP p.1–2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: la oferta no se puede dividir.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 129645,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 129.645 € en uno de los 3 últimos ejercicios aprobados",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos ejercicios cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.4",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil (o declaraciones de renta si eres autónomo)"
+  },
+  {
+   "id": "ratio",
+   "kind": "yesno",
+   "label": "Ratio activo/pasivo",
+   "rule": "El activo total supera al pasivo exigible en el último ejercicio cerrado",
+   "question": "¿El activo total de tu empresa supera a sus deudas exigibles en el último ejercicio cerrado?",
+   "cite": "PCAP p.4",
+   "proof": "Balance de cuentas anuales"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 45375.75,
+   "label": "Solvencia técnica",
+   "rule": "Servicios similares en entornos hospitalarios en los últimos 5 años, con al menos 45.375,75 € acumulados en el mejor año",
+   "question": "¿Cuánto facturaste en tu mejor año de los últimos 5 por servicios similares en hospitales?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Relación de servicios con importes y fechas, y certificados de los clientes"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Jefe de proyecto y dos consultores funcionales con experiencia en implantaciones de costes en hospitales en los últimos 5 años, y titulación universitaria en informática o equivalente",
+   "question": "¿Tienes un jefe de proyecto y dos consultores, con experiencia en implantaciones de costes en hospitales en los últimos 5 años y titulación universitaria en informática o equivalente?",
+   "cite": "PCAP p.5 · PPT p.23",
+   "proof": "Currículums firmados y títulos"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 55,
+   "formula": "linear_min",
+   "how": "Puntúa más cuanto más baja la oferta, hasta la más baja. El pliego no muestra la fórmula completa: supuesto nuestro que hay que confirmar con el órgano.",
+   "cite": "PCAP p.7",
+   "note": "Fórmula no legible en el PCAP (solo aparece «VP = 1»)."
+  },
+  {
+   "id": "gov",
+   "kind": "judgement",
+   "name": "Gobernanza del proyecto",
+   "pts": 10,
+   "how": "Modelo organizativo, equipo de gobierno, seguimiento e indicadores. Juicio de valor sin escala publicada.",
+   "cite": "PCAP p.8"
+  },
+  {
+   "id": "arch",
+   "kind": "judgement",
+   "name": "Arquitectura técnica, integración y seguridad",
+   "pts": 10,
+   "how": "Solidez de la arquitectura, integración con los sistemas del hospital y directorio de usuarios, y medidas de seguridad. Juicio de valor sin escala publicada.",
+   "cite": "PCAP p.8"
+  },
+  {
+   "id": "plan",
+   "kind": "judgement",
+   "name": "Descripción del proyecto, fases y planificación",
+   "pts": 15,
+   "how": "Coherencia y realismo del plan, tareas, dependencias, riesgos y recursos por fase. Juicio de valor sin escala publicada.",
+   "cite": "PCAP p.8–9"
+  },
+  {
+   "id": "train",
+   "kind": "judgement",
+   "name": "Plan de formación específico",
+   "pts": 10,
+   "how": "Adaptado a cada perfil de usuario: contenidos, horas, distribución y formadores. Juicio de valor sin escala publicada.",
+   "cite": "PCAP p.9"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 15,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.9–10 · PCAP p.45–46",
+  "note": "El pliego habla de un 15 % por debajo de la media (no de puntos porcentuales) y de un tope del 20 %. Más de un 20 % de baja es anormal. Entre el 15 % y el 20 % hace falta una segunda prueba con las puntuaciones. No hay regla para oferta única. accept_rate es un supuesto nuestro."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas: el esfuerzo depende de la oferta."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.12 · PCAP p.50"
+ },
+ "risk_flags": [
+  {
+   "id": "mandatory_tech",
+   "label": "Requisitos técnicos mínimos obligatorios: incumplir uno excluye",
+   "cite": "PPT p.3",
+   "weight": 3
+  },
+  {
+   "id": "no_penalties",
+   "label": "Sin penalidades pactadas: se reclama indemnización por daños",
+   "cite": "PCAP p.18 · PCAP p.34",
+   "weight": 2
+  },
+  {
+   "id": "ens",
+   "label": "Compatibilidad con el ENS de nivel bajo: incumplir es causa de resolución",
+   "cite": "PPT p.11–12",
+   "weight": 2
+  },
+  {
+   "id": "licences",
+   "label": "Licencias, bases de datos y mantenimiento a cargo del adjudicatario, sin repercutir al hospital",
+   "cite": "PPT p.9–10",
+   "weight": 2
+  },
+  {
+   "id": "payment_model",
+   "label": "Pago de la suscripción: mensual o anual según el documento, sin aclarar",
+   "cite": "PCAP p.3 · PPT p.23",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite (art. 75 LCSP) con compromiso firmado por ambas partes y documentación de los medios",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.6 · PCAP p.32–33 · PCAP p.45–46"
+ },
+ "specific_checks": [
+  {
+   "text": "Cumple todos los requisitos técnicos mínimos del PPT (sección 3): si falta uno, quedas excluido",
+   "cite": "PPT p.3"
+  },
+  {
+   "text": "No propongas infraestructura nueva de hardware ni nube externa salvo que el hospital la acepte expresamente",
+   "cite": "PPT p.9"
+  },
+  {
+   "text": "El acceso remoto debe ser solo por VPN corporativa, sin TeamViewer, AnyDesk ni herramientas similares",
+   "cite": "PPT p.14"
+  },
+  {
+   "text": "El precio no puede aparecer en el sobre B: si aparece, quedas excluido",
+   "cite": "PCAP p.41 · PPT p.24"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Envía las preguntas por la Plataforma antes del 9 de diciembre",
+   "cite": "PCAP p.37",
+   "help": "Preguntas sugeridas en el informe"
+  },
+  {
+   "when": -10,
+   "task": "Prepara el DEUC en XML y el sobre A (declaraciones, UTE y subcontratación si las hay)",
+   "cite": "PCAP p.10–11 · PCAP p.20",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Redacta la memoria técnica del sobre B con las partes que pide el PPT, sin precio",
+   "cite": "PPT p.24–27 · PCAP p.11",
+   "help": "Checklist de la memoria"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el sobre C con el precio de implantación y de la suscripción anual",
+   "cite": "PCAP p.11 · PPT p.27",
+   "help": "Rebaja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP fija 18 meses de implantación; el PPT suma 6 + 6 + 12 meses (24)",
+   "cite": "PCAP p.2 · PPT p.23"
+  },
+  {
+   "text": "El PCAP dice que la suscripción se paga mensualmente; el PPT dice cuota anual",
+   "cite": "PCAP p.3 · PPT p.23"
+  },
+  {
+   "text": "El requisito de servicios mira 5 años, pero la acreditación pide relación de 3 años",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "El equipo mínimo difiere: jefe de proyecto y dos consultores (PCAP y PPT p.22) frente a tres perfiles incluido un consultor técnico (PPT p.23)",
+   "cite": "PCAP p.5 · PPT p.22–23"
+  },
+  {
+   "text": "La fórmula del precio no aparece completa en el PCAP (solo «VP = 1»)",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "La garantía provisional no aparece con importe ni marca clara",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "Anexos citados que no tenemos: anexo B, resumen de criterios, confidencialidad, oferta económica, DEUC en XML y anexo II del PPT (protocolo RECH)",
+   "cite": "PCAP p.11 · PPT p.4"
+  }
+ ]
+}

@@ -1,0 +1,249 @@
+{
+ "schema": 1,
+ "id": "20906406",
+ "reviewed": "2026-11-29",
+ "title": "Almacén logístico para el material de emergencias del proyecto START",
+ "buyer": "TRAGSA",
+ "buyer_key": "Empresa de Transformación Agraria, S.A., S.M.E., M.P. (TRAGSA)",
+ "province": "Madrid",
+ "cpv": "63100000",
+ "ref": "TSA0084327",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=DF5rDtUF5fmsNfRW6APEDw%3D%3D",
+ "deadline": "2026-12-14",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.55",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.18",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio logístico START completo",
+   "budget": 450000,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.40–41",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no hay reparto por lotes.",
+ "lots_rule_cite": "PCAP p.40",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 150000,
+   "label": "Solvencia económica",
+   "rule": "Cifra anual de negocio de al menos 150.000 € sin impuestos en el mejor año de 2023, 2024 y 2025",
+   "question": "¿Cuál fue tu cifra anual de negocio en tu mejor año entre 2023 y 2025, sin impuestos?",
+   "unit": "€",
+   "cite": "PCAP p.45 · PCAP p.58",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 105000,
+   "label": "Solvencia técnica",
+   "rule": "Servicios similares (mismo CPV) en 2023–2025 por al menos 105.000 € sin impuestos",
+   "question": "¿Cuánto has facturado en servicios logísticos similares entre 2023 y 2025, sin impuestos?",
+   "unit": "€",
+   "cite": "PCAP p.45 · PCAP p.58–59",
+   "proof": "Certificados de buena ejecución o declaración con documentos del cliente"
+  },
+  {
+   "id": "facilities",
+   "kind": "yesno",
+   "label": "Instalaciones",
+   "rule": "Almacén a no más de 50 km por carretera de Torrejón de Ardoz, con 1.000 palés, patio exterior de 1.000 m² hormigonado, altura libre de 8 m, 2 muelles y oficinas para 6 puestos",
+   "question": "¿Tienes (o tendrás) un almacén a no más de 50 km por carretera de la Base Aérea de Torrejón de Ardoz, con 1.000 palés, un patio exterior de 1.000 m² hormigonado, 8 m de altura libre, 2 muelles y oficinas para 6 puestos?",
+   "cite": "PPT p.4–5 · PCAP p.47",
+   "proof": "Escritura, contrato de alquiler o compromiso de disponibilidad, y plano de las instalaciones"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 85,
+   "formula": "linear_min",
+   "how": "85 × (presupuesto base − tu oferta) / (presupuesto base − la mejor oferta). La oferta más baja obtiene 85 puntos; el presupuesto base de 450.000 € obtiene 0.",
+   "cite": "PCAP p.47"
+  },
+  {
+   "id": "distance",
+   "kind": "choice",
+   "name": "Reducción de distancia a Torrejón",
+   "pts": 10,
+   "question": "¿A qué distancia por carretera de la Base Aérea de Torrejón de Ardoz están tus instalaciones?",
+   "options": [
+    {
+     "label": "Hasta 20 km",
+     "pts": 10
+    },
+    {
+     "label": "Más de 20 y hasta 30 km",
+     "pts": 6
+    },
+    {
+     "label": "Más de 30 y hasta 40 km",
+     "pts": 3
+    },
+    {
+     "label": "Más de 40 y hasta 50 km",
+     "pts": 1
+    }
+   ],
+   "cite": "PCAP p.47"
+  },
+  {
+   "id": "prep",
+   "kind": "choice",
+   "name": "Mejora del plazo de preparación",
+   "pts": 5,
+   "question": "¿En cuántas horas tendrías toda la mercancía lista para cargar tras la activación?",
+   "options": [
+    {
+     "label": "Hasta 12 horas",
+     "pts": 5
+    },
+    {
+     "label": "Más de 12 y hasta 18 horas",
+     "pts": 3
+    },
+    {
+     "label": "Más de 18 y hasta 24 horas",
+     "pts": 1
+    }
+   ],
+   "cite": "PCAP p.47 · PPT p.4"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.48",
+  "note": "El pliego dice «inferior al 20 % a la media», un porcentaje relativo, no puntos. Con 2 ofertas, la regla es más de un 30 % por debajo de la otra oferta; con una sola, más de un 25 % por debajo del presupuesto corregido. El precio corregido es precio × (1 − puntos no precio × 0,01). Conviene confirmar con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de trabajo: la carga depende de la plantilla y de los medios que proponga cada licitador."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.46",
+  "note": "Garantía provisional no exigible. Si la oferta es anormalmente baja, la definitiva sube al 10 %."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades de 0,5 % por día de retraso y resolución si superan el 10 %",
+   "cite": "PCAP p.56 · PCAP p.32",
+   "weight": 3
+  },
+  {
+   "id": "facilities",
+   "label": "Instalaciones y capacidad (1.000 palés, 1.000 m² exteriores) que hay que mantener todo el contrato",
+   "cite": "PPT p.2 · PPT p.4–5",
+   "weight": 3
+  },
+  {
+   "id": "activation",
+   "label": "Preparación de toda la mercancía en 24 horas tras una activación",
+   "cite": "PPT p.4",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Cobro mensual tras conformidad; cesión de créditos prohibida sin autorización",
+   "cite": "PCAP p.57–58",
+   "weight": 1
+  },
+  {
+   "id": "own_risk",
+   "label": "Ejecución a riesgo y ventura del contratista",
+   "cite": "PCAP p.49",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite apoyarse en la solvencia de otra entidad con compromiso por escrito y responsabilidad conjunta si Tragsa lo exige",
+  "ute": true,
+  "subcontracting": "Permitida en parte, salvo la interlocución y coordinación con Tragsa (tarea crítica); hay que indicar la parte y el subcontratista en la oferta",
+  "cite": "PCAP p.8 · PCAP p.35 · PCAP p.56 · PCAP p.59"
+ },
+ "specific_checks": [
+  {
+   "text": "Las instalaciones deben estar a no más de 50 km por carretera de Torrejón de Ardoz y cumplir la lista del PPT (1.000 palés, patio de 1.000 m², 8 m de altura, 2 muelles, 6 puestos de oficina)",
+   "cite": "PPT p.4–5"
+  },
+  {
+   "text": "El Anexo II debe presentarse firmado, con precio total, dirección de las instalaciones y horas de preparación. Las ofertas de cero euros se excluyen y no se admiten variantes",
+   "cite": "PCAP p.47 · PCAP p.60–61 · PCAP p.46"
+  },
+  {
+   "text": "No se admiten ofertas que superen los 450.000 € sin IVA, ni ofertas parciales",
+   "cite": "PCAP p.40–41"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Confirma que tus instalaciones están a menos de 50 km de Torrejón y cumplen la lista de requisitos",
+   "cite": "PPT p.4–5 · PCAP p.47",
+   "help": "Lista de requisitos (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Reúne las cuentas 2023–2025 y los certificados de servicios similares (sobre A)",
+   "cite": "PCAP p.45 · PCAP p.58–59",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el DEUC y la declaración responsable de solvencia (sobre A)",
+   "cite": "PCAP p.44–45 · PCAP p.12–13",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el Anexo II con precio, distancia y horas de preparación, y fírmalo (sobre B)",
+   "cite": "PCAP p.60–61",
+   "help": "Rebaja recomendada y cálculo de la baja anormal"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El pliego general describe tres sobres (A, B y C), pero el Anexo I no tiene juicio de valor; se presentan dos sobres",
+   "cite": "PCAP p.17 · PCAP p.48"
+  },
+  {
+   "text": "El inicio del plazo aparece como última firma del contrato en un punto y como formalización en otros",
+   "cite": "PCAP p.48 · PPT p.7"
+  },
+  {
+   "text": "El Esquema Nacional de Seguridad se cita como Real Decreto 3/2010 en un apartado y como Real Decreto 311/2022 en otros",
+   "cite": "PCAP p.38 · PCAP p.32 · PCAP p.72"
+  },
+  {
+   "text": "No queda claro si las instalaciones deben acreditarse al presentar la oferta o solo al adjudicar",
+   "cite": "PCAP p.47 · PPT p.4–5"
+  },
+  {
+   "text": "El pliego no fija fecha para preguntas ni horas de trabajo estimadas",
+   "cite": "PCAP p.55"
+  }
+ ]
+}

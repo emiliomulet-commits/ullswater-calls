@@ -1,0 +1,209 @@
+{
+ "schema": 1,
+ "id": "20957027",
+ "reviewed": "2026-11-29",
+ "title": "Telefonía fija, móvil e internet para Axaragua (3 lotes)",
+ "buyer": "Axaragua (Aguas y Saneamientos de la Axarquía)",
+ "buyer_key": "Consejero Delegado de Aguas y Saneamientos de la Axarquía, S.A.U.",
+ "province": "Málaga",
+ "cpv": "64210000",
+ "ref": "SV 15/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=2fISa5NGgjNVq4S9zvaQpQ%3D%3D",
+ "deadline": "2026-12-04",
+ "deadline_time": "15:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.13",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.27",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 10,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Telefonía fija e internet (oficinas de Administración General)",
+   "budget": 6086.8,
+   "buildings": 1,
+   "months": 24
+  },
+  {
+   "n": 2,
+   "label": "Telefonía móvil (108 líneas estimadas y terminales)",
+   "budget": 35940.0,
+   "months": 24
+  },
+  {
+   "n": 3,
+   "label": "Internet inalámbrico en 10 instalaciones y VoIP en EDAR Torrox",
+   "budget": 20904.8,
+   "buildings": 10,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.6–7 · PCAP p.9",
+ "max_lots_award": 3,
+ "max_lots_per_team": 3,
+ "lots_rule": "Sin límite de lotes por empresa: puede ganar uno, varios o todos.",
+ "lots_rule_cite": "PCAP p.4",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.75,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor año de los últimos 3 de al menos 1,5 veces la anualidad media del lote (anualidad = presupuesto de 24 meses ÷ 2)",
+   "question": "¿Cuál fue tu volumen anual de negocios en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.11–12",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.35,
+   "label": "Solvencia técnica",
+   "rule": "Servicios similares de los últimos 3 años: en el año de mayor ejecución, al menos el 70 % de la anualidad media del lote",
+   "question": "¿Cuánto facturaste en servicios de telefonía o conectividad en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.12",
+   "proof": "Certificados del destinatario público o privado, o declaración con contratos y facturas"
+  },
+  {
+   "id": "plan",
+   "kind": "yesno",
+   "label": "Plan preliminar de transición",
+   "rule": "Plan por lote calificado APTO. Un NO APTO excluye el lote",
+   "question": "¿Tu plan preliminar de transición cumple los mínimos del pliego técnico para cada lote que presentes?",
+   "cite": "PCAP p.16 · PPT p.37–39",
+   "proof": "Documento independiente por lote"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Póliza vigente durante todo el contrato (el pliego no fija importe)",
+   "question": "¿Tienes póliza de responsabilidad civil vigente que cubra la ejecución de este servicio?",
+   "cite": "PCAP p.22 · PCAP p.29",
+   "proof": "Póliza y recibo"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Lote 1 · Oferta económica",
+   "pts": 90,
+   "formula": "proportional",
+   "how": "Pi = 90 × (oferta más baja ÷ tu oferta). Importe evaluable E1 = 24 × cuota FTTH + 144 × cuota por puesto + instalación + 6 × precio de terminal fijo",
+   "cite": "PCAP p.21",
+   "note": "Diagnóstico calculado para el lote 1. Los lotes 2 y 3 tienen además mejoras automáticas (terminales y velocidades) que el motor aún no modela."
+  },
+  {
+   "id": "judgement_l1",
+   "kind": "judgement",
+   "name": "Lote 1 · Memoria técnica",
+   "pts": 10,
+   "how": "Arquitectura (hasta 2), funcionalidades de centralita (hasta 2), fiabilidad (hasta 2), ampliación (hasta 1), terminales (hasta 2) e integración (hasta 1). Sin precios en la memoria.",
+   "cite": "PCAP p.18–19"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.25–26",
+  "note": "Con 3 o más ofertas el umbral es «más de un 10 %» por debajo de la media (relativo, no puntos). Con 1 oferta, 25 % sobre el importe de referencia del lote (6.086,80 € en el lote 1). Con 2 ofertas, 20 % sobre la otra oferta. Conviene confirmarlo con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 40,
+  "note": "Estimación nuestra para preparar sobres A, B y C de un lote. El pliego no lo indica."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.10",
+  "note": "Sin garantía provisional. No se prevé garantía complementaria por baja anormal."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades por tiempo de resolución y disponibilidad (hasta el 50 % de la facturación mensual)",
+   "cite": "PCAP p.39–41",
+   "weight": 2
+  },
+  {
+   "id": "migration",
+   "label": "Migración de telemandos por fases; prohibida la migración masiva",
+   "cite": "PPT p.37–38",
+   "weight": 3
+  },
+  {
+   "id": "payment",
+   "label": "Cobro a mes vencido con 30 días de comprobación y 30 de pago",
+   "cite": "PCAP p.31",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no lo indica",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.12 · PCAP p.19"
+ },
+ "specific_checks": [
+  {
+   "text": "La memoria técnica de cada lote no puede incluir precios ni datos del Sobre C; si los incluye, pierde validez",
+   "cite": "PCAP p.16"
+  },
+  {
+   "text": "Un plan preliminar de transición NO APTO excluye el lote correspondiente",
+   "cite": "PCAP p.16 · PPT p.39"
+  },
+  {
+   "text": "Los terminales móviles deben cumplir las especificaciones de gama y la última versión principal del sistema; los modelos descatalogados no se admiten",
+   "cite": "PPT p.14–17"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -4,
+   "task": "Genera el DEUC en línea y prepara el anexo A.1 con los lotes a los que te presentas (sobre A)",
+   "cite": "PCAP p.14–15",
+   "help": "Lista de lotes y documentos del sobre A"
+  },
+  {
+   "when": -3,
+   "task": "Redacta la memoria técnica de cada lote (máximo 25 páginas, letra de 11 puntos o más, sin precios) y el plan preliminar de transición (sobre B)",
+   "cite": "PCAP p.15–16",
+   "help": "Plantilla de memoria por lote (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Rellena los anexos C.1, C.2 o C.3 con precios unitarios, importe evaluable, IVA y compromisos (sobre C)",
+   "cite": "PCAP p.17 · PCAP p.21–25",
+   "help": "Cálculo de E1, E2 y E3 por lote"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP dice que Axaragua no es Administración Pública, pero le concede prerrogativas de la Administración (interpretar, modificar y resolver el contrato)",
+   "cite": "PCAP p.4 · PCAP p.18"
+  },
+  {
+   "text": "La solvencia económica y técnica usa la «anualidad media del lote» y menciona el valor estimado, sin fijar la base de cálculo. Hemos usado el presupuesto de 24 meses ÷ 2",
+   "cite": "PCAP p.11–12"
+  },
+  {
+   "text": "El importe de referencia de anormalidad del lote 2 (34.502,40 €) es inferior al presupuesto (35.940,00 €) porque descuenta las partidas a justificar",
+   "cite": "PCAP p.9 · PCAP p.25"
+  }
+ ]
+}

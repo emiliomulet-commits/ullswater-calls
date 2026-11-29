@@ -1,0 +1,475 @@
+{
+ "schema": 1,
+ "id": "20957212",
+ "reviewed": "2026-11-29",
+ "title": "Suministro de portátiles ligeros y mantenimiento de 36 meses para una mutua de Madrid",
+ "buyer": "Fraternidad-Muprespa",
+ "buyer_key": "Gerencia de Fraternidad Muprespa - Mútua Colaboradora con la Seguridad Social nº 275",
+ "province": "Madrid",
+ "cpv": "30213100",
+ "ref": "PIC2027_34163",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=CTEvHJAaUojN3k3tjedSGw%3D%3D",
+ "deadline": "2026-12-04",
+ "deadline_time": "23:59",
+ "questions_until": "2026-11-27",
+ "questions_cite": "PCAP p.9",
+ "opening_days": null,
+ "opening_cite": "El pliego no fija el calendario de apertura",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suministro de portátiles, accesorios, clonado y mantenimiento de 36 meses (lote único)",
+   "budget": 132720,
+   "months": 40
+  }
+ ],
+ "lots_cite": "PCAP p.25–26",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Contrato único; el pliego indica que no se puede dividir en lotes.",
+ "lots_rule_cite": "PCAP p.25–26",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 132000,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor de los 3 últimos ejercicios de al menos 132.000 €",
+   "question": "¿Cuál fue tu volumen anual de negocios en tu mejor año de los últimos 3, en el ámbito de este contrato?",
+   "unit": "€",
+   "cite": "PCAP p.35",
+   "proof": "Declaración responsable; la Mutua puede pedir las cuentas"
+  },
+  {
+   "id": "supplies",
+   "kind": "number_min",
+   "min": 2,
+   "label": "Solvencia técnica (suministros)",
+   "rule": "Al menos 2 suministros de igual o similar naturaleza (CPV 302) de al menos 132.000 € cada uno en los últimos 3 años",
+   "question": "¿Cuántos suministros de equipos informáticos de al menos 132.000 € has hecho en los últimos 3 años?",
+   "unit": "",
+   "cite": "PCAP p.35",
+   "proof": "Certificados del cliente público, o certificado o declaración del cliente privado con documentos de respaldo"
+  },
+  {
+   "id": "iso",
+   "kind": "yesno",
+   "label": "Certificados ISO 9001 y 14001",
+   "rule": "Certificados vigentes de ISO 9001:2015 y UNE-EN ISO 14001 emitidos por entidad acreditada por ENAC o equivalente",
+   "question": "¿Tienes vigentes los certificados ISO 9001:2015 y UNE-EN ISO 14001?",
+   "cite": "PCAP p.35–36",
+   "proof": "Certificados en vigor"
+  },
+  {
+   "id": "carbon",
+   "kind": "yesno",
+   "label": "Huella de carbono",
+   "rule": "Inscripción en el Registro de huella de carbono con cálculo de alcance 1+2 del año anterior",
+   "question": "¿Estás inscrito en el Registro de huella de carbono y tienes el cálculo de alcance 1+2 del año anterior?",
+   "cite": "PCAP p.36",
+   "proof": "Certificado actualizado de inscripción y cálculo"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 60,
+   "formula": "proportional",
+   "k_pct": null,
+   "single_k_pct": null,
+   "how": "Se puntúa el % de descuento sobre el precio máximo unitario de 2.212 €. La fórmula del pliego está mal escrita; se confirma con la Mutua antes de fijar la rebaja.",
+   "note": "Fórmula provisional: reparto proporcional al descuento. Pendiente de confirmar el texto del pliego.",
+   "cite": "PCAP p.30–31"
+  },
+  {
+   "id": "ssd",
+   "kind": "choice",
+   "name": "SSD autocifrado TCG Opal 2.0",
+   "pts": 5,
+   "question": "¿El SSD es autocifrado por hardware y cumple TCG Opal 2.0 (o equivalente)?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 5
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.31"
+  },
+  {
+   "id": "ram",
+   "kind": "choice",
+   "name": "Memoria RAM por encima de 16 GB",
+   "pts": 5,
+   "question": "¿Qué memoria RAM incluye el equipo ofertado?",
+   "options": [
+    {
+     "label": "Más de 16 GB",
+     "pts": 5
+    },
+    {
+     "label": "16 GB",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.31"
+  },
+  {
+   "id": "fingerprint",
+   "kind": "choice",
+   "name": "Lector de huella integrado",
+   "pts": 3,
+   "question": "¿El equipo tiene lector de huella integrado en el chasis o en el botón de encendido?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 3
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.31"
+  },
+  {
+   "id": "battery",
+   "kind": "choice",
+   "name": "Capacidad de la batería",
+   "pts": 5,
+   "question": "¿Cuántos Wh tiene la batería?",
+   "options": [
+    {
+     "label": "Más de 60 Wh",
+     "pts": 5
+    },
+    {
+     "label": "Entre 56 y 60 Wh",
+     "pts": 3
+    },
+    {
+     "label": "Menos de 56 Wh (no cumple el mínimo)",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.31"
+  },
+  {
+   "id": "fast_charge",
+   "kind": "choice",
+   "name": "Carga rápida",
+   "pts": 4,
+   "question": "¿La batería recupera al menos el 50 % en 30 minutos con carga rápida homologada?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 4
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.31"
+  },
+  {
+   "id": "webcam_tnr",
+   "kind": "choice",
+   "name": "Webcam con TNR",
+   "pts": 2,
+   "question": "¿La webcam incorpora por hardware reducción temporal de ruido (TNR) activa con poca luz?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 2
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.32"
+  },
+  {
+   "id": "weight",
+   "kind": "choice",
+   "name": "Peso inferior a 1 kg",
+   "pts": 5,
+   "question": "¿Cuánto pesa la configuración, con batería y sin cargador externo?",
+   "options": [
+    {
+     "label": "Menos de 1.000 g",
+     "pts": 5
+    },
+    {
+     "label": "Entre 1.000 y 1.100 g",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.32"
+  },
+  {
+   "id": "mouse",
+   "kind": "choice",
+   "name": "Ratón inalámbrico dual",
+   "pts": 2,
+   "question": "¿El ratón tiene además de USB conectividad Bluetooth?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 2
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.32"
+  },
+  {
+   "id": "gan",
+   "kind": "choice",
+   "name": "Cargador adicional GaN ultra-compacto",
+   "pts": 2,
+   "question": "¿Incluye un segundo cargador con tecnología GaN, USB-C y dimensiones reducidas?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 2
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.32"
+  },
+  {
+   "id": "unified_pack",
+   "kind": "choice",
+   "name": "Suministro unificado en un embalaje",
+   "pts": 3,
+   "question": "¿Portátil y accesorios van en un único embalaje común de fábrica?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 3
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.32"
+  },
+  {
+   "id": "eco_pack",
+   "kind": "choice",
+   "name": "Eco-empaquetado",
+   "pts": 1,
+   "question": "¿El embalaje es 100 % libre de plásticos de un solo uso y de materiales reciclados certificados?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 1
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.32"
+  },
+  {
+   "id": "disk_retention",
+   "kind": "choice",
+   "name": "Retención de disco duro averiado",
+   "pts": 2,
+   "question": "¿Ofreces el servicio de retención del disco averiado para su destrucción interna?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 2
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.33"
+  },
+  {
+   "id": "failure_log",
+   "kind": "choice",
+   "name": "Sistema de registro y análisis de averías",
+   "pts": 1,
+   "question": "¿Ofreces una plataforma para consultar averías, histórico y exportar datos?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 1
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.33"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 30,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.33",
+  "note": "Aquí la anormalidad se mide por descuento alto, no por baja de precio: umbral de la media de descuentos más 20 puntos (ejemplo del pliego: media 15 %, umbral 35 %). Con una sola oferta, descuento medio superior al 30 %. Entre empresas de un mismo grupo solo cuenta la más baja. Pendiente de confirmar si son puntos o un 20 % relativo."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no prevé presencia en obra. El esfuerzo principal es preparar las muestras, las fichas técnicas, la declaración de embalaje y el clonado."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.34",
+  "note": "No se exige garantía provisional ni definitiva"
+ },
+ "risk_flags": [
+  {
+   "id": "samples",
+   "label": "Muestras obligatorias si las piden; no presentarlas o presentarlas tarde supone exclusión",
+   "cite": "PCAP p.28–29",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades: 1 % al día por retraso en la entrega; 5, 10 o 30 % del mantenimiento; tope del 50 %",
+   "cite": "PCAP p.43–44",
+   "weight": 2
+  },
+  {
+   "id": "ens",
+   "label": "Certificado ENS categoría media obligatorio durante todo el contrato; si se pierde, puede haber resolución",
+   "cite": "PCAP p.39 · PCAP p.42",
+   "weight": 2
+  },
+  {
+   "id": "tight_delivery",
+   "label": "Entregas en 30 días (2 equipos máster) y 60 días (resto clonado); exceder plazos es falta muy grave",
+   "cite": "PCAP p.40–41 · PPT p.5",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Pago de equipos en un único pago tras la entrega; mantenimiento por trimestres adelantados; pago en 60 días",
+   "cite": "PCAP p.44–45",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite prestar solvencia a otra empresa, pero se debe acreditar un mínimo propio: 5 % del volumen de negocios y 1 contrato similar en 3 años",
+  "ute": true,
+  "subcontracting": "Permitida para el mantenimiento a través de un servicio técnico oficial; la gestión de incidencias y tickets no se puede subcontratar",
+  "cite": "PCAP p.8 · PCAP p.36 · PCAP p.44"
+ },
+ "specific_checks": [
+  {
+   "text": "Eres servicio técnico oficial del fabricante, o subcontratas a uno, y aportas el certificado más reciente emitido por el fabricante",
+   "cite": "PCAP p.38–39"
+  },
+  {
+   "text": "El certificado ENS debe emitirlo una entidad certificadora acreditada; una declaración tuya no vale",
+   "cite": "PCAP p.39"
+  },
+  {
+   "text": "Los equipos cumplen Energy Star, EPEAT 2019 Gold y MIL-STD-810G, con documentación que lo acredite",
+   "cite": "PPT p.4–5"
+  },
+  {
+   "text": "La plantilla de cumplimiento del PPT (Excel) y la ficha técnica están completas; si faltan, puede haber exclusión",
+   "cite": "PCAP p.37–38"
+  },
+  {
+   "text": "El precio por equipo, con mantenimiento y accesorios, no puede superar 2.212 € sin IVA",
+   "cite": "PCAP p.26 · PCAP p.31"
+  },
+  {
+   "text": "Si perteneces a un grupo empresarial, debes declararlo; solo cuenta la oferta más baja del grupo para el control de bajas anormales",
+   "cite": "PCAP p.11 · PCAP p.33"
+  },
+  {
+   "text": "No se puede declarar confidencial la oferta económica ni la oferta completa",
+   "cite": "PCAP p.9 · PCAP p.52"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -4,
+   "task": "Comprueba cada mínimo del PPT y cada mejora puntuable en el modelo que ofertarás",
+   "cite": "PPT p.3–5 · PCAP p.31–33",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -3,
+   "task": "Reúne los certificados: ISO 9001, ISO 14001, huella de carbono, ENS y servicio técnico oficial",
+   "cite": "PCAP p.35–39",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -2,
+   "task": "Prepara la declaración de embalaje, la ficha técnica y la explicación del sistema de averías (sobre 2)",
+   "cite": "PCAP p.32–33 · PCAP p.37–38",
+   "help": "Plantilla de cumplimiento del PPT"
+  },
+  {
+   "when": -1,
+   "task": "Firma las declaraciones del Sobre 1 y presenta ambos sobres en la Plataforma antes de las 23:59",
+   "cite": "PCAP p.10 · PCAP p.48–50",
+   "help": "Lista de comprobación de presentación"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La fórmula del precio aparece mal escrita («Peso × (% de descuento) 0,2»). No se sabe si es un exponente o una división.",
+   "cite": "PCAP p.31"
+  },
+  {
+   "text": "El plazo para preguntas (27 de noviembre de 2026) ya ha vencido a fecha de hoy.",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "El pliego no fija la fecha de cierre; la fecha viene del anuncio de la Plataforma.",
+   "cite": "PCAP p.10 · Anuncio PLACSP"
+  },
+  {
+   "text": "Solvencia técnica muy alta: 2 suministros de al menos 132.000 € cada uno, en un contrato de 132.720 €. Conviene valorar si es proporcionada.",
+   "cite": "PCAP p.35"
+  },
+  {
+   "text": "El mantenimiento tiene el CPV 50322000, fuera de la familia 302. No está claro si esa experiencia cuenta como similar.",
+   "cite": "PCAP p.25 · PCAP p.35"
+  },
+  {
+   "text": "La duración es de 40 meses, pero el pliego no dice desde cuándo se cuentan ni cómo encajan los 36 meses de mantenimiento.",
+   "cite": "PCAP p.27"
+  },
+  {
+   "text": "El umbral de baja anormal dice «superior en un 20 %», pero el ejemplo del pliego indica 20 puntos sobre la media.",
+   "cite": "PCAP p.33"
+  }
+ ]
+}
