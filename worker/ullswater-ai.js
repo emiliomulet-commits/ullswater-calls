@@ -1056,11 +1056,11 @@ async function topicTable(env) {
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS topic_cache (k TEXT PRIMARY KEY, answer TEXT NOT NULL, sources TEXT, ts INTEGER NOT NULL)").run();
   topicTableReady = true;
 }
-async function topicCacheGet(env, key) {
+async function topicCacheGet(env, key, ttlH = TOPIC_TTL_H) {
   if (!key || !env.DB) return null;
   try {
     await topicTable(env);
-    const r = await env.DB.prepare("SELECT answer, sources FROM topic_cache WHERE k = ?1 AND ts > ?2").bind(key, Math.floor(Date.now() / 1000) - TOPIC_TTL_H * 3600).first();
+    const r = await env.DB.prepare("SELECT answer, sources FROM topic_cache WHERE k = ?1 AND ts > ?2").bind(key, Math.floor(Date.now() / 1000) - ttlH * 3600).first();
     const sj = r ? JSON.parse(r.sources || "[]") : null; // v2 rows: {s: sources, g: suggestions}
     return r ? { answer: r.answer, sources: Array.isArray(sj) ? sj : (sj.s || []), suggest: Array.isArray(sj) ? [] : (sj.g || []), engine: "cache" } : null;
   } catch (e) { console.log("topic cache: " + (e.message || e)); return null; }
@@ -1071,6 +1071,30 @@ async function topicCachePut(env, key, r) {
     await topicTable(env);
     await env.DB.prepare("INSERT OR REPLACE INTO topic_cache (k, answer, sources, ts) VALUES (?1, ?2, ?3, ?4)").bind(key, r.answer, JSON.stringify({ s: r.sources || [], g: r.suggest || [] }), Math.floor(Date.now() / 1000)).run();
   } catch (e) { console.log("topic cache put: " + (e.message || e)); }
+}
+// Tender factsheets (fichas): the first question on a ficha page is answered once and saved (same ficha version + same question,
+// written alike), and a question that is one of the ficha's own FAQ is answered with that FAQ, without calling Claude.
+const FICHA_TTL_H = 30 * 24;
+const Q_STOP = new Set("que qué cual cuál como cómo cuanto cuánto cuantos cuántos cuando cuándo donde dónde para por con sin los las del una uno unos unas este esta esto ese esa hay son ser tiene tienen puedo puede pueden se me mi lo la el de en y o a al es si no".split(" "));
+function normQ(q) { return norm(String(q || "")).replace(/[^a-z0-9ñ ]+/g, " ").replace(/\s+/g, " ").trim(); }
+function qWords(q) { return new Set(normQ(q).split(" ").filter(w => w.length > 2 && !Q_STOP.has(w))); }
+function faqMatch(q, faq) {
+  const a = qWords(q), nq = normQ(q);
+  if (!a.size || !Array.isArray(faq)) return null;
+  let best = null, bs = 0;
+  for (const x of faq) {
+    if (!x || !x.q || !x.a) continue;
+    if (normQ(x.q) === nq) return x;
+    const b = qWords(x.q), inter = [...a].filter(w => b.has(w)).length, j = inter / (a.size + b.size - inter);
+    if (j > bs) { bs = j; best = x; }
+  }
+  return bs >= 0.75 ? best : null;
+}
+function fichaPage(b) {
+  const p = b.page || {}, host = String(p.host || "");
+  if (!/tenders\.|^ullswater-tenders-preview\./.test(host)) return null;
+  const m = String(p.path || "").match(/\/espana\/licitacion\/(\d+)\/?$/);
+  return m ? { id: m[1], base: `https://${host}` === TENDERS_PREVIEW ? TENDERS_PREVIEW : TENDERS } : null;
 }
 function sseOnce(req, r) {
   // a cached answer, streamed in a few chunks so the widget paints it like a live one
@@ -1369,9 +1393,23 @@ export default {
         }
         // cached topic answers are tied to the current data versions of calls, www and events: a new build of the web
         // (new calls, news, pages, figures) makes them stale at once, not after TOPIC_TTL_H hours
-        let tkey = topicKey(b);
-        if (tkey) { try { const d = await loadData(); tkey += "|" + ["c", "w", "e"].map(k => (d.ver && d.ver[k]) || "").join("|"); } catch (e) { tkey = null; } }
-        if (tkey && !qa) { const hit = await topicCacheGet(env, tkey); if (hit) { logQuestion(req, env, ctx, b, hit, Date.now()); return sseOnce(req, hit); } }
+        let tkey = topicKey(b), fttl = TOPIC_TTL_H;
+        const fp = !qa && b.stream && !(Array.isArray(b.history) && b.history.length) && String(b.q).length <= 300 ? fichaPage(b) : null;
+        if (fp) {
+          const g = await getTenderSpainFicha({ id: fp.id }, fp.base).catch(() => null), fi = g && g.ficha;
+          if (fi) {
+            const hit = faqMatch(b.q, fi.faq);
+            if (hit) {
+              const others = (fi.faq || []).filter(x => x !== hit && x.q).slice(0, 3).map(x => String(x.q));
+              const r = { answer: String(hit.a) + (hit.cite ? ` (${hit.cite})` : ""), sources: [], suggest: others, engine: "faq" };
+              logQuestion(req, env, ctx, b, r, Date.now());
+              return sseOnce(req, r);
+            }
+            tkey = "f1|" + fp.base + "|" + fp.id + "|" + (fi.reviewed || fi.updated || "") + "|" + normQ(b.q); fttl = FICHA_TTL_H;
+          }
+        }
+        if (tkey && !tkey.startsWith("f1|")) { try { const d = await loadData(); tkey += "|" + ["c", "w", "e"].map(k => (d.ver && d.ver[k]) || "").join("|"); } catch (e) { tkey = null; } }
+        if (tkey && !qa) { const hit = await topicCacheGet(env, tkey, fttl); if (hit) { logQuestion(req, env, ctx, b, hit, Date.now()); return sseOnce(req, hit); } }
         if (!env.ANTHROPIC_API_KEY || (!qa && !(await claudeBudgetLeft(env)))) {
           const t0 = Date.now(), r = await legacyAnswer(env, b); logQuestion(req, env, ctx, b, r, t0);
           if (b.stream && !r.error) {
