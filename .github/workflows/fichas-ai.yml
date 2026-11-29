@@ -39,6 +39,8 @@ jobs:
           FICHA_IDS_FILE: ${{ github.event.inputs.ids_file }}
           FICHA_OUT: ${{ github.event.inputs.out || 'tenders/fichas' }}
           FICHA_COLLECT: entries.xml
+          FICHA_ZIP_MONTHS: "8"
+          FICHA_COLLECT_MINUTES: "50"
         run: python tools/ficha_ai.py
       - if: github.event.inputs.ids_file != ''
         uses: actions/upload-artifact@v4
