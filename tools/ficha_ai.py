@@ -468,6 +468,9 @@ def select_pages(parts, budget):
                 continue
             keep.setdefault(p["code"], set()).add(i); used += n
     for p in rest:
+        # a budget / mediciones document (most pages with «capítulo», «presupuesto»…, whatever the file is called)
+        bud = sum(1 for t in p["pages"] if re.search(OBRAS_HINT_WORDS["budget"], obras_rules.norm(t)))
+        budget_doc = len(p["pages"]) >= 8 and bud >= 0.3 * len(p["pages"]) or bool(re.search(r"presupuesto|medicion", obras_rules.norm(p.get("name", ""))))
         for i, t in enumerate(p["pages"], 1):
             tt = obras_rules.norm(t)
             n = len(re.sub(r"[ \t]{2,}", " ", t))
@@ -475,6 +478,10 @@ def select_pages(parts, budget):
                 continue
             sc = sum(6 if k == "budget" else 3 if k in ("capacity", "funds") else 2 if k in ("tech", "award", "green") else 1
                      for k, rx in OBRAS_HINT_WORDS.items() if re.search(rx, tt))
+            if re.search(r"resumen (general )?(de(l)? )?presupuesto|resumen por capitulos|resumen de capitulos|presupuesto de ejecucion material asciende", tt):
+                sc += 12  # the one page with every chapter and its amount: the trades section depends on it (29-11 pilot: sent 0 of 197 budget pages)
+            if budget_doc and i > len(p["pages"]) - 4:
+                sc += 8  # the chapter summary is usually on the last pages of the budget document
             if i <= 3:  # first pages: index, object, summary of the project
                 sc += 2
             if p["code"].startswith("PPT") and i <= 15:

@@ -54,6 +54,8 @@ def review(f, usage=None):
     sc = num(tech.get("score"))
     if sc is not None and pem:
         w = sum(num(i.get("eur")) or 0 for i in tech.get("items") or []) / pem
+        if w == 0 and tech.get("items"):
+            w = 0.005  # technology present but without amount: counted as under 1 % of the PEM
         band = next(((lo, hi) for a, b, lo, hi in TECH_BANDS if (w == 0 and a == b == 0) or (a < w <= b)), (0, 100))
         (ok if band[0] - 5 <= sc <= band[1] + 5 else bad).append(f"tecnología {sc:.0f} con peso {100 * w:.1f} % (esperado {band[0]}–{band[1]})")
         if any(re.search(r"fotovolt|climatiz", i.get("label", ""), re.I) and not re.search(r"monitor|control|gesti", i.get("label", ""), re.I) for i in tech.get("items") or []):
