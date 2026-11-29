@@ -1,0 +1,204 @@
+{
+ "schema": 1,
+ "id": "21008700",
+ "reviewed": "2026-11-29",
+ "title": "Conexión privada con Microsoft Azure para la Subsecretaría de Hacienda (ExpressRoute y migración a Spain-Central)",
+ "buyer": "Ministerio de Hacienda (Subsecretaría)",
+ "buyer_key": "Subdirección General de Gestión Financiera y Asuntos Generales",
+ "province": "Madrid",
+ "cpv": "64200000",
+ "ref": "A01012601124",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=y2aCHO663HxJ8Trn0ZPzLw%3D%3D",
+ "deadline": "2026-12-14",
+ "deadline_time": "19:00",
+ "questions_until": null,
+ "questions_cite": null,
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Conectividad ExpressRoute, equipamiento de red y migración de región (contrato único)",
+   "budget": 35744.39,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.49 · PCAP p.54",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Contrato no dividido en lotes: un único importe de 35.744,39 € sin IVA.",
+ "lots_rule_cite": "PCAP p.49 · PCAP p.54",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 37484.27,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor año de los 3 últimos de al menos 37.484,27 € sin IVA",
+   "question": "¿Cuál fue tu facturación sin IVA en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.62–63",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil e inscripción en el ROLESP"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 25021.07,
+   "label": "Solvencia técnica",
+   "rule": "Servicios de igual o similar naturaleza (3 primeros dígitos del CPV 642) en los 3 últimos años, con importe anual acumulado de al menos 25.021,07 € sin IVA en el año de mayor ejecución",
+   "question": "¿Cuánto has facturado sin IVA en servicios de telecomunicaciones o conectividad en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.63–64",
+   "proof": "Relación de servicios (ANEXO V.1) con certificados de buena ejecución: importe, fecha y destinatario"
+  },
+  {
+   "id": "provider",
+   "kind": "yesno",
+   "label": "Operador con acuerdo oficial de Microsoft",
+   "rule": "El operador de conectividad propuesto debe figurar como ExpressRoute Connectivity Provider para Spain-Central en la web oficial de Microsoft",
+   "question": "¿El operador de conectividad que usarías aparece como proveedor de ExpressRoute para la región Spain-Central en la web oficial de Microsoft?",
+   "cite": "PCAP p.65–66 · PPT p.6",
+   "proof": "Verificación en la web oficial de Microsoft y declaración del operador"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (precio total del servicio)",
+   "pts": 100,
+   "formula": "linear_min",
+   "how": "La oferta más baja obtiene 100 puntos y las demás, puntos proporcionales según la fórmula del pliego. El pliego no deja leer completos los símbolos de la fórmula; usamos una escala lineal respecto a la oferta más baja como hipótesis.",
+   "note": "Precio = alta + cuota mensual × meses (conectividad y equipamiento) + migración. Confirmar la fórmula exacta con el órgano de contratación.",
+   "cite": "PCAP p.72–73"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.73–74",
+  "note": "El cuadro remite al artículo 85 del RGLCAP pero deja sin cifrar los parámetros (XX, ZZ, factores 0,90 y 0,85). El umbral de 10 puntos es una referencia nuestra: confirmarlo con el órgano de contratación."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 288,
+  "note": "Horas de consultoría y migración según la tabla de honorarios (el desglose de costes indica 306 horas). Las cuotas mensuales de conectividad y equipamiento no requieren esfuerzo de personal adicional."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.28 · PCAP p.104",
+  "note": "Tras la corrección de 16/11/2026 la base es el presupuesto base sin IVA (1.787,22 €). El texto anterior hablaba del precio final ofertado. No hay garantía complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "ans",
+   "label": "Penalizaciones automáticas por disponibilidad (3 % y 8 %) y por migración tardía (5 % acumulativo)",
+   "cite": "PCAP p.81–82",
+   "weight": 3
+  },
+  {
+   "id": "migration",
+   "label": "Migración de región en 2 meses con coexistencia de ambas regiones y cronograma aprobado previamente",
+   "cite": "PPT p.7",
+   "weight": 2
+  },
+  {
+   "id": "delay",
+   "label": "Demora: 10 € diarios por cada 1.000 € del precio del contrato",
+   "cite": "PCAP p.82",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite integrar solvencia de otra entidad (art. 75 LCSP), con responsabilidad solidaria si el pliego lo exige. El cuadro de responsabilidad solidaria aparece sin marcar.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.15–16 · PCAP p.65 · PCAP p.69–70 · PCAP p.83"
+ },
+ "specific_checks": [
+  {
+   "text": "El operador de conectividad debe tener acuerdo oficial con Microsoft y figurar en su web para Spain-Central; sin esa verificación no hay adjudicación",
+   "cite": "PCAP p.66 · PPT p.6"
+  },
+  {
+   "text": "Hay que ofrecer 4 routers (2 por CPD), de uso exclusivo para este servicio, con PoP único en Madrid y redundancia IntraPoP",
+   "cite": "PPT p.6"
+  },
+  {
+   "text": "El cronograma de migración debe ser aprobado por el cliente antes de empezar",
+   "cite": "PPT p.7"
+  },
+  {
+   "text": "Antes de formalizar hay que declarar dónde estarán los servidores y desde dónde se prestará el servicio",
+   "cite": "PCAP p.76 · PCAP p.88"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Verifica en la web oficial de Microsoft que tu operador figura como proveedor de ExpressRoute para Spain-Central",
+   "cite": "PCAP p.65–66",
+   "help": "Comprobación en la web de Microsoft (próximamente: checklist)"
+  },
+  {
+   "when": -5,
+   "task": "Prepara la relación de servicios de los 3 últimos años con certificados de buena ejecución (ANEXO V.1)",
+   "cite": "PCAP p.63–64 · PCAP p.96",
+   "help": "Plantilla del ANEXO V.1 (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el precio en el ANEXO IV (alta y cuota mensual de cada servicio, migración y totales) y el ANEXO III",
+   "cite": "PCAP p.21 · PCAP p.94–95",
+   "help": "Simulador de precio por fórmula (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Garantía definitiva: el texto original dice precio final ofertado; la corrección de 16/11/2026 dice presupuesto base sin IVA",
+   "cite": "PCAP p.28 · PCAP p.104"
+  },
+  {
+   "text": "Modificaciones previstas: el cuadro marca un límite del 20 %, pero el valor estimado asigna 0 €",
+   "cite": "PCAP p.85 · PCAP p.56"
+  },
+  {
+   "text": "Clasificación: el cuadro marca «No», pero aparece el grupo V, subgrupo 4.1 con «Sí»",
+   "cite": "PCAP p.64–65"
+  },
+  {
+   "text": "Sistema de precio: a tanto alzado en el cuadro, pero el objeto es por precios unitarios con importe máximo",
+   "cite": "PCAP p.56 · PCAP p.49"
+  },
+  {
+   "text": "Sobres: aparecen las dos opciones (sobre único y dos sobres); sin juicio de valor, se trata como sobre único",
+   "cite": "PCAP p.71–72"
+  },
+  {
+   "text": "Baja anormal: parámetros sin cifrar (XX, ZZ y factores 0,90 y 0,85)",
+   "cite": "PCAP p.73–74"
+  },
+  {
+   "text": "Horas de migración: 288 en la tabla de honorarios y 306 en el desglose de costes",
+   "cite": "PCAP p.59–60"
+  },
+  {
+   "text": "Subrogación: remite al ANEXO IX, que no figura entre los documentos",
+   "cite": "PCAP p.86"
+  },
+  {
+   "text": "La fecha de cierre (14/12/2026 19:00) procede del anuncio de la Plataforma, no de los pliegos",
+   "cite": "Anuncio PLACSP"
+  }
+ ]
+}

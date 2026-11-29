@@ -1,0 +1,244 @@
+{
+ "schema": 1,
+ "id": "20836815",
+ "reviewed": "2026-11-29",
+ "title": "Plataforma de datos y cuadros de mando para la Zona Franca de Barcelona",
+ "buyer": "Consorci de la Zona Franca de Barcelona",
+ "buyer_key": "Consorci de la Zona Franca de Barcelona",
+ "province": "Barcelona",
+ "cpv": "72220000",
+ "ref": "Exp. 63/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=H%2BZN2niFIxBPpzdqOdhuWg%3D%3D",
+ "deadline": "2026-12-04",
+ "deadline_time": "10:00",
+ "questions_until": "2026-11-22",
+ "questions_cite": "PCAP p.27",
+ "opening_days": null,
+ "opening_cite": "PCAP p.30",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 49,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio único: plataforma de datos, proyectos analíticos, gestión del cambio y gobierno del dato",
+   "budget": 305439.0,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.3–6",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No se divide en lotes (PCAP p.3)",
+ "lots_rule_cite": "PCAP p.4",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 229079.25,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios en tu mejor año de los 3 últimos de al menos 229.079,25 €",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.8",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 106903.65,
+   "label": "Solvencia técnica",
+   "rule": "Trabajos de igual naturaleza (proyectos Data Driven) en 3 años, al menos 106.903,65 € en el mejor año",
+   "question": "¿Cuánto has facturado en proyectos Data Driven en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.8",
+   "proof": "Relación de servicios con fecha y destinatario, y certificados"
+  },
+  {
+   "id": "dd_projects",
+   "kind": "number_min",
+   "min": 2,
+   "label": "Proyectos Data Driven de inicio a fin",
+   "rule": "Al menos 2 proyectos Data Driven ejecutados de inicio a fin en 3 años",
+   "question": "¿Cuántos proyectos Data Driven de inicio a fin has ejecutado en los últimos 3 años?",
+   "unit": "proyectos",
+   "cite": "PCAP p.8",
+   "proof": "Certificados del cliente"
+  },
+  {
+   "id": "maint",
+   "kind": "number_min",
+   "min": 2,
+   "label": "Mantenimiento de plataformas de datos",
+   "rule": "Al menos 2 servicios de mantenimiento de plataformas de datos en 3 años",
+   "question": "¿Cuántos servicios de mantenimiento de plataformas de datos has hecho en los últimos 3 años?",
+   "unit": "servicios",
+   "cite": "PCAP p.8",
+   "proof": "Certificados del cliente"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo de 7 perfiles",
+   "rule": "Siete perfiles con formación universitaria TI o equivalente y experiencia mínima: Project Manager 5 años (2 con Administración Pública); Business Analyst 3; Data Engineer 3; Cloud Engineer 3; Data Architect 5 (con 2 proyectos de integración multiorganizacional); Data Governance Lead 5; Data Scientist 3",
+   "question": "¿Tienes los 7 perfiles del pliego, cada uno con la experiencia exigida?",
+   "cite": "PCAP p.9–11",
+   "proof": "CV firmados, títulos, certificados y vida laboral"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "team_judgement",
+   "kind": "judgement",
+   "name": "Equipo del servicio",
+   "pts": 9,
+   "how": "Formación (3) y experiencia previa (6), por niveles 100/75/50/0 %",
+   "cite": "PCAP p.11–13"
+  },
+  {
+   "id": "plan_judgement",
+   "kind": "judgement",
+   "name": "Planificación y metodología",
+   "pts": 15,
+   "how": "Planificación (7), seguimiento (5), riesgos y puesta en servicio (3), por niveles 100/75/50/0 %",
+   "cite": "PCAP p.11–13"
+  },
+  {
+   "id": "exec_judgement",
+   "kind": "judgement",
+   "name": "Ejecución del contrato",
+   "pts": 25,
+   "how": "Solución tecnológica (10), modelo de ejecución (9), gestión del cambio (3), gobierno del dato (3), por niveles 100/75/50/0 %",
+   "cite": "PCAP p.11–13"
+  },
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 49,
+   "formula": "linear_min",
+   "vp": 4,
+   "how": "49 × [1 − ((tu oferta − la mejor oferta) ÷ presupuesto) × 1/4]; las ofertas por encima del presupuesto se descartan",
+   "note": "Fórmula literal del pliego con valor de ponderación 4. Efecto muy plano. El pliego menciona además una media para la baja anormal. Confirmar.",
+   "cite": "PCAP p.14–15"
+  },
+  {
+   "id": "response",
+   "kind": "choice",
+   "name": "Tiempo de respuesta del soporte técnico",
+   "pts": 2,
+   "question": "¿En cuánto tiempo responde tu soporte técnico a una incidencia?",
+   "options": [
+    {
+     "label": "4 horas o menos",
+     "pts": 2
+    },
+    {
+     "label": "Más de 4 y hasta 6 horas",
+     "pts": 1
+    },
+    {
+     "label": "Más de 6 y hasta 8 horas",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.15 · PCAP p.60"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.16",
+  "note": "Con una oferta: más de 25 puntos porcentuales por debajo del presupuesto. Con dos: más de 20 por debajo de la otra (el pliego no lo define bien). Con tres o más: más de 20 por debajo de la media. Confirmar con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 800,
+  "note": "Bolsa máxima de 800 horas anuales (PCAP p.5). No está garantizada."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.12 · PCAP p.31"
+ },
+ "risk_flags": [
+  {
+   "id": "variable_pool",
+   "label": "La bolsa de horas no está garantizada; el CZFB no tiene que agotarla",
+   "cite": "PCAP p.5 · PCAP p.7",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 10 % del precio y del 1 % mensual por cada ANS incumplido",
+   "cite": "PCAP p.18",
+   "weight": 2
+  },
+  {
+   "id": "payment_timing",
+   "label": "El CZFB puede cambiar cómo cuenta los 30 días de pago",
+   "cite": "PCAP p.40",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito de la entidad (Anexo VII); esa entidad responde solidariamente",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.9 · PCAP p.27–28 · PCAP p.46"
+ },
+ "specific_checks": [
+  {
+   "text": "El equipo de 7 perfiles es vinculante; cambiarlo sin autorización del CZFB puede llevar a resolver el contrato",
+   "cite": "PCAP p.9 · PCAP p.42"
+  },
+  {
+   "text": "No pueden concurrir empresas adjudicatarias de la vigilancia o dirección de estas prestaciones, ni sus vinculadas",
+   "cite": "PCAP p.23–24"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -8,
+   "task": "Revisa y firma la declaración responsable (Anexo I) y el DEUC (sobre 1)",
+   "cite": "PCAP p.27–28 · PCAP p.55–57",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Prepara la oferta económica (Anexo II) con la parte fija y el precio unitario de la bolsa (sobre 3)",
+   "cite": "PCAP p.30 · PCAP p.59–60",
+   "help": "Simulador de precio (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Redacta la memoria técnica con la numeración del Anexo VIII, máximo 40 páginas (sobre 2)",
+   "cite": "PCAP p.68–70",
+   "help": "Lo que te falta según este diagnóstico"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La garantía definitiva se fija sobre el presupuesto (PCAP p.12) y otro punto la fija sobre el importe de adjudicación (PCAP p.35)",
+   "cite": "PCAP p.12 · PCAP p.35"
+  },
+  {
+   "text": "El periodo de garantía es la vigencia del contrato en el PCAP y entre 3 semanas y 2 meses en el PPT",
+   "cite": "PCAP p.12 · PPT p.20"
+  },
+  {
+   "text": "El anexo IX dice que no hay tratamiento de datos personales; la cláusula de cesión y la cláusula 36 dicen que sí",
+   "cite": "PCAP p.71 · PCAP p.16–18"
+  },
+  {
+   "text": "La fórmula del precio usa la mejor oferta, pero la baja anormal menciona la media; el efecto de la fórmula es muy plano",
+   "cite": "PCAP p.15–16"
+  }
+ ]
+}

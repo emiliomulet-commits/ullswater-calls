@@ -1,0 +1,335 @@
+{
+ "schema": 1,
+ "id": "20997551",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento evolutivo del Registro General de Aguas (EJIE)",
+ "buyer": "EJIE, S.A. (Sociedad Informática del Gobierno Vasco)",
+ "buyer_key": "EJIE, S.A. - Sociedad Informática del Gobierno Vasco",
+ "province": "Álava",
+ "cpv": "72212481",
+ "ref": "EJIE-2026-149",
+ "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso766541/es_doc/index.html",
+ "deadline": "2026-12-10",
+ "deadline_time": "10:00",
+ "questions_until": "2026-11-28",
+ "questions_cite": "PCAP p.2",
+ "opening_days": null,
+ "opening_cite": "PCAP p.72–73",
+ "platform": "KontratazioA (Plataforma de licitación electrónica de Euskadi)",
+ "envelopes": 3,
+ "judgement_pts": 49,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio completo (sin lotes)",
+   "budget": 205811.14,
+   "months": null
+  }
+ ],
+ "lots_cite": "PCAP p.13",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes. Un único contratista ejecuta el servicio completo.",
+ "lots_rule_cite": "PCAP p.13",
+ "requirements": [
+  {
+   "id": "insurance",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.5,
+   "label": "Seguro de riesgos profesionales",
+   "rule": "Póliza que cubra al menos el 50 % del presupuesto total sin IVA",
+   "question": "¿Qué importe cubre tu seguro de indemnización por riesgos profesionales (en €)?",
+   "unit": "€",
+   "cite": "PCAP p.35",
+   "proof": "Copia de la póliza y último recibo en vigor"
+  },
+  {
+   "id": "similar_projects",
+   "kind": "number_min",
+   "min": 2,
+   "label": "Proyectos similares",
+   "rule": "Al menos 2 proyectos de servicios similares en los últimos 5 años, de al menos 95.000 € sin IVA cada uno",
+   "question": "¿Cuántos proyectos similares de al menos 95.000 € sin IVA has ejecutado en los últimos 5 años?",
+   "unit": "",
+   "note": "Solo cuentan los proyectos de al menos 95.000 € sin IVA cada uno.",
+   "cite": "PCAP p.36",
+   "proof": "Certificados de buena ejecución o declaración responsable si el cliente es EJIE"
+  },
+  {
+   "id": "pm",
+   "kind": "yesno",
+   "label": "Jefe/a de proyecto",
+   "rule": "PMP o equivalente y al menos 5 años gestionando proyectos IT de desarrollo de aplicaciones",
+   "question": "¿Tu jefe/a de proyecto tiene certificado PMP (o equivalente) y al menos 5 años gestionando proyectos informáticos de desarrollo?",
+   "cite": "PCAP p.36",
+   "proof": "Título PMP, currículum y declaración responsable"
+  },
+  {
+   "id": "af",
+   "kind": "yesno",
+   "label": "Analista funcional",
+   "rule": "2 proyectos IT de 5 años en el entorno tecnológico y 2 proyectos de desarrollo del negocio de registro de aguas",
+   "question": "¿Tu analista funcional ha participado en 2 proyectos IT de los últimos 5 años en el entorno tecnológico del proyecto y en 2 proyectos de desarrollo de registros de aguas?",
+   "cite": "PCAP p.36–37",
+   "proof": "Currículum y declaración responsable de proyectos"
+  },
+  {
+   "id": "ap",
+   "kind": "yesno",
+   "label": "Analista programador/a",
+   "rule": "2 proyectos IT de los últimos 5 años en el entorno tecnológico del proyecto",
+   "question": "¿Tu analista programador/a ha participado en 2 proyectos IT de los últimos 5 años en el entorno tecnológico del proyecto?",
+   "cite": "PCAP p.37",
+   "proof": "Currículum y declaración responsable de proyectos"
+  },
+  {
+   "id": "pr",
+   "kind": "yesno",
+   "label": "Programador/a",
+   "rule": "Al menos un/a programador/a en el equipo",
+   "question": "¿Tienes al menos un/a programador/a asignado al servicio?",
+   "cite": "PCAP p.37",
+   "proof": "Currículum"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificado ENS (MEDIA)",
+   "rule": "Certificado de conformidad con el ENS, categoría MEDIA, en vigor. Si estás en proceso, puedes presentar oferta, pero debes tenerlo al ser adjudicataria",
+   "question": "¿Tienes certificado de conformidad con el ENS (categoría MEDIA) en vigor, o estás en proceso de certificación?",
+   "cite": "PCAP p.29–30 · PCAP p.44",
+   "proof": "Certificado expedido por organismo independiente"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "pm",
+   "label": "Jefe/a de proyecto (PMP)",
+   "short": "jefe de proyecto"
+  },
+  {
+   "id": "af",
+   "label": "Analista funcional",
+   "short": "analista funcional"
+  },
+  {
+   "id": "ap",
+   "label": "Analista programador/a",
+   "short": "analista programador"
+  },
+  {
+   "id": "pr",
+   "label": "Programador/a",
+   "short": "programador"
+  }
+ ],
+ "roles_question": "¿Qué perfiles ofreces y cuántas horas y porcentaje de dedicación tiene cada uno?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Proposición económica",
+   "pts": 46,
+   "formula": "proportional",
+   "how": "La oferta más barata obtiene 46 puntos; el resto, 46 × precio más bajo / precio de la oferta. El precio es la suma de las tarifas por perfil ponderadas (15, 20, 40 y 25 %).",
+   "cite": "PCAP p.48"
+  },
+  {
+   "id": "paridad",
+   "kind": "choice",
+   "name": "Compromiso de paridad",
+   "pts": 5,
+   "question": "¿La plantilla que ejecutará el contrato tendrá al menos un 40 % de mujeres, o un 15 % más que la media de la EPA?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 5
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.48–49"
+  },
+  {
+   "id": "j_contenido",
+   "kind": "judgement",
+   "name": "Contenido y alcance de la propuesta",
+   "pts": 6,
+   "how": "Niveles: deficiente 25 %, media 50 %, buena 75 %, excelente 100 % del máximo.",
+   "cite": "PCAP p.44–46"
+  },
+  {
+   "id": "j_analisis",
+   "kind": "judgement",
+   "name": "Análisis de requisitos y propuesta de servicios",
+   "pts": 19,
+   "how": "Mismos niveles (25, 50, 75, 100 %) según cubra los requisitos del PCT con detalle y mecanismos de control.",
+   "cite": "PCAP p.44–46"
+  },
+  {
+   "id": "j_planif",
+   "kind": "judgement",
+   "name": "Planificación, cronograma y fases",
+   "pts": 12,
+   "how": "Mismos niveles (25, 50, 75, 100 %) según la calidad de la planificación.",
+   "cite": "PCAP p.44–47"
+  },
+  {
+   "id": "j_equipo",
+   "kind": "judgement",
+   "name": "Dimensionamiento y organización del equipo",
+   "pts": 12,
+   "how": "Mismos niveles (25, 50, 75, 100 %) según suficiencia y organización de perfiles.",
+   "cite": "PCAP p.44–47"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.49",
+  "note": "Con 3 o más ofertas: más de 20 puntos porcentuales por debajo de la media. Con 2: más de 20 puntos por debajo de la otra. Con 1: más de un 25 % bajo presupuesto. Conviene confirmar con EJIE cómo se aplica con 2 ofertas."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas totales. El desglose por perfil y fase es orientativo (PPT p.24)."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.15",
+  "note": "Garantía provisional sin marcar en el pliego; no se prevé garantía complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "variable_billing",
+   "label": "Facturación variable: solo se cobra lo pedido y validado; el presupuesto es máximo, no mínimo",
+   "cite": "PCAP p.22",
+   "weight": 3
+  },
+  {
+   "id": "non_billable",
+   "label": "Hasta 3 meses de diagnóstico, transferencia y estabilización sin cobro",
+   "cite": "PCAP p.22 · PPT p.16",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por desviaciones (hasta el 10 % de la factura) e incumplimiento de indicadores",
+   "cite": "PCAP p.24 · PPT p.45",
+   "weight": 2
+  },
+  {
+   "id": "ens",
+   "label": "Certificado ENS (MEDIA) exigido antes de formalizar; sin él, exclusión",
+   "cite": "PCAP p.29–30 · PCAP p.44",
+   "weight": 2
+  },
+  {
+   "id": "team_lock",
+   "label": "Equipo fijo: cambios sin aprobación pueden resolver el contrato",
+   "cite": "PCAP p.64 · PCAP p.78",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite completar la solvencia con medios de terceros, con su DEUC y compromiso de disposición efectiva",
+  "ute": true,
+  "subcontracting": true,
+  "subcontracting_note": "La dirección y gestión del proyecto no se puede subcontratar, salvo con empresas vinculadas",
+  "cite": "PCAP p.17 · PCAP p.67–68 · PCAP p.70"
+ },
+ "specific_checks": [
+  {
+   "text": "La dirección y gestión del proyecto no se puede subcontratar (salvo empresas vinculadas, con escrituras y titularidad real)",
+   "cite": "PCAP p.17 · PCAP p.51"
+  },
+  {
+   "text": "Cambiar personal exige aprobación previa de EJIE con 15 días naturales de antelación; cambiarlo sin permiso puede resolver el contrato",
+   "cite": "PCAP p.78–79 · PCAP p.64"
+  },
+  {
+   "text": "Declaración responsable de ubicación de servidores y lugar de prestación (Anexo XV), y encargo de tratamiento (Anexo XIII) si hay datos personales",
+   "cite": "PCAP p.28 · PCAP p.137–149"
+  },
+  {
+   "text": "Anexo XXII (uso de IA): declarar si se usa IA. Si se usa IA generativa, avisar con un mes de antelación",
+   "cite": "PCAP p.29 · PCAP p.107"
+  },
+  {
+   "text": "Si la plantilla supera 50 personas, plan de igualdad inscrito",
+   "cite": "PCAP p.40 · PCAP p.67"
+  },
+  {
+   "text": "El sobre de juicio de valor no puede contener datos de precio ni de fórmulas: se excluye la oferta",
+   "cite": "PCAP p.34 · PCAP p.54"
+  },
+  {
+   "text": "Anexo I: máximo dos decimales, sin decimales ocultos ni celdas vacías",
+   "cite": "PCAP p.34"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Reúne el certificado ENS (categoría MEDIA) y la declaración responsable del ENS (sobre 1)",
+   "cite": "PCAP p.29–30 · PCAP p.160",
+   "help": "Certificado ENS (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Redacta la propuesta técnica (máximo 60 páginas, Arial 11) sin datos de precio (sobre 3)",
+   "cite": "PCAP p.33–34",
+   "help": "Guía de memoria técnica (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Rellena el Anexo I con las tarifas por perfil y el compromiso de paridad (sobre 2)",
+   "cite": "PCAP p.34 · PCAP p.119–120",
+   "help": "Simulador de tarifas (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Firma el DEUC, el Anexo II (adscripción), el Anexo X y el Anexo XXII (sobre 1)",
+   "cite": "PCAP p.66–67 · PCAP p.121 · PCAP p.164",
+   "help": "Borrador del DEUC (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP marca «no sujeto a regulación armonizada», pero el nombre del archivo y varias cláusulas citan SARA",
+   "cite": "PCAP p.1–2 · PCAP p.61–62"
+  },
+  {
+   "text": "La pila tecnológica combina Weblogic 8.1 y Geremua (sistemas existentes) con Spring Boot y Java 18; el apartado de JDK dice 17 y 21",
+   "cite": "PPT p.36 · PPT p.38 · PPT p.49–51"
+  },
+  {
+   "text": "Las tarifas máximas no tienen total calculado (casillas YY y ZZ). El precio ofertado no se puede verificar con el pliego",
+   "cite": "PCAP p.19–20 · PCAP p.48"
+  },
+  {
+   "text": "La columna de anualidades «suministros (sin IVA)» repite importes con IVA incluido",
+   "cite": "PCAP p.19"
+  },
+  {
+   "text": "El importe del seguro de solvencia está en blanco; el 50 % se calcula sobre 205.811,14 € (102.905,57 €)",
+   "cite": "PCAP p.35"
+  },
+  {
+   "text": "El plazo de presentación (10 de diciembre a las 10:00) no aparece en los pliegos; viene del anuncio",
+   "cite": "Anuncio (PLACSP)"
+  },
+  {
+   "text": "Las consultas admitían preguntas hasta el 28 de noviembre de 2026, fecha ya pasada a 29 de noviembre",
+   "cite": "PCAP p.2"
+  }
+ ]
+}

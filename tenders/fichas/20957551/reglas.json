@@ -1,0 +1,354 @@
+{
+ "schema": 1,
+ "id": "20957551",
+ "reviewed": "2026-11-29",
+ "title": "Consultor de gobierno del dato para la Oficina del proyecto Atlantis de la UME",
+ "buyer": "Isdefe",
+ "buyer_key": "Ingeniería de Sistemas para la Defensa de España, S.A., S.M.E., M.P. (Isdefe)",
+ "province": "Madrid",
+ "cpv": "72224000",
+ "ref": "2026-01484",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=6PjVvUK0gT99PLkba5eRog%3D%3D",
+ "deadline": "2026-12-21",
+ "deadline_time": "14:00",
+ "questions_until": "2026-12-09",
+ "questions_cite": "PCAP p.27",
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Perfil único de gobierno del dato, dedicación plena",
+   "budget": 79200.0,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.6–8",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: una sola oferta por licitador, sin variantes.",
+ "lots_rule_cite": "PCAP p.6 · PCAP p.32",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 123000,
+   "unit": "€",
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 123.000 € sin IVA en el mejor de los 3 últimos ejercicios",
+   "question": "¿Cuál fue tu volumen anual de negocios (sin IVA) en tu mejor año de los últimos tres?",
+   "cite": "PCAP p.11",
+   "proof": "Declaración del volumen de negocios y cuentas anuales"
+  },
+  {
+   "id": "tech_amount",
+   "kind": "number_min",
+   "min": 45000,
+   "unit": "€",
+   "label": "Solvencia técnica: importe",
+   "rule": "Al menos 45.000 € anuales acumulados en consultoría de gobierno del dato, en el año de mayor ejecución de los últimos 3",
+   "question": "¿Cuánto facturaste en consultoría de gobierno del dato en tu mejor año de los últimos tres?",
+   "cite": "PCAP p.11",
+   "proof": "Certificados de buena ejecución o declaración responsable"
+  },
+  {
+   "id": "tech_contracts",
+   "kind": "number_min",
+   "min": 3,
+   "unit": "contratos",
+   "label": "Solvencia técnica: contratos",
+   "rule": "Participación en al menos 3 contratos de servicios análogos en los últimos 3 años",
+   "question": "¿En cuántos contratos de gobierno del dato has participado en los últimos 3 años?",
+   "cite": "PCAP p.11",
+   "proof": "Certificados de buena ejecución"
+  },
+  {
+   "id": "coord",
+   "kind": "yesno",
+   "label": "Coordinador del contrato",
+   "rule": "Titulado universitario (MECES 2) con al menos 2 años de experiencia en gestión de proyectos. No puntúa",
+   "question": "¿Tienes una persona titulada universitaria con al menos 2 años de experiencia en gestión de proyectos para coordinar el contrato?",
+   "cite": "PCAP p.11–12",
+   "proof": "CV con periodos verificables"
+  },
+  {
+   "id": "profile_grade",
+   "kind": "yesno",
+   "label": "Titulación del consultor",
+   "rule": "Grado universitario STEM (MECES 2) del perfil profesional",
+   "question": "¿Tu consultor tiene un grado universitario en una carrera STEM?",
+   "cite": "PCAP p.17",
+   "proof": "Título oficial o homologado"
+  },
+  {
+   "id": "gen_years",
+   "kind": "number_min",
+   "min": 4,
+   "unit": "años",
+   "label": "Experiencia general",
+   "rule": "Al menos 4 años en proyectos TI o gestión de proyectos tecnológicos",
+   "question": "¿Cuántos años de experiencia en proyectos TI o gestión de proyectos tiene tu consultor?",
+   "cite": "PCAP p.17",
+   "proof": "CV con vida laboral"
+  },
+  {
+   "id": "gd_years",
+   "kind": "number_min",
+   "min": 4,
+   "unit": "años",
+   "label": "Experiencia en gobierno del dato",
+   "rule": "Al menos 4 años diseñando o implantando marcos, políticas y estándares de gobierno del dato (DAMA-DMBOK)",
+   "question": "¿Cuántos años de experiencia en gobierno del dato (marcos, políticas y estándares) tiene tu consultor?",
+   "cite": "PCAP p.17",
+   "proof": "CV, certificados de la empresa y vida laboral"
+  },
+  {
+   "id": "hsem",
+   "kind": "yesno",
+   "label": "Habilitación de seguridad de empresa (HSEM)",
+   "rule": "Habilitación de Seguridad de Empresa en grado CONFIDENCIAL o superior, en vigor (en UTE, todas las empresas para adjudicar)",
+   "question": "¿Tu empresa tiene la Habilitación de Seguridad de Empresa (HSEM) en grado CONFIDENCIAL o superior y en vigor?",
+   "cite": "PCAP p.9 · PCAP p.22",
+   "proof": "Resolución de la Autoridad Nacional de Seguridad"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 40,
+   "formula": "linear_min",
+   "how": "40 puntos para la oferta más baja. Las demás, en proporción: precio más bajo dividido por su precio, por 40. La media se cancela en la fórmula del pliego.",
+   "cite": "PCAP p.20–21"
+  },
+  {
+   "id": "ca1",
+   "kind": "choice",
+   "name": "Titulación STEM del consultor",
+   "pts": 10,
+   "question": "¿Qué titulación STEM tiene tu consultor?",
+   "options": [
+    {
+     "label": "Grado universitario STEM (MECES 2)",
+     "pts": 0
+    },
+    {
+     "label": "Licenciatura o máster STEM (MECES 3)",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.18",
+   "note": "Puntos de la bolsa técnica de 60 puntos, que se reparte frente a la mejor oferta técnica."
+  },
+  {
+   "id": "ca2",
+   "kind": "choice",
+   "name": "Experiencia general en TI o gestión de proyectos",
+   "pts": 10,
+   "question": "¿Cuántos años de experiencia general en proyectos TI o gestión de proyectos tiene tu consultor?",
+   "options": [
+    {
+     "label": "4 años",
+     "pts": 0
+    },
+    {
+     "label": "5 años",
+     "pts": 2
+    },
+    {
+     "label": "6 años",
+     "pts": 4
+    },
+    {
+     "label": "7 años",
+     "pts": 6
+    },
+    {
+     "label": "8 años",
+     "pts": 8
+    },
+    {
+     "label": "9 años o más",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.18",
+   "note": "Fórmula 2 × (T − 4), con tope de 10 puntos desde más de 9 años. Puntos de la bolsa técnica de 60."
+  },
+  {
+   "id": "ca3",
+   "kind": "choice",
+   "name": "Experiencia en gobierno del dato",
+   "pts": 20,
+   "question": "¿Cuántos años de experiencia en gobierno del dato (DAMA-DMBOK) tiene tu consultor?",
+   "options": [
+    {
+     "label": "4 años",
+     "pts": 0
+    },
+    {
+     "label": "5 años",
+     "pts": 5
+    },
+    {
+     "label": "6 años",
+     "pts": 10
+    },
+    {
+     "label": "7 años",
+     "pts": 15
+    },
+    {
+     "label": "8 años o más",
+     "pts": 20
+    }
+   ],
+   "cite": "PCAP p.19",
+   "note": "Fórmula 5 × (T − 4), con tope de 20 puntos desde más de 8 años. Puntos de la bolsa técnica de 60."
+  },
+  {
+   "id": "ca4",
+   "kind": "choice",
+   "name": "Certificaciones de gobierno del dato",
+   "pts": 20,
+   "question": "¿Qué certificaciones de gobierno del dato tiene tu consultor (con más de 6 meses de antigüedad)?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "CMMI-DMM",
+     "pts": 2
+    },
+    {
+     "label": "DCAM",
+     "pts": 3
+    },
+    {
+     "label": "CDMP",
+     "pts": 15
+    },
+    {
+     "label": "CDMP y DCAM",
+     "pts": 18
+    },
+    {
+     "label": "CDMP, DCAM y CMMI-DMM",
+     "pts": 20
+    }
+   ],
+   "cite": "PCAP p.19",
+   "note": "El pliego no dice expresamente si las certificaciones se suman; la tabla de combinaciones es nuestra lectura. Puntos de la bolsa técnica de 60."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 30,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.36–37",
+  "note": "Con varias ofertas, más de 20 unidades porcentuales por debajo de la media de bajadas. Con una sola oferta, más de 30 unidades porcentuales por debajo del presupuesto."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 1650,
+  "note": "Un perfil a dedicación plena: 1.650 horas al año (PPT 4), con 8 h diarias y 7 h en verano."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 10,
+  "cite": "PCAP p.44–46",
+  "note": "Garantía definitiva del 5 % del precio sin IVA. Si el adjudicatario está incurso en presunción de anormalidad, retención del 10 %."
+ },
+ "risk_flags": [
+  {
+   "id": "encargo",
+   "label": "El contrato depende de un encargo que aún no está en vigor; si no se firma o no se prorroga, se resuelve sin indemnización",
+   "cite": "PCAP p.62–63",
+   "weight": 3
+  },
+  {
+   "id": "availability",
+   "label": "Penalidades por disponibilidad: 100 % exigido; penalidad del 5 % del precio por debajo del 80 %",
+   "cite": "PCAP p.24–25",
+   "weight": 2
+  },
+  {
+   "id": "exclusive",
+   "label": "Perfil exclusivo y de dedicación plena; cambios sujetos a plazos y a aprobación de Isdefe",
+   "cite": "PCAP p.17 · PCAP p.25 · PPT p.6",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito de la entidad (Anexo VII) y responsabilidad solidaria",
+  "ute": true,
+  "subcontracting": false,
+  "cite": "PCAP p.11 · PCAP p.21 · PCAP p.33–34"
+ },
+ "specific_checks": [
+  {
+   "text": "Sin HSEM en grado CONFIDENCIAL no puedes adjudicarte el contrato; en UTE, todas las empresas deben tenerla para adjudicar",
+   "cite": "PCAP p.9 · PCAP p.22"
+  },
+  {
+   "text": "El consultor debe ser exclusivo y de dedicación plena; si se cambia antes de firmar, la oferta no se tiene en cuenta",
+   "cite": "PCAP p.17 · PPT p.4"
+  },
+  {
+   "text": "El coordinador del contrato debe aportarse si resultas adjudicatario, aunque no puntúa",
+   "cite": "PPT p.4 · PCAP p.11–12"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -8,
+   "task": "Revisa y firma el DEUC, la declaración de no prohibición de contratar (Anexo II) y los datos de notificación (Anexo V) (sobre 1)",
+   "cite": "PCAP p.33–35 · PCAP p.67 · PCAP p.74",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -6,
+   "task": "Rellena el Anexo III con el precio por hora y el total, y el Anexo III bis con los valores técnicos (sobre 2)",
+   "cite": "PCAP p.36–37 · PCAP p.68–70",
+   "help": "Simulador de precio por hora (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Reúne el CV del consultor firmado, títulos, vida laboral y certificados de CDMP, DCAM o CMMI-DMM si los tiene (sobre 2)",
+   "cite": "PCAP p.14–16 · PCAP p.19",
+   "help": "Lista de documentos según tus respuestas"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP indica el expediente 2026-01484 y la cabecera del PPT dice 2026-01284",
+   "cite": "PCAP p.1 · PPT p.3"
+  },
+  {
+   "text": "El PCAP menciona inicio del encargo el 1 de enero de 2027, pero el contrato arranca con la formalización",
+   "cite": "PCAP p.5 · PCAP p.29"
+  },
+  {
+   "text": "La penalidad por disponibilidad aparece como 5 % (cláusula 16) y como falta muy grave de 10,01 % a 20 % (cláusula 26.2)",
+   "cite": "PCAP p.24–25 · PCAP p.59"
+  },
+  {
+   "text": "El preaviso de cambios de equipo difiere entre PPT (15 días y 10 jornadas de traspaso) y PCAP (15 días naturales o 2 meses, y 5 o 10 jornadas)",
+   "cite": "PPT p.6 · PCAP p.25"
+  },
+  {
+   "text": "El pliego no dice si las certificaciones de gobierno del dato se suman; la tabla de combinaciones de la hoja es nuestra lectura",
+   "cite": "PCAP p.19"
+  }
+ ]
+}

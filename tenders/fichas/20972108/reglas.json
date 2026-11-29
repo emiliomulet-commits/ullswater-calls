@@ -1,0 +1,259 @@
+{
+ "schema": 1,
+ "id": "20972108",
+ "reviewed": "2026-11-29",
+ "title": "Licencias y soporte de las plataformas MDM de EJIE",
+ "buyer": "EJIE, S.A. (Sociedad Informática del Gobierno Vasco)",
+ "buyer_key": "EJIE, S.A. - Sociedad Informática del Gobierno Vasco",
+ "province": "Álava",
+ "cpv": "72600000",
+ "ref": "EJIE-2026-146",
+ "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso764350/es_doc/index.html",
+ "deadline": "2026-12-21",
+ "deadline_time": "10:00",
+ "questions_until": "2026-12-09",
+ "questions_cite": "PCAP p.2",
+ "opening_days": null,
+ "opening_cite": "PCAP p.80–81 (sin fecha indicada)",
+ "platform": "KontratazioA (Gobierno Vasco)",
+ "envelopes": 3,
+ "judgement_pts": 45,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Licencias y soporte del fabricante MDM de Osakidetza",
+   "budget": 180000,
+   "months": 24
+  },
+  {
+   "n": 2,
+   "label": "Servicio de soporte, operación y administración MDM corporativo",
+   "budget": 603750,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.18–19",
+ "max_lots_award": 2,
+ "max_lots_per_team": null,
+ "lots_rule": "No hay límite: una misma empresa puede ganar los dos lotes (PCAP p.13).",
+ "lots_rule_cite": "PCAP p.13",
+ "requirements": [
+  {
+   "id": "insurance",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Seguro de responsabilidad por riesgos profesionales (lote 2)",
+   "rule": "Seguro que cubra errores y omisiones del personal, con cobertura de al menos el importe del lote",
+   "question": "¿Qué importe máximo cubre tu seguro de responsabilidad por riesgos profesionales? (solo aplica al lote 2)",
+   "unit": "€",
+   "cite": "PCAP p.38",
+   "proof": "Copia de la póliza y último recibo"
+  },
+  {
+   "id": "ivanti",
+   "kind": "yesno",
+   "label": "Licencias Ivanti MobileIron (lote 1)",
+   "rule": "Al menos un suministro de licencias Ivanti MobileIron o similar en los últimos 3 años",
+   "question": "¿Has suministrado licencias Ivanti MobileIron (o equivalente) en los últimos 3 años?",
+   "cite": "PCAP p.39",
+   "proof": "Certificado de buena ejecución del cliente"
+  },
+  {
+   "id": "mdm_services",
+   "kind": "number_min",
+   "min": 500000,
+   "label": "Servicios de soporte MDM (lote 2)",
+   "rule": "Servicios de soporte de plataformas de movilidad MDM por al menos 500.000 € sin IVA en los últimos 3 años",
+   "question": "¿Cuánto has facturado en servicios de soporte de plataformas MDM en los últimos 3 años (sin IVA)?",
+   "unit": "€",
+   "cite": "PCAP p.39",
+   "proof": "Certificados de buena ejecución o declaración responsable con documentación"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo (lote 2)",
+   "rule": "Responsable de servicio (5 años en movilidad), ingeniero especialista MDM y seguridad (5 años, ITIL 4 MP o equivalente) y técnicos (48 meses y una certificación oficial MobileIron u Omnissa)",
+   "question": "¿Tienes un responsable de servicio, un ingeniero especialista MDM y técnicos con la experiencia y certificaciones exigidas?",
+   "cite": "PCAP p.39–40",
+   "proof": "Títulos, certificados y currículums con alta en plantilla"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificado ENS (categoría media)",
+   "rule": "Certificado de Conformidad con el ENS de categoría media, de organismo independiente, con alcance sobre los sistemas del servicio",
+   "question": "¿Tienes el certificado de conformidad con el Esquema Nacional de Seguridad de categoría media?",
+   "cite": "PCAP p.33–34 · PCAP p.47",
+   "proof": "Certificado ENS (o del fabricante si solo comercializas licencias)"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (lote 2)",
+   "pts": 50,
+   "formula": "mean_k",
+   "k_pct": 0,
+   "single_k_pct": 25,
+   "how": "Hasta 45 puntos de forma proporcional si la oferta iguala o supera la media; por debajo de la media, hasta 5 puntos más de forma lineal hasta la oferta más baja (50 puntos). El lote 1 solo puntúa precio.",
+   "cite": "PCAP p.56"
+  },
+  {
+   "id": "paridad",
+   "kind": "choice",
+   "name": "Compromiso de paridad (lote 2)",
+   "pts": 5,
+   "question": "¿La plantilla que ejecutará el contrato tendrá al menos un 40 % de mujeres (o un 15 % más que la media de la EPA por sexo y rama)?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 5
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.55–56"
+  },
+  {
+   "id": "technical",
+   "kind": "judgement",
+   "name": "Oferta técnica (juicio de valor, lote 2)",
+   "pts": 45,
+   "how": "La mejor propuesta recibe 45 y las demás, por regla de tres. Umbral mínimo de 22,5 puntos. Subcriterios: operación 8; mejora continua 5; procedimientos 2; perfiles 18; conocimiento 4; transición 4; continuidad 2; contingencia 2.",
+   "note": "Valoración por el equipo técnico de EJIE; no se puede puntuar automáticamente.",
+   "cite": "PCAP p.48–55"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.57",
+  "note": "Con 3 o más ofertas: más de 20 puntos porcentuales por debajo de la media. Con 2 ofertas: más de 20 puntos respecto de la otra. Con una sola oferta: más de un 25 % sobre el presupuesto."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 12250,
+  "note": "Horas de dedicación estimadas en 2 años para el lote 2 (sin compromiso de consumo efectivo; PPT p.23)."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.15",
+  "note": "Garantía definitiva solo para el lote 2. Sin garantía provisional."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades por niveles de servicio (3 % o 4 % por incumplimiento) con tope del 10 %",
+   "cite": "PCAP p.26–28",
+   "weight": 2
+  },
+  {
+   "id": "security",
+   "label": "Certificación ENS obligatoria y penalidades por incidentes de seguridad",
+   "cite": "PCAP p.31 · PCAP p.33–34",
+   "weight": 2
+  },
+  {
+   "id": "transfer",
+   "label": "Devolución del servicio: EJIE puede dejar de pagar si hay retrasos de más de 1 mes",
+   "cite": "PPT p.25–26",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a medios de empresas vinculadas o terceras, con su DEUC. Los roles de responsable e ingeniero especialista no se pueden subcontratar.",
+  "ute": true,
+  "subcontracting": "Permitida salvo los roles críticos del lote 2 (responsable de servicio e ingeniero especialista MDM)",
+  "cite": "PCAP p.16–17 · PCAP p.48 · PCAP p.75–76"
+ },
+ "specific_checks": [
+  {
+   "text": "El responsable de servicio y el ingeniero especialista MDM no se pueden subcontratar y deben ejecutarse por el adjudicatario",
+   "cite": "PCAP p.16–17 · PCAP p.59"
+  },
+  {
+   "text": "El lote 2 exige una ubicación principal a menos de 60 minutos del CPD de Vitoria y a menos de 75 minutos del CPD de Erandio",
+   "cite": "PCAP p.24"
+  },
+  {
+   "text": "El certificado ENS de categoría media debe estar a nombre del adjudicatario y de cada empresa que participe; si no, la oferta queda excluida",
+   "cite": "PCAP p.33–34"
+  },
+  {
+   "text": "La oferta económica admite máximo 2 decimales y sin celdas vacías; si no, se excluye",
+   "cite": "PCAP p.37 · PCAP p.129"
+  },
+  {
+   "text": "El sobre técnico no puede incluir datos de la oferta económica ni de fórmulas; máximo 40 páginas",
+   "cite": "PCAP p.36–37"
+  },
+  {
+   "text": "Si la oferta técnica obtiene menos de 22,5 puntos, queda excluida",
+   "cite": "PCAP p.55–56"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Envía las consultas al correo de contratación antes del 9 de diciembre (aclarar el producto del lote 1, la tabla de licencias y el plazo de transición)",
+   "cite": "PCAP p.2",
+   "help": "Plantilla de consultas (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Prepara el sobre 1: DEUC, anexos y certificado ENS",
+   "cite": "PCAP p.36 · PCAP p.79–80",
+   "help": "Lista de documentos (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Redacta la propuesta técnica del lote 2 (máximo 40 páginas, índice obligatorio)",
+   "cite": "PCAP p.36–37",
+   "help": "Índice del pliego (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Rellena el Anexo I con el precio por lote (máximo 2 decimales, sin celdas vacías)",
+   "cite": "PCAP p.37 · PCAP p.128–130",
+   "help": "Rebaja recomendada por lote"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El precio del lote 1 cita una licencia perpetua (MI-EMP-D-1YMA) mientras el resto de documentos describe una suscripción (MI-UEMP-D-1YSA)",
+   "cite": "PCAP p.19–20 · PPT p.6"
+  },
+  {
+   "text": "La tabla de licencias pide formato editable y, en la misma página, formato pdf",
+   "cite": "PCAP p.47"
+  },
+  {
+   "text": "La transición del pliego técnico (1 mes más 2 meses de transformación) no encaja con el calendario del pliego administrativo (fase 1 hasta el 31/03/2027)",
+   "cite": "PPT p.24 · PCAP p.13"
+  },
+  {
+   "text": "El lote 1 se adjudica por precio (PCAP p.56) y el resto del pliego habla de mejor relación calidad-precio (PCAP p.2, p.43)",
+   "cite": "PCAP p.2 · PCAP p.43 · PCAP p.56"
+  },
+  {
+   "text": "El importe de la póliza de seguro en el modelo de solvencia está en blanco",
+   "cite": "PCAP p.38"
+  },
+  {
+   "text": "Los pliegos no indican la fecha de publicación ni la fecha de cierre; la fecha de cierre (21/12/2026 10:00) procede del anuncio",
+   "cite": "Anuncio"
+  }
+ ]
+}

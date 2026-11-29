@@ -1,0 +1,262 @@
+{
+ "schema": 1,
+ "id": "20983028",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento de servidores de la CECT, Universitat de València",
+ "buyer": "Universitat de València",
+ "buyer_key": "Rectorado de la Universitat de València",
+ "province": "Valencia",
+ "cpv": "50324100",
+ "ref": "2026SE00027",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=b4MWLfTHtHlQFSeKCRun4Q%3D%3D",
+ "deadline": "2028-02-29",
+ "deadline_time": "18:00",
+ "questions_until": null,
+ "questions_cite": null,
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Mantenimiento, administración y soporte de la infraestructura de servidores de la CECT",
+   "budget": 9480,
+   "months": 12
+  }
+ ],
+ "lots_cite": "ANX p.2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no hay límite de lotes.",
+ "lots_rule_cite": "ANX p.2",
+ "requirements": [
+  {
+   "id": "rolecsp",
+   "kind": "yesno",
+   "label": "Inscripción en el registro de licitadores",
+   "rule": "Inscrito en el ROLECSP o autonómico a la fecha final de presentación; también vale la solicitud anterior con acuse",
+   "question": "¿Estás inscrito en el Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público, o en el autonómico, a la fecha final de presentación?",
+   "cite": "ANX p.8 · PCAP p.5",
+   "proof": "Certificado de inscripción o acuse de recibo de la solicitud"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo técnico",
+   "rule": "Responsable técnico y operarios con experiencia en administración de servidores, virtualización Proxmox y KVM, contenedores, Windows Server y Linux, alta disponibilidad, NAS y NFS/SMB, copias de seguridad, servidores web y bases de datos, y seguridad de sistemas",
+   "question": "¿Tu equipo tiene un responsable técnico y técnicos con experiencia en todas estas áreas: servidores, virtualización, contenedores, Windows Server y Linux, alta disponibilidad, NAS, copias de seguridad, aplicaciones web y bases de datos, y seguridad?",
+   "cite": "PPT p.2–3",
+   "proof": "Certificados de formación, certificados de buena ejecución, contratos o referencias"
+  },
+  {
+   "id": "data",
+   "kind": "yesno",
+   "label": "Protección de datos",
+   "rule": "Encargado del tratamiento según el artículo 28 del RGPD, con declaración de ubicación de los servidores antes de la firma",
+   "question": "¿Puedes firmar como encargado del tratamiento de datos y declarar dónde estarán ubicados los servidores antes de la firma?",
+   "cite": "ANX p.6 · ANX p.7 · PPT p.8",
+   "proof": "Anexo de protección de datos y declaración de ubicación"
+  },
+  {
+   "id": "harass",
+   "kind": "yesno",
+   "label": "Protocolo contra el acoso",
+   "rule": "Protocolo de prevención del acoso sexual y por razón de sexo, aportado o con enlace publicado",
+   "question": "¿Tienes un protocolo de prevención del acoso sexual y por razón de sexo, publicado o listo para entregar?",
+   "cite": "ANX p.8",
+   "proof": "Protocolo o enlace a la web"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 70,
+   "formula": "proportional",
+   "how": "La oferta más barata obtiene 70 puntos; el resto, en proporción inversa a su importe",
+   "cite": "ANX p.4–5"
+  },
+  {
+   "id": "response",
+   "kind": "choice",
+   "name": "Tiempo de respuesta ante incidencias críticas",
+   "pts": 20,
+   "question": "¿En cuántas horas hábiles puede tu equipo empezar a atender una incidencia crítica?",
+   "options": [
+    {
+     "label": "1 hora o menos",
+     "pts": 20
+    },
+    {
+     "label": "Más de 1 hora y hasta 2 horas",
+     "pts": 15
+    },
+    {
+     "label": "Más de 2 horas y hasta 3 horas",
+     "pts": 10
+    },
+    {
+     "label": "Más de 3 horas y menos de 4 horas",
+     "pts": 5
+    },
+    {
+     "label": "4 horas (el mínimo)",
+     "pts": 0
+    }
+   ],
+   "cite": "ANX p.4–5"
+  },
+  {
+   "id": "restore",
+   "kind": "choice",
+   "name": "Pruebas de restauración adicionales",
+   "pts": 10,
+   "question": "¿Cuántas pruebas completas de restauración adicionales al año harías sin coste?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "1 prueba",
+     "pts": 2.5
+    },
+    {
+     "label": "2 pruebas",
+     "pts": 5
+    },
+    {
+     "label": "3 pruebas",
+     "pts": 7.5
+    },
+    {
+     "label": "4 pruebas",
+     "pts": 10
+    }
+   ],
+   "cite": "ANX p.5"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "ANX p.6",
+  "note": "Con dos ofertas, más de 20 puntos por debajo de la otra; con tres o más, más de 10 puntos por debajo de la media. Con una sola oferta, más de 25 puntos por debajo del presupuesto."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de dedicación ni número de personas. Hay que calcularlo según el equipo mínimo del PPT y la revisión mensual."
+ },
+ "guarantee": {
+  "definitive_pct": null,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.7 · PCAP p.12",
+  "note": "El pliego no indica el porcentaje de la garantía definitiva. La complementaria es de hasta el 5 %."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora (0,60 € por cada 1.000 € al día) y por incumplir los compromisos ofertados (hasta el 10 %)",
+   "cite": "PCAP p.15 · PCAP p.14",
+   "weight": 2
+  },
+  {
+   "id": "hardware",
+   "label": "El hardware, las licencias y los repuestos no están en la cuota",
+   "cite": "PPT p.4",
+   "weight": 2
+  },
+  {
+   "id": "data",
+   "label": "Tratamiento de datos personales como encargado y obligaciones esenciales",
+   "cite": "ANX p.2 · ANX p.7",
+   "weight": 2
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía de 3 meses tras la recepción",
+   "cite": "ANX p.8",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no exige solvencia con cifras, así que no hace falta integrarla",
+  "ute": true,
+  "subcontracting": null,
+  "cite": "PCAP p.9 · PCAP p.16 · ANX p.8"
+ },
+ "specific_checks": [
+  {
+   "text": "Declarar antes de firmar dónde estarán los servidores y desde dónde se prestará el servicio",
+   "cite": "ANX p.6 · ANX p.7"
+  },
+  {
+   "text": "Si subcontratas servidores o servicios asociados a datos personales, indicarlo en el Anexo I con el perfil del subcontratista",
+   "cite": "ANX p.3 · ANX p.7"
+  },
+  {
+   "text": "Entregar el protocolo contra el acoso sexual antes de la firma",
+   "cite": "ANX p.8"
+  },
+  {
+   "text": "El hardware, las licencias y los repuestos se cotizan aparte",
+   "cite": "PPT p.4"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Revisa la inscripción en el ROLECSP o autonómico, o pide el acuse de la solicitud",
+   "cite": "ANX p.8",
+   "help": "Próximamente"
+  },
+  {
+   "when": -7,
+   "task": "Prepara el Anexo I con el precio y el compromiso de respuesta y de pruebas de restauración",
+   "cite": "ANX p.3–5",
+   "help": "Escala de puntos (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Prepara la declaración de subcontratación, el compromiso de datos y el protocolo contra el acoso",
+   "cite": "ANX p.3 · ANX p.6 · ANX p.8",
+   "help": "Próximamente"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El anuncio marca como cierre 29/02/2028 a las 18:00, fecha que coincide con el fin del contrato y no aparece en los pliegos. Hay que confirmarla en la Plataforma antes de preparar la oferta.",
+   "cite": "PCAP p.5 · ANX p.2"
+  },
+  {
+   "text": "La cláusula general de subrogación y pago de nóminas parece de una plantilla de servicios con personal en instalaciones; el contrato no menciona personal de la empresa.",
+   "cite": "PCAP p.12 · ANX p.8"
+  },
+  {
+   "text": "El PCAP remite las limitaciones de subcontratación al apartado 19 del cuadro, pero ese apartado dice «No procede». El apartado 17 dice «En base a ley».",
+   "cite": "PCAP p.16 · ANX p.8"
+  },
+  {
+   "text": "El PCAP menciona la garantía definitiva sin indicar porcentaje.",
+   "cite": "PCAP p.12 · ANX p.3"
+  },
+  {
+   "text": "El anuncio indica Rectorado como órgano, pero el cuadro y la firma son del Vicerectorado de Economía y Planificación.",
+   "cite": "ANX p.1 · ANX p.9"
+  },
+  {
+   "text": "El cuadro marca tramitación «Ordinaria» y «Anticipada» a la vez.",
+   "cite": "ANX p.2"
+  }
+ ]
+}

@@ -1,0 +1,198 @@
+{
+ "schema": 1,
+ "id": "21009087",
+ "reviewed": "2026-11-29",
+ "title": "Suministro de 54 ordenadores para la UNED de Ceuta",
+ "buyer": "UNED Ceuta (Consorcio Rector)",
+ "buyer_key": "Consorcio Rector del Centro Asociado de la UNED en Ceuta",
+ "province": "Ceuta",
+ "cpv": "30200000",
+ "ref": "2026/71832",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Cb2OC3OQJpF%2FR5QFTlaM4A%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-06",
+ "questions_cite": "PCAP p.6",
+ "opening_days": null,
+ "opening_cite": "PCAP p.8–9",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suministro completo (50 sobremesas y 4 portátiles)",
+   "budget": 49557,
+   "months": 6
+  }
+ ],
+ "lots_cite": "PCAP p.1 · PCAP p.4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: cada empresa presenta una sola oferta y no puede figurar en dos UTE.",
+ "lots_rule_cite": "PCAP p.7",
+ "requirements": [
+  {
+   "id": "rolece",
+   "kind": "yesno",
+   "label": "Inscripción en el ROLECE",
+   "rule": "Estar inscrito en el registro oficial de licitadores (ROLECE) en la fecha final de ofertas, o haber pedido la inscripción antes",
+   "question": "¿Tu empresa está inscrita en el ROLECE o pidió la inscripción antes de la fecha final?",
+   "cite": "PCAP p.8 · PCAP p.21",
+   "proof": "Certificado del ROLECE o justificante de la solicitud"
+  },
+  {
+   "id": "prohib",
+   "kind": "yesno",
+   "label": "Sin prohibiciones para contratar y al corriente con Hacienda y la Seguridad Social",
+   "rule": "No estar incursa en prohibiciones (artículo 71 LCSP), estar al corriente con Hacienda y la Seguridad Social y no tener deudas en periodo ejecutivo con la Ciudad de Ceuta",
+   "question": "¿Tu empresa está al corriente con Hacienda y la Seguridad Social, sin deudas con la Ciudad de Ceuta, y no está incursa en prohibiciones para contratar?",
+   "cite": "PCAP p.3 · PCAP p.8 · PCAP p.21",
+   "proof": "Declaración responsable y certificados de estar al corriente"
+  },
+  {
+   "id": "warranty_ceuta",
+   "kind": "yesno",
+   "label": "Garantía in situ de 3 años en Ceuta y servicio técnico oficial",
+   "rule": "Garantía in situ de 3 años en todos los componentes, prestada en Ceuta; servicio técnico oficial o autorizado del fabricante en España; marcado CE",
+   "question": "¿Puedes dar garantía in situ de 3 años en Ceuta y tienes servicio técnico oficial o autorizado del fabricante en España?",
+   "cite": "PPT p.3",
+   "proof": "Documentación técnica del fabricante y acreditación del servicio técnico"
+  },
+  {
+   "id": "tech_docs",
+   "kind": "yesno",
+   "label": "Documentación técnica de cada equipo",
+   "rule": "Presentar con la oferta la documentación técnica de cada equipo; sin acreditar las especificaciones, la oferta se excluye",
+   "question": "¿Puedes presentar con la oferta la ficha técnica de cada equipo que vas a suministrar?",
+   "cite": "PPT p.3 · PCAP p.1",
+   "proof": "Fichas técnicas del fabricante y, en su caso, banco de pruebas del procesador"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "P = 100 × (oferta más baja / tu oferta). La oferta más barata saca 100 puntos y el resto en proporción",
+   "cite": "PCAP p.5–6"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.9",
+  "note": "El pliego no fija la cifra: remite al artículo 85 del antiguo Reglamento de contratos. Usamos 10 puntos sobre la media como aproximación; conviene confirmarlo con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 10,
+  "note": "Estimación: fichas técnicas, precio, declaración responsable y certificado ROLECE"
+ },
+ "guarantee": {
+  "definitive_pct": null,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.15",
+  "note": "El pliego no fija garantía definitiva en porcentaje ni en euros; solo menciona la garantía constituida. Preguntar."
+ },
+ "risk_flags": [
+  {
+   "id": "delay",
+   "label": "Retraso: 0,60 € por cada 1.000 € al día (unos 29,73 € diarios) y resolución al acumular el 5 %",
+   "cite": "PCAP p.14",
+   "weight": 2
+  },
+  {
+   "id": "warranty_insitu",
+   "label": "Garantía de 3 años in situ en Ceuta: obliga a tener servicio técnico allí",
+   "cite": "PPT p.3 · PCAP p.19",
+   "weight": 2
+  },
+  {
+   "id": "single_payment",
+   "label": "Pago único tras la recepción conforme: el cobro llega después de instalar y recibir",
+   "cite": "PCAP p.13",
+   "weight": 1
+  },
+  {
+   "id": "waste",
+   "label": "Retirada de equipos antiguos, borrado seguro de discos y gestión de residuos con certificado",
+   "cite": "PCAP p.12–13",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no exige solvencia económica ni técnica, así que no hay nada que integrar.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.3 · PCAP p.8 · PCAP p.15–16"
+ },
+ "specific_checks": [
+  {
+   "text": "Servicio técnico oficial o autorizado del fabricante en España y garantía in situ de 3 años en Ceuta: sin ello, la oferta puede excluirse",
+   "cite": "PPT p.3"
+  },
+  {
+   "text": "Windows 11 PRO con licencia OEM y certificado original precintado en los sobremesas",
+   "cite": "PPT p.2"
+  },
+  {
+   "text": "Una oferta por encima de 49.557 € se descarta automáticamente",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "Solo puedes presentar una oferta y no puedes figurar en dos UTE",
+   "cite": "PCAP p.7"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -6,
+   "task": "Envía las preguntas por la Plataforma (garantía definitiva, umbral de baja anormal, equivalencias y sistema operativo de los portátiles) antes del 6 de diciembre",
+   "cite": "PCAP p.6",
+   "help": "Lista de preguntas (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Reúne las fichas técnicas de cada equipo y, si hace falta, el banco de pruebas del procesador",
+   "cite": "PPT p.1–3",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -3,
+   "task": "Prepara la oferta económica con IPSI incluido y la declaración responsable (Anexo I) en el archivo único",
+   "cite": "PCAP p.8 · PCAP p.20–21",
+   "help": "Rebaja recomendada según tu margen"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El anuncio dice «importe sin IVA» y el pliego habla de IPSI incluido. Confirmar que la oferta incluye el IPSI.",
+   "cite": "ANUNCIO · PCAP p.3–4"
+  },
+  {
+   "text": "El umbral de baja anormal no se fija: el pliego remite al artículo 85 del antiguo Reglamento de contratos. Usamos 10 puntos como aproximación.",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "Windows 11 PRO en los sobremesas y Windows 11 Home en los portátiles, sin explicar la diferencia.",
+   "cite": "PPT p.2"
+  },
+  {
+   "text": "El plazo de preguntas es «3 días antes del cierre» sin decir si son hábiles.",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "La garantía definitiva no tiene cuantía ni porcentaje, aunque se menciona la garantía constituida.",
+   "cite": "PCAP p.15"
+  }
+ ]
+}

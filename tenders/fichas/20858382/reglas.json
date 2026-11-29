@@ -1,0 +1,355 @@
+{
+ "schema": 1,
+ "id": "20858382",
+ "reviewed": "2026-11-29",
+ "title": "Gestión del almacén externo y reparto del Hospital Clínico San Carlos",
+ "buyer": "Hospital Clínico San Carlos",
+ "buyer_key": "HOSPITAL CLÍNICO SAN CARLOS – DIRECCIÓN DE GERENCIA",
+ "province": "Madrid",
+ "cpv": "63120000",
+ "ref": "A/SER-009362/2026",
+ "official_url": "https://contratos-publicos.comunidad.madrid/contrato-publico/servicio-gestion-logistica-almacenamiento-externo-bienes-materiales-distribucion-2",
+ "deadline": "2026-12-11",
+ "deadline_time": "23:59",
+ "questions_until": "2026-11-29",
+ "questions_cite": "PCAP p.29–30",
+ "opening_days": null,
+ "opening_cite": "PCAP p.37",
+ "platform": "Portal de la Contratación Pública de la Comunidad de Madrid y Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 40,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Gestión logística completa: almacén externo, reposición, reparto a centros y logística inversa",
+   "budget": 2402488.93,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.5–7",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Un único lote; no hay límite de lotes por licitador.",
+ "lots_rule_cite": "PCAP p.5",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 6540776.12,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor año de los 3 últimos de al menos 1,5 veces el valor medio anual (4.360.517,41 €)",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos ejercicios cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.9",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil",
+   "note": "El PCAP usa un valor medio de 4.360.517,41 €, distinto del presupuesto anual (2.402.488,93 €). Ver known_issues."
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 1424435.69,
+   "label": "Solvencia técnica",
+   "rule": "Servicios de igual o similar naturaleza (CPV 631) en los 3 últimos años, con importe acumulado en el año de mayor ejecución de al menos el 70 % del valor medio anual (2.034.908,13 €), con mínimo 3 certificados",
+   "question": "¿Cuánto facturaste en tu mejor año de los 3 últimos en servicios de almacenamiento y logística (CPV 631)?",
+   "unit": "€",
+   "cite": "PCAP p.10–11",
+   "proof": "Mínimo 3 certificados de buena ejecución con importe, fecha y destinatario"
+  },
+  {
+   "id": "iso",
+   "kind": "yesno",
+   "label": "Certificados ISO 9001, 14001 y 45001",
+   "rule": "ISO 9001:2015, ISO 14001:2015 e ISO 45001:2018 (o equivalentes) en gestión de almacenes y distribución de productos sanitarios en centros hospitalarios",
+   "question": "¿Tienes vigentes las certificaciones ISO 9001, ISO 14001 e ISO 45001, o equivalentes, para la gestión de almacenes y distribución de productos sanitarios?",
+   "cite": "PCAP p.11",
+   "proof": "Certificados vigentes emitidos por entidad acreditada"
+  },
+  {
+   "id": "transport",
+   "kind": "yesno",
+   "label": "Autorización de transporte",
+   "rule": "Habilitación empresarial o profesional de transporte para realizar el servicio",
+   "question": "¿Tienes la autorización de transporte necesaria para este servicio?",
+   "cite": "PCAP p.12",
+   "proof": "Autorización de transporte vigente"
+  },
+  {
+   "id": "staff",
+   "kind": "number_min",
+   "min": 33,
+   "label": "Personal mínimo",
+   "rule": "Mínimo 33 personas: 17 en plataforma y transporte y 16 en el hospital, con compromiso de adscripción",
+   "question": "¿Cuántas personas podrías adscribir al servicio desde el primer día?",
+   "unit": "personas",
+   "cite": "PPT p.19 · PCAP p.11",
+   "proof": "Compromiso de adscripción y contratos o plan de contratación"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Responsabilidad civil de al menos 1.000.000 €",
+   "question": "¿Tienes una póliza de responsabilidad civil de al menos 1.000.000 €?",
+   "cite": "PCAP p.18",
+   "proof": "Póliza y certificado de la aseguradora"
+  },
+  {
+   "id": "visit",
+   "kind": "yesno",
+   "label": "Visita obligatoria",
+   "rule": "Asistencia a la visita de las instalaciones, con certificado en el sobre técnico",
+   "question": "¿Has hecho o vas a hacer la visita obligatoria a las instalaciones del hospital?",
+   "cite": "PPT p.21–22",
+   "proof": "Certificado de asistencia emitido en la visita"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 50,
+   "formula": "power_1_6",
+   "how": "0 puntos si ofreces el presupuesto. Fórmula P = 50 × ((L − O)/(L − M.O.))^(1/6). La mejor oferta obtiene 50 puntos.",
+   "cite": "PCAP p.15–16",
+   "note": "La fórmula no es lineal ni encaja en los tipos de fórmula habituales; se calcula con la expresión literal del pliego."
+  },
+  {
+   "id": "admin",
+   "kind": "choice",
+   "name": "Personal extra de administrativos en el hospital",
+   "pts": 3,
+   "question": "¿Cuántas personas extra de administrativos sobre el mínimo podrías añadir en el hospital?",
+   "options": [
+    {
+     "label": "Ninguna extra",
+     "pts": 0
+    },
+    {
+     "label": "1 persona extra",
+     "pts": 2
+    },
+    {
+     "label": "3 o más personas extra",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.16",
+   "note": "El pliego no define el caso de 2 personas extra ni si el mínimo es el del hospital (3) o el de plataforma (4)."
+  },
+  {
+   "id": "urgent",
+   "kind": "choice",
+   "name": "Plazo de entrega de peticiones urgentes",
+   "pts": 7,
+   "question": "¿En cuánto tiempo entregas una petición urgente?",
+   "options": [
+    {
+     "label": "Menos de 2 horas",
+     "pts": 7
+    },
+    {
+     "label": "Más de 2 y menos de 3 horas",
+     "pts": 3
+    },
+    {
+     "label": "3 horas o más",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.16",
+   "note": "El pliego no define el caso de exactamente 2 horas."
+  },
+  {
+   "id": "proj_impl",
+   "kind": "judgement",
+   "name": "Plan de implantación y funcionamiento",
+   "pts": 25,
+   "how": "Máximo (detalle total y adaptado al hospital con mejoras muy significativas) 25; medio 15; mínimo 5; deficiencias muy significativas 0.",
+   "cite": "PCAP p.12–13"
+  },
+  {
+   "id": "proj_cont",
+   "kind": "judgement",
+   "name": "Plan de contingencias",
+   "pts": 4,
+   "how": "Máximo 4; medio 2; mínimo 1; 0 si hay deficiencias muy significativas.",
+   "cite": "PCAP p.12–13"
+  },
+  {
+   "id": "proj_quality",
+   "kind": "judgement",
+   "name": "Plan de calidad y medio ambiente",
+   "pts": 2,
+   "how": "Máximo 2; medio 1; mínimo 0,5; 0 si hay deficiencias muy significativas.",
+   "cite": "PCAP p.12–13"
+  },
+  {
+   "id": "proj_hr",
+   "kind": "judgement",
+   "name": "Plan de recursos humanos",
+   "pts": 2,
+   "how": "Máximo 2; medio 1; mínimo 0,5; 0 si hay deficiencias muy significativas.",
+   "cite": "PCAP p.12–13"
+  },
+  {
+   "id": "proj_train",
+   "kind": "judgement",
+   "name": "Plan de formación",
+   "pts": 2,
+   "how": "Máximo 2; medio 1; mínimo 0,5; 0 si hay deficiencias muy significativas.",
+   "cite": "PCAP p.12–13"
+  },
+  {
+   "id": "cold_plan",
+   "kind": "judgement",
+   "name": "Plan de gestión de productos que necesitan frío",
+   "pts": 5,
+   "how": "Máximo 5; medio 2; mínimo 1; 0 si hay deficiencias muy significativas.",
+   "cite": "PCAP p.14"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.18",
+  "note": "Con varias ofertas, baja que supera en más de 10 unidades porcentuales la media de bajas. Con una sola oferta, más de 25 unidades porcentuales por debajo del presupuesto."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de dedicación del personal; hay que pedir la estimación al usuario."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.18 · PCAP p.38",
+  "note": "5 % del precio final ofertado, sin IVA. Sin garantía provisional ni complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidad por demora de 0,60 € por cada 1.000 € y día; penalidades por ejecución defectuosa de hasta el 10 % mensual",
+   "cite": "PCAP p.22",
+   "weight": 3
+  },
+  {
+   "id": "staff",
+   "label": "Medios personales (33 mínimo) y compromisos de la oferta son obligación esencial: su incumplimiento puede resolver el contrato",
+   "cite": "PCAP p.11 · PCAP p.22",
+   "weight": 3
+  },
+  {
+   "id": "inventory",
+   "label": "Diferencias de inventario superiores al 5 % en valor o al 10 % en referencias se consideran mal servicio y se compensan",
+   "cite": "PCAP p.22 · PPT p.13",
+   "weight": 2
+  },
+  {
+   "id": "transfer",
+   "label": "Traslado del almacén del hospital en 48–72 horas y coste de recogida del material actual (5,18 € más IVA por m³)",
+   "cite": "PPT p.21–22",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite usar la solvencia de otra empresa con su DEUC y un compromiso escrito de disponer de sus medios.",
+  "ute": true,
+  "subcontracting": "Permitida con comunicación previa y justificación de la aptitud del subcontratista. No se fija porcentaje máximo en el pliego.",
+  "cite": "PCAP p.44–45 · PCAP p.34–35 · PCAP p.55–56"
+ },
+ "specific_checks": [
+  {
+   "text": "Sin ISO 9001, 14001 y 45001 (o equivalentes) quedas excluido del procedimiento",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "Sin certificado de asistencia a la visita en el sobre técnico, exclusión",
+   "cite": "PPT p.22"
+  },
+  {
+   "text": "El equipo de 33 personas que declares es obligación esencial: cambiarlo sin permiso puede resolver el contrato",
+   "cite": "PCAP p.11 · PPT p.19"
+  },
+  {
+   "text": "Debes tener la autorización de transporte exigida para el servicio",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "Póliza de responsabilidad civil de 1.000.000 € y pólizas de mercancía, instalaciones, transporte y vehículos, entregadas en 10 días naturales tras la formalización",
+   "cite": "PCAP p.18–19"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Último día para enviar preguntas por la Plataforma",
+   "cite": "PCAP p.29–30",
+   "help": "Preguntas con respuesta vinculante"
+  },
+  {
+   "when": -10,
+   "task": "Haz la visita obligatoria a las instalaciones (al menos 7 días hábiles antes del cierre)",
+   "cite": "PPT p.21–22",
+   "help": "Pide cita al Servicio de Suministros"
+  },
+  {
+   "when": -8,
+   "task": "Firma el DEUC y las declaraciones responsables (sobre 1)",
+   "cite": "PCAP p.33–36 · PCAP p.78–81",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Prepara la proposición económica (anexo I.1) y los datos de personal y urgencias (sobre 3)",
+   "cite": "PCAP p.35–36 · PCAP p.16",
+   "help": "Simulador de oferta por fórmula"
+  },
+  {
+   "when": -4,
+   "task": "Prepara el proyecto técnico con los 5 planes y el plan de frío, con el certificado de visita (sobre 2)",
+   "cite": "PCAP p.15–16 · PCAP p.12–14",
+   "help": "Memoria por planes (máximo 450 páginas)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Las cifras de solvencia usan valores medios distintos (4.360.517,41 € en económica; 2.034.908,13 € en técnica) y ninguno coincide con el presupuesto anual (2.402.488,93 €)",
+   "cite": "PCAP p.9–10 · PCAP p.6"
+  },
+  {
+   "text": "El cuadro de anualidades reparte 2.907.011,61 € con IVA entre 2026 y 2027, mientras que el presupuesto está expresado sin IVA y como importe anual",
+   "cite": "PCAP p.6–7"
+  },
+  {
+   "text": "La condición de discapacidad es del 3 % en las condiciones especiales, pero del 2 % en la cláusula 33 y en el desempate",
+   "cite": "PCAP p.19 · PCAP p.47 · PCAP p.61–62"
+  },
+  {
+   "text": "Aviso de caducidades: 4 meses en un apartado y 6 meses en otro",
+   "cite": "PPT p.9 · PPT p.14"
+  },
+  {
+   "text": "El Anexo I del PPT describe requisitos de imagen médica (PACS, DICOM, HL7, clips) que no encajan con logística",
+   "cite": "PPT p.25–26"
+  },
+  {
+   "text": "La fecha límite (11/12/2026 23:59) figura en los datos del anuncio, no en los pliegos; conviene confirmarla en la Plataforma",
+   "cite": "Anuncio · PCAP p.10"
+  },
+  {
+   "text": "El cuadro de criterios no define el caso de 2 personas extra de administrativos ni el de exactamente 2 horas en urgencias",
+   "cite": "PCAP p.16"
+  },
+  {
+   "text": "El cuadro indica que se admiten ofertas integradoras, pero hay un solo lote",
+   "cite": "PCAP p.5"
+  }
+ ]
+}

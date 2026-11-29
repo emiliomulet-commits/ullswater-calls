@@ -1,0 +1,208 @@
+{
+ "schema": 1,
+ "id": "20958100",
+ "reviewed": "2026-11-29",
+ "title": "Servicios de nube Google Cloud para el Ministerio de Transportes (2027-2028)",
+ "buyer": "Ministerio de Transportes y Movilidad Sostenible",
+ "buyer_key": "Junta de Contratación del Ministerio de Transportes y Movilidad Sostenible",
+ "province": "Madrid",
+ "cpv": "48900000",
+ "ref": "26UCN3IN0170",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=nFOSbGK0B%2BkQyBAnWzHfCg%3D%3D",
+ "deadline": "2026-12-21",
+ "deadline_time": "09:30",
+ "questions_until": null,
+ "questions_cite": "PCAP p.16",
+ "opening_days": null,
+ "opening_cite": "El pliego no lo indica (PCAP p.22)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Todo el suministro de servicios de nube GCP (sin división)",
+   "budget": 98860.12,
+   "months": 18
+  }
+ ],
+ "lots_cite": "PCAP p.1–3",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Un único lote; un mismo licitador solo puede resultar adjudicatario de este lote.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen de negocios en el mejor de los 3 últimos años de al menos 98.860,12 €",
+   "question": "¿Cuál fue tu volumen de negocios en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.8 · PCAP p.25",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil (o modelo 390 si eres de nueva creación)"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 46134.72,
+   "label": "Solvencia técnica",
+   "rule": "Suministros similares (CPV 489, 720 y 722) en el año de mayor ejecución de los últimos 3 años, de al menos 46.134,72 €",
+   "question": "¿Cuánto facturaste en suministros o servicios de nube similares en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.8 · PCAP p.26",
+   "proof": "Certificados de buena ejecución con importe, fecha y destinatario (Anexo 3)"
+  },
+  {
+   "id": "partner",
+   "kind": "yesno",
+   "label": "Partner certificado de Google Cloud",
+   "rule": "Ser partner certificado de Google Cloud para comercializar sus servicios",
+   "question": "¿Eres partner certificado de Google Cloud para comercializar sus servicios?",
+   "cite": "PCAP p.7 · PCAP p.25",
+   "proof": "Certificado de partner de Google Cloud"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificación ENS categoría Alta",
+   "rule": "Certificación de categoría Alta del Esquema Nacional de Seguridad (el pliego no aclara si es requisito de admisión)",
+   "question": "¿Tienes certificación de categoría Alta del Esquema Nacional de Seguridad (ENS)?",
+   "cite": "PPT p.3",
+   "proof": "Certificado ENS vigente"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "discount",
+   "kind": "price",
+   "name": "Porcentaje de descuento",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "100 puntos al mayor descuento ofertado y 0 puntos al descuento de 0 %. El resto: 100 × descuento propio / descuento máximo.",
+   "cite": "PCAP p.23"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "two_bidders_pp": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.23",
+  "note": "Con 3 o más licitadores: más de 10 puntos sobre la media aritmética. Con 2: más de 20 puntos sobre el otro. Con 1: 25 % o más."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 40,
+  "note": "Estimación orientativa del consultor (no está en el pliego): DEUC, certificados de partner y solvencia, y oferta de descuento."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.8",
+  "note": "Definitiva: 5 % del presupuesto base sin IVA (4.943,01 €). Complementaria: 5 % del precio final ofertado si la oferta es anormal."
+ },
+ "risk_flags": [
+  {
+   "id": "no_guarantee",
+   "label": "El presupuesto es un máximo: se factura solo el consumo real",
+   "cite": "PCAP p.5 · PPT p.5",
+   "weight": 3
+  },
+  {
+   "id": "double_billing",
+   "label": "Transición entre dos contratos: riesgo de facturación duplicada y paralización",
+   "cite": "PCAP p.10",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 10 % por caso y el 50 % en total; obligaciones de datos calificadas como esenciales",
+   "cite": "PCAP p.11 · PCAP p.31–32",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite integrar solvencia de otras empresas, con responsabilidad solidaria en la solvencia económica",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.20–21 · PCAP p.26 · PCAP p.11"
+ },
+ "specific_checks": [
+  {
+   "text": "Ser partner certificado de Google Cloud es requisito; sin el certificado no se puede presentar la oferta",
+   "cite": "PCAP p.7 · PCAP p.25"
+  },
+  {
+   "text": "Antes de formalizar hay que declarar dónde están los servidores y desde dónde se prestan los servicios",
+   "cite": "PCAP p.32"
+  },
+  {
+   "text": "Declaración responsable de cumplimiento de las condiciones especiales de ejecución antes de formalizar",
+   "cite": "PCAP p.11"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Consigue el certificado de partner de Google Cloud y confirma tu certificación ENS",
+   "cite": "PCAP p.7 · PCAP p.25 · PPT p.3",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -8,
+   "task": "Revisa el DEUC y el Anexo 1 (declaración responsable múltiple) del sobre 1",
+   "cite": "PCAP p.16–18 · PCAP p.35",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Reúne los certificados de buena ejecución de los últimos 3 años (Anexo 3)",
+   "cite": "PCAP p.26 · PCAP p.39",
+   "help": "Cálculo de la solvencia técnica"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el Anexo 2 con el porcentaje de descuento (sobre 2)",
+   "cite": "PCAP p.19 · PCAP p.38",
+   "help": "Rebaja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP califica el contrato de suministro, pero el PPT lo describe como servicio de soporte y gestión",
+   "cite": "PCAP p.1 · PPT p.2–3"
+  },
+  {
+   "text": "Las anualidades (2027: marzo-noviembre; 2028: diciembre-agosto) no cuadran con 18 meses desde el 1 de marzo de 2027",
+   "cite": "PCAP p.5 · PCAP p.9"
+  },
+  {
+   "text": "El PPT exige categoría Alta del ENS, pero el PCAP no la recoge como requisito de solvencia ni de habilitación",
+   "cite": "PPT p.3 · PCAP p.7–8"
+  },
+  {
+   "text": "El PPT no concreta el nivel de partner («nivel de asociación o acreditación») que exige el PCAP como partner certificado",
+   "cite": "PPT p.3 · PCAP p.7"
+  },
+  {
+   "text": "El Anexo I del PPT calcula los costes a 12 meses (65.906,75 €), aunque el texto y el PCAP hablan de 18 meses (98.860,12 €)",
+   "cite": "PPT p.5 · PPT p.7 · PCAP p.3"
+  },
+  {
+   "text": "La fecha y hora de cierre no aparecen en el PCAP; solo en los datos del anuncio al pie del PPT",
+   "cite": "PPT p.7 · PCAP p.14–15"
+  },
+  {
+   "text": "No hay fecha límite para preguntas ni fecha prevista de apertura",
+   "cite": "PCAP p.16 · PCAP p.22"
+  }
+ ]
+}

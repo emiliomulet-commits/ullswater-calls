@@ -1,0 +1,295 @@
+{
+ "schema": 1,
+ "id": "20823700",
+ "reviewed": "2026-11-29",
+ "title": "Red de radio digital DMR para los bomberos de Ciudad Real",
+ "buyer": "Consorcio para el Servicio contra Incendios y de Salvamento de la Provincia de Ciudad Real",
+ "buyer_key": "Consejo de Administración del Consorcio para el Servicio Contra Incendios y de Salvamento de la provincia de Ciudad Real",
+ "province": "Ciudad Real",
+ "cpv": "32300000",
+ "ref": "",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=PCRbX9Qe6gh%2FR5QFTlaM4A%3D%3D",
+ "deadline": "2026-12-04",
+ "deadline_time": "23:58",
+ "questions_until": null,
+ "questions_cite": "El pliego no lo indica",
+ "opening_days": null,
+ "opening_cite": "PCAP p.10",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suministro, instalación, configuración y mantenimiento de la red DMR (lote único)",
+   "budget": 266707,
+   "months": 9
+  }
+ ],
+ "lots_cite": "PCAP p.2–3",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no se puede presentar ni ganar por partes.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor de los 3 últimos años de al menos el importe del contrato (266.707 €)",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.12–13",
+   "proof": "Declaración sobre volumen anual de negocios y cuentas anuales"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de riesgos profesionales",
+   "rule": "Seguro de indemnización por riesgos profesionales por al menos 266.707 €, con compromiso de renovación",
+   "question": "¿Tienes un seguro de riesgos profesionales de al menos 266.707 € vigente o con compromiso de contratarlo?",
+   "cite": "PCAP p.12",
+   "proof": "Póliza o certificado del asegurador y compromiso de renovación"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Servicios similares de los 3 últimos años, con importe anual acumulado del año de mayor ejecución de al menos el 70 % de la anualidad media. Referencia prudente: presupuesto total, pendiente de confirmar.",
+   "question": "¿Cuánto facturaste en tu año de mayor ejecución de sistemas de radiocomunicaciones o similares en los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.13",
+   "proof": "Relación de servicios con importe, fecha y destinatario"
+  },
+  {
+   "id": "dmr_refs",
+   "kind": "number_min",
+   "min": 2,
+   "label": "Sistemas DMR implantados y mantenidos",
+   "rule": "Al menos 2 sistemas DMR suministrados, instalados y mantenidos para un cliente final, en los últimos 4 años",
+   "question": "¿Cuántos sistemas de radio digital DMR has implantado y mantenido en los últimos 4 años, con certificado del cliente?",
+   "unit": "",
+   "cite": "PPT p.26",
+   "proof": "Certificados del usuario final"
+  },
+  {
+   "id": "manufacturer",
+   "kind": "yesno",
+   "label": "Certificado del fabricante DMR",
+   "rule": "Certificado original del fabricante con acuerdo de venta o distribución vigente, y soporte en España",
+   "question": "¿Tienes un certificado original del fabricante DMR con acuerdo de venta o distribución en vigor y soporte en España?",
+   "cite": "PPT p.8 · PPT p.26",
+   "proof": "Certificado original del fabricante"
+  },
+  {
+   "id": "telco",
+   "kind": "number_min",
+   "min": 2,
+   "label": "Técnicos con formación TELCO",
+   "rule": "Al menos 2 técnicos con formación unificada TELCO, y todos con 2 años de experiencia en radiocomunicaciones, radioenlaces y despacho DMR",
+   "question": "¿Cuántos técnicos de tu equipo tienen formación TELCO y 2 años de experiencia en redes DMR?",
+   "unit": "",
+   "cite": "PPT p.25",
+   "proof": "Certificados de formación y currículos"
+  },
+  {
+   "id": "instaladora",
+   "kind": "yesno",
+   "label": "Registro de instaladoras de telecomunicación",
+   "rule": "Inscripción en el Registro de Empresas Instaladoras de Telecomunicación, tipos D, E y F",
+   "question": "¿Tu empresa está inscrita en el Registro de Empresas Instaladoras de Telecomunicación, tipos D, E y F?",
+   "cite": "PPT p.26–27",
+   "proof": "Certificado de inscripción"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "pm",
+   "label": "Jefe de proyecto",
+   "short": "jefatura de proyecto"
+  }
+ ],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Importe de la oferta",
+   "pts": 70,
+   "formula": "sqrt_min",
+   "how": "70 × √(precio más bajo ÷ tu precio), sin IVA. La oferta más barata obtiene 70 puntos",
+   "cite": "PCAP p.8",
+   "note": "Fórmula raíz cuadrada del pliego. Si el motor no la admite, usar la fórmula proporcional y avisar."
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 30,
+   "question": "¿Cuántos años adicionales de garantía te comprometes a ofrecer?",
+   "options": [
+    {
+     "label": "Ninguna (0 puntos)",
+     "pts": 0
+    },
+    {
+     "label": "+1 año",
+     "pts": 10
+    },
+    {
+     "label": "+2 años",
+     "pts": 20
+    },
+    {
+     "label": "+3 años",
+     "pts": 30
+    }
+   ],
+   "cite": "PCAP p.8 · ANX2 p.1–2",
+   "note": "Las ofertas con limitaciones o reservas no puntúan."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.9",
+  "note": "Con un licitador: más de 25 % bajo presupuesto. Con dos: más de 20 puntos bajo la otra oferta (no modelado). Con tres o más: más de 10 puntos bajo la media, con tope de 25 puntos. Con 4 o más, sin tope explícito."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de dedicación ni de presencia."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.4",
+  "note": "Garantía provisional: el pliego no lo indica. No hay garantía complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "warranty_conflict",
+   "label": "Garantía básica: 1 año (PCAP) o 3 años (PPT); mantenimiento de 3 años",
+   "cite": "PCAP p.18 · PPT p.18",
+   "weight": 3
+  },
+  {
+   "id": "legacy_radios",
+   "label": "Sustitución sin coste de las 18 emisoras existentes si no son compatibles",
+   "cite": "PPT p.6",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de 0,60 € por cada 1.000 € y día, más indemnización por incumplir criterios ofertados",
+   "cite": "PCAP p.16–17",
+   "weight": 2
+  },
+  {
+   "id": "integration",
+   "label": "Integración con Arcadi@cor y frecuencias a cargo del adjudicatario",
+   "cite": "PPT p.13 · PPT p.15 · PPT p.17",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no lo indica expresamente",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.7 · PCAP p.18 · ANX4 p.1 · PPT p.27"
+ },
+ "specific_checks": [
+  {
+   "text": "El certificado del fabricante DMR debe ser original y con acuerdo de venta o distribución vigente para presentar la solución",
+   "cite": "PPT p.8"
+  },
+  {
+   "text": "Una sola proposición económica por empresa; si hay varias, se excluyen todas",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "La oferta económica va solo en el sobre B; si va en otro sobre, se desestima",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "Desglosar el precio de equipos y de mantenimiento; superar el máximo total o el de cada partida supone rechazo",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "No se admiten variantes ni alternativas",
+   "cite": "PCAP p.2"
+  },
+  {
+   "text": "Currículos de todo el personal previsto y medios móviles propios",
+   "cite": "PPT p.25"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -4,
+   "task": "Pide el certificado original del fabricante DMR con soporte en España (sobre A)",
+   "cite": "PPT p.8 · PPT p.26",
+   "help": "Lo que debe contener el certificado"
+  },
+  {
+   "when": -4,
+   "task": "Revisa y firma el DEUC o la declaración responsable del Anexo I (sobre A)",
+   "cite": "PCAP p.7 · PCAP p.20–22",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Prepara la memoria técnica, el resumen ejecutivo y los cálculos de cobertura (sobre A)",
+   "cite": "PPT p.26",
+   "help": "Lista de documentos del PPT"
+  },
+  {
+   "when": -1,
+   "task": "Rellena el Anexo II con el precio de cada partida y la ampliación de garantía (sobre B)",
+   "cite": "PCAP p.24 · ANX2 p.1–2",
+   "help": "Simulador de puntos por precio y garantía"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Garantía básica: el PCAP fija un año y el PPT tres años",
+   "cite": "PCAP p.18 · PPT p.18"
+  },
+  {
+   "text": "Experiencia DMR: el PCAP pide 3 años y el PPT pide 4 años",
+   "cite": "PCAP p.13 · PPT p.26"
+  },
+  {
+   "text": "El PPT habla de diez emplazamientos fijos, pero enumera 14 repetidores y 9 parques",
+   "cite": "PPT p.6–8"
+  },
+  {
+   "text": "El CPV del PCAP tiene cinco códigos; el anuncio solo 32300000",
+   "cite": "PCAP p.2 · PPT p.28"
+  },
+  {
+   "text": "El seguro de riesgos profesionales se describe «en el caso de personas físicas»",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "La anualidad media no tiene cifra; la calculadora usa el presupuesto como referencia prudente",
+   "cite": "PCAP p.13"
+  },
+  {
+   "text": "La memoria técnica se pide en el sobre A, pero ningún criterio puntúa juicio de valor",
+   "cite": "PCAP p.7 · PPT p.14 · PPT p.5"
+  },
+  {
+   "text": "El número de expediente no aparece en los pliegos",
+   "cite": "PCAP p.1"
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "schema": 1,
+ "id": "21008084",
+ "reviewed": "2026-11-29",
+ "title": "Soporte y licencias MOVEit de RTVE (2027)",
+ "buyer": "RTVE",
+ "buyer_key": "Compras de la Corporación de Radio y Televisión Española S.A.",
+ "province": "Madrid",
+ "cpv": "50324100",
+ "ref": "S-05056-2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Y%2Fu%2FbW2m2NFrSd8H4b2soA%3D%3D",
+ "deadline": "2026-12-14",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.2",
+ "opening_days": null,
+ "opening_cite": "El pliego no lo indica",
+ "platform": "Plataforma de Licitación Electrónica de RTVE (licitaciones.rtve.es)",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Soporte y licencias MOVEit (sin lotes)",
+   "budget": 25600,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.1–2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: un único contrato.",
+ "lots_rule_cite": "PCAP p.1–2",
+ "requirements": [
+  {
+   "id": "rolecsp",
+   "kind": "yesno",
+   "label": "Inscripción en el ROLECSP",
+   "rule": "Estar inscrito en el Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público en la fecha final de presentación de ofertas, o haber presentado la solicitud antes de esa fecha",
+   "question": "¿Tu empresa está inscrita en el ROLECSP, o presentó la solicitud de inscripción antes del 14 de diciembre de 2026?",
+   "cite": "PCAP p.3",
+   "proof": "Certificado de inscripción o acuse de recibo de la solicitud"
+  },
+  {
+   "id": "declaracion",
+   "kind": "yesno",
+   "label": "Declaración responsable",
+   "rule": "No estar incurso en prohibiciones para contratar, estar al corriente con Hacienda y la Seguridad Social, y cumplir con la Ley General de Discapacidad y los planes de igualdad cuando sea aplicable",
+   "question": "¿Puedes firmar la declaración responsable del Anexo II sin salvedades?",
+   "cite": "PCAP p.8",
+   "proof": "Anexo II firmado electrónicamente"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 90,
+   "formula": "proportional",
+   "how": "Puntos de la oferta = 90 × (oferta más baja / tu oferta). La más baja obtiene 90 puntos.",
+   "cite": "PCAP p.4"
+  },
+  {
+   "id": "after_hours",
+   "kind": "choice",
+   "name": "Asistencia en línea fuera de las horas definidas en el pliego técnico",
+   "pts": 10,
+   "question": "¿Ofreces asistencia en línea fuera de las horas definidas en el pliego técnico en caso de emergencia?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 10
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.4 · PCAP p.9",
+   "note": "El pliego no define qué debe incluir esta asistencia por encima del SLA 24x7 del pliego técnico. Conviene preguntar a RTVE."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 25,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.3",
+  "note": "El pliego dice que la oferta es anormal si su valoración total supera en más de 25 puntos la media del resto. Interpretamos que se refiere a ofertas muy bajas; conviene confirmarlo con RTVE."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 50,
+  "note": "Bolsa de 50 horas para tareas no incluidas (PPT p.2). El pliego no fija el esfuerzo del servicio base."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.2"
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades por retraso, informes trimestrales y tiempos de respuesta in situ (hasta el 50 % del precio en total)",
+   "cite": "PCAP p.5–6",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Plazo de pago contradictorio: 60 días en el PCAP y 30 días en el pliego general",
+   "cite": "PCAP p.4 · PCAP p.20",
+   "weight": 2
+  },
+  {
+   "id": "sla",
+   "label": "SLA 24x7 con respuesta en 1 hora y resolución en 6 horas",
+   "cite": "PPT p.2",
+   "weight": 2
+  },
+  {
+   "id": "staff_liability",
+   "label": "Responsabilidad por salarios, Seguridad Social y despidos del personal propio",
+   "cite": "PCAP p.16",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no fija solvencia económica ni técnica cuantificada, así que no hay nada que integrar.",
+  "ute": true,
+  "subcontracting": true,
+  "subcontracting_note": "Permitida, indicando en la oferta qué parte subcontratas.",
+  "cite": "PCAP p.5 · PCAP p.8"
+ },
+ "specific_checks": [
+  {
+   "text": "Indica en la oferta qué parte de la prestación subcontratas",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "Si tus servidores tratan datos personales, declara su ubicación antes de firmar el contrato",
+   "cite": "PCAP p.21"
+  },
+  {
+   "text": "El precio no puede superar 25.600 € sin IVA. Si el importe mensual y el total no coinciden, prevalece el mensual",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "Cumple el procedimiento de coordinación de actividades empresariales (CAE) antes de empezar",
+   "cite": "PCAP p.22"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Confirma tu inscripción en el ROLECSP o el acuse de la solicitud",
+   "cite": "PCAP p.3",
+   "help": "Qué acreditar en el sobre único"
+  },
+  {
+   "when": -5,
+   "task": "Prepara el sobre único: Anexo I (precio), Anexo II (declaración), Anexo III (sí/no) y propuesta técnica",
+   "cite": "PCAP p.3 · PCAP p.7–9",
+   "help": "Cómo rellenar el sobre único (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Pide a tu fabricante o distribuidor la garantía extendida y el acceso al soporte (TAC)",
+   "cite": "PPT p.1",
+   "help": "Lista de lo que debe incluir la garantía del fabricante"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP fija un único sobre, pero el pliego general describe tres sobres",
+   "cite": "PCAP p.3 · PCAP p.13–14"
+  },
+  {
+   "text": "Plazo de pago: 60 días (PCAP) frente a 30 días desde factura válida (pliego general)",
+   "cite": "PCAP p.4 · PCAP p.20"
+  },
+  {
+   "text": "El criterio de asistencia fuera de horas (10 puntos) no se distingue del SLA 24x7 ya exigido en el pliego técnico",
+   "cite": "PCAP p.4 · PPT p.2"
+  },
+  {
+   "text": "La fecha de cierre (14/12/2026 14:00) no aparece en los pliegos; viene del anuncio de la Plataforma",
+   "cite": "PCAP p.2 · anuncio PLACSP"
+  }
+ ]
+}

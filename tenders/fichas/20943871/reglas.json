@@ -1,0 +1,214 @@
+{
+ "schema": 1,
+ "id": "20943871",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento de los 8 equipos Dell de la Agencia de la Vivienda de Cataluña",
+ "buyer": "Agència de l'Habitatge de Catalunya (AHC)",
+ "buyer_key": "Agència de l'Habitatge de Catalunya",
+ "province": "Barcelona",
+ "cpv": "50312600",
+ "ref": "AHC-2027-14",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/0eb6680b-53d2-4e4c-96d8-f701fb302d40/300940660",
+ "deadline": "2026-12-03",
+ "deadline_time": "14:00",
+ "questions_until": "2026-11-29",
+ "questions_cite": "PCAP p.17",
+ "opening_days": null,
+ "opening_cite": "PCAP p.18",
+ "platform": "Plataforma de Serveis de Contractació Pública de la Generalitat",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Mantenimiento de 8 equipos Dell (cobertura ProSupport 4 horas) y software asociado",
+   "budget": 21005.33,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.5–6",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Contrato sin lotes: solo hay una adjudicación.",
+ "lots_rule_cite": "PCAP p.5",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 15000,
+   "label": "Solvencia económica",
+   "rule": "Facturación anual del mejor de los 3 últimos años de al menos 15.000 €",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los últimos 3 disponibles?",
+   "unit": "€",
+   "cite": "PCAP p.9",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Servicios similares en los últimos 3 años; el año de mayor ejecución debe sumar al menos el 70 % del presupuesto (14.703,73 €)",
+   "question": "¿Cuánto has facturado en servicios de mantenimiento similares en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.9",
+   "proof": "Certificados de buena ejecución (sector público) o declaración con documentos (privados)"
+  },
+  {
+   "id": "dell_exp",
+   "kind": "yesno",
+   "label": "Experiencia en entornos Dell (empresas de menos de 5 años)",
+   "rule": "1 año de experiencia del personal responsable del servicio en entornos Dell",
+   "question": "¿Tu personal responsable del servicio tiene al menos 1 año de experiencia en entornos Dell?",
+   "cite": "PCAP p.9",
+   "proof": "Currículums del personal asignado"
+  },
+  {
+   "id": "platinum",
+   "kind": "yesno",
+   "label": "Certificación Dell Platinum Tier Partner",
+   "rule": "Tener la certificación Platinum Tier Partner; se pide al mejor clasificado antes de adjudicar",
+   "question": "¿Tu empresa tiene la certificación Dell Platinum Tier Partner vigente?",
+   "cite": "PCAP p.17 · PPT p.1",
+   "proof": "Certificación oficial del fabricante"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "linear_min",
+   "k_pct": null,
+   "single_k_pct": null,
+   "how": "La oferta más baja obtiene 100 puntos; el resto según la fórmula de la Directriu 1/2020 (el texto del pliego no la reproduce completa)",
+   "cite": "PCAP p.10–11",
+   "note": "Solo hay un criterio: el precio. La fórmula completa no aparece en el texto disponible."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 35,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.11–12",
+  "note": "El pliego habla de «superior al 20 %» de la media, en porcentaje y no en puntos. Con 1 oferta: más de 35 % por debajo del presupuesto. Con 2 ofertas: más de 20 % inferior a la otra. Pendiente de confirmar con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de dedicación. Es un servicio de mantenimiento con cobertura del fabricante."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.12–13",
+  "note": "El quadro indica «NO» para la definitiva y la complementaria, pero las cláusulas 14–15 hablan de garantía definitiva (ver known_issues)."
+ },
+ "risk_flags": [
+  {
+   "id": "no_subcontract",
+   "label": "No se puede subcontratar: el servicio lo ejecuta íntegramente el adjudicatario",
+   "cite": "PCAP p.14",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades del 5 % del precio por incumplir compromisos y de 0,60 € por cada 1.000 € por demora",
+   "cite": "PCAP p.15 · PCAP p.46",
+   "weight": 2
+  },
+  {
+   "id": "no_extra_billing",
+   "label": "No se pueden facturar desplazamientos, dietas ni recambios que no estén en la oferta",
+   "cite": "PPT p.2",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite usar la solvencia de otras entidades, pero no títulos ni experiencia del personal salvo que esa entidad preste el servicio",
+  "ute": true,
+  "subcontracting": false,
+  "cite": "PCAP p.14 · PCAP p.23–25"
+ },
+ "specific_checks": [
+  {
+   "text": "Tienes la certificación Dell Platinum Tier Partner; el mejor clasificado debe presentarla antes de adjudicar",
+   "cite": "PCAP p.17 · PPT p.1"
+  },
+  {
+   "text": "Puedes ofrecer exactamente la cobertura ProSupport with 4-Hour Onsite Service Variable de los 8 equipos, sin reducir niveles de servicio",
+   "cite": "PCAP p.10 · PPT p.1–2"
+  },
+  {
+   "text": "Tu oferta no supera 21.005,33 € sin IVA; si lo supera queda excluida",
+   "cite": "PCAP p.10–11"
+  },
+  {
+   "text": "Tu oferta incluye todo: no puedes cobrar aparte desplazamientos, dietas ni recambios",
+   "cite": "PPT p.2"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -4,
+   "task": "Envía tus preguntas por la Plataforma (último día: 29 de noviembre de 2026)",
+   "cite": "PCAP p.17",
+   "help": "Preguntas sobre fechas de cobertura y sobres"
+  },
+  {
+   "when": -3,
+   "task": "Revisa la cobertura de tus equipos y las fechas de los Service Tag del anexo I",
+   "cite": "PPT p.5 · PCAP p.6",
+   "help": "Ver incoherencias de fechas"
+  },
+  {
+   "when": -2,
+   "task": "Reúne la declaración responsable (Anexo 1) y el formulario de datos de la empresa (Anexo 8)",
+   "cite": "PCAP p.65 · PCAP p.72",
+   "help": "Plantillas en el pliego"
+  },
+  {
+   "when": -1,
+   "task": "Prepara la oferta económica (Anexo 2) con el precio sin IVA y el IVA aparte",
+   "cite": "PCAP p.66",
+   "help": "Precio máximo: 21.005,33 € sin IVA"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Las fechas de cobertura de los Service Tag (19/09/2026 a 18/09/2027) empiezan antes del cierre. El inicio del contrato figura como 1 de enero de 2027 (PCAP) o como la fecha de adjudicación (PPT), con 12 meses o hasta el 31/12/2027",
+   "cite": "PCAP p.6 · PCAP p.8 · PPT p.3 · PPT p.5"
+  },
+  {
+   "text": "El quadro indica que no hay garantía definitiva, pero las cláusulas 14 y 15 exigen acreditarla antes de adjudicar",
+   "cite": "PCAP p.13 · PCAP p.40–41"
+  },
+  {
+   "text": "El pliego redacta dos opciones de sobres (sobre único o dos sobres) sin indicar cuál aplica",
+   "cite": "PCAP p.16 · PCAP p.31–33"
+  },
+  {
+   "text": "El PPT admite una cobertura oficial equivalente, pero el PCAP exige ofrecer exactamente lo establecido y no admite variantes",
+   "cite": "PPT p.1 · PCAP p.10"
+  },
+  {
+   "text": "El IVA aparece como 4.411,11 € (total 25.416,44 €) y como 4.411,12 € (total 25.416,45 €)",
+   "cite": "PCAP p.6 · PCAP p.7"
+  },
+  {
+   "text": "La fórmula de puntuación del precio no está completa en el texto (solo aparece «VP = 1»)",
+   "cite": "PCAP p.10–11"
+  },
+  {
+   "text": "La casilla de presentación telemática (Sí/No) y el Sobre digital no están claros en el quadro",
+   "cite": "PCAP p.8"
+  }
+ ]
+}

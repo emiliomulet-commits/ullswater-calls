@@ -1,0 +1,601 @@
+{
+ "schema": 1,
+ "id": "20968036",
+ "reviewed": "2026-11-29",
+ "title": "Dos ingenieros de interoperabilidad militar para el Mando Conjunto del Ciberespacio (Madrid)",
+ "buyer": "Isdefe",
+ "buyer_key": "Ingeniería de Sistemas para la Defensa de España, S.A., S.M.E., M.P.",
+ "province": "Madrid",
+ "cpv": "72220000",
+ "ref": "2026-01399",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=OIuxLPr5dAdPpzdqOdhuWg%3D%3D",
+ "deadline": "2026-12-21",
+ "deadline_time": "14:00",
+ "questions_until": "2026-12-09",
+ "questions_cite": "PCAP p.29",
+ "opening_days": null,
+ "opening_cite": "El pliego no fija fecha de apertura",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio único: 2 ingenieros especialistas en interoperabilidad, 12 meses",
+   "budget": 165000,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.6–8",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: solo se puede presentar una oferta por licitador.",
+ "lots_rule_cite": "PCAP p.34",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 262500,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios en el mejor de los 3 últimos años de al menos 262.500 € sin IVA",
+   "question": "¿Cuál fue tu volumen de negocios sin IVA en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.11",
+   "proof": "Cuentas anuales y declaración del volumen de negocios"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 150000,
+   "label": "Solvencia técnica",
+   "rule": "Al menos 2 contratos de apoyo técnico en sistemas de información y comunicaciones en 3 años, con suma de 150.000 € o más",
+   "question": "¿Cuánto suman tus contratos de apoyo técnico en sistemas de información y comunicaciones de los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.12",
+   "proof": "Certificados de buena ejecución o declaración responsable"
+  },
+  {
+   "id": "coordinator",
+   "kind": "yesno",
+   "label": "Coordinador del contrato",
+   "rule": "Titulación media o superior y 3 años coordinando contratos de sistemas de información. No se puntúa.",
+   "question": "¿Tienes una persona con titulación y 3 años coordinando contratos de sistemas de información?",
+   "cite": "PCAP p.12–13",
+   "proof": "Currículum y títulos"
+  },
+  {
+   "id": "profiles",
+   "kind": "yesno",
+   "label": "Perfiles mínimos (2 ingenieros)",
+   "rule": "Cada ingeniero: titulación en Informática, Telecomunicaciones o Industriales (MECES 3); 5 años de sistemas de información; 2 años de interoperabilidad con OTAN; 1 año en requisitos ISO/IEC 15288, ontologías MIM/NIEM, NAF v4 y CCN-STIC; inglés B1 o TOEIC de 550",
+   "question": "¿Tienes dos ingenieros que cumplan todos estos mínimos?",
+   "cite": "PCAP p.18–20",
+   "proof": "Títulos, vida laboral, certificados de experiencia, certificado de idiomas"
+  },
+  {
+   "id": "security",
+   "kind": "yesno",
+   "label": "Habilitación de seguridad de empresa",
+   "rule": "HSEM en grado RESERVADO en vigor (obligatoria). HSES si guardas información clasificada en tus instalaciones.",
+   "question": "¿Tu empresa tiene la habilitación de seguridad de empresa en grado RESERVADO en vigor?",
+   "cite": "PCAP p.11 · PCAP p.27",
+   "proof": "Certificado de la Autoridad Nacional de Seguridad"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "p1",
+   "label": "Ingeniero especialista en interoperabilidad (perfil 1)",
+   "short": "perfil 1"
+  },
+  {
+   "id": "p2",
+   "label": "Ingeniero especialista en interoperabilidad (perfil 2)",
+   "short": "perfil 2"
+  }
+ ],
+ "roles_question": "¿Cuántos años de experiencia acreditada tiene cada ingeniero en cada criterio?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 40,
+   "formula": "proportional",
+   "how": "La oferta más barata recibe 40 puntos; las demás, 40 × precio más bajo ÷ su precio",
+   "cite": "PCAP p.25",
+   "note": "La media de precios se cancela en la fórmula; la puntuación depende del precio más bajo. Conviene confirmarlo."
+  },
+  {
+   "id": "p1_c11",
+   "kind": "role_excess",
+   "role": "p1",
+   "basis": "years_over_min",
+   "min": 5,
+   "name": "Perfil 1 · Experiencia en sistemas de información y comunicaciones",
+   "pts": 6,
+   "steps": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     6
+    ]
+   ],
+   "how": "1 punto por año por encima de 5 años; máximo 6 con 11 años",
+   "cite": "PCAP p.21",
+   "note": "Exceso en años sobre el mínimo, no en importe."
+  },
+  {
+   "id": "p1_c12",
+   "kind": "role_excess",
+   "role": "p1",
+   "basis": "years_over_min",
+   "min": 1,
+   "name": "Perfil 1 · Procesos de requisitos y pruebas (ISO/IEC 15288)",
+   "pts": 5,
+   "steps": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     5
+    ]
+   ],
+   "how": "1 punto por año por encima de 1 año; máximo 5 con 6 años",
+   "cite": "PCAP p.21",
+   "note": "Exceso en años sobre el mínimo, no en importe."
+  },
+  {
+   "id": "p1_c13",
+   "kind": "role_excess",
+   "role": "p1",
+   "basis": "years_over_min",
+   "min": 0,
+   "name": "Perfil 1 · Analítica con data lake o warehouse",
+   "pts": 4,
+   "steps": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "how": "1 punto por año; máximo 4 con 4 años",
+   "cite": "PCAP p.21–22",
+   "note": "Exceso en años sobre el mínimo, no en importe."
+  },
+  {
+   "id": "p1_c14",
+   "kind": "role_excess",
+   "role": "p1",
+   "basis": "years_over_min",
+   "min": 2,
+   "name": "Perfil 1 · Diseño y pruebas de sistemas interoperables",
+   "pts": 5,
+   "steps": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     5
+    ]
+   ],
+   "how": "1 punto por año por encima de 2 años; máximo 5 con 7 años",
+   "cite": "PCAP p.22",
+   "note": "Exceso en años sobre el mínimo, no en importe."
+  },
+  {
+   "id": "p1_c15",
+   "kind": "choice",
+   "name": "Perfil 1 · Estándares OTAN, FMN y NST",
+   "pts": 6,
+   "question": "¿Cuántos de estos tres ámbitos acredita el perfil 1: estándares OTAN, FMN o NST?",
+   "options": [
+    {
+     "label": "Ninguno (0)",
+     "pts": 0
+    },
+    {
+     "label": "Uno de los tres (2)",
+     "pts": 2
+    },
+    {
+     "label": "Dos de los tres (4)",
+     "pts": 4
+    },
+    {
+     "label": "Los tres (6)",
+     "pts": 6
+    }
+   ],
+   "cite": "PCAP p.22"
+  },
+  {
+   "id": "p1_c16",
+   "kind": "choice",
+   "name": "Perfil 1 · Ejercicios CWIX, V2CN o similares",
+   "pts": 4,
+   "question": "¿Ha participado el perfil 1 en ejercicios de interoperabilidad militar?",
+   "options": [
+    {
+     "label": "Ninguno (0)",
+     "pts": 0
+    },
+    {
+     "label": "Una única edición (2)",
+     "pts": 2
+    },
+    {
+     "label": "Más de una edición (4)",
+     "pts": 4
+    }
+   ],
+   "cite": "PCAP p.22"
+  },
+  {
+   "id": "p2_c21",
+   "kind": "role_excess",
+   "role": "p2",
+   "basis": "years_over_min",
+   "min": 5,
+   "name": "Perfil 2 · Experiencia en sistemas de información y comunicaciones",
+   "pts": 6,
+   "steps": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     6
+    ]
+   ],
+   "how": "1 punto por año por encima de 5 años; máximo 6 con 11 años",
+   "cite": "PCAP p.23",
+   "note": "Exceso en años sobre el mínimo, no en importe."
+  },
+  {
+   "id": "p2_c22",
+   "kind": "role_excess",
+   "role": "p2",
+   "basis": "years_over_min",
+   "min": 1,
+   "name": "Perfil 2 · Procesos de requisitos y pruebas (ISO/IEC 15288)",
+   "pts": 5,
+   "steps": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     5
+    ]
+   ],
+   "how": "1 punto por año por encima de 1 año; máximo 5 con 6 años",
+   "cite": "PCAP p.23",
+   "note": "Exceso en años sobre el mínimo, no en importe."
+  },
+  {
+   "id": "p2_c23",
+   "kind": "role_excess",
+   "role": "p2",
+   "basis": "years_over_min",
+   "min": 0,
+   "name": "Perfil 2 · Analítica con data lake o warehouse",
+   "pts": 4,
+   "steps": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "how": "1 punto por año; máximo 4 con 4 años",
+   "cite": "PCAP p.23–24",
+   "note": "Exceso en años sobre el mínimo, no en importe."
+  },
+  {
+   "id": "p2_c24",
+   "kind": "role_excess",
+   "role": "p2",
+   "basis": "years_over_min",
+   "min": 2,
+   "name": "Perfil 2 · Diseño y pruebas de sistemas interoperables",
+   "pts": 5,
+   "steps": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     5
+    ]
+   ],
+   "how": "1 punto por año por encima de 2 años; máximo 5 con 7 años",
+   "cite": "PCAP p.24",
+   "note": "Exceso en años sobre el mínimo, no en importe."
+  },
+  {
+   "id": "p2_c25",
+   "kind": "choice",
+   "name": "Perfil 2 · Estándares OTAN, FMN y NST",
+   "pts": 6,
+   "question": "¿Cuántos de estos tres ámbitos acredita el perfil 2: estándares OTAN, FMN o NST?",
+   "options": [
+    {
+     "label": "Ninguno (0)",
+     "pts": 0
+    },
+    {
+     "label": "Uno de los tres (2)",
+     "pts": 2
+    },
+    {
+     "label": "Dos de los tres (4)",
+     "pts": 4
+    },
+    {
+     "label": "Los tres (6)",
+     "pts": 6
+    }
+   ],
+   "cite": "PCAP p.24"
+  },
+  {
+   "id": "p2_c26",
+   "kind": "choice",
+   "name": "Perfil 2 · Ejercicios CWIX, V2CN o similares",
+   "pts": 4,
+   "question": "¿Ha participado el perfil 2 en ejercicios de interoperabilidad militar?",
+   "options": [
+    {
+     "label": "Ninguno (0)",
+     "pts": 0
+    },
+    {
+     "label": "Una única edición (2)",
+     "pts": 2
+    },
+    {
+     "label": "Más de una edición (4)",
+     "pts": 4
+    }
+   ],
+   "cite": "PCAP p.24"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 30,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.39",
+  "note": "Con más de un licitador, 20 unidades porcentuales sobre la rebaja media; con uno solo, 30 % sobre el importe máximo. El tasa de aceptación es un supuesto nuestro."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 3300,
+  "note": "Dos perfiles de 1.650 horas en 12 meses (PPT p.4). Las prórrogas suman otras 6.600 horas."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.46–48",
+  "note": "Retención del 5 % por factura; con anomalía, 10 %. Conviene confirmar si se aplican aval y retención a la vez."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 20 % de la factura mensual y tope del 50 % del precio",
+   "cite": "PCAP p.60",
+   "weight": 3
+  },
+  {
+   "id": "staff",
+   "label": "Perfiles fijos y exclusivos: cambios sin aprobación pueden acabar en resolución",
+   "cite": "PCAP p.17–18 · PPT p.6–7",
+   "weight": 3
+  },
+  {
+   "id": "security",
+   "label": "Habilitación RESERVADO obligatoria; su pérdida o la falta de HPS resuelve el contrato",
+   "cite": "PCAP p.26–28",
+   "weight": 2
+  },
+  {
+   "id": "encargo",
+   "label": "Dependencia del encargo del EMAD: si acaba o cambia, el contrato se resuelve",
+   "cite": "PCAP p.63",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a medios de otra empresa con compromiso según el Anexo VII; la solvencia debe estar disponible durante toda la ejecución",
+  "ute": true,
+  "subcontracting": false,
+  "cite": "PCAP p.11–14 · PCAP p.26 · PCAP p.51"
+ },
+ "specific_checks": [
+  {
+   "text": "Tu empresa debe tener la HSEM en grado RESERVADO en vigor antes de la adjudicación; sin ella no se puede firmar",
+   "cite": "PCAP p.11 · PCAP p.27"
+  },
+  {
+   "text": "Los dos perfiles propuestos son los que de verdad trabajarán, en exclusiva y con dedicación plena; cambiarlos sin aprobación previa puede acarrear penalidades o la resolución",
+   "cite": "PCAP p.17–18 · PPT p.6–7"
+  },
+  {
+   "text": "Los perfiles deben acreditarse con vida laboral, títulos y certificados; un CV con mera transcripción de los criterios puede ser excluido",
+   "cite": "PCAP p.15–16"
+  },
+  {
+   "text": "Los perfiles no pueden subcontratarse",
+   "cite": "PCAP p.26 · PCAP p.51"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Envía tus preguntas por la Plataforma antes del 9 de diciembre (incluye los 3 puntos de la sección de incoherencias)",
+   "cite": "PCAP p.29",
+   "help": "Lista de preguntas para el órgano"
+  },
+  {
+   "when": -8,
+   "task": "Prepara el sobre 1: DEUC, Anexo V, Anexo VI y, si aplica, compromiso de UTE o de integración de solvencia",
+   "cite": "PCAP p.36–37",
+   "help": "Checklist de requisitos previos (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo III con el precio por hora de cada perfil y el total (sobre 2)",
+   "cite": "PCAP p.37–38 · PCAP p.69",
+   "help": "Precio de referencia: 50 €/hora (165.000 € ÷ 3.300 h)"
+  },
+  {
+   "when": -4,
+   "task": "Reúne los CVs, títulos, vidas laborales y certificados de experiencia de cada perfil (Anexo III BIS, sobre 2)",
+   "cite": "PCAP p.13–16 · PCAP p.69–73",
+   "help": "Lo que te falta según este diagnóstico"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "No queda claro si los 10.000 € de viajes entran en el tope de 165.000 € sin IVA",
+   "cite": "PCAP p.8–9"
+  },
+  {
+   "text": "Garantía del 5 %: el pliego pide aval o seguro y también prevé retención del 5 % por factura",
+   "cite": "PCAP p.47–48"
+  },
+  {
+   "text": "La fórmula de experiencia C1.1 no tiene multiplicador explícito; la puntuación máxima sugiere 1 punto por año",
+   "cite": "PCAP p.21 · PCAP p.24"
+  },
+  {
+   "text": "La fórmula económica cita una media de precios, pero el resultado depende del precio más bajo",
+   "cite": "PCAP p.25"
+  },
+  {
+   "text": "El Anexo III BIS remite al apartado 9 del PCAP; los criterios están en el apartado 6 del Anexo I",
+   "cite": "PCAP p.69 · PCAP p.21"
+  },
+  {
+   "text": "La base de Retamares aparece sin municipio en el PCAP y en Pozuelo de Alarcón en el PPT",
+   "cite": "PCAP p.7 · PPT p.7"
+  }
+ ]
+}

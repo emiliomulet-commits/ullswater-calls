@@ -1,0 +1,234 @@
+{
+ "schema": 1,
+ "id": "20983289",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento de servidores, cabinas y NAS de CACSA en Valencia (2027-2028)",
+ "buyer": "CACSA (Ciudad de las Artes y las Ciencias)",
+ "buyer_key": "Dirección General de la Ciudad de las Artes y de las Ciencias S.A.U.",
+ "province": "Valencia",
+ "cpv": "50312600",
+ "ref": "0099-26",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=7xv1eGyTdYuTylGzYmBF9Q%3D%3D",
+ "deadline": "2026-12-11",
+ "deadline_time": "14:00",
+ "questions_until": "2026-12-06",
+ "questions_cite": "PCAP p.44",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.18",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Mantenimiento de fabricante para 6 servidores Dell PowerEdge",
+   "budget": 39257.54,
+   "months": 24
+  },
+  {
+   "n": 2,
+   "label": "Modalidad no oficial: servidores Dell, cabina EMC, Brocade y NAS Synology",
+   "budget": 40094.14,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.42–45",
+ "max_lots_award": 2,
+ "max_lots_per_team": 2,
+ "lots_rule": "Sin límite: se pueden ganar los dos lotes (PCAP p.42–43, Apartado B).",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios en el mejor de los últimos 3 años de al menos el valor del lote",
+   "question": "¿Cuál fue tu volumen de negocios en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.46",
+   "proof": "Declaración y cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.35,
+   "label": "Solvencia técnica",
+   "rule": "Mantenimientos similares en los últimos 3 años: importe anual acumulado en el año de mayor ejecución de al menos el 70 % de la anualidad media del lote",
+   "question": "¿Cuánto has facturado en mantenimientos similares en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.46",
+   "proof": "Relación de servicios y certificados del cliente, o declaración con documentos",
+   "note": "El factor 0,35 equivale al 70 % de la anualidad media (presupuesto ÷ 2). El pliego no lo desglosa por lote; confirmar con el órgano."
+  },
+  {
+   "id": "registry",
+   "kind": "yesno",
+   "label": "Inscripción en el Registro de Licitadores",
+   "rule": "Inscrita en el Registro Oficial de Licitadores a la fecha final de presentación, o solicitud previa con documentación",
+   "question": "¿Estás inscrita en el Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público?",
+   "cite": "PCAP p.6",
+   "proof": "Certificado de inscripción o acuse de la solicitud"
+  }
+ ],
+ "classification": {
+  "group": "V",
+  "subgroup": 3,
+  "category": 1,
+  "optional": true,
+  "note": "Sustituye a la solvencia económica y técnica si la cuantía es inferior a 150.000 €",
+  "cite": "PCAP p.46"
+ },
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "100 puntos a la oferta más barata y proporcional al resto (100 × Pmín ÷ P). La fórmula es imagen en el pliego: confirmar. Se excluye la oferta que supere el presupuesto del lote.",
+   "cite": "PCAP p.47"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.47–48",
+  "note": "Con 2 ofertas el umbral es 20 puntos sobre la otra oferta; con 3 o más, 10 puntos sobre la media, y una baja de más de 25 puntos siempre es desproporcionada con 3 ofertas."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "Servicio de mantenimiento con respuesta por incidencia. El pliego no fija horas de dedicación."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.48",
+  "note": "No hay garantía definitiva salvo adjudicación con oferta en presunción de baja temeraria (5 %). No hay garantía provisional."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 10 % del precio por incumplimiento y 0,60 € por cada 1.000 € de retraso diario",
+   "cite": "PCAP p.25–26 · PCAP p.49",
+   "weight": 2
+  },
+  {
+   "id": "ens",
+   "label": "Penalidades del 5 %, 10 % o 15 % de la facturación por ciberincidentes atribuibles, con posible resolución",
+   "cite": "PCAP p.34 · PCAP p.50",
+   "weight": 3
+  },
+  {
+   "id": "payment",
+   "label": "Pago trimestral vencido tras conformidad; posibilidad de suspender tras 4 meses de impago",
+   "cite": "PCAP p.30–31 · PCAP p.51",
+   "weight": 2
+  },
+  {
+   "id": "subcontracting",
+   "label": "Subcontratación con obligaciones esenciales y penalidad de hasta el 50 % del subcontrato",
+   "cite": "PCAP p.48 · PCAP p.49–50",
+   "weight": 2
+  },
+  {
+   "id": "unit_prices",
+   "label": "Ajuste de la factura por bajas de equipos según precio unitario, con relación de precios unitarios en la oferta",
+   "cite": "PPT p.4 · PPT p.6",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito de la entidad. Se acredita con el licitador que tenga la mejor oferta.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.7 · PCAP p.43 · PCAP p.48"
+ },
+ "specific_checks": [
+  {
+   "text": "Para el lote 1 debes tramitar el alta del mantenimiento con el fabricante y dejarlo visible en su web",
+   "cite": "PPT p.4"
+  },
+  {
+   "text": "Solo puntúa el precio: si superas el presupuesto de un lote, la oferta queda excluida",
+   "cite": "PCAP p.10 · PCAP p.17 · PCAP p.44"
+  },
+  {
+   "text": "Presenta todo en un único sobre electrónico, incluida la oferta por lote (Anexo V) y la relación de precios unitarios",
+   "cite": "PCAP p.43 · PCAP p.59–60 · PPT p.4 · PPT p.6"
+  },
+  {
+   "text": "Debes estar inscrita en el Registro de Licitadores a la fecha final de presentación",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "Si subcontratas, indícalo en la oferta con el importe y el perfil del subcontratista",
+   "cite": "PCAP p.48"
+  },
+  {
+   "text": "Si los datos se alojan en servidores, declara la ubicación con el Anexo VII antes de formalizar",
+   "cite": "PCAP p.22 · PCAP p.36 · PCAP p.63–64"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -5,
+   "task": "Envía las preguntas por la Plataforma antes del 6 de diciembre (lista de equipos del lote 2, «5x9» del lote 1, fórmula de precio y reparto de solvencia)",
+   "cite": "PCAP p.44",
+   "help": "Lista de preguntas tipo (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Firma el Anexo II (declaración responsable) y el Anexo V (oferta por lote) y prepara la relación de precios unitarios",
+   "cite": "PCAP p.53–54 · PCAP p.59–60 · PPT p.4",
+   "help": "Rebaja recomendada por lote (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Sube el sobre único con firma electrónica reconocida y guarda el recibo de presentación",
+   "cite": "PCAP p.15",
+   "help": "Checklist de presentación (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El nombre del lote 2 no coincide entre PCAP y PPT (EMC y Dell frente a Synology, EMC y Dell)",
+   "cite": "PCAP p.42 · PPT p.1"
+  },
+  {
+   "text": "El R730 7QNRJG2 aparece en el lote 2 del PCAP pero no en la tabla del PPT ni en el apartado A",
+   "cite": "PCAP p.42–43 · PCAP p.60 · PPT p.5"
+  },
+  {
+   "text": "Soporte «5x9» en dos servidores del lote 1 del PCAP, que el PPT no define (solo 7x24 crítico y 5x8 NBD)",
+   "cite": "PCAP p.59 · PPT p.3–4"
+  },
+  {
+   "text": "El PPT cita un servidor de ficheros de trabajo que no aparece en el apartado A del PCAP ni en las tablas de equipos",
+   "cite": "PPT p.3 · PCAP p.41–42"
+  },
+  {
+   "text": "Plazo de preguntas: 5 días naturales (apartado D) frente a 12 y 6 días (cláusula 15.2)",
+   "cite": "PCAP p.44 · PCAP p.14"
+  },
+  {
+   "text": "La fórmula de precio aparece como imagen; el texto solo define sus variables",
+   "cite": "PCAP p.47"
+  },
+  {
+   "text": "El 70 % de solvencia técnica se refiere a la anualidad media del contrato y no se desglosa por lote",
+   "cite": "PCAP p.46"
+  },
+  {
+   "text": "La cláusula 36.9 remite al apartado Z del anexo I, que no aparece en el texto",
+   "cite": "PCAP p.28 · PCAP p.50"
+  }
+ ]
+}

@@ -1,0 +1,318 @@
+{
+ "schema": 1,
+ "id": "20968131",
+ "reviewed": "2026-11-29",
+ "title": "Ordenadores para las aulas de exámenes de tráfico en 4 localidades de Cáceres",
+ "buyer": "Diputación Provincial de Cáceres",
+ "buyer_key": "Diputación Provincial de Cáceres",
+ "province": "Cáceres",
+ "cpv": "30200000",
+ "ref": "1126.970A",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=ptPsYXLqIsuHCIsjvJ3rhQ%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "PCAP p.11 (sin fecha indicada)",
+ "opening_days": null,
+ "opening_cite": "El pliego no lo indica",
+ "platform": "Plataforma de Contratación de la Diputación Provincial de Cáceres (SiREC), interconectada con PLACSP",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suministro de 202 equipos All-in-One y red local en 4 localidades",
+   "budget": 165289.26,
+   "buildings": 4,
+   "months": null
+  }
+ ],
+ "lots_cite": "PCAP p.2–4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Un único lote: no se puede adjudicar por partes.",
+ "lots_rule_cite": "PCAP p.2–3",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.5,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos 82.644,63 € (la mitad del presupuesto)",
+   "question": "¿Cuál fue tu facturación (volumen anual de negocios) en tu mejor año de los 3 últimos?",
+   "unit": "€",
+   "cite": "PCAP p.7",
+   "proof": "Cuentas anuales en el Registro Mercantil, certificado de la AEAT o resumen del modelo 390"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.5,
+   "label": "Solvencia técnica",
+   "rule": "Suministros de igual naturaleza (CPV 302) en los 3 últimos años por al menos 82.644,63 € de importe anual acumulado",
+   "question": "¿Cuánto has suministrado en equipos informáticos (CPV 302) en los últimos 3 años, por importe anual acumulado?",
+   "unit": "€",
+   "cite": "PCAP p.9–10",
+   "proof": "Relación de suministros con importe, fechas y destinatario; certificados de entidades públicas"
+  },
+  {
+   "id": "equity",
+   "kind": "number_min",
+   "min": 33057.85,
+   "label": "Patrimonio neto",
+   "rule": "Patrimonio neto de al menos 33.057,85 € (20 % del contrato, según la nota del pliego)",
+   "question": "¿Cuál es tu patrimonio neto en el último balance aprobado?",
+   "unit": "€",
+   "cite": "PCAP p.8",
+   "proof": "Cuentas anuales depositadas",
+   "note": "El importe está en blanco en el pliego; confirmar con el órgano."
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 65,
+   "formula": "linear_min",
+   "how": "0 puntos si ofreces el presupuesto (165.289,26 € sin IVA); 65 puntos la oferta más baja; el resto en línea recta entre ambos",
+   "cite": "PCAP p.15–16"
+  },
+  {
+   "id": "delivery",
+   "kind": "choice",
+   "name": "Reducción del plazo de ejecución",
+   "pts": 20,
+   "question": "¿Cuántos días naturales menos que los 45 puedes garantizar para entregar e instalar?",
+   "options": [
+    {
+     "label": "Sin reducción (45 días)",
+     "pts": 0
+    },
+    {
+     "label": "1 día menos",
+     "pts": 4
+    },
+    {
+     "label": "2 días menos",
+     "pts": 8
+    },
+    {
+     "label": "3 días menos",
+     "pts": 12
+    },
+    {
+     "label": "4 días menos",
+     "pts": 16
+    },
+    {
+     "label": "5 días menos o más",
+     "pts": 20
+    }
+   ],
+   "cite": "PCAP p.16–17"
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Ampliación de la garantía técnica in situ",
+   "pts": 10,
+   "question": "¿Qué garantía total in situ ofreces?",
+   "options": [
+    {
+     "label": "3 años (la mínima)",
+     "pts": 0
+    },
+    {
+     "label": "4 años",
+     "pts": 5
+    },
+    {
+     "label": "5 años",
+     "pts": 7
+    },
+    {
+     "label": "6 años o más",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.17–18"
+  },
+  {
+   "id": "training",
+   "kind": "choice",
+   "name": "Jornadas de formación adicionales",
+   "pts": 5,
+   "question": "¿Cuántas jornadas de formación adicionales, sin coste, ofreces?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "1 jornada",
+     "pts": 2.5
+    },
+    {
+     "label": "2 jornadas",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.20–21"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.22–23",
+  "note": "Umbrales: un licitador, más de 25 puntos bajo el presupuesto; dos, más de 20 puntos bajo la otra oferta; tres o más, más de 10 puntos bajo la media (sin contar la más alta si supera la media en más de 10). Además, la suma de plazo, garantía y formación debe quedar por debajo de la media. Aquí usamos 10 pp como regla general; confirmar con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 40,
+  "note": "Estimación nuestra de preparación de la oferta (el pliego no fija horas). Sin personal in situ fijo; la entrega e instalación se hace en 4 localidades."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.14"
+ },
+ "risk_flags": [
+  {
+   "id": "no_subcontract",
+   "label": "No se puede subcontratar el suministro, la instalación, la configuración y el soporte de garantía",
+   "cite": "PCAP p.25–26",
+   "weight": 3
+  },
+  {
+   "id": "payment_acta",
+   "label": "Cobro único tras el acta de recepción favorable (contrato de más de 50.000 € sin IVA)",
+   "cite": "PCAP p.30",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 10 % del precio, ejecutables de inmediato en facturas o con la garantía",
+   "cite": "PCAP p.27–29",
+   "weight": 2
+  },
+  {
+   "id": "warranty_conflict",
+   "label": "Garantía in situ: 2 años en el pliego técnico frente a 3 años en el administrativo",
+   "cite": "PPT p.2 · PCAP p.31",
+   "weight": 2
+  },
+  {
+   "id": "delivery_45",
+   "label": "Entrega e instalación en 45 días naturales desde la formalización, con penalidades por demora",
+   "cite": "PCAP p.6 · PCAP p.27",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": false,
+  "integration_note": "El pliego indica «No procede» la integración con medios externos",
+  "ute": true,
+  "subcontracting": false,
+  "cite": "PCAP p.11 · PCAP p.25–26 · PCAP p.38"
+ },
+ "specific_checks": [
+  {
+   "text": "Ejecutar tú mismo el suministro, la instalación, la configuración de red y el soporte de garantía: no se puede subcontratar",
+   "cite": "PCAP p.25–26"
+  },
+  {
+   "text": "Los equipos deben cumplir requisitos del fabricante: EPEAT, miembro de EICC, huella de carbono, CDP (entre los diez primeros) y embalaje reciclado",
+   "cite": "PPT p.4–5"
+  },
+  {
+   "text": "Chip TPM 2.0 con Common Criteria EAL4+ y FIPS 140-2, y al menos 10 pruebas MIL-STD-810H acreditadas públicamente",
+   "cite": "PPT p.2–3"
+  },
+  {
+   "text": "Compatibilidad con Linux y controladores descargables del fabricante",
+   "cite": "PPT p.3"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -9,
+   "task": "Reúne cuentas anuales, certificados de suministros de los últimos 3 años y el DEUC (sobre 1)",
+   "cite": "PCAP p.7–9 · PCAP p.33",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Decide la garantía, las jornadas de formación y el plazo que ofreces; rellena el Anexo VIII (sobre 3)",
+   "cite": "PCAP p.16–21 · PCAP p.41",
+   "help": "Rebaja recomendada (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Envía las preguntas sobre las incoherencias por la Plataforma y revisa las respuestas",
+   "cite": "PCAP p.11",
+   "help": ""
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La garantía in situ de los ordenadores es de 2 años en el pliego técnico y de 3 años (mínimo obligatorio) en el administrativo",
+   "cite": "PPT p.2 · PCAP p.18 · PCAP p.31"
+  },
+  {
+   "text": "La garantía ampliada vale 10 puntos en la tabla, pero la justificación habla de 15 puntos",
+   "cite": "PCAP p.18–19 · PCAP p.22"
+  },
+  {
+   "text": "El pliego técnico atribuye la instalación a la entidad local; el administrativo exige que la instalación la haga el adjudicatario",
+   "cite": "PPT p.1 · PCAP p.5"
+  },
+  {
+   "text": "La casilla de subcontratación dice «No», pero el texto prohíbe subcontratar tareas esenciales",
+   "cite": "PCAP p.25–26"
+  },
+  {
+   "text": "El reparto de equipos por localidad no coincide entre el pliego técnico (50/40/72/36) y el administrativo (51/41/73/37)",
+   "cite": "PPT p.1 · PCAP p.4–5"
+  },
+  {
+   "text": "El lugar de entrega figura como «Cáceres», aunque las entregas son en las cuatro localidades",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "El órgano de contratación no coincide entre el pliego (vicepresidencia segunda) y la nota de la Plataforma (Presidencia)",
+   "cite": "PCAP p.11 · PPT p.7"
+  },
+  {
+   "text": "El patrimonio neto mínimo está en blanco; la nota 9 indica el 20 % del contrato",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "Las condiciones del equipo técnico y el certificado exigido están en blanco",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "La cláusula de desempate no aparece completa en la copia del pliego",
+   "cite": "PCAP p.46"
+  },
+  {
+   "text": "Los anexos II y III no coinciden en el índice de sobres y en el formulario de declaración responsable",
+   "cite": "PCAP p.23 · PCAP p.34"
+  },
+  {
+   "text": "El pliego dice que no es susceptible de recurso especial; con 165.289,26 € conviene confirmar con el órgano lo que dice el artículo 44 de la LCSP",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "El pliego no indica plazo para preguntas ni fecha de apertura",
+   "cite": "PCAP p.11 · PCAP p.23"
+  }
+ ]
+}

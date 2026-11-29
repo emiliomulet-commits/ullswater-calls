@@ -1,0 +1,563 @@
+{
+ "schema": 1,
+ "id": "20963278",
+ "reviewed": "2026-11-29",
+ "title": "Contadores de agua NB-IoT y conectividad para telelectura (Canal de Isabel II)",
+ "buyer": "Canal de Isabel II, S.A., M.P.",
+ "buyer_key": "Canal de Isabel II, S.A., M.P.",
+ "province": "Madrid",
+ "cpv": "38552000",
+ "ref": "171/2026",
+ "official_url": "https://contratos-publicos.comunidad.madrid/contrato-publico/suministro-contadores-agua-nb-iot-integrado-calibres-15-20-32-40-mm-servicios-4",
+ "deadline": "2026-12-23",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-11",
+ "questions_cite": "PCAP p.96–97",
+ "opening_days": null,
+ "opening_cite": "PCAP p.20–21",
+ "platform": "Sistema Licit@ (Comunidad de Madrid)",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "15 y 20 mm, 63.000 contadores (grupo A)",
+   "budget": 7254800.0,
+   "months": 60
+  },
+  {
+   "n": 2,
+   "label": "15 y 20 mm, 27.000 contadores (grupo A)",
+   "budget": 3109200.0,
+   "months": 60
+  },
+  {
+   "n": 3,
+   "label": "32 y 40 mm termoplástico estático, 6.660 contadores (grupo B)",
+   "budget": 1673436.0,
+   "months": 60
+  },
+  {
+   "n": 4,
+   "label": "32 y 40 mm, 4.440 contadores (grupo C)",
+   "budget": 1115624.0,
+   "months": 60
+  }
+ ],
+ "lots_cite": "PCAP p.52–53 · PCAP p.59",
+ "max_lots_award": 3,
+ "max_lots_per_team": 1,
+ "lots_rule": "Del grupo A solo puedes ganar un lote (1 o 2), salvo que tu oferta sea la única admitida en el grupo. Si presentas oferta a un lote del grupo A, debes presentarla también al otro. Grupos B y C sin límite.",
+ "lots_rule_cite": "PCAP p.54–55",
+ "requirements": [
+  {
+   "id": "solv_econ",
+   "kind": "number_min",
+   "min": 2200000,
+   "by_lot": {
+    "1": 2200000,
+    "2": 935000,
+    "3": 505000,
+    "4": 335000
+   },
+   "label": "Volumen anual de negocio",
+   "rule": "Mejor año de los últimos 5 de al menos la cifra de tu lote en contadores con electrónica, telelectura NB-IoT y M2M (según el pliego)",
+   "question": "¿Cuál fue tu mayor volumen de negocio anual en contadores con electrónica en los últimos 5 años?",
+   "unit": "€",
+   "cite": "PCAP p.63",
+   "proof": "Declaración del volumen de negocio de los 5 últimos ejercicios",
+   "note": "El pliego lista tres bloques de volumen; no aclara si hay que cumplir los tres."
+  },
+  {
+   "id": "solv_units",
+   "kind": "number_min",
+   "min": 19000,
+   "by_lot": {
+    "1": 19000,
+    "2": 8000,
+    "3": 2000,
+    "4": 1300
+   },
+   "label": "Contadores con electrónica entregados",
+   "rule": "Al menos la cifra de tu lote en contadores con electrónica en los últimos 5 años",
+   "question": "¿Cuántos contadores con electrónica has entregado en los últimos 5 años?",
+   "unit": "unidades",
+   "cite": "PCAP p.64",
+   "proof": "Certificados de buena ejecución del cliente con fecha e importe"
+  },
+  {
+   "id": "solv_m2m",
+   "kind": "number_min",
+   "min": 63000,
+   "by_lot": {
+    "1": 63000,
+    "2": 27000,
+    "3": 6600,
+    "4": 4440
+   },
+   "label": "Líneas M2M gestionadas",
+   "rule": "Al menos la cifra de tu lote en líneas con servicio M2M en los últimos 5 años",
+   "question": "¿Cuántas líneas M2M con servicio de conectividad has gestionado en los últimos 5 años?",
+   "unit": "líneas",
+   "cite": "PCAP p.64",
+   "proof": "Certificados de buena ejecución del cliente"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Delegado con titulación superior, jefe de proyecto con 3 años en IoT (1 en 3GPP), responsable de producto con 3 años en contadores (1 inalámbrico) e ingeniero de software con 2 años en middleware",
+   "question": "¿Tienes un equipo con esos cuatro perfiles y su experiencia?",
+   "cite": "PCAP p.65–66",
+   "proof": "Declaración responsable, currículos y titulaciones"
+  },
+  {
+   "id": "capacity",
+   "kind": "yesno",
+   "label": "Capacidad de suministro",
+   "rule": "Entregar todas las unidades del lote en 6 meses, mínimo 1/6 al mes",
+   "question": "¿Puedes entregar todas las unidades del lote en 6 meses, con al menos una sexta parte cada mes?",
+   "cite": "PCAP p.67",
+   "proof": "Certificado de capacidad (y acuerdo con el fabricante si no lo eres)"
+  },
+  {
+   "id": "iso",
+   "kind": "yesno",
+   "label": "ISO 9001 o equivalente",
+   "rule": "Fabricación y distribución certificadas por entidad acreditada en EA o IAF",
+   "question": "¿Tienes ISO 9001 (o equivalente) para fabricación y distribución?",
+   "cite": "PCAP p.67–68",
+   "proof": "Certificados con alcance en el proceso de fabricación y de distribución"
+  },
+  {
+   "id": "sanit",
+   "kind": "yesno",
+   "label": "Certificado sanitario de materiales",
+   "rule": "Certificado de aptitud sanitaria de un laboratorio de la UE (Real Decreto 3/2023)",
+   "question": "¿Tienes el certificado de aptitud sanitaria de los materiales del contador?",
+   "cite": "PCAP p.68–69 · PPT p.8",
+   "proof": "Certificado del laboratorio y declaración del fabricante",
+   "note": "El PPT admite también laboratorio de Reino Unido; el PCAP solo la UE."
+  },
+  {
+   "id": "cnmc",
+   "kind": "yesno",
+   "label": "Inscripción como operador",
+   "rule": "Alta como operador de telecomunicaciones en la CNMC (al menos un miembro en UTE)",
+   "question": "¿Estás dado de alta como operador de telecomunicaciones en la CNMC?",
+   "cite": "PCAP p.62",
+   "proof": "Certificado de la CNMC"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "ENS categoría ALTA",
+   "rule": "Certificado o aprobación provisional de conformidad con el ENS, categoría ALTA, en vigor durante el contrato",
+   "question": "¿Tienes certificado de conformidad con el Esquema Nacional de Seguridad en categoría ALTA?",
+   "cite": "PCAP p.138",
+   "proof": "Copia del certificado"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "500.000 € por siniestro y año, sin sublímites, antes de la firma",
+   "question": "¿Tienes una póliza de responsabilidad civil de 500.000 € por siniestro y año?",
+   "cite": "PCAP p.97–98",
+   "proof": "Póliza y certificado de la aseguradora"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "do",
+   "label": "Delegado (titulación superior)",
+   "short": "delegado"
+  },
+  {
+   "id": "pj",
+   "label": "Jefe de proyecto (telecomunicaciones)",
+   "short": "jefe de proyecto"
+  },
+  {
+   "id": "rp",
+   "label": "Responsable de producto",
+   "short": "responsable de producto"
+  },
+  {
+   "id": "sw",
+   "label": "Ingeniero de software",
+   "short": "ingeniero de software"
+  }
+ ],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 70,
+   "formula": "proportional",
+   "how": "70 puntos a la oferta más baja del lote y el resto en proporción (70 × precio mínimo ÷ tu precio)",
+   "cite": "PCAP p.80–81"
+  },
+  {
+   "id": "m_curve",
+   "kind": "choice",
+   "name": "Error en la curva completa (muestras)",
+   "pts": 4,
+   "question": "¿El contador supera el criterio 4 (error de ±1 % en caudales normales) en todas las muestras?",
+   "options": [
+    {
+     "label": "No lo supera en todas las muestras",
+     "pts": 0
+    },
+    {
+     "label": "Lo supera en todas las muestras",
+     "pts": 4
+    }
+   ],
+   "cite": "PCAP p.73 · PPT p.39"
+  },
+  {
+   "id": "m_start",
+   "kind": "choice",
+   "name": "Caudal de arranque",
+   "pts": 2,
+   "question": "¿El contador arranca en el ensayo 3 en todas las muestras?",
+   "options": [
+    {
+     "label": "No arranca en todas",
+     "pts": 0
+    },
+    {
+     "label": "Arranca en todas",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.74 · PPT p.39"
+  },
+  {
+   "id": "m_magnetic",
+   "kind": "choice",
+   "name": "Inmunidad a campos magnéticos",
+   "pts": 1,
+   "question": "¿El error con campo magnético es de ±2 % o menos?",
+   "options": [
+    {
+     "label": "No cumple",
+     "pts": 0
+    },
+    {
+     "label": "Cumple",
+     "pts": 1
+    }
+   ],
+   "cite": "PCAP p.75 · PPT p.40"
+  },
+  {
+   "id": "m_repeat",
+   "kind": "choice",
+   "name": "Repetibilidad",
+   "pts": 2,
+   "question": "¿La diferencia entre ensayos 1 y 2 es de 0,5 % o menos?",
+   "options": [
+    {
+     "label": "No cumple",
+     "pts": 0
+    },
+    {
+     "label": "Cumple en todas las muestras",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.75–76 · PPT p.40"
+  },
+  {
+   "id": "m_ratio",
+   "kind": "choice",
+   "name": "Ratio Q3/Q1",
+   "pts": 7,
+   "question": "¿Qué ratio Q3/Q1 ofreces para el contador?",
+   "options": [
+    {
+     "label": "200 (mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "250",
+     "pts": 2
+    },
+    {
+     "label": "315",
+     "pts": 4
+    },
+    {
+     "label": "400",
+     "pts": 5
+    },
+    {
+     "label": "500 o más",
+     "pts": 7
+    }
+   ],
+   "cite": "PCAP p.76–77 · PPT p.40"
+  },
+  {
+   "id": "m_stress",
+   "kind": "choice",
+   "name": "Perfil de estrés",
+   "pts": 2,
+   "question": "¿Cuánto mejora la disponibilidad de lecturas sobre el 94 % mínimo?",
+   "options": [
+    {
+     "label": "Sin mejora",
+     "pts": 0
+    },
+    {
+     "label": "Mejora de unos 3 puntos (aprox.)",
+     "pts": 1
+    },
+    {
+     "label": "Mejora de 6 puntos o más",
+     "pts": 2
+    }
+   ],
+   "note": "Puntuación proporcional según fórmula del pliego; aquí se simplifica en tramos.",
+   "cite": "PCAP p.77–78 · PPT p.41"
+  },
+  {
+   "id": "m_autonomy",
+   "kind": "choice",
+   "name": "Autonomía esperada",
+   "pts": 6,
+   "question": "¿Qué autonomía esperada (escenario CE0) ofrece tu muestra?",
+   "options": [
+    {
+     "label": "Igual al mínimo de 12 años (no puntúa)",
+     "pts": 0
+    },
+    {
+     "label": "Mejora intermedia (aprox.)",
+     "pts": 3
+    },
+    {
+     "label": "La mejor del concurso",
+     "pts": 6
+    }
+   ],
+   "note": "Puntuación proporcional a la mejor muestra; aquí se simplifica en tramos.",
+   "cite": "PCAP p.78–79 · PPT p.42"
+  },
+  {
+   "id": "m_energy",
+   "kind": "choice",
+   "name": "Eficiencia energética",
+   "pts": 2,
+   "question": "¿Qué consumo en reposo y en transmisión tiene tu muestra frente a la mejor?",
+   "options": [
+    {
+     "label": "Lejos de la mejor",
+     "pts": 0
+    },
+    {
+     "label": "Cerca de la mejor",
+     "pts": 1
+    },
+    {
+     "label": "La mejor del concurso",
+     "pts": 2
+    }
+   ],
+   "note": "Fórmula ponderada del pliego; aquí se simplifica en tramos.",
+   "cite": "PCAP p.79–80 · PPT p.42"
+  },
+  {
+   "id": "coverage",
+   "kind": "choice",
+   "name": "Cobertura mejorada (RSRP -110 dBm)",
+   "pts": 2,
+   "question": "¿Qué porcentaje de emplazamientos cubres con -110 dBm o mejor?",
+   "options": [
+    {
+     "label": "97 % (mínimo, 0 puntos)",
+     "pts": 0
+    },
+    {
+     "label": "Entre 97 % y el mejor (aprox.)",
+     "pts": 1
+    },
+    {
+     "label": "El mayor porcentaje ofertado",
+     "pts": 2
+    }
+   ],
+   "note": "Fórmula cúbica del pliego; aquí se simplifica en tramos.",
+   "cite": "PCAP p.81–82 · PCAP p.114–115"
+  },
+  {
+   "id": "protocol",
+   "kind": "choice",
+   "name": "Protocolo telemático estandarizado",
+   "pts": 2,
+   "question": "¿El contador usa OMA LwM2M o DLMS/COSEM versión push?",
+   "options": [
+    {
+     "label": "Protocolo propio u otro",
+     "pts": 0
+    },
+    {
+     "label": "OMA LwM2M o DLMS/COSEM push",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.83–84 · PCAP p.115"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 5,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.84",
+  "note": "Con 1 oferta: más de 25 puntos por debajo del presupuesto. Con 2: más de 20 puntos por debajo de la otra. Con 3 o más: más de 5 puntos por debajo de la media (las ofertas más de 10 puntos por encima de la media se excluyen del cálculo). Se aplica por lote."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 300,
+  "note": "Estimación nuestra (el pliego no lo indica): muestras, ensayos previos, middleware de prueba, Anexo II y documentación técnica."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.29 · PCAP p.91",
+  "note": "Sin garantía provisional ni complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades por conectividad de hasta el 5 % mensual por hora de demora",
+   "cite": "PCAP p.87",
+   "weight": 3
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía de 12 años del contador y de la batería en CE0; 8 años para el resto",
+   "cite": "PCAP p.90–91 · PPT p.21",
+   "weight": 3
+  },
+  {
+   "id": "variable",
+   "label": "Pedido variable: mínimo del 50 % del importe ofertado, sin obligación de comprar el máximo",
+   "cite": "PCAP p.61–62",
+   "weight": 2
+  },
+  {
+   "id": "resolution",
+   "label": "Resolución si las penalidades acumuladas llegan al 5 %",
+   "cite": "PCAP p.32",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Cobro a 30 días desde la conformidad",
+   "cite": "PCAP p.7",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite basarse en la capacidad de otras entidades si la tienes disponible durante todo el contrato, con compromiso escrito.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.8 · PCAP p.13 · PCAP p.35"
+ },
+ "specific_checks": [
+  {
+   "text": "Si presentas oferta a un lote del grupo A, debes presentarla también al otro, con la misma UTE si es UTE",
+   "cite": "PCAP p.54–55"
+  },
+  {
+   "text": "Las muestras deben entregarse en el laboratorio de Majadahonda antes del cierre; sin ellas la oferta no se considera presentada",
+   "cite": "PCAP p.16 · PCAP p.58 · PPT p.33"
+  },
+  {
+   "text": "Hay que dar acceso a una plataforma middleware de prueba en modalidad SaaS; sin ella las muestras se consideran no presentadas",
+   "cite": "PPT p.34"
+  },
+  {
+   "text": "Si una muestra no supera un criterio excluyente, se excluye la oferta del grupo entero",
+   "cite": "PCAP p.72–73 · PPT p.33"
+  },
+  {
+   "text": "Si la cobertura ofertada no está disponible al cierre, debes tenerla en un mes desde la formalización",
+   "cite": "PCAP p.82 · PCAP p.114–115"
+  },
+  {
+   "text": "No modificar las unidades del Anexo II: las ofertas que lo hagan no se tienen en cuenta",
+   "cite": "PCAP p.102"
+  },
+  {
+   "text": "Precios unitarios con máximo dos decimales; se trunca al segundo decimal",
+   "cite": "PCAP p.60 · PCAP p.17"
+  },
+  {
+   "text": "Ninguna oferta por encima del valor estimado de cada lote",
+   "cite": "PCAP p.59–60"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Último día para enviar preguntas por escrito (vinculantes)",
+   "cite": "PCAP p.96–97",
+   "help": "Lista de preguntas (próximamente)"
+  },
+  {
+   "when": -10,
+   "task": "Entrega las muestras en el laboratorio de Majadahonda, con latiguillo por calibre y albarán",
+   "cite": "PCAP p.16 · PPT p.33",
+   "help": "Checklist de muestras (próximamente)"
+  },
+  {
+   "when": -8,
+   "task": "Prepara el sobre 1: DEUC, declaraciones, subcontratación, especificaciones técnicas y middleware de prueba",
+   "cite": "PCAP p.11–15 · PCAP p.95",
+   "help": "Hoja de especificaciones (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Prepara el sobre 2: Anexos II.I a II.IV, Anexo II bis y hoja de cobertura",
+   "cite": "PCAP p.95–96 · PCAP p.139",
+   "help": "Simulador de precio por lote (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Sube la oferta a Licit@ con margen para incidencias",
+   "cite": "PCAP p.89 · PCAP p.10",
+   "help": "Recordatorio de cierre"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El presupuesto aparece como «IVA incluido» en el Anexo I, pero la tabla y el total sin IVA son 13.153.060 €",
+   "cite": "PCAP p.59 · PCAP p.6"
+  },
+  {
+   "text": "El PCAP pide certificado sanitario de laboratorio de la UE; el PPT admite UE o Reino Unido",
+   "cite": "PCAP p.69 · PPT p.8"
+  },
+  {
+   "text": "El PPT pide 12 años de autonomía en CE0; el PCAP da 8 años de garantía de batería en los demás escenarios",
+   "cite": "PPT p.21 · PCAP p.91"
+  },
+  {
+   "text": "El volumen de negocio se da en tres bloques; no queda claro si hay que cumplir todos",
+   "cite": "PCAP p.63"
+  },
+  {
+   "text": "El pliego no fija la fecha de cierre; la tomamos del anuncio en la plataforma",
+   "cite": "PCAP p.96 · Anuncio"
+  }
+ ]
+}

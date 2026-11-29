@@ -1,0 +1,294 @@
+{
+ "schema": 1,
+ "id": "21017691",
+ "reviewed": "2026-11-28",
+ "title": "Fibra, cableado y electrónica de red exterior en DFactory (Zona Franca de Barcelona)",
+ "buyer": "Consorci de la Zona Franca de Barcelona",
+ "buyer_key": "Consorcio de la Zona Franca de Barcelona",
+ "province": "Barcelona",
+ "cpv": "32412100",
+ "ref": "Exp. 69/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=KiNlQV1qpdHLIx6q1oPaMg%3D%3D",
+ "deadline": "2026-12-14",
+ "deadline_time": "10:00",
+ "questions_until": "2026-12-02",
+ "questions_cite": "PCAP p.16",
+ "opening_days": null,
+ "opening_cite": "PCAP p.28",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 40,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Contrato único (prestación principal 194.616 € + bolsa 20.000 €)",
+   "budget": 214616.0,
+   "months": 15
+  }
+ ],
+ "lots_cite": "PCAP p.5",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes.",
+ "lots_rule_cite": "PCAP p.4",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos 321.924 € (1,5 veces el valor estimado)",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos?",
+   "unit": "€",
+   "cite": "PCAP p.8",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 106045.55,
+   "label": "Solvencia técnica",
+   "rule": "Servicios similares en los últimos 3 años por al menos 106.045,55 € en el año de mayor ejecución",
+   "question": "¿Cuánto facturaste en tu mejor año de los últimos 3 en instalación de redes de fibra y cableado?",
+   "unit": "€",
+   "cite": "PCAP p.9",
+   "proof": "Certificados de los clientes"
+  },
+  {
+   "id": "certified",
+   "kind": "yesno",
+   "label": "Instalador certificado",
+   "rule": "Instalador homologado por el fabricante del cableado (fibra y Ethernet) y partner autorizado del fabricante de la electrónica exterior",
+   "question": "¿Eres instalador certificado del fabricante de cableado y partner de la marca de switches que ofrecerías?",
+   "cite": "PCAP p.9 · PPT p.6",
+   "proof": "Certificados de fabricante"
+  },
+  {
+   "id": "staff",
+   "kind": "yesno",
+   "label": "Personal certificado",
+   "rule": "Técnicos certificados en fibra, Ethernet y fusiones, y un responsable de coordinación",
+   "question": "¿Tienes técnicos certificados por el fabricante en fibra, Ethernet y fusiones, y un coordinador técnico?",
+   "cite": "PCAP p.9",
+   "proof": "Certificados del personal"
+  },
+  {
+   "id": "tools",
+   "kind": "yesno",
+   "label": "Equipos de medida",
+   "rule": "Fusionadora homologada, certificador Ethernet y OTDR",
+   "question": "¿Dispones de fusionadora, OTDR y certificador de cableado Ethernet?",
+   "cite": "PCAP p.9",
+   "proof": "Declaración e inventario de equipos"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Al menos el doble del valor estimado (429.232 €), antes de formalizar",
+   "question": "¿Tienes o puedes contratar un seguro de responsabilidad civil de al menos 429.232 €?",
+   "cite": "PCAP p.17",
+   "proof": "Póliza o certificado"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 50,
+   "formula": "proportional",
+   "k_pct": null,
+   "single_k_pct": null,
+   "how": "Puntos = [1 − (tu precio − mejor precio) / 194.616 × 1/4] × 50. Gana el máximo el precio más bajo; el techo de oferta es 194.616 € sin IVA.",
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "warranty_electronics",
+   "kind": "choice",
+   "name": "Garantía de la electrónica exterior",
+   "pts": 5,
+   "question": "¿Qué garantía total ofrecerías para los switches y equipos exteriores?",
+   "options": [
+    {
+     "label": "2 años (el mínimo)",
+     "pts": 1
+    },
+    {
+     "label": "3 años",
+     "pts": 3
+    },
+    {
+     "label": "4 años o más",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.11–12"
+  },
+  {
+   "id": "warranty_passive",
+   "kind": "choice",
+   "name": "Garantía de la infraestructura pasiva",
+   "pts": 5,
+   "question": "¿Qué garantía total ofrecerías para fibra, cableado, paneles y armarios?",
+   "options": [
+    {
+     "label": "5 años (el mínimo)",
+     "pts": 1
+    },
+    {
+     "label": "6 años",
+     "pts": 2
+    },
+    {
+     "label": "7 años",
+     "pts": 4
+    },
+    {
+     "label": "8 años o más",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.11–13"
+  },
+  {
+   "id": "tech_a1",
+   "kind": "judgement",
+   "name": "Solución técnica de la infraestructura (A.1)",
+   "pts": 25,
+   "how": "Memoria valorada por un comité: exhaustivo hasta 100 %, correcto 80 %, básico 50 %.",
+   "cite": "PCAP p.10–11"
+  },
+  {
+   "id": "tech_a2",
+   "kind": "judgement",
+   "name": "Solución de electrónica de distribución exterior (A.2)",
+   "pts": 15,
+   "how": "Adecuación, robustez y soporte, con la misma escala.",
+   "cite": "PCAP p.10–11"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.13–14",
+  "note": "Solo se aplica a ofertas con más de 51 puntos en criterios técnicos. Con dos ofertas, 20 puntos por debajo de la otra."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 220,
+  "note": "Estimación nuestra: memoria técnica de 40 páginas, fichas técnicas de todos los equipos y mediciones sobre AutoCAD."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.9 · PCAP p.23"
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 10 % del precio por defectos y las del art. 193 por demora",
+   "cite": "PCAP p.15–16",
+   "weight": 3
+  },
+  {
+   "id": "fixed_price",
+   "label": "Precio cerrado: errores de dimensionamiento corren a cargo del adjudicatario",
+   "cite": "PCAP p.7",
+   "weight": 3
+  },
+  {
+   "id": "phases",
+   "label": "Obra por fases ligada a la construcción de los edificios; B no acaba hasta 2028",
+   "cite": "PPT p.4",
+   "weight": 2
+  },
+  {
+   "id": "long_warranty",
+   "label": "Garantía de 25 años del fabricante y de 5 a 8 años del instalador",
+   "cite": "PPT p.6 · PPT p.13",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a la solvencia de otras empresas (art. 75 LCSP) indicándolo en el DEUC",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.26 · PCAP p.40"
+ },
+ "specific_checks": [
+  {
+   "text": "No incluir ningún dato del precio o de las garantías en el Sobre 2: causa de exclusión",
+   "cite": "PCAP p.10 · PCAP p.27"
+  },
+  {
+   "text": "Memoria técnica de máximo 40 páginas con la numeración A.1 y A.2; lo que exceda no se valora",
+   "cite": "PCAP p.61"
+  },
+  {
+   "text": "Incluir fichas técnicas oficiales de todos los equipos: su ausencia puede excluir la oferta",
+   "cite": "PCAP p.61"
+  },
+  {
+   "text": "Fibra y Ethernet deben ser del mismo fabricante, con garantía mínima de 25 años del sistema",
+   "cite": "PPT p.6"
+  },
+  {
+   "text": "No superar 194.616 € sin IVA en la oferta",
+   "cite": "PCAP p.12"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Haz tus preguntas por la Plataforma antes del 2 de diciembre",
+   "cite": "PCAP p.25",
+   "help": "Preguntas sugeridas"
+  },
+  {
+   "when": -7,
+   "task": "Define la arquitectura y mide sobre el AutoCAD (Sobre 2)",
+   "cite": "PPT p.4",
+   "help": "Plantilla de memoria"
+  },
+  {
+   "when": -5,
+   "task": "Reúne certificados de fabricante, fichas técnicas y garantías ofertables",
+   "cite": "PCAP p.61",
+   "help": "Lista de documentos"
+  },
+  {
+   "when": -3,
+   "task": "Firma el DEUC o Anexo I y el compromiso de UTE si lo hay (Sobre 1)",
+   "cite": "PCAP p.25–26",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Completa el Anexo II con precio y garantías (Sobre 3)",
+   "cite": "PCAP p.53",
+   "help": "Precio recomendado"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La anualidad media se calcula sobre 17 meses pero el plazo es de 15 meses",
+   "cite": "PCAP p.8 · PCAP p.9"
+  },
+  {
+   "text": "Las casillas SÍ/NO del cuadro (lotes, prórroga, revisión de precios, garantía provisional, subrogación) no se leen en el texto",
+   "cite": "PCAP p.4 · PCAP p.8 · PCAP p.14"
+  },
+  {
+   "text": "La fórmula de baja anormal mezcla puntos técnicos de forma poco clara (51 puntos)",
+   "cite": "PCAP p.13"
+  }
+ ]
+}

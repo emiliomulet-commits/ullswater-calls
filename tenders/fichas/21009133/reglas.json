@@ -1,0 +1,355 @@
+{
+ "schema": 1,
+ "id": "21009133",
+ "reviewed": "2026-11-28",
+ "title": "Oficina de seguridad de la información: ENS e ISO 27001 en la Autoridad Portuaria de Gijón",
+ "buyer": "Autoridad Portuaria de Gijón",
+ "buyer_key": "Presidencia de la Autoridad Portuaria de Gijón",
+ "province": "Asturias",
+ "cpv": "72000000",
+ "ref": "EXP2026/001023",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=O3UJwUtx04uP%2Bo96UAV7cQ%3D%3D",
+ "deadline": "2026-12-10",
+ "deadline_time": "13:00",
+ "questions_until": "2026-12-04",
+ "questions_cite": "PCAP p.16",
+ "opening_days": 20,
+ "opening_cite": "ANX p.25",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 4,
+ "judgement_pts": 50,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio completo de oficina ENS, ISO 27001 y NIS2 (3 años, sin lotes)",
+   "budget": 196350,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.5–7",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se licita el servicio completo.",
+ "lots_rule_cite": "PCAP p.5–6",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 98175,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos 98.175 €",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año de los 3 últimos ejercicios?",
+   "unit": "€",
+   "cite": "PCAP p.18",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil y declaración del volumen de negocios"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 45815,
+   "label": "Solvencia técnica de la empresa",
+   "rule": "Servicios de ENS, ISO 27001 o consultoría de cumplimiento por al menos 45.815 € sin IVA en el año de mayor ejecución de los últimos 3",
+   "question": "¿Cuánto facturaste en servicios de ENS, ISO 27001, análisis de riesgos o consultoría de cumplimiento en tu mejor año de los 3 últimos?",
+   "unit": "€",
+   "cite": "PCAP p.19",
+   "proof": "Certificados de los clientes (públicos) o declaración con documentos (privados)"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo de 5 personas distintas",
+   "rule": "Director/a (10 años y 3 proyectos), consultor/a principal (5 años y 3 proyectos), auditor/a (10 años y 3 auditorías), consultor/a de soporte (1 año) y consultor/a de ciberseguridad (3 años y 3 proyectos técnicos), todos con titulación universitaria",
+   "question": "¿Tienes, o puedes incorporar, 5 personas distintas que cumplan estos perfiles con esa experiencia?",
+   "cite": "PCAP p.19–22",
+   "proof": "Currículum, títulos y certificados de empleadores o clientes"
+  },
+  {
+   "id": "lead_auditor",
+   "kind": "yesno",
+   "label": "Auditor/a Jefe certificado",
+   "rule": "El auditor interno debe tener certificación vigente Lead Auditor ISO/IEC 27001 (o equivalente) y ser independiente del equipo que implanta",
+   "question": "¿Tienes un auditor con certificación Lead Auditor ISO 27001 vigente, que no participe en la consultoría?",
+   "cite": "PCAP p.20–21",
+   "proof": "Certificado vigente y declaración de independencia"
+  },
+  {
+   "id": "ens_systems",
+   "kind": "yesno",
+   "label": "Sistemas propios conformes con el ENS",
+   "rule": "Los sistemas del contratista que traten información de la Autoridad Portuaria deben acreditar conformidad con el ENS en categoría MEDIA o superior",
+   "question": "¿Los sistemas con los que trabajarías cumplen el ENS en categoría MEDIA o superior y puedes acreditarlo?",
+   "cite": "PCAP p.24",
+   "proof": "Declaración en el sobre 1 y documentación acreditativa al ser requerido"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Al menos 300.000 € por siniestro y 150.000 € por persona y siniestro",
+   "question": "¿Tienes, o puedes contratar, un seguro de responsabilidad civil de 300.000 € por siniestro?",
+   "cite": "PCAP p.14",
+   "proof": "Póliza o certificado de seguro"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 30,
+   "formula": "polynomial_bmax",
+   "floor_pct": 50,
+   "n_divisor": 5,
+   "single_k_pct": 25,
+   "how": "Con baja 0 % obtienes 15 puntos y con la baja de la oferta más barata (no anormal) 30. Entre medias baja de forma no lineal.",
+   "cite": "PCAP p.32–33",
+   "note": "Fórmula propia del pliego: PE = 0,30 × (100 − 50 × (1 − Bi/Bmáx)^n), con n = 1 si Bmáx ≤ 5 y n = Bmáx/5 si es mayor."
+  },
+  {
+   "id": "jv_ens",
+   "kind": "judgement",
+   "name": "Memoria técnica: adecuación al ENS",
+   "pts": 25,
+   "how": "Metodología de diagnóstico, implantación, auditoría y mantenimiento del ENS, puntuada por tramos del 0 % al 100 %",
+   "cite": "PCAP p.25–27"
+  },
+  {
+   "id": "jv_sgsi",
+   "kind": "judgement",
+   "name": "Memoria técnica: SGSI ISO/IEC 27001",
+   "pts": 20,
+   "how": "Metodología de diseño, controles, auditoría y mantenimiento del SGSI",
+   "cite": "PCAP p.27–28"
+  },
+  {
+   "id": "jv_doc",
+   "kind": "judgement",
+   "name": "Memoria técnica: gestión documental integrada",
+   "pts": 5,
+   "how": "Modelo documental único ENS–SGSI, con trazabilidad y control de versiones",
+   "cite": "PCAP p.28–29"
+  },
+  {
+   "id": "a21",
+   "kind": "choice",
+   "name": "Horas de formación impartidas por el director/a (últimos 5 años)",
+   "pts": 7,
+   "question": "¿Cuántas horas de formación en ciberseguridad ha impartido tu director/a en los últimos 5 años, comparado con el mejor competidor?",
+   "options": [
+    {
+     "label": "Ninguna hora acreditada",
+     "pts": 0
+    },
+    {
+     "label": "Cerca de la mitad de las del que más acredite",
+     "pts": 3.5
+    },
+    {
+     "label": "Tantas como el que más acredite",
+     "pts": 7
+    }
+   ],
+   "cite": "PCAP p.29–30",
+   "note": "La puntuación real es regla de tres respecto al mejor competidor (P = 7 × H / Hmáx); las opciones son orientativas."
+  },
+  {
+   "id": "a22",
+   "kind": "choice",
+   "name": "Cualificación adicional del consultor/a principal",
+   "pts": 3,
+   "question": "¿Cuántos de estos méritos adicionales tiene tu consultor/a principal: máster oficial adicional, CISA, ISO 27001 Lead Auditor?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "Uno",
+     "pts": 1
+    },
+    {
+     "label": "Dos",
+     "pts": 2
+    },
+    {
+     "label": "Los tres",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.30–31"
+  },
+  {
+   "id": "a23",
+   "kind": "choice",
+   "name": "Cualificación adicional del auditor/a interno",
+   "pts": 6,
+   "question": "¿Qué certificaciones adicionales tiene tu auditor/a (sin contar la de Auditor Jefe usada como mínimo)?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "CISA o CISM (una)",
+     "pts": 3
+    },
+    {
+     "label": "CISA y CISM (las dos)",
+     "pts": 6
+    }
+   ],
+   "cite": "PCAP p.31"
+  },
+  {
+   "id": "a24",
+   "kind": "choice",
+   "name": "Proyectos adicionales del consultor/a de ciberseguridad",
+   "pts": 4,
+   "question": "¿Tu consultor/a de ciberseguridad acredita 3 proyectos de ENS o ISO 27001 adicionales a los 3 de solvencia?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí, al menos 3 adicionales",
+     "pts": 4
+    }
+   ],
+   "cite": "PCAP p.32"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 4,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.33–34",
+  "note": "Con 5 o más ofertas se usa la baja de referencia + 4 puntos; con menos de 5, la baja media + 4 puntos. Aquí se aproxima con la media. Una sola oferta: más de 25 % por debajo del presupuesto."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 3120,
+  "note": "1.040 horas al año de referencia por 3 años (puede ser menos: el presupuesto es un máximo). Más la preparación de la oferta: memoria de 30 páginas y 4 declaraciones del equipo."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.14–15"
+ },
+ "risk_flags": [
+  {
+   "id": "max_budget",
+   "label": "El presupuesto es un máximo y no hay obligación de gastarlo; no se paga disponibilidad ni saldo no consumido",
+   "cite": "PCAP p.7 · PCAP p.14",
+   "weight": 3
+  },
+  {
+   "id": "cert_deadline",
+   "label": "Hitos de certificación a 1, 3, 6 y 9 meses y certificado ISO 27001 en 12 meses, con la decisión en manos de una entidad externa",
+   "cite": "PPT p.10–11",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidad diaria de 0,60 € por cada 1.000 € del precio y control mensual con 15 indicadores",
+   "cite": "PCAP p.15–16 · PPT p.17–21",
+   "weight": 2
+  },
+  {
+   "id": "fixed_rate",
+   "label": "Tarifas fijas 3 años, sin revisión de precios ni prórrogas",
+   "cite": "PCAP p.11–12",
+   "weight": 2
+  },
+  {
+   "id": "team_lock",
+   "label": "Equipo fijo de 5 personas; cambiarlo sin autorización es causa de resolución",
+   "cite": "PCAP p.16 · PCAP p.23",
+   "weight": 2
+  },
+  {
+   "id": "no_subcontract",
+   "label": "Casi no se puede subcontratar (solo tareas auxiliares)",
+   "cite": "PCAP p.13",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a medios de otra empresa con compromiso escrito, pero las tareas críticas las ejecuta el licitador o un miembro de la UTE",
+  "ute": true,
+  "subcontracting": false,
+  "subcontracting_note": "Solo actividades auxiliares (formación especializada, apoyo técnico puntual) con autorización expresa",
+  "cite": "PCAP p.13 · PCAP p.23"
+ },
+ "specific_checks": [
+  {
+   "text": "El sobre 2A (memoria) no puede contener precios, bajas ni méritos del sobre 2B: se excluye la oferta por vulnerar el secreto",
+   "cite": "PCAP p.17"
+  },
+  {
+   "text": "La memoria técnica tiene un máximo de 30 páginas computables (índice, tablas y anexos técnicos incluidos); lo que sobra no se valora",
+   "cite": "PCAP p.25"
+  },
+  {
+   "text": "Hay que sacar al menos 35 de los 70 puntos de calidad para que se abra el sobre económico",
+   "cite": "PCAP p.32"
+  },
+  {
+   "text": "Los títulos y certificados usados para la solvencia no puntúan como méritos adicionales, y cada uno puntúa en un solo concepto",
+   "cite": "PCAP p.29 · PCAP p.31"
+  },
+  {
+   "text": "No puede haber más de un perfil en una misma persona, y el auditor debe ser distinto del equipo que implanta",
+   "cite": "PCAP p.20 · PCAP p.22"
+  },
+  {
+   "text": "No se admiten ofertas por encima de 196.350 € sin IVA ni de 237.583,50 € con IVA",
+   "cite": "PCAP p.46"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -9,
+   "task": "Revisa y firma el DEUC (partes II, III, IV-α y VI), el compromiso de UTE si lo hay y el compromiso de usar sistemas conformes con el ENS (sobre 1)",
+   "cite": "PCAP p.17 · PCAP p.24",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Redacta la memoria técnica de máximo 30 páginas, sin precios ni méritos del sobre 2B (sobre 2A)",
+   "cite": "PCAP p.25 · PCAP p.35",
+   "help": "Esquema de memoria según los subcriterios puntuables"
+  },
+  {
+   "when": -5,
+   "task": "Prepara las declaraciones responsables 1 a 4 con la documentación de horas de formación, certificaciones y proyectos adicionales (sobre 2B)",
+   "cite": "PCAP p.29–44",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -2,
+   "task": "Fija la baja y rellena el Anexo III con el importe y la declaración de grupo (sobre 3)",
+   "cite": "PCAP p.45–46",
+   "help": "Rebaja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El pliego exige conformidad ENS MEDIA de los sistemas del contratista, pero no aclara si basta una declaración o hace falta certificado ni cuándo se aporta",
+   "cite": "PCAP p.24"
+  },
+  {
+   "text": "La garantía definitiva es el 5 % del presupuesto base según el cuadro (9.817,50 €), mientras que el pliego general habla del precio ofertado; prevalece el cuadro",
+   "cite": "PCAP p.14 · ANX p.17"
+  },
+  {
+   "text": "Ningún documento da la fecha de publicación; se deduce el 25 de noviembre de 2026 del plazo de 15 días naturales y del cierre del 10 de diciembre",
+   "cite": "PCAP p.17"
+  }
+ ]
+}

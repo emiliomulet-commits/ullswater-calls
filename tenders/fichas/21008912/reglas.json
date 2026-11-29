@@ -1,0 +1,244 @@
+{
+ "schema": 1,
+ "id": "21008912",
+ "reviewed": "2026-11-29",
+ "title": "Pasantes no estancos para los buques BAM 7 y 8 de Navantia",
+ "buyer": "Navantia S.A., S.M.E.",
+ "buyer_key": "Comité de Compras Bahía de Cádiz (C.C.B.C.)",
+ "province": "Cádiz",
+ "cpv": "45314300",
+ "ref": "5100079329",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=kB9RM6PE%2BM44NavIWzMcHA%3D%3D",
+ "deadline": "2027-01-15",
+ "deadline_time": "12:00",
+ "questions_until": "2027-01-12",
+ "questions_cite": "PCAP4 p.18",
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "ARIBA Commerce Cloud",
+ "envelopes": 3,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Pasantes no estancos para BAM 7 y 8 (2 buques)",
+   "budget": 39000,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP4 p.2–3",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Un único lote: se adjudica un solo acuerdo marco. No aplica la regla de lotes.",
+ "lots_rule_cite": "PCAP4 p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 14000,
+   "label": "Solvencia económica",
+   "rule": "Cifra de negocio global de al menos 14.000 € al año en el mejor de los 3 últimos ejercicios",
+   "question": "¿Cuál fue tu facturación (cifra de negocio) en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP4 p.6",
+   "proof": "Cuentas anuales aprobadas y justificante de depósito en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 6000,
+   "label": "Solvencia técnica",
+   "rule": "Al menos 2 suministros de la misma naturaleza en los últimos 3 años, por un importe acumulado de 6.000 € o más",
+   "question": "¿Cuánto has suministrado en productos de la misma naturaleza en los últimos 3 años (importe total, en €)? Necesitas al menos 2 contratos distintos.",
+   "unit": "€",
+   "cite": "PCAP4 p.6",
+   "proof": "Relación de principales suministros (objeto, importe, fechas y destinatarios); certificados de buena ejecución si se piden"
+  },
+  {
+   "id": "standards",
+   "kind": "yesno",
+   "label": "Normas de calidad",
+   "rule": "Poder suministrar cumpliendo ISO 9001:2015, PECAL 2110 (solo cumplimiento), UNE-EN 10204 (3.1) y UNE-EN ISO 3834 si hay soldadura",
+   "question": "¿Puedes suministrar cumpliendo ISO 9001:2015, PECAL 2110, UNE-EN 10204 (3.1) y UNE-EN ISO 3834 si hay soldadura?",
+   "cite": "PCAP4 p.6–7",
+   "proof": "Declaración responsable firmada (Anexo II) y certificados de las normas"
+  },
+  {
+   "id": "liquidity",
+   "kind": "yesno",
+   "label": "Ratios de liquidez (a confirmar)",
+   "rule": "Liquidez general y solvencia superiores a 1 en las últimas cuentas (el pliego no deja claro si se exige)",
+   "question": "¿Tus cuentas del último ejercicio dan una liquidez general y una solvencia superiores a 1?",
+   "cite": "PCAP4 p.6",
+   "proof": "Cuentas anuales aprobadas"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "linear_min",
+   "how": "Gana la oferta más barata entre las que superan la valoración técnica. El pliego no fija una fórmula de puntos; la puntuación lineal solo sirve para ordenar.",
+   "cite": "PCAP4 p.9 · PCAP p.19"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP4 p.22–23",
+  "note": "Con 3 o más licitadores, 10 puntos bajo la media. Con 2 licitadores, el pliego usa 20 puntos sobre la otra oferta. Conviene confirmarlo con Navantia."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no exige visita ni presencia. El esfuerzo depende de la documentación del sobre 1 y 2 y de la Hoja de Catálogo (no publicada)."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP4 p.11",
+  "note": "No se exige garantía provisional ni definitiva."
+ },
+ "risk_flags": [
+  {
+   "id": "no_min_volume",
+   "label": "Sin compra mínima: acuerdo no exclusivo, cantidades estimadas y compras fuera del acuerdo",
+   "cite": "PCAP p.4 · PCAP p.6",
+   "weight": 3
+  },
+  {
+   "id": "payment_on_delivery",
+   "label": "Cobro al 100% tras la entrega total, pago a 30 días desde la factura",
+   "cite": "PCAP p.6",
+   "weight": 2
+  },
+  {
+   "id": "penalties_unknown",
+   "label": "Penalidades remitidas a las CGABS (Anexo D), no publicadas en los documentos",
+   "cite": "PCAP p.10 · PCAP4 p.12",
+   "weight": 2
+  },
+  {
+   "id": "essential_delivery",
+   "label": "Plazo de entrega de 3 meses como condición esencial: anulación del pedido y terminación en reincidencia",
+   "cite": "PCAP p.9",
+   "weight": 2
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía de 12 meses con transporte y desplazamientos a cargo del proveedor",
+   "cite": "PCAP p.9–10",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no lo indica.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP4 p.15–17 · PCAP4 p.12"
+ },
+ "specific_checks": [
+  {
+   "text": "Tu empresa debe operar con normalidad en el tráfico mercantil y tener capacidad de crédito para asumir las obligaciones",
+   "cite": "PCAP4 p.6 · PCAP4 p.27"
+  },
+  {
+   "text": "Si el precio aparece en el sobre 1 o en el sobre 2, la oferta queda excluida automáticamente",
+   "cite": "PCAP4 p.5"
+  },
+  {
+   "text": "Hay que firmar el acuerdo de confidencialidad antes de recibir la documentación y enviarlo con el Anexo I",
+   "cite": "PCAP4 p.4 · PCAP4 p.18"
+  },
+  {
+   "text": "Hay que superar la evaluación de proveedor de Navantia antes de firmar",
+   "cite": "PCAP4 p.23"
+  },
+  {
+   "text": "Declarar si la empresa pertenece a un grupo empresarial y, en su caso, qué empresas del grupo concurren",
+   "cite": "PCAP4 p.22–23 · PCAP4 p.28"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -45,
+   "task": "Regístrate en la plataforma ARIBA Commerce Cloud (el alta requiere formación previa)",
+   "cite": "PCAP4 p.19–20",
+   "help": "Guía de registro en el perfil del contratante"
+  },
+  {
+   "when": -36,
+   "task": "Confirma tu participación por escrito antes del 10/12/2026 a las 10:00 con el Anexo I, y firma el acuerdo de confidencialidad",
+   "cite": "PCAP4 p.4 · PCAP2 p.1 · PCAP4 p.18",
+   "help": "Modelos de Anexo I y acuerdo de confidencialidad"
+  },
+  {
+   "when": -20,
+   "task": "Prepara el sobre 1: declaración responsable (Anexo II), relación de suministros y cuentas anuales",
+   "cite": "PCAP4 p.7–8 · PCAP4 p.27",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -7,
+   "task": "Prepara el sobre 2: Hoja de Catálogo firmada, listado sin precios y fichas técnicas",
+   "cite": "PCAP4 p.8",
+   "help": "Lista de documentos del sobre 2"
+  },
+  {
+   "when": -3,
+   "task": "Prepara el sobre 3 con el Anexo III con precios, en PDF y en Excel, firmado (validez de la oferta: 6 meses)",
+   "cite": "PCAP4 p.9 · PCAP4 p.29",
+   "help": "Precio recomendado según tu análisis de costes"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El órgano de contratación no coincide: Comité de Compras Bahía de Cádiz (PCP) frente a Comité Central de Compras de Navantia (anuncio)",
+   "cite": "PCAP4 p.2 · PPT p.2"
+  },
+  {
+   "text": "El CPV no coincide: 45314300-4 (PCP) frente a 31344000 (anuncio). Esta hoja usa el del PCP",
+   "cite": "PCAP4 p.2 · PPT p.2"
+  },
+  {
+   "text": "La fecha límite no coincide: 15/01/2027 12:00 (PCP) frente a 10/12/2026 08:00 (anuncio). Esta hoja usa la del PCP",
+   "cite": "PCAP4 p.4 · PPT p.2"
+  },
+  {
+   "text": "El presupuesto base dice «no aplica», pero el PCP menciona el presupuesto de licitación como límite del precio. El anuncio da 39.000 € sin IVA",
+   "cite": "PCAP4 p.3 · PCAP4 p.21–22 · PPT p.2"
+  },
+  {
+   "text": "La jurisdicción no coincide: juzgados de Cádiz (contrato y PCP) frente a Madrid (acuerdo de confidencialidad)",
+   "cite": "PCAP p.12 · PCAP3 p.1 · PCAP4 p.13"
+  },
+  {
+   "text": "La valoración técnica es «pasa / no pasa» sin criterios ni umbrales definidos",
+   "cite": "PCAP4 p.9 · PCAP4 p.22"
+  },
+  {
+   "text": "Las ratios de liquidez aparecen con la nota «si corresponde» y sin marcar; no está claro si se exigen",
+   "cite": "PCAP4 p.6"
+  },
+  {
+   "text": "Los certificados de buena ejecución aparecen sin marcar, mientras que la relación de suministros sí. No está claro si se piden",
+   "cite": "PCAP4 p.7–8"
+  },
+  {
+   "text": "El porcentaje máximo de subcontratación remite al PPT, que no lo indica",
+   "cite": "PCAP4 p.12 · PCAP4 p.17 · PPT p.1–2"
+  },
+  {
+   "text": "Las penalidades económicas remiten a las CGABS (Anexo D), que no están en los documentos",
+   "cite": "PCAP p.10 · PCAP4 p.12"
+  }
+ ]
+}

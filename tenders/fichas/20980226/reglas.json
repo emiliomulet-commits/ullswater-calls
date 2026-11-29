@@ -1,0 +1,340 @@
+{
+ "schema": 1,
+ "id": "20980226",
+ "reviewed": "2026-11-29",
+ "title": "Suministro de almacenamiento, ordenadores e impresoras en Benidorm",
+ "buyer": "Ayuntamiento de Benidorm",
+ "buyer_key": "Junta de Gobierno del Ayuntamiento de Benidorm",
+ "province": "Alicante",
+ "cpv": "30200000",
+ "ref": "No indicado en los pliegos",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=2Si54ElLBv3LIx6q1oPaMg%3D%3D",
+ "deadline": "2026-12-21",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": null,
+ "opening_days": null,
+ "opening_cite": "PCAP p.18",
+ "platform": "Plataforma de Licitación Electrónica E-LICITA",
+ "envelopes": 3,
+ "judgement_pts": 40,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Sistema de almacenamiento, elementos adicionales e implantación",
+   "budget": 124044.53
+  },
+  {
+   "n": 2,
+   "label": "Ampliación Data Domain, licencias de usuario y FortiToken, e implantación",
+   "budget": 52540.29
+  },
+  {
+   "n": 3,
+   "label": "Ordenadores, portátiles, monitores, impresoras y ofimática",
+   "budget": 153625.64
+  }
+ ],
+ "lots_cite": "PCAP p.3",
+ "max_lots_award": 3,
+ "max_lots_per_team": 3,
+ "lots_rule": "Cada empresa puede presentarse a los 3 lotes y el pliego no limita cuántos puede ganar (PCAP p.2).",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Facturación anual en el mejor de los 3 últimos años de al menos 1,5 veces el presupuesto sin IVA del lote",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.6–7",
+   "proof": "Cuentas anuales, certificación bancaria, póliza de seguro o declaración del volumen de negocios"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Suministros similares en los 3 últimos años; en el año de mayor ejecución, al menos el 70 % de la anualidad media del lote",
+   "question": "¿Cuánto facturaste en suministros de equipos informáticos similares en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.7",
+   "proof": "Relación de suministros y certificados de buena ejecución sin penalidades"
+  },
+  {
+   "id": "iso",
+   "kind": "yesno",
+   "label": "Certificados ISO 9001 y 27001",
+   "rule": "ISO 9001 (calidad) e ISO 27001 (seguridad de la información), o equivalentes, para los 3 lotes",
+   "question": "¿Tienes certificados ISO 9001 e ISO 27001 vigentes, o equivalentes?",
+   "cite": "PCAP p.7–8",
+   "proof": "Certificados vigentes"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo con certificaciones",
+   "rule": "Coordinador con ITIL o equivalente, distinto de los técnicos; técnicos con 3 años de experiencia; lote 1 con VMware oficial; lote 2 con VEEAM oficial; titulación universitaria o FP de grado superior en TIC",
+   "question": "¿Tienes un coordinador con certificación ITIL o equivalente y técnicos con 3 años de experiencia y la certificación de fabricante de tu lote?",
+   "cite": "PCAP p.8–10 · PPT p.38–41",
+   "proof": "Títulos, certificados oficiales, currículum y vida laboral"
+  },
+  {
+   "id": "iso14001",
+   "kind": "yesno",
+   "label": "ISO 14001 (condición especial)",
+   "rule": "Certificado ISO 14001 o equivalente, que se presenta al ser propuesto adjudicatario",
+   "question": "¿Tienes certificado ISO 14001 de gestión ambiental, o equivalente?",
+   "cite": "PCAP p.32",
+   "proof": "Certificado vigente"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (lote 1)",
+   "pts": 60,
+   "formula": "proportional",
+   "tiers": [
+    [
+     1e-05,
+     0.0499,
+     0.25
+    ],
+    [
+     0.05,
+     0.0999,
+     0.5
+    ],
+    [
+     0.1,
+     0.1499,
+     0.75
+    ],
+    [
+     0.15,
+     1,
+     1.0
+    ]
+   ],
+   "note": "Los tramos (25/50/75/100 % de los puntos según P) vienen del Anexo I; el motor los aplica como reparto proporcional sobre el máximo, con Ce 0,60 para el lote 1.",
+   "how": "Ofertar el presupuesto da 0 puntos. Según cuánto quede la media por debajo del presupuesto (P), se reparte el 25 %, 50 %, 75 % o 100 % de los puntos. La oferta más baja recibe el máximo y las demás, proporcionalmente.",
+   "cite": "PCAP p.50"
+  },
+  {
+   "id": "judg",
+   "kind": "judgement",
+   "name": "Memoria técnica (lote 1)",
+   "pts": 40,
+   "min_pct": 50,
+   "how": "Almacenamiento 28 (IOPS 7, ransomware y snapshots 7, compresión y deduplicación 7, garantía y soporte 7); metodología e implantación 8 (metodología 2, plan de trabajo 6); soporte posventa 2; formación 2. Mínimo 20 puntos.",
+   "cite": "PCAP p.23–24 · PCAP p.30"
+  }
+ ],
+ "criteria_by_lot": {
+  "1": [
+   {
+    "id": "price",
+    "kind": "price",
+    "name": "Oferta económica",
+    "pts": 60,
+    "formula": "proportional",
+    "cite": "PCAP p.50"
+   },
+   {
+    "id": "judg",
+    "kind": "judgement",
+    "name": "Memoria técnica",
+    "pts": 40,
+    "min_pct": 50,
+    "cite": "PCAP p.23–24"
+   }
+  ],
+  "2": [
+   {
+    "id": "price",
+    "kind": "price",
+    "name": "Oferta económica",
+    "pts": 80,
+    "formula": "proportional",
+    "cite": "PCAP p.50"
+   },
+   {
+    "id": "judg",
+    "kind": "judgement",
+    "name": "Memoria técnica",
+    "pts": 20,
+    "min_pct": 50,
+    "cite": "PCAP p.25"
+   }
+  ],
+  "3": [
+   {
+    "id": "price",
+    "kind": "price",
+    "name": "Oferta económica",
+    "pts": 60,
+    "formula": "proportional",
+    "cite": "PCAP p.50"
+   },
+   {
+    "id": "judg",
+    "kind": "judgement",
+    "name": "Memoria técnica",
+    "pts": 40,
+    "min_pct": 50,
+    "cite": "PCAP p.26–27"
+   }
+  ]
+ },
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 25,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.30 · PCAP p.50",
+  "note": "El pliego fija 0,75 × la media, es decir, un 25 % por debajo de la media. No es un número de puntos porcentuales sobre el presupuesto. Si hay una sola oferta, el pliego no lo indica."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de dedicación. La implantación es presencial (PPT p.25–26); la estimación la hace el consultor antes de publicar."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.32",
+  "note": "El pliego no prevé garantía complementaria por baja anormal."
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Cobro al certificar la implantación de cada lote, validado por Informática",
+   "cite": "PCAP p.36 · PPT p.9",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Infracciones muy graves con resolución y pérdida de la garantía; incidencia sin resolver en 3 horas",
+   "cite": "PCAP p.48 · PPT p.27–28",
+   "weight": 3
+  },
+  {
+   "id": "timing",
+   "label": "Entrega en 60 días naturales y montaje presencial con plazos cortos",
+   "cite": "PCAP p.33 · PPT p.25–26",
+   "weight": 2
+  },
+  {
+   "id": "data",
+   "label": "Encargado del tratamiento: sin sacar soportes, sin transferencias fuera del EEE, subcontratación con consentimiento",
+   "cite": "PCAP p.37–44",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite basarse en medios de otras entidades si demuestras que los dispondrás para el contrato",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.8 · PCAP p.13 · PCAP p.48"
+ },
+ "specific_checks": [
+  {
+   "text": "El coordinador debe ser una persona distinta de cualquier técnico del mismo lote",
+   "cite": "PPT p.38"
+  },
+  {
+   "text": "Certificación oficial VMware (lote 1) o VEEAM (lote 2), y experiencia con el DELL Data Domain 6900 (lote 2)",
+   "cite": "PCAP p.8–9"
+  },
+  {
+   "text": "Equipos nuevos y compatibles con la infraestructura actual; si no lo son, la oferta no se considera",
+   "cite": "PPT p.13"
+  },
+  {
+   "text": "Las prestaciones deben acreditarse con documentación del fabricante del modelo ofertado; no valen valores no verificables",
+   "cite": "PCAP p.22"
+  },
+  {
+   "text": "Procesadores de ordenadores: sin índice PassMark o prueba de rendimiento, la propuesta no se tiene en cuenta",
+   "cite": "PCAP p.21–22"
+  },
+  {
+   "text": "Las licencias se registran en la cuenta actual del Ayuntamiento; no se admite una cuenta nueva",
+   "cite": "PPT p.33"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Revisa y firma el DEUC y las declaraciones del sobre 1, una por lote",
+   "cite": "PCAP p.11–13",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Prepara la memoria técnica de máximo 50 páginas por lote (A4, Arial 11, márgenes de 2 cm) con datos del fabricante",
+   "cite": "PCAP p.15–16 · PCAP p.23–27",
+   "help": "Guía de la memoria (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Calcula la oferta económica por lote (base, IVA y total) y revisa que no supere el presupuesto",
+   "cite": "PCAP p.16–17",
+   "help": "Simulador de la fórmula (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Reúne certificados ISO 9001, ISO 27001, ITIL, VMware o VEEAM y los títulos del equipo",
+   "cite": "PCAP p.7–10",
+   "help": "Lista de documentos (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El plazo de implantación se cuenta desde la entrega de cada lote (PCAP) o de todos los lotes (PPT)",
+   "cite": "PCAP p.3 · PCAP p.33 · PPT p.9"
+  },
+  {
+   "text": "La fórmula del Anexo I, aplicada literalmente, da 0,60 u 0,80 puntos a la mejor oferta; conviene confirmar con el órgano",
+   "cite": "PCAP p.50"
+  },
+  {
+   "text": "La baja anormal no dice qué pasa con una sola oferta",
+   "cite": "PCAP p.50"
+  },
+  {
+   "text": "«IVA y garantías incluidos» en el presupuesto, sin desglose de garantías",
+   "cite": "PCAP p.2–3 · PPT p.8"
+  },
+  {
+   "text": "El anuncio da el 21/12/2026 23:59; el pliego cuenta 30 días desde el envío al DOUE, dato que no consta",
+   "cite": "PCAP p.17"
+  },
+  {
+   "text": "La solvencia económica habla de 1,5 veces el valor estimado, pero las cifras son 1,5 veces el presupuesto de cada lote",
+   "cite": "PCAP p.6–7"
+  },
+  {
+   "text": "Las ISO se exigen «a los 3 lotes» sin aclarar si es por lote o por empresa",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "La tabla de juicio de valor da 40/20/40 y, en otro apartado, 20/10/20 (que son los mínimos del 50 %)",
+   "cite": "PCAP p.14 · PCAP p.30"
+  },
+  {
+   "text": "El PCAP no contiene criterios de desempate",
+   "cite": "PCAP p.30–32"
+  }
+ ]
+}

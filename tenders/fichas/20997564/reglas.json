@@ -1,0 +1,253 @@
+{
+ "schema": 1,
+ "id": "20997564",
+ "reviewed": "2026-11-29",
+ "title": "Digitalización de fondos del Archivo Nacional de Cataluña en 2027",
+ "buyer": "Departament de Cultura (Generalitat de Catalunya)",
+ "buyer_key": "Departament de Cultura",
+ "province": "Barcelona",
+ "cpv": "79811000",
+ "ref": "CU-2027-26",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/09259ccf-ff06-4dd7-9dc5-8b33cb1626c2/300948165",
+ "deadline": "2027-01-27",
+ "deadline_time": "12:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.3–4",
+ "opening_days": null,
+ "opening_cite": "PCAP p.11",
+ "platform": "Plataforma de Serveis de Contractació Pública de la Generalitat (Sobre Digital)",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Documentación textual y producciones impresas",
+   "budget": 112561.06
+  },
+  {
+   "n": 2,
+   "label": "Imagen fija",
+   "budget": 106589.76
+  }
+ ],
+ "lots_cite": "PCAP p.1 · PPT p.5",
+ "max_lots_award": 1,
+ "max_lots_per_team": null,
+ "lots_rule": "Puedes presentarte a los 2 lotes, pero solo puedes ser adjudicatario de 1, salvo que en algún lote falte concurrencia. Si quedas primero en más de uno, el Anexo V fija el orden de prioridad.",
+ "lots_rule_cite": "PCAP p.1 · PCAP p.30–31",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios en el mejor de los últimos 3 años cerrados de al menos el valor del lote propuesto (el pliego no aclara si es por lote o total)",
+   "question": "¿Cuál fue tu volumen de negocios en tu mejor año entre 2023, 2024 y 2025?",
+   "unit": "€",
+   "cite": "PCAP p.23",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "tech_pending",
+   "kind": "yesno",
+   "label": "Solvencia técnica (pendiente de confirmar)",
+   "rule": "El pliego remite a un apartado del PPT que no aparece en el documento facilitado; confirmar la exigencia con el órgano",
+   "question": "¿Tienes experiencia previa acreditable en digitalización masiva de fondos de archivo?",
+   "cite": "PCAP p.23 · PPT p.59",
+   "proof": "Certificados de buena ejecución de los clientes"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 70,
+   "formula": "linear_min",
+   "how": "70 puntos para la oferta más baja de cada lote. Cada punto porcentual de diferencia de baja respecto a la mejor oferta resta 0,7 puntos (lectura de la fórmula del pliego, pendiente de confirmar)",
+   "cite": "PCAP p.24"
+  },
+  {
+   "id": "excel",
+   "kind": "choice",
+   "name": "Relación en Excel/CSV de los ficheros",
+   "pts": 5,
+   "question": "¿Te comprometes a entregar una relación estructurada en Excel/CSV con los campos del anexo III?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.24–25",
+   "note": "Puntos según el pliego (5 por el compromiso Excel/CSV)"
+  },
+  {
+   "id": "extras",
+   "kind": "choice",
+   "name": "Otras mejoras del Anexo V (equipo A0, HTR, cámaras o respaldos)",
+   "pts": 25,
+   "question": "¿Marcas alguna de las mejoras del Anexo V?",
+   "options": [
+    {
+     "label": "Ninguna mejora",
+     "pts": 0
+    },
+    {
+     "label": "Una mejora del Anexo V",
+     "pts": 25
+    }
+   ],
+   "cite": "PCAP p.30–31",
+   "note": "El pliego no fija cuántos puntos da cada mejora. 25 es una hipótesis del diagnóstico para cuadrar los 100 puntos; confirmar con el órgano antes de usarla."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.26",
+  "note": "Baja temeraria: precio inferior al 80 % de la media del lote (20 % por debajo) y resto de criterios objetivos de 25 puntos o más. Si hay una sola oferta, por debajo del 75 % del presupuesto. El diagnóstico aplica solo la parte de precio. El 0,5 de aceptación es un supuesto nuestro."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas ni personas por lote, así que el diagnóstico no puede estimar el esfuerzo sin tu plan de equipos."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.13",
+  "note": "Definitiva del 5 % sobre el importe de adjudicación sin IVA. El pliego no prevé garantía complementaria por baja anormal. No hay garantía provisional."
+ },
+ "risk_flags": [
+  {
+   "id": "single_payment",
+   "label": "Un único pago por lote al terminar, sin pagos intermedios",
+   "cite": "PCAP p.2",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por retraso sin importes fijados y penalidades éticas de hasta el 50 % del precio",
+   "cite": "PCAP p.17 · PCAP p.19",
+   "weight": 2
+  },
+  {
+   "id": "location",
+   "label": "Lugar de trabajo contradictorio entre pliegos (ANC o fuera del ANC)",
+   "cite": "PCAP p.2 · PPT p.66",
+   "weight": 2
+  },
+  {
+   "id": "catalan",
+   "label": "Obligación de trabajar y entregar en catalán; incumplir puede resolver el contrato",
+   "cite": "PCAP p.17 · PCAP p.20",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no menciona la integración de solvencia de terceros",
+  "ute": true,
+  "subcontracting": null,
+  "cite": "PCAP p.6 · PCAP p.2"
+ },
+ "specific_checks": [
+  {
+   "text": "Visita obligatoria a las instalaciones del ANC y certificado en el sobre A (la sección del PPT que la describe no aparece)",
+   "cite": "PCAP p.3 · PCAP p.10"
+  },
+  {
+   "text": "Equipos obligatorios: escáneres de área en el lote 1; cámaras o respaldos en el lote 2; sin escáneres planos en el lote 2",
+   "cite": "PPT p.10 · PPT p.50"
+  },
+  {
+   "text": "Cartas de color con menos de 24 meses de uso o dentro de tolerancia del fabricante",
+   "cite": "PPT p.61"
+  },
+  {
+   "text": "Si tienes 50 o más trabajadores fijos: declaración del 2 % de personas con discapacidad (anexo X) y plan de igualdad",
+   "cite": "PCAP p.27 · PCAP p.36"
+  },
+  {
+   "text": "Prevención de riesgos: documentación en SGRED y visto bueno antes de empezar (sin él no hay inicio)",
+   "cite": "PCAP p.15"
+  },
+  {
+   "text": "No haber participado en la preparación de las especificaciones y declarar conflictos de intereses",
+   "cite": "PCAP p.6 · PCAP p.18"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -30,
+   "task": "Pregunta por la Plataforma sobre solvencia técnica, lugar de trabajo y fórmula de precio (antes de que cierren las preguntas)",
+   "cite": "PCAP p.3 · PCAP p.23",
+   "help": "Preguntas tipo (próximamente)"
+  },
+  {
+   "when": -21,
+   "task": "Concierta la visita obligatoria al ANC y pide el certificado",
+   "cite": "PCAP p.3 · PCAP p.10",
+   "help": "Lo que tienes que pedir (próximamente)"
+  },
+  {
+   "when": -10,
+   "task": "Prepara el DEUC, el anexo IV, la declaración de discapacidad si procede y tu alta en el Sobre Digital (sobre A)",
+   "cite": "PCAP p.7–10",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el Anexo V con el precio de cada lote, la mejora marcada y el orden de prioridad (sobre B)",
+   "cite": "PCAP p.30–31",
+   "help": "Simulador de precio por lote (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Envía las ofertas con antelación; el Sobre Digital admite envío en dos fases (huella y después documentación en 24 h)",
+   "cite": "PCAP p.8",
+   "help": "Guía de envío (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP remite a un apartado 06 del PPT sobre solvencia técnica que no existe en el PPT facilitado",
+   "cite": "PCAP p.23 · PPT p.59"
+  },
+  {
+   "text": "El PCAP remite a una visita «07.01» del PPT que no aparece",
+   "cite": "PCAP p.3 · PPT p.68"
+  },
+  {
+   "text": "Lugar de trabajo contradictorio: sede del ANC frente a trabajo fuera del ANC",
+   "cite": "PCAP p.2 · PCAP p.16 · PPT p.59 · PPT p.66"
+  },
+  {
+   "text": "Fórmula de precio mal escrita (peso C de 0 a 1 frente a 70 puntos)",
+   "cite": "PCAP p.24"
+  },
+  {
+   "text": "Puntos de las mejoras del Anexo V no detallados (solo se conoce el Excel/CSV, 5 puntos)",
+   "cite": "PCAP p.24–25 · PCAP p.30–31"
+  },
+  {
+   "text": "Solvencia económica: no queda claro si el importe es por lote o total",
+   "cite": "PCAP p.23"
+  },
+  {
+   "text": "Número de trabajadores por lote no indicado aunque el pliego lo menciona",
+   "cite": "PCAP p.1"
+  }
+ ]
+}

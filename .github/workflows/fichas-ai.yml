@@ -11,22 +11,58 @@ on:
       min_value: { description: "Only tenders from this amount in euros (empty = small varied test)", required: false, default: "" }
       workers: { description: "Tenders processed at the same time", required: false, default: "3" }
       out: { description: "Output folder (tenders/fichas publishes; anything else is a comparison)", required: false, default: "tenders/fichas" }
+      ti: { description: "Add the «Servicios TI, IA y digitales» section and FAQ (yes | no)", required: false, default: "no" }
+      ids_file: { description: "JSON list of ids in the repo, e.g. tenders/ti/pendientes.json (instead of ids)", required: false, default: "" }
+      jobs: { description: "Parallel jobs when ids_file is set (1-12)", required: false, default: "1" }
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
-  group: fichas-ai-${{ github.ref }}
+  group: fichas-ai-${{ github.ref }}-${{ github.event.inputs.model }}
   cancel-in-progress: false
 
 jobs:
-  fichas:
+  collect:  # with ids_file: walk the PLACSP feeds once and hand the entries to the parallel jobs
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    outputs:
+      shards: ${{ steps.sh.outputs.shards }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - name: Read the feed entries of the tenders in ids_file
+        if: github.event.inputs.ids_file != ''
+        env:
+          PYTHONUNBUFFERED: "1"
+          FICHA_IDS_FILE: ${{ github.event.inputs.ids_file }}
+          FICHA_OUT: ${{ github.event.inputs.out || 'tenders/fichas' }}
+          FICHA_COLLECT: entries.xml
+          FICHA_ZIP_MONTHS: "8"
+          FICHA_COLLECT_MINUTES: "50"
+        run: python tools/ficha_ai.py
+      - if: github.event.inputs.ids_file != ''
+        uses: actions/upload-artifact@v4
+        with: { name: entries, path: entries.xml, retention-days: 3 }
+      - id: sh
+        run: python -c "import json;n=max(1,min(12,int('${{ github.event.inputs.jobs || '1' }}' or 1)));print('shards='+json.dumps([f'{i}/{n}' for i in range(n)]))" >> "$GITHUB_OUTPUT"
+
+  fichas:
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJson(needs.collect.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - if: github.event.inputs.ids_file != ''
+        uses: actions/download-artifact@v4
+        with: { name: entries }
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - run: |
@@ -55,6 +91,10 @@ jobs:
           FICHA_MIN_VALUE: ${{ github.event.inputs.min_value }}
           FICHA_WORKERS: ${{ github.event.inputs.workers || '3' }}
           FICHA_OUT: ${{ github.event.inputs.out || 'tenders/fichas' }}
+          FICHA_TI: ${{ github.event.inputs.ti || 'no' }}
+          FICHA_IDS_FILE: ${{ github.event.inputs.ids_file }}
+          FICHA_ENTRIES: ${{ github.event.inputs.ids_file != '' && 'entries.xml' || '' }}
+          FICHA_SHARD: ${{ github.event.inputs.ids_file != '' && matrix.shard || '' }}
         run: python tools/ficha_ai.py
       - name: Delete the temporary Worker
         if: always() && startsWith(github.event.inputs.model, '@cf/')
@@ -68,6 +108,20 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f entries.xml
           git add -A tenders
-          git commit -m "fichas: AI factsheets for Spanish tenders" || exit 0
-          git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin HEAD:"${GITHUB_REF_NAME}"
+          git commit -q -m "fichas: AI factsheets for Spanish tenders (${{ matrix.shard }})" || exit 0
+          for i in 1 2 3 4 5 6; do  # parallel jobs push to the same branch
+            git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin HEAD:"${GITHUB_REF_NAME}" && exit 0
+            sleep $((RANDOM % 20 + 10))
+          done
+          exit 1
+
+  site:
+    needs: fichas
+    if: always() && github.event.inputs.ids_file != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Rebuild the tenders site (the preview for a branch)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh workflow run update-tenders.yml --repo "${{ github.repository }}" --ref "${GITHUB_REF_NAME}"

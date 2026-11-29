@@ -1,0 +1,314 @@
+{
+ "schema": 1,
+ "id": "20982981",
+ "reviewed": "2026-11-28",
+ "title": "Maquinaria CNC para el aula-taller del IES Arucas-Domingo Rivero",
+ "buyer": "Gobierno de Canarias",
+ "buyer_key": "Dirección General de Formación Profesional y Enseñanzas de Régimen Especial",
+ "province": "Las Palmas",
+ "cpv": "42620000",
+ "ref": "DGFPERE 07-2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=cbWMez4Z4BC9Hd5zqvq9cg%3D%3D",
+ "deadline": "2026-11-19",
+ "deadline_time": "20:15",
+ "questions_until": null,
+ "questions_cite": "PCAP p.18",
+ "opening_days": null,
+ "opening_cite": "",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Maquinaria CNC, herramientas, compresor y licencias de software",
+   "budget": 195260.0,
+   "months": 4
+  }
+ ],
+ "lots_cite": "PCAP p.3–4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: una sola oferta por licitador, sin variantes.",
+ "lots_rule_cite": "PCAP p.18",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios, en el mejor de los 3 últimos años, de al menos 195.260 €",
+   "question": "¿Cuál fue tu volumen de negocio en tu mejor año de los 3 últimos?",
+   "unit": "€",
+   "cite": "PCAP p.7",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil o certificado del ROLECE"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Suministros similares (primeros 3 dígitos del CPV) por al menos el 70 % del valor estimado (136.682 €) en el año de mayor ejecución de los 3 últimos",
+   "question": "¿Cuánto has facturado en suministros de maquinaria-herramienta o similares en tu mejor año de los 3 últimos?",
+   "unit": "€",
+   "cite": "PCAP p.7–8",
+   "proof": "Certificados de buena ejecución de los clientes"
+  },
+  {
+   "id": "datasheets",
+   "kind": "yesno",
+   "label": "Fichas técnicas y marcado CE",
+   "rule": "Ficha oficial del fabricante en castellano, memoria técnica y declaración de conformidad CE o UE de cada equipo ofertado",
+   "question": "¿Puedes aportar fichas técnicas oficiales en castellano y la documentación CE de cada equipo?",
+   "cite": "PCAP p.21–22 · PPT p.26–28",
+   "proof": "Fichas del fabricante, memoria técnica y declaraciones de conformidad"
+  },
+  {
+   "id": "control",
+   "kind": "yesno",
+   "label": "Control CNC compatible",
+   "rule": "Software de simulación con un control CNC de la misma marca que el del torno y la fresadora, y al menos 4 tipos de control",
+   "question": "¿Tu software de simulación integra el mismo control CNC que las máquinas que ofreces?",
+   "cite": "PPT p.20–21",
+   "proof": "Ficha del software y memoria técnica"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Precio",
+   "pts": 50,
+   "formula": "log_min",
+   "how": "La oferta más barata admitida recibe 50 puntos. El resto, 50 × (1 + log10 de la oferta más baja entre la tuya)",
+   "cite": "PCAP p.17",
+   "single_k_pct": 25
+  },
+  {
+   "id": "delivery",
+   "kind": "choice",
+   "name": "Reducción del plazo de entrega e instalación",
+   "pts": 15,
+   "question": "¿Cuántos días puedes reducir el plazo de 120 días (máximo 45)?",
+   "options": [
+    {
+     "label": "Ninguno (120 días)",
+     "pts": 0
+    },
+    {
+     "label": "15 días menos (105 días)",
+     "pts": 5
+    },
+    {
+     "label": "30 días menos (90 días)",
+     "pts": 10
+    },
+    {
+     "label": "45 días menos (75 días)",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.12–13"
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Ampliación de la garantía",
+   "pts": 15,
+   "question": "¿Cuántos años de garantía puedes ofrecer en total? El mínimo son 3",
+   "options": [
+    {
+     "label": "3 años (el mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "4 años",
+     "pts": 7.5
+    },
+    {
+     "label": "5 años",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.13–14"
+  },
+  {
+   "id": "assistance",
+   "kind": "choice",
+   "name": "Asistencia técnica y asesoramiento",
+   "pts": 10,
+   "question": "¿Cuántos meses de asistencia técnica al centro puedes comprometer?",
+   "options": [
+    {
+     "label": "Menos de 6 meses o ninguna",
+     "pts": 0
+    },
+    {
+     "label": "6 meses",
+     "pts": 5
+    },
+    {
+     "label": "12 meses",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.14–15"
+  },
+  {
+   "id": "training",
+   "kind": "choice",
+   "name": "Formación práctica adicional al profesorado",
+   "pts": 10,
+   "question": "¿Cuántas horas completas de formación (una jornada, máximo 5) puedes ofrecer?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "1 hora",
+     "pts": 2
+    },
+    {
+     "label": "2 horas",
+     "pts": 4
+    },
+    {
+     "label": "3 horas",
+     "pts": 6
+    },
+    {
+     "label": "4 horas",
+     "pts": 8
+    },
+    {
+     "label": "5 horas",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.15–16"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.25–26",
+  "note": "Con 4 o más licitadores es baja anormal la oferta 10 puntos porcentuales por debajo de la media. Con 1 solo licitador son 25 puntos por debajo del presupuesto. Con 2 son 20 puntos por debajo de la otra oferta. Con 3 son 10 puntos por debajo de la media, y desde 25 puntos siempre es desproporcionada."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 40,
+  "note": "Estimación nuestra: preparar fichas técnicas, memoria técnica y oferta. El pliego no la indica."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.30"
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Se paga tras la recepción del conjunto del suministro; los pagos parciales son excepcionales",
+   "cite": "PCAP p.36",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidad por retraso de 0,60 € por cada 1.000 € y día, y 10 % del precio si el cumplimiento es defectuoso",
+   "cite": "PCAP p.38–39",
+   "weight": 3
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía mínima de 3 años con reparaciones y desplazamientos por cuenta del adjudicatario",
+   "cite": "PPT p.32",
+   "weight": 2
+  },
+  {
+   "id": "credit",
+   "label": "La adjudicación depende de que haya crédito en 2027",
+   "cite": "PCAP p.10",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admiten medios de otras empresas con compromiso (Anexo VIII)",
+  "ute": true,
+  "subcontracting": false,
+  "cite": "PCAP p.8–9 · PCAP p.20 · PCAP p.40"
+ },
+ "specific_checks": [
+  {
+   "text": "No se pueden subcontratar el suministro, la instalación ni la puesta en funcionamiento; solo el transporte",
+   "cite": "PCAP p.40"
+  },
+  {
+   "text": "La oferta no puede superar el presupuesto base de 208.928,20 € con IGIC y debe indicar el IGIC como partida independiente",
+   "cite": "PCAP p.22"
+  },
+  {
+   "text": "El software de simulación debe incluir un control de la misma marca que el del torno y la fresadora",
+   "cite": "PPT p.20"
+  },
+  {
+   "text": "Los gastos de instalación y puesta en funcionamiento no pueden superar el 49 % del precio máximo",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "Documentación técnica del archivo 1 en castellano o traducida, sin copiar literalmente el PPT",
+   "cite": "PCAP p.21 · PPT p.26–27"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Confirma la fecha de cierre en la Plataforma y haz las preguntas necesarias",
+   "cite": "PCAP p.18",
+   "help": "Pregunta por la compra de 1 o 2 compresores"
+  },
+  {
+   "when": -8,
+   "task": "Reúne las fichas técnicas oficiales, la memoria técnica y las declaraciones CE de cada equipo (archivo 1)",
+   "cite": "PCAP p.21–22",
+   "help": "Revisión de requisitos técnicos"
+  },
+  {
+   "when": -5,
+   "task": "Prepara el DEUC, el Anexo III y los Anexos IV a VIII (archivo 1)",
+   "cite": "PCAP p.19–20",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el Anexo I con el precio, el IGIC y las casillas de los criterios C1 a C4 (archivo 2)",
+   "cite": "PCAP p.22",
+   "help": "Rebaja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La fecha de cierre del anuncio (19/11/2026) coincide con la firma del pliego y es anterior a hoy; confirmarla en la Plataforma",
+   "cite": "PCAP p.56"
+  },
+  {
+   "text": "El PCAP habla de 2 compresores, pero el PPT y su cuadro de ítems piden 1",
+   "cite": "PCAP p.3 · PPT p.2"
+  },
+  {
+   "text": "El PPT dice procedimiento abierto simplificado (art. 159) y el PCAP dice abierto ordinario (art. 156)",
+   "cite": "PPT p.2 · PCAP p.12"
+  },
+  {
+   "text": "El PPT remite al apartado 5.5 para el dossier de ejecución, que está en el 7.5",
+   "cite": "PPT p.31"
+  }
+ ]
+}

@@ -1,0 +1,275 @@
+{
+ "schema": 1,
+ "id": "19904414",
+ "reviewed": "2026-11-29",
+ "title": "Sistema dinámico de IA de apoyo a la contratación pública (Consorci Localret)",
+ "buyer": "Consorci Localret",
+ "buyer_key": "CONSORCI LOCALRET",
+ "province": "Barcelona",
+ "cpv": "48600000",
+ "ref": "1431-0008/2026",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/0ad0f1ee-d9f2-4e7e-89e6-4fc3aa98526a/300919458",
+ "deadline": "2028-07-01",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "PCAP p.3",
+ "opening_days": null,
+ "opening_cite": "PCAP p.13",
+ "platform": "Plataforma de Serveis de Contractació Pública (PSCP)",
+ "envelopes": 1,
+ "judgement_pts": 45,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Sistema completo con las 4 categorías",
+   "budget": 4000000,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sistema único: no hay lotes. Cada contrato específico se licita por separado.",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 100000,
+   "label": "Solvencia económica",
+   "rule": "Volumen de negocios del mejor año de los últimos 3 de al menos 100.000 € por cada categoría",
+   "question": "¿Cuál fue tu volumen de negocios global en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.6–7",
+   "proof": "Declaración del volumen de negocios global de la empresa"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 75000,
+   "label": "Solvencia técnica",
+   "rule": "Suministros de la misma naturaleza en los últimos 3 años por al menos 75.000 € por categoría",
+   "question": "¿Cuánto has facturado en suministros similares en los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.7–8",
+   "proof": "Relación de suministros con importe, fecha y destinatario; certificados si el destinatario es público"
+  },
+  {
+   "id": "partner",
+   "kind": "yesno",
+   "label": "Partner o autorización del fabricante",
+   "rule": "Si no eres el fabricante, partner oficial o autorizado para vender la solución durante toda la vigencia",
+   "question": "¿Eres fabricante de la solución o tienes autorización oficial para comercializarla durante todo el periodo?",
+   "cite": "PCAP p.9",
+   "proof": "Acreditación de partner o autorización del fabricante"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Esquema Nacional de Seguridad",
+   "rule": "Garantizar el cumplimiento del ENS en el nivel que corresponda, con servidores en la UE",
+   "question": "¿Tu solución cumple el Esquema Nacional de Seguridad en el nivel que pide el tipo de datos, con servidores en la UE?",
+   "cite": "PPT p.7–8",
+   "proof": "Documentación de cumplimiento del ENS"
+  },
+  {
+   "id": "ai_act",
+   "kind": "yesno",
+   "label": "Reglamento de IA",
+   "rule": "La solución no es de alto riesgo (anexo III) y cumple sus obligaciones",
+   "question": "¿Tu solución no está en el anexo III del Reglamento de IA y cumples sus obligaciones?",
+   "cite": "PPT p.5 · PCAP p.9",
+   "proof": "Declaración responsable y, si aplica, evaluación documentada"
+  },
+  {
+   "id": "memoria",
+   "kind": "yesno",
+   "label": "Memoria técnica completa",
+   "rule": "Memoria técnica con todos los apartados del anexo 2 (sin ella no se admite la solicitud)",
+   "question": "¿Puedes presentar una memoria técnica completa con todos los apartados que pide el pliego?",
+   "cite": "PCAP p.10–11 · PCAP p.36",
+   "proof": "Memoria técnica firmada"
+  },
+  {
+   "id": "catalan",
+   "kind": "yesno",
+   "label": "Atención en catalán",
+   "rule": "Personal capaz de atender y documentar en catalán durante la ejecución",
+   "question": "¿Tu equipo puede atender y documentar en catalán durante la ejecución?",
+   "cite": "PCAP p.21",
+   "proof": "Organización de personal y medios para el catalán"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Precio de suscripción (escenario)",
+   "pts": 40,
+   "formula": "linear_min",
+   "how": "Puntos × (precio de licitación menos precio ofertado) dividido entre (precio de licitación menos mejor precio)",
+   "note": "Escenario orientativo: el pliego no fija pesos. Cada contrato específico elige criterios y reparte puntos. Este reparto (40/30/15/15) es un ejemplo para el diagnóstico.",
+   "cite": "PCAP p.15"
+  },
+  {
+   "id": "quality",
+   "kind": "judgement",
+   "name": "Calidad de la solución (escenario)",
+   "pts": 30,
+   "how": "Idoneidad funcional para los servicios del contrato. Rango del pliego: 0 a 50.",
+   "cite": "PCAP p.15"
+  },
+  {
+   "id": "monitor",
+   "kind": "judgement",
+   "name": "Monitorización y trazabilidad (escenario)",
+   "pts": 15,
+   "how": "Registros auditables, trazabilidad de fuentes y cuadros de mando. Rango del pliego: 0 a 35.",
+   "cite": "PCAP p.15"
+  },
+  {
+   "id": "sovereign",
+   "kind": "choice",
+   "name": "Capacidad de ejecución soberana (escenario)",
+   "pts": 15,
+   "question": "¿Puedes desplegar la solución en servidores de la entidad o en una nube privada sin flujos de datos hacia servidores externos?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí, en servidores locales o nube privada",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.15"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "two_gap_pp": 20,
+  "cap_pp": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.18–19",
+  "note": "Con 1 oferta: más de 25 % bajo presupuesto. Con 2: más de 20 puntos por debajo de la otra. Con 3: más de 10 puntos por debajo de la media (tope 25 %). Con 4 o más: más de 10 puntos por debajo de la media."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 120,
+  "note": "Estimación nuestra (el pliego no lo dice): memoria técnica, DEUC y documentación. Las horas reales dependen de la solución."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.13 · PCAP p.20",
+  "note": "En el sistema no hay garantía definitiva. En contratos específicos de más de 15.000 € sin IVA, el órgano puede pedir el 5 %."
+ },
+ "risk_flags": [
+  {
+   "id": "no_volume",
+   "label": "Sin compra garantizada: las empresas admitidas no están obligadas a ofertar",
+   "cite": "PCAP p.17 · PCAP p.4",
+   "weight": 2
+  },
+  {
+   "id": "commission",
+   "label": "Contribución del 3,5 % de cada contrato específico y sus prórrogas",
+   "cite": "PCAP p.22–23",
+   "weight": 1
+  },
+  {
+   "id": "payment",
+   "label": "Cobro contra factura conformada; el pliego no fija plazo de pago",
+   "cite": "PCAP p.21",
+   "weight": 1
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta 10 % por contrato y 50 % en total",
+   "cite": "PCAP p.22",
+   "weight": 2
+  },
+  {
+   "id": "ai_act_esens",
+   "label": "Cumplimiento del Reglamento de IA y del ENS durante toda la vigencia",
+   "cite": "PCAP p.9 · PPT p.5–12",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a la solvencia de otras empresas; cada una presenta su DEUC. El pliego no fija más límites.",
+  "ute": true,
+  "subcontracting": null,
+  "cite": "PCAP p.10"
+ },
+ "specific_checks": [
+  {
+   "text": "Si no eres el fabricante, necesitas ser partner oficial o estar autorizado a vender la solución durante toda la vigencia; Localret puede verificarlo en cualquier momento",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "Las soluciones de uso general de IA no son objeto del sistema, y los sistemas de alto riesgo del anexo III tampoco",
+   "cite": "PCAP p.1 · PPT p.5"
+  },
+  {
+   "text": "Debes indicar qué modelos de IA generativa usa la solución y sus acuerdos de licencia",
+   "cite": "PCAP p.11 · PPT p.6"
+  },
+  {
+   "text": "Debes indicar en la oferta dónde están los servidores si tratas datos personales",
+   "cite": "PCAP p.23"
+  },
+  {
+   "text": "Sin memoria técnica completa, la solicitud no se admite",
+   "cite": "PCAP p.11"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -30,
+   "task": "Prepara la memoria técnica completa con todos los apartados del anexo 2",
+   "cite": "PCAP p.36",
+   "help": "Lista de apartados del anexo 2"
+  },
+  {
+   "when": -15,
+   "task": "Reúne el DEUC (XML y PDF), el Anexo 3 de discapacidad y plan de igualdad, y el Anexo 4 de notificaciones",
+   "cite": "PCAP p.10 · PCAP p.37–38",
+   "help": "Modelo de DEUC del órgano"
+  },
+  {
+   "when": -7,
+   "task": "Confirma la fecha de cierre y la hora con el órgano, y pregunta por el reparto de puntos",
+   "cite": "PCAP p.3 · PCAP p.12",
+   "help": "Plantilla de pregunta"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El anuncio de la Plataforma da como cierre el 1 de julio de 2028 a las 23:59, pero los pliegos no fijan fecha de cierre: el plazo es de 30 días naturales desde el envío al DOUE. Confirmar.",
+   "cite": "PCAP p.11–12 · anuncio"
+  },
+  {
+   "text": "Hora de cierre: el pliego indica las 14:00 para el último día; el anuncio indica las 23:59. Confirmar.",
+   "cite": "PCAP p.12 · anuncio"
+  },
+  {
+   "text": "El anuncio indica importe sin IVA de 0 €; el pliego fija 4.000.000 € de presupuesto máximo y 10.000.000 € de valor estimado.",
+   "cite": "PCAP p.4 · anuncio"
+  },
+  {
+   "text": "La solvencia técnica se redacta para suministros, aunque el objeto es una suscripción de servicios de IA. Confirmar si se acepta como suministro similar.",
+   "cite": "PCAP p.7–8 · PPT p.12"
+  },
+  {
+   "text": "El menú de criterios no suma 100 y el reparto de puntos lo fija cada contrato específico. Los pesos de este diagnóstico son un escenario.",
+   "cite": "PCAP p.14–17"
+  }
+ ]
+}

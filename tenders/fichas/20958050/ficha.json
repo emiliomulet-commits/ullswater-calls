@@ -1,0 +1,786 @@
+{
+ "id": "20958050",
+ "ref": "91/26 RTPA",
+ "reviewed": "2026-11-29",
+ "title": "Servicio de ciberseguridad gestionado (CISO externo y SOC 24x7) para la radiotelevisión pública de Asturias",
+ "title_official": "Servicio gestionado de ciberseguridad y CISOaaS y SOC 24x7 para Radiotelevisión del Principado de Asturias",
+ "buyer": "Radiotelevisión del Principado de Asturias, S.A. Unipersonal (RTPA)",
+ "unit": "Área de Sistemas (propone); Dirección de Servicios Jurídicos (tramita)",
+ "place": "Gijón (Asturias)",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=TTgM3QK%2BuMRLAIVZdUs8KA%3D%3D",
+ "published": "2026-11-18",
+ "deadline": "2026-12-17",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-05",
+ "docs": {
+  "PCAP": {
+   "label": "Pliego de cláusulas administrativas particulares (PCAP)",
+   "file": "01_Legal.pdf",
+   "pages": 91
+  },
+  "PPT": {
+   "label": "Pliego de prescripciones técnicas (PPT)",
+   "file": "02_Technical.pdf",
+   "pages": 53
+  },
+  "ANX": {
+   "label": "Anexos: DEUC (documento europeo único de contratación) y modelos",
+   "file": "03_Additional.zip",
+   "pages": 27
+  }
+ },
+ "tags": {
+  "level": "Empresa pública autonómica",
+  "where": "Gijón, Asturias",
+  "contract": "Servicios",
+  "sector": "Ciberseguridad (CPV 72514000)",
+  "size": "Mediano (100.000 € – 1 M€)",
+  "deadline": "Cierra en 18 días",
+  "procedure": "Abierto",
+  "funds": "No indicado",
+  "lots": "1 lote (prestación única)",
+  "award": "Juicio de valor (49) y fórmulas (51)"
+ },
+ "verdict": {
+  "opportunity": "media",
+  "difficulty": "alta",
+  "text": "Es un contrato de ciberseguridad de tamaño medio, con un equipo mínimo de siete perfiles. La barrera está en las certificaciones: hace falta ENS en categoría media y un SOC integrado en la Red Nacional de SOC en nivel Plata, y eso no se sustituye con clasificación. Para un integrador con SOC propio y certificado, es buena oportunidad, y se gana en los 49 puntos de juicio de valor (metodología y equipo) y en el precio. Ojo a las penalidades por nivel de servicio y a que las licencias de Microsoft Sentinel quedan fuera del precio."
+ },
+ "summary": [
+  "Radiotelevisión del Principado de Asturias (RTPA) contrata un servicio de ciberseguridad con dos partes: un director de seguridad externo (CISOaaS) y un centro de operaciones 24x7 (SOC) que trabaja sobre Microsoft Sentinel.",
+  "Es un único contrato, sin lotes, de 121.686,73 € sin IVA para un año, con posibles cuatro prórrogas anuales. El valor estimado total es de 730.120,38 €.",
+  "Se exige facturación de al menos 219.036,11 €, tres servicios similares de al menos 60.843,37 € cada uno y certificados ENS en categoría media y SOC en la Red Nacional de SOC en nivel Plata.",
+  "Puntúan 49 puntos de juicio de valor (metodología, equipo y dos mejoras opcionales), 46 de precio y 5 de certificaciones de empresa.",
+  "Las ofertas se presentan por PLACSP hasta el 17 de diciembre de 2026 a las 23:59, en tres sobres (A, B y C)."
+ ],
+ "sections": [
+  {
+   "key": "what",
+   "h": "Qué se contrata y para quién",
+   "items": [
+    [
+     "Objeto",
+     "Servicio gestionado de ciberseguridad con dos partes: un CISO externo (CISOaaS, que actúa como responsable de seguridad) y un SOC 24x7 (centro que vigila la red las 24 horas) que opera Microsoft Sentinel (plataforma SIEM/SOAR de vigilancia y respuesta). Incluye gestión de incidentes, seguridad de Microsoft 365, adecuación al Esquema Nacional de Seguridad (ENS) y concienciación del personal.",
+     "PCAP 5 · PPT 3"
+    ],
+    [
+     "Fuera del contrato",
+     "No incluye las licencias y capacidades de Microsoft Sentinel, sus consumos de Azure ni la protección endpoint de los servidores. RTPA los contratará aparte.",
+     "PCAP 5 · PPT 3"
+    ],
+    [
+     "Órgano",
+     "Radiotelevisión del Principado de Asturias, S.A. Unipersonal. Es un poder adjudicador que no es Administración Pública. El responsable de la ejecución es el jefe del Área de Sistemas.",
+     "PCAP 22 · PCAP 24"
+    ],
+    [
+     "Lugar",
+     "Servicio prestado en remoto con carácter general. Las reuniones y actuaciones presenciales se hacen en Gijón cuando RTPA lo pida, sin coste extra.",
+     "PPT 8 · PPT 1"
+    ],
+    [
+     "Por qué se contrata",
+     "RTPA quiere reforzar su protección y avanzar hacia la certificación ENS en categoría media. Hoy solo tiene documentación preliminar (análisis de riesgos y declaración de aplicabilidad) en revisión.",
+     "PPT 4 · PPT 6"
+    ],
+    [
+     "Entorno técnico de referencia",
+     "Unos 90 servidores Windows y Linux, unos 205 equipos de usuario, un firewall WatchGuard en clúster, unos 35 switches, Microsoft 365 Business Premium y unos 185 usuarios. La ingesta de datos en Sentinel se estima en 34 GB/día como máximo, orientativo.",
+     "PPT 5"
+    ]
+   ]
+  },
+  {
+   "key": "lots",
+   "h": "Lotes",
+   "lots": [
+    {
+     "n": 1,
+     "label": "Servicio completo: CISOaaS, SOC 24x7, Microsoft Sentinel, Microsoft 365, ENS y concienciación",
+     "fee": 121686.73,
+     "months": 12
+    }
+   ],
+   "cite": "PCAP 5",
+   "note": "Prestación única e integral: no se puede ofertar por partes. El precio es a tanto alzado."
+  },
+  {
+   "key": "money",
+   "h": "Cuánto vale",
+   "items": [
+    [
+     "Presupuesto base",
+     "121.686,73 € sin IVA (147.240,94 € con IVA).",
+     "PCAP 5 · PCAP 63"
+    ],
+    [
+     "Valor estimado",
+     "730.120,38 € sin IVA: presupuesto (121.686,73 €) más prórrogas (486.746,92 €) más modificaciones previstas (121.686,73 €).",
+     "PCAP 6"
+    ],
+    [
+     "Sistema de precio",
+     "A tanto alzado. Si la formalización es posterior a la fecha de inicio prevista, el precio se reduce proporcionalmente.",
+     "PCAP 5 · PCAP 6"
+    ],
+    [
+     "Duración",
+     "Un año, desde el 1 de abril de 2027 o desde la formalización si es posterior. Se puede prorrogar por hasta 4 anualidades adicionales. La prórroga es obligatoria para el contratista si RTPA avisa con al menos dos meses de antelación.",
+     "PCAP 7 · PCAP 27"
+    ],
+    [
+     "Prórrogas",
+     "Hasta 4 anualidades adicionales. Si la nueva licitación se retrasa, el contrato puede prorrogarse hasta 9 meses más, con anuncio publicado al menos tres meses antes del fin.",
+     "PCAP 7 · PCAP 27"
+    ],
+    [
+     "Revisión de precios",
+     "No aplica.",
+     "PCAP 6"
+    ],
+    [
+     "Modificaciones previstas",
+     "Hasta un 20 % adicional si cambian sustancialmente la infraestructura o la organización de RTPA, si entran nuevas obligaciones legales, o si se amplían el pentesting o la bolsa de horas forenses. RTPA también puede reducir las prestaciones hasta un 20 % por falta de presupuesto.",
+     "PCAP 17–18 · PCAP 58"
+    ],
+    [
+     "Subrogación de personal",
+     "No aplica. No hay personal que subrogar. El pliego no indica número de trabajadores ni coste, porque no se aplica.",
+     "PCAP 16–17 · PCAP 63"
+    ],
+    [
+     "Financiación",
+     "El pliego no indica la partida ni los fondos. Marca tramitación anticipada y contrato plurianual: la adjudicación y la continuidad quedan condicionadas a que haya crédito suficiente.",
+     "PCAP 6 · PCAP 26"
+    ],
+    [
+     "Costes fuera del precio",
+     "La entidad certificadora ENS corre a cargo de RTPA. Las licencias de Sentinel y su consumo de Azure también quedan fuera.",
+     "PPT 14 · PCAP 5"
+    ]
+   ]
+  },
+  {
+   "key": "can",
+   "h": "¿Puedo presentarme?",
+   "items": [
+    [
+     "Clasificación",
+     "Se puede sustituir la solvencia económica y técnica por clasificación en el Grupo V, subgrupo 5, categoría 1. Las certificaciones ENS y RNS siguen siendo obligatorias.",
+     "PCAP 9"
+    ],
+    [
+     "Solvencia económica",
+     "Volumen anual de negocios del mejor año de los tres últimos de al menos 219.036,11 €, que es el 180 % del presupuesto. Se acredita con el DEUC y, en el adjudicatario, con la nota simple de la cuenta de pérdidas y ganancias.",
+     "PCAP 7 · ANX 22–23"
+    ],
+    [
+     "Solvencia técnica",
+     "Tres servicios de igual o similar naturaleza en los últimos tres años, cada uno de al menos 60.843,37 € sin IVA (la mitad del presupuesto). Se acredita con certificados de buena ejecución.",
+     "PCAP 8 · ANX 24"
+    ],
+    [
+     "Certificaciones obligatorias",
+     "ENS en categoría media como mínimo y SOC integrado en la Red Nacional de SOC (CCN-CERT) en nivel Plata, vigentes a la fecha de la oferta.",
+     "PCAP 8–9"
+    ],
+    [
+     "Equipo mínimo",
+     "Siete perfiles. Responsable de seguridad/CISO: 5 años y 208 h/año. Consultor de seguridad: 3 años y 312 h/año. Ingeniero SOC: 5 años, SC-200 y 260 h/año. Analistas SOC: 3 años y número suficiente para cubrir 24x7. Concienciación: 2 años y 108 h/año. Asesor jurídico: licenciado en Derecho, 5 años (3 relacionados) y certificado DPD AEPD, con 36 h/año. Administrador M365: 3 años, certificación y 360 h/año.",
+     "PCAP 9 · PPT 26–34"
+    ],
+    [
+     "Medios materiales",
+     "Aportas las herramientas de gestión, ticketing y seguimiento, sin coste para RTPA.",
+     "PCAP 10 · PPT 43"
+    ],
+    [
+     "Seguro",
+     "El pliego no exige seguro de responsabilidad civil.",
+     "PCAP 16"
+    ],
+    [
+     "UTE e integración de solvencia",
+     "Se admiten. Cada empresa de la UTE presenta su DEUC y el Anexo III. Puedes usar la solvencia de otra entidad con el Anexo VII, pero no la de dos licitadores a la vez en la misma oferta.",
+     "PCAP 28–29 · PCAP 31–32 · PCAP 71"
+    ],
+    [
+     "Límite de ofertas",
+     "Cada persona no puede presentar más de una oferta ni figurar en más de una UTE.",
+     "PCAP 29"
+    ],
+    [
+     "Habilitación",
+     "No aplica.",
+     "PCAP 9"
+    ]
+   ]
+  },
+  {
+   "key": "win",
+   "h": "Cómo se gana",
+   "criteria": [
+    {
+     "name": "Metodología y plan de prestación del servicio",
+     "pts": 15,
+     "kind": "juicio de valor",
+     "how": "Valoración global con niveles: excelente 100 % (15 puntos), muy buena 75 % (11,25), buena 50 % (7,5), básica 25 % (3,75) y meramente conforme 0 %."
+    },
+    {
+     "name": "Calidad y adecuación del equipo de trabajo",
+     "pts": 20,
+     "kind": "juicio de valor",
+     "how": "Mismos niveles: 20, 15, 10, 5 o 0 puntos. Solo se valoran los méritos de las personas propuestas que superen el mínimo: experiencia, proyectos, formación, certificaciones y dedicación."
+    },
+    {
+     "name": "Mejora: pruebas avanzadas de pentesting",
+     "pts": 8,
+     "kind": "juicio de valor",
+     "how": "Opcional: si no la ofreces, 0 puntos. Niveles de 8, 6, 4, 2 o 0 puntos. Hay que detallar modalidades, alcance, horas y perfiles."
+    },
+    {
+     "name": "Mejora: bolsa de horas de respuesta avanzada y análisis forense",
+     "pts": 6,
+     "kind": "juicio de valor",
+     "how": "Opcional: si no la ofreces, 0 puntos. Niveles de 6, 4,5, 3, 1,5 o 0 puntos. Hay que indicar horas anuales, perfiles y tiempos de activación."
+    },
+    {
+     "name": "Oferta económica",
+     "pts": 46,
+     "kind": "fórmula",
+     "how": "0 puntos si ofreces el precio base sin rebaja. El máximo corresponde a la oferta más baja. La fórmula exacta aparece como imagen en el pliego y no se lee en el texto."
+    },
+    {
+     "name": "Certificaciones de empresa",
+     "pts": 5,
+     "kind": "fórmula",
+     "how": "ENS en categoría alta: 2 puntos. ISO/IEC 27001: 1,5. SOC integrado en la Red Nacional de SOC en nivel Oro: 1,5. Sin el certificado presentado, 0 en ese apartado."
+    }
+   ],
+   "cite": "PCAP 10–13 · PCAP 15",
+   "items": [
+    [
+     "Umbral de juicio de valor",
+     "Si la suma de los criterios de juicio de valor es inferior a 24,5 puntos (de 49), la oferta queda excluida.",
+     "PCAP 12"
+    ],
+    [
+     "Baja anormal",
+     "Con una sola oferta: más de un 25 % por debajo del precio máximo y el resto de criterios por encima del 75 % de sus puntos. Con dos: más de un 20 % por debajo de la otra oferta, con la misma condición de puntos. Con tres o más: se aplican criterios de media y desviación típica. Antes de rechazarla, se da audiencia para justificar el precio.",
+     "PCAP 37–38"
+    ],
+    [
+     "Desempate",
+     "Primero, mayor porcentaje de trabajadores con discapacidad por encima de la norma. Después, mayor porcentaje de trabajadores fijos con discapacidad. Si sigue el empate, se aplica el artículo 147.2 LCSP.",
+     "PCAP 13"
+    ]
+   ],
+   "insight": "Los 49 puntos de juicio de valor se ganan en la memoria con compromisos concretos y verificables, y en el currículo del equipo por encima del mínimo. El precio aporta 46 puntos, pero su fórmula no se lee en el texto del pliego, así que conviene pedir la versión legible antes de fijar la oferta."
+  },
+  {
+   "key": "when",
+   "h": "Qué entregar y cuándo",
+   "items": [
+    [
+     "Plazo",
+     "Hasta el 17 de diciembre de 2026 a las 23:59, solo por la Plataforma de Contratación del Sector Público (PLACSP). Si la subida falla, la herramienta permite una huella electrónica y 24 horas para completar la oferta.",
+     "PCAP 30 · PCAP 35–36"
+    ],
+    [
+     "Preguntas",
+     "Por la Plataforma. Si preguntas antes del 5 de diciembre de 2026, RTPA debe contestar al menos 6 días antes del cierre (hasta el 11 de diciembre).",
+     "PCAP 24"
+    ],
+    [
+     "Sobre A (documentación administrativa)",
+     "DEUC (instrucciones en el Anexo II y en el DEUC de los anexos), Anexo IV de grupo empresarial, Anexo V de adscripción de medios, Anexo III si vas en UTE, datos de subcontratación y Anexo IX.2 si subcontratas servidores. Sin datos de precio.",
+     "PCAP 31–34 · ANX 1–27"
+    ],
+    [
+     "Sobre B (juicio de valor)",
+     "Memoria técnica con metodología y plan de prestación, y las mejoras de pentesting y bolsa de horas si las ofreces. Currículos anonimizados de los siete perfiles. Sin precio ni certificados puntuables, o se excluye la oferta.",
+     "PCAP 14–15"
+    ],
+    [
+     "Sobre C (fórmulas)",
+     "Oferta económica (Anexo VI.1) y declaración de certificaciones (Anexo VI.2), con los certificados que declares.",
+     "PCAP 15 · PCAP 69–70"
+    ],
+    [
+     "Apertura",
+     "El pliego no fija días para la apertura. Se abre primero el sobre B, después se valora y luego se abre el C en acto público.",
+     "PCAP 36–37"
+    ],
+    [
+     "Garantía provisional",
+     "No se exige.",
+     "PCAP 15"
+    ],
+    [
+     "Garantía definitiva",
+     "5 % del precio de adjudicación. Se devuelve a los tres meses de terminar el contrato.",
+     "PCAP 15–16"
+    ],
+    [
+     "Documentación previa a la adjudicación",
+     "El adjudicatario tiene 10 días hábiles para presentar la documentación.",
+     "PCAP 16 · PCAP 40"
+    ],
+    [
+     "Formalización",
+     "En 15 días hábiles desde la notificación. Si hay recurso especial, no se formaliza antes de 15 días hábiles desde la notificación.",
+     "PCAP 44"
+    ],
+    [
+     "Recurso especial",
+     "Sí cabe (valor estimado superior a 100.000 €, art. 44 LCSP). El contrato está sujeto a regulación armonizada.",
+     "PCAP 1 · PCAP 61"
+    ],
+    [
+     "Visita",
+     "El pliego no prevé visita previa.",
+     ""
+    ]
+   ]
+  },
+  {
+   "key": "risk",
+   "h": "Riesgos y letra pequeña",
+   "groups": [
+    {
+     "h": "Cobro",
+     "items": [
+      [
+       "Facturación y pago",
+       "Factura mensual del servicio. RTPA tiene hasta 30 días naturales para aceptarlo y otros 30 para pagar desde esa aceptación. Las facturas se presentan en 30 días desde la prestación (10 días en contratos de tracto sucesivo).",
+       "PCAP 6 · PCAP 57"
+      ],
+      [
+       "Documentos previos al pago",
+       "Cada factura exige certificado tributario vigente (validez de 12 meses). Hasta que no los presentes, el pago no es exigible.",
+       "PCAP 57"
+      ]
+     ]
+    },
+    {
+     "h": "Penalidades y niveles de servicio",
+     "items": [
+      [
+       "Tiempos de alertas e incidentes",
+       "Por cada alerta que supere un tiempo máximo: crítica 4 %, alta 3 %, media 1 % y baja 0,5 % de la factura mensual sin IVA. La penalidad sube por cada periodo adicional.",
+       "PCAP 18"
+      ],
+      [
+       "Solicitudes ordinarias",
+       "2 % de la factura mensual por cada solicitud que no se confirme o valore en plazo.",
+       "PCAP 19"
+      ],
+      [
+       "Comunicaciones durante incidentes",
+       "3 % por incidente si no se informa cada 30 minutos (crítico) o cada 2 horas (alta).",
+       "PCAP 19"
+      ],
+      [
+       "Disponibilidad 24x7",
+       "Mínimo 99,9 % mensual. Por cada 0,1 punto de caída, un 1 % de la factura (ejemplo del pliego: 99,65 % da 3 %).",
+       "PCAP 19"
+      ],
+      [
+       "Tope mensual",
+       "Las penalidades de niveles de servicio no pueden superar el 50 % de la factura mensual.",
+       "PCAP 20"
+      ],
+      [
+       "Incumplimiento de obligaciones y compromisos",
+       "Leve 2 %, grave 10 % y muy grave 30 % de la factura mensual, según la gravedad.",
+       "PCAP 20–21"
+      ],
+      [
+       "Condiciones especiales de ejecución",
+       "Cada incumplimiento: penalidad diaria del 10 % del precio del contrato.",
+       "PCAP 18 · PCAP 55"
+      ],
+      [
+       "Demora",
+       "0,60 € por cada 1.000 € de precio al día. Si la demora llega al 5 % del precio, RTPA puede resolver el contrato.",
+       "PCAP 55–56"
+      ],
+      [
+       "Resolución",
+       "Tres o más penalidades graves o muy graves en seis meses, o penalidades por niveles de servicio en tres meses distintos, pueden dar lugar a resolver el contrato.",
+       "PCAP 21"
+      ]
+     ]
+    },
+    {
+     "h": "Personal y obligaciones",
+     "items": [
+      [
+       "Plantilla constante",
+       "Mantener el 100 % del personal del servicio. Las ausencias se cubren de inmediato y el valor de las horas no cubiertas se descuenta de la factura.",
+       "PCAP 46"
+      ],
+      [
+       "Cambios en el equipo",
+       "Sustituir a un perfil exige comunicación y autorización previa de RTPA, y una persona igual o mejor. Hacerlo sin permiso puede llevar a penalidad o resolución.",
+       "PCAP 30 · PPT 25–26"
+      ],
+      [
+       "Convenio y nóminas",
+       "Cumplir el convenio colectivo y pagar las nóminas al día es condición especial de ejecución. Si un subcontratista incumple, la responsabilidad es tuya.",
+       "PCAP 48–49"
+      ],
+      [
+       "Discapacidad e igualdad",
+       "Con más de 50 trabajadores, acreditar más del 2 % de personas con discapacidad (33 % o más) en un mes desde la formalización. Con más de 250, tener plan de igualdad.",
+       "PCAP 47"
+      ],
+      [
+       "Confidencialidad e IA",
+       "No usar la información de RTPA para fines propios ni meterla en herramientas de IA generativa, nubes o plataformas de terceros sin autorización.",
+       "PPT 50 · PCAP 49–50"
+      ],
+      [
+       "Datos personales",
+       "Antes de formalizar, declarar dónde están los servidores (Anexo VIII.2) y firmar el encargo de tratamiento (Anexo XII). Avisar de cualquier brecha en un plazo máximo de 24 horas.",
+       "PCAP 22 · PCAP 51 · PCAP 87"
+      ],
+      [
+       "Indemnidad",
+       "Si RTPA recibe reclamaciones por actos de tu personal, puede exigir un aval bancario a primer requerimiento.",
+       "PCAP 50–51"
+      ],
+      [
+       "Transparencia",
+       "Si no atiendes en 15 días un requerimiento de información, multas de 1.000 € cada 15 días, hasta el 5 % del importe.",
+       "PCAP 50"
+      ]
+     ]
+    },
+    {
+     "h": "Dependencias de terceros",
+     "items": [
+      [
+       "Licencias y Azure",
+       "El servicio depende de licencias de Microsoft Sentinel y de consumos de Azure que RTPA contrata aparte. Si no están a tiempo, el SOC no funciona y no es tu culpa, pero conviene dejarlo por escrito.",
+       "PCAP 5 · PPT 16 · PCAP 19"
+      ],
+      [
+       "Accesos a los sistemas",
+       "Los retrasos por falta de accesos o autorizaciones de RTPA no cuentan como incumplimiento tuyo si los documentas.",
+       "PPT 41 · PCAP 19"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "errors",
+   "h": "Incoherencias en los pliegos",
+   "items": [
+    [
+     "Fórmula del precio",
+     "La fórmula de la oferta económica aparece como imagen en el PCAP (páginas 13 y 37) y no se lee en el texto.",
+     "PCAP 13 · PCAP 37"
+    ],
+    [
+     "Categoría ENS",
+     "Se exige ENS en categoría media, pero el PPT dice que la categoría puede cambiar tras la revisión de los sistemas.",
+     "PCAP 8 · PPT 4 · PPT 13"
+    ],
+    [
+     "Códigos CPV",
+     "El PCAP lista tres códigos CPV (72514000, 72600000 y 72810000). El anuncio de la Plataforma recoge solo 72514000.",
+     "PCAP 5"
+    ],
+    [
+     "Desglose de costes",
+     "El desglose del presupuesto (Anexo I) está en una tabla que no se lee en el texto.",
+     "PCAP 63–64"
+    ]
+   ],
+   "advice": "Pregunta antes del 5 de diciembre por la fórmula legible del precio y por la categoría ENS definitiva. Sin certificados ENS en categoría media y SOC en la RNS nivel Plata no te puedes presentar, aunque tengas clasificación."
+  }
+ ],
+ "headline": "RTPA busca un SOC 24x7 y un CISO externo: 121.686 € sin IVA",
+ "headline_em": "un SOC 24x7 y un CISO externo",
+ "lede": "La radiotelevisión pública de Asturias contrata un servicio de ciberseguridad gestionado: un director de seguridad externo y un centro de vigilancia 24 horas. Un solo lote de 121.686,73 € sin IVA, con puntuación del precio y del juicio de valor.",
+ "crumbs": "Licitaciones › España › Empresas públicas autonómicas › Asturias",
+ "max_lots_per_bidder": 1,
+ "ti": {
+  "score": 90,
+  "cats": [
+   "sec",
+   "ops",
+   "cloud",
+   "data",
+   "net"
+  ],
+  "why": "Todo el contrato es un servicio de ciberseguridad gestionado sobre Microsoft Sentinel y Microsoft 365; el software y las licencias quedan fuera, pero la operación técnica es casi todo el trabajo.",
+  "share": "Todo el contrato (121.686,73 € sin IVA). Las licencias de Sentinel y la protección endpoint quedan fuera y las contrata RTPA.",
+  "buys": [
+   [
+    "Plataforma SIEM/SOAR",
+    "Operación de Microsoft Sentinel dentro del tenant de RTPA: conectores, reglas, casos de uso, playbooks y cuadros de mando. Las licencias y capacidades las pone RTPA.",
+    "PPT 3 · PPT 15–16 · PCAP 5"
+   ],
+   [
+    "Fuentes a integrar",
+    "Unos 90 servidores Windows y Linux, unos 205 equipos, un firewall WatchGuard en clúster, unos 35 switches, Active Directory, Microsoft Entra ID, Microsoft 365 y VPN. Integración progresiva según plan aprobado.",
+    "PPT 5 · PPT 17–18"
+   ],
+   [
+    "Volumen de datos",
+    "Ingesta máxima orientativa de 34 GB/día, que se revisará durante el contrato. Hay que proponer filtros para evitar ingestas innecesarias.",
+    "PPT 5 · PPT 18"
+   ],
+   [
+    "Microsoft 365",
+    "Gestión de seguridad del tenant: acceso condicional, MFA, roles, Microsoft Defender, Microsoft Purview (etiquetas y prevención de fuga de datos) y Microsoft Intune. Unos 185 usuarios.",
+    "PPT 22–23 · PPT 5"
+   ],
+   [
+    "Evaluación de vulnerabilidades",
+    "Evaluación de la superficie expuesta en Internet y escaneo básico de servicios internos, de forma no intrusiva, al menos cada seis meses.",
+    "PPT 20–21"
+   ],
+   [
+    "Herramientas del adjudicatario",
+    "Ticketing, seguimiento y herramientas de concienciación las aporta el adjudicatario sin coste extra. Deben permitir exportar la información a RTPA.",
+    "PPT 23 · PPT 43–44"
+   ],
+   [
+    "Mejoras opcionales",
+    "Pentesting avanzado (intrusión externa, aplicaciones web e intrusión interna) y bolsa de horas de respuesta avanzada y análisis forense.",
+    "PPT 51–52"
+   ]
+  ],
+  "amounts": [
+   {
+    "label": "Servicio completo (precio total sin IVA)",
+    "eur": 121686.73,
+    "estimate": false,
+    "text": "Presupuesto base del contrato, a tanto alzado. Incluye el equipo, el SOC y las herramientas del adjudicatario.",
+    "cite": "PCAP 5"
+   },
+   {
+    "label": "Operación SOC 24x7 y Microsoft Sentinel (estimación)",
+    "eur": 66927.7,
+    "estimate": true,
+    "text": "Estimación nuestra: 55 % del precio, horquilla 50–60 % (60.843 € a 73.012 €). El pliego no lo desglosa en el texto.",
+    "cite": ""
+   },
+   {
+    "label": "CISOaaS, gobierno y adecuación ENS (estimación)",
+    "eur": 36506.02,
+    "estimate": true,
+    "text": "Estimación nuestra: 30 % del precio, horquilla 25–35 % (30.422 € a 42.590 €). El pliego no lo desglosa en el texto.",
+    "cite": ""
+   },
+   {
+    "label": "Microsoft 365, concienciación y asesoría jurídica (estimación)",
+    "eur": 18253.01,
+    "estimate": true,
+    "text": "Estimación nuestra: 15 % del precio, horquilla 10–20 % (12.169 € a 24.337 €). El pliego no lo desglosa en el texto.",
+    "cite": ""
+   },
+   {
+    "label": "Licencias de Microsoft Sentinel y consumos Azure",
+    "eur": null,
+    "estimate": false,
+    "text": "Fuera del contrato. RTPA las contrata aparte. El pliego no indica importe.",
+    "cite": "PCAP 5 · PPT 16"
+   },
+   {
+    "label": "Protección endpoint de servidores",
+    "eur": null,
+    "estimate": false,
+    "text": "Fuera del contrato. El pliego no indica importe.",
+    "cite": "PCAP 5"
+   },
+   {
+    "label": "Mejoras opcionales (pentesting y bolsa forense)",
+    "eur": null,
+    "estimate": false,
+    "text": "Mejoras que se valoran sin precio propio: el pliego no fija importe. Deben estar incluidas en el precio ofertado.",
+    "cite": "PPT 51–52"
+   }
+  ],
+  "brands_named": [
+   "Microsoft Sentinel",
+   "Microsoft 365 Business Premium",
+   "Microsoft Defender (incluido Defender XDR, for Endpoint y for Cloud)",
+   "Microsoft Entra ID",
+   "Microsoft Purview",
+   "Microsoft Intune",
+   "Microsoft Azure",
+   "WatchGuard (cortafuegos)",
+   "Active Directory",
+   "Kusto Query Language (KQL)"
+  ],
+  "brands_fit": [
+   "Microsoft (núcleo obligatorio: Sentinel, M365, Defender, Entra, Purview e Intune)",
+   "WatchGuard (ya presente en el entorno, cortafuegos a monitorizar)",
+   "Trellix o CyberArk (apoyo auxiliar para investigación y acceso privilegiado, si la oferta lo justifica)",
+   "Elastic (herramienta auxiliar de investigación, nunca sustituye a Sentinel)",
+   "Cloudflare (apoyo en la evaluación de la superficie expuesta en Internet)"
+  ],
+  "reqs": [
+   [
+    "Solvencia técnica",
+    "Tres servicios similares en los últimos tres años, cada uno de al menos 60.843,37 € sin IVA.",
+    "PCAP 8"
+   ],
+   [
+    "Certificaciones",
+    "ENS en categoría media y SOC integrado en la Red Nacional de SOC en nivel Plata. Con clasificación se sustituye la solvencia, pero no estas certificaciones.",
+    "PCAP 8–9"
+   ],
+   [
+    "Certificaciones valoradas",
+    "ENS en categoría alta (2 puntos), ISO/IEC 27001 (1,5) y SOC en la RNS en nivel Oro (1,5).",
+    "PCAP 13 · ANX 70"
+   ],
+   [
+    "Perfiles técnicos",
+    "CISO con 5 años y dos proyectos ENS en categoría media o superior. Ingeniero SOC con 5 años y SC-200. Administrador M365 con certificación Microsoft (Administrator Expert, SC-300 o SC-401). Consultor con certificado ISO/IEC 27001 Lead.",
+    "PPT 26–34"
+   ],
+   [
+    "Subcontratación",
+    "Permitida en parte. El subcontratista debe cumplir la solvencia del pliego y no puede alterar el equipo ofertado.",
+    "PCAP 17"
+   ],
+   [
+    "UTE",
+    "Admitida, con Anexo III y un DEUC por empresa.",
+    "PCAP 28 · PCAP 31"
+   ],
+   [
+    "Plazos de entrega",
+    "Informe inicial de situación en 45 días naturales. Primer plan anual de seguridad y plan de sensibilización en 60 días naturales. Plan de despliegue e integración en 60 días.",
+    "PPT 36–37 · PPT 44–45"
+   ],
+   [
+    "SLA",
+    "Disponibilidad del SOC del 99,9 % mensual. Atención a incidentes críticos en 15 minutos y análisis en 30 minutos. Actualizaciones cada 30 minutos en críticos y cada 2 horas en altos.",
+    "PPT 41–42"
+   ],
+   [
+    "Garantía",
+    "Garantía definitiva del 5 % y devolución a los tres meses de terminar el contrato.",
+    "PCAP 15–16"
+   ]
+  ],
+  "win": "La parte TI se gana en los 49 puntos de juicio de valor (metodología 15, equipo 20, pentesting 8 y bolsa forense 6) y en la fórmula del precio (46). Las dos mejoras son opcionales y valen 0 si no se ofrecen, así que ofrecerlas con detalle verificable es una ventaja clara.",
+  "partners": "Encaja un integrador con equipo certificado en Microsoft Security y experiencia en ENS de categoría media. Un mayorista puede aportar precio especial para las licencias de Sentinel y Defender que RTPA contrata aparte, preventa para dimensionar la ingesta de 34 GB/día, financiación y socio para la UTE. Ojo: la solvencia técnica exige tres servicios similares, y un partner pequeño puede necesitar integrar la solvencia de otra entidad.",
+  "share_pct": 33,
+  "score_ai": 90,
+  "signal": 3,
+  "score_note": ""
+ },
+ "faq": [
+  {
+   "q": "¿Qué se compra exactamente?",
+   "a": "Un servicio gestionado de ciberseguridad con un CISO externo (CISOaaS) y un SOC 24x7 que opera Microsoft Sentinel, con gestión de incidentes, seguridad de Microsoft 365, adecuación al ENS y concienciación. Las licencias de Sentinel, sus consumos de Azure y la protección endpoint no están incluidas.",
+   "cite": "PCAP 5 · PPT 3"
+  },
+  {
+   "q": "¿Cuánto vale y se puede presentar por partes?",
+   "a": "El presupuesto base es de 121.686,73 € sin IVA (147.240,94 € con IVA), en un único lote que no se puede dividir. El valor estimado total, con prórrogas y modificaciones, es de 730.120,38 € sin IVA.",
+   "cite": "PCAP 5–6"
+  },
+  {
+   "q": "¿Qué solvencia piden y cómo se acredita?",
+   "a": "Volumen anual de negocios de al menos 219.036,11 € en el mejor de los tres últimos años. Además, tres servicios similares de al menos 60.843,37 € cada uno en los últimos tres años. Se acredita con el DEUC, la cuenta de pérdidas y ganancias y certificados de buena ejecución.",
+   "cite": "PCAP 7–8"
+  },
+  {
+   "q": "¿Puedo presentarme con clasificación en lugar de solvencia?",
+   "a": "Sí. La clasificación en el Grupo V, subgrupo 5, categoría 1 sustituye la solvencia económica y técnica. Pero siguen siendo obligatorios el ENS en categoría media y el SOC en la Red Nacional de SOC en nivel Plata.",
+   "cite": "PCAP 9"
+  },
+  {
+   "q": "¿Dónde se ganan los puntos?",
+   "a": "Juicio de valor: 49 puntos (metodología 15, equipo 20, pentesting 8 y bolsa forense 6), con un mínimo de 24,5 para no quedar excluido. Fórmulas: 46 puntos de precio y 5 de certificaciones de empresa.",
+   "cite": "PCAP 10–13"
+  },
+  {
+   "q": "¿Cuándo y cómo se presenta la oferta?",
+   "a": "Hasta el 17 de diciembre de 2026 a las 23:59, por la Plataforma de Contratación del Sector Público, en tres sobres electrónicos: A (documentación administrativa), B (juicio de valor) y C (oferta económica). Las preguntas deben hacerse antes del 5 de diciembre de 2026.",
+   "cite": "PCAP 14–15 · PCAP 24 · PCAP 30"
+  },
+  {
+   "q": "¿Cuánto dura el contrato y hay prórroga?",
+   "a": "Un año desde el 1 de abril de 2027 o desde la formalización si es posterior. Se puede prorrogar hasta 4 anualidades adicionales. La prórroga es obligatoria para el contratista si RTPA avisa con al menos dos meses de antelación.",
+   "cite": "PCAP 7 · PCAP 27"
+  },
+  {
+   "q": "¿Qué penalidades hay si fallan los niveles de servicio?",
+   "a": "Por alertas fuera de plazo: del 4 % al 0,5 % de la factura mensual, según la severidad. Por cada 0,1 punto de disponibilidad por debajo del 99,9 %: un 1 %. El total de penalidades de niveles de servicio no puede superar el 50 % de la factura mensual.",
+   "cite": "PCAP 18–20"
+  },
+  {
+   "q": "¿Puedo subcontratar o ir en UTE?",
+   "a": "Sí a ambas cosas. Puedes subcontratar partes del servicio, pero el subcontratista debe cumplir la solvencia y no puede alterar el equipo ofertado. En UTE, cada empresa presenta su DEUC y el Anexo III. La solvencia de otra entidad se puede usar con el Anexo VII.",
+   "cite": "PCAP 17 · PCAP 28–29 · PCAP 31–32"
+  },
+  {
+   "q": "¿Hay contradicciones en los pliegos?",
+   "a": "Sí. La fórmula del precio aparece como imagen y no se lee en el texto. La categoría ENS puede cambiar tras la revisión de sistemas. El PCAP lista tres códigos CPV y el anuncio solo recoge 72514000.",
+   "cite": "PCAP 13 · PCAP 5 · PPT 4"
+  }
+ ],
+ "updated": "2026-11-18",
+ "files": [
+  {
+   "name": "Pliego de cláusulas administrativas particulares (PCAP)",
+   "file": "01_Legal.pdf",
+   "type": "PDF",
+   "pages": 91,
+   "bytes": 1236866
+  },
+  {
+   "name": "Pliego de prescripciones técnicas (PPT)",
+   "file": "02_Technical.pdf",
+   "type": "PDF",
+   "pages": 53,
+   "bytes": 503512
+  },
+  {
+   "name": "Anexos: DEUC (documento europeo único de contratación) y modelos",
+   "file": "03_Additional.zip",
+   "type": "ZIP",
+   "pages": null,
+   "bytes": 93616
+  },
+  {
+   "name": "Modelos ANEXOS PCAP.doc",
+   "file": "04_Additional.bin",
+   "type": "XML",
+   "pages": null,
+   "bytes": 248832
+  },
+  {
+   "name": "2026-042bdbe7-3013-45be-a17c-24e7f1f9b795",
+   "file": "05_GeneralDocument.html",
+   "type": "HTML",
+   "pages": null,
+   "bytes": 244
+  },
+  {
+   "name": "2026-1df16779-8d04-435b-8a7a-5189ced34924",
+   "file": "06_GeneralDocument.html",
+   "type": "HTML",
+   "pages": null,
+   "bytes": 244
+  },
+  {
+   "name": "2026-44460779-fe3b-49da-945e-fea2254be749",
+   "file": "07_GeneralDocument.html",
+   "type": "HTML",
+   "pages": null,
+   "bytes": 244
+  }
+ ]
+}

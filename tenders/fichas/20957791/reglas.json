@@ -1,0 +1,238 @@
+{
+ "schema": 1,
+ "id": "20957791",
+ "reviewed": "2026-11-29",
+ "title": "Depósitos flexibles para agua y aguas residuales de la AECID (Proyecto START)",
+ "buyer": "Tragsa",
+ "buyer_key": "Empresa de Transformación Agraria, S.A., S.M.E., M.P. (TRAGSA)",
+ "province": "Madrid",
+ "cpv": "44613500",
+ "ref": "TSA0084264",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=akwgJkipdnjN3k3tjedSGw%3D%3D",
+ "deadline": "2026-12-03",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.53",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.18",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Todo el suministro: 8 tipos de depósitos y sus kits (45 unidades según el anexo económico; 48 según el PPT)",
+   "budget": 177798.95,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.38–39",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se adjudica un único contrato.",
+ "lots_rule_cite": "PCAP p.38",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 59266,
+   "label": "Solvencia económica",
+   "rule": "Cifra anual de negocios del mejor año de 2023, 2024 o 2025 de al menos 59.266 € sin IVA",
+   "question": "¿Cuál fue tu facturación en tu mejor año entre 2023 y 2025?",
+   "unit": "€",
+   "cite": "PCAP p.43",
+   "proof": "Declaración responsable en el DEUC; cuentas anuales depositadas si ganas (PCAP p.56)"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 41486,
+   "label": "Solvencia técnica",
+   "rule": "Suministros del mismo CPV 44613500 entre 2023 y 2025 por al menos 41.486 € sin IVA acumulados",
+   "question": "¿Cuánto has suministrado de depósitos o productos del mismo CPV (44613500) entre 2023 y 2025?",
+   "unit": "€",
+   "cite": "PCAP p.43–44",
+   "proof": "Relación de suministros con alcance, año, cliente e importe; certificados de buena ejecución (PCAP p.57)"
+  },
+  {
+   "id": "water_cert",
+   "kind": "yesno",
+   "label": "Aptitud sanitaria para agua potable",
+   "rule": "Depósitos para agua de consumo que cumplen el Reglamento (UE) 10/2011 y tienen certificado de no migración y de aptitud para contacto con agua potable",
+   "question": "¿Tus depósitos para agua de consumo tienen certificado de aptitud para agua potable y cumplen el Reglamento (UE) 10/2011?",
+   "cite": "PCAP p.44",
+   "proof": "Certificado de aptitud sanitaria y ficha técnica (fabricante, modelo, capacidad, materiales) (PCAP p.57)"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (precio)",
+   "pts": 80,
+   "formula": "linear_min",
+   "how": "La oferta más baja obtiene 80 puntos; el resto en proporción lineal entre el presupuesto base y la mejor oferta. No se admiten ofertas de cero euros.",
+   "cite": "PCAP p.46"
+  },
+  {
+   "id": "delivery",
+   "kind": "choice",
+   "name": "Mejora del plazo de entrega",
+   "pts": 20,
+   "question": "¿En cuántos días naturales te comprometes a entregar cada pedido?",
+   "options": [
+    {
+     "label": "60 días (el máximo, 0 puntos)",
+     "pts": 0
+    },
+    {
+     "label": "45 días (5 puntos)",
+     "pts": 5
+    },
+    {
+     "label": "30 días (10 puntos)",
+     "pts": 10
+    },
+    {
+     "label": "15 días (15 puntos)",
+     "pts": 15
+    },
+    {
+     "label": "0 días, entrega inmediata (20 puntos)",
+     "pts": 20
+    }
+   ],
+   "cite": "PCAP p.46",
+   "note": "La fórmula real es P = 20 − 20 × (n/60); cada día de entrega menos suma 1/3 de punto. Las opciones son ejemplos de la fórmula."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.47",
+  "note": "Con 3 o más ofertas: anormal si el precio corregido está más de un 20 % por debajo de la media (excluyendo las que superen la media en más de un 10 %). Con 2 ofertas: más de un 30 % por debajo de la otra (el motor no lo calcula todavía). Con una sola: más de un 25 % por debajo del presupuesto corregido. El precio corregido resta los puntos de no precio (precio × (1 − puntos × 0,01))."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 16,
+  "note": "Estimación nuestra del tiempo de preparar el DEUC, el Anexo II y los certificados; el pliego no lo indica."
+ },
+ "guarantee": {
+  "definitive_pct": null,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.45",
+  "note": "La garantía definitiva es exigible, pero el pliego no indica el porcentaje. La provisional no es exigible."
+ },
+ "risk_flags": [
+  {
+   "id": "no_volume",
+   "label": "Contrato abierto: no hay volumen mínimo garantizado",
+   "cite": "PCAP p.39",
+   "weight": 3
+  },
+  {
+   "id": "delivery_days",
+   "label": "Entrega en 60 días naturales por pedido, con 15 días de aviso para los permisos de la base militar",
+   "cite": "PCAP p.48 · PPT p.5–6",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades del 0,5 % por día de retraso; resolución si superan el 5 % o el 10 %",
+   "cite": "PCAP p.54 · PCAP p.31",
+   "weight": 2
+  },
+  {
+   "id": "payment_after_delivery",
+   "label": "Cobro solo tras la recepción conforme de cada pedido, sin pagos a cuenta",
+   "cite": "PCAP p.28 · PCAP p.55",
+   "weight": 1
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía de 12 meses con sustitución o reparación a cargo del adjudicatario",
+   "cite": "PCAP p.48",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite apoyarse en medios de otras entidades con compromiso escrito y prueba de su solvencia; no se puede usar la de otro sin disponer de sus medios durante todo el contrato.",
+  "ute": true,
+  "subcontracting": null,
+  "cite": "PCAP p.8 · PCAP p.12–13 · PCAP p.57"
+ },
+ "specific_checks": [
+  {
+   "text": "Los depósitos para agua de consumo deben tener certificado de aptitud sanitaria y la declaración del Reglamento (UE) 10/2011",
+   "cite": "PCAP p.44 · PCAP p.57"
+  },
+  {
+   "text": "Hay que ofertar todos los precios unitarios; no se admiten ofertas parciales ni por encima de los precios unitarios",
+   "cite": "PCAP p.40 · PCAP p.59"
+  },
+  {
+   "text": "El Anexo II debe ir en PDF firmado con los precios unitarios y los días de entrega, y con la hoja Excel de la plantilla; si falta, se entiende que renuncias",
+   "cite": "PCAP p.60–61"
+  },
+  {
+   "text": "No puedes poner precios ni datos de puntuación en el sobre C, porque la oferta se excluye",
+   "cite": "PCAP p.47"
+  },
+  {
+   "text": "Hay que avisar de la entrega con 15 días naturales y dar los datos del conductor y del vehículo para los permisos de acceso a la base",
+   "cite": "PCAP p.48 · PPT p.6"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -4,
+   "task": "Pregunta por la Plataforma las unidades (45 o 48) y los depósitos de aguas residuales que se piden",
+   "cite": "PCAP p.39 · PPT p.2",
+   "help": "Lo que dice cada documento en la ficha"
+  },
+  {
+   "when": -2,
+   "task": "Prepara el DEUC, la declaración de cifra de negocios (59.266 €) y la relación de suministros del mismo CPV (41.486 €)",
+   "cite": "PCAP p.42–44 · PCAP p.57",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Reúne el certificado de aptitud para agua potable, la ficha técnica y el Anexo II firmado con precios unitarios y días de entrega",
+   "cite": "PCAP p.57 · PCAP p.59–61",
+   "help": "Rebaja recomendada por unidad"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El pliego técnico suma 48 unidades y el anexo económico y la oferta suman 45; el presupuesto cuadra con 45",
+   "cite": "PPT p.2 · PCAP p.39 · PCAP p.59"
+  },
+  {
+   "text": "El PPT describe depósitos de aguas residuales de 5 m³ (dos veces) y de 5 y 10 m³ para aguas fecales, mientras el anexo económico pide 2 de 5 m³ y 2 de 10 m³",
+   "cite": "PPT p.3 · PPT p.5 · PCAP p.39"
+  },
+  {
+   "text": "El PCAP prevé un sobre C para juicio de valor y una memoria técnica, pero el Anexo I dice que no hay criterios de juicio de valor",
+   "cite": "PCAP p.14–15 · PCAP p.46–47"
+  },
+  {
+   "text": "El PCAP exige aportar la documentación del sobre A para admitir la oferta, mientras el Anexo I dice que la prueba solo la aporta el mejor clasificado",
+   "cite": "PCAP p.11–12 · PCAP p.43"
+  },
+  {
+   "text": "La garantía definitiva es exigible, pero no se indica su porcentaje",
+   "cite": "PCAP p.45"
+  },
+  {
+   "text": "No se indica el plazo para preguntas ni la fecha de publicación del anuncio",
+   "cite": "PCAP p.53"
+  }
+ ]
+}

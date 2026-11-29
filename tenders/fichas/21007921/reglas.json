@@ -1,0 +1,233 @@
+{
+ "schema": 1,
+ "id": "21007921",
+ "reviewed": "2026-11-29",
+ "title": "Renovación del soporte Oracle Premier Support de Ibermutua (2027)",
+ "buyer": "IBERMUTUA, Mutua Colaboradora con la Seguridad Social nº 274",
+ "buyer_key": "Dirección General de IBERMUTUA, Mutua Colaboradora con la Seguridad Social nº 274",
+ "province": "Madrid",
+ "cpv": "72267100",
+ "ref": "CG-2027/2815/0007",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=mZjNMEY%2Fe422gkLQ8TeYKA%3D%3D",
+ "deadline": "2026-12-11",
+ "deadline_time": "12:00",
+ "questions_until": "2026-12-05",
+ "questions_cite": "PCAP p.18",
+ "opening_days": null,
+ "opening_cite": "PCAP p.34 (el pliego no indica plazo de apertura)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Renovación del soporte Oracle Premier Support (3 líneas de licencias de Oracle Database EE)",
+   "budget": 175256.0,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Cada persona solo puede presentar una proposición.",
+ "lots_rule_cite": "PCAP p.25",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 262.884 € en el mejor año de los tres últimos ejercicios",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año de los tres últimos ejercicios cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.13",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil o certificado del Registrador (PCAP p.18)"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Servicios análogos ejecutados por al menos 122.679,20 € en el año de mayor ejecución de los tres últimos",
+   "question": "¿Cuánto facturaste en tu mejor año de servicios de soporte o mantenimiento de software en los últimos tres ejercicios?",
+   "unit": "€",
+   "cite": "PCAP p.13",
+   "proof": "Relación de contratos y certificados de buena ejecución (PCAP p.18)"
+  },
+  {
+   "id": "canal",
+   "kind": "yesno",
+   "label": "Canal oficial de Oracle",
+   "rule": "Acreditar con documentos de Oracle o de sus canales oficiales que puedes suministrar la renovación",
+   "question": "¿Puedes acreditar con documentos de Oracle que eres canal oficial autorizado para vender la renovación de soporte?",
+   "cite": "PPT p.2",
+   "proof": "Documento de Oracle o del canal oficial"
+  },
+  {
+   "id": "personal",
+   "kind": "yesno",
+   "label": "Personal responsable",
+   "rule": "Aportar nombres y cualificación profesional del personal que ejecutará el servicio",
+   "question": "¿Tienes identificado el personal que ejecutaría el servicio y su cualificación profesional?",
+   "cite": "PCAP p.13",
+   "proof": "Currículos y titulaciones"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Compromiso de aportar seguro de responsabilidad civil sin franquicia que repercuta en Ibermutua, si se requiere",
+   "question": "¿Tienes un seguro de responsabilidad civil sin franquicia que pueda cubrir daños a Ibermutua?",
+   "cite": "PCAP p.97",
+   "proof": "Póliza y recibo"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "La oferta más barata obtiene 100 puntos. El resto: 100 × (oferta más baja ÷ su oferta), con dos decimales.",
+   "cite": "PCAP p.15"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.15–16",
+  "note": "Con 2 ofertas el umbral es 20 puntos por debajo de la otra; con 1 oferta, 25 % bajo presupuesto. El 50 % de aceptación es un supuesto nuestro."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 20,
+  "note": "Estimación nuestra para preparar sobre 1 y sobre 2. El pliego no fija dedicación."
+ },
+ "guarantee": {
+  "definitive_pct": null,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.7",
+  "note": "Garantía definitiva marcada como «No», pero el pliego describe aval o seguro de caución. Confirmar."
+ },
+ "risk_flags": [
+  {
+   "id": "face",
+   "label": "Penalidades del 15 % al 75 % si la factura no va por FACE",
+   "cite": "PCAP p.10",
+   "weight": 2
+  },
+  {
+   "id": "ces",
+   "label": "Deducción del 5 % de la facturación si no se cumplen las condiciones especiales",
+   "cite": "PCAP p.10",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Pago a 30 días desde la factura, a mes vencido",
+   "cite": "PCAP p.6 · PCAP p.55",
+   "weight": 1
+  },
+  {
+   "id": "staff",
+   "label": "Mínimo 20 % de trabajadores fijos y nóminas al día",
+   "cite": "PCAP p.7",
+   "weight": 1
+  },
+  {
+   "id": "security",
+   "label": "Equipos gestionados y servidores en el EEE si se accede a sistemas",
+   "cite": "PCAP p.115–116",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a la solvencia de otra entidad con compromiso de disponibilidad durante toda la vigencia del contrato",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.121–123 · PCAP p.25 · PCAP p.10"
+ },
+ "specific_checks": [
+  {
+   "text": "Sin el canal oficial de Oracle no puedes suministrar la renovación, y el pliego exige acreditarlo",
+   "cite": "PPT p.2"
+  },
+  {
+   "text": "Solo puedes presentar una proposición: no puedes ir en dos ofertas ni en dos UTE",
+   "cite": "PCAP p.25"
+  },
+  {
+   "text": "Si tu oferta está en baja anormal, tendrás que justificar el precio en el plazo de audiencia",
+   "cite": "PCAP p.35"
+  },
+  {
+   "text": "Si no cumples las condiciones especiales, la deducción del 5 % se aplica sobre la facturación del mes",
+   "cite": "PCAP p.10"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -6,
+   "task": "Envía las preguntas por la Plataforma antes del 5 de diciembre (sobre prórroga, modificación y garantía definitiva)",
+   "cite": "PCAP p.18",
+   "help": "Lista de preguntas (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Prepara el sobre 1: DEUC y declaraciones responsables (Anexos II.9, II.10, II.14, II.15 y II.16)",
+   "cite": "PCAP p.29–30 · PCAP p.65",
+   "help": "Borrador de declaraciones (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Reúne los certificados de solvencia: cuentas anuales y relación de contratos de los tres últimos años",
+   "cite": "PCAP p.18",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -2,
+   "task": "Rellena el Anexo III.1 con el precio sin IVA (máximo 175.256 €) y prepara el sobre 2",
+   "cite": "PCAP p.119 · PCAP p.17",
+   "help": "Rebaja recomendada según la fórmula"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El expediente aparece como CG-2027/2815/0007 en el PCAP y como CG-2026/2815/0007 en el PPT",
+   "cite": "PCAP p.1 · PPT p.1"
+  },
+  {
+   "text": "El desglose asigna importe a 2027 y 2028 para un contrato de 12 meses en 2027",
+   "cite": "PCAP p.4–5"
+  },
+  {
+   "text": "La prórroga figura como «No» y a la vez como dos prórrogas de 12 meses",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "La modificación figura como «No» y a la vez admite un 20 % y un 10 %",
+   "cite": "PCAP p.11 · PCAP p.4"
+  },
+  {
+   "text": "La garantía definitiva figura como «No», pero el pliego describe aval y seguro de caución",
+   "cite": "PCAP p.7 · PCAP p.125"
+  },
+  {
+   "text": "El pliego habla de sobre 3 y juicio de valor en varios puntos, pero la cláusula 19.2.1 dice que no hay juicio de valor",
+   "cite": "PCAP p.17 · PCAP p.33–34"
+  },
+  {
+   "text": "La adscripción de medios figura como «No» en la cláusula 18.6 pero se exige en la 13.1.3",
+   "cite": "PCAP p.14 · PCAP p.29"
+  }
+ ]
+}

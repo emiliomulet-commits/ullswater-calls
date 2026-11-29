@@ -1,0 +1,298 @@
+{
+ "schema": 1,
+ "id": "21013006",
+ "reviewed": "2026-11-29",
+ "title": "Plataforma GMAO para el mantenimiento de equipamientos de Santa Coloma de Gramenet",
+ "buyer": "Ajuntament de Santa Coloma de Gramenet",
+ "buyer_key": "AJUNTAMENT DE SANTA COLOMA DE GRAMENET",
+ "province": "Barcelona",
+ "cpv": "72263000",
+ "ref": "2026-SUB-OSA-23",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/d2c38dcb-f757-43a3-87dc-fa3bc12fce91/300951769",
+ "deadline": "2026-12-03",
+ "deadline_time": "13:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.29",
+ "opening_days": null,
+ "opening_cite": "PCAP p.35",
+ "platform": "Sobre Digital de la Plataforma de Serveis de Contractació Pública de Catalunya",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Plataforma GMAO completa (contrato único)",
+   "budget": 40225.0,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: un único contrato, una oferta por empresa.",
+ "lots_rule_cite": "PCAP p.2 · PCAP p.29",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen de negocios del mejor de los 3 últimos años de al menos 40.225 € sin IVA",
+   "question": "¿Cuál fue tu volumen de negocios sin IVA en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.4",
+   "proof": "Cuentas anuales o declaración del volumen de negocios"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia técnica",
+   "rule": "Al menos 1 servicio similar en los últimos 3 años en municipios de más de 50.000 habitantes por al menos 40.225 €",
+   "question": "¿Cuánto has facturado, sin IVA, en un servicio similar de los últimos 3 años para un municipio de más de 50.000 habitantes?",
+   "unit": "€",
+   "cite": "PCAP p.4",
+   "proof": "Relación de servicios con objeto, importe y destinatario, firmada"
+  },
+  {
+   "id": "manufacturer",
+   "kind": "yesno",
+   "label": "Condición de fabricante",
+   "rule": "Ser el fabricante o tener la exclusiva de explotación del programa, con declaración del fabricante",
+   "question": "¿Eres el fabricante del software o tienes del fabricante la exclusiva de explotación y mantenimiento?",
+   "cite": "PPT p.2 · PCAP p.7",
+   "proof": "Declaración o certificado firmado por el fabricante"
+  },
+  {
+   "id": "iso_ens",
+   "kind": "yesno",
+   "label": "Certificaciones ISO 9001 y ENS",
+   "rule": "ISO 9001 y Esquema Nacional de Seguridad de nivel medio o alto",
+   "question": "¿Tienes certificado ISO 9001 y el Esquema Nacional de Seguridad (ENS) de nivel medio o alto?",
+   "cite": "PPT p.3",
+   "proof": "Certificados vigentes"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price_impl",
+   "kind": "price",
+   "name": "Precio de la implantación (subcriterio 1.1)",
+   "pts": 40,
+   "formula": "proportional",
+   "how": "Baja justificada sobre el presupuesto máximo de implantación de 37.300 €. Puntuación lineal hasta la mayor baja presentada. La fórmula del PDF es una imagen y debe confirmarse.",
+   "cite": "PCAP p.5"
+  },
+  {
+   "id": "price_lic",
+   "kind": "price",
+   "name": "Precio de las licencias de apps (subcriterio 1.2)",
+   "pts": 30,
+   "formula": "proportional",
+   "how": "Baja justificada sobre el presupuesto máximo de licencias de 2.925 €. Puntuación lineal hasta la mayor baja presentada.",
+   "cite": "PCAP p.5"
+  },
+  {
+   "id": "hours",
+   "kind": "choice",
+   "name": "Horas adicionales de soporte, consultoría o formación",
+   "pts": 15,
+   "question": "¿Cuántas horas al año de soporte, desarrollo o consultoría ofreces sin coste?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0,
+     "hours_year": 0
+    },
+    {
+     "label": "25 horas al año (máximo)",
+     "pts": 15,
+     "hours_year": 25
+    }
+   ],
+   "cite": "PCAP p.6"
+  },
+  {
+   "id": "licenses",
+   "kind": "choice",
+   "name": "Licencias extra sin coste",
+   "pts": 10,
+   "question": "¿Cuántas licencias extra sin coste ofreces para apps, sobre las 8 mínimas?",
+   "options": [
+    {
+     "label": "Ninguna extra (8 licencias)",
+     "pts": 0,
+     "extra": 0
+    },
+    {
+     "label": "De 1 a 3 extra (9 a 11 en total)",
+     "pts": 3,
+     "extra": 3
+    },
+    {
+     "label": "De 4 a 6 extra (12 a 14 en total)",
+     "pts": 6,
+     "extra": 6
+    },
+    {
+     "label": "Más de 6 extra (15 o más en total)",
+     "pts": 10,
+     "extra": 7
+    }
+   ],
+   "cite": "PCAP p.6"
+  },
+  {
+   "id": "storage",
+   "kind": "choice",
+   "name": "Ampliación de almacenamiento de datos",
+   "pts": 5,
+   "question": "¿Cuántos GB de ampliación de base de datos ofreces sobre el mínimo de 20 GB?",
+   "options": [
+    {
+     "label": "Sin ampliación",
+     "pts": 0,
+     "gb": 0
+    },
+    {
+     "label": "2 GB",
+     "pts": 1,
+     "gb": 2
+    },
+    {
+     "label": "4 GB",
+     "pts": 2,
+     "gb": 4
+    },
+    {
+     "label": "6 GB",
+     "pts": 5,
+     "gb": 6
+    }
+   ],
+   "cite": "PCAP p.6"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.6–7",
+  "note": "Reglas del pliego: con un licitador, oferta inferior al 25 % del presupuesto; con dos, oferta inferior en más del 15 % a la otra; con tres o más, oferta inferior al 10 % de la media aritmética. Se aplica sobre euros. El modelo solo recoge el caso de tres o más (10 %) y el de un licitador (25 %); el caso de dos se debe revisar a mano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de dedicación. El esfuerzo es sobre todo implantación en 8 semanas y la ejecución del soporte."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.10–11"
+ },
+ "risk_flags": [
+  {
+   "id": "exclusivity",
+   "label": "Solo puede ejecutar el contrato el fabricante o quien tenga su exclusiva; no se admite subcontratar soporte, mantenimiento, migración ni formación",
+   "cite": "PCAP p.2 · PCAP p.7",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 10 % del precio por incumplimiento y 0,60 € por cada 1.000 € de retraso al día",
+   "cite": "PCAP p.48–49",
+   "weight": 2
+  },
+  {
+   "id": "data",
+   "label": "Tratamiento de datos personales como encargado: brecha a notificar en 24 horas y subencargados de alojamiento autorizados por escrito",
+   "cite": "PCAP p.8–9 · PCAP p.44",
+   "weight": 2
+  },
+  {
+   "id": "scope",
+   "label": "Alcance del PPT (IoT, rastreo de vehículos, BIM) más amplio que el presupuesto de 40.225 €",
+   "cite": "PPT p.4–7",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite integrar solvencia con medios externos solo en materiales o personal, durante toda la ejecución, sin que la otra entidad esté incursa en prohibición de contratar",
+  "ute": true,
+  "subcontracting": false,
+  "cite": "PCAP p.32–33 · PCAP p.7 · PCAP p.20–21"
+ },
+ "specific_checks": [
+  {
+   "text": "Declaración o certificado firmado por el fabricante que acredite que eres fabricante o titular de la exclusiva de explotación del código",
+   "cite": "PPT p.2 · PCAP p.7"
+  },
+  {
+   "text": "Certificados ISO 9001 y ENS de nivel medio o alto vigentes",
+   "cite": "PPT p.3"
+  },
+  {
+   "text": "Indicar en la oferta el proveedor de alojamiento en la nube (subencargado), con autorización previa del Ayuntamiento para cualquier cambio",
+   "cite": "PCAP p.8 · PCAP p.44"
+  },
+  {
+   "text": "No subcontratar soporte, mantenimiento, migración de datos ni formación",
+   "cite": "PCAP p.7"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -3,
+   "task": "Consigue la declaración del fabricante o el certificado de exclusiva (condición de fabricante)",
+   "cite": "PPT p.2 · PCAP p.7",
+   "help": "Pide al fabricante una carta firmada antes de rellenar el anexo 1"
+  },
+  {
+   "when": -2,
+   "task": "Rellena el anexo 1 (declaración responsable y solvencia) y el anexo 1.1 si hay grupo empresarial",
+   "cite": "PCAP p.12–18",
+   "help": "Borrador del anexo 1 (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Rellena el anexo 2 con el precio de implantación y de licencias, y la justificación en Excel (anexo 1 de justificación)",
+   "cite": "PCAP p.23–24 · PCAP p.5–6",
+   "help": "Calculadora de baja por partida (próximamente)"
+  },
+  {
+   "when": 0,
+   "task": "Comprime el archivo en ZIP, fírmalo electrónicamente y súbelo a Sobre Digital antes de las 13:00",
+   "cite": "PCAP p.30–31",
+   "help": "Revisar el ZIP antes del cierre"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El cuadro resumen dice que no hay lotes, pero los anexos del PPT tienen títulos «LOT 2» de gamas de mantenimiento de edificios",
+   "cite": "PCAP p.2 · PPT p.30–33"
+  },
+  {
+   "text": "El plazo de preaviso de la prórroga es de 6 meses en el cuadro resumen y de 2 meses en la cláusula general",
+   "cite": "PCAP p.3 · PCAP p.28"
+  },
+  {
+   "text": "El anexo 8.2.8 del PPT incluye texto copiado de otra licitación (id 21013006)",
+   "cite": "PPT p.48"
+  },
+  {
+   "text": "No queda claro si los 420 € de órdenes de trabajo son por licencia o en total",
+   "cite": "PCAP p.3 · PCAP p.24"
+  },
+  {
+   "text": "Las fórmulas lineales de los criterios aparecen como imágenes no legibles en el texto del PDF",
+   "cite": "PCAP p.5–6"
+  }
+ ]
+}

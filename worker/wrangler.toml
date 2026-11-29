@@ -28,3 +28,8 @@ crons = ["17 3 * * *"]
 binding = "MAILER"
 service = "ullswater-fichas"
 entrypoint = "DiagMail"
+
+# The tenders preview (branches, before publishing): the chat reads the preview's fichas through this binding.
+[[services]]
+binding = "PREVIEW"
+service = "ullswater-tenders-preview"

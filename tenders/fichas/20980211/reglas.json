@@ -1,0 +1,269 @@
+{
+ "schema": 1,
+ "id": "20980211",
+ "reviewed": "2026-11-29",
+ "title": "Obras para renovar las redes del Puerto de Benalmádena",
+ "buyer": "Puerto Deportivo de Benalmádena, S.A.M.",
+ "buyer_key": "Consejo de Administración de Puerto Deportivo de Benalmádena S.A.M.",
+ "province": "Málaga",
+ "cpv": "45232000",
+ "ref": "16-2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=7TwkPQrwnCSsNfRW6APEDw%3D%3D",
+ "deadline": "2026-12-19",
+ "deadline_time": "15:00",
+ "questions_until": "2026-12-07",
+ "questions_cite": "PCAP p.53",
+ "opening_days": null,
+ "opening_cite": "PCAP p.53",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Toda la obra (no se divide en lotes)",
+   "budget": 8643364.09,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.50–51",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: un único adjudicatario.",
+ "lots_rule_cite": "PCAP p.50–51",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación de obras",
+   "rule": "Grupo G, subgrupo 4, y Grupo I, subgrupo 6. El Cuadro marca categoría 4, que no cuadra con el importe (ver known_issues)",
+   "question": "¿Tienes clasificación de obras en el Grupo G, subgrupo 4, y en el Grupo I, subgrupo 6?",
+   "cite": "PCAP p.50–51 · PCAP p.53–54",
+   "proof": "Certificado de clasificación, o inscripción en el ROLECE o en el registro andaluz (PCAP p.21)"
+  },
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 8643364.09,
+   "label": "Volumen de negocios (solo empresas de otros países de la UE)",
+   "rule": "Volumen anual de negocios de al menos 8.643.364,09 € en el mejor de los 3 últimos años. Las empresas españolas se rigen por la clasificación",
+   "question": "¿Cuál fue tu mayor volumen anual de negocios en los últimos 3 años? (solo si eres empresa de otro país de la UE)",
+   "unit": "€",
+   "cite": "PCAP p.54",
+   "proof": "Cuentas anuales depositadas en el registro oficial"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 6050354.86,
+   "label": "Obras similares (solo empresas de otros países de la UE)",
+   "rule": "Obras de igual naturaleza en los últimos 5 años, con un importe anual acumulado de al menos 6.050.354,86 € en el año de mayor ejecución. Las empresas españolas se rigen por la clasificación",
+   "question": "¿Cuál fue tu importe anual de obras similares en tu año de mayor ejecución de los últimos 5 años? (solo si eres empresa de otro país de la UE)",
+   "unit": "€",
+   "cite": "PCAP p.54",
+   "proof": "Certificados de buena ejecución"
+  },
+  {
+   "id": "jefe_obra",
+   "kind": "yesno",
+   "label": "Jefe de obra",
+   "rule": "Técnico con titulación de caminos, arquitectura, industrial u obras públicas (o arquitecto técnico o ingeniero técnico industrial), 3 años de jefatura de obras similares y al menos el 50 % de dedicación",
+   "question": "¿Tienes un jefe de obra con esa titulación, 3 años de jefatura de obras similares y disponibilidad para dedicarle al menos el 50 % del tiempo de la obra?",
+   "cite": "PCAP p.56 · PCAP p.65",
+   "proof": "Copia de la titulación, currículum con la experiencia y compromiso de dedicación firmado"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "jo",
+   "label": "Jefe de obra",
+   "short": "jefatura de obra"
+  }
+ ],
+ "roles_question": "¿Tu jefe de obra tiene 3 años de jefatura de obras similares y puede dedicar al menos el 50 % del tiempo de ejecución?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (IVA excluido)",
+   "pts": 90,
+   "formula": "linear_min",
+   "how": "90 × (oferta más baja ÷ tu oferta). 0 puntos si igualas el presupuesto de 8.643.364,09 €. Las ofertas por encima quedan excluidas",
+   "cite": "PCAP p.68"
+  },
+  {
+   "id": "plazo",
+   "kind": "choice",
+   "name": "Reducción del plazo de ejecución",
+   "pts": 10,
+   "question": "¿Cuántos días naturales quieres reducir del plazo de 12 meses? (máximo 30)",
+   "options": [
+    {
+     "label": "0 días",
+     "pts": 0,
+     "days": 0
+    },
+    {
+     "label": "5 días",
+     "pts": 1.67,
+     "days": 5
+    },
+    {
+     "label": "10 días",
+     "pts": 3.33,
+     "days": 10
+    },
+    {
+     "label": "15 días",
+     "pts": 5,
+     "days": 15
+    },
+    {
+     "label": "20 días",
+     "pts": 6.67,
+     "days": 20
+    },
+    {
+     "label": "25 días",
+     "pts": 8.33,
+     "days": 25
+    },
+    {
+     "label": "30 días",
+     "pts": 10,
+     "days": 30
+    }
+   ],
+   "note": "Fórmula lineal: 10 × R ÷ 30. Las opciones van de 5 en 5 días; los puntos son redondeos de la fórmula",
+   "cite": "PCAP p.68–69"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.69",
+  "note": "El pliego remite al art. 85 del Reglamento de la antigua Ley de Contratos (RD 1098/2001) sin fijar un porcentaje propio. No lo suponemos: confirmar el umbral con el órgano de contratación. Hay 5 días hábiles para justificar la oferta (PCAP p.16)"
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de dedicación: el coste de personal lo decides tú"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.54"
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidad por demora de 0,60 € por cada 1.000 € de precio al día (unos 5.186 € al día sin IVA)",
+   "cite": "PCAP p.34",
+   "weight": 3
+  },
+  {
+   "id": "ports",
+   "label": "Obra con el puerto en explotación: accesos obligatorios y cortes con 10 días hábiles de antelación",
+   "cite": "PCAP p.26",
+   "weight": 2
+  },
+  {
+   "id": "payments",
+   "label": "Retención de certificaciones y garantía si no pruebas el pago a subcontratistas",
+   "cite": "PCAP p.31 · PCAP p.37",
+   "weight": 2
+  },
+  {
+   "id": "salary",
+   "label": "Penalidad de hasta el 10 % del precio si bajan los salarios del convenio",
+   "cite": "PCAP p.36",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no lo indica con claridad: la solvencia es la clasificación, y el recurso a medios externos se describe para los casos en que la clasificación no es exigible (PCAP p.7–8)",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.7 · PCAP p.23 · PCAP p.54"
+ },
+ "specific_checks": [
+  {
+   "text": "La categoría de clasificación marcada (4) no cuadra con el presupuesto (categoría 6). Confirma con el Puerto antes de presentarte",
+   "cite": "PCAP p.51"
+  },
+  {
+   "text": "El jefe de obra es obligación esencial: cambiarlo sin autorización puede resolver el contrato y perder la garantía",
+   "cite": "PCAP p.20 · PCAP p.56"
+  },
+  {
+   "text": "Antes de empezar, tú y cada subcontratista debéis estar inscritos en el REA (Registro de Empresas Acreditadas)",
+   "cite": "PCAP p.30"
+  },
+  {
+   "text": "Para puntuar, el precio se valora sin IVA, aunque el Anexo V pide el importe con IVA incluido",
+   "cite": "PCAP p.66 · PCAP p.68"
+  },
+  {
+   "text": "No presentar bien la documentación se considera retirada de la oferta, con penalidad del 3 % del presupuesto sin IVA (259.300,92 €)",
+   "cite": "PCAP p.22"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Envía tus preguntas por la Plataforma (clasificación, categoría, IVA del Anexo V y PPTP), antes del 7 de diciembre",
+   "cite": "PCAP p.53",
+   "help": "Lista de preguntas sugeridas (próximamente)"
+  },
+  {
+   "when": -10,
+   "task": "Revisa tu clasificación y tus certificados de solvencia (Anexo IV y clasificación)",
+   "cite": "PCAP p.53–54 · PCAP p.64",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -7,
+   "task": "Prepara el sobre 1: DEUC (Anexo I) y declaración responsable con el compromiso de adscripción del jefe de obra (Anexo II)",
+   "cite": "PCAP p.15 · PCAP p.57–61",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Prepara el sobre 2: oferta sin IVA y días de reducción en el Anexo V",
+   "cite": "PCAP p.66",
+   "help": "Rebaja recomendada según tu margen"
+  },
+  {
+   "when": -1,
+   "task": "Sube los dos sobres a la Plataforma antes de las 15:00",
+   "cite": "PCAP p.14",
+   "help": "Guía de presentación de la Plataforma"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El valor estimado de la Plataforma (10.458.470,55 €) es el total con IVA; el pliego fija el valor estimado en 8.643.364,09 € sin IVA",
+   "cite": "PCAP p.51–52"
+  },
+  {
+   "text": "El Cuadro marca categoría 4 (840.000 a 2.400.000 €), pero el presupuesto de 8.643.364,09 € cae en la categoría 6 (más de 5.000.000 €)",
+   "cite": "PCAP p.51"
+  },
+  {
+   "text": "El Anexo V pide el importe total con IVA incluido, mientras que el Anexo VI puntúa con importes sin IVA",
+   "cite": "PCAP p.66 · PCAP p.68"
+  },
+  {
+   "text": "El pliego remite al PPTP (pliego de prescripciones técnicas) y al Proyecto, que no se han recibido: el detalle técnico de telecomunicaciones y telecontrol no consta",
+   "cite": "PCAP p.2"
+  },
+  {
+   "text": "El umbral de baja anormal remite al art. 85 del RD 1098/2001, sin porcentaje propio en el pliego",
+   "cite": "PCAP p.69"
+  }
+ ]
+}

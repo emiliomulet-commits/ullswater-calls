@@ -1,0 +1,234 @@
+{
+ "schema": 1,
+ "id": "20967809",
+ "reviewed": "2026-11-29",
+ "title": "Traducción automática con IA para la web municipal de Calp",
+ "buyer": "Ayuntamiento de Calp",
+ "buyer_key": "Alcaldía del Ajuntament de Calp",
+ "province": "Alicante",
+ "cpv": "72212740",
+ "ref": "SER 82/2026-ASS",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=PmllLUrTKEIZDGvgaZEVxQ%3D%3D",
+ "deadline": "2026-12-07",
+ "deadline_time": "10:00",
+ "questions_until": null,
+ "questions_cite": null,
+ "opening_days": null,
+ "opening_cite": "PCAP p.19",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Sistema completo de traducción automática (no se divide)",
+   "budget": 25785.12,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.2–3",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no se divide.",
+ "lots_rule_cite": "PCAP p.3 · PPT p.3",
+ "requirements": [
+  {
+   "id": "habil",
+   "kind": "yesno",
+   "label": "Habilitación profesional",
+   "rule": "Tener la habilitación empresarial o profesional exigible para prestar el servicio",
+   "question": "¿Tu empresa tiene la habilitación exigible para prestar servicios de software y traducción automática?",
+   "cite": "PCAP p.10–11",
+   "proof": "Documentación de la empresa (estatutos y alta)"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Cumplimiento del ENS",
+   "rule": "Servidores, API y motores de IA conformes al Esquema Nacional de Seguridad en todos sus nodos",
+   "question": "¿Los servicios que ofreces (API, servidores y motores de IA) cumplen el Esquema Nacional de Seguridad en todos sus nodos?",
+   "cite": "PPT p.4 · PPT p.6",
+   "proof": "Declaración y evidencias de tu infraestructura (certificación si la tienes)"
+  },
+  {
+   "id": "eu",
+   "kind": "yesno",
+   "label": "Servidores en la UE",
+   "rule": "Servidores desde los que se prestan los servicios ubicados en territorio de la Unión Europea",
+   "question": "¿Tus servidores y datacenters de IA estarían en la Unión Europea?",
+   "cite": "PCAP p.26 · PCAP p.36",
+   "proof": "Declaración de ubicación (Anexo II.2 A)"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 70,
+   "formula": "proportional",
+   "how": "70 puntos a la oferta más baja; el resto en proporción inversa (70 × menor oferta ÷ tu oferta). 0 puntos si ofreces el presupuesto máximo.",
+   "cite": "PCAP p.4"
+  },
+  {
+   "id": "hours",
+   "kind": "choice",
+   "name": "Mejora: horas extra de la bolsa anual",
+   "pts": 30,
+   "question": "¿Cuántas horas anuales de la bolsa ofreces por encima de las 20 mínimas (hasta 40)?",
+   "options": [
+    {
+     "label": "20 horas (el mínimo)",
+     "pts": 0,
+     "hours_year": 20
+    },
+    {
+     "label": "25 horas",
+     "pts": 7.5,
+     "hours_year": 25
+    },
+    {
+     "label": "30 horas",
+     "pts": 15,
+     "hours_year": 30
+    },
+    {
+     "label": "35 horas",
+     "pts": 22.5,
+     "hours_year": 35
+    },
+    {
+     "label": "40 horas (máximo)",
+     "pts": 30,
+     "hours_year": 40
+    }
+   ],
+   "cite": "PCAP p.4 · PCAP p.48"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 12,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.4–5",
+  "note": "Con 3 o más ofertas: 8–12 puntos por debajo de la media según la puntuación de la mejora (12 si C=0; 8 si C=1). Con 2 ofertas: 18–22 puntos por debajo de la otra oferta (regla no cubierta por este tipo; conviene revisarla a mano). Con 1 oferta: más de 25 puntos por debajo del presupuesto. Interpretamos la fórmula del pliego; conviene confirmarlo con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no estima horas de dedicación. El coste del servicio depende del consumo de IA, que va incluido en el precio."
+ },
+ "guarantee": {
+  "definitive_pct": null,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.2–21",
+  "note": "El pliego no fija la garantía definitiva ni la complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "ai_costs",
+   "label": "Costes de la IA (APIs, tokens y licencias) incluidos en el precio, sin facturar aparte",
+   "cite": "PPT p.3",
+   "weight": 3
+  },
+  {
+   "id": "volume",
+   "label": "Tope mensual de palabras; si se supera, el sistema puede dejar de traducir hasta el mes siguiente",
+   "cite": "PPT p.2–3",
+   "weight": 2
+  },
+  {
+   "id": "migration",
+   "label": "Migración a una versión superior de Drupal sin coste adicional hasta dejarla funcionando",
+   "cite": "PPT p.5",
+   "weight": 3
+  },
+  {
+   "id": "ownership",
+   "label": "Derechos cedidos al Ayuntamiento y API disponible para instalar en sus servidores",
+   "cite": "PCAP p.6 · PPT p.4",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades del 1 % al 10 % del precio; 3 % si no se formaliza a tiempo",
+   "cite": "PCAP p.21 · PCAP p.29",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no menciona la integración de solvencia (art. 75 LCSP).",
+  "ute": true,
+  "ute_note": "Admitidas, con compromiso de constitución formal antes de la formalización.",
+  "subcontracting": true,
+  "subcontracting_note": "Sí (cláusula 13.3). Penalidad del 5 % del subcontrato si se incumplen las condiciones.",
+  "cite": "PCAP p.7 · PCAP p.16–17 · PCAP p.23–24"
+ },
+ "specific_checks": [
+  {
+   "text": "Debes poder tener servidores y motores de IA dentro de la UE y conformes al ENS en todos los nodos",
+   "cite": "PCAP p.36 · PPT p.4"
+  },
+  {
+   "text": "El consumo de IA (APIs, tokens y licencias) va incluido en el precio: si tu coste sube, lo pagas tú",
+   "cite": "PPT p.3"
+  },
+  {
+   "text": "El precio es cerrado y no hay revisión de precios; la prórroga de 1 año tampoco tiene revisión",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "Antes de la primera factura hay que presentar la ficha de mantenimiento de terceros y facturar por FACe",
+   "cite": "PCAP p.30–31"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -6,
+   "task": "Prepara el archivo único: declaración responsable (Anexo III.1), relación de documentos y, si procede, compromiso de UTE y declaración de confidencialidad",
+   "cite": "PCAP p.16–17 · PCAP p.43–47",
+   "help": "Borrador de la declaración (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Rellena la proposición económica (Anexo III.3) con el precio sin IVA, el IVA aparte y las horas de la bolsa",
+   "cite": "PCAP p.48–49",
+   "help": "Simulador de precio y horas (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Prepara la declaración de ubicación de servidores y el cumplimiento del ENS (Anexo II.2 A)",
+   "cite": "PCAP p.36 · PPT p.4",
+   "help": "Lista de comprobación del ENS (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Presenta la oferta en la Plataforma (huella y oferta completa en 24 horas); no esperes al último día",
+   "cite": "PCAP p.15",
+   "help": "Guía de presentación (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP da el presupuesto sin IVA (25.785,12 €), pero el modelo de oferta fija el límite en 31.200 € con IVA incluido. No queda claro si las ofertas se comparan con o sin IVA",
+   "cite": "PCAP p.2 · PCAP p.48"
+  },
+  {
+   "text": "El pliego no fija cifras de solvencia económica ni técnica ni exige clasificación; confirmar en la Plataforma antes de presentarse",
+   "cite": "PCAP p.10–11"
+  },
+  {
+   "text": "Los rangos de baja anormal (18–22 y 8–12 puntos) dependen de una puntuación C que el pliego explica con notas poco claras",
+   "cite": "PCAP p.4–5"
+  },
+  {
+   "text": "No constan plazo para preguntas, fecha de apertura, garantía provisional ni definitiva",
+   "cite": "PCAP p.2–21"
+  }
+ ]
+}

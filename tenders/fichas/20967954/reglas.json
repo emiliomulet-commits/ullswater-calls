@@ -1,0 +1,164 @@
+{
+ "schema": 1,
+ "id": "20967954",
+ "reviewed": "2026-11-29",
+ "title": "Derechos de uso de servidores y bases de datos en nube para SNOMED",
+ "buyer": "Ministerio de Sanidad",
+ "buyer_key": "Dirección General de Salud Digital y Sistemas de Información del Sistema Nacional de Salud",
+ "province": "Madrid",
+ "cpv": "48820000",
+ "ref": "202605PSS009",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=3vX8K9dBbuLkY6rls5tG9A%3D%3D",
+ "deadline": "2026-12-04",
+ "deadline_time": "23:59",
+ "questions_until": "2026-11-27",
+ "questions_cite": "ANX3 6",
+ "opening_days": null,
+ "opening_cite": "El pliego no lo indica",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Derechos de uso de infraestructura en nube (un año)",
+   "budget": 19080.0,
+   "months": 12
+  }
+ ],
+ "lots_cite": "ANX3 2–3",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único; no se puede dividir.",
+ "lots_rule_cite": "ANX3 2",
+ "requirements": [
+  {
+   "id": "rolecsp",
+   "kind": "yesno",
+   "label": "Inscripción en el registro de licitadores",
+   "rule": "Estar inscrito en el ROLECSP, o tener la solicitud presentada antes del cierre",
+   "question": "¿Estás inscrito en el Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público, o has presentado la solicitud antes del cierre?",
+   "cite": "ANX3 5",
+   "proof": "Certificado de inscripción o acuse de la solicitud con declaración responsable"
+  },
+  {
+   "id": "decl",
+   "kind": "yesno",
+   "label": "Declaración responsable",
+   "rule": "Firmar el Anexo I con los requisitos para contratar",
+   "question": "¿Puedes firmar la declaración responsable del Anexo I (requisitos, grupo empresarial, subcontratación, igualdad y discapacidad)?",
+   "cite": "ANX 2–3",
+   "proof": "Anexo I firmado electrónicamente"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "linear_min",
+   "how": "Puntos = máximo × [1 − (precio de la oferta − precio más bajo) / precio más alto], sin IVA. Las ofertas anormalmente bajas no cuentan para el precio más bajo ni el más alto.",
+   "cite": "ANX3 6",
+   "note": "El cuadro fija un peso del 100 %; la fórmula indica 80 puntos máximos. Se usa 100 como escala: al ser el único criterio, el orden de las ofertas no cambia, solo la puntuación absoluta. Confirmar la escala con el órgano."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "ANX3 6–7",
+  "note": "El pliego remite al art. 85 del Reglamento de la Ley de Contratos sin porcentaje fijo; no se puede calcular el umbral."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 50,
+  "note": "50 horas de soporte del contrato (PPT 4–5). La migración no entra en ellas."
+ },
+ "guarantee": {
+  "definitive_pct": null,
+  "abnormal_extra_pct": null,
+  "cite": "ANX3 9",
+  "note": "Las garantías no aparecen en los documentos legibles. La garantía que consta es el plazo de dos meses."
+ },
+ "risk_flags": [
+  {
+   "id": "migration",
+   "label": "Migración sin caídas por encima de 2 días laborables; penalidad del 10 % si llega a dos días o más",
+   "cite": "PPT 3–4 · ANX3 8",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de 1 %, 5 % y 10 % del precio por caídas",
+   "cite": "ANX3 8",
+   "weight": 2
+  },
+  {
+   "id": "deadline",
+   "label": "Acceso a la plataforma en 15 días naturales desde la notificación",
+   "cite": "ANX3 2–3",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no lo indica en los documentos legibles.",
+  "ute": true,
+  "ute_note": "Se admite compromiso de UTE con responsabilidad solidaria (Anexo II)",
+  "subcontracting": true,
+  "cite": "ANX 4 · ANX3 7"
+ },
+ "specific_checks": [
+  {
+   "text": "Cotizar las licencias de SQL Server Web Edition y Oracle Standard Edition dentro del precio, porque el pliego las exige en el precio",
+   "cite": "PPT 3–4"
+  },
+  {
+   "text": "Declarar un PUE medio anual de 1,4 o menos y adjuntarlo con la factura, con datos del hiperescalar",
+   "cite": "ANX3 8"
+  },
+  {
+   "text": "Sin inscripción en el ROLECSP, o solicitud anterior al cierre, no cabe presentarse",
+   "cite": "ANX3 5"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -3,
+   "task": "Firma el Anexo I (declaración responsable) y prepara la oferta con el modelo del Anexo A (sobre único)",
+   "cite": "ANX 2–3 · ANX2 1",
+   "help": "Borrador del Anexo A (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Reúne la inscripción en el ROLECSP o el acuse de la solicitud, y la documentación técnica",
+   "cite": "ANX3 5–6",
+   "help": "Lista de documentos (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Presenta el sobre único por la Plataforma antes de las 23:59",
+   "cite": "ANX3 5",
+   "help": "Recordatorio de cierre"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El cuadro fija el peso del precio en 100 % y la fórmula indica 80 puntos máximos; se usa escala 100 y hay que confirmarla",
+   "cite": "ANX3 6"
+  },
+  {
+   "text": "El Anexo I se refiere al apartado 21 (adscripción de medios), que dice «No»",
+   "cite": "ANX 2 · ANX3 5"
+  },
+  {
+   "text": "El plazo de ejecución (15 días desde la notificación, o 11/05/2027) no deja claro cuál aplica",
+   "cite": "ANX3 2–3"
+  }
+ ]
+}

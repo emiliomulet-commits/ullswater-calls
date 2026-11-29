@@ -1,0 +1,272 @@
+{
+ "schema": 1,
+ "id": "20957188",
+ "reviewed": "2026-11-29",
+ "title": "Tarjetas SIM y datos móviles internacionales para RTVE",
+ "buyer": "RTVE (Corporación de Radio y Televisión Española)",
+ "buyer_key": "Compras de la Corporación de Radio y Televisión Española S.A.",
+ "province": "Madrid",
+ "cpv": "64212300",
+ "cpv_note": "El PCAP da 64212300; el anuncio figura con 72318000.",
+ "ref": "S-04549-2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Fj7hUGyIcSP5Rey58Yagpg%3D%3D",
+ "deadline": "2026-12-04",
+ "deadline_time": "14:00",
+ "deadline_cite": "Anuncio de la Plataforma (no recogido en los pliegos)",
+ "questions_until": null,
+ "questions_cite": "El pliego no indica plazo de preguntas",
+ "opening_days": null,
+ "opening_cite": "El pliego no indica fecha de apertura",
+ "platform": "Plataforma de Licitación Electrónica de RTVE",
+ "envelopes": 3,
+ "judgement_pts": 20,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio completo: tarjetas SIM, datos internacionales y plataforma de gestión",
+   "budget": 120000,
+   "months": 13
+  }
+ ],
+ "lots_cite": "PCAP p.1–2 · ANX p.2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Un único lote: no hay límite de lotes por empresa.",
+ "lots_rule_cite": "ANX p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 60.000 € en alguno de los 3 últimos ejercicios",
+   "question": "¿Cuál fue tu cifra de negocios anual en el mejor de los tres últimos ejercicios?",
+   "unit": "€",
+   "cite": "PCAP p.3",
+   "proof": "Cuentas anuales aprobadas o libros de contabilidad legalizados"
+  },
+  {
+   "id": "refs",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Referencias similares",
+   "rule": "Al menos 3 referencias similares de los últimos 3 años",
+   "question": "¿Cuántas referencias de servicios similares de los últimos 3 años puedes acreditar?",
+   "unit": "",
+   "cite": "PCAP p.3",
+   "proof": "Certificados de los clientes (si es público, del órgano competente)"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.5,
+   "label": "Importe de referencias similares",
+   "rule": "Importe acumulado de las referencias de los últimos 3 años de al menos 60.000 €",
+   "question": "¿Cuánto has facturado en servicios similares en los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.3",
+   "proof": "Certificados de buena ejecución con importe y fechas"
+  },
+  {
+   "id": "newco",
+   "kind": "yesno",
+   "label": "Empresa de nueva creación",
+   "rule": "Si no llegas a las referencias por ser nueva: personal técnico con al menos 3 años de experiencia y medios técnicos declarados",
+   "question": "Si eres empresa de nueva creación y no llegas a las referencias, ¿tienes personal técnico con 3 años de experiencia y declararás los medios técnicos? (si no eres nueva, responde no)",
+   "cite": "PCAP p.4",
+   "proof": "Currículos y declaración de medios"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 80,
+   "formula": "proportional",
+   "how": "Puntos = 80 × (oferta más baja ÷ tu oferta). Cuanto más bajo tu precio, más puntos. Precios unitarios máximos: 25 €/GB anual y 28 €/GB adicional.",
+   "note": "El PCAP no define «PM». Asumimos PM = 80, según la Memoria (ANX p.4).",
+   "cite": "PCAP p.5 · ANX p.4 · PCAP p.8"
+  },
+  {
+   "id": "platform",
+   "kind": "judgement",
+   "name": "Plataforma de gestión",
+   "pts": 8,
+   "how": "Calidad de las funciones: monitorización, agrupación, filtros, alertas, usuarios e informes.",
+   "cite": "PCAP p.5 · ANX p.3"
+  },
+  {
+   "id": "coverage",
+   "kind": "judgement",
+   "name": "Cobertura geográfica",
+   "pts": 6,
+   "how": "Matriz de países Tipo 1 y Tipo 2, varios operadores por país y roaming directo.",
+   "cite": "PCAP p.5 · ANX p.3"
+  },
+  {
+   "id": "support",
+   "kind": "judgement",
+   "name": "Servicio de atención",
+   "pts": 6,
+   "how": "Organización y procedimiento para incidencias ordinarias y urgentes.",
+   "cite": "PCAP p.5 · ANX p.3"
+  }
+ ],
+ "judgement_threshold": {
+  "pct": 35,
+  "pts": 7,
+  "cite": "PCAP p.4 · ANX p.4"
+ },
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 25,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.4",
+  "note": "El pliego habla de puntuación total (no de precio): más de 25 puntos por encima de la media del resto. Si solo hay una oferta, el pliego no lo indica."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 40,
+  "note": "Estimación nuestra, no sale del pliego: preparar la oferta técnica y la económica. El servicio no exige presencia."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 3,
+  "provisional": false,
+  "cite": "PCAP p.2",
+  "note": "Definitiva: 5 % del importe base sin IVA (6.000 €). Complementaria: 3 % del precio final si la oferta es anormal."
+ },
+ "risk_flags": [
+  {
+   "id": "no_volume",
+   "label": "Sin volumen garantizado: solo se cobra lo pedido y consumido",
+   "cite": "PCAP p.1 · PPT p.5",
+   "weight": 3
+  },
+  {
+   "id": "payment",
+   "label": "Pago a 60 días según el PCAP y a 30 según el pliego general: contradicción",
+   "cite": "PCAP p.5 · PCAP p.22",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora (1 % semanal) e incidencias, con tope del 50 % del contrato",
+   "cite": "PCAP p.6–7",
+   "weight": 2
+  },
+  {
+   "id": "tipo2_traffic",
+   "label": "Tráfico indebido de tarjetas Tipo 2 en países excluidos: lo asume el adjudicatario",
+   "cite": "PPT p.3",
+   "weight": 2
+  },
+  {
+   "id": "sla",
+   "label": "Respuesta a incidencias graves en 30 minutos y atención 24/7",
+   "cite": "PPT p.11–12",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no indica nada sobre integración de solvencia de terceros.",
+  "ute": true,
+  "subcontracting": true,
+  "subcontracting_note": "Indicar en la oferta la parte subcontratada; no hay límite fijado.",
+  "cite": "PCAP p.9 · PCAP p.6 · PCAP p.23"
+ },
+ "specific_checks": [
+  {
+   "text": "Si eres empresa de nueva creación, debes demostrar personal técnico con 3 años de experiencia, no basta con «experiencia»",
+   "cite": "PCAP p.4 · ANX p.3"
+  },
+  {
+   "text": "Cada referencia debe ser de similar o igual naturaleza; la Memoria exige al menos la mitad de las líneas solicitadas",
+   "cite": "PCAP p.3 · ANX p.3"
+  },
+  {
+   "text": "Los precios unitarios no pueden superar 25 €/GB (anual) ni 28 €/GB (adicional)",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "Si subcontratas servidores o servicios asociados, debes identificar al subcontratista en la oferta",
+   "cite": "PCAP p.23"
+  },
+  {
+   "text": "En el sobre técnico (B) no incluyas datos de los criterios automáticos",
+   "cite": "PCAP p.3"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Revisa y firma el DEUC y la declaración responsable del Anexo II (sobre A)",
+   "cite": "PCAP p.9 · PCAP p.15",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -6,
+   "task": "Redacta la propuesta técnica: plataforma, matriz de países y operadores, y atención (sobre B)",
+   "cite": "PCAP p.4–5 · PPT p.4",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -3,
+   "task": "Prepara el Anexo I con precios unitarios por debajo de 25 €/GB y 28 €/GB (sobre C)",
+   "cite": "PCAP p.8",
+   "help": "Rebaja recomendada por precio"
+  },
+  {
+   "when": -2,
+   "task": "Confirma con RTVE, por la Plataforma, el CPV, el Anexo III y el plazo de pago",
+   "cite": "PCAP p.1 · PCAP p.11 · PCAP p.5",
+   "help": "Preguntas tipo (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "CPV: el PCAP da 64212300-4 y el anuncio 72318000",
+   "cite": "PCAP p.1"
+  },
+  {
+   "text": "Sobre C: el PCAP incluye el Anexo III, pero ese anexo figura como «No aplica»",
+   "cite": "PCAP p.3 · PCAP p.11"
+  },
+  {
+   "text": "Plazo de pago: 60 días (PCAP) frente a 30 días (pliego general)",
+   "cite": "PCAP p.5 · PCAP p.22"
+  },
+  {
+   "text": "Título del sobre B con «Hasta 80 puntos», cuando el apartado de juicio de valor vale 20",
+   "cite": "PCAP p.5 · PCAP p.4"
+  },
+  {
+   "text": "Nueva creación: el PCAP exige 3 años de experiencia y la Memoria no fija plazo",
+   "cite": "PCAP p.4 · ANX p.3"
+  },
+  {
+   "text": "La Memoria define referencia válida como servicio de al menos la mitad de las líneas; el PCAP no lo recoge",
+   "cite": "ANX p.3 · PCAP p.3"
+  },
+  {
+   "text": "Paquetes adicionales: facturación «según se soliciten» (PCAP) frente a activación automática sin solicitud (PPT)",
+   "cite": "PCAP p.5 · PPT p.6"
+  },
+  {
+   "text": "La fórmula de precio usa «PM» sin definirlo",
+   "cite": "PCAP p.5 · ANX p.4"
+  },
+  {
+   "text": "La fecha de cierre (4 dic 14:00) figura en el anuncio, no en los pliegos; no hay fecha de preguntas",
+   "cite": "PCAP p.2"
+  }
+ ]
+}

@@ -1,0 +1,285 @@
+{
+ "schema": 1,
+ "id": "20891410",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento de alarmas, CCTV y puertas antiincendio en Barakaldo",
+ "buyer": "Ayuntamiento de Barakaldo",
+ "buyer_key": "Ayuntamiento de Barakaldo-Alcalde",
+ "province": "Bizkaia",
+ "cpv": "50413200 (Lote 1) · 50711000 (Lote 2)",
+ "ref": "2026/009486",
+ "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso760710/es_doc/index.html",
+ "deadline": "2026-12-09",
+ "deadline_time": "13:30",
+ "questions_until": "2026-11-27",
+ "questions_cite": "PCAP p.25",
+ "opening_days": null,
+ "opening_cite": "PCAP p.29–30 (sin plazo fijo)",
+ "platform": "Plataforma Kontratazio Publikoa Euskadin (Contratación Pública en Euskadi)",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Detección y alarma contra intrusión e incendio, y puertas resistentes al fuego (77 locales)",
+   "budget": 91247.6,
+   "buildings": 77,
+   "months": 24
+  },
+  {
+   "n": 2,
+   "label": "Sistemas de CCTV (4 locales)",
+   "budget": 10322.88,
+   "buildings": 4,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.3 · PPT p.21–29",
+ "max_lots_award": null,
+ "max_lots_per_team": null,
+ "lots_rule": "Se puede ofertar a uno, a varios o a todos los lotes. No hay límite de lotes por empresa. Si se propone adjudicar los dos a la misma empresa, debe acreditar la solvencia de cada lote.",
+ "lots_rule_cite": "PCAP p.3 · PCAP p.5",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.75,
+   "label": "Solvencia económica",
+   "rule": "Volumen de negocios (sin IVA) en el mejor de los 3 últimos ejercicios de al menos 68.435,70 € (Lote 1) o 7.742,16 € (Lote 2)",
+   "question": "¿Cuál fue tu facturación sin IVA en tu mejor año de los tres últimos ejercicios cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.35,
+   "label": "Solvencia técnica",
+   "rule": "Servicios de igual o similar naturaleza en el año de mayor ejecución de los 3 últimos de al menos 31.936,66 € (Lote 1) o 3.613,01 € (Lote 2)",
+   "question": "¿Cuánto facturaste en tu mejor año de los tres últimos en mantenimiento de instalaciones de seguridad o contra incendios?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Relación de servicios con importe, fechas y destinatario, y certificados"
+  },
+  {
+   "id": "pci",
+   "kind": "yesno",
+   "label": "Empresa mantenedora de PCI (solo Lote 1)",
+   "rule": "Declaración responsable (art. 16 RD 513/2017) ante la Comunidad Autónoma o inscripción en el Registro Integrado Industrial, antes de firmar y durante todo el contrato",
+   "question": "¿Tu empresa tiene la declaración responsable de empresa mantenedora de protecciones contra incendio o está inscrita en el Registro Integrado Industrial?",
+   "cite": "PCAP p.5 · PCAP p.33 · PPT p.16",
+   "proof": "Declaración responsable o certificado de inscripción"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Mínimo 800.000 €, con el Ayuntamiento como asegurado adicional",
+   "question": "¿Tienes un seguro de responsabilidad civil de al menos 800.000 € que incluya al Ayuntamiento como asegurado adicional?",
+   "cite": "PCAP p.10 · PPT p.16",
+   "proof": "Póliza y recibo de la anualidad"
+  }
+ ],
+ "classification": {
+  "admitted": true,
+  "lot1": "Grupo P, subgrupo 5, categoría 1",
+  "lot2": "Grupo P, subgrupo 1, categoría 1",
+  "cite": "PCAP p.6",
+  "note": "Se admite como alternativa a la solvencia económica y técnica."
+ },
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "l1_maint",
+   "lot": 1,
+   "kind": "price",
+   "name": "Lote 1 · Baja en mantenimiento normativo y preventivo",
+   "pts": 50,
+   "formula": "proportional",
+   "how": "Puntos = tu baja ÷ CB × 50. CB es la mayor entre el umbral de baja desproporcionada y la mayor baja ofrecida para este concepto",
+   "cite": "PCAP p.7"
+  },
+  {
+   "id": "l1_mo",
+   "lot": 1,
+   "kind": "price",
+   "name": "Lote 1 · Baja en mano de obra (correctivo)",
+   "pts": 20,
+   "formula": "proportional",
+   "how": "Misma fórmula sobre los precios de mano de obra del Anexo III",
+   "cite": "PCAP p.7"
+  },
+  {
+   "id": "l1_obra",
+   "lot": 1,
+   "kind": "price",
+   "name": "Lote 1 · Baja en obra civil (correctivo)",
+   "pts": 10,
+   "formula": "proportional",
+   "how": "Misma fórmula sobre los precios de obra civil del Anexo III",
+   "cite": "PCAP p.7"
+  },
+  {
+   "id": "l1_mat",
+   "lot": 1,
+   "kind": "price",
+   "name": "Lote 1 · Baja en materiales (correctivo)",
+   "pts": 20,
+   "formula": "proportional",
+   "how": "Misma fórmula sobre los precios de materiales del Anexo III",
+   "cite": "PCAP p.7"
+  }
+ ],
+ "criteria_note": "Esta hoja puntúa el Lote 1 (50 + 20 + 10 + 20 = 100 puntos). El Lote 2 tiene su propio reparto de 100 puntos (25 + 30 + 15 + 30, PCAP p.8) que no cabe en esta hoja de un solo lote; se detalla en la ficha y debe tratarse como diagnóstico aparte.",
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.7–9 · PCAP p.30",
+  "note": "El pliego remite al artículo 85 del Reglamento General de la Ley de Contratos sin escribir la cifra. Usamos 10 unidades porcentuales como referencia. Se evalúa cada concepto por separado: basta con incumplir uno para ser temeraria. Confirmar con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de dedicación ni número de técnicos"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.9 · PCAP p.23–24",
+  "note": "El pliego no fija garantía complementaria aunque la cláusula 16 la menciona"
+ },
+ "risk_flags": [
+  {
+   "id": "wages",
+   "label": "Convenio de referencia desactualizado: el estudio usa tablas 2022–2025 y prevé subidas durante la licitación",
+   "cite": "PCAP p.19–20",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por infracciones leves, graves y muy graves (hasta el 10 % de la 24.ª parte del precio)",
+   "cite": "PCAP p.43–46",
+   "weight": 2
+  },
+  {
+   "id": "delay",
+   "label": "Demora documental: 0,60 € por día por cada 1.000 € del precio",
+   "cite": "PCAP p.46 · PCAP p.48",
+   "weight": 1
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía de 3 años, total, con materiales y mano de obra",
+   "cite": "PPT p.16 · PCAP p.12",
+   "weight": 2
+  },
+  {
+   "id": "data",
+   "label": "Lote 2: videovigilancia (encargo de tratamiento, borrado de grabaciones en 1 mes)",
+   "cite": "PPT p.6–8",
+   "weight": 2
+  },
+  {
+   "id": "essential",
+   "label": "Obligaciones esenciales: su incumplimiento permite resolver el contrato",
+   "cite": "PCAP p.39 · PCAP p.44",
+   "weight": 2
+  },
+  {
+   "id": "credit",
+   "label": "Adjudicación con condición suspensiva de consolidación del crédito",
+   "cite": "PCAP p.4",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a la solvencia de otras entidades con compromiso (Anexo IV) durante toda la ejecución",
+  "ute": true,
+  "ute_note": "Se admite; si gana, la UTE debe constituirse formalmente",
+  "subcontracting": "Permitida; la oferta no tiene que indicar la parte subcontratada. Hay que comunicarla por escrito. Penalidad de hasta el 50 % del subcontrato si se irregulariza",
+  "cite": "PCAP p.12 · PCAP p.22 · PCAP p.27 · PCAP p.49–50"
+ },
+ "specific_checks": [
+  {
+   "text": "Lote 1: sin la habilitación de empresa mantenedora de PCI no se puede firmar el contrato",
+   "cite": "PCAP p.5 · PCAP p.33"
+  },
+  {
+   "text": "Lote 2: antes de empezar hay que firmar el encargo de tratamiento de datos de las videograbaciones",
+   "cite": "PPT p.8"
+  },
+  {
+   "text": "No puedes empezar la actividad sin la autorización de inicio del Ayuntamiento y sin el documento de registro y declaración jurada del Anexo IV del PPT",
+   "cite": "PCAP p.36 · PPT p.14–15"
+  },
+  {
+   "text": "Si no aportas la documentación o no firmas en plazo, se exige el 3 % del presupuesto base sin IVA",
+   "cite": "PCAP p.20 · PCAP p.35"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Da de alta la empresa en el Registro de Licitadores de Euskadi o en el sistema de habilitación temporal, y prepara un certificado digital admitido (Izenpe, FNMT, DNI-e o Camerfirma)",
+   "cite": "PCAP p.65",
+   "help": "Guía de alta (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Revisa y firma el DEUC y las declaraciones del sobre 1; si hay UTE, el compromiso del Anexo III",
+   "cite": "PCAP p.25–27 · PCAP p.54–59",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Reúne las cuentas anuales y los certificados de servicios para acreditar la solvencia (68.435,70 € / 7.742,16 € de volumen y 31.936,66 € / 3.613,01 € de servicios)",
+   "cite": "PCAP p.5–6",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -4,
+   "task": "Rellena el Anexo II.a (Lote 1) y/o II.b (Lote 2) con las bajas de cada concepto (sobre 2)",
+   "cite": "PCAP p.9 · PCAP p.60–61",
+   "help": "Calculadora de baja (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Revisa la declaración de mantenedora PCI (Lote 1) y la póliza de responsabilidad civil de 800.000 €",
+   "cite": "PCAP p.5 · PCAP p.10",
+   "help": "Checklist de documentos (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Criterio único o múltiple: la carátula dice «un único criterio de adjudicación»; la cláusula 22 y el Anexo II dicen «pluralidad de criterios»",
+   "cite": "PCAP p.6 · PCAP p.22 · PCAP p.34 · PCAP p.60"
+  },
+  {
+   "text": "Forma de adjudicar cada lote: la cláusula 20 dice «importe total más bajo»; la carátula puntúa bajas por concepto",
+   "cite": "PCAP p.7–8 · PCAP p.28"
+  },
+  {
+   "text": "Cambios de instalaciones: el PPT dice que no afectan al importe; el PCAP y el PPT 17 prevén ajustarlo. El 20 % es «orientativo» en el PPT y «máximo» en el PCAP",
+   "cite": "PPT p.3 · PPT p.19 · PCAP p.11"
+  },
+  {
+   "text": "La garantía complementaria se menciona en la cláusula 16 pero no está fijada en la carátula",
+   "cite": "PCAP p.9 · PCAP p.23–24"
+  },
+  {
+   "text": "La cláusula 27 tiene título de subrogación sin contenido",
+   "cite": "PCAP p.37–38"
+  },
+  {
+   "text": "Códigos CPV: la metadata del anuncio recoge solo 50413200; el pliego asigna 50711000-2 al Lote 2",
+   "cite": "PCAP p.2"
+  }
+ ]
+}

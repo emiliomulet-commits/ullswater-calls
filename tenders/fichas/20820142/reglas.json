@@ -1,0 +1,284 @@
+{
+ "schema": 1,
+ "id": "20820142",
+ "reviewed": "2026-11-29",
+ "title": "Solución de IA para la lectura de mamografías del cribado en Cataluña",
+ "buyer": "Institut de Diagnòstic per la Imatge (IDI)",
+ "buyer_key": "Institut de Diagnòstic per la Imatge (IDI)",
+ "province": "Barcelona",
+ "cpv": "48000000",
+ "ref": "2026-08-POH-SB",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/23939aa7-30d1-483e-9f52-79b570cbcaf3/300950707",
+ "deadline": "2026-12-03",
+ "deadline_time": "10:00",
+ "questions_until": "2026-11-21",
+ "questions_cite": "PCAP p.16",
+ "opening_days": null,
+ "opening_cite": "PCAP p.22-24",
+ "platform": "Plataforma de Serveis de Contractació Pública de Catalunya",
+ "envelopes": 3,
+ "judgement_pts": 60,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Solución IA completa, sin lotes",
+   "budget": 1239669.42,
+   "months": 20
+  }
+ ],
+ "lots_cite": "PCAP p.12",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No se divide en lotes; un único licitador presenta una única proposición por todo el objeto.",
+ "lots_rule_cite": "PCAP p.12",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 1115702,
+   "label": "Solvencia económica",
+   "rule": "Volumen de negocio anual, en el mejor de los últimos 3 ejercicios, de al menos 1,5 veces el valor anual medio del contrato sin IVA",
+   "question": "¿Cuál fue tu volumen de negocio en tu mejor año de los tres últimos ejercicios?",
+   "unit": "€",
+   "cite": "PCAP p.11",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil",
+   "note": "Cifra orientativa con 20 meses (743.802 € de valor anual). El pliego no indica cómo calcular el valor anual: confirmar con el órgano."
+  },
+  {
+   "id": "technical",
+   "kind": "number_min",
+   "min": 520661,
+   "label": "Solvencia técnica",
+   "rule": "Suministros o servicios similares en los últimos 3 años, con un importe anual acumulado de al menos el 70 % de la anualidad media",
+   "question": "¿Cuánto facturaste en suministros o servicios similares (informática o IA) en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.11",
+   "proof": "Certificados de organismos públicos o declaración con documentos del cliente privado",
+   "note": "Cifra orientativa con el mismo cálculo que la solvencia económica."
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Seis perfiles: cap de projecte, responsable técnico de integración, especialista en la IA, responsable de formación, responsable de calidad y evidencia, responsable de monitorización",
+   "question": "¿Tienes un equipo con los seis perfiles mínimos del pliego, cada uno con dedicación asignada?",
+   "cite": "PCAP p.11-12 · PPT p.117-118",
+   "proof": "Currículums, altas en Seguridad Social o RETA y titulaciones"
+  },
+  {
+   "id": "pm_experience",
+   "kind": "yesno",
+   "label": "Experiencia del jefe de proyecto",
+   "rule": "Mínimo 5 años dirigiendo proyectos de sistemas de información sanitarios o salud digital",
+   "question": "¿Tu jefe de proyecto tiene al menos 5 años dirigiendo proyectos de sistemas de información sanitarios o salud digital?",
+   "cite": "PCAP p.11-12",
+   "proof": "Certificados de proyectos y currículum"
+  },
+  {
+   "id": "ce_mark",
+   "kind": "yesno",
+   "label": "Marcado CE del producto",
+   "rule": "Producto sanitario con marcado CE clase IIa o superior para análisis de mamografía 2D en cribado (45-74 años)",
+   "question": "¿Tu producto tiene marcado CE de clase IIa o superior para análisis de mamografía 2D en cribado, con declaración UE de conformidad?",
+   "cite": "PPT p.49",
+   "proof": "Certificado CE del organismo notificado y declaración UE de conformidad"
+  },
+  {
+   "id": "aemps",
+   "kind": "yesno",
+   "label": "Registro sanitario",
+   "rule": "Registro en la AEMPS o acreditación equivalente de comercialización, antes de formalizar",
+   "question": "¿Tu producto está registrado en la AEMPS o tiene acreditación equivalente de comercialización?",
+   "cite": "PCAP p.34",
+   "proof": "Resguardo de registro"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "ENS",
+   "rule": "Sistemas propios que traten datos del Programa adecuados al ENS en categoría media",
+   "question": "¿Tus sistemas propios que tratan datos están adecuados al Esquema Nacional de Seguridad en categoría media, con certificado?",
+   "cite": "PPT p.36-37",
+   "proof": "Certificado de conformidad ENS o plan de adecuación datado"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (sobre C)",
+   "pts": 40,
+   "formula": "proportional",
+   "how": "Puntúa el precio sin IVA. La fórmula está en el apartado H.2 del cuadro de características, que no se incluye en los documentos.",
+   "cite": "PCAP p.23 · PPT p.33",
+   "note": "Fórmula pendiente de confirmar: no está en los documentos. El motor usa una proporcional orientativa."
+  },
+  {
+   "id": "tech",
+   "kind": "judgement",
+   "name": "Plan tecnológico y de la solución IA",
+   "pts": 34,
+   "how": "Mínimo 17 puntos. Ocho requerimientos RV-TEC-01 a RV-TEC-08; pesos internos no publicados.",
+   "cite": "PCAP p.23 · PPT p.74-80"
+  },
+  {
+   "id": "ops",
+   "kind": "judgement",
+   "name": "Plan operativo y de despliegue",
+   "pts": 13,
+   "how": "Mínimo 6,5 puntos. Requerimientos RV-OPE-01 a RV-OPE-04.",
+   "cite": "PCAP p.23 · PPT p.80-83"
+  },
+  {
+   "id": "quality",
+   "kind": "judgement",
+   "name": "Plan de calidad",
+   "pts": 13,
+   "how": "Mínimo 6,5 puntos. Requerimientos RV-QUA-01 a RV-QUA-04.",
+   "cite": "PCAP p.23 · PPT p.84-87"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.26-27",
+  "note": "Tres licitadores: más de 10 puntos bajo la media y siempre más de 25 es anormal. Cuatro o más: más de 10 puntos bajo la media. Dos: más de 20 puntos bajo la otra oferta. Un licitador: más de 25 puntos bajo presupuesto. La base de comparación del presupuesto (IVA incluido o no) no está clara: confirmar."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de dedicación. El equipo mínimo y su dedicación se declaran en la memoria (PPT p.118)."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.31",
+  "note": "Los pliegos no mencionan garantía complementaria por baja anormal."
+ },
+ "risk_flags": [
+  {
+   "id": "milestones",
+   "label": "Cobro por fases ligado a la conformidad de cada fase (5, 10, 15, 20, 40 y 10 %)",
+   "cite": "PCAP p.41 · PPT p.88-94",
+   "weight": 3
+  },
+  {
+   "id": "funding",
+   "label": "Formalización y pagos condicionados a crédito y a fondos del CatSalut",
+   "cite": "PCAP p.4",
+   "weight": 2
+  },
+  {
+   "id": "performance_test",
+   "label": "Prueba de rendimiento con datos del Programa: si no se supera, se pierde la adjudicación",
+   "cite": "PPT p.31-33 · PPT p.173-174",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades (Anexo 15 no incluido) y obligaciones esenciales con resolución",
+   "cite": "PCAP p.38-40",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a capacidades de otras entidades. La experiencia y los títulos solo sirven si esa entidad presta el servicio concreto.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.10 · PCAP p.12 · PCAP p.50"
+ },
+ "specific_checks": [
+  {
+   "text": "Marcado CE de clase IIa o superior y registro AEMPS para esta finalidad (triaje y suporte a la lectura); sin ello no hay oferta válida",
+   "cite": "PPT p.49 · PCAP p.34"
+  },
+  {
+   "text": "La versión ofertada debe ser la misma que se entrega para la prueba de rendimiento (huella digital registrada); cambiarla después exige un cambio de versión",
+   "cite": "PPT p.31 · PPT p.163"
+  },
+  {
+   "text": "Superar la prueba de rendimiento es condición de adjudicación; si no se supera, pasa la oferta siguiente",
+   "cite": "PPT p.173-174 · PPT p.31"
+  },
+  {
+   "text": "El sobre C no puede tener líneas en cero ni superar el presupuesto sin IVA: si ocurre, se excluye",
+   "cite": "PCAP p.21"
+  },
+  {
+   "text": "El equipo declarado es obligatorio; cambiarlo sin autorización puede resolver el contrato",
+   "cite": "PCAP p.37 · PPT p.118"
+  },
+  {
+   "text": "Documentación de usuario, formación y comunicaciones en catalán",
+   "cite": "PCAP p.43-44"
+  },
+  {
+   "text": "El contrato no es cesible",
+   "cite": "PCAP p.50"
+  },
+  {
+   "text": "Si la AEAT pide la titularidad real, hay 5 días hábiles para aportarla o se excluye",
+   "cite": "PCAP p.17"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -4,
+   "task": "Revisa el DEUC, la declaración responsable y la declaración técnica de la solución (Sobre A), con el certificado CE y la huella de la imagen",
+   "cite": "PCAP p.17-19 · PPT p.134-148",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Redacta la memoria técnica (máx. 80 páginas, con los tres planes)",
+   "cite": "PCAP p.20 · PPT p.258-262",
+   "help": "Índice obligatorio del Anexo X"
+  },
+  {
+   "when": -2,
+   "task": "Prepara la oferta económica del sobre C: precio de licencia y servicios por fases 1 a 5, sin IVA",
+   "cite": "PCAP p.20-21",
+   "help": "Modelo del Anexo 2 (no incluido en los documentos)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El Anexo 15 (penalidades) no está en los documentos: no se conocen las cuantías de penalidades",
+   "cite": "PCAP p.38-39"
+  },
+  {
+   "text": "El cuadro de características (apartados A a Y) no está incluido: faltan la fórmula del precio, los subcriterios y pesos del juicio de valor y las dedicaciones mínimas",
+   "cite": "PCAP p.23 · PPT p.31"
+  },
+  {
+   "text": "El PCAP cita el «Annex 14» para la prueba de rendimiento, pero el protocolo es el Anexo III del PPT",
+   "cite": "PCAP p.28 · PPT p.149"
+  },
+  {
+   "text": "El valor anual medio para la solvencia no tiene años definidos (20 meses de ejecución o 32 de licencia)",
+   "cite": "PCAP p.11 · PPT p.232"
+  },
+  {
+   "text": "El CPV del anuncio (48000000) no coincide con la lista del PCAP (también 48180000-3, 48218000-9 y 72590000-7)",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "El presupuesto base es IVA incluido, pero la baja anormal se calcula sobre el precio sin IVA",
+   "cite": "PCAP p.4 · PCAP p.26"
+  },
+  {
+   "text": "El PPT remite al instrumento de financiación en su apartado 1, pero no lo identifica",
+   "cite": "PPT p.8 · PPT p.115"
+  },
+  {
+   "text": "La fecha límite (3 de diciembre de 2026, 10:00) viene del anuncio; los pliegos no la fijan por sí mismos y el plazo de preguntas ya ha vencido",
+   "cite": "PCAP p.12 · PCAP p.16"
+  }
+ ]
+}

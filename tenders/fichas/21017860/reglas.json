@@ -1,0 +1,202 @@
+{
+ "schema": 1,
+ "id": "21017860",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento de la aplicación GTA del Aeropuerto de Sevilla",
+ "buyer": "AENA S.M.E., S.A. (Aena)",
+ "buyer_key": "AENA S.M.E., S.A.",
+ "province": "Sevilla",
+ "cpv": "72267000",
+ "ref": "SVQ-63/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=EB6Kit79GXZ70UvEyYJSGw%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "12:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.25",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.35",
+ "platform": "Plataforma de licitación ELICITA (Aena)",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Mantenimiento completo de GTA (preventivo, correctivo, legal y evolutivo), 3 años",
+   "budget": 24000,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: un único contrato.",
+ "lots_rule_cite": "PCAP p.2 · ANX p.4",
+ "requirements": [],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "linear_min",
+   "how": "Es el único criterio. El pliego no define la fórmula; el diagnóstico la estima por reparto lineal respecto a la oferta más baja.",
+   "cite": "PCAP p.16 · PCAP p.36",
+   "note": "El pliego no define la fórmula de puntuación. Supuesto a confirmar con el órgano."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 30,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.12–13",
+  "note": "El pliego usa un 30 % por debajo de la media corregida (relativo, no puntos porcentuales). Las ofertas más de un 10 % por encima de la media no entran en la media corregida. El motor debe aplicar el umbral como porcentaje sobre la media corregida. El pliego no fija regla para una sola oferta."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 70,
+  "note": "Solo la bolsa de 70 horas de evolutivo tiene horas cerradas. El mantenimiento no fija horas (PPT p.41)."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.5 · PCAP p.14",
+  "note": "No se exige garantía provisional ni definitiva."
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Pago a 30 días naturales y certificado tributario anual que condiciona las certificaciones",
+   "cite": "PCAP p.39–40",
+   "weight": 1
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades del PPT contradictorias (reducción del 1 %/5 % frente a sanción del 10 %/20 %)",
+   "cite": "PPT p.21–22 · PPT p.27",
+   "weight": 2
+  },
+  {
+   "id": "security",
+   "label": "Obligaciones de seguridad aeroportuaria, ciberseguridad y datos personales con penalidades altas",
+   "cite": "PCAP p.100–101 · PCAP p.136 · ANX p.5",
+   "weight": 3
+  },
+  {
+   "id": "no_source",
+   "label": "No se entrega el código fuente de la aplicación",
+   "cite": "PPT p.6",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": false,
+  "integration_note": "No hay requisitos de solvencia que integrar (PCAP p.12–13).",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.5 · PCAP p.14 · PCAP p.19"
+ },
+ "specific_checks": [
+  {
+   "text": "Declarar, antes de formalizar, la ubicación de los servidores y los lugares desde donde se presta el servicio, y comunicar cualquier cambio",
+   "cite": "PCAP p.46 · PCAP p.47"
+  },
+  {
+   "text": "Todo el personal con derechos de administrador debe pasar la evaluación de idoneidad (antecedentes de 5 años, repetida cada 3 años)",
+   "cite": "PCAP p.133–134"
+  },
+  {
+   "text": "Certificado tributario (modelo 01C) presentado cada año; si caduca, no se tramitan certificaciones",
+   "cite": "PCAP p.39"
+  },
+  {
+   "text": "Equipos conectados a Aena con antivirus, cortafuegos personal, sin USB y software con licencia y en ciclo de vida",
+   "cite": "PCAP p.120–121"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -9,
+   "task": "Pide por escrito aclaraciones: 24.000 € total o anual, bolsa de horas, tarifas de equipos, certificado de visita, puntuación de mejoras y opción del Anexo XXII",
+   "cite": "PCAP p.30 · PPT p.41 · PCAP p.138",
+   "help": "Lista de aclaraciones para enviar a Aena"
+  },
+  {
+   "when": -7,
+   "task": "Prepara la documentación administrativa (DA): declaración responsable (Anexo I), confidencialidad (Anexo XIX) y DEUC",
+   "cite": "PCAP p.32–33 · PCAP p.60–61 · PCAP p.115 · ANX2 p.1–29",
+   "help": "Modelos del pliego"
+  },
+  {
+   "when": -5,
+   "task": "Prepara el Anexo II con el precio sin IVA, la planificación del servicio y el certificado de precio",
+   "cite": "PCAP p.62 · PPT p.8 · PPT p.10",
+   "help": "Cálculo de precio con horas y equipos"
+  },
+  {
+   "when": -3,
+   "task": "Comprueba la firma electrónica, Autofirma y el certificado de la plataforma ELICITA; haz una prueba de envío",
+   "cite": "PCAP p.25–27",
+   "help": "Guía de requisitos técnicos"
+  },
+  {
+   "when": -1,
+   "task": "Presenta DA y OE por ELICITA, firma y guarda el justificante del envío",
+   "cite": "PCAP p.31",
+   "help": "Checklist de envío"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El cuadro dice «Modificaciones: No procede», pero la cláusula 19 permite modificaciones según el artículo 205 LCSP",
+   "cite": "PCAP p.6 · PCAP p.15"
+  },
+  {
+   "text": "La bolsa de 70 horas a 30 €/hora da 2.100 €, no los 6.300 € del estudio económico",
+   "cite": "PPT p.41"
+  },
+  {
+   "text": "Las tarifas de alquiler de equipos del Anexo XXII (150, 155, 183, 187, 168, 171, 193 €) no coinciden con las del PPT (155, 168, 163 €)",
+   "cite": "PCAP p.138–139 · PPT p.19"
+  },
+  {
+   "text": "No se aclara si 24.000 € es el importe total de 3 años o anual; el valor estimado de 40.000 € equivale a 5 años al ritmo de 24.000 € por 3 años",
+   "cite": "PCAP p.2 · PPT p.40–41"
+  },
+  {
+   "text": "El Anexo III habla de sobre único, pero el procedimiento usa dos sobres (DA y OE)",
+   "cite": "PCAP p.63 · PCAP p.29–31"
+  },
+  {
+   "text": "El cuadro cita el Anexo XX para la declaración de confidencialidad; el documento correcto es el Anexo XIX",
+   "cite": "PCAP p.8 · PCAP p.115"
+  },
+  {
+   "text": "El PPT tiene dos regímenes de penalidades distintos (apartado 7.2.2 y apartado 11.2)",
+   "cite": "PPT p.21–22 · PPT p.27"
+  },
+  {
+   "text": "El PPT menciona mejoras adicionales, calidad y gestión ambiental, pero el pliego no fija si puntúan",
+   "cite": "PPT p.8 · PCAP p.16"
+  },
+  {
+   "text": "El cuadro dice «Visita: No procede», pero el PPT pide un certificado de reconocimiento de las instalaciones",
+   "cite": "PCAP p.4 · PPT p.8"
+  },
+  {
+   "text": "El Anexo XXII tiene opciones A, B y C sin rellenar («XXX»), sin indicar cuál aplica",
+   "cite": "PCAP p.138–142"
+  },
+  {
+   "text": "El PCAP y el PPT no coinciden en el orden de prevalencia de los documentos",
+   "cite": "PCAP p.11 · PPT p.5"
+  },
+  {
+   "text": "No hay plazo de preguntas fijado en los pliegos ni hora de cierre (12:00 procede del dato de la Plataforma)",
+   "cite": "PCAP p.25–30"
+  }
+ ]
+}

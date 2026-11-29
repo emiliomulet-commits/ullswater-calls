@@ -1,0 +1,336 @@
+{
+ "schema": 1,
+ "id": "20823688",
+ "reviewed": "2026-11-29",
+ "title": "Evolución del Portal GIS de Don Benito, con licencias urbanísticas y fondos FEDER",
+ "buyer": "Ayuntamiento de Don Benito",
+ "buyer_key": "Alcaldia del Ayuntamiento de Don Benito",
+ "province": "Badajoz",
+ "cpv": "72000000",
+ "ref": "CON/2026/0171",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=lpoKKxvoOz1PpzdqOdhuWg%3D%3D",
+ "deadline": "2026-12-23",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "El pliego no indica fecha límite para preguntas",
+ "opening_days": null,
+ "opening_cite": "PCAP p.15–16 (el pliego no indica días)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 40,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Portal GIS completo (lote único)",
+   "budget": 243377.32,
+   "works": null,
+   "buildings": null,
+   "months": null
+  }
+ ],
+ "lots_cite": "PCAP p.2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único. No se puede dividir.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor año de los 3 últimos de al menos 243.377,32 €",
+   "question": "¿Cuál fue tu volumen de negocios en tu mejor año de los 3 últimos disponibles?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Modelo 100 (personas físicas) o modelo 200 (sociedades)"
+  },
+  {
+   "id": "similar_services",
+   "kind": "yesno",
+   "label": "Solvencia técnica",
+   "rule": "Relación de servicios similares de los últimos 3 años, con importe, fecha y cliente",
+   "question": "¿Tienes una relación de servicios de igual o similar naturaleza de los últimos 3 años, con importe, fecha y cliente?",
+   "cite": "PCAP p.5 · PPT p.15",
+   "proof": "Relación de servicios y certificados de buena ejecución"
+  },
+  {
+   "id": "iso20000",
+   "kind": "yesno",
+   "label": "ISO/IEC 20000-1",
+   "rule": "Certificado ISO/IEC 20000-1 vigente (o equivalente) para servicios TI en CPD o nube",
+   "question": "¿Tienes certificado ISO/IEC 20000-1 vigente, o equivalente, para servicios TI en CPD o nube?",
+   "cite": "PCAP p.5 · PPT p.15",
+   "proof": "Certificado vigente"
+  },
+  {
+   "id": "iso9001",
+   "kind": "yesno",
+   "label": "ISO 9001",
+   "rule": "Sistema de gestión de la calidad ISO 9001 vigente (o equivalente)",
+   "question": "¿Tienes certificado ISO 9001 vigente, o equivalente?",
+   "cite": "PCAP p.6 · PPT p.15",
+   "proof": "Certificado vigente"
+  },
+  {
+   "id": "iso27001",
+   "kind": "yesno",
+   "label": "ISO/IEC 27001",
+   "rule": "Sistema de gestión de seguridad de la información ISO/IEC 27001 vigente (o equivalente)",
+   "question": "¿Tienes certificado ISO/IEC 27001 vigente, o equivalente?",
+   "cite": "PCAP p.6 · PPT p.15",
+   "proof": "Certificado vigente"
+  },
+  {
+   "id": "ens_alta",
+   "kind": "yesno",
+   "label": "Habilitación ENS ALTA",
+   "rule": "Certificado de conformidad con el ENS en categoría ALTA (requisito de habilitación)",
+   "question": "¿Tienes certificado de conformidad con el Esquema Nacional de Seguridad en categoría ALTA?",
+   "cite": "PCAP p.5 · PCAP p.10 · PPT p.15",
+   "proof": "Certificado ENS vigente"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Director de proyecto, consultor GIS, analista GIS, desarrollador GIS, responsable de seguridad, consultor funcional y consultor de transformación digital, con los años exigidos por perfil",
+   "question": "¿Tienes personas para cada perfil mínimo (director de proyecto, consultor GIS, analista GIS, desarrollador, responsable de seguridad, consultor funcional y de transformación digital) con los años de experiencia exigidos?",
+   "cite": "PPT p.8",
+   "proof": "Currículums, títulos y certificaciones"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 30,
+   "formula": "sqrt_min",
+   "how": "30 × (oferta más baja / tu oferta)^½. Atención: el texto dice 0 puntos al presupuesto, pero la fórmula no da 0 a esa oferta.",
+   "cite": "PCAP p.12 · PPT p.14",
+   "note": "Fórmula de raíz cuadrada, no incluida en los tipos del motor. Hay contradicción con el texto del pliego (PCAP p.11). Confirmar con el órgano."
+  },
+  {
+   "id": "guarantee_extension",
+   "kind": "choice",
+   "name": "Ampliación de la garantía",
+   "pts": 25,
+   "question": "¿Cuántos meses de ampliación del mantenimiento-garantía ofreces sobre los 12 mínimos?",
+   "how": "1 punto por mes, hasta 25 puntos. El pliego no fija tope de meses.",
+   "options": [
+    {
+     "label": "Sin ampliación",
+     "pts": 0,
+     "months": 0
+    },
+    {
+     "label": "+6 meses",
+     "pts": 6,
+     "months": 6
+    },
+    {
+     "label": "+12 meses",
+     "pts": 12,
+     "months": 12
+    },
+    {
+     "label": "+18 meses",
+     "pts": 18,
+     "months": 18
+    },
+    {
+     "label": "+25 meses",
+     "pts": 25,
+     "months": 25
+    }
+   ],
+   "cite": "PCAP p.12 · PPT p.14",
+   "note": "Opciones de ejemplo. El pliego suma 1 punto por mes; el máximo de 25 puntos equivale a 25 meses."
+  },
+  {
+   "id": "plazo_h3",
+   "kind": "choice",
+   "name": "Reducción del plazo de ejecución (hito H3)",
+   "pts": 5,
+   "question": "¿Cuántas semanas reduces el plazo del hito H3 (80 % del proyecto)?",
+   "how": "2,5 puntos por semana, hasta 5 puntos.",
+   "options": [
+    {
+     "label": "Sin reducción",
+     "pts": 0,
+     "weeks": 0
+    },
+    {
+     "label": "1 semana",
+     "pts": 2.5,
+     "weeks": 1
+    },
+    {
+     "label": "2 semanas o más",
+     "pts": 5,
+     "weeks": 2
+    }
+   ],
+   "cite": "PCAP p.12 · PPT p.15"
+  },
+  {
+   "id": "memoria",
+   "kind": "judgement",
+   "name": "Memoria técnica general",
+   "pts": 10,
+   "how": "Solución (2), modelo de integración (2), gestión (1), seguridad (1), plan de trabajo (1), equipo (1), formación y devolución (1), mantenimiento (1).",
+   "cite": "PCAP p.12 · PPT p.13"
+  },
+  {
+   "id": "demo",
+   "kind": "judgement",
+   "name": "Demostración de solución similar",
+   "pts": 30,
+   "how": "Seis apartados de hasta 5 puntos cada uno, con demostración funcional y sitio web de evaluación.",
+   "cite": "PCAP p.12–13 · PPT p.13–14"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.13–14",
+  "note": "El pliego no fija umbral numérico y remite al artículo 85 del RGLCAP. Sin umbral no se calcula la baja anormal. El 0,5 de aceptación es un supuesto de la calculadora."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas ni dedicación global; la oferta define el equipo (PPT p.8)."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "provisional": "No procede",
+  "cite": "PCAP p.17 · PCAP p.10"
+ },
+ "risk_flags": [
+  {
+   "id": "milestones",
+   "label": "Cobro por hitos: 20 % H1, 20 % H2, 40 % H3 y el resto en H4",
+   "cite": "PPT p.13",
+   "weight": 3
+  },
+  {
+   "id": "fund_deadline",
+   "label": "H3 al 80 % en 10 semanas y en todo caso antes del 15/03/2027",
+   "cite": "PCAP p.4 · PPT p.9",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora (0,60 € por 1.000 €) y resolución por incumplimientos muy graves",
+   "cite": "PCAP p.24–25",
+   "weight": 2
+  },
+  {
+   "id": "warranty",
+   "label": "12 meses de garantía; la ampliación ofertada es condición del contrato",
+   "cite": "PCAP p.21",
+   "weight": 2
+  },
+  {
+   "id": "certs",
+   "label": "ENS ALTA e ISO 27001, 9001 y 20000-1 como requisitos de entrada",
+   "cite": "PCAP p.5–6 · PPT p.15",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a la solvencia de otras empresas (art. 75 LCSP); cada una presenta su declaración responsable",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.9 · PCAP p.21 · PCAP p.11"
+ },
+ "specific_checks": [
+  {
+   "text": "Declara dónde estarán los servidores y desde dónde se prestará el servicio antes de formalizar",
+   "cite": "PCAP p.20 · PCAP p.27"
+  },
+  {
+   "text": "Las ofertas que restrinjan el número de usuarios del geoportal se invalidan",
+   "cite": "PPT p.7"
+  },
+  {
+   "text": "La memoria técnica del sobre 3 no puede mencionar precio, ampliación de garantía ni plazo; si lo hace, se rechaza",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "La demostración no admite PowerPoint ni maquetas y hay que dejar un sitio web de evaluación",
+   "cite": "PCAP p.12–13"
+  },
+  {
+   "text": "Si la demostración comprueba que no se cumple un requisito, quedas excluido",
+   "cite": "PCAP p.13"
+  },
+  {
+   "text": "Hay que llegar a 20 puntos en juicio de valor para seguir",
+   "cite": "PCAP p.13"
+  },
+  {
+   "text": "Cualquier cambio de equipo exige justificación y preaviso de 15 días",
+   "cite": "PPT p.9"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Revisa y firma el DEUC, el Anexo I, el Anexo II (DACI), el Anexo III (DNSH) y consigue el certificado ENS ALTA (sobre 1)",
+   "cite": "PCAP p.8–10 · ANX p.1–25",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -6,
+   "task": "Rellena el modelo de oferta económica con el IVA aparte, la ampliación de garantía y la reducción de plazo (sobre 2)",
+   "cite": "PCAP p.10–11",
+   "help": "Simulador de la fórmula del precio (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Prepara la memoria técnica de 50 páginas como máximo, la guía de la demostración y el enlace web (sobre 3)",
+   "cite": "PCAP p.11 · PPT p.12–13",
+   "help": "Lo que te falta según este diagnóstico"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La fórmula del precio no da 0 puntos al presupuesto, pero el texto del pliego lo dice",
+   "cite": "PCAP p.11–12 · PPT p.14"
+  },
+  {
+   "text": "El Anexo II (DACI) menciona el Mecanismo de Recuperación y Resiliencia y una subvención, mientras el resto habla de FEDER y el Plan EDIL",
+   "cite": "PCAP p.31–32 · PCAP p.1"
+  },
+  {
+   "text": "La ampliación de garantía vale 1 punto por mes sin tope de meses",
+   "cite": "PCAP p.12 · PPT p.14"
+  },
+  {
+   "text": "El plazo de 10 semanas para H3 y la fecha límite del 15/03/2027 pueden no ser compatibles según la fecha de formalización; el pliego no dice cuál prevalece",
+   "cite": "PCAP p.4 · PPT p.9"
+  },
+  {
+   "text": "El PPT permite prorrogar la propuesta de mantenimiento dos años, mientras el PCAP no prevé prórroga del contrato",
+   "cite": "PPT p.13 · PCAP p.4"
+  },
+  {
+   "text": "No hay umbral numérico de baja anormal",
+   "cite": "PCAP p.13"
+  },
+  {
+   "text": "El pliego no indica fecha límite de preguntas, la fecha de publicación ni el importe mínimo de servicios similares",
+   "cite": "PCAP p.5–7"
+  }
+ ]
+}

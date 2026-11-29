@@ -1,0 +1,285 @@
+{
+ "schema": 1,
+ "id": "20897208",
+ "reviewed": "2026-11-29",
+ "title": "Licencias de plataforma SaaS de vigilancia tecnológica para Mutua Universal",
+ "buyer": "Mutua Universal Mugenat",
+ "buyer_key": "Mutua Universal Mugenat, Mutua Colaboradora con la Seguridad Social nº 10",
+ "province": "Barcelona",
+ "cpv": "30211300",
+ "ref": "025-2026-0315",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=0sgqpAERZHHgL1BHd3qjQA%3D%3D",
+ "deadline": "2026-12-03",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.20 (el pliego no fija fecha límite)",
+ "opening_days": null,
+ "opening_cite": "PCAP p.28",
+ "platform": "PLYCA Portal y Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 25,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Plataforma SaaS completa (sin lotes)",
+   "budget": 25945.92,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.1 · PPT p.4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: una única adjudicación para todo el contrato.",
+ "lots_rule_cite": "PCAP p.19",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 26594.57,
+   "label": "Solvencia económica",
+   "rule": "Facturación en el mejor año de los 3 últimos concluidos de al menos 26.594,57 € sin IVA",
+   "question": "¿Cuál fue tu facturación sin IVA en tu mejor año de los tres últimos concluidos?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil",
+   "note": "Cifra del pliego: valor estimado (106.378,27 €) dividido entre 4 años. Ver known_issues."
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 18616.2,
+   "label": "Solvencia técnica",
+   "rule": "Suministros similares en los últimos 3 años: el año de mayor ejecución de al menos 18.616,20 € sin IVA",
+   "question": "¿Cuánto facturaste sin IVA en tu mejor año de suministros similares en los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Certificados de clientes públicos o certificado/declaración de clientes privados"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo técnico mínimo",
+   "rule": "Dos perfiles con titulación informática o de telecomunicaciones y 5 años en proyectos UNE 166006, y un interlocutor técnico",
+   "question": "¿Tienes dos personas de tu plantilla con titulación técnica (informática, telecomunicaciones o sistemas) y 5 años de experiencia en proyectos de digitalización de procesos de la norma UNE 166006?",
+   "cite": "PPT p.1",
+   "proof": "Títulos, declaración de Recursos Humanos e informe ITA de la Seguridad Social"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Seguridad de la información (ENS, NIS2, AI Act)",
+   "rule": "Cumplir el Esquema Nacional de Seguridad, la directiva NIS2 y el AI Act durante todo el contrato",
+   "question": "¿Cumples con el Esquema Nacional de Seguridad, la directiva NIS2 y el AI Act, y puedes firmar la declaración correspondiente?",
+   "cite": "PCAP p.5 · PPT p.4–8",
+   "proof": "Anexo A (declaración de seguridad) y Anexo D ENS I"
+  },
+  {
+   "id": "roc",
+   "kind": "yesno",
+   "label": "Inscripción en ROLECSP",
+   "rule": "Estar inscrito en el ROLECSP y registrado en PLYCA Portal",
+   "question": "¿Estás inscrito en el ROLECSP y registrado en PLYCA Portal?",
+   "cite": "PCAP p.8 · PCAP p.20",
+   "proof": "Certificado de inscripción en el ROLECSP"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 68,
+   "formula": "linear_min",
+   "how": "Puntos según la baja, medida frente a la mayor baja admitida (bmax). La fórmula del pliego no es clara y el reparto exacto está pendiente de confirmación.",
+   "cite": "PCAP p.8 · PCAP p.10",
+   "note": "Fórmula ambigua. Confirmar con el órgano."
+  },
+  {
+   "id": "sso",
+   "kind": "choice",
+   "name": "Inicio de sesión único (SSO)",
+   "pts": 7,
+   "question": "¿Ofrece tu plataforma SSO con Azure AD y Google?",
+   "options": [
+    {
+     "label": "Sí, con Azure AD y Google",
+     "pts": 7
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "func",
+   "kind": "judgement",
+   "name": "Funcionalidad de la herramienta",
+   "pts": 12,
+   "how": "Cualitativo de 0 a 12: capacidades adicionales a los mínimos del PPT, con perfiles de acceso indicados",
+   "cite": "PCAP p.8–9"
+  },
+  {
+   "id": "usab",
+   "kind": "judgement",
+   "name": "Usabilidad",
+   "pts": 11,
+   "how": "Cualitativo de 0 a 11: facilidad de uso, estética, personalización, soporte, navegación y ayuda",
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "added",
+   "kind": "judgement",
+   "name": "Valor añadido",
+   "pts": 2,
+   "how": "Cualitativo de 0 a 2: mejoras relevantes, sobre todo en filtrado y redacción de informes con IA",
+   "cite": "PCAP p.9"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 20,
+  "min_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.22",
+  "note": "Dos condiciones a la vez: baja superior al 20 % sobre presupuesto y superior al 10 % sobre la media. Confirmar si el 10 % son puntos porcentuales."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 30,
+  "note": "Estimación del consultor (no del pliego): memoria de hasta 15 páginas, anexos y declaraciones"
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.4–5",
+  "note": "El pliego no exige garantía provisional, definitiva ni complementaria"
+ },
+ "risk_flags": [
+  {
+   "id": "units",
+   "label": "Contrato por precios unitarios: solo se cobra lo suministrado, sin mínimo garantizado",
+   "cite": "PCAP p.31–32",
+   "weight": 3
+  },
+  {
+   "id": "credit",
+   "label": "Crédito de Mutua sujeto a cambios normativos: puede aplazar o resolver el contrato",
+   "cite": "PCAP p.21–22 · PCAP p.47",
+   "weight": 2
+  },
+  {
+   "id": "security",
+   "label": "Obligaciones de ENS, NIS2 y AI Act; incidentes notificados en 24 horas",
+   "cite": "PPT p.4–8 · PCAP p.5",
+   "weight": 2
+  },
+  {
+   "id": "ownership",
+   "label": "Resultados de propiedad de Mutua; código fuente en depósito notarial",
+   "cite": "PCAP p.40",
+   "weight": 1
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades: 0,60 € por cada 1.000 € de retraso y 5 % por incumplimientos",
+   "cite": "PCAP p.34",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite integrar solvencia con medios externos, con compromiso escrito de la otra entidad",
+  "ute": true,
+  "subcontracting": true,
+  "subcontracting_note": "Permitida, salvo soporte, mantenimiento, actualizaciones y gestión de incidencias",
+  "cite": "PCAP p.24–25 · PCAP p.6"
+ },
+ "specific_checks": [
+  {
+   "text": "Soporte, mantenimiento, actualizaciones y gestión de incidencias deben hacerse directamente por ti, no subcontratados",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "Declarar la ubicación de los servidores (UE) y si subcontratas servidores o servicios asociados, antes de formalizar",
+   "cite": "PCAP p.10 · PCAP p.44"
+  },
+  {
+   "text": "Entregar el formulario de responsable de seguridad (Anexo D ENS I) antes de empezar a prestar el servicio",
+   "cite": "PCAP p.13 · PPT p.7"
+  },
+  {
+   "text": "Firmar el acuerdo de confidencialidad (Anexo C) y la política de uso aceptable (Anexo F) de todo el personal",
+   "cite": "PCAP p.13 · PCAP p.74–79"
+  },
+  {
+   "text": "No incluir precios en el sobre de juicio de valor: si los incluyes, la oferta no se admite",
+   "cite": "PCAP p.16"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -4,
+   "task": "Redacta la memoria técnica de juicio de valor (máximo 15 páginas, sin precios)",
+   "cite": "PCAP p.9",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el anexo de oferta económica en PDF y Excel, con el SSO sí o no",
+   "cite": "PCAP p.27 · PCAP p.52",
+   "help": "Precio sugerido por licencia (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Prepara la declaración de capacidad, la inscripción en el ROLECSP, el anexo de medios y la declaración de servidores",
+   "cite": "PCAP p.8 · PCAP p.55",
+   "help": "Borrador de anexos (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Revisa la firma electrónica cualificada de cada archivo y su tamaño (29 MB por archivo, 185 MB por sobre)",
+   "cite": "PCAP p.27–28",
+   "help": "Checklist de envío (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Solvencia económica: 26.594,57 € es el valor estimado dividido entre 4, no el presupuesto anual de 25.945,92 €",
+   "cite": "PCAP p.3–5"
+  },
+  {
+   "text": "Equipo técnico: la casilla de adscripción de medios (J) dice «No», pero el PPT exige dos perfiles con 5 años de experiencia",
+   "cite": "PCAP p.6 · PPT p.1"
+  },
+  {
+   "text": "Protección de datos: el PCAP marca «No» en tratamiento de datos, pero incluye encargo de tratamiento y declaraciones asociadas",
+   "cite": "PCAP p.1 · PCAP p.44 · PCAP p.58"
+  },
+  {
+   "text": "Número de sobres: el PCAP describe dos sobres, pero la cláusula 18 y el apartado B.4 mencionan también tres sobres",
+   "cite": "PCAP p.27–28 · PCAP p.43"
+  },
+  {
+   "text": "Fórmula de precio: uso de bmax sin definir y división por 5 poco clara",
+   "cite": "PCAP p.8 · PCAP p.10"
+  },
+  {
+   "text": "Baja anormal: el 10 % sobre la media no aclara si son puntos porcentuales",
+   "cite": "PCAP p.22"
+  },
+  {
+   "text": "Objeto: el anuncio, el PCAP y el PPT describen el objeto de tres formas distintas",
+   "cite": "PCAP p.1 · PPT p.1"
+  },
+  {
+   "text": "La hora de cierre (14:00) figura en el anuncio y no en los pliegos, que remiten a la hora del anuncio",
+   "cite": "PCAP p.26"
+  }
+ ]
+}

@@ -1,0 +1,430 @@
+{
+ "schema": 1,
+ "id": "20934998",
+ "reviewed": "2026-11-29",
+ "title": "Telefonía, datos móviles e internet del Ayuntamiento de Monforte del Cid",
+ "buyer": "Ayuntamiento de Monforte del Cid",
+ "buyer_key": "Junta de Gobierno del Ayuntamiento de Monforte del Cid",
+ "province": "Alicante",
+ "cpv": "64200000",
+ "ref": "3690/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Dgh0TZTwX%2FUIYE3ZiZ%2BxmQ%3D%3D",
+ "deadline": "2026-12-03",
+ "deadline_time": "09:00",
+ "questions_until": "2026-11-27",
+ "questions_cite": "PCAP p.14",
+ "opening_days": null,
+ "opening_cite": "PCAP p.17–18 (no fija plazo de apertura)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 20,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Telefonía fija y móvil y datos móviles",
+   "budget": 89080.32,
+   "months": 48
+  },
+  {
+   "n": 2,
+   "label": "Acceso a internet en 19 sedes",
+   "budget": 29520.0,
+   "months": 48
+  }
+ ],
+ "lots_cite": "PCAP p.6–8",
+ "max_lots_award": 2,
+ "max_lots_per_team": 2,
+ "lots_rule": "No hay límite de lotes a adjudicar: un mismo licitador puede ganar los dos.",
+ "lots_rule_cite": "PCAP p.36",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.375,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor año de los tres últimos de al menos 1,5 veces la anualidad media del lote (lote 1: 33.405 €; lote 2: 11.070 €)",
+   "question": "¿Cuál fue tu volumen anual de negocios en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.23–24",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.175,
+   "label": "Solvencia técnica",
+   "rule": "Servicios de igual naturaleza en los tres últimos años, con al menos el 70 % de la anualidad media en el año de mayor ejecución (lote 1: 15.589 €; lote 2: 5.166 €)",
+   "question": "¿Cuánto facturaste en tu mejor año de los tres últimos en servicios de telefonía, datos móviles o acceso a internet?",
+   "unit": "€",
+   "cite": "PCAP p.26",
+   "proof": "Certificados de buena ejecución con importe, fecha y destinatario"
+  },
+  {
+   "id": "operator",
+   "kind": "yesno",
+   "label": "Inscripción como operador",
+   "rule": "Inscrito en el registro de operadores como proveedor de acceso a internet y/o prestador de telefonía, según el lote",
+   "question": "¿Estás inscrito en el registro de operadores de comunicaciones electrónicas de la CNMC para telefonía o acceso a internet?",
+   "cite": "PCAP p.27 · PPT p.3",
+   "proof": "Certificación o justificante de inscripción"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificación ENS",
+   "rule": "Sistemas ofertados con certificación del Esquema Nacional de Seguridad de nivel MEDIA o ALTA, vigente en la adjudicación y durante el contrato",
+   "question": "¿Tienes certificación ENS de nivel MEDIA o ALTA para los sistemas que ofreces, vigente?",
+   "cite": "PCAP p.27 · PPT p.5–6",
+   "proof": "Certificado ENS vigente"
+  },
+  {
+   "id": "rolec",
+   "kind": "yesno",
+   "label": "Inscripción en ROLECE",
+   "rule": "Inscrito en el ROLECE o registro autonómico equivalente en la fecha final de presentación (o solicitud previa acreditada)",
+   "question": "¿Estás inscrito en el ROLECE o en el registro autonómico equivalente?",
+   "cite": "PCAP p.7 · PCAP p.12",
+   "proof": "Certificado de inscripción en el registro"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (lote 1)",
+   "pts": 60,
+   "formula": "linear_min",
+   "how": "Máximo de 60 puntos para la oferta más baja admitida. La fórmula no se reproduce en el pliego: remite a la memoria justificativa (apartado 10). Variables: Pmáx=60, Pl (presupuesto del lote), Or (tu oferta), Oe (la oferta más baja).",
+   "note": "La fórmula exacta no está en los documentos. Usamos el reparto lineal respecto a la oferta más baja hasta confirmarlo con el órgano.",
+   "cite": "PCAP p.29"
+  },
+  {
+   "id": "implant",
+   "kind": "choice",
+   "name": "Tiempo de implantación (lote 1)",
+   "pts": 10,
+   "question": "¿En cuántos días naturales puedes tener el servicio implantado?",
+   "options": [
+    {
+     "label": "90 días o más (no mejora el pliego)",
+     "pts": 0
+    },
+    {
+     "label": "60 días",
+     "pts": 5
+    },
+    {
+     "label": "30 días",
+     "pts": 10
+    }
+   ],
+   "note": "En el pliego la puntuación es 10 × (menor plazo ofertado ÷ tu plazo). Las opciones son orientativas; el engine debe usar el menor plazo real si lo tiene.",
+   "cite": "PCAP p.29"
+  },
+  {
+   "id": "renew",
+   "kind": "choice",
+   "name": "Renovación de terminales móviles (lote 1)",
+   "pts": 10,
+   "question": "¿Te comprometes a sustituir sin coste los terminales móviles rotos o averiados, tras la garantía y cuando el seguro no cubra el daño?",
+   "options": [
+    {
+     "label": "Sí, compromiso expreso",
+     "pts": 10
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.29–30"
+  },
+  {
+   "id": "memo_sol",
+   "kind": "judgement",
+   "name": "Propuesta de prestación y solución técnica (lote 1)",
+   "pts": 10,
+   "how": "Detalle de servicios, arquitectura gráfica y funcionamiento para usuario final e interno. Máximo 20 páginas. Exceso = 0 puntos en el juicio de valor.",
+   "cite": "PCAP p.15 · PCAP p.28"
+  },
+  {
+   "id": "memo_impl",
+   "kind": "judgement",
+   "name": "Plan de implantación (lote 1)",
+   "pts": 5,
+   "how": "Planificación, tareas, tiempos y continuidad del servicio.",
+   "cite": "PCAP p.15 · PCAP p.28"
+  },
+  {
+   "id": "memo_inc",
+   "kind": "judgement",
+   "name": "Plan de gestión de incidencias (lote 1)",
+   "pts": 5,
+   "how": "Procedimientos de incidencias y mantenimiento.",
+   "cite": "PCAP p.15 · PCAP p.29"
+  }
+ ],
+ "criteria_lot2": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (lote 2)",
+   "pts": 60,
+   "formula": "linear_min",
+   "how": "Máximo de 60 puntos para la oferta más baja admitida. Misma fórmula no reproducida que el lote 1.",
+   "note": "Misma incertidumbre que el lote 1.",
+   "cite": "PCAP p.31"
+  },
+  {
+   "id": "implant",
+   "kind": "choice",
+   "name": "Tiempo de implantación (lote 2)",
+   "pts": 10,
+   "question": "¿En cuántos días naturales puedes tener el servicio implantado?",
+   "options": [
+    {
+     "label": "90 días o más (no mejora el pliego)",
+     "pts": 0
+    },
+    {
+     "label": "60 días",
+     "pts": 5
+    },
+    {
+     "label": "30 días",
+     "pts": 10
+    }
+   ],
+   "note": "Igual que el lote 1: 10 × (menor plazo ÷ tu plazo) en el pliego.",
+   "cite": "PCAP p.31"
+  },
+  {
+   "id": "eth",
+   "kind": "choice",
+   "name": "Puntos Ethernet RJ45 adicionales (lote 2)",
+   "pts": 10,
+   "question": "¿Cuántos puntos físicos de red Ethernet RJ45 instalarás sin coste adicional?",
+   "options": [
+    {
+     "label": "0 puntos",
+     "pts": 0
+    },
+    {
+     "label": "1 punto",
+     "pts": 1
+    },
+    {
+     "label": "2 puntos",
+     "pts": 2
+    },
+    {
+     "label": "3 puntos",
+     "pts": 3
+    },
+    {
+     "label": "4 puntos",
+     "pts": 4
+    },
+    {
+     "label": "5 puntos",
+     "pts": 5
+    },
+    {
+     "label": "6 puntos",
+     "pts": 6
+    },
+    {
+     "label": "7 puntos",
+     "pts": 7
+    },
+    {
+     "label": "8 puntos",
+     "pts": 8
+    },
+    {
+     "label": "9 puntos",
+     "pts": 9
+    },
+    {
+     "label": "10 o más puntos",
+     "pts": 10
+    }
+   ],
+   "note": "1 punto por cada punto ofertado, con máximo de 10.",
+   "cite": "PCAP p.31 · PCAP p.59"
+  },
+  {
+   "id": "memo_sol",
+   "kind": "judgement",
+   "name": "Propuesta de prestación y solución técnica (lote 2)",
+   "pts": 10,
+   "how": "Definición del acceso a internet, arquitectura gráfica y servicio para usuario final e interno. Máximo 20 páginas.",
+   "cite": "PCAP p.15 · PCAP p.30"
+  },
+  {
+   "id": "memo_impl",
+   "kind": "judgement",
+   "name": "Plan de implantación (lote 2)",
+   "pts": 5,
+   "how": "Planificación y continuidad, sin anticipar el plazo ofertado.",
+   "cite": "PCAP p.15 · PCAP p.30"
+  },
+  {
+   "id": "memo_inc",
+   "kind": "judgement",
+   "name": "Plan de gestión de incidencias (lote 2)",
+   "pts": 5,
+   "how": "Procedimientos de incidencias y mantenimiento.",
+   "cite": "PCAP p.15 · PCAP p.31"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "two_bidders_pp": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.32–33",
+  "note": "Con 3 o más licitadores: más de 10 puntos porcentuales bajo la media. Con 2: más de 20 puntos bajo la otra oferta. Con 1: más de 25 % bajo presupuesto. Cualquier baja superior al 25 % es inicialmente anormal. El motor usa la regla de la media; las reglas de 2 y 1 licitador deben aplicarse aparte. El 50 % de aceptación es un supuesto nuestro."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 0,
+  "note": "No aplica: el pliego no fija horas de presencia. El esfuerzo es la implantación en 90 días y la gestión mensual de consumos y facturas."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.35",
+  "note": "El pliego no prevé garantía complementaria por baja anormal ni garantía provisional."
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Pago tras conformidad: 30 días de aprobación y 30 días para pagar",
+   "cite": "PCAP p.42",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora (0,60 € por cada 1.000 € diarios) e incumplimiento de mejoras",
+   "cite": "PCAP p.48–50",
+   "weight": 2
+  },
+  {
+   "id": "ens",
+   "label": "Certificación ENS obligatoria durante todo el contrato, con riesgo de muy grave si se pierde",
+   "cite": "PCAP p.27 · PCAP p.47",
+   "weight": 2
+  },
+  {
+   "id": "terminals",
+   "label": "Terminales y routers con reparación y sustitución sin coste y mejoras vinculantes",
+   "cite": "PPT p.14–16 · PCAP p.29",
+   "weight": 2
+  },
+  {
+   "id": "civil",
+   "label": "Obra civil, permisos y cableado por cuenta del adjudicatario",
+   "cite": "PPT p.3–4",
+   "weight": 1
+  },
+  {
+   "id": "no_revision",
+   "label": "Sin revisión de precios durante 48 meses",
+   "cite": "PCAP p.10",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite integrar medios de otras entidades con compromiso escrito y responsabilidad conjunta si el órgano lo exige.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.13 · PCAP p.25 · PCAP p.45"
+ },
+ "specific_checks": [
+  {
+   "text": "Estar inscrito en el ROLECE o registro equivalente en la fecha final de presentación. Si solo lo has solicitado, debe acreditarse antes del último día; si no, la oferta se excluye",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "No puedes presentarte individualmente y en UTE, ni figurar en más de una UTE",
+   "cite": "PCAP p.13"
+  },
+  {
+   "text": "Una oferta que supere el presupuesto del lote se rechaza automáticamente",
+   "cite": "PCAP p.9 · PCAP p.19"
+  },
+  {
+   "text": "El sobre 1 no puede contener precio, plazo de implantación, renovación de terminales ni número de puntos RJ45. Si aparecen, puede causar exclusión",
+   "cite": "PCAP p.15"
+  },
+  {
+   "text": "La memoria técnica no puede superar 20 páginas (Arial 11, interlineado 1,5). El exceso da 0 puntos en el juicio de valor",
+   "cite": "PCAP p.14–15 · PCAP p.18"
+  },
+  {
+   "text": "El compromiso de renovación de terminales (lote 1) y los puntos RJ45 (lote 2) son obligaciones contractuales vinculantes",
+   "cite": "PCAP p.31 · PCAP p.42"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -4,
+   "task": "Comprueba la inscripción ROLECE, la inscripción como operador y el certificado ENS vigente",
+   "cite": "PCAP p.12 · PCAP p.27",
+   "help": "Lista de comprobación (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Prepara el sobre 1: declaración responsable (Anexo I), identificación de lotes y, si procede, compromiso de UTE (Anexo III)",
+   "cite": "PCAP p.14 · PCAP p.55–57 · PCAP p.61–64",
+   "help": "Borrador de declaración (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Redacta la memoria técnica de cada lote (máximo 20 páginas, sin precio ni compromisos cuantificados)",
+   "cite": "PCAP p.14–15 · PCAP p.28–30",
+   "help": "Esquema de memoria (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Rellena el sobre 2: Anexo II por lote con precio, plazo, renovación de terminales (lote 1) o puntos RJ45 (lote 2)",
+   "cite": "PCAP p.15 · PCAP p.58–60",
+   "help": "Rebaja y compromisos recomendados por lote (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El presupuesto del lote 1 es 89.080,32 € en la cláusula 4.1 y 89.080,00 € en las cláusulas 4.2 y 15.2",
+   "cite": "PCAP p.7–9 · PCAP p.23"
+  },
+  {
+   "text": "La fórmula del precio no se reproduce en el pliego; remite a la memoria justificativa, que no se incluye",
+   "cite": "PCAP p.29 · PCAP p.31"
+  },
+  {
+   "text": "El cuadro del lote 1 tiene columnas PRECIO y COSTE sin explicar; la columna COSTE mezcla importes unitarios y totales de fila",
+   "cite": "PCAP p.7–8"
+  },
+  {
+   "text": "El PPT menciona garantía de producto de 3 años para los terminales; el PCAP fija 3 meses de garantía del contrato",
+   "cite": "PPT p.14 · PCAP p.52"
+  },
+  {
+   "text": "ENS: el PCAP dice MEDIA o ALTA y el PPT dice MEDIO o ALTO",
+   "cite": "PCAP p.27 · PPT p.5–6"
+  },
+  {
+   "text": "El anuncio fija el cierre el 3 de diciembre a las 09:00, pero el pliego solo indica 15 días naturales desde la publicación. No hay fecha de publicación en los documentos",
+   "cite": "PCAP p.14"
+  }
+ ]
+}

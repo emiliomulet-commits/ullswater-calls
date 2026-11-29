@@ -1,0 +1,347 @@
+{
+ "schema": 1,
+ "id": "20854528",
+ "reviewed": "2026-11-29",
+ "title": "Licencia de software con IA para lesiones de piel en Atención Primaria (Comunitat Valenciana)",
+ "buyer": "Conselleria de Sanidad (Generalitat Valenciana)",
+ "buyer_key": "Dirección General de Gestión Económica, Contratación e Infraestructuras de la Conselleria de Sanidad",
+ "province": "Valencia",
+ "cpv": "48180000",
+ "ref": "30/2027",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=MJPVm67BwMzXOjazN1Dw9Q%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "23:59",
+ "questions_until": "2026-11-27",
+ "questions_cite": "PCAP p.13",
+ "opening_days": null,
+ "opening_cite": "PCAP p.19–21",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Licencia corporativa única para toda la red de Atención Primaria y dermatología",
+   "budget": 1200000,
+   "months": 25
+  }
+ ],
+ "lots_cite": "ANX p.6 · ANX p.11",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Contrato único sin lotes: no hay reparto posible.",
+ "lots_rule_cite": "ANX p.6",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 992432.43,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos 992.432,43 € sin IVA en el ámbito del contrato",
+   "question": "¿Cuál fue tu facturación en software sanitario en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "ANX p.14–15",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 396972.97,
+   "label": "Solvencia técnica",
+   "rule": "Suministros de software de IA para diagnóstico médico en los últimos 3 años, por al menos 396.972,97 € sin IVA en el año de mayor ejecución",
+   "question": "¿Cuánto has suministrado en software de IA para diagnóstico médico en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "ANX p.15–16",
+   "proof": "Certificados de los destinatarios con importe, fechas y destinatario"
+  },
+  {
+   "id": "mdr",
+   "kind": "yesno",
+   "label": "Marcado CE MDR",
+   "rule": "Marcado CE como producto sanitario, clase IIb o superior (Reglamento UE 2017/745)",
+   "question": "¿Tu software tiene marcado CE MDR de clase IIb o superior?",
+   "cite": "PPT p.13",
+   "proof": "Certificado CE MDR del software ofertado",
+   "note": "Hay que acreditarlo antes de la adjudicación. Se pide en la fase de documentación previa."
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificación ENS categoría media",
+   "rule": "Certificación de conformidad con el Esquema Nacional de Seguridad de categoría MEDIA",
+   "question": "¿Tienes certificación de conformidad con el ENS de categoría media?",
+   "cite": "PPT p.17 · ANX p.42",
+   "proof": "Certificación de conformidad ENS",
+   "note": "El pliego la pide al inicio de la ejecución; el diagnóstico la trata como requisito de riesgo, no como condición para presentarse."
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 20,
+   "formula": "linear_min",
+   "how": "[1 − (oferta − oferta más baja) / presupuesto] × 20. La oferta más baja obtiene 20 puntos. Cada 1 % de diferencia con ella resta 0,2 puntos.",
+   "cite": "ANX p.18"
+  },
+  {
+   "id": "perf",
+   "kind": "choice",
+   "name": "Desempeño diagnóstico del software de IA",
+   "pts": 55,
+   "question": "¿Qué sensibilidad, especificidad y AUROC puedes demostrar con estudios publicados para melanoma, carcinoma basocelular y carcinoma escamoso?",
+   "options": [
+    {
+     "label": "Solo los mínimos exigidos (0,90 / 0,70 / 0,85)",
+     "pts": 0
+    },
+    {
+     "label": "Ejemplo del pliego: sensibilidad media 0,95, especificidad 0,90 y AUROC 0,95",
+     "pts": 31.67
+    },
+    {
+     "label": "Valores máximos (1 en las tres métricas)",
+     "pts": 55
+    }
+   ],
+   "cite": "ANX p.18–21",
+   "note": "Puntuación real con la fórmula del pliego (ponderación 5-3-2 por lesión). Las opciones son referencias; el diagnóstico debe calcular con los valores por lesión."
+  },
+  {
+   "id": "evidence",
+   "kind": "choice",
+   "name": "Evidencias científicas (calidad de las revistas)",
+   "pts": 10,
+   "question": "¿En qué cuartil JCR están las revistas donde se publicó el estudio de tu software?",
+   "options": [
+    {
+     "label": "Todas en 1.er cuartil JCR",
+     "pts": 10
+    },
+    {
+     "label": "Todas en 2.º cuartil JCR",
+     "pts": 8
+    },
+    {
+     "label": "Todas en 3.er cuartil JCR",
+     "pts": 5
+    },
+    {
+     "label": "Todas en 4.º cuartil JCR o solo en PubMed",
+     "pts": 2
+    }
+   ],
+   "cite": "ANX p.21–22",
+   "note": "En realidad es una media por publicación. El diagnóstico simplifica con la calidad media."
+  },
+  {
+   "id": "extra",
+   "kind": "choice",
+   "name": "Detección de lesiones dermatológicas adicionales",
+   "pts": 5,
+   "question": "¿Cuántas de las 10 lesiones adicionales de la lista detecta tu software con estudios válidos?",
+   "options": [
+    {
+     "label": "0 lesiones",
+     "pts": 0
+    },
+    {
+     "label": "1 lesión",
+     "pts": 0.5
+    },
+    {
+     "label": "2 lesiones",
+     "pts": 1
+    },
+    {
+     "label": "3 lesiones",
+     "pts": 1.5
+    },
+    {
+     "label": "4 lesiones",
+     "pts": 2
+    },
+    {
+     "label": "5 lesiones",
+     "pts": 2.5
+    },
+    {
+     "label": "6 lesiones",
+     "pts": 3
+    },
+    {
+     "label": "7 lesiones",
+     "pts": 3.5
+    },
+    {
+     "label": "8 lesiones",
+     "pts": 4
+    },
+    {
+     "label": "9 lesiones",
+     "pts": 4.5
+    },
+    {
+     "label": "10 lesiones",
+     "pts": 5
+    }
+   ],
+   "cite": "ANX p.22–23",
+   "note": "0,5 puntos por lesión, máximo 5."
+  },
+  {
+   "id": "mdr_class",
+   "kind": "choice",
+   "name": "Clase del marcado CE MDR",
+   "pts": 10,
+   "question": "¿Qué clase MDR tiene el software ofertado?",
+   "options": [
+    {
+     "label": "Clase IIb (mínimo exigido)",
+     "pts": 0
+    },
+    {
+     "label": "Clase III",
+     "pts": 10
+    }
+   ],
+   "cite": "ANX p.23 · PPT p.13"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 15,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "ANX p.24–25",
+  "note": "Solo se presume anormal si se cumplen a la vez el criterio económico y el de calidad (puntos automáticos un 15 % por encima de la media). Con dos ofertas, más de 20 puntos por debajo de la otra. Con una sola, más de 25 puntos por debajo del presupuesto. La regla de 15 puntos es sobre la media de tres o más ofertas."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 60,
+  "note": "Estimación nuestra para reunir publicaciones, certificados y el modelo del sobre 3. No sale de los pliegos."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.22 · ANX p.28",
+  "note": "El PCAP calcula el 5 % sobre el precio sin IVA; el Anexo I dice con IVA. Pendiente de aclarar."
+ },
+ "risk_flags": [
+  {
+   "id": "clinical",
+   "label": "Si el software baja de los mínimos clínicos en cualquier periodo, es incumplimiento grave de una obligación esencial",
+   "cite": "ANX p.42 · PPT p.11",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por disponibilidad, incidencias, desempeño y tiempo de respuesta, hasta el 50 % del precio",
+   "cite": "ANX p.30–36",
+   "weight": 2
+  },
+  {
+   "id": "mdr_keep",
+   "label": "Mantener el marcado CE MDR durante todo el contrato (obligación esencial)",
+   "cite": "ANX p.41–42",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito de la otra entidad; hay que disponer de sus medios durante todo el contrato.",
+  "ute": true,
+  "subcontracting": "Permitida con comunicación previa. Si se incumplen las condiciones, penalidad de hasta el 50 % del subcontrato.",
+  "cite": "PCAP p.7 · ANX p.17 · PCAP p.37–38 · ANX p.36"
+ },
+ "specific_checks": [
+  {
+   "text": "Certificado CE MDR del software ofertado, con la clase indicada, junto con las publicaciones y la información bibliométrica",
+   "cite": "ANX p.9 · PPT p.13"
+  },
+  {
+   "text": "Sensibilidad y especificidad de una misma lesión deben salir del mismo estudio. Si no hay estudio para una lesión, ese valor cuenta como cero",
+   "cite": "ANX p.19"
+  },
+  {
+   "text": "Solo cuentan las revistas indexadas en el JCR (Web of Science) o en PubMed, con copia del artículo donde se menciona el software",
+   "cite": "ANX p.9 · ANX p.21"
+  },
+  {
+   "text": "Plan de registro del software en la base de datos de la UE (RIA) antes de la adjudicación",
+   "cite": "PPT p.14"
+  },
+  {
+   "text": "Responsable de seguridad y suplente designados en 15 días desde la formalización",
+   "cite": "PPT p.18"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -9,
+   "task": "Reúne las publicaciones de cada lesión (copia y datos bibliométricos JCR o PubMed) para el sobre 3",
+   "cite": "ANX p.9 · ANX p.19–22",
+   "help": ""
+  },
+  {
+   "when": -7,
+   "task": "Obtén el certificado CE MDR del software ofertado y confirma su clase",
+   "cite": "ANX p.9 · PPT p.13",
+   "help": ""
+  },
+  {
+   "when": -4,
+   "task": "Rellena la proposición económica (modelo Anexo VIII) y los criterios automáticos del sobre 3",
+   "cite": "ANX p.9 · ANX p.18",
+   "help": ""
+  },
+  {
+   "when": -2,
+   "task": "Prepara el sobre 1: DEUC (Parte IV, apartado α), declaración responsable (Anexo II) y autorización tributaria",
+   "cite": "ANX p.9 · ANX4 p.1",
+   "help": ""
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Garantía definitiva: el PCAP dice 5 % sin IVA y el Anexo I dice 5 % con IVA",
+   "cite": "PCAP p.22 · ANX p.28"
+  },
+  {
+   "text": "Adscripción de medios: el Anexo I dice «no procede» y el Anexo II incluye un compromiso de adscripción",
+   "cite": "ANX p.17 · ANX4 p.1"
+  },
+  {
+   "text": "Regulación armonizada no marcada con claridad; con un valor estimado de 2.040.000 € podría estar sujeta, y el anuncio dice «no procede» para el DOUE",
+   "cite": "ANX p.8–9"
+  },
+  {
+   "text": "El PCAP describe 3 sobres y el Anexo I usa 2",
+   "cite": "PCAP p.16–17 · ANX p.9"
+  },
+  {
+   "text": "El Anexo VIII (criterios automáticos y proposición) no está en los documentos recibidos",
+   "cite": "ANX p.9 · ANX p.18"
+  },
+  {
+   "text": "El Anexo I llama «cualitativos» a los 80 puntos automáticos y dice que no hay juicio de valor",
+   "cite": "ANX p.18 · ANX p.23"
+  },
+  {
+   "text": "La fórmula del precio da puntos a la oferta igual al presupuesto (20 × mínima / presupuesto); el pliego no lo aclara",
+   "cite": "ANX p.18"
+  },
+  {
+   "text": "El orden de los criterios de desempate del PCAP no coincide con el del Anexo I",
+   "cite": "PCAP p.22 · ANX p.25–26"
+  },
+  {
+   "text": "Dirección del DPD: el PCAP y el Anexo IX dan direcciones distintas",
+   "cite": "PCAP p.71 · ANX7 p.1"
+  }
+ ]
+}

@@ -1,0 +1,198 @@
+{
+ "schema": 1,
+ "id": "21007933",
+ "reviewed": "2026-11-29",
+ "title": "Renovación de certificados digitales y sellado de tiempo de umivale Activa",
+ "buyer": "umivale Activa, Mutua Colaboradora con la Seguridad Social nº 3",
+ "buyer_key": "Gerencia umivale Activa, Mutua Colaboradora con la Seguridad Social número 3",
+ "province": "Valencia",
+ "cpv": "72222300",
+ "ref": "SER-26-0382-SIST",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=VWkt%2B2oNAa%2BopEMYCmrbmw%3D%3D",
+ "deadline": "2026-12-11",
+ "deadline_time": "14:00",
+ "questions_until": "2026-12-05",
+ "questions_cite": "PCAP p.10 · PCAP p.14",
+ "opening_days": null,
+ "opening_cite": "PCAP p.10",
+ "platform": "Portal de licitación de umivale Activa (PLYCA)",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Lote único: servicios de confianza y renovación de claves",
+   "budget": 13300.0,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.3–4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: un único contrato.",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "camerfirma",
+   "kind": "yesno",
+   "label": "Habilitación Camerfirma",
+   "rule": "Acreditación vigente de Camerfirma como distribuidor, partner o colaborador, o carta específica de Camerfirma para este procedimiento",
+   "question": "¿Tienes la acreditación vigente de Camerfirma como distribuidor, partner o colaborador, o una carta específica de Camerfirma para este procedimiento?",
+   "cite": "PCAP p.7 · PPT p.10",
+   "proof": "Acreditación de Camerfirma o carta específica"
+  },
+  {
+   "id": "solvency_econ",
+   "kind": "yesno",
+   "label": "Solvencia económica",
+   "rule": "El pliego pide un volumen anual de negocios de 1,5 veces el valor anual medio del contrato, pero también exime de acreditarla. El importe exacto no se indica",
+   "question": "¿Tu volumen anual de negocios en el mejor de los últimos tres años supera una vez y media el valor anual medio de este contrato?",
+   "cite": "PCAP p.6 · PCAP p.22",
+   "proof": "Cuentas anuales depositadas",
+   "note": "Contradicción en el pliego; conviene preguntar."
+  },
+  {
+   "id": "solvency_tech",
+   "kind": "yesno",
+   "label": "Solvencia técnica",
+   "rule": "Relación de servicios de igual naturaleza de los últimos tres años (importe, fecha y destinatario). También se exime de acreditarla",
+   "question": "¿Tienes una relación de servicios de igual naturaleza prestados en los últimos tres años?",
+   "cite": "PCAP p.6 · PCAP p.22",
+   "proof": "Relación de servicios con importe, fecha y destinatario",
+   "note": "Contradicción en el pliego."
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "Puntuación = 100 × oferta más baja / oferta que se valora. Precio máximo 13.300 € sin IVA. Cada concepto debe tener precio mayor que cero.",
+   "cite": "PCAP p.8–9 · ANX2 p.1"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 25,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.8–9",
+  "note": "Con 3 o más ofertas: más de 25 puntos porcentuales por debajo de la media. Con 2 ofertas: más de 20 puntos por debajo de la otra (no modelado en este motor). Con una sola oferta no es anormal."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de trabajo; estimar con el equipo. No hay compromiso de adscripción de medios (PCAP p.5)."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.5 · PCAP p.9"
+ },
+ "risk_flags": [
+  {
+   "id": "camerfirma",
+   "label": "Solo servicios de Camerfirma: sin habilitación no hay oferta",
+   "cite": "PCAP p.7 · PPT p.9–10",
+   "weight": 3
+  },
+  {
+   "id": "payment",
+   "label": "Forma de pago contradictoria entre PPT (pago único) y PCAP (mensual)",
+   "cite": "PPT p.11 · PCAP p.19",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora (0,60 € por 1.000 € diarios) y por ejecución defectuosa",
+   "cite": "PCAP p.44–45",
+   "weight": 2
+  },
+  {
+   "id": "devices",
+   "label": "Equipos con EDR certificado ENS nivel alto y gestión con Intune para acceder a M365",
+   "cite": "PCAP p.30",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no regula la integración de solvencia; la exención hace que no aplique en la práctica.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.21 · PCAP p.6 · PCAP p.39"
+ },
+ "specific_checks": [
+  {
+   "text": "Aportar la acreditación de Camerfirma o la carta específica dentro del sobre único",
+   "cite": "PCAP p.7 · PPT p.10"
+  },
+  {
+   "text": "Ofrecer precio para los 5 conceptos del Anexo II, todos mayores que cero y sin IVA",
+   "cite": "ANX2 p.1 · PCAP p.8"
+  },
+  {
+   "text": "No ofrecer servicios de otros prestadores de servicios de confianza",
+   "cite": "PPT p.9–10"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Pide a Camerfirma la acreditación de distribuidor o la carta para este procedimiento",
+   "cite": "PCAP p.7 · PPT p.10",
+   "help": "Plantilla de solicitud (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Envía las preguntas por el Portal de licitación (último día: 5 de diciembre)",
+   "cite": "PCAP p.10 · PCAP p.14",
+   "help": "Lista de preguntas sugeridas"
+  },
+  {
+   "when": -4,
+   "task": "Rellena el Anexo II con el precio de los 5 conceptos, sin IVA",
+   "cite": "ANX2 p.1",
+   "help": "Calculadora de precio (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Firma el Anexo I y reúne ROLECE, certificados de Hacienda y Seguridad Social y titularidad bancaria",
+   "cite": "PCAP p.9 · PCAP p.23 · ANX p.1",
+   "help": "Checklist de documentos (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Sube el sobre por el Portal: una segunda presentación anula la anterior",
+   "cite": "PCAP p.14",
+   "help": "Guía de presentación (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Solvencia: el pliego pide volumen de negocios y relación de servicios, pero también exime de acreditarlos",
+   "cite": "PCAP p.6 · PCAP p.22"
+  },
+  {
+   "text": "Forma de pago: el PPT dice pago único al inicio y el PCAP dice facturación mensual con pago al mes siguiente",
+   "cite": "PPT p.11 · PCAP p.19"
+  },
+  {
+   "text": "Inicio del contrato: el PCAP dice diciembre de 2026 y el PPT dice 1 de enero de 2027",
+   "cite": "PCAP p.5 · PPT p.11"
+  },
+  {
+   "text": "El Anexo II pide precio para la ceremonia de claves (no prorrogable), que el PPT no describe como servicio",
+   "cite": "ANX2 p.1 · PPT p.4–7"
+  },
+  {
+   "text": "Las cláusulas de los puntos 13.2.3 y 13.2.5 del PCAP hablan de la Seguridad Social, la GISS y el Ministerio, pero el comprador es umivale Activa",
+   "cite": "PCAP p.28–31"
+  }
+ ]
+}

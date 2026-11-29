@@ -1,0 +1,348 @@
+{
+ "schema": 1,
+ "id": "20985078",
+ "reviewed": "2026-11-29",
+ "title": "Plataforma de idiomas online para 100 licencias de la ESMUC",
+ "buyer": "Fundació per a l'Escola Superior de Música de Catalunya (ESMUC)",
+ "buyer_key": "Fundació per a l'Escola Superior de Música de Catalunya",
+ "province": "Barcelona",
+ "cpv": "48931000",
+ "ref": "26-12",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/248c8809-d6d6-4971-bd23-186352885576/300950967",
+ "deadline": "2026-12-10",
+ "deadline_time": "10:00",
+ "questions_until": "2026-12-03",
+ "questions_cite": "PCAP p.22",
+ "opening_days": null,
+ "opening_cite": "El pliego no lo indica",
+ "platform": "Plataforma de Contratación del Sector Público de Cataluña (contractaciopublica.cat)",
+ "envelopes": 3,
+ "judgement_pts": 50,
+ "lots": [
+  {
+   "n": 1,
+   "label": "100 licencias anuales de la plataforma (sin lotes)",
+   "budget": 48000,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.1",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes. Cada empresa puede presentar una sola oferta.",
+ "lots_rule_cite": "PCAP p.1 · PCAP p.22–23",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 72000,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor año de los últimos 3 de al menos 72.000 €",
+   "question": "¿Cuál fue tu volumen anual de negocios en tu mejor año de los 3 últimos disponibles?",
+   "unit": "€",
+   "cite": "PCAP p.2",
+   "proof": "Cuentas anuales aprobadas y depositadas en el registro",
+   "note": "Hay una cifra alternativa de 1,5 veces el valor estimado (144.000 €). Ver known_issues."
+  },
+  {
+   "id": "technical",
+   "kind": "number_min",
+   "min": 33600,
+   "label": "Solvencia técnica",
+   "rule": "Suministros similares (mismo objeto o CPV 48931000) que sumen al menos 33.600 € en el año de mayor ejecución de los últimos 3",
+   "question": "¿Cuánto facturaste en tu año de mayor volumen en suministros de software de formación similares en los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.3",
+   "proof": "Relación de suministros con importe, fecha y destinatario (público o privado)"
+  },
+  {
+   "id": "profes",
+   "kind": "yesno",
+   "label": "Profesorado de sesiones en directo",
+   "rule": "Titulación adecuada, al menos 2 años de experiencia con adultos y nivel C2 en la lengua que imparte (salvo lengua materna)",
+   "question": "¿Tu profesorado tiene titulación adecuada, 2 años de experiencia con adultos y nivel C2 en la lengua que imparte?",
+   "cite": "PPT p.3",
+   "proof": "Títulos y experiencia (el pliego no fija el documento)"
+  },
+  {
+   "id": "platform",
+   "kind": "yesno",
+   "label": "Requisitos mínimos de la plataforma",
+   "rule": "Inglés, francés, alemán e italiano de A1 a C2, prueba de nivel en línea, acceso desde móvil iOS y Android, certificado de formación",
+   "question": "¿Tu plataforma cubre inglés, francés, alemán e italiano de A1 a C2, con prueba de nivel, acceso desde móvil y certificado de formación?",
+   "cite": "PPT p.1–4",
+   "proof": "Demostración o documentación técnica del editor"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 36,
+   "formula": "linear_min",
+   "il": 48000,
+   "vp": 1,
+   "how": "Puntos = (1 − (tu oferta − la más baja) / 48.000) × 36. La más baja obtiene 36.",
+   "note": "Fórmula lineal respecto de la oferta más baja, no de la media.",
+   "cite": "PCAP p.8"
+  },
+  {
+   "id": "incidents",
+   "kind": "choice",
+   "name": "Reducción del plazo de incidencias",
+   "pts": 4,
+   "question": "¿En cuánto tiempo resolverás las incidencias ordinarias?",
+   "options": [
+    {
+     "label": "Resolver en 1 día hábil",
+     "pts": 4
+    },
+    {
+     "label": "Mantener 2 días hábiles (sin reducción)",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.8"
+  },
+  {
+   "id": "sat",
+   "kind": "choice",
+   "name": "Sesiones en directo los sábados",
+   "pts": 2,
+   "question": "¿Ofreces sesiones en directo los sábados?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 2
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.8–9"
+  },
+  {
+   "id": "sun",
+   "kind": "choice",
+   "name": "Sesiones en directo los domingos",
+   "pts": 2,
+   "question": "¿Ofreces sesiones en directo los domingos?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 2
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "night",
+   "kind": "choice",
+   "name": "Sesiones en directo de lunes a viernes desde las 20:00",
+   "pts": 2,
+   "question": "¿Ofreces sesiones en directo de lunes a viernes a partir de las 20:00?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 2
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "pronun",
+   "kind": "choice",
+   "name": "Herramienta de análisis de la pronunciación",
+   "pts": 4,
+   "question": "¿Incluye tu plataforma, sin coste adicional, una herramienta de pronunciación con retorno individual?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 4
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "j_func",
+   "kind": "judgement",
+   "name": "Calidad de funcionalidades de gestión, seguimiento y evaluación",
+   "pts": 20,
+   "how": "Cuatro subcriterios de 5 puntos (5, 3, 1 o 0 cada uno). Entorno de administración, seguimiento e informes, sistema de nivel y evaluación del progreso.",
+   "cite": "PCAP p.3–5"
+  },
+  {
+   "id": "j_auto",
+   "kind": "judgement",
+   "name": "Calidad y usabilidad del autoaprendizaje",
+   "pts": 16,
+   "how": "Cuatro subcriterios de 4 puntos (4 a 0). Se valora con acceso de demostración.",
+   "cite": "PCAP p.5–6"
+  },
+  {
+   "id": "j_cont",
+   "kind": "judgement",
+   "name": "Calidad, diversidad y adecuación de los contenidos",
+   "pts": 14,
+   "how": "Estructura (4), diversidad de actividades (4), multimedia (3) y refuerzo (3). Se valora con acceso de demostración.",
+   "cite": "PCAP p.6–8"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 15,
+  "single_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.9",
+  "note": "Interpretamos «15 punts percentuals» como 15 puntos porcentuales por debajo de la media de las ofertas. Conviene confirmarlo con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 30,
+  "note": "Estimación nuestra (no sale del pliego): DEUC, memoria con demostración, anexo de precio y acceso de demo."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.9",
+  "note": "El pliego no prevé garantía complementaria por baja anormal. La provisional no existe."
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Pago único anual tras activar las licencias y firmar la conformidad",
+   "cite": "PCAP p.37",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades del 5, 8 y 10 % del precio por incumplimiento",
+   "cite": "PCAP p.36",
+   "weight": 3
+  },
+  {
+   "id": "data",
+   "label": "Protección de datos: encargo, ubicación de servidores y transferencias fuera del EEE",
+   "cite": "PCAP p.11–12",
+   "weight": 2
+  },
+  {
+   "id": "convenio",
+   "label": "Condición esencial: mantener el convenio colectivo",
+   "cite": "PCAP p.10 · PCAP p.46–47",
+   "weight": 2
+  },
+  {
+   "id": "catalan",
+   "label": "Manuales e instrucciones de productos digitales en catalán",
+   "cite": "PCAP p.38–39",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito de disponer de los recursos durante todo el contrato. Una empresa no puede completar la solvencia de dos licitadores.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.18–19 · PCAP p.13 · PCAP p.44–45"
+ },
+ "specific_checks": [
+  {
+   "text": "El acceso de demostración sostiene 30 puntos (criterios 2 y 3). Prepara la demo con los ejercicios, contenidos y retorno que vas a enseñar.",
+   "cite": "PCAP p.5–6"
+  },
+  {
+   "text": "El precio o datos del sobre C dentro del sobre B provocan la exclusión.",
+   "cite": "PCAP p.24"
+  },
+  {
+   "text": "Antes de formalizar hay que declarar dónde están los servidores y desde dónde se prestan los servicios.",
+   "cite": "PCAP p.11–12 · PCAP p.30–31"
+  },
+  {
+   "text": "Una sola oferta por empresa. Si presentas dos, no se admite ninguna de las que hayas firmado.",
+   "cite": "PCAP p.22–23"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Envía tus preguntas por la Plataforma (antes del 3 de diciembre)",
+   "cite": "PCAP p.22",
+   "help": "Preguntas sobre IVA, expediente, solvencia y duración de las licencias"
+  },
+  {
+   "when": -5,
+   "task": "Activa la oferta en el Sobre Digital y guarda las contraseñas de cada sobre",
+   "cite": "PCAP p.20–21",
+   "help": "Sin contraseña no se abre el sobre"
+  },
+  {
+   "when": -4,
+   "task": "Prepara el sobre A: DEUC y declaración responsable (anexo 2)",
+   "cite": "PCAP p.23–24 · PCAP p.51–52",
+   "help": "DEUC por cada empresa si vas en UTE"
+  },
+  {
+   "when": -3,
+   "task": "Prepara el sobre B: memoria con criterios 1 a 3, sin precio y con demo lista",
+   "cite": "PCAP p.24–25",
+   "help": "Demostración de la plataforma (30 puntos)"
+  },
+  {
+   "when": -2,
+   "task": "Rellena el anexo 3 del sobre C: precio, plazo de incidencias, sesiones y pronunciación",
+   "cite": "PCAP p.25 · PCAP p.53",
+   "help": "Precio máximo 480 € por licencia"
+  },
+  {
+   "when": -1,
+   "task": "Sube los archivos (máximo 25 MB cada uno) y firma con certificado electrónico",
+   "cite": "PCAP p.22 · PCAP p.16",
+   "help": "Firma electrónica avanzada con certificado cualificado"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "IVA: el apartado B3 dice que el presupuesto de 48.000 € está exento; la cláusula 3.3 dice que incluye el IVA; el anexo 3 dice que está exento.",
+   "cite": "PCAP p.1 · PCAP p.14 · PCAP p.53"
+  },
+  {
+   "text": "Número de expediente: 26-12 en el pliego y el anexo 4; 26-10 en la cláusula de facturas y el anexo 3.",
+   "cite": "PCAP p.37 · PCAP p.53 · PCAP p.54"
+  },
+  {
+   "text": "Solvencia económica: 72.000 € en la cifra principal y 144.000 € (1,5 × valor estimado) en la vía alternativa.",
+   "cite": "PCAP p.2"
+  },
+  {
+   "text": "Duración de las licencias: el contrato dura un año desde el 1 de enero de 2027, pero cada licencia dura 12 meses desde su activación. El pliego no aclara la relación.",
+   "cite": "PCAP p.2 · PPT p.1"
+  },
+  {
+   "text": "El anexo 3 incluye líneas de disponibilidad adicional, ecoetiqueta y OEKO-TEX que no aparecen en los criterios de puntuación.",
+   "cite": "PCAP p.53 · PCAP p.8–9"
+  },
+  {
+   "text": "Los puntos sobre gastos de publicidad remiten al apartado S del cuadro, que no existe.",
+   "cite": "PCAP p.30–31 · PCAP p.13"
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+{
+ "schema": 1,
+ "id": "20987066",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento de 19 equipos HP de red de BASE (Tarragona)",
+ "buyer": "BASE - Gestió d'Ingressos",
+ "buyer_key": "BASE-Gestió d'Ingressos",
+ "province": "Tarragona",
+ "cpv": "32412000",
+ "ref": "1-2026/97-GEC",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/7ef78e2b-129d-4d40-9171-fc8dcf218e39/300947727",
+ "deadline": "2026-12-07",
+ "deadline_time": "23:59",
+ "questions_until": "2026-11-30",
+ "questions_cite": "PCAP p.12",
+ "opening_days": null,
+ "opening_cite": "El pliego no fija fecha de apertura (PCAP p.17)",
+ "platform": "Plataforma de Serveis de Contractació Pública de Catalunya (Sobre Digital)",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Mantenimiento de 19 equipos HP (2 años)",
+   "budget": 24239.96,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.2–3",
+ "max_lots_award": 1,
+ "max_lots_per_team": null,
+ "lots_rule": "Lote único: no se divide por tratarse de un solo producto.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 12119.98,
+   "label": "Solvencia económica",
+   "rule": "Volumen de negocio de los últimos 3 ejercicios igual o superior a 12.119,98 €",
+   "question": "¿Cuál fue tu volumen de negocio (facturación) en el mejor de los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Cuentas anuales (se piden solo al primer clasificado)",
+   "note": "El pliego no precisa si basta un año o si cuenta la media de los tres; conviene confirmarlo."
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 2,
+   "label": "Solvencia técnica: contratos similares",
+   "rule": "Haber ejecutado al menos 2 contratos de objeto similar, de 12.119,98 € o más por año, en los últimos 3 años",
+   "question": "¿Cuántos contratos de mantenimiento de equipos de red de al menos 12.119,98 € por año has hecho en los últimos 3 años?",
+   "unit": "",
+   "cite": "PCAP p.6",
+   "proof": "Certificados de buena ejecución",
+   "note": "El pliego no define qué es «objeto similar»."
+  },
+  {
+   "id": "subcontract_warranty",
+   "kind": "yesno",
+   "label": "Subcontratación del soporte",
+   "rule": "Si subcontratas el soporte, debe mantenerse la garantía oficial del fabricante",
+   "question": "Si subcontratas parte del soporte, ¿se mantiene la garantía oficial del fabricante de los equipos?",
+   "cite": "PCAP p.4",
+   "proof": "Declaración del subcontratista y acuerdo con el fabricante"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (precio)",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "Puntos = (oferta más barata / tu oferta) × 100. Se excluye la oferta que supere el precio unitario máximo o tenga precio 0 en algún equipo. El pliego no publica el precio unitario máximo.",
+   "cite": "PCAP p.16"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.16–17",
+  "note": "Con 2 ofertas: más de 20 puntos por debajo de la otra. Con 3 o más: más de 10 puntos por debajo de la media (con 3 ofertas, más de 25 puntos siempre es desproporcionada). Con 1 sola oferta: más de 25 % por debajo del presupuesto."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de dedicación; el coste depende del soporte del fabricante y de las incidencias de los equipos."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.4 · PCAP p.20",
+  "note": "No procede garantía provisional ni definitiva (procedimiento simplificado sumario)."
+ },
+ "risk_flags": [
+  {
+   "id": "single_invoice",
+   "label": "Factura única del 100 % tras activar el mantenimiento",
+   "cite": "PCAP p.21 · PCAP p.24",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidad del 10 % si no corriges deficiencias; hasta 50 % si subcontratas mal",
+   "cite": "PCAP p.23 · PCAP p.22",
+   "weight": 2
+  },
+  {
+   "id": "late_docs",
+   "label": "Si no presentas la documentación a tiempo: 3 % del presupuesto (727,20 €) y posible prohibición de contratar",
+   "cite": "PCAP p.19",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito de la otra entidad; si falta, la oferta es inadmisible.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.8 · PCAP p.13 · PCAP p.4"
+ },
+ "specific_checks": [
+  {
+   "text": "Indica en la oferta qué parte subcontratas; el soporte debe mantener la garantía del fabricante",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "Presenta un único PDF no editable por documento, firmado electrónicamente; otros formatos son motivo de exclusión",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "Solo puedes presentar una oferta; si vas en UTE, no puedes presentarte también sola",
+   "cite": "PCAP p.13"
+  },
+  {
+   "text": "Ofrece precio unitario para los 19 equipos con dos decimales; si falta alguno, la oferta se excluye",
+   "cite": "PCAP p.14 · PCAP p.16"
+  },
+  {
+   "text": "Guarda la clave del Sobre Digital: sin ella no se puede abrir la oferta",
+   "cite": "PCAP p.10–11"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -8,
+   "task": "Crea el acceso al Sobre Digital y guarda las claves de cada sobre",
+   "cite": "PCAP p.10",
+   "help": "Próximamente: guía paso a paso"
+  },
+  {
+   "when": -7,
+   "task": "Último día para enviar preguntas a BASE (con 7 días de antelación)",
+   "cite": "PCAP p.12",
+   "help": "Lista de preguntas sugeridas (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Prepara la oferta por equipo y la declaración responsable en PDF firmado",
+   "cite": "PCAP p.14 · PCAP p.30–33",
+   "help": "Plantilla del Anexo 1 (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Sube la oferta con margen; si usas el envío en dos fases, completa el documento en 24 horas",
+   "cite": "PCAP p.11",
+   "help": "Checklist de envío (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP dice que la tramitación es anticipada (art. 117.2 LCSP) y también ordinaria (art. 116)",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "El PCAP habla de sobre único, pero la cláusula 14 menciona «plantilla al sobre B»",
+   "cite": "PCAP p.13–14"
+  },
+  {
+   "text": "Plazos de documentación: 5 días hábiles (cl. 14.6), 7 días hábiles (cl. 19) y 3 días hábiles para justificar la baja anormal (cl. 17)",
+   "cite": "PCAP p.14 · PCAP p.17 · PCAP p.19"
+  },
+  {
+   "text": "El PCAP dice que la documentación técnica está en el PPT, pero el PPT no la lista",
+   "cite": "PCAP p.4 · PPT p.3–4"
+  },
+  {
+   "text": "La cláusula 16 menciona un valor máximo unitario que no aparece en los pliegos",
+   "cite": "PCAP p.16"
+  },
+  {
+   "text": "La fecha de cierre no figura en los pliegos; se toma del anuncio (7/12/2026 23:59)",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "El PCAP califica el contrato de suministro, aunque el objeto es mantenimiento",
+   "cite": "PCAP p.5 · PCAP p.2"
+  },
+  {
+   "text": "Se menciona la subrogación de personal sin régimen concreto ni número de trabajadores",
+   "cite": "PCAP p.25"
+  },
+  {
+   "text": "No se precisa si la solvencia económica de 3 años exige un año o la media",
+   "cite": "PCAP p.6"
+  }
+ ]
+}

@@ -1,0 +1,242 @@
+{
+ "schema": 1,
+ "id": "21018051",
+ "reviewed": "2026-11-29",
+ "title": "Digitalización de documentos de TVE (1957–1965) en el Archivo General de la Administración",
+ "buyer": "RTVE (Corporación de Radio y Televisión Española)",
+ "buyer_key": "Compras de la Corporación de Radio y Televisión Española S.A.",
+ "province": "Madrid",
+ "cpv": "79999100",
+ "ref": "S-05081-2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=D8B%2FbB3wSpZ6nTs9LZ9RhQ%3D%3D",
+ "deadline": "2026-12-14",
+ "deadline_time": "14:00",
+ "deadline_cite": "Anuncio PLACSP (los pliegos no fijan fecha)",
+ "questions_until": null,
+ "questions_cite": null,
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "Plataforma de Licitación Electrónica de RTVE",
+ "envelopes": 2,
+ "judgement_pts": 25,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Digitalización de la documentación del AGA (contrato único)",
+   "budget": 31564.0,
+   "months": 3
+  }
+ ],
+ "lots_cite": "PCAP p.2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Contrato único, sin lotes.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios en el ámbito del contrato en alguno de los 3 últimos ejercicios de al menos el 50 % del valor estimado (15.782 €)",
+   "question": "¿Cuál fue tu volumen de negocios anual en tu mejor año de los 3 últimos ejercicios?",
+   "unit": "€",
+   "cite": "PCAP p.4 · PCAP p.12",
+   "proof": "Cuentas anuales auditadas depositadas en el Registro Mercantil (o libros legalizados)"
+  },
+  {
+   "id": "similar_amount",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.5,
+   "label": "Solvencia técnica (importe)",
+   "rule": "Trabajos similares en el último año por un importe acumulado de al menos el 50 % del valor estimado (15.782 €)",
+   "question": "¿Cuánto has facturado en el último año en digitalización de papel histórico (con manipulación, escaneado y control de calidad)?",
+   "unit": "€",
+   "cite": "PCAP p.4 · PCAP p.12",
+   "proof": "Certificados de buena ejecución del cliente (órgano competente si es público)"
+  },
+  {
+   "id": "similar_refs",
+   "kind": "number_min",
+   "min": 2,
+   "label": "Solvencia técnica (referencias)",
+   "rule": "Al menos 2 referencias de trabajos similares en el último año",
+   "question": "¿Cuántas referencias de trabajos similares tienes en el último año?",
+   "unit": "",
+   "cite": "PCAP p.4 · PCAP p.12",
+   "proof": "Certificados de los clientes"
+  },
+  {
+   "id": "rolecsp",
+   "kind": "yesno",
+   "label": "Inscripción en ROLECSP",
+   "rule": "Inscrito en el Registro Oficial de Licitadores en la fecha final de presentación (o solicitud previa acreditada)",
+   "question": "¿Estás inscrito en el Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público (ROLECSP)?",
+   "cite": "PCAP p.4–5",
+   "proof": "Certificado de inscripción o acuse de la solicitud"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 75,
+   "formula": "proportional",
+   "how": "Puntos = 75 × (oferta más baja ÷ tu oferta). Una oferta un 10 % más cara saca unos 68,2 puntos.",
+   "cite": "PCAP p.7"
+  },
+  {
+   "id": "judge_method",
+   "kind": "judgement",
+   "name": "Metodología de trabajo con papel",
+   "pts": 10,
+   "how": "Manipulación de originales, adaptación del proceso y tratamiento de documentos frágiles",
+   "cite": "PCAP p.6",
+   "note": "Cuadro de p.7: 10 puntos."
+  },
+  {
+   "id": "judge_quality",
+   "kind": "judgement",
+   "name": "Control de calidad y trazabilidad",
+   "pts": 5,
+   "how": "Control de capturas, correspondencia originales-archivos y gestión de incidencias",
+   "cite": "PCAP p.6–7",
+   "note": "Texto de p.6: 10 puntos; cuadro de p.7: 5 puntos. Ver known_issues."
+  },
+  {
+   "id": "judge_conservation",
+   "kind": "judgement",
+   "name": "Capacidad para documentos en mal estado",
+   "pts": 5,
+   "how": "Medios para documentos frágiles, encuadernados o de formato especial",
+   "cite": "PCAP p.7",
+   "note": "Texto de p.7: 10 puntos; cuadro de p.7: 5 puntos. Ver known_issues."
+  },
+  {
+   "id": "judge_unassigned",
+   "kind": "judgement",
+   "name": "Calidad no desglosada en el cuadro",
+   "pts": 5,
+   "how": "El pliego fija 25 puntos de calidad, pero el cuadro solo reparte 20. Se incluye para que la suma sea 100; el reparto real hay que confirmarlo con el órgano.",
+   "cite": "PCAP p.7",
+   "note": "Puntos sin desglose: se reparten como juicio de valor. Ver known_issues."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 25,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.5",
+  "note": "El pliego habla de 25 puntos sobre la puntuación total, no sobre el precio. No hay umbral para oferta única. El 0,5 de aceptación es un supuesto nuestro."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de dedicación ni de equipo; no calculamos el esfuerzo."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.2–3"
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Plazo de pago contradictorio (60 días o 30 desde factura válida)",
+   "cite": "PCAP p.8 · PCAP p.25",
+   "weight": 2
+  },
+  {
+   "id": "delay",
+   "label": "Penalidad de hasta 1 % semanal por demora sobre el total del contrato",
+   "cite": "PCAP p.8",
+   "weight": 2
+  },
+  {
+   "id": "originals",
+   "label": "Responsable de daños a los originales, aunque no haya dolo",
+   "cite": "PPT p.4",
+   "weight": 3
+  },
+  {
+   "id": "penalties_cap",
+   "label": "Penalidades de hasta el 10 % por incidencia y el 50 % en total",
+   "cite": "PCAP p.8",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no dice si se puede integrar la solvencia de otra empresa.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.12 · PCAP p.8"
+ },
+ "specific_checks": [
+  {
+   "text": "Ubicación de servidores y subcontratación de servidores si hay datos personales",
+   "cite": "PCAP p.26"
+  },
+  {
+   "text": "Discos duros con todo el trabajo en 2 días laborables, a tu cargo",
+   "cite": "PPT p.8"
+  },
+  {
+   "text": "Parámetros de captura (300/400 ppp, TIFF 6.0, sRGB) y nombrado de ficheros por signatura",
+   "cite": "PPT p.5–6"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Prepara la declaración responsable (Anexo II) y el DEUC si procede (sobre administrativo)",
+   "cite": "PCAP p.12–13 · PCAP p.18",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -6,
+   "task": "Redacta la propuesta técnica con resumen ejecutivo, recursos técnicos y metodología",
+   "cite": "PPT p.8–9 · PCAP p.19",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el Anexo I con los precios unitarios (no pueden superar los máximos)",
+   "cite": "PCAP p.11",
+   "help": "Precio recomendado (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Sobres y puntos técnicos: el PCAP habla de dos sobres (A y B) y las condiciones generales de tres. El texto da 25 puntos a la calidad y 10 a cada criterio (30), el cuadro 10/5/5 (20) y deja 5 sin desglose. Hemos usado el cuadro de p.7 y añadido esos 5 puntos como criterio sin desglose para sumar 100.",
+   "cite": "PCAP p.3 · PCAP p.6–7 · PCAP p.19"
+  },
+  {
+   "text": "Valor estimado: presupuesto base 31.564,00 € sin IVA, pero la tabla y el anuncio dan 34.720,40 € (con 10 % de modificación). La solvencia (15.782 €) se calcula sobre 31.564 €.",
+   "cite": "PCAP p.2 · PCAP p.4 · PCAP p.12 · anuncio"
+  },
+  {
+   "text": "Plazo de pago: 60 días en la cláusula 13ª y 30 días desde factura válida en las condiciones generales.",
+   "cite": "PCAP p.8 · PCAP p.25"
+  },
+  {
+   "text": "Unidades: 70.000 folios A4 en el PCAP frente a unas 35.000 hojas (hasta 70.000 capturas) en el PPT.",
+   "cite": "PCAP p.2 · PPT p.1"
+  },
+  {
+   "text": "Anexo 1 (JSON) y Anexo III (metadatos) citados en el PPT, pero no incluidos en los documentos recibidos.",
+   "cite": "PPT p.7"
+  },
+  {
+   "text": "Plataforma, prórroga y recurso: los pliegos citan la plataforma de RTVE pero el anuncio está en la Plataforma de Contratación del Sector Público; el PCAP no prevé prórrogas pero las condiciones generales permiten hasta 9 meses; el recurso especial aparece solo «en su caso».",
+   "cite": "PCAP p.3 · PCAP p.17 · PCAP p.29 · anuncio"
+  }
+ ]
+}

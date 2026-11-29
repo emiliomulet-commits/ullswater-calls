@@ -1,0 +1,413 @@
+{
+ "schema": 1,
+ "id": "21017913",
+ "reviewed": "2026-11-28",
+ "title": "Servicios energéticos y renovación del alumbrado público de Morón de la Frontera",
+ "buyer": "Ayuntamiento de Morón de la Frontera",
+ "buyer_key": "Pleno del Ayuntamiento de Morón de la Frontera",
+ "province": "Sevilla",
+ "cpv": "71314000",
+ "ref": "8046/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Bv2ZPWMSWsUZDGvgaZEVxQ%3D%3D",
+ "deadline": "2027-01-04",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-23",
+ "questions_cite": "PCAP p.27",
+ "opening_days": null,
+ "opening_cite": "El pliego no indica fecha de apertura",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 49,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Contrato único: energía, mantenimiento, garantía total y obras de renovación del alumbrado público (15 años)",
+   "budget": 7108473.88,
+   "buildings": 1,
+   "months": 180
+  }
+ ],
+ "lots_cite": "PCAP p.9 · PCAP p.14",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se licita todo el contrato.",
+ "lots_rule_cite": "PCAP p.9",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 710847,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos 1,5 veces el valor anual medio del contrato. El pliego no da la cifra; 710.847 € es nuestro cálculo sobre el presupuesto base entre 15 años.",
+   "question": "¿Cuál fue tu facturación en el mejor de los últimos 3 años, en este tipo de actividad?",
+   "unit": "€",
+   "cite": "PCAP p.26",
+   "proof": "Cuentas anuales depositadas"
+  },
+  {
+   "id": "lightpoints",
+   "kind": "number_min",
+   "min": 4001,
+   "label": "Experiencia en puntos de luz",
+   "rule": "Servicios similares de gestión energética, mantenimiento o renovación de alumbrado en los últimos 3 años, de más de 4.000 puntos de luz",
+   "question": "¿Cuántos puntos de luz has gestionado, mantenido o renovado en un solo servicio en los últimos 3 años?",
+   "unit": "puntos de luz",
+   "cite": "PCAP p.26",
+   "proof": "Certificados del cliente con importe, fechas y destinatario"
+  },
+  {
+   "id": "led",
+   "kind": "number_min",
+   "min": 80,
+   "label": "Porcentaje LED en lo renovado o mantenido",
+   "rule": "Al menos un 80 % de los puntos renovados o mantenidos con tecnología LED",
+   "question": "¿Qué porcentaje de los puntos de luz de esos servicios era LED?",
+   "unit": "%",
+   "cite": "PCAP p.26",
+   "proof": "Relación de servicios y certificados"
+  },
+  {
+   "id": "btinstaller",
+   "kind": "yesno",
+   "label": "Instaladora y mantenedora de baja tensión",
+   "rule": "Empresa instaladora autorizada de baja tensión, registrada como instaladora y mantenedora (categoría especialista) en su comunidad y comunicada a Andalucía",
+   "question": "¿Eres empresa instaladora y mantenedora autorizada de baja tensión, o lo es un socio de la UTE?",
+   "cite": "PCAP p.25 · PCAP p.44",
+   "proof": "Certificado de inscripción o declaración responsable"
+  },
+  {
+   "id": "idae",
+   "kind": "yesno",
+   "label": "Proveedor de servicios energéticos del IDAE",
+   "rule": "Estar en el listado de proveedores de servicios energéticos del IDAE (art. 10 del RD 56/2016)",
+   "question": "¿Estás incluido en el listado de proveedores de servicios energéticos del IDAE, o lo está un socio de la UTE?",
+   "cite": "PCAP p.25 · PCAP p.44",
+   "proof": "Certificado de inclusión en el listado"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "600.000 € por siniestro, con sublímite patronal de 300.000 € por víctima, con póliza y recibo antes de firmar",
+   "question": "¿Tienes o puedes contratar un seguro de responsabilidad civil de 600.000 € por siniestro?",
+   "cite": "PCAP p.50 · PCAP p.62",
+   "proof": "Póliza y recibo"
+  },
+  {
+   "id": "financing",
+   "kind": "yesno",
+   "label": "Capacidad de financiar la inversión",
+   "rule": "La empresa adelanta unos 2,29 M€ sin IVA de obras y los recupera con los ahorros en 15 años. No es un requisito formal, pero es condición práctica.",
+   "question": "¿Puedes financiar, con fondos propios o bancarios, una inversión de unos 2,3 M€?",
+   "cite": "PCAP p.16 · ANX3 p.16",
+   "proof": "Carta de entidad financiera o plan de financiación"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 30,
+   "formula": "proportional",
+   "how": "Los 30 puntos son para la oferta más baja que no sea temeraria y el resto se reparte con la fórmula del pliego (parece llevar un cuadrado en la razón Bmín/Be)",
+   "cite": "PCAP p.37"
+  },
+  {
+   "id": "passthrough",
+   "kind": "choice",
+   "name": "Coeficiente de paso de la energía (pass through)",
+   "pts": 4,
+   "question": "¿Qué coeficiente de paso ofertarías para la revisión de la energía?",
+   "options": [
+    {
+     "label": "0 %",
+     "pts": 4
+    },
+    {
+     "label": "hasta 3 %",
+     "pts": 3
+    },
+    {
+     "label": "hasta 6 %",
+     "pts": 2
+    },
+    {
+     "label": "hasta 9 %",
+     "pts": 1
+    },
+    {
+     "label": "hasta 10 %",
+     "pts": 0.5
+    },
+    {
+     "label": "más de 10 %",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.38"
+  },
+  {
+   "id": "green",
+   "kind": "choice",
+   "name": "Energía 100 % renovable",
+   "pts": 3,
+   "question": "¿Garantizas el 100 % de energía renovable con garantía de origen?",
+   "options": [
+    {
+     "label": "Sí, 100 %",
+     "pts": 3
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.38"
+  },
+  {
+   "id": "cae",
+   "kind": "choice",
+   "name": "Reparto de CAE a favor del Ayuntamiento",
+   "pts": 4,
+   "question": "¿Qué porcentaje de los ingresos por CAE te quedarías tú?",
+   "options": [
+    {
+     "label": "50 % para ti (mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "45 %",
+     "pts": 1
+    },
+    {
+     "label": "40 %",
+     "pts": 2
+    },
+    {
+     "label": "35 %",
+     "pts": 3
+    },
+    {
+     "label": "30 %",
+     "pts": 4
+    }
+   ],
+   "cite": "PCAP p.39"
+  },
+  {
+   "id": "regulation",
+   "kind": "choice",
+   "name": "Nodos de regulación por punto de luz",
+   "pts": 10,
+   "question": "¿En cuántos puntos de luz instalarías un nodo de control y regulación?",
+   "options": [
+    {
+     "label": "Menos de 100",
+     "pts": 0
+    },
+    {
+     "label": "100 a 199",
+     "pts": 2
+    },
+    {
+     "label": "200 a 299",
+     "pts": 4
+    },
+    {
+     "label": "300 a 399",
+     "pts": 6
+    },
+    {
+     "label": "400 a 499",
+     "pts": 8
+    },
+    {
+     "label": "500 o más",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.39"
+  },
+  {
+   "id": "jv_general",
+   "kind": "judgement",
+   "name": "Requisitos generales (diagnóstico y mejoras)",
+   "pts": 5,
+   "how": "Análisis de la situación actual y propuestas de mejora; baremo muy buena 100 %, buena 75 %, regular 50 %, insuficiente 25 %",
+   "cite": "PCAP p.34–35"
+  },
+  {
+   "id": "jv_p1",
+   "kind": "judgement",
+   "name": "P1. Gestión y suministro energéticos",
+   "pts": 10,
+   "how": "Gestión energética, inventario, control de consumos, plataforma y control de eficiencia",
+   "cite": "PCAP p.35–36"
+  },
+  {
+   "id": "jv_p2p3",
+   "kind": "judgement",
+   "name": "P2 y P3. Mantenimiento y garantía total",
+   "pts": 14,
+   "how": "Plan de mantenimiento 7, servicio de guardia 3, registro de incidencias 4",
+   "cite": "PCAP p.36"
+  },
+  {
+   "id": "jv_p4",
+   "kind": "judgement",
+   "name": "P4. Mejora y renovación de las instalaciones",
+   "pts": 19,
+   "how": "Estética y calidades 6, propuesta lumínica 6, planificación 4, control de ejecución 3",
+   "cite": "PCAP p.36–37"
+  },
+  {
+   "id": "jv_other",
+   "kind": "judgement",
+   "name": "Conservación y mantenimiento no incluidos",
+   "pts": 1,
+   "how": "Protocolo de actuación, 1 punto",
+   "cite": "PCAP p.37"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 5,
+  "single_pct": 15,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.41",
+  "note": "Con 2 licitadores el umbral es 10 puntos por debajo de la otra oferta; con 3, 5 puntos por debajo de la media y desproporcionada por encima de 10; con 4 o más, 5 puntos por debajo de la media recalculada sin ofertas altas. Solo cuenta el precio."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 300,
+  "note": "Estimación nuestra: cinco memorias de hasta 380 hojas, modelo financiero, DEUC y oferta económica"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.46"
+ },
+ "risk_flags": [
+  {
+   "id": "financing",
+   "label": "Hay que financiar unos 2,29 M€ de inversión y recuperarlos en 15 años; P4 se cobra desde el año 2",
+   "cite": "PCAP p.16 · PCAP p.18",
+   "weight": 4
+  },
+  {
+   "id": "saving",
+   "label": "Ahorro mínimo garantizado del 60 %: no alcanzarlo es falta grave y se penaliza",
+   "cite": "PCAP p.23 · PCAP p.60",
+   "weight": 3
+  },
+  {
+   "id": "energy",
+   "label": "La empresa asume el precio de la energía con regularización y liquidación anual",
+   "cite": "PCAP p.19–22",
+   "weight": 3
+  },
+  {
+   "id": "legal",
+   "label": "Procedimiento ya anulado una vez por el TARC; riesgo de nuevo recurso o retraso",
+   "cite": "ANX2 p.1 · ANX8 p.1–3",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta 35.000 € por falta muy grave, con tope del 50 % del precio",
+   "cite": "PCAP p.61",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a medios de otras empresas (art. 75) con responsabilidad solidaria si es solvencia económica",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.24–25 · PCAP p.44–45 · PCAP p.54"
+ },
+ "specific_checks": [
+  {
+   "text": "Sobre B: archivos cifrados subidos por la sede electrónica del Ayuntamiento, con las claves en la Plataforma; máximos de 75, 75, 40, 150 y 40 hojas, y no se subsana tras el plazo",
+   "cite": "PCAP p.30–33"
+  },
+  {
+   "text": "Cualquier dato de precio o de criterios de fórmula dentro del sobre B es causa de exclusión",
+   "cite": "PCAP p.30 · PCAP p.33"
+  },
+  {
+   "text": "El cuadro de periodicidades del anexo 3 del PPT es obligatorio en el archivo 2; sin él no se valora el mantenimiento",
+   "cite": "PCAP p.30 · PPT p.18"
+  },
+  {
+   "text": "Cada modelo de luminaria necesita ensayos, marcado CE y fichas IDAE-CEI, y garantía firmada por el fabricante",
+   "cite": "PCAP p.31–32"
+  },
+  {
+   "text": "Declaración del Anexo 4 (aceptación de la instalación) en el sobre A",
+   "cite": "PCAP p.30 · PCAP p.75"
+  },
+  {
+   "text": "Ofertas por encima del presupuesto de cualquier prestación se rechazan",
+   "cite": "PCAP p.15 · PCAP p.33–34"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -30,
+   "task": "Decide si vas solo o en UTE con una empresa con habilitación del IDAE y baja tensión, y asegura la financiación",
+   "cite": "PCAP p.24–25",
+   "help": "Socio o financiador para la UTE"
+  },
+  {
+   "when": -23,
+   "task": "Último día para preguntar por la Plataforma (precio, revisión de P2/P3, solvencia y energía verde)",
+   "cite": "PCAP p.27",
+   "help": "Lista de preguntas sugeridas"
+  },
+  {
+   "when": -20,
+   "task": "Redacta las cinco memorias del sobre B respetando los límites de hojas",
+   "cite": "PCAP p.30–33",
+   "help": "Esquema de memoria por criterio"
+  },
+  {
+   "when": -8,
+   "task": "Rellena y firma el DEUC y el Anexo 4 (sobre A)",
+   "cite": "PCAP p.29–30 · PCAP p.75",
+   "help": "Borrador del DEUC"
+  },
+  {
+   "when": -3,
+   "task": "Cifra los archivos del sobre B, sube los archivos por la sede y las claves por la Plataforma, y prepara el sobre C",
+   "cite": "PCAP p.30–34",
+   "help": "Rebaja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El criterio de energía verde da 3 puntos por algo que el PPT ya exige a todas las empresas",
+   "cite": "PCAP p.38 · PPT p.13"
+  },
+  {
+   "text": "La fórmula del precio no se lee completa (parece llevar un cuadrado)",
+   "cite": "PCAP p.37"
+  },
+  {
+   "text": "El plazo de revisión de precios de P2 y P3 es contradictorio (2 años y 20 % frente a «a partir del segundo año»)",
+   "cite": "PCAP p.19 · PCAP p.22"
+  },
+  {
+   "text": "El pliego no da la cifra de la solvencia económica (1,5 veces el valor anual medio)",
+   "cite": "PCAP p.26"
+  },
+  {
+   "text": "El estudio de viabilidad habla de 20 años y de concesión no armonizada, frente a los 15 años y SARA del PCAP",
+   "cite": "ANX3 p.27 · PCAP p.13"
+  }
+ ]
+}

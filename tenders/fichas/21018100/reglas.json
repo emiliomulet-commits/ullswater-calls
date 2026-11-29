@@ -1,0 +1,270 @@
+{
+ "schema": 1,
+ "id": "21018100",
+ "reviewed": "2026-11-29",
+ "title": "Proyecto y dirección de obra de la red de telecomunicaciones de los Paradores de Ayamonte y Hondarribia",
+ "buyer": "Paradores de Turismo de España",
+ "buyer_key": "Paradores de Turismo de España, S.M.E., S.A.",
+ "province": "Huelva y Guipúzcoa",
+ "cpv": "71000000",
+ "ref": "21018100",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=3vsg3XYBv014zIRvjBVCSw%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.4",
+ "opening_days": null,
+ "opening_cite": "PCAP p.12",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Parador de Ayamonte (Huelva)",
+   "budget": 14500,
+   "buildings": 1,
+   "months": null
+  },
+  {
+   "n": 2,
+   "label": "Parador de Hondarribia (Guipúzcoa)",
+   "budget": 14500,
+   "buildings": 1,
+   "months": null
+  }
+ ],
+ "lots_cite": "PCAP p.9–10",
+ "max_lots_award": 2,
+ "max_lots_per_team": null,
+ "lots_rule": "El pliego no limita el número de lotes que puede ganar una empresa. Cada lote se adjudica por separado.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor año de los últimos 3 de al menos el importe base del lote",
+   "question": "¿Cuál fue tu volumen anual de negocios en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.5–6",
+   "proof": "Declaración responsable del volumen anual de negocios"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.5,
+   "label": "Solvencia técnica",
+   "rule": "Dos trabajos similares en 2023–2026 de al menos el 50 % del lote (7.250 €) cada uno. La cifra que se pide es el importe del segundo trabajo más alto",
+   "question": "¿Cuál es el importe, sin IVA, de tu segundo trabajo más grande de servicios similares entre 2023 y 2026?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Certificados de buena ejecución expedidos por el cliente"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Técnico redactor y director de obra",
+   "rule": "Titulación habilitante y al menos 8 años de experiencia",
+   "question": "¿Tu técnico redactor y director de obra tiene la titulación habilitante y al menos 8 años de experiencia?",
+   "cite": "ANX3 p.1 · PCAP p.6",
+   "proof": "Titulación y currículum verificable"
+  },
+  {
+   "id": "visit",
+   "kind": "yesno",
+   "label": "Visita al Parador",
+   "rule": "Certificado de visita al Parador de cada lote al que te presentas, firmado y sellado",
+   "question": "¿Ya has visitado el Parador del lote al que te quieres presentar y tienes el certificado firmado?",
+   "cite": "PCAP p.6",
+   "proof": "Anexo XI firmado y sellado por el Parador"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "600.000 € por siniestro, con sublímite de 300.000 € por víctima, antes de la adjudicación",
+   "question": "¿Tienes una póliza de responsabilidad civil de 600.000 € por siniestro con sublímite de 300.000 € por víctima?",
+   "cite": "PCAP p.13 · PCAP p.19",
+   "proof": "Póliza y último recibo"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "do",
+   "label": "Técnico redactor y director de obra",
+   "short": "redacción y dirección de obra"
+  }
+ ],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 49,
+   "formula": "linear_min",
+   "how": "49 × (1 − (tu precio − precio de la mejor oferta) / precio máximo de licitación), por lote. Precio máximo: 14.500 € sin IVA por lote.",
+   "cite": "PCAP p.11",
+   "note": "Fórmula lineal según el pliego."
+  },
+  {
+   "id": "tech_exp",
+   "kind": "choice",
+   "name": "Experiencia del técnico en instalaciones de telecomunicaciones",
+   "pts": 51,
+   "question": "¿Cuántos trabajos de instalaciones de telecomunicaciones con certificado tiene tu técnico redactor y director de obra?",
+   "options": [
+    {
+     "label": "Sin trabajos acreditados de telecomunicaciones",
+     "pts": 0
+    },
+    {
+     "label": "Experiencia acreditada intermedia",
+     "pts": 25
+    },
+    {
+     "label": "Experiencia acreditada alta, por encima de la media del resto",
+     "pts": 51
+    }
+   ],
+   "cite": "PCAP p.11",
+   "note": "El pliego no fija tramos ni umbrales: la fórmula es proporcional a la mejor oferta y el texto dice «50 puntos por justificación» y «hasta 100 puntos». Las opciones son orientativas hasta confirmar con el órgano de contratación."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.11–13",
+  "note": "El pliego no regula baja anormal ni temeraria. No se aplica ningún umbral. El supuesto de aceptación (0,5) es de la calculadora."
+ },
+ "effort": {
+  "kind": "presence",
+  "weeks_per_building": null,
+  "default_hours_week": null,
+  "note": "El pliego no indica la duración de las obras, así que no se puede calcular la presencia. Mínimo: una visita semanal por Parador (PCAP p.8)."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.19",
+  "note": "5 % del importe de adjudicación por lote, sin IVA. El pliego no regula garantía provisional."
+ },
+ "risk_flags": [
+  {
+   "id": "milestones",
+   "label": "Cobro por fases: 20 %, 30 % y 50 % mensual, con pago a 60 días",
+   "cite": "PCAP p.25–26",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por retraso (1 % diario) y por visitas semanales incumplidas",
+   "cite": "PCAP p.18",
+   "weight": 3
+  },
+  {
+   "id": "design_errors",
+   "label": "Responsabilidad por errores de proyecto que encarecen la obra",
+   "cite": "PCAP p.18 · PCAP p.2",
+   "weight": 3
+  },
+  {
+   "id": "modifications",
+   "label": "Modificaciones previstas sin precios nuevos y cambios de alcance de hasta el 25 %",
+   "cite": "PCAP p.21–24",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no regula la integración de solvencia con medios de terceros. Sí admite UTE con acumulación de solvencias.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.6–7 · PCAP p.19–20"
+ },
+ "specific_checks": [
+  {
+   "text": "Hay que ofertar la totalidad de los trabajos del lote; si no, se excluye la oferta",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "Ninguna oferta puede superar el presupuesto del lote (14.500 € sin IVA) o queda desechada",
+   "cite": "PCAP p.10 · ANX p.1"
+  },
+  {
+   "text": "Las ofertas deben ir firmadas electrónicamente y presentarse por la Plataforma, o quedan inadmitidas",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "Si tienes 50 o más trabajadores, debes declarar el 2 % de discapacidad y el plan de igualdad",
+   "cite": "PCAP p.5"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Pide la visita al Parador de tu lote y consigue el certificado firmado (Anexo XI)",
+   "cite": "PCAP p.6",
+   "help": "Contactos de los Paradores en el PCAP"
+  },
+  {
+   "when": -6,
+   "task": "Reúne los certificados de trabajos similares y de experiencia del técnico",
+   "cite": "PCAP p.6 · PCAP p.8",
+   "help": "Lista de trabajos con importes y fechas"
+  },
+  {
+   "when": -4,
+   "task": "Prepara el sobre 1: declaraciones (Anexos III, IV, V, VI, VIII, IX y X) y solvencia",
+   "cite": "PCAP p.4–8 · ANX3 p.1",
+   "help": "Modelos incluidos en los anexos"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el Anexo I de cada lote (base, IVA y total) en el sobre 2",
+   "cite": "ANX p.1 · PCAP p.8",
+   "help": "Rebaja recomendada por lote"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El pliego de condiciones exige ofertar la totalidad de los trabajos; el pliego técnico dice que algunas partidas pueden descartarse según cada Parador",
+   "cite": "PCAP p.12 · PPT p.4"
+  },
+  {
+   "text": "El criterio de experiencia dice «50 puntos por justificación» y «hasta 100 puntos», pero el bloque técnico vale 51 puntos",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "El pliego técnico pide UTP/FTP Cat 6A y fibra LC; el documento de instalaciones habla de UTP Cat 6 y conectores SC",
+   "cite": "PPT p.2 · ANX10 p.4"
+  },
+  {
+   "text": "La cláusula de garantía dice que no procede plazo de garantía, pero la duración incluye periodos de garantía",
+   "cite": "PCAP p.17 · PCAP p.19"
+  },
+  {
+   "text": "El certificado de visita (Anexo XI) es obligatorio y no se incluye entre los documentos recibidos",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "El pliego no regula baja anormal ni temeraria; la calculadora no aplica ningún umbral",
+   "cite": "PCAP p.11–13"
+  },
+  {
+   "text": "La penalidad del 3 % no aclara si se calcula por lote o sobre el presupuesto total",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "La hora de cierre (14:00) procede del anuncio de la Plataforma, no del texto de los pliegos",
+   "cite": "PCAP p.3"
+  }
+ ]
+}

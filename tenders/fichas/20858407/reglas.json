@@ -1,0 +1,215 @@
+{
+ "schema": 1,
+ "id": "20858407",
+ "reviewed": "2026-11-29",
+ "title": "Soporte y mantenimiento de bases de datos MS SQL Server en el Parc Sanitari Pere Virgili",
+ "buyer": "Parc Sanitari Pere Virgili",
+ "buyer_key": "Parc Sanitari Pere Virgili",
+ "province": null,
+ "cpv": "72267100",
+ "ref": "26/311",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/010a3707-a432-4dcc-9734-caa733cadbb1/300927109",
+ "deadline": "2026-12-09",
+ "deadline_time": "15:00",
+ "questions_until": "2026-11-27",
+ "questions_cite": "PCAP p.13–14",
+ "opening_days": null,
+ "opening_cite": "PCAP p.19–20",
+ "platform": "Plataforma de Serveis de Contractació Pública (Sobre Digital) según PCAP; anuncio en PLACSP",
+ "envelopes": null,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Soporte, mantenimiento y bolsa de horas de MS SQL Server",
+   "budget": 134400,
+   "months": null
+  }
+ ],
+ "lots_cite": "Anuncio · PCAP p.4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Un único lote según los documentos recibidos. El cuadro de características podría dividirlo.",
+ "lots_rule_cite": "PCAP p.10",
+ "requirements": [
+  {
+   "id": "pm_years",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Experiencia del jefe de proyecto",
+   "rule": "Al menos 3 años demostrables administrando MS SQL Server avanzado (el pliego dice entre 3 y 5 años)",
+   "question": "¿Cuántos años de experiencia demostrable en administración avanzada de MS SQL Server tiene tu jefe de proyecto?",
+   "unit": "años",
+   "cite": "PPT p.7",
+   "proof": "Currículum y certificados de proyectos similares"
+  },
+  {
+   "id": "pm_degree",
+   "kind": "yesno",
+   "label": "Titulación del jefe de proyecto",
+   "rule": "Titulación universitaria en ingeniería",
+   "question": "¿Tu jefe de proyecto tiene titulación universitaria en ingeniería?",
+   "cite": "PPT p.7",
+   "proof": "Título universitario"
+  },
+  {
+   "id": "team_years",
+   "kind": "number_min",
+   "min": 1,
+   "label": "Experiencia del equipo",
+   "rule": "Dos perfiles, cada uno con al menos 1 año en tareas similares",
+   "question": "¿Cuántos años de experiencia en tareas similares tiene el técnico menos experimentado de los dos que propones?",
+   "unit": "años",
+   "cite": "PPT p.8",
+   "proof": "Currículum y referencias"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "pm",
+   "label": "Jefe de proyecto (ingeniero universitario)",
+   "short": "jefe de proyecto"
+  },
+  {
+   "id": "team",
+   "label": "Técnico del equipo de trabajo",
+   "short": "equipo"
+  }
+ ],
+ "roles_question": "¿Cuántos años de experiencia en tareas similares tiene cada técnico del equipo?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (provisional)",
+   "pts": 100,
+   "formula": "linear_min",
+   "how": "Provisional: el cuadro de características no se ha recibido y los pliegos no fijan criterios de adjudicación. Se supone que el precio puntúa el 100 %. Se sustituirá por los criterios reales cuando se reciba el cuadro.",
+   "cite": "PCAP p.14",
+   "note": "No hay criterios de juicio de valor en los documentos recibidos (judgement_pts = 0). Si el cuadro añade criterios, esta hoja debe rehacerse."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.22",
+  "note": "El PCAP fija un umbral del 20 % por debajo de la media. Entre el 15 % y el 20 % se analizan además los criterios automáticos. Si solo hay una oferta, el pliego no fija porcentaje."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 200,
+  "period": "año",
+  "cite": "PPT p.5",
+  "note": "Solo la bolsa de horas. El soporte 24x7 no tiene horas fijas en el pliego."
+ },
+ "guarantee": {
+  "definitive_pct": null,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.26",
+  "note": "Garantía definitiva según el cuadro de características, que no se ha recibido."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades por incumplir niveles de servicio: 5 %, 3 % o 1 % de la facturación mensual; resolución tras 3 penalizaciones en meses distintos",
+   "cite": "PPT p.10–11",
+   "weight": 3
+  },
+  {
+   "id": "hours_bag",
+   "label": "Bolsa de 200 horas que el Parc no está obligado a agotar",
+   "cite": "PPT p.5",
+   "weight": 2
+  },
+  {
+   "id": "onsite",
+   "label": "Atención 24x7 y presencia física en 4 horas si no se resuelve en remoto",
+   "cite": "PPT p.10",
+   "weight": 2
+  },
+  {
+   "id": "labour",
+   "label": "Penalidades y resolución por incumplimientos laborales, de subrogación o de convenio",
+   "cite": "PCAP p.30 · PCAP p.42",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito de la otra entidad; para títulos y experiencia, solo si esa entidad presta los servicios",
+  "ute": true,
+  "ute_note": "Responden de forma solidaria; la UTE debe durar al menos lo que el contrato",
+  "subcontracting": null,
+  "subcontracting_note": "Según el cuadro de características; hay que indicar la parte y el perfil en la oferta",
+  "cite": "PCAP p.9–10 · PCAP p.35 · PCAP p.39"
+ },
+ "specific_checks": [
+  {
+   "text": "El jefe de proyecto debe tener titulación de ingeniería y entre 3 y 5 años de experiencia en MS SQL Server",
+   "cite": "PPT p.7"
+  },
+  {
+   "text": "Antes de intervenir, el técnico debe presentarse en el departamento del Parc; no puede parar hasta cerrar la incidencia",
+   "cite": "PPT p.10"
+  },
+  {
+   "text": "Incluir en el sobre B información que deba ir en el sobre C provoca la exclusión",
+   "cite": "PCAP p.17"
+  },
+  {
+   "text": "Declarar posibles conflictos de interés al presentar la oferta",
+   "cite": "PCAP p.36"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Pide por escrito al Parc el cuadro de características y los criterios de adjudicación",
+   "cite": "PCAP p.1–2 · PCAP p.4–5"
+  },
+  {
+   "when": -6,
+   "task": "Reúne currículums del jefe de proyecto y del equipo con años de experiencia y titulación",
+   "cite": "PPT p.7–8"
+  },
+  {
+   "when": -4,
+   "task": "Prepara la oferta en PDF, en catalán, con cada archivo de hasta 25 MB",
+   "cite": "PCAP p.13"
+  },
+  {
+   "when": -2,
+   "task": "Firma con certificado digital, sube la oferta al Sobre Digital y guarda la contraseña de cada sobre",
+   "cite": "PCAP p.8 · PCAP p.11–12"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El anuncio dice 134.400 € sin IVA; el PCAP dice que el presupuesto base incluye IVA.",
+   "cite": "Anuncio · PCAP p.4"
+  },
+  {
+   "text": "Las penalidades del PPT (5 %, 3 % y 1 % mensual) no coinciden con las escalas del PCAP (5 % leve, 10 % grave, 50 % total) y el procedimiento sancionador remite al PCAP, que no lo detalla.",
+   "cite": "PPT p.10–11 · PCAP p.29–30"
+  },
+  {
+   "text": "La tabla de penalidades tiene una cifra ilegible («1!») en incidencias medias y bajas.",
+   "cite": "PPT p.10"
+  },
+  {
+   "text": "El inventario incluye servidores Linux con MySQL, PostgreSQL y MariaDB que el objeto no menciona.",
+   "cite": "PPT p.3"
+  },
+  {
+   "text": "El PCAP habla de la plataforma catalana y de Sobre Digital; el anuncio figura en PLACSP.",
+   "cite": "PCAP p.7 · PCAP p.10–11 · Anuncio"
+  },
+  {
+   "text": "El anexo de protección de datos menciona «subministrament» en lugar de servicio.",
+   "cite": "PCAP p.44"
+  }
+ ]
+}

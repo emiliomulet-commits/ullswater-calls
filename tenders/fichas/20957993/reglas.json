@@ -1,0 +1,262 @@
+{
+ "schema": 1,
+ "id": "20957993",
+ "reviewed": "2026-11-29",
+ "title": "Oficina técnica de la Capitalidad Gastronómica 2027 de Santa Cruz de Tenerife",
+ "buyer": "Sociedad de Desarrollo de Santa Cruz de Tenerife, S.A.U.",
+ "buyer_key": "Consejo de Administración de la Sociedad de Desarrollo de Santa Cruz de Tenerife, S.A.U.",
+ "province": "Santa Cruz de Tenerife",
+ "cpv": "72224000",
+ "ref": "No consta en los documentos",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=52oGX8Av5qpq1DdmE7eaXg%3D%3D",
+ "deadline": "2026-12-03",
+ "deadline_time": "23:59",
+ "questions_until": "2026-11-23",
+ "questions_cite": "ANX p.8 · PCAP p.8 (según PCAP, el límite sería el 21 de noviembre)",
+ "opening_days": null,
+ "opening_cite": "El pliego no lo indica",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 48,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Oficina técnica completa (contrato único, sin lotes)",
+   "budget": 150000,
+   "months": null
+  }
+ ],
+ "lots_cite": "ANX p.1–2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: un único contrato.",
+ "lots_rule_cite": "ANX p.1–2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 150.000 € sin IVA en el mejor de los 3 últimos años",
+   "question": "¿Cuál fue tu facturación sin IVA en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "ANX p.8–9",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil o inscripción en el registro oficial de licitadores"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Experiencia en servicios similares",
+   "rule": "En el año de mayor ejecución de los 3 últimos, al menos 105.000 € (70 % del valor estimado) en servicios de igual o similar naturaleza",
+   "question": "¿Cuánto facturaste en servicios similares en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "ANX p.10–11",
+   "proof": "Certificados de servicios con importe, fechas y destinatario"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo de 4 personas",
+   "rule": "Responsable de dirección y gestión, asesor/a de marketing y experto/a en contratación pública (título universitario y 4 años de experiencia cada uno) y asesor/a gastronómico/a (título de cocina y 5 años como cocinero/a o chef)",
+   "question": "¿Tienes un equipo de cuatro personas con esos títulos y años de experiencia, incluido un cocinero o chef con 5 años?",
+   "cite": "ANX p.11–16",
+   "proof": "Copias de títulos, certificados de empresa, contratos e informes de vida laboral (solo del adjudicatario)"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Pólizas de responsabilidad civil. El pliego no indica importe.",
+   "question": "¿Tienes una póliza de responsabilidad civil profesional vigente?",
+   "cite": "PCAP p.6",
+   "proof": "Póliza y recibo"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "dir",
+   "label": "Responsable de dirección y gestión del proyecto (4 años)",
+   "short": "dirección y gestión"
+  },
+  {
+   "id": "mkt",
+   "label": "Asesor/a de marketing (4 años)",
+   "short": "marketing"
+  },
+  {
+   "id": "contr",
+   "label": "Experto/a en contratación pública (4 años)",
+   "short": "contratación pública"
+  },
+  {
+   "id": "gastro",
+   "label": "Asesor/a gastronómico/a (5 años como cocinero/a o chef)",
+   "short": "gastronomía"
+  }
+ ],
+ "roles_question": "¿Cuántos años de experiencia acreditable tiene cada perfil?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 52,
+   "formula": "log_min",
+   "how": "La mayor rebaja puntúa 52. El resto: 52 × (1 + log10(oferta más baja ÷ tu oferta)). Un 10 % más cara que la más baja da unos 49,8 puntos. Sin puntos negativos.",
+   "cite": "ANX p.17–18",
+   "note": "Fórmula logarítmica según el cuadro; el motor debe implementarla tal cual. Si se toma el presupuesto con IGIC como referencia, los puntos cambian (ver known_issues)."
+  },
+  {
+   "id": "memoria",
+   "kind": "judgement",
+   "name": "Memoria técnica (juicio de valor)",
+   "pts": 48,
+   "how": "Seis bloques (20 + 10 + 6) y calidad general (12). Cada apartado: excelente 100 %, bueno 75 %, apto 50 %, insuficiente 25 %, muy deficiente 0 %. Mínimo 24 puntos.",
+   "cite": "ANX p.17–24",
+   "sub": [
+    [
+     "Propuesta metodológica (20)",
+     20
+    ],
+    [
+     "Club Degusta Santa Cruz (10)",
+     10
+    ],
+    [
+     "Seguimiento y cuadro de mando (6)",
+     6
+    ],
+    [
+     "Calidad general (12)",
+     12
+    ]
+   ],
+   "note": "Se aplica la escala de valoración del cuadro; el mínimo de 24 puntos es de exclusión."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.10",
+  "note": "El cuadro no fija umbral. Se remite al artículo 85 del RGLCAP; los valores 10 puntos y 25 % son los de ese artículo y deben confirmarse con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas. El coste se reparte con dedicación del 100 % para dirección y para experto en contratación, y del 50 % para asesor gastronómico y de marketing (PPT p.13)."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "ANX p.5"
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Cobro mensual condicionado al informe de conformidad; 10 % final tras la memoria anual",
+   "cite": "ANX p.3–4",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades del 10 % del precio sin IGIC",
+   "cite": "ANX p.25",
+   "weight": 3
+  },
+  {
+   "id": "suppliers",
+   "label": "Responsabilidad total por los pagos a proveedores, sin acción directa de estos contra la Sociedad",
+   "cite": "ANX p.3–4",
+   "weight": 2
+  },
+  {
+   "id": "team_lock",
+   "label": "Equipo de 4 perfiles adscrito; cambios solo con aviso previo y perfil igual o superior",
+   "cite": "ANX p.16",
+   "weight": 2
+  },
+  {
+   "id": "dashboard",
+   "label": "Cuadro de mando entregable sin coste extra y con acceso permanente",
+   "cite": "PPT p.11",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se puede completar la solvencia técnica con otra entidad, con compromiso escrito. El pliego no menciona la económica.",
+  "ute": true,
+  "subcontracting": "Permitida salvo dirección y gestión del proyecto y tareas de contratación pública",
+  "cite": "ANX p.6 · ANX p.11 · ANX p.16 · ANX p.24–25"
+ },
+ "specific_checks": [
+  {
+   "text": "El perfil de asesor/a gastronómico/a exige título de cocina específico (no vale formación general) y 5 años como cocinero/a o chef",
+   "cite": "ANX p.15–16"
+  },
+  {
+   "text": "Sobre 1 no puede contener ningún dato de los criterios automáticos ni del juicio de valor, o la oferta puede excluirse",
+   "cite": "ANX p.6"
+  },
+  {
+   "text": "La memoria no debe incluir información de precio; si la incluye, se excluye la oferta. Lo que pase de 40 páginas no se valora",
+   "cite": "ANX p.23"
+  },
+  {
+   "text": "Si la oferta económica supera el presupuesto, se excluye. Revisar la base de comparación con IGIC",
+   "cite": "ANX p.7"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -3,
+   "task": "Reúne el DEUC y el compromiso de UTE si la hay (archivo 1, sin datos de precio ni de memoria)",
+   "cite": "ANX p.6",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Prepara la memoria técnica de máximo 40 páginas en los seis bloques (archivo 2)",
+   "cite": "ANX p.23",
+   "help": "Estructura de la memoria según la tabla del cuadro"
+  },
+  {
+   "when": -1,
+   "task": "Rellena la oferta económica sin IGIC, con el IGIC como partida aparte (archivo 3, Anexo III)",
+   "cite": "ANX p.7 · ANX p.27",
+   "help": "Cálculo de la fórmula logarítmica por rebaja (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP fija 12 días de antelación para preguntas (respuesta 6 días antes) y el cuadro 10 días (respuesta 5 días). Con cierre el 3 de diciembre, los límites son el 21 o el 23 de noviembre; ya han pasado.",
+   "cite": "PCAP p.8–9 · ANX p.8"
+  },
+  {
+   "text": "El PCAP cuenta los 15 días de plazo desde la publicación del pliego y el cuadro desde la publicación del anuncio.",
+   "cite": "PCAP p.8 · ANX p.5"
+  },
+  {
+   "text": "No queda claro si la oferta sin IGIC se compara con 150.000 € (sin IGIC) o con 160.500 € (con IGIC). Conviene confirmarlo y usar 150.000 € como criterio prudente.",
+   "cite": "ANX p.7 · ANX p.2"
+  },
+  {
+   "text": "El PCAP pide los Anexos I (prevención) y II (adscripción de medios) junto con la documentación, pero el cuadro solo sitúa el DEUC, la documentación de criterios y la oferta en los tres archivos.",
+   "cite": "PCAP p.11–12 · ANX p.6–7"
+  },
+  {
+   "text": "El cuadro no fija el umbral de baja anormal y remite al artículo 85 del RGLCAP. Los valores del diagnóstico son orientativos.",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "El cuadro no indica si la solvencia económica puede completarse con otra entidad; solo menciona la técnica.",
+   "cite": "ANX p.11"
+  }
+ ]
+}

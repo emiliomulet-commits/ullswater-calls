@@ -1,0 +1,541 @@
+{
+ "schema": 1,
+ "id": "20849808",
+ "reviewed": "2026-11-29",
+ "title": "Obras de la segunda fase del tranvía en la Diagonal de Barcelona: lotes 4 y 5",
+ "buyer": "Autoritat del Transport Metropolità (ATM)",
+ "buyer_key": "Autoritat del Transport Metropolità (ATM)",
+ "province": "Barcelona",
+ "cpv": "45234126",
+ "ref": "245.2026.002",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/457a62d9-3628-4f7f-b68f-7459bd1de507/300927948",
+ "deadline": "2026-12-18",
+ "deadline_time": "13:00",
+ "questions_until": "2026-12-06",
+ "questions_cite": "PCAP p.9 · PCAP p.21–22",
+ "opening_days": null,
+ "opening_cite": "PCAP p.7 · PCAP p.46",
+ "platform": "Portal de Contratación Electrónica del Ayuntamiento de Barcelona (acceso vía BIMSA)",
+ "envelopes": 3,
+ "judgement_pts": 40,
+ "lots": [
+  {
+   "n": 4,
+   "label": "Obra civil tranviaria: vía, andenes, drenaje y sistema APS",
+   "budget": 28839657.17,
+   "months": 39,
+   "ir": 5000000,
+   "ias": 2500000
+  },
+  {
+   "n": 5,
+   "label": "Energía: subestaciones de tracción, media tensión y catenaria",
+   "budget": 7769254.99,
+   "months": 38,
+   "ir": 2500000,
+   "ias": 1250000
+  }
+ ],
+ "lots_cite": "PCAP p.4–6 · PCAP p.8",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Cada empresa solo puede ganar un lote. Si gana varios, se queda con el de mayor preferencia (Anexo 4-A). Si un lote queda desierto, se repite el proceso con las ofertas válidas.",
+ "lots_rule_cite": "PCAP p.19–20",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.84,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos el 84 % del presupuesto del lote en uno de los 3 últimos años",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año entre 2023 y 2025 (sin IVA)?",
+   "unit": "€",
+   "cite": "PCAP p.26–28",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.6,
+   "label": "Solvencia técnica",
+   "rule": "Obras ejecutadas en el año de mayor ejecución de los últimos 5 años, de al menos el 60 % del presupuesto del lote",
+   "question": "¿Cuál fue tu mayor importe anual de obra ejecutada en los últimos 5 años (sin IVA) en obras del mismo grupo?",
+   "unit": "€",
+   "cite": "PCAP p.26–28",
+   "proof": "Relación de obras y certificados de buena ejecución"
+  },
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación del contratista",
+   "rule": "Grupo D, subgrupo 1, categoría 5 (lote 4) y grupo D, subgrupo 4, categoría 5 (lote 5)",
+   "question": "¿Tienes la clasificación de obras Grupo D, subgrupo 1 o subgrupo 4, en categoría 5?",
+   "cite": "PCAP p.6 · PCAP p.25–26",
+   "proof": "Certificado de clasificación vigente (RELIC o ROLECE)"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Seis figuras: responsable de implantación, delegado de obra, responsable de ambientalización, cap d'obra, encarregat d'obra y técnico de prevención. Cap y encarregat, personas distintas",
+   "question": "¿Puedes adscribir al contrato estas seis figuras, con cap d'obra y encarregat como personas distintas?",
+   "cite": "PCAP p.25–26 · PCAP p.87",
+   "proof": "Compromiso de adscripción (Anexo 1-B) y certificados de actuaciones"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguros",
+   "rule": "Todo riesgo construcción por el valor de las obras y responsabilidad civil de 10 M€ (lote 4) y 6 M€ (lote 5)",
+   "question": "¿Puedes contratar estos seguros antes de empezar la obra?",
+   "cite": "PCAP p.7 · PCAP p.119",
+   "proof": "Pólizas y certificados"
+  }
+ ],
+ "classification": "Lote 4: Grupo D, subgrupo 1, categoría 5 · Lote 5: Grupo D, subgrupo 4, categoría 5",
+ "roles": [
+  {
+   "id": "cap",
+   "label": "Cap d'obra",
+   "short": "cap d'obra"
+  },
+  {
+   "id": "enc",
+   "label": "Encarregat/da d'obra",
+   "short": "encarregat"
+  },
+  {
+   "id": "prev",
+   "label": "Tècnic/a de prevenció",
+   "short": "prevención"
+  }
+ ],
+ "roles_question": "¿Cuántas actuaciones similares de los últimos 15 años puede acreditar cada persona, y qué importe acumulado suman (PEC sin IVA)?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 30,
+   "formula": "linear_min",
+   "how": "0 puntos al presupuesto de licitación; máximo a la oferta más baja del lote; reparto lineal",
+   "cite": "PCAP p.100–101"
+  },
+  {
+   "id": "rebaja",
+   "kind": "choice",
+   "name": "Baja en precios contradictorios",
+   "pts": 5,
+   "question": "¿Qué baja ofreces sobre los precios contradictorios, comparada con la mayor baja del lote?",
+   "options": [
+    {
+     "label": "Sin baja",
+     "pts": 0
+    },
+    {
+     "label": "Baja intermedia (aprox. la mitad de la mayor)",
+     "pts": 2.5
+    },
+    {
+     "label": "La mayor baja del lote",
+     "pts": 5
+    }
+   ],
+   "note": "El pliego puntúa de forma proporcional a la mayor baja. Aquí se aproxima con tres escalones. Compromiso mínimo: 75 % de tu baja.",
+   "cite": "PCAP p.101 · PCAP p.85"
+  },
+  {
+   "id": "propio",
+   "kind": "choice",
+   "name": "Personal propio con contrato laboral",
+   "pts": 5,
+   "question": "¿Qué porcentaje de las horas de mano de obra harás con personal propio con contrato laboral?",
+   "options": [
+    {
+     "label": "Sin porcentaje",
+     "pts": 0
+    },
+    {
+     "label": "Mitad del máximo ofertado",
+     "pts": 2.5
+    },
+    {
+     "label": "Máximo ofertado",
+     "pts": 5
+    }
+   ],
+   "note": "Puntuación proporcional al máximo ofertado. Debe ser coherente con la subcontratación declarada. Sin porcentaje, 0 puntos.",
+   "cite": "PCAP p.102 · PCAP p.85"
+  },
+  {
+   "id": "garantia",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 5,
+   "question": "¿Cuántos meses extra de garantía ofreces sobre los 24 mínimos?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "Hasta 24 meses extra",
+     "pts": 2.5
+    },
+    {
+     "label": "48 meses (24 extra)",
+     "pts": 5
+    }
+   ],
+   "note": "Proporcional a los meses ofrecidos, con tope de 48 meses de garantía.",
+   "cite": "PCAP p.102 · PCAP p.86"
+  },
+  {
+   "id": "cap_amount",
+   "kind": "role_excess",
+   "role": "cap",
+   "basis": "ir",
+   "name": "Cap d'obra: importe acumulado",
+   "pts": 3,
+   "steps": [
+    [
+     1,
+     0.6
+    ],
+    [
+     1.5,
+     1.2
+    ],
+    [
+     2,
+     1.8
+    ],
+    [
+     2.5,
+     2.4
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "how": "Según veces el importe de referencia (IR) acumulado en obras similares: 3 veces o más, 3 puntos; 2,5 veces, 2,4; 2 veces, 1,8; 1,5 veces, 1,2; 1 vez, 0,6.",
+   "note": "Los escalones son múltiplos del importe de referencia, no un exceso sobre un mínimo.",
+   "cite": "PCAP p.103–104"
+  },
+  {
+   "id": "cap_count",
+   "kind": "choice",
+   "name": "Cap d'obra: número de actuaciones",
+   "pts": 3,
+   "question": "¿Cuántas actuaciones similares de los últimos 15 años acredita el cap d'obra?",
+   "options": [
+    {
+     "label": "0 actuaciones",
+     "pts": 0
+    },
+    {
+     "label": "1 actuación",
+     "pts": 0.75
+    },
+    {
+     "label": "2 actuaciones",
+     "pts": 1.5
+    },
+    {
+     "label": "3 actuaciones",
+     "pts": 2.25
+    },
+    {
+     "label": "4 o más",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.103"
+  },
+  {
+   "id": "cap_ded",
+   "kind": "choice",
+   "name": "Cap d'obra: dedicación",
+   "pts": 1,
+   "question": "¿Con qué dedicación estará el cap d'obra en la obra?",
+   "options": [
+    {
+     "label": "Puntual (menos del 50 %)",
+     "pts": 0
+    },
+    {
+     "label": "Parcial (50 % o más)",
+     "pts": 0.5
+    },
+    {
+     "label": "Total (100 %)",
+     "pts": 1
+    }
+   ],
+   "cite": "PCAP p.103 · PCAP p.90"
+  },
+  {
+   "id": "enc_amount",
+   "kind": "role_excess",
+   "role": "enc",
+   "basis": "ir",
+   "name": "Encargado de obra: importe acumulado",
+   "pts": 2,
+   "steps": [
+    [
+     1,
+     0.4
+    ],
+    [
+     1.5,
+     0.8
+    ],
+    [
+     2,
+     1.2
+    ],
+    [
+     2.5,
+     1.6
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "how": "Según veces el importe de referencia acumulado: 3 veces o más, 2 puntos; 2,5 veces, 1,6; 2 veces, 1,2; 1,5 veces, 0,8; 1 vez, 0,4.",
+   "note": "Múltiplos del importe de referencia, no exceso sobre mínimo.",
+   "cite": "PCAP p.104"
+  },
+  {
+   "id": "enc_count",
+   "kind": "choice",
+   "name": "Encargado de obra: número de actuaciones",
+   "pts": 2,
+   "question": "¿Cuántas actuaciones similares de los últimos 15 años acredita el encargado?",
+   "options": [
+    {
+     "label": "0 actuaciones",
+     "pts": 0
+    },
+    {
+     "label": "1 actuación",
+     "pts": 0.5
+    },
+    {
+     "label": "2 actuaciones",
+     "pts": 1
+    },
+    {
+     "label": "3 actuaciones",
+     "pts": 1.5
+    },
+    {
+     "label": "4 o más",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.104"
+  },
+  {
+   "id": "enc_ded",
+   "kind": "choice",
+   "name": "Encargado de obra: dedicación",
+   "pts": 1,
+   "question": "¿Con qué dedicación estará el encargado en la obra?",
+   "options": [
+    {
+     "label": "Puntual (menos del 50 %)",
+     "pts": 0
+    },
+    {
+     "label": "Parcial (50 % o más)",
+     "pts": 0.5
+    },
+    {
+     "label": "Total (100 %)",
+     "pts": 1
+    }
+   ],
+   "cite": "PCAP p.104 · PCAP p.91"
+  },
+  {
+   "id": "prev_amount",
+   "kind": "role_excess",
+   "role": "prev",
+   "basis": "ir",
+   "name": "Técnico de prevención: importe acumulado",
+   "pts": 1.5,
+   "steps": [
+    [
+     1,
+     0.3
+    ],
+    [
+     1.5,
+     0.6
+    ],
+    [
+     2,
+     0.9
+    ],
+    [
+     2.5,
+     1.2
+    ],
+    [
+     3,
+     1.5
+    ]
+   ],
+   "how": "Según veces el importe de referencia acumulado: 3 veces o más, 1,5 puntos; 2,5 veces, 1,2; 2 veces, 0,9; 1,5 veces, 0,6; 1 vez, 0,3.",
+   "note": "Múltiplos del importe de referencia, no exceso sobre mínimo.",
+   "cite": "PCAP p.104"
+  },
+  {
+   "id": "prev_count",
+   "kind": "choice",
+   "name": "Técnico de prevención: número de actuaciones",
+   "pts": 1.5,
+   "question": "¿Cuántas actuaciones similares de los últimos 15 años acredita el técnico de prevención?",
+   "options": [
+    {
+     "label": "0 actuaciones",
+     "pts": 0
+    },
+    {
+     "label": "1 actuación",
+     "pts": 0.38
+    },
+    {
+     "label": "2 actuaciones",
+     "pts": 0.75
+    },
+    {
+     "label": "3 actuaciones",
+     "pts": 1.13
+    },
+    {
+     "label": "4 o más",
+     "pts": 1.5
+    }
+   ],
+   "note": "Si el técnico de prevención es también cap o encargado, esta posición vale 0 puntos.",
+   "cite": "PCAP p.104"
+  },
+  {
+   "id": "judgement",
+   "kind": "judgement",
+   "name": "Propuesta técnica (sobre B)",
+   "pts": 40,
+   "note": "Plan de obras (10), procedimiento constructivo y rendimientos (22), seguridad y salud (4), ambientalización e imagen de obra (4). Mínimo 20 puntos o la oferta queda excluida y no se abre el sobre C.",
+   "cite": "PCAP p.38–39 · PCAP p.105–113"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 5,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.98–100",
+  "note": "El pliego usa una desviación relativa a la media: más de 0,05 con 2 a 5 ofertas y más de 0,02 con 6 o más. Aquí se aproxima como 5 puntos porcentuales; la fórmula del Anexo 6A no es legible en nuestra copia. Con una sola oferta no se aplica."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "No aplica como contrato de servicios: es obra a precios unitarios de 38 a 39 meses. El esfuerzo lo marcan el cap, el encargado y el técnico de prevención durante toda la obra."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.6 · PCAP p.52"
+ },
+ "risk_flags": [
+  {
+   "id": "bim",
+   "label": "Retención del 6 % si el modelo BIM va más de un 25 % por detrás de lo certificado",
+   "cite": "PPT p.6",
+   "weight": 2
+  },
+  {
+   "id": "coordination",
+   "label": "Coordinación con seis contratistas: órdenes de la Dirección de Obra sin derecho a reclamar",
+   "cite": "PCAP p.66–67 · PPT p.2–3",
+   "weight": 3
+  },
+  {
+   "id": "modifications",
+   "label": "Modificaciones de hasta el 20 % del precio inicial y reducciones sin límite",
+   "cite": "PCAP p.59–61",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades: subcontratación irregular (50 %), contratación social y 3 % por no formalizar",
+   "cite": "PCAP p.54–55 · PCAP p.58 · PCAP p.62",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a la solvencia de otras entidades con compromiso escrito; cada entidad debe presentar su DEUC y responder solidariamente.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.23–24 · PCAP p.35 · PCAP p.57"
+ },
+ "specific_checks": [
+  {
+   "text": "Declarar si tu empresa ha participado en la redacción de las especificaciones (Anexo 1-A, opción 2)",
+   "cite": "PCAP p.25 · PCAP p.71–74"
+  },
+  {
+   "text": "Las personas del equipo ofertado son condición esencial; cambiarlas sin autorización o sin mantener la puntuación puede excluirte o penalizarte",
+   "cite": "PCAP p.42 · PCAP p.88"
+  },
+  {
+   "text": "Declarar el modelo de compliance penal (declaración responsable o certificación UNE 19601 o ISO 37301)",
+   "cite": "PCAP p.49–50 · PCAP p.64–65"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Prepara el DEUC en XML, la declaración responsable (Anexo 1-A) y el compromiso de adscripción de medios (Anexo 1-B) (sobre A)",
+   "cite": "PCAP p.34–37 · PCAP p.71–81",
+   "help": "Lista de documentos (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Reúne la relación de obras de los 5 últimos años, certificados de buena ejecución y actuaciones similares del equipo (Anexos 4.A.1 a 4.A.7) (sobre C)",
+   "cite": "PCAP p.88–96",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -3,
+   "task": "Prepara el plan de obras con Gantt, procedimiento constructivo y mejoras en máximo 40 páginas (sobre B)",
+   "cite": "PCAP p.38–39 · PCAP p.105–113",
+   "help": "Índice del juicio de valor (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El anuncio figura a nombre de BIMSA, pero el pliego dice que el órgano de contratación es la ATM. Confirmar antes de presentar la oferta.",
+   "cite": "PCAP p.14 · PCAP p.22"
+  },
+  {
+   "text": "El sobre A es único para todos los lotes (cláusula 9.1), pero la cláusula 8.8 pide un sobre A, B y C por lote. Preguntar.",
+   "cite": "PCAP p.33 · PCAP p.34"
+  },
+  {
+   "text": "El canal de presentación no es único: el Portal de Contratación del Ayuntamiento de Barcelona en el pliego y contractaciopublica.cat en el cuadro-resumen y el anuncio.",
+   "cite": "PCAP p.7 · PCAP p.9 · PCAP p.31"
+  },
+  {
+   "text": "El Anexo 11 (contrato tipo) no figura en la copia: no sabemos los plazos de pago ni las penalidades del contrato.",
+   "cite": "PCAP p.21 · PCAP p.124"
+  }
+ ]
+}

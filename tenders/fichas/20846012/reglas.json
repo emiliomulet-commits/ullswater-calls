@@ -1,0 +1,394 @@
+{
+ "schema": 1,
+ "id": "20846012",
+ "reviewed": "2026-11-29",
+ "title": "Cámaras y centro de control de la Policía Local de Coslada",
+ "buyer": "Ayuntamiento de Coslada",
+ "buyer_key": "Junta de Gobierno Local del Ayuntamiento de Coslada",
+ "province": "Madrid",
+ "cpv": "35125300",
+ "ref": "76/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=9ROZPomwVzWP66GS%2BONYvQ%3D%3D",
+ "deadline": "2026-12-04",
+ "deadline_time": "23:59",
+ "questions_until": "2026-11-22",
+ "questions_cite": "PCAP p.3",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.4",
+ "platform": "Plataforma de contratación electrónica (Vortal según PCAP p.3; sede electrónica de Coslada según ANX p.8 y p.14)",
+ "envelopes": 3,
+ "judgement_pts": 30,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suministro, instalación, integración y mantenimiento de 3 años (contrato único)",
+   "budget": 864289.26,
+   "months": 6
+  }
+ ],
+ "lots_cite": "PCAP p.5–6",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: el CCP justifica no dividir el contrato.",
+ "lots_rule_cite": "PCAP p.6",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.21,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos 1.045.790 € (cifra con IVA del presupuesto)",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los últimos tres cerrados (sin IVA)?",
+   "unit": "€",
+   "cite": "PCAP p.9",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.21,
+   "label": "Solvencia técnica",
+   "rule": "Suministros de igual o similar naturaleza (3 primeros dígitos del CPV) por al menos 1.045.790 € en el año de mayor ejecución de los últimos 3 años",
+   "question": "¿Cuánto has facturado en suministros similares (sin IVA) en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.9–10",
+   "proof": "Certificados de los destinatarios, visados si son públicos"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificado ENS nivel ALTA",
+   "rule": "Certificado ENS de nivel ALTA para el sistema integrador y de ciberseguridad, y nivel ALTO en sistemas de información",
+   "question": "¿Tienes certificado ENS de nivel ALTA para el sistema integrador y de ciberseguridad?",
+   "cite": "PCAP p.9–10 · PPT p.76–77",
+   "proof": "Certificado ENS vigente"
+  },
+  {
+   "id": "distrib",
+   "kind": "yesno",
+   "label": "Distribuidor autorizado",
+   "rule": "Distribuidor autorizado de las marcas ofertadas, certificado por el fabricante",
+   "question": "¿Eres distribuidor autorizado de las marcas que ofrecerías (certificado del fabricante)?",
+   "cite": "PCAP p.10 · PPT p.77",
+   "proof": "Certificado del fabricante"
+  },
+  {
+   "id": "iso27001",
+   "kind": "yesno",
+   "label": "ISO 27001",
+   "rule": "Certificado de Sistema de Gestión de Seguridad de la Información ISO 27001:2013 o equivalente",
+   "question": "¿Tienes certificado ISO 27001?",
+   "cite": "PCAP p.10 · PPT p.77",
+   "proof": "Certificado vigente"
+  },
+  {
+   "id": "iso9001",
+   "kind": "yesno",
+   "label": "ISO 9001 e ISO 14001",
+   "rule": "Certificados ISO 9001 de calidad e ISO 14001 de medio ambiente, o equivalentes",
+   "question": "¿Tienes certificados ISO 9001 e ISO 14001?",
+   "cite": "PCAP p.10 · PPT p.77",
+   "proof": "Certificados vigentes"
+  },
+  {
+   "id": "software_quality",
+   "kind": "yesno",
+   "label": "Calidad del software",
+   "rule": "Certificados ISO 33000:2015 e ISO/IEC 25023:2016 o equivalentes",
+   "question": "¿Tienes certificados ISO 33000 e ISO/IEC 25023 (o equivalentes)?",
+   "cite": "PCAP p.10 · PPT p.77",
+   "proof": "Certificados vigentes"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Responsabilidad civil general de 600.000 € por siniestro, antes de formalizar",
+   "question": "¿Tienes un seguro de responsabilidad civil de al menos 600.000 € por siniestro?",
+   "cite": "PCAP p.15",
+   "proof": "Póliza y recibo de la prima"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 52,
+   "formula": "proportional",
+   "how": "0 puntos si ofreces el presupuesto base; la oferta más barata obtiene 52 y el resto se reparte en proporción inversa (Omin / Oi × 52). No hay tope de saciedad.",
+   "cite": "PCAP p.18"
+  },
+  {
+   "id": "guarantee",
+   "kind": "choice",
+   "name": "Mejora del plazo de garantía",
+   "pts": 10,
+   "question": "¿Cuántos meses de garantía ofreces por encima de los 36 mínimos?",
+   "options": [
+    {
+     "label": "Sin mejora (3 años)",
+     "pts": 0
+    },
+    {
+     "label": "+12 meses (4 años)",
+     "pts": 5
+    },
+    {
+     "label": "+24 meses (5 años)",
+     "pts": 10
+    }
+   ],
+   "note": "Fórmula real: 10 × meses ofrecidos / mayor mejora ofrecida (máximo 24 meses). Los puntos de +12 meses dependen de la mejor oferta de los demás. La cifra 5 es orientativa.",
+   "cite": "PCAP p.18"
+  },
+  {
+   "id": "licenses",
+   "kind": "choice",
+   "name": "Licencias adicionales del integrador",
+   "pts": 5,
+   "question": "¿Cuántas licencias adicionales para tablets o móviles ofreces sobre las 15 mínimas?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "4 licencias adicionales",
+     "pts": 2
+    },
+    {
+     "label": "6 licencias adicionales",
+     "pts": 3
+    },
+    {
+     "label": "8 licencias adicionales",
+     "pts": 4
+    },
+    {
+     "label": "10 licencias adicionales",
+     "pts": 5
+    }
+   ],
+   "note": "Los tramos no son acumulables.",
+   "cite": "PCAP p.18"
+  },
+  {
+   "id": "cameras",
+   "kind": "choice",
+   "name": "Cámaras adicionales en vía pública o en la comisaría",
+   "pts": 3,
+   "question": "¿Qué mejora de cámaras ofreces?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "4 cámaras bullet adicionales con instalación",
+     "pts": 1
+    },
+    {
+     "label": "2 cámaras multisensor 360º adicionales con instalación",
+     "pts": 2
+    }
+   ],
+   "note": "El CCP anuncia 3 puntos, pero las opciones dan como máximo 2. No son acumulables.",
+   "cite": "PCAP p.19"
+  },
+  {
+   "id": "V1",
+   "kind": "judgement",
+   "name": "V1. Estudio del alcance de los trabajos",
+   "pts": 6,
+   "how": "Excelente 6, notable 3, correcto 1,5, insuficiente 0. Máximo 20 hojas.",
+   "cite": "PCAP p.16–17 · PPT p.74"
+  },
+  {
+   "id": "V2",
+   "kind": "judgement",
+   "name": "V2. Organización y medios humanos y materiales",
+   "pts": 6,
+   "how": "Excelente 6, notable 3, correcto 1,5, insuficiente 0. Máximo 20 hojas.",
+   "cite": "PCAP p.16–17 · PPT p.74"
+  },
+  {
+   "id": "V3",
+   "kind": "judgement",
+   "name": "V3. Calidad tecnológica de los elementos",
+   "pts": 6,
+   "how": "Excelente 6, notable 3, correcto 1,5, insuficiente 0. Máximo 20 hojas.",
+   "cite": "PCAP p.16–17 · PPT p.74"
+  },
+  {
+   "id": "V4",
+   "kind": "judgement",
+   "name": "V4. Inspección y autocontrol",
+   "pts": 6,
+   "how": "Excelente 6, notable 3, correcto 1,5, insuficiente 0. Máximo 20 hojas.",
+   "cite": "PCAP p.16–17 · PPT p.74–75"
+  },
+  {
+   "id": "V5",
+   "kind": "judgement",
+   "name": "V5. Soporte, mantenimiento y formación",
+   "pts": 6,
+   "how": "Excelente 6, notable 3, correcto 1,5, insuficiente 0. Máximo 20 hojas.",
+   "cite": "PCAP p.16–17 · PPT p.75"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.19 · ANX p.13–14",
+  "note": "El pliego remite al art. 85 del Reglamento de 2001 y no fija el porcentaje. Confirmar con el órgano antes de aplicar."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de trabajo; estimar con el equipo técnico según el alcance del sobre 2 (memoria)."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.20 · ANX p.18"
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidad del 3 % por incumplir obligaciones esenciales y 0,60 € por cada 1.000 € de retraso al día",
+   "cite": "PCAP p.8 · ANX p.23",
+   "weight": 3
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía y mantenimiento de 3 años a coste cero, con respuesta de 24 o 48 horas",
+   "cite": "PCAP p.8 · PPT p.61–65",
+   "weight": 2
+  },
+  {
+   "id": "ens",
+   "label": "Certificado ENS nivel ALTA obligatorio, sin el cual no se puede participar",
+   "cite": "PCAP p.9–10",
+   "weight": 2
+  },
+  {
+   "id": "data",
+   "label": "Protección de datos y videovigilancia: obligación esencial y servidores en la UE",
+   "cite": "PCAP p.23",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Permitida con compromiso escrito del tercero; no se suman trabajos de varias empresas en una UTE",
+  "ute": true,
+  "subcontracting": 5,
+  "cite": "PCAP p.24 · PCAP p.10 · ANX p.32"
+ },
+ "specific_checks": [
+  {
+   "text": "El ENS de nivel ALTA es obligatorio para el sistema integrador y el SOC; el nivel medio no sirve",
+   "cite": "PCAP p.10 · PPT p.31"
+  },
+  {
+   "text": "Presencia y soporte técnico local en España del fabricante: obligación esencial",
+   "cite": "PCAP p.8 · PCAP p.14"
+  },
+  {
+   "text": "Si el órgano pide una maqueta (demo) y no se presenta a tiempo, o no cumple los mínimos, la oferta no se considera",
+   "cite": "PPT p.71–72"
+  },
+  {
+   "text": "La oferta debe incluir como mínimo el alcance del suministro descrito; si no, no se considera",
+   "cite": "PPT p.60"
+  },
+  {
+   "text": "Subcontratar más del 5 % del contrato no está permitido",
+   "cite": "PCAP p.10"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -4,
+   "task": "Prepara el sobre 1: DEUC o Anexo I, ENS, distribuidor, certificados ISO y seguro",
+   "cite": "PCAP p.11 · ANX p.15",
+   "help": "Lista de documentos (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el Anexo II (oferta económica con IVA aparte) y el Anexo III del sobre 3",
+   "cite": "PCAP p.26–28",
+   "help": "Simulador de precio (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Redacta la memoria técnica (máx. 150 páginas) con catálogos y los estudios V1 a V5 (máx. 20 hojas cada uno)",
+   "cite": "PCAP p.16 · PPT p.71–75",
+   "help": "Esquema de memoria (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Sube los tres sobres a la Plataforma y guarda el justificante de presentación",
+   "cite": "PCAP p.3–4",
+   "help": "Checklist de presentación (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Número de expediente: 76/2026 en la portada del CCP y 26/2026 en los anexos II, III y IV",
+   "cite": "PCAP p.1 · PCAP p.25–29"
+  },
+  {
+   "text": "Puntos de juicio de valor: 30 en el CCP, 40 en el índice del PPT y 30 en el apartado 23 del PPT",
+   "cite": "PCAP p.16 · PPT p.4 · PPT p.71"
+  },
+  {
+   "text": "Páginas de la memoria: 150 (CCP y PPT p.71) frente a 250 (PPT p.60)",
+   "cite": "PCAP p.16 · PPT p.60 · PPT p.71"
+  },
+  {
+   "text": "Plataforma de presentación: Vortal (CCP) frente a la sede electrónica de Coslada (pliego modelo)",
+   "cite": "PCAP p.3 · ANX p.8 · ANX p.14"
+  },
+  {
+   "text": "La solvencia económica y técnica se calcula con la cifra con IVA (1.045.790 €)",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "Modificaciones: se admite hasta un 20 % y a la vez se dice que no hay modificaciones",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "Ponderación: 70 % automático y 52 % precio frente al mínimo de 75 % y 55 % del pliego modelo, sin justificación",
+   "cite": "ANX p.12 · PCAP p.18–19"
+  },
+  {
+   "text": "Mejoras de 18 puntos frente al límite del 2,5 % del pliego modelo si el juicio de valor lo hace un comité; conviene confirmarlo",
+   "cite": "ANX p.13 · PCAP p.18–19"
+  },
+  {
+   "text": "Cámaras adicionales: 3 puntos en el criterio pero máximo 2 en las opciones",
+   "cite": "PCAP p.19"
+  },
+  {
+   "text": "Tiempo de respuesta: 48 horas (PPT p.61) frente a 24 horas en averías de nivel 1 (PPT p.65)",
+   "cite": "PPT p.61 · PPT p.65"
+  },
+  {
+   "text": "Número de switches de gestión: 1 (PPT p.35) frente a 3 (PPT p.51)",
+   "cite": "PPT p.35 · PPT p.51"
+  },
+  {
+   "text": "El plazo de preguntas venció el 22 de noviembre de 2026",
+   "cite": "PCAP p.3"
+  }
+ ]
+}

@@ -21,7 +21,9 @@ const EVENTS = "https://events.ullswaterinvestments.com/events.json";
 const AYUDAS_IA_RAW = "https://raw.githubusercontent.com/emiliomulet-commits/ullswater-www/main/content/ayudas_ia";
 const MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 // Every page of the Ullswater network may call this Worker (www, calls, news, events and the six project landings).
-const ORIGINS = ["https://calls.ullswaterinvestments.com", "https://tenders.ullswaterinvestments.com", "https://www.ullswaterinvestments.com", "https://ullswaterinvestments.com",
+// Preview of the tenders site (branches build there before publishing): the chat answers there too, reading the preview's own fichas.
+const TENDERS_PREVIEW = "https://ullswater-tenders-preview.emilio-mulet-b52.workers.dev";
+const ORIGINS = [TENDERS_PREVIEW, "https://calls.ullswaterinvestments.com", "https://tenders.ullswaterinvestments.com", "https://www.ullswaterinvestments.com", "https://ullswaterinvestments.com",
   "https://news.ullswaterinvestments.com", "https://events.ullswaterinvestments.com",
   ...["proactedge", "hoskit", "samba", "cognigene", "ehdsjungle", "drmbank", "benchmark"].map(s => `https://${s}.ullswaterinvestments.com`)];
 // Benchmark Compliance 2027 (benchmark.ullswaterinvestments.com): its own assistant, answering only from the site's kb.json
@@ -55,8 +57,9 @@ function cors(req) {
 function json(data, req, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...cors(req) } });
 }
+let PREVIEW_SVC = null; // service binding to the tenders preview Worker: a Worker cannot fetch another workers.dev Worker of the same account by URL
 async function getJSON(url, ttl = 3600) {
-  const r = await fetch(url, { cf: { cacheTtl: ttl, cacheEverything: true } });
+  const r = PREVIEW_SVC && url.startsWith(TENDERS_PREVIEW) ? await PREVIEW_SVC.fetch(url) : await fetch(url, { cf: { cacheTtl: ttl, cacheEverything: true } });
   if (!r.ok) throw new Error("fetch " + url + " " + r.status);
   return r.json();
 }
@@ -481,22 +484,23 @@ async function tSpain() {
   return TES.recs || [];
 }
 // Tenders we have read in full: a factsheet (ficha) per tender, written from every official document, with document + page for each fact.
-const TFI = { ids: null, at: 0, by: {} };
-async function tFichas() {
-  if (TFI.ids && Date.now() - TFI.at < 1800e3) return TFI.ids;
-  try { TFI.ids = (await getJSON(`${TENDERS}/data/es/fichas/index.json?t=${Math.floor(Date.now() / 1800e3)}`, 1800)).map(String); TFI.at = Date.now(); }
-  catch (e) { TFI.ids = TFI.ids || []; }
-  return TFI.ids;
+const TFI = {}; // per site base (production or preview): { ids, at, by }
+async function tFichas(base = TENDERS) {
+  const c = TFI[base] = TFI[base] || { ids: null, at: 0, by: {} };
+  if (c.ids && Date.now() - c.at < 600e3) return c.ids;
+  try { c.ids = (await getJSON(`${base}/data/es/fichas/index.json?t=${Math.floor(Date.now() / 600e3)}`, 600)).map(String); c.at = Date.now(); }
+  catch (e) { c.ids = c.ids || []; }
+  return c.ids;
 }
-const fichaUrl = id => `${TENDERS}/es/espana/licitacion/${id}/`;
-async function getTenderSpainFicha(a) {
-  const id = String(a.id || "").replace(/\D/g, "");
-  if (!id || !(await tFichas()).includes(id)) return { error: "We have no factsheet for this tender yet. Use search_tenders_spain and link the official notice.", factsheets_available: TFI.ids };
-  if (!TFI.by[id]) TFI.by[id] = await getJSON(`${TENDERS}/data/es/fichas/${id}.json?t=${Math.floor(Date.now() / 1800e3)}`, 1800);
-  return { how_to_cite: "Each fact ends with its source, e.g. 'ANX 13 · PPT 1–3' = Anexos al PCAP page 13 and Pliego de Prescripciones Técnicas pages 1-3 (PCAP = Pliego de Cláusulas Administrativas). Quote it as (ANX p. 13). Link documents with their 'local' URL.", ficha: TFI.by[id] };
+const fichaUrl = (id, base = TENDERS) => `${base}/es/espana/licitacion/${id}/`;
+async function getTenderSpainFicha(a, base = TENDERS) {
+  const id = String(a.id || "").replace(/\D/g, ""), ids = await tFichas(base), c = TFI[base];
+  if (!id || !ids.includes(id)) return { error: "We have no factsheet for this tender yet. Use search_tenders_spain and link the official notice.", factsheets_available: ids.length };
+  if (!c.by[id]) c.by[id] = await getJSON(`${base}/data/es/fichas/${id}.json?t=${Math.floor(Date.now() / 600e3)}`, 600);
+  return { how_to_cite: "Each fact ends with its source, e.g. 'ANX 13 · PPT 1–3' = Anexos al PCAP page 13 and Pliego de Prescripciones Técnicas pages 1-3 (PCAP = Pliego de Cláusulas Administrativas). Quote it as (ANX p. 13). Link documents with their 'local' URL.", ficha: c.by[id] };
 }
-async function searchTendersSpain(a, lang) {
-  const today = new Date().toISOString().slice(0, 10), lim = Math.min(Math.max(a.limit || 8, 1), 20), recs = await tSpain(), fis = await tFichas();
+async function searchTendersSpain(a, lang, base = TENDERS) {
+  const today = new Date().toISOString().slice(0, 10), lim = Math.min(Math.max(a.limit || 8, 1), 20), recs = await tSpain(), fis = await tFichas(base);
   const terms = tokens(a.query || ""), cpv = String(a.cpv || "").replace(/\D/g, ""), lv = a.level && a.level !== "any" ? a.level : null;
   const reg = norm(a.region || ""), place = norm(a.place || ""), nat = a.contract_type && a.contract_type !== "any" ? a.contract_type : null, hits = [];
   for (const r of recs) {
@@ -527,7 +531,7 @@ async function searchTendersSpain(a, lang) {
       value_excl_vat: r.value ? `${r.value} EUR` : undefined, concession: r.concession || undefined, lots: r.lots > 1 ? r.lots : r.lots != null ? "single lot" : undefined,
       award: r.award === "price" ? "price only" : r.award === "quality" ? "price and quality criteria" : undefined,
       eu_funds: r.funds === "ngeu" ? "Next Generation EU (PRTR)" : r.funds === "eu" ? "EU funds" : r.funds === "none" ? "none" : undefined, official_notice: r.url,
-      ullswater_factsheet: fis.includes(String(r.id)) ? fichaUrl(r.id) + " (read in full: use get_tender_spain_ficha)" : undefined })) };
+      ullswater_factsheet: fis.includes(String(r.id)) ? fichaUrl(r.id, base) + " (read in full: use get_tender_spain_ficha)" : undefined })) };
 }
 async function getTender(a, lang) {
   const id = String(a.id || "").trim(), want = tCode(a.country);
@@ -603,7 +607,7 @@ const TOOLS = [
     input_schema: { type: "object", properties: { call_id: { type: "string", description: "Optional EU call ID the user wants to apply to." }, tender_id: { type: "string", description: "Optional tender id (from search_tenders) the user wants to bid for." } } } },
 ];
 
-async function runTool(name, a, d, seen, env, lang) {
+async function runTool(name, a, d, seen, env, lang, base = TENDERS) {
   a = a || {};
   if (name === "search_calls") {
     const lim = Math.min(Math.max(a.limit || 10, 1), 25);
@@ -677,8 +681,8 @@ async function runTool(name, a, d, seen, env, lang) {
   if (name === "get_projects") return { projects: d.projects.map(p => ({ acronym: p.acronym, title: p.title, programme: p.programme, challenge: p.challenge, status: p.status,
     role: p.role, pitch: p.pitch, open_to_new_partners: p.open_to_new_partners, url: p.url })), page: `${WWW}/projects/` };
   if (name === "search_tenders") return await searchTenders(a, lang);
-  if (name === "search_tenders_spain") return await searchTendersSpain(a, lang);
-  if (name === "get_tender_spain_ficha") return await getTenderSpainFicha(a);
+  if (name === "search_tenders_spain") return await searchTendersSpain(a, lang, base);
+  if (name === "get_tender_spain_ficha") return await getTenderSpainFicha(a, base);
   if (name === "get_tender") return await getTender(a, lang);
   if (name === "contact_expert") {
     const c = a.call_id ? findCall(d, a.call_id) : null;
@@ -881,9 +885,10 @@ async function runAgent(env, b, emit) {
   const ayu = ma ? (d.ayudas.find(y => String(y.id) === ma[1] || (y.otros || []).map(String).includes(ma[1])) || { id: ma[1], titulo: "", fin: null }) : null;
   const today = new Date().toISOString().slice(0, 10);
   const ts = await tStats().catch(() => null);
-  const mf = /tenders\./.test(String(page.host || "")) ? String(page.path || "").match(/\/espana\/licitacion\/(\d+(?:-[a-z]+)?)\/?/) : null;
-  const mt = /tenders\./.test(String(page.host || "")) && !mf ? String(page.path || "").match(/\/(?:tender|licitacion)\/([^/]+)\/?/) : null;
-  const mc = /tenders\./.test(String(page.host || "")) ? String(page.path || "").match(/\/(?:country|pais)\/([a-z]{2})\/?/) : null;
+  const tHost = /tenders\.|^ullswater-tenders-preview\./.test(String(page.host || "")), tBase = `https://${page.host}` === TENDERS_PREVIEW ? TENDERS_PREVIEW : TENDERS;
+  const mf = tHost ? String(page.path || "").match(/\/espana\/licitacion\/(\d+(?:-[a-z]+)?)\/?/) : null;
+  const mt = tHost && !mf ? String(page.path || "").match(/\/(?:tender|licitacion)\/([^/]+)\/?/) : null;
+  const mc = tHost ? String(page.path || "").match(/\/(?:country|pais)\/([a-z]{2})\/?/) : null;
   const host = String(page.host || "calls.ullswaterinvestments.com").replace(/[^a-z0-9.\-]/gi, "").slice(0, 60);
   const here = `https://${host}${String(page.path || "/").slice(0, 160)}`;
   const ctx = `Today is ${today}. Data updated ${String(d.stats.updated || "").slice(0, 10)}: ${d.calls.length} open/forthcoming EU calls (${d.stats.open || "?"} open, ${d.stats.forthcoming || "?"} forthcoming), ${d.ayudas.length} Spanish grants, ${d.spain.length} Spanish R&D calls, ${d.events.length} events, ${d.kb ? d.kb.docs.length : 0} site pages${ts ? `, ${ts.total} open public tenders (${ts.eu} of the EU institutions, ${ts.ted} national tenders in TED; tenders data updated ${String(ts.updated || "").slice(0, 10)})` : ""}.\n` +
@@ -937,7 +942,7 @@ async function runAgent(env, b, emit) {
     const results = await Promise.all(calls.map(async t => {
       used.push(t.name);
       let out;
-      try { out = await runTool(t.name, t.input, d, seen, env, page.lang === "es" ? "es" : "en"); } catch (e) { out = { error: String(e.message || e) }; }
+      try { out = await runTool(t.name, t.input, d, seen, env, page.lang === "es" ? "es" : "en", tBase); } catch (e) { out = { error: String(e.message || e) }; }
       return { type: "tool_result", tool_use_id: t.id, content: JSON.stringify(out) };
     }));
     messages.push({ role: "user", content: results });
@@ -1051,21 +1056,47 @@ async function topicTable(env) {
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS topic_cache (k TEXT PRIMARY KEY, answer TEXT NOT NULL, sources TEXT, ts INTEGER NOT NULL)").run();
   topicTableReady = true;
 }
-async function topicCacheGet(env, key) {
+async function topicCacheGet(env, key, ttlH = TOPIC_TTL_H) {
   if (!key || !env.DB) return null;
   try {
     await topicTable(env);
-    const r = await env.DB.prepare("SELECT answer, sources FROM topic_cache WHERE k = ?1 AND ts > ?2").bind(key, Math.floor(Date.now() / 1000) - TOPIC_TTL_H * 3600).first();
+    const r = await env.DB.prepare("SELECT answer, sources FROM topic_cache WHERE k = ?1 AND ts > ?2").bind(key, Math.floor(Date.now() / 1000) - ttlH * 3600).first();
     const sj = r ? JSON.parse(r.sources || "[]") : null; // v2 rows: {s: sources, g: suggestions}
     return r ? { answer: r.answer, sources: Array.isArray(sj) ? sj : (sj.s || []), suggest: Array.isArray(sj) ? [] : (sj.g || []), engine: "cache" } : null;
   } catch (e) { console.log("topic cache: " + (e.message || e)); return null; }
 }
 async function topicCachePut(env, key, r) {
-  if (!key || !env.DB || !r || r.engine !== "claude" || r.error || !r.answer || r.answer.length < 80) return;
+  // on a ficha the answer links the tender's own documents, which the link check does not know: that alone does not block saving
+  const linkOnly = key && key.startsWith("f1|") && /^unknown links:/.test(r && r.error || "");
+  if (!key || !env.DB || !r || r.engine !== "claude" || (r.error && !linkOnly) || !r.answer || r.answer.length < 80) return;
   try {
     await topicTable(env);
     await env.DB.prepare("INSERT OR REPLACE INTO topic_cache (k, answer, sources, ts) VALUES (?1, ?2, ?3, ?4)").bind(key, r.answer, JSON.stringify({ s: r.sources || [], g: r.suggest || [] }), Math.floor(Date.now() / 1000)).run();
   } catch (e) { console.log("topic cache put: " + (e.message || e)); }
+}
+// Tender factsheets (fichas): the first question on a ficha page is answered once and saved (same ficha version + same question,
+// written alike), and a question that is one of the ficha's own FAQ is answered with that FAQ, without calling Claude.
+const FICHA_TTL_H = 30 * 24;
+const Q_STOP = new Set("que qué cual cuál como cómo cuanto cuánto cuantos cuántos cuando cuándo donde dónde para por con sin los las del una uno unos unas este esta esto ese esa hay son ser tiene tienen puedo puede pueden se me mi lo la el de en y o a al es si no".split(" "));
+function normQ(q) { return norm(String(q || "")).replace(/[^a-z0-9ñ ]+/g, " ").replace(/\s+/g, " ").trim(); }
+function qWords(q) { return new Set(normQ(q).split(" ").filter(w => w.length > 2 && !Q_STOP.has(w))); }
+function faqMatch(q, faq) {
+  const a = qWords(q), nq = normQ(q);
+  if (!a.size || !Array.isArray(faq)) return null;
+  let best = null, bs = 0;
+  for (const x of faq) {
+    if (!x || !x.q || !x.a) continue;
+    if (normQ(x.q) === nq) return x;
+    const b = qWords(x.q), inter = [...a].filter(w => b.has(w)).length, j = inter / (a.size + b.size - inter);
+    if (j > bs) { bs = j; best = x; }
+  }
+  return bs >= 0.75 ? best : null;
+}
+function fichaPage(b) {
+  const p = b.page || {}, host = String(p.host || "");
+  if (!/tenders\.|^ullswater-tenders-preview\./.test(host)) return null;
+  const m = String(p.path || "").match(/\/espana\/licitacion\/(\d+)\/?$/);
+  return m ? { id: m[1], base: `https://${host}` === TENDERS_PREVIEW ? TENDERS_PREVIEW : TENDERS } : null;
 }
 function sseOnce(req, r) {
   // a cached answer, streamed in a few chunks so the widget paints it like a live one
@@ -1138,7 +1169,7 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
   if (window.__uaaLoaded) return; window.__uaaLoaded = 1;
   var me = document.currentScript || document.querySelector('script[src*="widget.js"]');
   var API = me ? me.src.replace(/\/widget\.js.*$/, '') : '';
-  var site = (me && me.getAttribute('data-site')) || (/calls\./.test(location.host) ? 'calls' : /tenders\./.test(location.host) ? 'tenders' : /news\./.test(location.host) ? 'news' : /events\./.test(location.host) ? 'events' : /^www\.|^ullswater/.test(location.host) ? 'www' : 'project');
+  var site = (me && me.getAttribute('data-site')) || (/calls\./.test(location.host) ? 'calls' : /tenders\.|tenders-preview\./.test(location.host) ? 'tenders' : /news\./.test(location.host) ? 'news' : /events\./.test(location.host) ? 'events' : /^www\.|^ullswater/.test(location.host) ? 'www' : 'project');
   var lang = ((document.documentElement.lang || '').slice(0, 2) === 'es' || /^\/es(\/|$)/.test(location.pathname)) ? 'es' : 'en';
   var BOOK = 'https://outlook.office.com/bookwithme/user/e458fce3fc324c73bf552650547cf141@ullswaterinvestments.com/meetingtype/nBIRMB9DAUGZ7TZQg15B-A2?anonymous';
   var T = {
@@ -1330,6 +1361,7 @@ export default {
       env.DB.prepare("DELETE FROM topic_cache WHERE ts < ?1").bind(Math.floor(Date.now() / 1000) - 2 * 86400).run().catch(() => null)]).catch(e => console.log("purge: " + (e.message || e))));
   },
   async fetch(req, env, ctx) {
+    PREVIEW_SVC = env.PREVIEW || null;
     if (req.method === "OPTIONS") return new Response(null, { headers: cors(req) });
     const path = new URL(req.url).pathname;
     if (req.method === "GET" && path === "/widget.js")
@@ -1363,9 +1395,23 @@ export default {
         }
         // cached topic answers are tied to the current data versions of calls, www and events: a new build of the web
         // (new calls, news, pages, figures) makes them stale at once, not after TOPIC_TTL_H hours
-        let tkey = topicKey(b);
-        if (tkey) { try { const d = await loadData(); tkey += "|" + ["c", "w", "e"].map(k => (d.ver && d.ver[k]) || "").join("|"); } catch (e) { tkey = null; } }
-        if (tkey && !qa) { const hit = await topicCacheGet(env, tkey); if (hit) { logQuestion(req, env, ctx, b, hit, Date.now()); return sseOnce(req, hit); } }
+        let tkey = topicKey(b), fttl = TOPIC_TTL_H;
+        const fp = !qa && b.stream && !(Array.isArray(b.history) && b.history.length) && String(b.q).length <= 300 ? fichaPage(b) : null;
+        if (fp) {
+          const g = await getTenderSpainFicha({ id: fp.id }, fp.base).catch(() => null), fi = g && g.ficha;
+          if (fi) {
+            const hit = faqMatch(b.q, fi.faq);
+            if (hit) {
+              const others = (fi.faq || []).filter(x => x !== hit && x.q).slice(0, 3).map(x => String(x.q));
+              const r = { answer: String(hit.a) + (hit.cite ? ` (${hit.cite})` : ""), sources: [], suggest: others, engine: "faq" };
+              logQuestion(req, env, ctx, b, r, Date.now());
+              return sseOnce(req, r);
+            }
+            tkey = "f1|" + fp.base + "|" + fp.id + "|" + (fi.reviewed || fi.updated || "") + "|" + normQ(b.q); fttl = FICHA_TTL_H;
+          }
+        }
+        if (tkey && !tkey.startsWith("f1|")) { try { const d = await loadData(); tkey += "|" + ["c", "w", "e"].map(k => (d.ver && d.ver[k]) || "").join("|"); } catch (e) { tkey = null; } }
+        if (tkey && !qa) { const hit = await topicCacheGet(env, tkey, fttl); if (hit) { logQuestion(req, env, ctx, b, hit, Date.now()); return sseOnce(req, hit); } }
         if (!env.ANTHROPIC_API_KEY || (!qa && !(await claudeBudgetLeft(env)))) {
           const t0 = Date.now(), r = await legacyAnswer(env, b); logQuestion(req, env, ctx, b, r, t0);
           if (b.stream && !r.error) {

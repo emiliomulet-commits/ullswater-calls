@@ -1,0 +1,253 @@
+{
+ "schema": 1,
+ "id": "20983144",
+ "reviewed": "2026-11-29",
+ "title": "Obra del embarcadero de Ceclavín (conectividad ecológica y turismo sostenible)",
+ "buyer": "Diputación Provincial de Cáceres",
+ "buyer_key": "Diputación Provincial de Cáceres",
+ "province": "Cáceres",
+ "cpv": "45212000",
+ "ref": "2026/154/003",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=ocJKSoCOc2GTylGzYmBF9Q%3D%3D",
+ "deadline": "2026-12-14",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-09",
+ "questions_cite": "PCAP p.19",
+ "opening_days": null,
+ "opening_cite": "PCAP p.76 (el pliego no fija fecha de apertura)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Obra completa (sin lotes)",
+   "budget": 177685.95,
+   "months": 2
+  }
+ ],
+ "lots_cite": "PCAP p.1 · PCAP p.4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: un único contrato por el importe total.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 177685.95,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos 177.685,95 € (o patrimonio neto de igual importe)",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.2–3",
+   "proof": "Cuentas anuales depositadas; si no hay obligación de depósito, declaración con modelo oficial de la AEAT (PCAP p.6)"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Obras similares",
+   "rule": "Al menos 3 obras del mismo subgrupo G6 (o de CPV 45) en los últimos 10 años, con certificados de buena ejecución",
+   "question": "¿Cuántas obras similares a esta tienes con certificado de buena ejecución en los últimos 10 años?",
+   "unit": "",
+   "cite": "PCAP p.3 · PCAP p.38",
+   "proof": "Relación de obras y certificados con importe, fechas y lugar de ejecución"
+  },
+  {
+   "id": "industry",
+   "kind": "yesno",
+   "label": "Registro de Industria",
+   "rule": "Inscripción en el Registro de Industria de la Comunidad Autónoma cuando la obra lo exija",
+   "question": "¿Estás inscrito en el Registro de Industria de tu comunidad para este tipo de obra, o no hace falta?",
+   "cite": "PCAP p.4–5 · PCAP p.39",
+   "proof": "Certificado de inscripción"
+  },
+  {
+   "id": "rea",
+   "kind": "yesno",
+   "label": "Registro de Empresas Acreditadas (REA)",
+   "rule": "Alta en el REA antes de firmar el contrato",
+   "question": "¿Estás dado de alta en el Registro de Empresas Acreditadas (REA)?",
+   "cite": "PCAP p.41",
+   "proof": "Certificado de alta en el REA"
+  }
+ ],
+ "classification": {
+  "group": "G",
+  "subgroup": 6,
+  "category": 2,
+  "required": false,
+  "cite": "PCAP p.2",
+  "note": "No obligatoria. Para obras de menos de 500.000 €, la clasificación acredita solvencia económica y técnica (PCAP p.38)."
+ },
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 90,
+   "formula": "linear_min",
+   "how": "La oferta con la mayor baja obtiene 90 puntos y quien no baje, 0. Resto de ofertas: 90 × [1 − (Bmax − B1) / Bmax], siendo Bmax la mayor baja.",
+   "cite": "PCAP p.30–31"
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 10,
+   "question": "¿Cuántos meses más de garantía ofreces por encima del año mínimo?",
+   "options": [
+    {
+     "label": "Ninguno (1 año)",
+     "pts": 0,
+     "months": 0
+    },
+    {
+     "label": "+6 meses",
+     "pts": 2.5,
+     "months": 6
+    },
+    {
+     "label": "+12 meses",
+     "pts": 5,
+     "months": 12
+    },
+    {
+     "label": "+18 meses",
+     "pts": 7.5,
+     "months": 18
+    },
+    {
+     "label": "+24 meses",
+     "pts": 10,
+     "months": 24
+    }
+   ],
+   "cite": "PCAP p.32",
+   "note": "La fórmula es lineal: 10 × meses de ampliación / 24. Las opciones intermedias son esa misma fórmula."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 5,
+  "single_pct": 25,
+  "two_pct": 20,
+  "four_plus_pp": 2,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.35–36",
+  "note": "Con 3 licitadores, más de 5 % bajo la media (sin contar la oferta más alta si supera la media en más de 5 %). Con 4 o más, más de 2 % bajo la media. Con 1, más de 25 % bajo presupuesto. Con 2, más de 20 % bajo la otra oferta."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de dedicación. El jefe de obra es obligatorio (PCAP p.46)."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "provisional": false,
+  "cite": "PCAP p.2 · PCAP p.40–41"
+ },
+ "risk_flags": [
+  {
+   "id": "payments",
+   "label": "Pagos por certificaciones mensuales a buena cuenta y sin revisión de precios",
+   "cite": "PCAP p.4 · PCAP p.44",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades: leves 0,1–0,5 %, graves 0,5–0,9 %, muy graves 0,9–1,5 %; demora 0,60 € por cada 1.000 € y día; indemnización del 5 % o 10 % por retraso",
+   "cite": "PCAP p.60–61",
+   "weight": 3
+  },
+  {
+   "id": "feder",
+   "label": "Requisitos FEDER: DACI, DNSH y climate proofing, también para subcontratistas",
+   "cite": "PCAP p.6",
+   "weight": 2
+  },
+  {
+   "id": "short_term",
+   "label": "Plazo de 2 meses sin prórroga y riesgo y ventura del contratista",
+   "cite": "PCAP p.4 · PCAP p.52",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Sí: un mismo empresario puede prestar su solvencia a más de un licitador, con el compromiso del Anexo V.",
+  "ute": true,
+  "ute_note": "Se admiten UTE con compromiso de constitución firmado por todas las empresas (PCAP p.23).",
+  "subcontracting": true,
+  "subcontracting_note": "Permitida con comunicación previa por escrito y declaración del subcontratista. No hay tareas críticas reservadas (PCAP p.5 · PCAP p.50).",
+  "cite": "PCAP p.3 · PCAP p.5 · PCAP p.50 · PCAP p.77"
+ },
+ "specific_checks": [
+  {
+   "text": "Si usas la solvencia de otra empresa (Anexo V), esa empresa debe comprometer sus medios durante toda la obra",
+   "cite": "PCAP p.77"
+  },
+  {
+   "text": "Sin clasificación G6 necesitas 3 obras similares con certificados que indiquen importe, fechas y lugar",
+   "cite": "PCAP p.38"
+  },
+  {
+   "text": "Sin alta en el REA y, si la obra lo exige, sin Registro de Industria, no se puede formalizar el contrato",
+   "cite": "PCAP p.41 · PCAP p.4–5"
+  },
+  {
+   "text": "La garantía definitiva (5 %) hay que constituirla en 7 días hábiles; si no, se exige una penalidad del 3 %",
+   "cite": "PCAP p.37 · PCAP p.40"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -14,
+   "task": "Pide el proyecto de obra completo y el desglose de costes (el PPT que tenemos tiene una sola página)",
+   "cite": "PCAP p.1 · PPT p.1",
+   "help": "Lo que falta para la oferta (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Envía las preguntas por el perfil del contratante antes del 9 de diciembre (base con o sin IVA, juicio de valor, subcontratación)",
+   "cite": "PCAP p.19",
+   "help": "Modelo de preguntas (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Sube el archivo único: declaración responsable (Anexo II) y oferta (Anexo I) con precio, IVA aparte y ampliación de garantía",
+   "cite": "PCAP p.5 · PCAP p.64–67",
+   "help": "Calculadora de baja (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La cláusula 8 dice que el presupuesto base incluye IVA, pero el cuadro y el modelo de oferta tratan 177.685,95 € sin IVA como base. Preguntar.",
+   "cite": "PCAP p.14 · PCAP p.1"
+  },
+  {
+   "text": "El cuadro lista criterios de juicio de valor (hasta el 20 %) sin puntos, pero la oferta es de archivo único y los criterios suman 100 con precio y garantía. Confirmar que no hay juicio de valor.",
+   "cite": "PCAP p.3–5 · PCAP p.22"
+  },
+  {
+   "text": "El umbral de 60 puntos aparece como umbral de juicio de valor y como suma de todos los criterios. Confirmar a qué se aplica.",
+   "cite": "PCAP p.4 · PCAP p.35"
+  },
+  {
+   "text": "El cuadro dice que no hay que indicar subcontratistas en la oferta, pero el Anexo II pide el compromiso de subcontratación.",
+   "cite": "PCAP p.5 · PCAP p.68"
+  },
+  {
+   "text": "El órgano de contratación aparece como vicepresidente por delegación (cuadro) o como Presidencia (cláusula 2 y PPT).",
+   "cite": "PCAP p.1 · PCAP p.11 · PPT p.1"
+  },
+  {
+   "text": "El PPT tiene una sola página: no hay prescripciones técnicas ni desglose del proyecto.",
+   "cite": "PPT p.1 · PCAP p.1"
+  }
+ ]
+}

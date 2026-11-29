@@ -1,0 +1,196 @@
+{
+ "schema": 1,
+ "id": "21011459",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento HP del centro de datos de ACCIÓ (Cataluña)",
+ "buyer": "ACCIÓ (Agència per a la Competitivitat de l'Empresa)",
+ "buyer_key": "Conselleria Delegada d'ACCIÓ",
+ "province": "Barcelona",
+ "cpv": "50312600",
+ "ref": "ACCIO-2027-16",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/37437178-93b2-441f-9bc7-918c167ec5a7/300952893",
+ "deadline": "2026-12-11",
+ "deadline_time": "19:00",
+ "questions_until": "2026-11-29",
+ "questions_cite": "PCAP p.19",
+ "opening_days": null,
+ "opening_cite": "El pliego no lo indica",
+ "platform": "Plataforma de Serveis de Contractació Pública de la Generalitat",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio completo de garantía y soporte, sin lotes",
+   "budget": 15000,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: un único contrato.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocio de al menos 15.000 € (el importe del contrato)",
+   "question": "¿Cuál fue tu volumen anual de negocio en tu mejor año reciente? (en €)",
+   "unit": "€",
+   "cite": "PCAP p.4",
+   "proof": "Cuentas anuales (el pliego no concreta el medio)"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Solvencia técnica",
+   "rule": "Haber hecho al menos 3 servicios o trabajos de igual o similar naturaleza",
+   "question": "¿Cuántos servicios de mantenimiento o soporte de equipos informáticos similares has hecho?",
+   "unit": "",
+   "cite": "PCAP p.4",
+   "proof": "Relación de servicios (el pliego no concreta el medio)"
+  },
+  {
+   "id": "hp_partner",
+   "kind": "yesno",
+   "label": "Partner oficial HP",
+   "rule": "Ser partner oficial del fabricante HP y acreditarlo al presentar la oferta económica",
+   "question": "¿Eres partner oficial del fabricante HP?",
+   "cite": "PCAP p.4–5",
+   "proof": "Acreditación de partner HP"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "proportional",
+   "k_pct": null,
+   "single_k_pct": null,
+   "how": "La mejor oferta obtiene los 100 puntos; las demás, en proporción inversa a su importe. Las ofertas por encima del presupuesto quedan excluidas.",
+   "cite": "PCAP p.5",
+   "note": "El pliego dice inversamente proporcional pero no escribe la fórmula numérica exacta. Además, no aclara si el presupuesto de referencia es con o sin IVA."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "two_bidders_pp": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.6",
+  "note": "Con un solo licitador, baja de más de 25 unidades sobre el presupuesto. Con dos, más de 20 sobre la otra oferta. Con tres o más, más de 10 bajo la media, y en cualquier caso más de 25 es desproporcionada. Confirmar con el órgano si el presupuesto de referencia es con o sin IVA."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 40,
+  "note": "Estimación nuestra: el pliego no fija horas. Incluye gestión de incidencias y actualizaciones del parque."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.6",
+  "note": "No se requiere garantía definitiva ni provisional."
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Forma de pago: el cuadro dice que se paga a la formalización y el cuerpo del pliego dice contra factura",
+   "cite": "PCAP p.3 · PCAP p.32",
+   "weight": 2
+  },
+  {
+   "id": "catalan",
+   "label": "Comunicaciones, rótulos y entregas en catalán, y personal con nivel de catalán para atender al público",
+   "cite": "PCAP p.33",
+   "weight": 2
+  },
+  {
+   "id": "hp_partner",
+   "label": "Solo partners oficiales de HP pueden reponer piezas; si no se acredita en la oferta, exclusión",
+   "cite": "PCAP p.4–5",
+   "weight": 3
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito de disponer de los recursos durante todo el contrato",
+  "ute": true,
+  "subcontracting": false,
+  "cite": "PCAP p.15–16 · PCAP p.9"
+ },
+ "specific_checks": [
+  {
+   "text": "Acreditar que eres partner oficial HP al presentar la oferta económica; si no, quedas excluido",
+   "cite": "PCAP p.4–5"
+  },
+  {
+   "text": "Ofrecer las comunicaciones y entregas en catalán, con personal que lo domine",
+   "cite": "PCAP p.33"
+  },
+  {
+   "text": "No se puede subcontratar la prestación: la ejecuta tu propia empresa",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "Indicar en el Anexo 1.a la inscripción en el RELIC o en el ROLECE",
+   "cite": "PCAP p.20"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Firma las declaraciones responsables (Anexos 1.a a 1.e) y el Anexo 4 de datos (sobre único)",
+   "cite": "PCAP p.19–22 · PCAP p.43–48",
+   "help": "Borrador de declaraciones (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Prepara la oferta económica (Anexo 2) con el precio sin IVA y el IVA aparte",
+   "cite": "PCAP p.22 · PCAP p.49",
+   "help": "Simulador de oferta (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Reúne la acreditación de partner HP y la relación de tus 3 servicios similares",
+   "cite": "PCAP p.4–5",
+   "help": "Lista de documentos (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El pliego no fija la fecha ni la hora de cierre; usamos el 11-12-2026 a las 19:00 de los datos del anuncio",
+   "cite": "PPT p.1"
+  },
+  {
+   "text": "Pago: el cuadro B.5 dice que se abona a la formalización y la cláusula 26.2 dice que se paga contra factura",
+   "cite": "PCAP p.3 · PCAP p.32"
+  },
+  {
+   "text": "Solvencia: el apartado G.1 exime de acreditarla y el G.2 exige volumen de negocio y 3 servicios",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "Precio máximo: el presupuesto aparece con IVA (18.150 €) y sin IVA (15.000 €); el Anexo 2 pide el precio sin IVA más el IVA aparte",
+   "cite": "PCAP p.2 · PCAP p.49"
+  },
+  {
+   "text": "Sobres: la cláusula 11.10 habla de sobre único y los modelos se titulan «sobre A»",
+   "cite": "PCAP p.19 · PCAP p.43"
+  },
+  {
+   "text": "Marca: el pliego exige partner HP y los equipos pueden figurar hoy como HPE; confirmar si vale un partner HPE",
+   "cite": "PCAP p.4 · PPT p.1"
+  }
+ ]
+}

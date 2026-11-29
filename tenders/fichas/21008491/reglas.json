@@ -1,0 +1,216 @@
+{
+ "schema": 1,
+ "id": "21008491",
+ "reviewed": "2026-11-28",
+ "title": "Suministro de almacenamiento, backup y servidores para el Ayuntamiento de Santander",
+ "buyer": "Ayuntamiento de Santander",
+ "buyer_key": "Junta de Gobierno del Ayuntamiento de Santander",
+ "province": "Cantabria",
+ "cpv": "30233000",
+ "ref": "339/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=1bCXV2Oo7Rk7u6%2B%2FR7DUoA%3D%3D",
+ "deadline": "2026-12-30",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "ANX p.8 · PCAP p.7",
+ "opening_days": 30,
+ "opening_cite": "PCAP p.11–12",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Almacenamiento, backup, procesadores y servidores (lote único)",
+   "budget": 491735.0,
+   "months": 4
+  }
+ ],
+ "lots_cite": "ANX p.2 · ANX p.5",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: el pliego no admite dividir el contrato en lotes.",
+ "lots_rule_cite": "ANX p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor de los 3 últimos ejercicios de al menos el valor estimado del contrato",
+   "question": "¿Cuál fue tu cifra de negocios en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "ANX p.4",
+   "proof": "Declaración según modelo (ANX4 p.3) y cuentas anuales"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia técnica",
+   "rule": "Suministros similares: en el año de mayor ejecución de los últimos 5 años, un importe anual acumulado de al menos el presupuesto de licitación",
+   "question": "¿Cuál ha sido tu mayor importe anual en suministros similares a este en los últimos 5 años?",
+   "unit": "€",
+   "cite": "ANX p.4",
+   "proof": "Relación de suministros (ANX4 p.4) y certificados de los clientes"
+  },
+  {
+   "id": "manufacturer",
+   "kind": "yesno",
+   "label": "Documento del fabricante",
+   "rule": "Documento oficial del fabricante de la plataforma actual que valide almacenamiento, procesadores y cabina de backup. Sin él, la oferta queda invalidada",
+   "question": "¿Tienes un documento oficial del fabricante que valide la solución que ofreces?",
+   "cite": "PPT p.6 · PPT p.11",
+   "proof": "Documento oficial del fabricante"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Precio",
+   "pts": 100,
+   "formula": "linear_min",
+   "k_pct": null,
+   "how": "100 puntos a la oferta más baja y 0 al presupuesto. Reparto lineal entre ambos: P = 100 × (precio de licitación − oferta) / (precio de licitación − oferta más baja)",
+   "cite": "ANX p.11"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "ANX p.12",
+  "note": "Más de 10 unidades porcentuales por debajo de la media aritmética de las ofertas admitidas. El pliego no fija umbral si hay una sola oferta; conviene preguntarlo."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 40,
+  "note": "Estimación nuestra: preparación de la oferta, tabla de part numbers y documento del fabricante. No hay presencia en obra."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "ANX p.13",
+  "note": "La garantía provisional no se exige (ANX p.10). El pliego no menciona garantía complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "manufacturer",
+   "label": "Oferta invalidada si falta el documento del fabricante",
+   "cite": "PPT p.6",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora de 0,60 € al día por cada 1.000 € y resolución al acumular el 5 %",
+   "cite": "ANX p.16 · PCAP p.20",
+   "weight": 2
+  },
+  {
+   "id": "price_only",
+   "label": "Solo precio: sin ventaja por calidad técnica",
+   "cite": "ANX p.6 · ANX p.11",
+   "weight": 2
+  },
+  {
+   "id": "no_subcontract",
+   "label": "Prohibido subcontratar: la instalación la ejecuta el adjudicatario",
+   "cite": "ANX p.16",
+   "weight": 1
+  },
+  {
+   "id": "payment",
+   "label": "Pago 30 días tras factura, con recepción previa y factura por FACe",
+   "cite": "PCAP p.22 · ANX p.15",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no regula la integración de solvencia con medios de otra empresa. Sí prevé acumular la solvencia en UTE.",
+  "ute": true,
+  "subcontracting": false,
+  "cite": "PCAP p.3 · PCAP p.16 · ANX p.16"
+ },
+ "specific_checks": [
+  {
+   "text": "Sin el documento oficial del fabricante que valide almacenamiento, procesadores y cabina de backup, la oferta queda invalidada",
+   "cite": "PPT p.6"
+  },
+  {
+   "text": "El precio ofertado no puede superar el presupuesto de licitación, sin IVA",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "La tabla de elementos con part number debe ir en el Sobre B, sin datos económicos",
+   "cite": "ANX p.10 · PPT p.11"
+  },
+  {
+   "text": "No se admiten variantes ni alternativas",
+   "cite": "ANX p.2"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -20,
+   "task": "Pide al fabricante el documento que valida la solución ofertada",
+   "cite": "PPT p.6 · PPT p.11",
+   "help": "Próximamente"
+  },
+  {
+   "when": -7,
+   "task": "Prepara el Sobre A: DEUC firmado digitalmente y declaraciones",
+   "cite": "ANX p.9 · ANX4 p.1",
+   "help": "Próximamente"
+  },
+  {
+   "when": -5,
+   "task": "Prepara el Sobre B: descripción técnica y tabla de part numbers",
+   "cite": "ANX p.10 · PPT p.11",
+   "help": "Próximamente"
+  },
+  {
+   "when": -2,
+   "task": "Introduce el precio sin IVA en el Sobre C (Anexo II, en la Plataforma)",
+   "cite": "ANX p.10 · ANX4 p.2",
+   "help": "Próximamente"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El desglose del presupuesto del pliego técnico suma 594.999,35 €, que es el total con IVA, no los 491.735 € sin IVA",
+   "cite": "PPT p.10–11 · ANX p.5"
+  },
+  {
+   "text": "El pliego técnico pone 103.284,35 € de IVA; el 21 % de 491.735 € es 103.264,35 €",
+   "cite": "PPT p.2 · ANX p.5"
+  },
+  {
+   "text": "El plazo de 35 días se cuenta de forma distinta en el PCAP (envío a la UE) y en el cuadro (publicación en el portal)",
+   "cite": "PCAP p.6 · ANX p.7"
+  },
+  {
+   "text": "La fecha de cierre no figura en los pliegos; viene del anuncio de licitación",
+   "cite": "ANX p.7"
+  },
+  {
+   "text": "El CPV del cuadro (30233000-1) no coincide con el del anuncio (30200000)",
+   "cite": "ANX p.2"
+  },
+  {
+   "text": "Hay un Sobre B técnico, pero el cuadro indica que los criterios no cuantificables no proceden",
+   "cite": "ANX p.10–11 · PCAP p.9–10"
+  },
+  {
+   "text": "Las especificaciones de los 2 servidores parecen de equipo de sobremesa, no de centro de datos",
+   "cite": "PPT p.10"
+  }
+ ]
+}

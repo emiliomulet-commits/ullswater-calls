@@ -1,0 +1,291 @@
+{
+ "schema": 1,
+ "id": "20480009",
+ "reviewed": "2026-11-29",
+ "title": "Apoyo jurídico y técnico para el reglamento de mercancías peligrosas en puertos",
+ "buyer": "Puertos del Estado",
+ "buyer_key": "Presidencia del Organismo Público Puertos del Estado",
+ "province": "Madrid",
+ "cpv": "79140000",
+ "ref": "E/052/26",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=eL3yK9pJhgbjHF5qKI4aaw%3D%3D",
+ "deadline": "2026-12-14",
+ "deadline_time": "12:00",
+ "questions_until": "2026-12-07",
+ "questions_cite": "PCAP p.4",
+ "opening_days": null,
+ "opening_cite": "PCAP p.8 (el pliego no indica el número de días)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 60,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio único con cuatro tareas (no se divide en lotes)",
+   "budget": 326199,
+   "months": 18
+  }
+ ],
+ "lots_cite": "PPT p.18 · ANX p.1",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Un único contrato; no hay lotes que elegir.",
+ "lots_rule_cite": "PPT p.18",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 480000,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 480.000 € en el mejor de los tres últimos ejercicios",
+   "question": "¿Cuál fue tu volumen anual de negocios en tu mejor año de los tres últimos (en euros, sin IVA)?",
+   "unit": "€",
+   "cite": "PPT p.14",
+   "proof": "Declaración de volumen de negocios y cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "insurance",
+   "kind": "number_min",
+   "min": 1000000,
+   "label": "Seguro de responsabilidad civil profesional",
+   "rule": "Póliza de al menos 1.000.000 € de cobertura, o compromiso de suscribirla si resultas adjudicatario",
+   "question": "¿De cuánto es la cobertura de tu seguro de responsabilidad civil profesional (en euros)?",
+   "unit": "€",
+   "cite": "PPT p.15",
+   "proof": "Póliza vigente o compromiso de suscripción"
+  },
+  {
+   "id": "projects",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Experiencia en normativa de mercancías peligrosas",
+   "rule": "Al menos tres proyectos de consultoría o asistencia técnica en normativa de mercancías peligrosas (IMDG, ADR, RID u otra) en los últimos cinco años",
+   "question": "¿Cuántos proyectos de consultoría sobre normativa de mercancías peligrosas has hecho en los últimos cinco años?",
+   "unit": "proyectos",
+   "cite": "PPT p.15",
+   "proof": "Relación de proyectos con importe, fechas y cliente, y currículums"
+  },
+  {
+   "id": "jefe",
+   "kind": "number_min",
+   "min": 6,
+   "label": "Jefe de proyecto",
+   "rule": "Titulación universitaria superior y experiencia en al menos seis proyectos de asesoramiento jurídico en derecho marítimo o mercancías peligrosas en los últimos diez años",
+   "question": "¿Cuántos proyectos de asesoramiento jurídico en derecho marítimo o mercancías peligrosas ha hecho tu jefe de proyecto en los últimos diez años?",
+   "unit": "proyectos",
+   "cite": "PPT p.15",
+   "proof": "Currículum con titulación y resumen de proyectos"
+  },
+  {
+   "id": "consultor_ing",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Consultor senior de ingeniería",
+   "rule": "Grado en ingeniería industrial o química y participación en al menos tres estudios o proyectos de transporte de mercancías peligrosas en cinco años",
+   "question": "¿Cuántos estudios o proyectos de transporte de mercancías peligrosas ha hecho tu consultor senior de ingeniería en los últimos cinco años?",
+   "unit": "estudios",
+   "cite": "PPT p.15",
+   "proof": "Currículum con titulación y proyectos"
+  },
+  {
+   "id": "consejero",
+   "kind": "yesno",
+   "label": "Consejero de seguridad y formación en almacenamiento",
+   "rule": "El consultor senior de ingeniería tiene la titulación en vigor de consejero de seguridad para el transporte de mercancías peligrosas y formación en almacenamiento de productos químicos (APQ o SEVESO)",
+   "question": "¿Tu consultor de ingeniería tiene la titulación en vigor de consejero de seguridad para el transporte de mercancías peligrosas y formación en almacenamiento de productos químicos?",
+   "cite": "PPT p.15",
+   "proof": "Título de consejero en vigor y certificado de la formación"
+  },
+  {
+   "id": "consultor_jur",
+   "kind": "number_min",
+   "min": 10,
+   "label": "Consultor senior jurista",
+   "rule": "Licenciatura en Derecho o similar y al menos diez años de experiencia en orientación jurídica para textos normativos",
+   "question": "¿Cuántos años de experiencia tiene tu consultor jurista en la elaboración de textos normativos?",
+   "unit": "años",
+   "cite": "PPT p.15",
+   "proof": "Currículum con titulación y experiencia"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 40,
+   "formula": "pcap_power",
+   "n_rule": "n=1 si Bmáx≤5; n=Bmáx/5 si Bmáx>5",
+   "how": "100 − 50 × (1 − Bi/Bmáx)^n. Bi = 100 × (1 − Pi/P0). Bmáx = 100 × (1 − Pmín/P0), donde Pmín es la oferta más barata no anormal. Una oferta igual al presupuesto obtiene 50 puntos sobre 100 de precio.",
+   "note": "La fórmula no es lineal. El motor debe implementar la expresión del PCAP 13 tal cual, no un reparto lineal.",
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "method",
+   "kind": "judgement",
+   "name": "Metodología de trabajo",
+   "pts": 42,
+   "how": "70 puntos sobre 100 de juicio de valor, ponderados al 60 %: adecuación al objeto (20), plan de trabajo (17), alcance y riesgos (13), organización y cronograma (10), gestión de la información (10)",
+   "cite": "PPT p.19–21"
+  },
+  {
+   "id": "follow",
+   "kind": "judgement",
+   "name": "Programa de seguimiento e interlocución",
+   "pts": 10.5,
+   "how": "17,5 puntos sobre 100 de juicio de valor, ponderados al 60 %",
+   "cite": "PPT p.21–22"
+  },
+  {
+   "id": "hr",
+   "kind": "judgement",
+   "name": "Mejoras de recursos humanos",
+   "pts": 6,
+   "how": "10 puntos sobre 100, ponderados al 60 %: 0,5 por proyecto adicional del jefe o del consultor senior de ingeniería (máximo 4); 0,5 por profesional adicional que cumpla solvencia (máximo 3); 0,25 por proyecto adicional con administraciones (máximo 2); 0,25 por curso de más de 40 horas (máximo 1)",
+   "cite": "PPT p.22"
+  },
+  {
+   "id": "other",
+   "kind": "judgement",
+   "name": "Otras mejoras",
+   "pts": 1.5,
+   "how": "2,5 puntos sobre 100 de juicio de valor, ponderados al 60 %: mejoras explicadas y razonadas, con valor para el contrato",
+   "cite": "PPT p.22"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 4,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.11–13",
+  "note": "Con cinco o más ofertas contemplables, la presunción es BO > BR + 4 (baja de referencia). Con menos de cinco, BO > BM + 4 (baja media). El pliego no indica el umbral con una sola oferta."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de dedicación. El contrato dura 18 meses: 12 para las tareas 1 a 3 y 6 para la tarea 4."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "provisional": false,
+  "cite": "ANX p.2 · PCAP p.18"
+ },
+ "risk_flags": [
+  {
+   "id": "final_payment",
+   "label": "La tarea 4 (23.199 €) se cobra en un único pago tras la aprobación del reglamento por un órgano ajeno",
+   "cite": "PPT p.16–18",
+   "weight": 3
+  },
+  {
+   "id": "ip",
+   "label": "Cesión en exclusiva de todos los derechos de propiedad intelectual, sin límite de ámbito",
+   "cite": "PCAP p.22–23",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidad de 0,60 € por cada 1.000 € y día de retraso",
+   "cite": "PCAP p.21",
+   "weight": 2
+  },
+  {
+   "id": "payment_30",
+   "label": "Pago a 30 días desde la factura, con facturación ligada a actas",
+   "cite": "PPT p.17–18",
+   "weight": 2
+  },
+  {
+   "id": "dependency",
+   "label": "La tramitación del reglamento depende de terceros; prórroga de hasta 24 meses sin más presupuesto",
+   "cite": "PPT p.16 · ANX p.1",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no indica si se admite la integración de solvencia de otras empresas.",
+  "ute": true,
+  "ute_note": "Se admite con compromiso de constitución de duración al menos igual al contrato",
+  "subcontracting": true,
+  "subcontracting_note": "Se admite con comunicación previa y acreditación de la aptitud del subcontratista. El pliego no fija un porcentaje máximo.",
+  "cite": "PCAP p.5 · PPT p.25 · ANX p.4"
+ },
+ "specific_checks": [
+  {
+   "text": "El sobre 1 no puede contener ningún dato del precio. Si aparece, la oferta queda excluida",
+   "cite": "PPT p.25"
+  },
+  {
+   "text": "Cada licitador solo puede presentar una proposición, y no puede ir en UTE si concurre individualmente",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "Todos los documentos deben estar firmados digitalmente por el representante legal antes de anexarse; si no, se excluye",
+   "cite": "PCAP p.4 · PCAP p.7"
+  },
+  {
+   "text": "Los currículums de los tres perfiles se aportan al candidato con mayor puntuación",
+   "cite": "PPT p.15"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Revisa y firma la declaración responsable y el DEUC (sobre 1)",
+   "cite": "ANX4 1–3 · PCAP 5",
+   "help": "Lo que debes declarar según este diagnóstico"
+  },
+  {
+   "when": -8,
+   "task": "Prepara la memoria técnica: metodología, MAIN, puertos de referencia, cronograma y equipo (sobre 1)",
+   "cite": "PPT p.23–24 · PCAP p.6",
+   "help": "Estructura de la memoria según el pliego"
+  },
+  {
+   "when": -6,
+   "task": "Rellena el Anexo 1 con el precio por tarea y bloque dentro de los topes (sobre 2)",
+   "cite": "ANX3 1–4 · PPT p.25",
+   "help": "Topes por tarea y bloque"
+  },
+  {
+   "when": -4,
+   "task": "Prepara los currículums de los tres perfiles y los certificados de proyectos y de consejero de seguridad",
+   "cite": "PPT p.15–16",
+   "help": "Requisitos por perfil"
+  },
+  {
+   "when": -3,
+   "task": "Comprueba la firma digital de todos los documentos y tu alta en la Plataforma con el correo registrado",
+   "cite": "PCAP p.3–4 · PCAP p.7",
+   "help": "Lista de comprobación"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El pliego técnico dice que no hay lotes, pero el DEUC y el Anexo 1 piden indicar un número de lote",
+   "cite": "ANX4 p.5 · ANX3 p.1 · PPT p.18"
+  },
+  {
+   "text": "El plazo para presentar la documentación del adjudicatario aparece como 10 días hábiles y como siete días",
+   "cite": "PCAP p.14 · PCAP p.17"
+  },
+  {
+   "text": "La casilla de revisión de precios del cuadro aparece sin marcar",
+   "cite": "ANX p.3"
+  },
+  {
+   "text": "El pliego general prevé un año de garantía salvo que el cuadro diga otra cosa; el cuadro dice que no existe plazo de garantía",
+   "cite": "PCAP p.21 · ANX p.4"
+  },
+  {
+   "text": "La fórmula del precio es de potencia, no lineal; debe implementarse según el PCAP 13",
+   "cite": "PCAP p.10"
+  }
+ ]
+}

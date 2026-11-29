@@ -1,0 +1,435 @@
+{
+ "schema": 1,
+ "id": "20968105",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento de servidores de la Gerencia de Asistencia Sanitaria de Palencia",
+ "buyer": "Gerencia de Asistencia Sanitaria de Palencia",
+ "buyer_key": "Gerencia de Asistencia Sanitaria de Palencia",
+ "province": "Palencia",
+ "cpv": "50312000",
+ "ref": "20200017260",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=gK3cQW1ujbeP%2Bo96UAV7cQ%3D%3D",
+ "deadline": "2026-12-04",
+ "deadline_time": "15:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.43 (el pliego no fija fecha)",
+ "opening_days": null,
+ "opening_cite": "PCAP p.15 (el pliego no fija días)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Mantenimiento de servidores, almacenamiento y auxiliares del CAUPA (lote único)",
+   "budget": 17500,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.34–36",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Un solo lote: el contrato no se divide.",
+ "lots_rule_cite": "PCAP p.33",
+ "requirements": [
+  {
+   "id": "registry",
+   "kind": "yesno",
+   "label": "Inscripción en registro de licitadores",
+   "rule": "Estar inscrito en el ROLECE o en el Registro de Licitadores de Castilla y León en la fecha final de presentación de ofertas",
+   "question": "¿Tu empresa está inscrita en el ROLECE o en el Registro de Licitadores de Castilla y León?",
+   "cite": "PCAP p.11",
+   "proof": "Certificado de inscripción o acuse de la solicitud"
+  },
+  {
+   "id": "disability",
+   "kind": "yesno",
+   "label": "Trabajadores con discapacidad",
+   "rule": "Si tienes 50 o más trabajadores, cumplir el 2 % de personas con discapacidad o tener medidas alternativas aprobadas",
+   "question": "Si tienes 50 o más trabajadores, ¿cumples el 2 % de personas con discapacidad o tienes medidas alternativas aprobadas?",
+   "cite": "ANX p.1",
+   "proof": "Resolución de medidas alternativas, si aplica"
+  },
+  {
+   "id": "rc",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil (si se exige al adjudicatario)",
+   "rule": "Póliza con límite de 60.000 € por siniestro, si el órgano de contratación lo pide al adjudicatario",
+   "question": "¿Tienes un seguro de responsabilidad civil con límite de 60.000 € por siniestro?",
+   "cite": "PCAP p.41",
+   "proof": "Certificado de la aseguradora"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 40,
+   "formula": "linear_min",
+   "how": "0 puntos si ofreces el presupuesto de 17.500 € sin IVA; el máximo (40) para la oferta más baja. Las ofertas que superen el presupuesto se excluyen.",
+   "cite": "PCAP p.37",
+   "note": "La fórmula impresa es proporcional (Po = Pc × Ob / Oe) y el texto dice que el presupuesto vale 0. Usamos reparto lineal entre el presupuesto (0) y la oferta más baja (40). Confirmar con el órgano."
+  },
+  {
+   "id": "iso9001",
+   "kind": "choice",
+   "name": "ISO 9001 (soporte y mantenimiento de infraestructuras)",
+   "pts": 2,
+   "question": "¿Tienes certificado ISO 9001 con alcance en soporte y mantenimiento de infraestructuras hardware?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 2
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.38 · ANX3 p.1"
+  },
+  {
+   "id": "iso14000",
+   "kind": "choice",
+   "name": "ISO 14000",
+   "pts": 2,
+   "question": "¿Tienes certificado ISO 14000?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 2
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.38 · ANX3 p.1"
+  },
+  {
+   "id": "iso20000",
+   "kind": "choice",
+   "name": "ISO 20000-1 (servicios de soporte y mantenimiento)",
+   "pts": 2,
+   "question": "¿Tienes certificado ISO 20000-1 con alcance en soporte y mantenimiento de infraestructuras hardware?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 2
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.38 · ANX3 p.1"
+  },
+  {
+   "id": "iso27001",
+   "kind": "choice",
+   "name": "ISO 27001 (soporte y mantenimiento de infraestructuras)",
+   "pts": 2,
+   "question": "¿Tienes certificado ISO 27001 con alcance en soporte y mantenimiento de infraestructuras hardware?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 2
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.38 · ANX3 p.1"
+  },
+  {
+   "id": "ens",
+   "kind": "choice",
+   "name": "Conformidad con el ENS (categoría media o superior)",
+   "pts": 4,
+   "question": "¿Tu empresa tiene conformidad con el Esquema Nacional de Seguridad de categoría media o superior?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 4
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.38 · ANX3 p.1"
+  },
+  {
+   "id": "hpe",
+   "kind": "choice",
+   "name": "Certificación oficial del fabricante HPE",
+   "pts": 4,
+   "question": "¿Tienes certificación oficial vigente de HPE para soporte y mantenimiento de servidores y almacenamiento?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 4
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.38 · ANX3 p.1"
+  },
+  {
+   "id": "dell",
+   "kind": "choice",
+   "name": "Certificación oficial del fabricante Dell EMC",
+   "pts": 4,
+   "question": "¿Tienes certificación oficial vigente de Dell EMC para soporte y mantenimiento de almacenamiento?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 4
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.38 · ANX3 p.1"
+  },
+  {
+   "id": "logistics",
+   "kind": "choice",
+   "name": "Cercanía del stock de piezas",
+   "pts": 10,
+   "question": "¿Dónde tienes el stock de piezas o equipos de sustitución que usarías en este contrato?",
+   "options": [
+    {
+     "label": "En el propio centro (Palencia)",
+     "pts": 10
+    },
+    {
+     "label": "En localidades a menos de 100 km",
+     "pts": 8
+    },
+    {
+     "label": "Sin stock o en otras ubicaciones",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.38 · ANX3 p.1"
+  },
+  {
+   "id": "stock_excl",
+   "kind": "choice",
+   "name": "Stock exclusivo de piezas para este servicio",
+   "pts": 10,
+   "question": "¿Tienes un listado de piezas destinadas en exclusiva a este servicio, auditable por el hospital?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 10
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.38–39 · ANX3 p.1"
+  },
+  {
+   "id": "hours",
+   "kind": "choice",
+   "name": "Bolsa de horas para consultas de software y configuración",
+   "pts": 10,
+   "question": "¿Cuántas horas anuales de consultas de software y configuración puedes comprometer por escrito, independientes del mantenimiento?",
+   "options": [
+    {
+     "label": "Sin límite",
+     "pts": 10
+    },
+    {
+     "label": "De 40 a 50 horas",
+     "pts": 8
+    },
+    {
+     "label": "De 20 a 39 horas",
+     "pts": 4
+    },
+    {
+     "label": "De 1 a 19 horas",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.38 · ANX3 p.1"
+  },
+  {
+   "id": "unidentified",
+   "kind": "choice",
+   "name": "Puntos no identificados en el pliego",
+   "pts": 10,
+   "question": "El cuadro del pliego dice que los criterios suman el 100 %, pero los criterios listados suman 90 puntos. Estos 10 puntos no se pueden ganar hasta que el órgano aclare su reparto.",
+   "options": [
+    {
+     "label": "Sin criterio identificado: ningún punto asignado",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.37–38",
+   "note": "Hueco de control, no un criterio real. No se asigna ninguna puntuación a ninguna oferta. Confirmar con el órgano cómo se reparten estos 10 puntos (si los hay)."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.39",
+  "note": "El pliego usa un 20 % relativo sobre la media (no puntos porcentuales). Además, el resto de criterios debe superar el 50 % de la media de puntos. Con una sola oferta: 20 % bajo presupuesto y más del 60 % en el resto de criterios."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 120,
+  "note": "Estimación nuestra, no está en el pliego: dedicación para preparar la oferta, el inventario y los compromisos. Revisar antes de publicar."
+ },
+ "guarantee": {
+  "definitive_pct": null,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.40",
+  "note": "El pliego no fija garantía provisional ni definitiva. Solo fija un plazo de garantía de 3 meses."
+ },
+ "risk_flags": [
+  {
+   "id": "obsolescence",
+   "label": "Obsolescencia: equipos antiguos y piezas que el fabricante ya no vende; el adjudicatario asume el riesgo",
+   "cite": "PPT p.7 · PPT p.3",
+   "weight": 4
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades y 3 % por no formalizar o no presentar documentos",
+   "cite": "PCAP p.18 · PCAP p.20 · PCAP p.42",
+   "weight": 2
+  },
+  {
+   "id": "sla",
+   "label": "Respuesta en 1 hora y solución en 24 horas, 24x7, en prioridad alta",
+   "cite": "PPT p.6–7",
+   "weight": 2
+  },
+  {
+   "id": "subcontract",
+   "label": "Subcontratación contradictoria: restringida y con autorización escrita",
+   "cite": "PCAP p.41 · PPT p.8",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no fija solvencia económica ni técnica, así que no hay nada que integrar",
+  "ute": true,
+  "subcontracting": null,
+  "cite": "PCAP p.13 · PCAP p.19 · PCAP p.41 · PPT p.8"
+ },
+ "specific_checks": [
+  {
+   "text": "Las empresas que hayan participado en las especificaciones o asesorado al órgano de contratación pueden ser excluidas",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "Las ofertas por encima de 17.500 € sin IVA se excluyen; el IVA va en partida independiente",
+   "cite": "PCAP p.12 · PCAP p.37"
+  },
+  {
+   "text": "No se admiten ofertas con omisiones, errores o tachaduras, ni ofertas sin firma con poder suficiente",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "Una empresa no puede presentar más de una oferta ni estar en más de una UTE",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "Las ofertas solo se admiten por la herramienta de la Plataforma; no las admite otro medio",
+   "cite": "PCAP p.14"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -3,
+   "task": "Revisa las declaraciones (Anexo 1 o 1 BIS) y el Anexo 2 con el precio sin IVA y el IVA aparte",
+   "cite": "ANX4 p.1 · ANX p.1 · ANX2 p.1",
+   "help": "Borrador de oferta (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Prepara los certificados (ISO, ENS, HPE, Dell EMC) en PDF firmados, de máximo 5 MB cada uno",
+   "cite": "PCAP p.14 · ANX3 p.1",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -2,
+   "task": "Redacta los compromisos escritos: ubicación de piezas, listado de piezas exclusivas y bolsa de horas",
+   "cite": "PCAP p.38–39",
+   "help": "Plantilla de compromiso (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Presenta la oferta en la Plataforma antes de las 15:00 del 4 de diciembre",
+   "cite": "PCAP p.13–14",
+   "help": "Checklist de presentación"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Los criterios listados suman 90 puntos, no 100, aunque el cuadro dice «100 %». Se deja un hueco de 10 puntos sin asignar para cumplir el total de 100 sin inventar puntuación",
+   "cite": "PCAP p.37–38"
+  },
+  {
+   "text": "La fórmula del precio es proporcional en la impresión, pero el texto dice que el presupuesto vale 0",
+   "cite": "PCAP p.37"
+  },
+  {
+   "text": "Número de expediente distinto: 20200017260 en el PCAP y 20200172607 en el cuadro",
+   "cite": "PCAP p.1 · PCAP p.32"
+  },
+  {
+   "text": "CPV distinto: 50312000-5 en el pliego y 50300000 en el anuncio",
+   "cite": "PCAP p.33 · anuncio"
+  },
+  {
+   "text": "El desglose anual (10.587,50 € con IVA cada año) no coincide con las anualidades 10.146,36 € y 11.028,64 €; además, el IVA del desglose está mal calculado",
+   "cite": "PCAP p.34–35"
+  },
+  {
+   "text": "Revisión de precios: el cuadro dice «No», pero el apartado 6.2 remite al artículo 103 de la LCSP",
+   "cite": "PCAP p.25 · PCAP p.36"
+  },
+  {
+   "text": "Subcontratación: el cuadro dice «NO se permite»; el PCAP 5.8 y el PPT 12.2 la permiten con autorización",
+   "cite": "PCAP p.23–24 · PCAP p.41 · PPT p.8"
+  },
+  {
+   "text": "Datos personales: el cuadro dice que no hay tratamiento de datos; el PPT regula datos de pacientes y destrucción de soportes",
+   "cite": "PCAP p.32 · PPT p.6–7 · PPT p.14"
+  },
+  {
+   "text": "Lotes: la casilla SI/NO no se distingue y la tabla de lotes está en blanco; el texto dice que no se dividen",
+   "cite": "PCAP p.33"
+  },
+  {
+   "text": "Seguro de responsabilidad civil y modificaciones: casillas SI/NO sin distinguir",
+   "cite": "PCAP p.41 · PCAP p.43"
+  },
+  {
+   "text": "Forma de pago: el cuadro marca pago único, pagos parciales y mensuales; el PPT habla de facturación mensual",
+   "cite": "PCAP p.40 · PPT p.6"
+  },
+  {
+   "text": "El pliego no fija fecha límite para preguntas",
+   "cite": "PCAP p.43"
+  }
+ ]
+}

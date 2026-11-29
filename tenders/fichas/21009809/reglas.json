@@ -1,0 +1,315 @@
+{
+ "schema": 1,
+ "id": "21009809",
+ "reviewed": "2026-11-29",
+ "title": "Licencias DocuWare y bolsa de horas técnicas en Santander",
+ "buyer": "Ayuntamiento de Santander",
+ "buyer_key": "Junta de Gobierno del Ayuntamiento de Santander",
+ "province": "Cantabria",
+ "cpv": "48218000",
+ "ref": "310/26",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=3eYPthX%2B0J4ZDGvgaZEVxQ%3D%3D",
+ "deadline": "2026-12-10",
+ "deadline_time": "23:59",
+ "questions_until": "2026-11-28",
+ "questions_cite": "PCAP p.7",
+ "opening_days": null,
+ "opening_cite": "ANX p.11–12",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Licencias DocuWare 2027–2029 y bolsa de 50 horas",
+   "budget": 23170,
+   "months": 36
+  }
+ ],
+ "lots_cite": "ANX p.2 · ANX p.4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No se divide en lotes; un único adjudicatario.",
+ "lots_rule_cite": "ANX p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor año de los últimos 3 de al menos 23.170 €",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "ANX p.3",
+   "proof": "No se acredita en esta fase (art. 159.6 b LCSP)"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia técnica",
+   "rule": "Suministros similares: año de mayor ejecución de los últimos 5 años de al menos 23.170 €",
+   "question": "¿Cuánto facturaste en suministros similares en tu mejor año de los últimos cinco?",
+   "unit": "€",
+   "cite": "ANX p.3",
+   "proof": "No se acredita en esta fase (art. 159.6 b LCSP)"
+  },
+  {
+   "id": "partner",
+   "kind": "yesno",
+   "label": "Partner DocuWare",
+   "rule": "Partner oficial DocuWare nivel Gold o equivalente, con experiencia demostrable",
+   "question": "¿Eres partner oficial Gold de DocuWare (o equivalente) con experiencia demostrable en suministro, implantación o mantenimiento?",
+   "cite": "PPT p.4",
+   "proof": "Certificación o documentación oficial del fabricante"
+  },
+  {
+   "id": "iso",
+   "kind": "yesno",
+   "label": "Certificaciones ISO",
+   "rule": "ISO/IEC 27001 e ISO 9001, o equivalentes, vigentes durante todo el contrato",
+   "question": "¿Tienes vigentes las certificaciones ISO/IEC 27001 e ISO 9001 (o equivalentes) de entidad acreditada?",
+   "cite": "PPT p.4",
+   "proof": "Certificados vigentes emitidos por entidad acreditada"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 75,
+   "formula": "linear_min",
+   "how": "0 puntos si ofreces el presupuesto de 23.170 €; 75 puntos a la oferta más baja; en medio, reparto lineal (P = 75 × (PL − Pov) / (PL − Pob))",
+   "cite": "ANX p.8–9"
+  },
+  {
+   "id": "partner_years",
+   "kind": "choice",
+   "name": "Años como partner acreditada de DocuWare",
+   "pts": 10,
+   "question": "¿Cuántos años llevas como partner acreditada de DocuWare?",
+   "options": [
+    {
+     "label": "Hasta 5 años (el pliego no fija tramo)",
+     "pts": 0
+    },
+    {
+     "label": "Más de 5 años",
+     "pts": 2
+    },
+    {
+     "label": "Más de 10 años",
+     "pts": 5
+    },
+    {
+     "label": "Más de 15 años",
+     "pts": 8
+    },
+    {
+     "label": "Más de 20 años",
+     "pts": 10
+    }
+   ],
+   "cite": "ANX p.9"
+  },
+  {
+   "id": "onprem",
+   "kind": "choice",
+   "name": "Entornos on-premise de complejidad equivalente",
+   "pts": 10,
+   "question": "¿En cuántos entornos on-premise de complejidad equivalente tienes experiencia acreditada?",
+   "options": [
+    {
+     "label": "Ninguno o 1 entorno (sin tramo, 0 puntos)",
+     "pts": 0
+    },
+    {
+     "label": "1 o 2 entornos",
+     "pts": 2
+    },
+    {
+     "label": "3 o 4 entornos",
+     "pts": 4
+    },
+    {
+     "label": "5 entornos (el pliego no fija tramo; se cuenta como 4 de forma conservadora)",
+     "pts": 4
+    },
+    {
+     "label": "6 o 7 entornos",
+     "pts": 8
+    },
+    {
+     "label": "8 o más entornos",
+     "pts": 10
+    }
+   ],
+   "cite": "ANX p.9",
+   "note": "El pliego no fija tramo para 5 entornos. Usamos 4 puntos (tramo inferior) hasta que el órgano lo aclare."
+  },
+  {
+   "id": "technicians",
+   "kind": "choice",
+   "name": "Técnicos certificados disponibles",
+   "pts": 5,
+   "question": "¿Cuántos técnicos certificados en DocuWare tienes disponibles para este contrato?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "1 técnico",
+     "pts": 1
+    },
+    {
+     "label": "2 técnicos",
+     "pts": 3
+    },
+    {
+     "label": "3 técnicos",
+     "pts": 4
+    },
+    {
+     "label": "4 o más técnicos",
+     "pts": 5
+    }
+   ],
+   "cite": "ANX p.10"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "ANX p.11",
+  "note": "Umbral: más de 10 puntos porcentuales por debajo de la media aritmética de ofertas admitidas (art. 149 LCSP). El pliego no fija umbral si hay una sola oferta."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de dedicación. El coste de preparación se calcula con las horas que indiques."
+ },
+ "guarantee": {
+  "definitive_pct": null,
+  "abnormal_extra_pct": null,
+  "cite": "ANX p.12 · PCAP p.17",
+  "note": "Conflicto: el cuadro dice que no procede garantía definitiva; el PCAP fija el 5 %. Confirmar con el órgano."
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Pago contra factura a 30 días, una factura por año de licencia y horas justificadas",
+   "cite": "ANX p.14 · PCAP p.22",
+   "weight": 1
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por retraso (0,60 € por cada 1.000 € diarios) y por cumplimiento defectuoso (hasta 10 % por penalidad y 50 % en total)",
+   "cite": "ANX p.15 · PCAP p.20–21",
+   "weight": 2
+  },
+  {
+   "id": "vendor_lock",
+   "label": "Dependencia del fabricante: solo partners Gold, sin alternativas y con entorno on-premise obligatorio",
+   "cite": "PPT p.1–5 · ANX p.2",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no lo indica",
+  "ute": true,
+  "subcontracting": false,
+  "cite": "PCAP p.3 · ANX p.16"
+ },
+ "specific_checks": [
+  {
+   "text": "Tu oferta debe mantener el modelo on-premise, sin migrar a cloud ni SaaS; si no, incumples un requisito obligatorio",
+   "cite": "PPT p.1–2"
+  },
+  {
+   "text": "Sin partner Gold de DocuWare acreditado no cumples el requisito de capacidad para el suministro",
+   "cite": "PPT p.4"
+  },
+  {
+   "text": "No se admiten alternativas a los productos descritos; cada artículo debe cumplir lo del pliego técnico",
+   "cite": "ANX p.2"
+  },
+  {
+   "text": "Debes acreditar los medios personales y materiales antes de firmar el acta de inicio; el cambio sin permiso es incumplimiento esencial",
+   "cite": "ANX p.17"
+  },
+  {
+   "text": "La oferta económica debe presentarse en el Anexo II con precio de licencias, precio por hora, precio de la bolsa, total sin IVA y con IVA, y los datos de experiencia",
+   "cite": "ANX2 p.2"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Verifica tu acreditación Gold de DocuWare y pide la carta del fabricante si la necesitas (sobre único)",
+   "cite": "PPT p.4–5",
+   "help": "Lista de documentos del fabricante (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Reúne los certificados ISO/IEC 27001 e ISO 9001 vigentes y el certificado de inscripción en el Registro de Licitadores",
+   "cite": "PPT p.4 · ANX p.8",
+   "help": "Checklist de documentos (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el Anexo II con precio de licencias, precio por hora, bolsa de 50 horas y datos de experiencia",
+   "cite": "ANX2 p.2",
+   "help": "Rebaja recomendada por tramo (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Firma digitalmente la oferta y el DEUC y súbelos en un único archivo por la Plataforma",
+   "cite": "ANX p.8 · ANX2 p.1",
+   "help": "Guía de firma digital (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Duración: el cuadro fija 36 meses desde la aceptación de la adjudicación; el PPT fija el periodo del 1 de enero de 2027 al 31 de diciembre de 2029",
+   "cite": "ANX p.5 · PPT p.1"
+  },
+  {
+   "text": "Sobres: el PCAP describe tres sobres (A, B y C); el cuadro fija un único sobre o archivo",
+   "cite": "PCAP p.9–10 · ANX p.8"
+  },
+  {
+   "text": "Garantía definitiva: el cuadro dice que no procede; el PCAP fija el 5 %",
+   "cite": "ANX p.12 · PCAP p.17"
+  },
+  {
+   "text": "Formalización: el PCAP prevé 15 días hábiles; el cuadro sustituye la formalización por la firma de aceptación",
+   "cite": "PCAP p.18 · ANX p.13"
+  },
+  {
+   "text": "Solvencia: el cuadro pide cifras (23.170 €) pero dice que no se acreditan (art. 159.6 b LCSP)",
+   "cite": "ANX p.3"
+  },
+  {
+   "text": "Experiencia: el título del criterio dice «hasta 25 puntos» pero sus tramos suman 20; con técnicos el total sería 105 si se aplicara el título. Aquí usamos 10 + 10 + 5 + 75 = 100",
+   "cite": "ANX p.9–10"
+  },
+  {
+   "text": "Recurso especial: el cuadro dice que no es susceptible; el PCAP describe el recurso especial",
+   "cite": "ANX p.2 · PCAP p.36–37"
+  },
+  {
+   "text": "El plazo para preguntas (28 de noviembre) ya ha pasado a la fecha de hoy (29 de noviembre); la respuesta ya no está garantizada",
+   "cite": "PCAP p.7"
+  }
+ ]
+}

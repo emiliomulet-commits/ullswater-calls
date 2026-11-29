@@ -62,6 +62,50 @@ def num(v):
     return f"{v:,.0f}".replace(",", ".")
 
 
+TI_CATS = {"cloud": "Nube, Azure y centro de datos", "hw": "Servidores, almacenamiento y puestos", "net": "Redes, wifi y comunicaciones",
+           "sec": "Ciberseguridad", "data": "Datos, analítica e IA", "sw": "Software y licencias", "dev": "Desarrollo y servicios digitales",
+           "ops": "Soporte, mantenimiento y outsourcing TI", "cctv": "Videovigilancia y seguridad IP"}
+
+
+def ti_section(t, docs_url, pdf=False):
+    """«Servicios TI, IA y digitales»: what a technology partner needs to know (only fichas made with FICHA_TI)."""
+    if not t:
+        return ""
+    sc = int(t.get("score") or 0)
+    lv = "hi" if sc >= 70 else "mid" if sc >= 40 else "lo"
+    cats = "".join(f'<span class="tc">{e(TI_CATS.get(c, c))}</span>' for c in t.get("cats") or [])
+    am = ""
+    for a in t.get("amounts") or []:
+        v = a.get("eur")
+        val = (f"{num(v)} €" if isinstance(v, (int, float)) else "—")
+        tag = '<span class="est">estimación</span>' if a.get("estimate") else ""
+        am += (f'<tr><td>{e(a.get("label") or "")}</td><td class="num">{val}</td><td>{tag} {e(a.get("text") or "")} '
+               f'{cites(a.get("cite"), docs_url, pdf) if a.get("cite") else ""}</td></tr>')
+    named = "".join(f'<span class="br n">{e(x)}</span>' for x in t.get("brands_named") or [])
+    fit = "".join(f'<span class="br">{e(x)}</span>' for x in t.get("brands_fit") or [])
+    return f"""<section class="ti" id="servicios-ti"><div class="in">
+ <div class="ti-h"><h2>Servicios TI, IA y digitales</h2><span class="lt {lv}">Interés TI {sc}/100</span></div>
+ <p class="ti-why">{e(t.get("why") or "")}{(" <i>Nota ajustada de " + str(t.get("score_ai")) + " a " + str(sc) + ": " + e(t["score_note"]) + ".</i>") if t.get("score_note") else ""}{(" <b>Parte TI:</b> " + e(t["share"])) if t.get("share") else ""}</p>
+ <div class="tcs">{cats}</div>
+ <div class="ti-g"><div><h3>Qué tecnología se compra</h3><dl>{rows(t.get("buys") or [], docs_url, pdf)}</dl></div>
+ <div><h3>Importes orientativos</h3>{f'<div class="tw"><table class="files"><tbody>{am}</tbody></table></div>' if am else '<p class="note">El pliego no permite separar importes.</p>'}
+  <h3>Marcas y tecnologías</h3>{f'<p class="note">El pliego cita:</p><div class="brs">{named}</div>' if named else '<p class="note">El pliego no cita marcas.</p>'}
+  {f'<p class="note">Fabricantes que podrían cumplir (orientativo, sin preferencia):</p><div class="brs">{fit}</div>' if fit else ''}</div></div>
+ <h3>Requisitos que filtran al partner</h3><dl>{rows(t.get("reqs") or [], docs_url, pdf)}</dl>
+ <div class="ti-g2"><p class="insight"><b>Cómo se gana la parte TI.</b> {e(t.get("win") or "")}</p>
+ <p class="insight"><b>Oportunidad para partners.</b> {e(t.get("partners") or "")}</p></div>
+</div></section>"""
+
+
+def faq_section(fq, docs_url, pdf=False):
+    """Preguntas frecuentes de la licitación, written by the AI from the pliegos (fichas made with FICHA_TI)."""
+    if not fq:
+        return ""
+    items = "".join(f'<details class="fq"{" open" if pdf else ""}><summary>{e(x.get("q") or "")}</summary><p>{e(x.get("a") or "")} {cites(x.get("cite"), docs_url, pdf) if x.get("cite") else ""}</p></details>'
+                    for x in fq if isinstance(x, dict) and x.get("q"))
+    return f'<section id="preguntas-frecuentes"><h2>Preguntas frecuentes</h2><div class="fqs">{items}</div></section>'
+
+
 def body(f, idx, pdf=False, local=None, logo=True, pdf_url=None, today=None):
     """Design B («historia visual»): hero with the key figures, calendar, the 100 points as a bar, lots as tiles; detail below."""
     docs_url = {}
@@ -156,6 +200,7 @@ def body(f, idx, pdf=False, local=None, logo=True, pdf_url=None, today=None):
   <p>Resultado al momento y en PDF. Si quieres, después un consultor de Ullswater te ayuda a preparar la oferta.</p>
   <p class="durl">ullswaterinvestments.com · diagnóstico gratuito de licitaciones</p></div>
 </div></section>
+{ti_section(f.get("ti"), docs_url, pdf)}
 <!--ASK-->
 {cal}
 <main class="in">
@@ -176,6 +221,7 @@ def body(f, idx, pdf=False, local=None, logo=True, pdf_url=None, today=None):
  <section><h2>Documentos oficiales</h2><p class="note">Copia de los documentos publicados en la Plataforma de Contratación del Sector Público. La versión válida es siempre la de la Plataforma.</p>
   <div class="tw"><table class="files"><thead><tr><th>Documento</th><th>Formato</th><th class="num">Tamaño</th>{'' if pdf else '<th></th>'}</tr></thead><tbody>{files}</tbody></table></div>
   <p class="note">Anuncio, pliegos y rectificaciones en la <a href="{e(f['official_url'])}" target="_blank" rel="noopener">ficha oficial de la licitación</a>.</p></section>
+ {faq_section(f.get("faq"), docs_url, pdf)}
  <!--ASK2-->
 </main>
 <section class="diag fin" id="diagnostico-fin"><div class="in dg">
@@ -192,6 +238,14 @@ def body(f, idx, pdf=False, local=None, logo=True, pdf_url=None, today=None):
 
 
 CSS = """
+.fqs{display:grid;gap:8px}.fq{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#fff}.fq summary{font-weight:600;cursor:pointer}.fq p{margin:8px 0 0}
+.ti{background:var(--soft);border-bottom:1px solid var(--line)}.ti .in{padding-top:26px;padding-bottom:22px}
+.ti-h{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.ti-h h2{margin:0;font-size:22px}.ti-why{margin:8px 0 10px}
+.tcs,.brs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.tc{background:var(--navy);color:#fff;border-radius:999px;padding:3px 10px;font-size:13px}
+.br{background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:13px}.br.n{border-color:var(--gold);font-weight:600}
+.ti-g{display:grid;grid-template-columns:1fr 1fr;gap:24px}.ti-g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.ti h3{font-size:16px;margin:14px 0 6px}
+.est{background:var(--mid-bg);color:var(--mid);border-radius:4px;padding:1px 6px;font-size:12px;font-weight:600}
+@media (max-width:760px){.ti-g,.ti-g2{grid-template-columns:1fr}}
 :root{--navy:#233567;--navy2:#1a2850;--gold:#c9a646;--ink:#1f2937;--muted:#5b6475;--line:#e3e6ec;--bg:#ffffff;--soft:#f4f6f9;--chip:#eef1f7;
  --hi:#1f7a4d;--hi-bg:#e4f4ea;--mid:#9a6a00;--mid-bg:#fbf1d9;--lo:#b42318;--lo-bg:#fde8e6;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#e7eaf0;--muted:#a3abba;--line:#2c3446;--bg:#12161f;--soft:#1a2030;--chip:#232b3d;

@@ -1,0 +1,382 @@
+{
+ "schema": 1,
+ "id": "20836651",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento y evolución del Backoffice Trabajo (Dirección General de Trabajo, Canarias)",
+ "buyer": "Dirección General de Trabajo (Gobierno de Canarias)",
+ "buyer_key": "Dirección General de Trabajo",
+ "province": "Santa Cruz de Tenerife",
+ "cpv": "72200000-7",
+ "ref": "SER/2026/0000219738",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=sQTxtG5V%2F5yGCFcHcNGIlQ%3D%3D",
+ "deadline": "2026-12-07",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-01",
+ "questions_cite": "PCAP p.23",
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 40,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio completo (no se divide)",
+   "budget": 190977.3,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.2 · PCAP p.16",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Contrato único: no se divide en lotes.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos una vez y media el valor anual del contrato",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.4–5",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "technical",
+   "kind": "number_min",
+   "min": 145000,
+   "label": "Solvencia técnica",
+   "rule": "Servicios de igual naturaleza (CPV 722) por al menos 145.000 € en el año de mayor ejecución de los últimos 3 años",
+   "question": "¿Cuánto has facturado en servicios de software y mantenimiento de software (CPV 722) en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Relación de servicios y certificados de buena ejecución"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Cinco perfiles, cada uno con la experiencia exigida (24 meses en los últimos 4 o 5 años)",
+   "question": "¿Tienes un equipo de cinco perfiles (director, jefe de proyecto, analista de sistemas, analista programador y técnico de sistemas), cada uno con 24 meses de experiencia acreditada?",
+   "cite": "PCAP p.8–10",
+   "proof": "Currículums, certificados y títulos"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificación ENS",
+   "rule": "Certificación del Esquema Nacional de Seguridad en categoría media",
+   "question": "¿Tienes la certificación del Esquema Nacional de Seguridad en categoría media?",
+   "cite": "PCAP p.6 · PCAP p.26",
+   "proof": "Certificado ENS vigente"
+  },
+  {
+   "id": "dp_docs",
+   "kind": "number_min",
+   "min": 2,
+   "label": "Documentos de protección de datos",
+   "rule": "Al menos 2 de estos 4: delegado de protección de datos, registro de actividades, protocolo de derechos, protocolo de brechas",
+   "question": "¿Cuántos de estos documentos tienes? (delegado de protección de datos, registro de actividades, protocolo de derechos, protocolo de brechas)",
+   "unit": "",
+   "cite": "PCAP p.6 · PCAP p.26",
+   "proof": "Los propios documentos"
+  },
+  {
+   "id": "servers",
+   "kind": "yesno",
+   "label": "Servidores del Gobierno de Canarias",
+   "rule": "Experiencia en servidores autogestionados del Gobierno de Canarias y compromiso de usarlos",
+   "question": "¿Tu equipo tiene experiencia en servidores autogestionados del Gobierno de Canarias y te comprometes a usarlos en el servicio?",
+   "cite": "PCAP p.25 · PCAP p.52",
+   "proof": "Certificado del Gobierno de Canarias y declaración responsable"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "dp",
+   "label": "Director/a de proyecto",
+   "short": "dirección de proyecto"
+  }
+ ],
+ "roles_question": "¿Cuántos meses de experiencia adicional en dirección de proyectos de gestión electrónica de procedimientos tiene tu director de proyecto, por encima de los 24 exigidos?",
+ "criteria": [
+  {
+   "id": "judgement_memoria",
+   "kind": "judgement",
+   "name": "Proyecto a ejecutar y memoria técnica",
+   "pts": 40,
+   "min": 20,
+   "how": "Muy buena 31–40; buena 21–30; regular 11–20; deficiente 0–10. Mínimo 20 o exclusión. Memoria de máximo 50 páginas.",
+   "cite": "PCAP p.19–20",
+   "note": "Juicio de valor: la puntuación depende de la calidad de la memoria. Se penaliza el texto genérico, repetido o copiado."
+  },
+  {
+   "id": "servers_exp",
+   "kind": "choice",
+   "name": "Experiencia en servidores autogestionados del Gobierno de Canarias",
+   "pts": 20,
+   "question": "¿Cuántos servidores autogestionados del Gobierno de Canarias suma la experiencia de tu equipo (con al menos un año cada uno)?",
+   "options": [
+    {
+     "label": "0 servidores",
+     "pts": 0
+    },
+    {
+     "label": "5 servidores",
+     "pts": 5
+    },
+    {
+     "label": "10 servidores",
+     "pts": 10
+    },
+    {
+     "label": "15 servidores",
+     "pts": 15
+    },
+    {
+     "label": "20 o más servidores",
+     "pts": 20
+    }
+   ],
+   "cite": "PCAP p.20–21",
+   "note": "El pliego da 1 punto por servidor, hasta 20. Las opciones van de 5 en 5; cada punto exacto se confirma con el certificado del Gobierno de Canarias."
+  },
+  {
+   "id": "dp_exp",
+   "kind": "choice",
+   "name": "Experiencia adicional del director de proyecto",
+   "pts": 5,
+   "question": "¿Cuántos meses de experiencia tiene tu director de proyecto por encima de los 24 exigidos?",
+   "options": [
+    {
+     "label": "0 meses adicionales",
+     "pts": 0
+    },
+    {
+     "label": "12 meses adicionales",
+     "pts": 1
+    },
+    {
+     "label": "24 meses adicionales",
+     "pts": 2
+    },
+    {
+     "label": "36 meses adicionales",
+     "pts": 3
+    },
+    {
+     "label": "48 meses adicionales",
+     "pts": 4
+    },
+    {
+     "label": "60 meses o más adicionales",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.21–22",
+   "note": "1 punto por cada 12 meses completos, hasta 5 puntos."
+  },
+  {
+   "id": "training",
+   "kind": "choice",
+   "name": "Plan de formación (horas adicionales)",
+   "pts": 5,
+   "question": "¿Cuántas horas de formación técnica adicionales a las 20 obligatorias puedes ofrecer al año?",
+   "options": [
+    {
+     "label": "0 horas adicionales",
+     "pts": 0
+    },
+    {
+     "label": "5 horas adicionales",
+     "pts": 1
+    },
+    {
+     "label": "10 horas adicionales",
+     "pts": 2
+    },
+    {
+     "label": "15 horas adicionales",
+     "pts": 3
+    },
+    {
+     "label": "20 horas adicionales",
+     "pts": 4
+    },
+    {
+     "label": "25 horas adicionales o más",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.22",
+   "note": "1 punto por cada 5 horas, hasta 25 horas (5 puntos)."
+  },
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Precio",
+   "pts": 30,
+   "formula": "log10",
+   "pm": 30,
+   "hours": {
+    "dp": 400,
+    "jp": 410,
+    "as": 900,
+    "ap": 1200,
+    "ts": 1500
+   },
+   "max_rates": {
+    "dp": 45.1,
+    "jp": 44.83,
+    "as": 43.52,
+    "ap": 43.52,
+    "ts": 42.11
+   },
+   "how": "P = 30 × [1 + log10(mo / O)]; la oferta más barata obtiene 30 y nunca baja de 0",
+   "cite": "PCAP p.22–23",
+   "note": "O = suma de precio/hora ofertado por horas estimadas por categoría (4.410 horas/año). mo = menor O entre las ofertas admitidas. Precios sin IGIC. Conviene confirmar si el precio se compara con o sin IGIC."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.29–30",
+  "note": "Con 3 o más ofertas: más de un 10 % por debajo de la media y, en el resto de criterios, más que la media más la desviación media. Con 2 ofertas: más de 20 unidades porcentuales por debajo de la otra. Con 1 oferta: más de 25 unidades porcentuales por debajo del presupuesto y más del 90 % en el resto de criterios."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours_year": 4410,
+  "note": "Horas estimadas por el pliego: 400 dirección de proyecto, 410 jefatura, 900 analista de sistemas, 1.200 analista programador y 1.500 técnico de sistemas."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.32–33"
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Detracciones por incidencias fuera de plazo (0,5 % a 4 %) y penalidades hasta el 10 %",
+   "cite": "PCAP p.43–44",
+   "weight": 3
+  },
+  {
+   "id": "data_protection",
+   "label": "ENS y protección de datos: incumplir la normativa lleva a resolver el contrato",
+   "cite": "PCAP p.6 · PCAP p.44 · PCAP p.47–48",
+   "weight": 3
+  },
+  {
+   "id": "payment",
+   "label": "Cobro bimestral condicionado a informes aprobados; retrasos de más de 4 o 6 meses",
+   "cite": "PCAP p.41–43",
+   "weight": 2
+  },
+  {
+   "id": "staffing",
+   "label": "Personal con contrato indefinido y cambios de equipo con autorización previa",
+   "cite": "PCAP p.39 · PCAP p.10–11",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite usar la solvencia y los medios de otras empresas si los tienes durante toda la ejecución; hace falta compromiso escrito y DEUC de esa empresa",
+  "ute": true,
+  "subcontracting": true,
+  "subcontracting_note": "Se permite indicando importe y perfil en la oferta; el control y seguimiento del proyecto no puede subcontratarse",
+  "cite": "PCAP p.5 · PCAP p.24–25 · PCAP p.45–46"
+ },
+ "specific_checks": [
+  {
+   "text": "El equipo de cinco perfiles debe tener la experiencia exigida; cambiarlo sin autorización previa lleva a no facturar horas y puede resolver el contrato",
+   "cite": "PCAP p.10–11 · PCAP p.44"
+  },
+  {
+   "text": "La certificación ENS en categoría media debe presentarse en el archivo 1; sin ella no hay solvencia",
+   "cite": "PCAP p.6 · PCAP p.26"
+  },
+  {
+   "text": "El archivo 2 (memoria) no puede contener datos de los criterios automáticos, o se excluye la oferta",
+   "cite": "PCAP p.20 · PCAP p.26"
+  },
+  {
+   "text": "El archivo 3 nunca puede contener la memoria técnica: se excluye la oferta",
+   "cite": "PCAP p.20"
+  },
+  {
+   "text": "El control y seguimiento del proyecto por el director de proyecto no puede subcontratarse",
+   "cite": "PCAP p.45–46"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -6,
+   "task": "Envía tus preguntas sobre los pliegos antes del 1 de diciembre (6 días antes del cierre)",
+   "cite": "PCAP p.23",
+   "help": "Preguntas por el perfil del contratante"
+  },
+  {
+   "when": -5,
+   "task": "Reúne el certificado ENS en categoría media y dos o más documentos de protección de datos",
+   "cite": "PCAP p.6 · PCAP p.26",
+   "help": "Lista de documentos (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Prepara el archivo 1: DEUC, declaraciones responsables, compromiso de adscripción de medios y documentación de protección de datos",
+   "cite": "PCAP p.24–26 · PCAP p.49–56",
+   "help": "Modelos del pliego"
+  },
+  {
+   "when": -3,
+   "task": "Redacta la memoria técnica (máximo 50 páginas, Arial 11) sin datos de los criterios automáticos",
+   "cite": "PCAP p.20 · PCAP p.26",
+   "help": "Estructura de memoria (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Completa el Anexo III con precios por hora (máximos) y los criterios B.1 a B.3 con sus certificados",
+   "cite": "PCAP p.27–28 · PCAP p.58–60",
+   "help": "Rebaja recomendada por categoría"
+  },
+  {
+   "when": -1,
+   "task": "Revisa las firmas electrónicas y sube los tres archivos antes de las 23:59",
+   "cite": "PCAP p.23 · PCAP p.27",
+   "help": "Checklist de envío"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La solvencia técnica dice 145.000 €, pero también que debe ser el 70 % de la anualidad media (133.684,11 €). Conviene preguntar cuál es la cifra",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "El PCAP habla de procedimiento abierto con regulación armonizada; el título del PPT dice tramitación ordinaria",
+   "cite": "PCAP p.2 · PPT p.1"
+  },
+  {
+   "text": "El Anexo III pide el precio con y sin IGIC. Conviene preguntar si la fórmula compara precios sin IGIC",
+   "cite": "PCAP p.27 · PCAP p.59"
+  },
+  {
+   "text": "Los pliegos no fijan la fecha de cierre; se usa la del anuncio (7 de diciembre de 2026, 23:59)",
+   "cite": "PCAP p.23"
+  },
+  {
+   "text": "El anuncio indica CPV 72200000; los pliegos citan también 72267100-0",
+   "cite": "PCAP p.2"
+  },
+  {
+   "text": "La tabla de anualidades supone inicio del contrato el 1 de marzo de 2027",
+   "cite": "PCAP p.17"
+  }
+ ]
+}

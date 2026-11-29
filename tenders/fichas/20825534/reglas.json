@@ -1,0 +1,324 @@
+{
+ "schema": 1,
+ "id": "20825534",
+ "reviewed": "2026-11-29",
+ "title": "Dinamización de las Mesas de Inclusión sociolaboral de Euskadi",
+ "buyer": "Gobierno Vasco (Departamento de Economía, Trabajo y Empleo)",
+ "buyer_key": "Dirección de Servicios del Departamento de Economía, Trabajo y Empleo",
+ "province": "Araba/Álava",
+ "cpv": "72224000",
+ "ref": "A-14-DETE-2026",
+ "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso753108/es_doc/index.html",
+ "deadline": "2026-12-09",
+ "deadline_time": "10:00",
+ "questions_until": "2026-12-03",
+ "questions_cite": "PCAP p.22",
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "Plataforma de Contratación Pública de Euskadi",
+ "envelopes": 3,
+ "judgement_pts": 49,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio completo (sin lotes)",
+   "budget": 452288.6,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.5 · PCAP p.13",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: un único contrato.",
+ "lots_rule_cite": "PCAP p.5",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 226144.3,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 226.144,30 € sin IVA en el mejor de los tres últimos ejercicios",
+   "question": "¿Cuál fue tu volumen anual de negocios (facturación sin IVA) en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.13",
+   "proof": "Declaración firmada y cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 158301.01,
+   "label": "Solvencia técnica",
+   "rule": "Trabajos del mismo tipo (gobernanza, dinamización, participación comunitaria, secretaría técnica en inclusión) por al menos 158.301,01 € sin IVA en alguno de los tres últimos años",
+   "question": "¿Cuánto has facturado en trabajos de este tipo en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.14 · PCAP p.21–22",
+   "proof": "Relación de servicios con importe, fecha y destinatario, y certificados de buena ejecución"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Persona directora-coordinadora y persona técnica, ambas con titulación de Grado (nivel 2 MECES) y 5 años en los últimos 10 en el tipo de trabajo del contrato",
+   "question": "¿Tienes dos personas en el equipo con titulación de Grado y 5 años de experiencia en este tipo de trabajos, una como coordinadora y otra como técnica?",
+   "cite": "PCAP p.85 · PPT p.9",
+   "proof": "Currículum, títulos, certificados de los trabajos e Informe de Trabajadores en Alta o contratos"
+  },
+  {
+   "id": "new_company",
+   "kind": "yesno",
+   "label": "Empresa de nueva creación (menos de 5 años)",
+   "rule": "Declarar un equipo de al menos dos profesionales (coordinadora y especialista) con memoria, contratos de trabajo o ITA",
+   "question": "Si tu empresa tiene menos de 5 años, ¿puedes presentar un equipo de al menos dos profesionales con contrato de trabajo o ITA?",
+   "cite": "PCAP p.14 · PCAP p.22",
+   "proof": "Memoria del equipo, contratos de trabajo o Informe de Trabajadores en Alta"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "dir",
+   "label": "Persona directora-coordinadora",
+   "short": "directora-coordinadora"
+  },
+  {
+   "id": "tec",
+   "label": "Persona técnica",
+   "short": "persona técnica"
+  }
+ ],
+ "roles_question": "¿Cuántos años de experiencia acreditada tiene cada persona del equipo en gobernanza, dinamización o secretaría técnica de órganos de inclusión?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 40,
+   "formula": "lowest_squared",
+   "how": "Pi = 40 × (oferta más baja ÷ tu oferta)². La más baja obtiene 40; el resto pierde puntos al cuadrado. Se usa el precio sin IVA.",
+   "note": "Fórmula cuadrática: el motor debe aplicar exactamente Pi = Pmax × (OFmin/OFi)².",
+   "cite": "PCAP p.17"
+  },
+  {
+   "id": "exp_dir",
+   "kind": "choice",
+   "name": "Experiencia de la persona directora-coordinadora",
+   "pts": 5.5,
+   "question": "¿Cuántos años de experiencia acreditada tiene tu directora-coordinadora en gobernanza, coordinación o secretaría técnica de órganos de inclusión?",
+   "options": [
+    {
+     "label": "Menos de 6 años (0 puntos)",
+     "pts": 0
+    },
+    {
+     "label": "De 6 a 8 años",
+     "pts": 3
+    },
+    {
+     "label": "Más de 8 años",
+     "pts": 5.5
+    }
+   ],
+   "cite": "PCAP p.17 · PCAP p.68"
+  },
+  {
+   "id": "exp_tec",
+   "kind": "choice",
+   "name": "Experiencia de la persona técnica",
+   "pts": 5.5,
+   "question": "¿Cuántos años de experiencia acreditada tiene tu persona técnica en dinamización de equipos y participación comunitaria en inclusión?",
+   "options": [
+    {
+     "label": "Menos de 6 años (0 puntos)",
+     "pts": 0
+    },
+    {
+     "label": "De 6 a 8 años",
+     "pts": 3
+    },
+    {
+     "label": "Más de 8 años",
+     "pts": 5.5
+    }
+   ],
+   "cite": "PCAP p.17 · PCAP p.68"
+  },
+  {
+   "id": "j1",
+   "kind": "judgement",
+   "name": "Organización de la secretaría técnica",
+   "pts": 10,
+   "how": "Calidad de la propuesta de organizar reuniones, documentación, repositorio, comunicación y encuentro anual de las Mesas",
+   "cite": "PCAP p.15 · PCAP p.19"
+  },
+  {
+   "id": "j2",
+   "kind": "judgement",
+   "name": "Metodología de dinamización y fortalecimiento de las Mesas",
+   "pts": 14,
+   "how": "Diagnóstico de cada Mesa, plan de trabajo, técnicas de dinamización y propuesta formativa",
+   "cite": "PCAP p.15–16 · PCAP p.19–20"
+  },
+  {
+   "id": "j3",
+   "kind": "judgement",
+   "name": "Metodología para implantar y seguir el modelo de gobernanza",
+   "pts": 15,
+   "how": "Plan de trabajo, indicadores de seguimiento y coordinación para aplicar el modelo de forma homogénea",
+   "cite": "PCAP p.15–16 · PCAP p.20"
+  },
+  {
+   "id": "j4",
+   "kind": "judgement",
+   "name": "Metodología para las iniciativas comunitarias",
+   "pts": 10,
+   "how": "Identificación, diseño, ejecución, seguimiento y evaluación de las iniciativas que surjan de las Mesas",
+   "cite": "PCAP p.16–17 · PCAP p.20–21"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "table": [
+   {
+    "quality_from": 29.4,
+    "quality_to": 39.99,
+    "below_mean_pct": 12.5
+   },
+   {
+    "quality_from": 40,
+    "quality_to": 49.99,
+    "below_mean_pct": 11
+   },
+   {
+    "quality_from": 50,
+    "quality_to": 60,
+    "below_mean_pct": 10
+   }
+  ],
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.17–18",
+  "note": "El umbral depende de la nota de calidad (no del precio) y se mide respecto a la media de ofertas. No hay tramo por debajo de 29,40 puntos. Con una sola oferta no hay baja desproporcionada. El accept_rate es un supuesto nuestro."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 2380,
+  "cite": "PCAP p.65",
+  "note": "Horas de dedicación que el propio pliego calcula para el contrato completo (2.380 h). El pliego no fija presencia semanal; sí reuniones trimestrales por Mesa (PPT p.10)."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.7",
+  "note": "No hay garantía complementaria ni provisional."
+ },
+ "risk_flags": [
+  {
+   "id": "adscription",
+   "label": "Cambiar a una persona del equipo sin autorización puede resolver el contrato",
+   "cite": "PCAP p.8–9 · PCAP p.42–43",
+   "weight": 2
+  },
+  {
+   "id": "penalties_offer",
+   "label": "Incumplir lo ofertado penaliza entre el 1 % y el 10 % del precio",
+   "cite": "PCAP p.52",
+   "weight": 2
+  },
+  {
+   "id": "payments",
+   "label": "Pagos semestrales: el primer cobro tarda varios meses",
+   "cite": "PCAP p.6 · PCAP p.53–54",
+   "weight": 2
+  },
+  {
+   "id": "initiatives",
+   "label": "Dotación de iniciativas de gasto justificado, con cifras contradictorias en el pliego",
+   "cite": "PCAP p.66 · PPT p.7",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a la solvencia de otra entidad con su DEUC y el compromiso del ANEXO V.1 durante todo el contrato.",
+  "ute": true,
+  "subcontracting": "limitada: las tareas críticas las hace la empresa; se pueden subcontratar tareas auxiliares y las de iniciativas comunitarias",
+  "cite": "PCAP p.34 · PCAP p.96 · PCAP p.11 · PCAP p.33"
+ },
+ "specific_checks": [
+  {
+   "text": "El equipo del compromiso de adscripción es el que de verdad trabajará; cambiarlo sin autorización de la responsable puede resolver el contrato",
+   "cite": "PCAP p.42–43"
+  },
+  {
+   "text": "Las tareas críticas las debes hacer tú; solo se pueden subcontratar las auxiliares de edición o maquetación y las tareas de diseño, dinamización y desarrollo de iniciativas comunitarias",
+   "cite": "PCAP p.10–11"
+  },
+  {
+   "text": "Incluir datos de la oferta económica en el sobre C supone rechazar la oferta",
+   "cite": "PCAP p.21"
+  },
+  {
+   "text": "Las ofertas por encima de 452.288,60 € sin IVA se rechazan",
+   "cite": "PCAP p.6 · PCAP p.35"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Prepara el DEUC (sobre A) con el archivo xml del Registro de Licitadores y entrega el teléfono de contacto de la empresa",
+   "cite": "PCAP p.18 · PCAP p.32",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -6,
+   "task": "Envía tus preguntas por escrito a través de la Plataforma antes del 3 de diciembre",
+   "cite": "PCAP p.22",
+   "help": "Plantilla de preguntas (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Redacta la propuesta de proyecto del sobre C (máximo 35 páginas, sin datos económicos)",
+   "cite": "PCAP p.19–21",
+   "help": "Esquema de los cuatro criterios (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el ANEXO III.1 con el precio sin IVA (sobre B) y la declaración de experiencia",
+   "cite": "PCAP p.94–95",
+   "help": "Calculadora de la fórmula del precio"
+  },
+  {
+   "when": -2,
+   "task": "Reúne las pruebas de solvencia: cuentas, relación de servicios con certificados y datos del equipo",
+   "cite": "PCAP p.21–22",
+   "help": "Lo que te falta según este diagnóstico"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El Anexo I.1 reserva 90.000 € para iniciativas comunitarias, pero el pliego técnico fija 8.000 € por Mesa (120.000 € con 15 Mesas; 144.000 € con 18)",
+   "cite": "PCAP p.66 · PPT p.7"
+  },
+  {
+   "text": "El cálculo de salarios usa el convenio de Gipuzkoa (revisión de 2009) y el ANEXO II.5 no identifica el convenio aplicable",
+   "cite": "PCAP p.65 · PCAP p.88"
+  },
+  {
+   "text": "El cuadro dice tracto único, pero el pliego regula prórrogas y pagos periódicos",
+   "cite": "PCAP p.5 · PCAP p.26"
+  },
+  {
+   "text": "El índice incluye la experiencia (ANEXO III.2) en el sobre B, pero la cláusula 24.2 solo cita la oferta económica",
+   "cite": "PCAP p.63 · PCAP p.19"
+  },
+  {
+   "text": "Los pliegos no fijan la hora ni la fecha de cierre; el dato de 9 de diciembre de 2026 a las 10:00 viene de la ficha del anuncio",
+   "cite": "Ficha del anuncio"
+  },
+  {
+   "text": "Los pliegos indican la plataforma de contratación de Euskadi; la ficha del anuncio la referencia en PLACSP",
+   "cite": "PCAP p.30 · PPT p.15"
+  }
+ ]
+}

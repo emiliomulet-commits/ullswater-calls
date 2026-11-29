@@ -1,0 +1,268 @@
+{
+ "schema": 1,
+ "id": "21017975",
+ "reviewed": "2026-11-29",
+ "title": "Gestión y control de accesos del aparcamiento de Plaza de la Estrella (Vigo)",
+ "buyer": "Consorcio de la Zona Franca de Vigo",
+ "buyer_key": "Consorcio de la Zona Franca de Vigo",
+ "province": "Pontevedra",
+ "cpv": "98351000",
+ "ref": "SER/26/0043",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=ktFsYbBNyB2cCF8sV%2BqtYA%3D%3D",
+ "deadline": "2027-01-07",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.22 · PCAP p.29",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.31",
+ "platform": "Plataforma de Contratación del Sector Público (PLACSP)",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio completo del aparcamiento de Plaza de la Estrella",
+   "budget": 365510,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.3",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: el contrato no se divide en lotes.",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 550000,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 550.000 € en el mejor año de los tres últimos disponibles",
+   "question": "¿Cuál fue tu volumen de negocios en tu mejor año de los tres últimos disponibles?",
+   "unit": "€",
+   "cite": "PCAP p.12",
+   "proof": "Cuentas anuales aprobadas y depositadas en el Registro Mercantil (solo al licitador mejor valorado)"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 127500,
+   "label": "Solvencia técnica",
+   "rule": "Servicios de gestión de aparcamientos (CPV 98351000) por al menos 127.500 € anuales en el año de mayor ejecución de los últimos tres",
+   "question": "¿Cuánto facturaste en servicios de gestión de aparcamientos en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.12–13",
+   "proof": "Declaración de servicios de los últimos tres años y certificados de buena ejecución"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Responsabilidad civil con límite de al menos 600.000 € por siniestro y año",
+   "question": "¿Tienes una póliza de responsabilidad civil con límite de al menos 600.000 € por siniestro y año?",
+   "cite": "PCAP p.20",
+   "proof": "Póliza y certificado de la aseguradora"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 75,
+   "formula": "proportional",
+   "how": "75 × importe de la oferta más baja admitida ÷ importe de la oferta valorada. Las ofertas que superen el presupuesto quedan excluidas.",
+   "note": "El pliego dice que una oferta igual al presupuesto recibe 0 puntos, pero la fórmula no lo recoge. Confirmar con el órgano.",
+   "cite": "PCAP p.17–18"
+  },
+  {
+   "id": "app",
+   "kind": "choice",
+   "name": "Aplicación de gestión móvil o web",
+   "pts": 15,
+   "question": "¿Ofreces implantar en el primer mes una aplicación de gestión móvil o web con mantenimiento durante todo el contrato?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 15
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.17–18 · PCAP p.55"
+  },
+  {
+   "id": "mvp",
+   "kind": "choice",
+   "name": "Vehículo de movilidad personal eléctrico",
+   "pts": 8,
+   "question": "¿Ofreces un vehículo de movilidad personal eléctrico certificado por la DGT, con mantenimiento durante todo el contrato?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 8
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.18–19 · PCAP p.55"
+  },
+  {
+   "id": "report",
+   "kind": "choice",
+   "name": "Informe semanal de inspecciones",
+   "pts": 2,
+   "question": "¿Te comprometes a remitir cada semana al Consorcio un informe de inspecciones?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 2
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.19 · PCAP p.55"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "tech_pct": 20,
+  "single_pct": 25,
+  "single_tech_pct": 75,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.5–6",
+  "note": "Con varias ofertas: la técnica supera en un 20 % la media y la económica es un 10 % (no puntos) inferior a la media. Con una sola oferta: más de un 75 % de la puntuación técnica y un 25 % menos que el presupuesto. Interpretamos el 10 % sobre la media económica. Confirmar con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours_week": 168,
+  "note": "Un agente las 24 horas, todos los días (PPT p.3 y p.6). Es carga de personal, no de técnicos."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "provisional": "No indicada",
+  "cite": "PCAP p.13–14"
+ },
+ "risk_flags": [
+  {
+   "id": "continuity",
+   "label": "Si el Consorcio deja de gestionar el aparcamiento, el contrato se resuelve sin indemnización",
+   "cite": "PCAP p.2 · PCAP p.8 · PPT p.9",
+   "weight": 3
+  },
+  {
+   "id": "subrogation",
+   "label": "Subrogación de personal con responsabilidad por salarios impagados y costes que pueden superar la información",
+   "cite": "PCAP p.11 · PCAP p.66",
+   "weight": 2
+  },
+  {
+   "id": "price_weight",
+   "label": "El precio pesa 75 de 100 puntos: competencia fuerte por precio",
+   "cite": "PCAP p.17",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades del 1 % al 5 % por salarios, convenio, subrogación y pagos a subcontratistas",
+   "cite": "PCAP p.10",
+   "weight": 1
+  },
+  {
+   "id": "equipment",
+   "label": "Portátil y material a cargo de la empresa, sin indemnización si termina el contrato",
+   "cite": "PPT p.9",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a la solvencia de otras empresas (art. 75 LCSP), con compromiso escrito de la entidad externa",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.16 · PCAP p.35 · PCAP p.43"
+ },
+ "specific_checks": [
+  {
+   "text": "Tu experiencia debe ser en gestión de aparcamientos: el pliego solo cuenta el CPV 98351000 como igual naturaleza",
+   "cite": "PCAP p.13"
+  },
+  {
+   "text": "Si el Consorcio deja de gestionar el aparcamiento, el contrato termina sin indemnización",
+   "cite": "PCAP p.2 · PCAP p.8"
+  },
+  {
+   "text": "Cubre la responsabilidad civil con límite de 600.000 € por siniestro y año, y sublímite patronal de 300.000 € por víctima",
+   "cite": "PCAP p.20"
+  },
+  {
+   "text": "Si subcontratas el servicio de servidores, indícalo en la oferta y declara dónde estarán antes de formalizar",
+   "cite": "PCAP p.50"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Revisa y firma el DEUC y el Anexo I (declaración responsable) para el sobre 1",
+   "cite": "PCAP p.15–16 · PCAP p.51–53",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo II.a (precio, IVA aparte) y el Anexo II.b (marca sí o no en los tres compromisos) para el sobre 2",
+   "cite": "PCAP p.17 · PCAP p.54–55",
+   "help": "Rebaja recomendada y compromisos según tu capacidad"
+  },
+  {
+   "when": -3,
+   "task": "Prepara la declaración de servicios de gestión de aparcamientos de los últimos tres años, con importe, fechas, CPV y cliente, y sus certificados",
+   "cite": "PCAP p.13",
+   "help": "Lo que te falta según este diagnóstico"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El capítulo de personal indica 327.551,95 €, pero la suma de sus partidas da 327.601,95 €",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "La autorización del Puerto finaliza en marzo de 2027, antes del inicio del contrato (1 de junio de 2027)",
+   "cite": "PCAP p.2 · PCAP p.8"
+  },
+  {
+   "text": "Las ofertas iguales al presupuesto obtienen 0 puntos según el texto, pero la fórmula proporcional no lo recoge",
+   "cite": "PCAP p.17–18"
+  },
+  {
+   "text": "Un apartado menciona «Sobre 1, Sobre 3 y Sobre 3»; el resto del pliego describe dos sobres",
+   "cite": "PCAP p.29 · PCAP p.15–17"
+  },
+  {
+   "text": "Los Anexos II.a y II.b citan el expediente SER/25/0044 (contrato anterior) y no el SER/26/0043",
+   "cite": "PCAP p.54 · PCAP p.55"
+  },
+  {
+   "text": "El pliego dice que no se exige compromiso de adscripción de medios personales, pero otros apartados piden acreditar los medios adscritos",
+   "cite": "PCAP p.13 · PCAP p.35 · PCAP p.52"
+  },
+  {
+   "text": "La tabla de subrogación tiene seis filas (una en excedencia) y las memorias hablan de cinco agentes",
+   "cite": "PCAP p.66 · PCAP p.4"
+  },
+  {
+   "text": "El convenio se cita con nombre y fecha de BOE distintos en el PCAP (04/06/2026) y en el PPT (17/05/2024 y actualizaciones)",
+   "cite": "PCAP p.4 · PPT p.6"
+  }
+ ]
+}

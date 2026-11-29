@@ -1,0 +1,487 @@
+{
+ "schema": 1,
+ "id": "20870955",
+ "reviewed": "2026-11-29",
+ "title": "Helpdesk y mantenimiento informático del IREC (Barcelona y Tarragona)",
+ "buyer": "IREC (Fundació Institut de Recerca en Energia de Catalunya)",
+ "buyer_key": "Fundació Institut de Recerca en Energia de Catalunya (IREC)",
+ "province": "Barcelona",
+ "cpv": "72611000",
+ "ref": "26-1652",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/67556063-8309-4508-a2f9-8f058f2f4f8d/300928685",
+ "deadline": "2026-12-09",
+ "deadline_time": "14:00",
+ "questions_until": "2026-11-29",
+ "questions_cite": "PCAP p.10 · PCAP p.30",
+ "opening_days": null,
+ "opening_cite": "PCAP p.41 (sin fecha fija)",
+ "platform": "Plataforma de Serveis de Contractació Pública de la Generalitat de Catalunya (PSCP)",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio helpdesk ordinario (tanto alzado) y bolsa de horas especializadas",
+   "budget": 87938.53,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.2–4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: un único contrato.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 140701.64,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 140.701,64 € en el mejor de los últimos 3 ejercicios",
+   "question": "¿Cuál fue tu volumen anual de negocios en tu mejor ejercicio de los últimos 3 cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 65660.76,
+   "label": "Solvencia técnica",
+   "rule": "Importe anual de servicios iguales o similares de al menos 65.660,76 € en el mejor año de los últimos 3",
+   "question": "¿Cuál fue tu importe anual de servicios de informática similares en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.6–7",
+   "proof": "Certificados de buena ejecución con importe, objeto, cliente y año"
+  },
+  {
+   "id": "virt",
+   "kind": "yesno",
+   "label": "Experiencia VMware y Proxmox",
+   "rule": "Dos memorias técnicas de proyectos de los últimos 365 días: una VMware y otra Proxmox, con participación directa",
+   "question": "¿Has participado directamente en un proyecto VMware y en otro Proxmox durante el último año?",
+   "cite": "PCAP p.7 · PPT p.9",
+   "proof": "Memorias técnicas de cada proyecto"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Seis perfiles con grado superior en sistemas o experiencia equivalente, con 2, 5, 2, 5, 7 y 7 años según perfil",
+   "question": "¿Tienes cubiertos los 6 perfiles con los años mínimos y la titulación exigida?",
+   "cite": "PCAP p.7–8",
+   "proof": "Fichas profesionales firmadas, títulos y certificados de experiencia"
+  },
+  {
+   "id": "cert_staff",
+   "kind": "yesno",
+   "label": "Certificación del personal",
+   "rule": "Al menos una persona con FCA, FCP, BTL1, AZ500 o Azure Security Engineer Associate vigente",
+   "question": "¿Tienes al menos una persona con una de esas certificaciones vigentes?",
+   "cite": "PCAP p.8",
+   "proof": "Copia de la certificación"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "ENS nivel Alto",
+   "rule": "Certificación ENS de nivel Alto (en UTE, todas las empresas)",
+   "question": "¿Tu empresa tiene la certificación ENS de nivel Alto vigente?",
+   "cite": "PCAP p.9",
+   "proof": "Certificado ENS"
+  },
+  {
+   "id": "iso",
+   "kind": "yesno",
+   "label": "ISO 27001, ISO 27018 y partner Microsoft",
+   "rule": "ISO 27001 e ISO 27018 (o equivalentes justificados) y Microsoft Solution Partner for Modern Work (o equivalente)",
+   "question": "¿Tienes ISO 27001, ISO 27018 y el estatus de Microsoft Solution Partner for Modern Work, o equivalentes?",
+   "cite": "PCAP p.8 · PPT p.8",
+   "proof": "Certificados y, si es equivalente, justificación validada por IREC"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "RC de 600.000 € por siniestro, con cobertura ciber de hasta 2.000.000 €",
+   "question": "¿Tienes (o te comprometes a contratar antes del inicio) un seguro de responsabilidad civil de 600.000 € por siniestro con cobertura ciber?",
+   "cite": "PCAP p.14 · PCAP p.118",
+   "proof": "Certificado de la aseguradora"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price_helpdesk",
+   "kind": "price",
+   "name": "Oferta económica: servicio ordinario",
+   "pts": 30,
+   "formula": "linear_min",
+   "how": "La oferta más baja admisible saca 30 puntos; las demás, en proporción (fórmula de la Directriu 1/2020; ver la imagen en el pliego)",
+   "cite": "PCAP p.99"
+  },
+  {
+   "id": "price_hours",
+   "kind": "price",
+   "name": "Oferta económica: precio hora de la bolsa",
+   "pts": 15,
+   "formula": "linear_min",
+   "how": "Media de los 4 precios hora ofertados. La media más baja admisible saca 15 puntos; las demás, en proporción. Un precio hora por encima del máximo de su perfil hace inadmisible la oferta.",
+   "cite": "PCAP p.100"
+  },
+  {
+   "id": "exp_n1_ppt",
+   "kind": "choice",
+   "name": "Experiencia del técnico de mañana en tareas del pliego",
+   "pts": 8,
+   "question": "¿Cuántos años de experiencia en tareas del pliego tiene el técnico de mañana (nivel 1)?",
+   "options": [
+    {
+     "label": "Menos de 3 años",
+     "pts": 0
+    },
+    {
+     "label": "De 3 a menos de 4 años",
+     "pts": 2.75
+    },
+    {
+     "label": "De 4 a menos de 5 años",
+     "pts": 5.5
+    },
+    {
+     "label": "5 años o más",
+     "pts": 8
+    }
+   ],
+   "cite": "PCAP p.101",
+   "note": "El pliego no aclara si estos años se cuentan además de la solvencia mínima (2 años) o la incluyen."
+  },
+  {
+   "id": "exp_n1_pub",
+   "kind": "choice",
+   "name": "Experiencia del técnico de mañana en centros de investigación o sector público",
+   "pts": 4.5,
+   "question": "¿Cuánta experiencia tiene ese técnico en centros de investigación o sector público?",
+   "options": [
+    {
+     "label": "Menos de 6 meses",
+     "pts": 0
+    },
+    {
+     "label": "De 6 meses a menos de 1 año",
+     "pts": 1.5
+    },
+    {
+     "label": "De 1 a menos de 2 años",
+     "pts": 3
+    },
+    {
+     "label": "2 años o más",
+     "pts": 4.5
+    }
+   ],
+   "cite": "PCAP p.101"
+  },
+  {
+   "id": "exp_n2_ppt",
+   "kind": "choice",
+   "name": "Experiencia del técnico de tarde en tareas del pliego",
+   "pts": 8,
+   "question": "¿Cuántos años de experiencia en tareas del pliego tiene el técnico de tarde (nivel 2)?",
+   "options": [
+    {
+     "label": "Menos de 6 años",
+     "pts": 0
+    },
+    {
+     "label": "De 6 a menos de 8 años",
+     "pts": 2.75
+    },
+    {
+     "label": "De 8 a menos de 10 años",
+     "pts": 5.5
+    },
+    {
+     "label": "10 años o más",
+     "pts": 8
+    }
+   ],
+   "cite": "PCAP p.102",
+   "note": "Mismo problema de interpretación que el técnico de mañana."
+  },
+  {
+   "id": "exp_n2_pub",
+   "kind": "choice",
+   "name": "Experiencia del técnico de tarde en centros de investigación o sector público",
+   "pts": 4.5,
+   "question": "¿Cuánta experiencia tiene ese técnico en centros de investigación o sector público?",
+   "options": [
+    {
+     "label": "Menos de 6 meses",
+     "pts": 0
+    },
+    {
+     "label": "De 6 meses a menos de 1 año",
+     "pts": 1.5
+    },
+    {
+     "label": "De 1 a menos de 2 años",
+     "pts": 3
+    },
+    {
+     "label": "2 años o más",
+     "pts": 4.5
+    }
+   ],
+   "cite": "PCAP p.102"
+  },
+  {
+   "id": "certs",
+   "kind": "choice",
+   "name": "Certificaciones adicionales del personal",
+   "pts": 10,
+   "question": "¿Cuántas certificaciones adicionales no básicas, vigentes y acreditables tiene el equipo?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "1",
+     "pts": 2.5
+    },
+    {
+     "label": "2",
+     "pts": 5
+    },
+    {
+     "label": "3",
+     "pts": 7.5
+    },
+    {
+     "label": "4 o más",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.104",
+   "note": "No cuentan las certificaciones de nivel Associate, Fundamentals o equivalente. Sin copia no puntúa."
+  },
+  {
+   "id": "training",
+   "kind": "choice",
+   "name": "Horas de formación no presencial gratuitas",
+   "pts": 10,
+   "question": "¿Qué porcentaje de las horas gratuitas de la mejor oferta vas a ofrecer?",
+   "options": [
+    {
+     "label": "0 %",
+     "pts": 0
+    },
+    {
+     "label": "25 %",
+     "pts": 2.5
+    },
+    {
+     "label": "50 %",
+     "pts": 5
+    },
+    {
+     "label": "75 %",
+     "pts": 7.5
+    },
+    {
+     "label": "100 % (la mejor)",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.103–104",
+   "note": "Puntuación lineal respecto al máximo ofertado: el porcentaje real depende de las demás ofertas. Las opciones son orientativas."
+  },
+  {
+   "id": "cloud",
+   "kind": "choice",
+   "name": "Capacidad de copias de seguridad en la nube",
+   "pts": 10,
+   "question": "¿Cuántos TB útiles, reservados para IREC y sin coste adicional, vas a ofrecer?",
+   "options": [
+    {
+     "label": "Menos de 10 TB",
+     "pts": 0
+    },
+    {
+     "label": "10 TB",
+     "pts": 1
+    },
+    {
+     "label": "12 TB",
+     "pts": 3
+    },
+    {
+     "label": "14 TB",
+     "pts": 5
+    },
+    {
+     "label": "16 TB",
+     "pts": 7
+    },
+    {
+     "label": "18 TB",
+     "pts": 9
+    },
+    {
+     "label": "19 TB o más",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.104",
+   "note": "El resumen del Anexo 3 dice «al menos 10 TB: 10 puntos»; el detalle da 10 puntos desde 19 TB. Se aplica el detalle."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.40 · PCAP p.100–101",
+  "note": "El pliego no fija el umbral numérico; remite al artículo 85 del RGLCAP. Hasta confirmarlo con el órgano, el diagnóstico no calcula la baja anormal."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 1536,
+  "cite": "PPT p.5",
+  "note": "Horas del servicio ordinario al año (unas 960 de mañana y 576 de tarde). La bolsa (máximo 142 h) se suma según la necesidad real."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.14 · PCAP p.47",
+  "note": "La base del 5 % no está clara en la cláusula 20.1 (precio sin IVA frente a presupuesto neto)."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades del 0,5 %, 1 % y 3 % del importe y 1,5 € por cada 1.000 € de retraso",
+   "cite": "PCAP p.56",
+   "weight": 3
+  },
+  {
+   "id": "team_continuity",
+   "label": "Cambios de técnico con 15 días de aviso y traspaso de conocimiento sin coste extra",
+   "cite": "PPT p.6–7",
+   "weight": 2
+  },
+  {
+   "id": "data_ai",
+   "label": "Encargado del tratamiento de datos; sin entrenar IA con datos de IREC; declaración de servidores antes de firmar",
+   "cite": "PCAP p.73–74 · PCAP p.76–77 · PCAP p.89–91",
+   "weight": 2
+  },
+  {
+   "id": "insurance_cost",
+   "label": "Franquicias del seguro a cargo del contratista y cobertura ciber de 2 M€",
+   "cite": "PCAP p.119–120",
+   "weight": 1
+  },
+  {
+   "id": "catalan",
+   "label": "Relaciones y atención a usuarios en catalán",
+   "cite": "PCAP p.59",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito de la otra entidad. La experiencia en formación y perfil solo si esa entidad ejecuta esa parte.",
+  "ute": true,
+  "ute_note": "Todas las empresas de la UTE deben acreditar solvencia y ENS; la solvencia se suma.",
+  "subcontracting": true,
+  "subcontracting_note": "Las tareas críticas no pueden subcontratarse; el resto, con comunicación previa y un máximo de tres niveles.",
+  "cite": "PCAP p.26–29 · PCAP p.12–13 · PCAP p.66–67"
+ },
+ "specific_checks": [
+  {
+   "text": "Las tareas críticas (atención de incidencias, copias de seguridad, AD, DHCP y DNS, Office 365, procedimientos, reuniones de seguimiento y mantenimiento de servidores) las haces tú, sin subcontratar",
+   "cite": "PCAP p.12–13"
+  },
+  {
+   "text": "Ningún precio hora puede superar el máximo de su perfil ni el servicio ordinario superar 78.912 € sin IVA; si lo hace, la oferta queda fuera",
+   "cite": "PCAP p.3 · PCAP p.100"
+  },
+  {
+   "text": "Solo una oferta por licitador, en solitario o en UTE; si presentas dos, quedan descartadas",
+   "cite": "PCAP p.31"
+  },
+  {
+   "text": "Declarar si participaste en la elaboración de las especificaciones técnicas, porque puede impedir concurrir",
+   "cite": "PCAP p.28"
+  },
+  {
+   "text": "Declarar en el Anexo 1.3 si usarás IA en el contrato y en qué sistemas",
+   "cite": "PCAP p.86–88 · PCAP p.76"
+  },
+  {
+   "text": "Declarar en el Anexo 1.4 los servidores y servicios asociados donde se tratarán datos, antes de la formalización",
+   "cite": "PCAP p.89–91"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Último día para hacer preguntas por la Plataforma (29 de noviembre)",
+   "cite": "PCAP p.10 · PCAP p.30",
+   "help": "Preguntas sobre el umbral de baja anormal, la base de la garantía, la fórmula de precio y el Sobre B"
+  },
+  {
+   "when": -7,
+   "task": "Reúne las dos memorias de proyectos del último año (VMware y Proxmox) y los certificados de experiencia de cada técnico",
+   "cite": "PCAP p.7 · PCAP p.94–98",
+   "help": "Lista de lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -5,
+   "task": "Firma el DEUC, el Anexo 1.3 (con la declaración de IA), el Anexo 1.4, el Anexo 4 y el Anexo 5 (Sobre A)",
+   "cite": "PCAP p.35–37 · PCAP p.86–88 · PCAP p.89–91 · PCAP p.106–110",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Prepara el Anexo 2: precio sin IVA, precios hora por perfil (sin superar máximos), fichas firmadas, horas de formación y TB de nube (Sobre C)",
+   "cite": "PCAP p.93–98",
+   "help": "Rebaja recomendada por perfil"
+  },
+  {
+   "when": -2,
+   "task": "Revisa la validez de la oferta, la firma electrónica avanzada y que cada PDF pese menos de 25 MB",
+   "cite": "PCAP p.25–26 · PCAP p.33–34",
+   "help": "Lista de comprobación de presentación"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP menciona un Sobre B de juicio de valor, pero el Anexo 3 no fija criterios de ese tipo y la cláusula 13.2 dice que sin ellos no hay Sobre B. Preguntar si hay criterios de juicio de valor.",
+   "cite": "PCAP p.35 · PCAP p.37 · PCAP p.99"
+  },
+  {
+   "text": "Validez de la oferta: cuatro meses desde el Sobre A (cuadro y Anexo 2) frente a seis meses desde la apertura (cláusula 11.5). Preguntar cuál vale.",
+   "cite": "PCAP p.11 · PCAP p.30 · PCAP p.96"
+  },
+  {
+   "text": "Base de la garantía definitiva: la cláusula 20.1 distingue entre precio ofertado y presupuesto neto según el sistema de precios; el cuadro dice 5 % del precio adjudicado. Preguntar.",
+   "cite": "PCAP p.14 · PCAP p.47–48"
+  },
+  {
+   "text": "Plazo de preguntas: el cuadro y la cláusula 11.4 dicen 10 días; la cláusula 7.3 dice 5 días. Confirmar la fecha límita de respuesta.",
+   "cite": "PCAP p.10 · PCAP p.24 · PCAP p.30"
+  },
+  {
+   "text": "Umbral de baja anormal sin porcentaje numérico: el pliego remite al artículo 85 del RGLCAP. Preguntar el umbral antes de ofertar.",
+   "cite": "PCAP p.40 · PCAP p.100–101"
+  },
+  {
+   "text": "Hora del cierre: el pliego no la indica; el dato de las 14:00 procede de los datos del anuncio en la Plataforma. Confirmar en la Plataforma.",
+   "cite": "PCAP p.11"
+  }
+ ]
+}

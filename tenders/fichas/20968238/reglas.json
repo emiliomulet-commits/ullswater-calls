@@ -1,0 +1,348 @@
+{
+ "schema": 1,
+ "id": "20968238",
+ "reviewed": "2026-11-29",
+ "title": "Renovación de licencias y soporte de copias de seguridad de la Diputación de Cuenca",
+ "buyer": "Diputación Provincial de Cuenca",
+ "buyer_key": "Presidencia de la Diputación Provincial de Cuenca",
+ "province": "Cuenca",
+ "cpv": "48710000",
+ "ref": "64P/26",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=AjCyQBv61qNrSd8H4b2soA%3D%3D",
+ "deadline": "2026-12-07",
+ "deadline_time": "14:00",
+ "questions_until": "2026-11-25",
+ "questions_cite": "PCAP p.21",
+ "opening_days": null,
+ "opening_cite": "El pliego no indica la fecha de apertura",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 24,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Licencias, almacenamiento y soporte (contrato único)",
+   "budget": 67768.6,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.78 · PCAP p.79",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no se puede dividir.",
+ "lots_rule_cite": "PCAP p.78",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica (volumen de negocios)",
+   "rule": "Volumen anual de negocios del mejor año de los 3 últimos de al menos el valor estimado del contrato (67.768,60 €)",
+   "question": "¿Cuál fue tu volumen de negocios anual en tu mejor año de los tres últimos cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.87",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "equity",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica (patrimonio neto)",
+   "rule": "Patrimonio neto al cierre del último ejercicio con cuentas vencidas de al menos 67.768,60 €",
+   "question": "¿Cuál es tu patrimonio neto al cierre del último ejercicio con cuentas aprobadas?",
+   "unit": "€",
+   "cite": "PCAP p.87",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "projects",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Solvencia técnica (trabajos similares)",
+   "rule": "Al menos 3 trabajos de igual o similar naturaleza en los últimos 3 años",
+   "question": "¿Cuántos trabajos similares (licencias, copias de seguridad o soporte) has realizado en los últimos 3 años?",
+   "unit": "",
+   "cite": "PCAP p.88",
+   "proof": "Relación de trabajos con importe, fecha y destinatario, y certificados"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Jefe de proyecto con 5 años de experiencia en gestión de equipos y dos técnicos consultores certificados en la solución",
+   "question": "¿Tienes un jefe de proyecto con al menos 5 años de experiencia y dos técnicos consultores certificados en la solución de copias?",
+   "cite": "PCAP p.89 · PPT p.9",
+   "proof": "Currículum y vida laboral"
+  },
+  {
+   "id": "veeam_partner",
+   "kind": "yesno",
+   "label": "Partner de Veeam",
+   "rule": "Ser partner de Veeam con certificado del fabricante",
+   "question": "¿Eres partner de Veeam y tienes el certificado del fabricante?",
+   "cite": "PCAP p.89",
+   "proof": "Certificado emitido por el fabricante"
+  },
+  {
+   "id": "iso",
+   "kind": "yesno",
+   "label": "Certificaciones ISO",
+   "rule": "Certificado ISO 9001 e ISO 27001 vigentes",
+   "question": "¿Tienes certificadas ISO 9001 e ISO 27001?",
+   "cite": "PCAP p.89",
+   "proof": "Certificados de entidad certificadora"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 56,
+   "formula": "proportional",
+   "how": "Proporcional: 56 × (oferta más baja / tu oferta). Ningún concepto puede superar su importe de licitación.",
+   "cite": "PCAP p.91 · PCAP p.92"
+  },
+  {
+   "id": "evo_hours",
+   "kind": "choice",
+   "name": "Horas adicionales de mantenimiento evolutivo",
+   "pts": 10,
+   "question": "¿Cuántas horas adicionales al año de mejoras funcionales puedes ofrecer, sobre las 25 mínimas?",
+   "options": [
+    {
+     "label": "0 horas extra",
+     "pts": 0
+    },
+    {
+     "label": "5 horas extra",
+     "pts": 2
+    },
+    {
+     "label": "10 horas extra",
+     "pts": 4
+    },
+    {
+     "label": "15 horas extra",
+     "pts": 6
+    },
+    {
+     "label": "20 horas extra",
+     "pts": 8
+    },
+    {
+     "label": "25 horas extra",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.92 · PPT p.8"
+  },
+  {
+   "id": "res_crit",
+   "kind": "choice",
+   "name": "Resolución de incidencias críticas",
+   "pts": 6,
+   "question": "¿En cuántas horas como máximo resolverás una incidencia crítica? (el mínimo es 6)",
+   "options": [
+    {
+     "label": "6 horas (el mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "5 horas",
+     "pts": 3
+    },
+    {
+     "label": "4 horas",
+     "pts": 6
+    }
+   ],
+   "cite": "PCAP p.92 · PCAP p.93"
+  },
+  {
+   "id": "res_nocrit",
+   "kind": "choice",
+   "name": "Resolución de incidencias no críticas",
+   "pts": 4,
+   "question": "¿En cuántas horas como máximo resolverás una incidencia no crítica? (el mínimo es 48)",
+   "options": [
+    {
+     "label": "48 horas (el mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "42 horas",
+     "pts": 1
+    },
+    {
+     "label": "36 horas",
+     "pts": 2
+    },
+    {
+     "label": "30 horas",
+     "pts": 3
+    },
+    {
+     "label": "24 horas",
+     "pts": 4
+    }
+   ],
+   "cite": "PCAP p.92 · PCAP p.93"
+  },
+  {
+   "id": "memo_enfoque",
+   "kind": "judgement",
+   "name": "Memoria: enfoque metodológico",
+   "pts": 12,
+   "how": "Planteamiento y adaptación a la Diputación, planes de replanteo, mantenimiento preventivo, gestión de riesgos y mejora continua. Mínimo 8 puntos para no quedar excluido.",
+   "cite": "PCAP p.94"
+  },
+  {
+   "id": "memo_incid",
+   "kind": "judgement",
+   "name": "Memoria: resolución de incidencias",
+   "pts": 6,
+   "how": "Descripción de cada tipo de incidencia, fases, escalado y control de niveles de servicio. Mínimo 4 puntos en este bloque.",
+   "cite": "PCAP p.94"
+  },
+  {
+   "id": "memo_devol",
+   "kind": "judgement",
+   "name": "Memoria: devolución del servicio",
+   "pts": 6,
+   "how": "Plan de salida con cronograma, matriz de responsabilidades, alternativas y criterios de cierre. Mínimo 4 puntos en este bloque.",
+   "cite": "PCAP p.94"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.36 · PCAP p.94",
+  "note": "El pliego remite al artículo 85 del RGLCAP y no fija la cifra. No calcular la baja anormal hasta confirmarlo con el órgano. El accept_rate es un supuesto nuestro."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de dedicación. El soporte es remoto, con presencia cuando haga falta, y hay informes mensuales."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.43 · PCAP p.84",
+  "note": "La garantía complementaria no se exige (Anexo I M.3)."
+ },
+ "risk_flags": [
+  {
+   "id": "storage_infra",
+   "label": "Infraestructura propia: dos sedes remotas a más de 1 km, réplica diaria y almacenamiento inmutable",
+   "cite": "PPT p.5 · PPT p.6",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por retraso (0,60 € por cada 1.000 € al día) y por incumplir compromisos ofertados",
+   "cite": "PCAP p.53 · PCAP p.54",
+   "weight": 2
+  },
+  {
+   "id": "sla",
+   "label": "Acuerdos de nivel de servicio exigentes (crítica: 2 h respuesta y 6 h resolución), sin penalidad fijada",
+   "cite": "PPT p.9 · PPT p.10",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito (modelo VIII). Para experiencia, solo si la otra entidad ejecuta la parte correspondiente.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.18 · PCAP p.56 · PCAP p.84"
+ },
+ "specific_checks": [
+  {
+   "text": "Ser partner de Veeam y tener ISO 9001 e ISO 27001 antes de presentar la oferta",
+   "cite": "PCAP p.89"
+  },
+  {
+   "text": "No incluir precio ni datos de criterios automáticos en el sobre B: si lo haces, te excluyen",
+   "cite": "PCAP p.25 · PCAP p.26"
+  },
+  {
+   "text": "La memoria técnica debe tener máximo 30 páginas, PDF, letra 10, y cubrir los tres apartados con los mínimos",
+   "cite": "PCAP p.93 · PCAP p.94"
+  },
+  {
+   "text": "Cada concepto del precio no puede superar su importe de licitación: licencias 33.057,85 €, suministro 4.958,68 € y soporte 29.752,07 € (sin IVA)",
+   "cite": "PCAP p.79 · PCAP p.91"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Último día para enviar preguntas por la Plataforma (25/11/2026)",
+   "cite": "PCAP p.21",
+   "help": "Preguntas sobre la baja anormal, el precio del suministro y el PRTR"
+  },
+  {
+   "when": -8,
+   "task": "Comprueba que tienes el certificado de partner de Veeam y las ISO 9001 y 27001 vigentes",
+   "cite": "PCAP p.89",
+   "help": "Lista de certificados que pide el Anexo II"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo VI (declaración responsable) para el sobre B y el Anexo V (oferta por fórmulas) para el sobre C",
+   "cite": "PCAP p.25 · PCAP p.96 · ANX3 p.1 · ANX2 p.1",
+   "help": "Modelos rellenables de la licitación"
+  },
+  {
+   "when": -4,
+   "task": "Redacta la memoria técnica (máximo 30 páginas) con los tres apartados y sus mínimos",
+   "cite": "PCAP p.93 · PCAP p.94",
+   "help": "Cada apartado con su peso"
+  },
+  {
+   "when": -1,
+   "task": "Haz una prueba de subida de documentos; si queda en «huella electrónica», tienes 24 horas para completar el envío",
+   "cite": "ANX p.2 · ANX p.4",
+   "help": "Guía de huella electrónica"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP incluye obligaciones del PRTR (DACI, anexos XI a XV, hitos), pero el cuadro marca «sin fondos europeos». Confirmar si aplican.",
+   "cite": "PCAP p.75 · PCAP p.82 · PCAP p.117–123"
+  },
+  {
+   "text": "El precio del concepto de suministro y puesta en marcha (4.958,68 €) parece bajo para el sistema descrito. Confirmar su alcance.",
+   "cite": "PCAP p.79 · PPT p.5–6"
+  },
+  {
+   "text": "El cuadro dice que no hay modificaciones, pero el pliego general permite aumentar unidades hasta un 10 % en contratos de precio unitario.",
+   "cite": "PCAP p.84 · PCAP p.64"
+  },
+  {
+   "text": "La baja anormal remite al artículo 85 del RGLCAP sin cifra concreta.",
+   "cite": "PCAP p.94 · PCAP p.36"
+  },
+  {
+   "text": "El desempate remite a la «cláusula 8.7», que no existe. El desempate está en la 8.5.",
+   "cite": "PCAP p.29 · PCAP p.36"
+  },
+  {
+   "text": "Partner de Veeam (Anexo II) frente a certificado del fabricante (PPT). Confirmar que es la misma acreditación.",
+   "cite": "PCAP p.89 · PPT p.9"
+  },
+  {
+   "text": "La fecha de cierre (7/12/2026, 14:00) procede del anuncio. Los pliegos no la fijan y su pie dice «Nov. - 2022».",
+   "cite": "PCAP p.1 · PCAP p.23"
+  }
+ ]
+}

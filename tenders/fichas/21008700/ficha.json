@@ -1,0 +1,755 @@
+{
+ "id": "21008700",
+ "ref": "A01012601124",
+ "reviewed": "2026-11-29",
+ "updated": "2026-11-25",
+ "title": "Conexión privada de la Subsecretaría de Hacienda con Microsoft Azure y migración de su nube a Spain-Central",
+ "title_official": "Servicios de conexión con la nube de Microsoft Azure con destino a la Subsecretaría del Departamento",
+ "buyer": "Subdirección General de Gestión Financiera y Asuntos Generales (Ministerio de Hacienda)",
+ "unit": "Subdirección General de Tecnologías de la Información y de las Comunicaciones (SGTIC)",
+ "place": "Madrid (Madrid)",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=y2aCHO663HxJ8Trn0ZPzLw%3D%3D",
+ "published": "2026-11-25",
+ "deadline": "2026-12-14",
+ "deadline_time": "19:00",
+ "questions_until": null,
+ "docs": {
+  "PCAP": {
+   "label": "Pliego de cláusulas administrativas particulares (PCAP), con su Cuadro de características (Anexo I) y anexos",
+   "file": "01_Legal.pdf",
+   "pages": 105
+  },
+  "PPT": {
+   "label": "Pliego de prescripciones técnicas (PPT)",
+   "file": "02_Technical.pdf",
+   "pages": 8
+  },
+  "ANX": {
+   "label": "01_PCAP.pdf",
+   "file": "03_Additional.pdf",
+   "pages": 105
+  },
+  "ANX2": {
+   "label": "04-PPT.pdf",
+   "file": "04_Additional.pdf",
+   "pages": 8
+  }
+ },
+ "tags": {
+  "level": "Estatal (Ministerio)",
+  "where": "Madrid, Madrid",
+  "contract": "Servicios",
+  "sector": "Telecomunicaciones (CPV 64200000)",
+  "size": "Pequeño (menos de 100.000 €)",
+  "deadline": "Cierra en 15 días",
+  "procedure": "Abierto simplificado",
+  "funds": "Sin fondos europeos",
+  "lots": "1 lote (sin lotes)",
+  "award": "Precio (100 % fórmula)"
+ },
+ "verdict": {
+  "opportunity": "media",
+  "difficulty": "alta",
+  "text": "Oportunidad media solo para un operador de telecomunicaciones que ya tenga el acuerdo de conectividad con Microsoft (ExpressRoute). Para cualquier otra empresa no es viable como contratista principal, porque el pliego exige un operador verificado en la web oficial de Microsoft. Un integrador o una pyme de TI puede entrar como subcontratista (consultoría de migración a Azure o suministro de los 4 routers) o como socio de una UTE. El importe es pequeño (35.744,39 € sin IVA), el criterio es 100 % precio y no hay juicio de valor: se gana con la oferta más ajustada y cumpliendo todo lo técnico. La dificultad es alta por el requisito de operador y por los niveles de servicio del 99,9 %."
+ },
+ "summary": [
+  "La Subsecretaría de Hacienda contrata una conexión privada con Microsoft Azure (ExpressRoute) para sus dos centros de datos en Madrid, el equipo de red que lo sostiene y la migración de sus recursos de Azure a la región Spain-Central.",
+  "Es un contrato único, sin lotes: 35.744,39 € sin IVA (43.250,71 € con IVA) para 12 meses, con una prórroga de otros 12 meses por 14.234,64 € sin IVA.",
+  "Solo puntúa el precio (100 puntos, por fórmula). No hay juicio de valor, así que no se puntúa la calidad técnica: esta es un requisito que se cumple o no.",
+  "Exige que el operador de conectividad figure como proveedor oficial de ExpressRoute para Spain-Central en la web de Microsoft, y que la línea sea privada, de 200 Mbps simétricos como mínimo y con PoP en Madrid.",
+  "Las ofertas se presentan solo por la Plataforma de Contratación del Sector Público hasta el 14 de diciembre de 2026 a las 19:00."
+ ],
+ "sections": [
+  {
+   "key": "what",
+   "h": "Qué se contrata y para quién",
+   "items": [
+    [
+     "Objeto",
+     "Contratación de una conectividad de red privada con Microsoft Azure para interconectar de forma directa, segura y redundante los centros de procesamiento de datos (CPD) de la SGTIC con Azure. Se implanta con el servicio Azure ExpressRoute de un operador de telecomunicaciones, que evita internet pública.",
+     "PCAP p.48 · PPT p.3"
+    ],
+    [
+     "Tres bloques de servicios",
+     "1) Conectividad dedicada: alta, configuración y cuota mensual de la línea. 2) Equipamiento de red en alquiler, con instalación, administración, mantenimiento preventivo y soporte. 3) Consultoría y migración de la región West-Europe a Spain-Central, concentrada en los dos primeros meses.",
+     "PCAP p.48–49 · PPT p.5"
+    ],
+    [
+     "Por qué se contrata",
+     "La conexión actual (ya operativa desde 2023) pasa por la red de un operador. El pliego busca una solución de conectividad privada con más disponibilidad y seguridad, y mover los recursos de Azure a la región española para reducir latencia y cumplir la política de datos.",
+     "PCAP p.50–51 · PPT p.3–4 y p.7"
+    ],
+    [
+     "Órgano",
+     "Subdirección General de Gestión Financiera y Asuntos Generales, dentro del Ministerio de Hacienda. Las funciones técnicas las lleva la Subdirección General de Tecnologías de la Información y de las Comunicaciones.",
+     "PCAP p.51 · PCAP p.52"
+    ],
+    [
+     "Lugar de ejecución",
+     "Madrid. Puntos de entrega en los CPD de c/ Alcalá 5-7-9 y Paseo de la Castellana 162, interconectados por enlaces DWDM. El punto de interconexión (PoP) con Azure debe estar en Madrid.",
+     "PPT p.4–6"
+    ],
+    [
+     "Situación actual",
+     "Servicio en marcha desde 2023: 200 Mbps simétricos, 4 routers (2 por CPD), punto de interconexión en Madrid y región Azure West Europe.",
+     "PPT p.3–4"
+    ]
+   ]
+  },
+  {
+   "key": "lots",
+   "h": "Lotes",
+   "lots": [
+    {
+     "n": 1,
+     "label": "Conectividad ExpressRoute, equipamiento de red y migración de región (contrato único)",
+     "fee": 35744.39,
+     "months": 12
+    }
+   ],
+   "cite": "PCAP p.49 · PCAP p.54",
+   "note": "El contrato no se divide en lotes: el presupuesto del pliego es un único importe. La casilla de división en lotes aparece sin rellenar en el apartado 1.3, por eso se trata como un lote único."
+  },
+  {
+   "key": "money",
+   "h": "Cuánto vale",
+   "items": [
+    [
+     "Presupuesto base",
+     "35.744,39 € sin IVA (43.250,71 € con IVA al 21 %). Es el máximo de la prestación, sin lotes.",
+     "PCAP p.54 · PCAP p.58"
+    ],
+    [
+     "Desglose del contrato inicial",
+     "Conectividad y equipamiento: 15.630,69 € sin IVA (alta de conectividad 721,05 € y cuota mensual 1.096,86 €; alta de equipamiento 675,00 € y cuota mensual 89,36 €). Migración de región: 20.113,70 € sin IVA.",
+     "PCAP p.54"
+    ],
+    [
+     "Prórroga",
+     "Si se prorroga, conectividad y equipamiento: 14.234,64 € sin IVA al año (cuotas mensuales de 1.096,86 € y 89,36 €). No incluye migración.",
+     "PCAP p.55"
+    ],
+    [
+     "Valor estimado",
+     "49.979,03 € sin IVA: 35.744,39 € del contrato inicial más 14.234,64 € de la prórroga. Sin importe para modificaciones.",
+     "PCAP p.56"
+    ],
+    [
+     "IVA",
+     "21 %: 7.506,32 € sobre el presupuesto base.",
+     "PCAP p.58"
+    ],
+    [
+     "Sistema de precio",
+     "El cuadro marca «a tanto alzado», pero el objeto se describe por precios unitarios y el importe es máximo (disposición adicional 33 LCSP). Ver incoherencias.",
+     "PCAP p.56 · PCAP p.49 · PCAP p.54"
+    ],
+    [
+     "Anualidades",
+     "2027: 32.185,73 € sin IVA (38.944,73 € con IVA). 2028: 3.558,66 € sin IVA (4.305,98 € con IVA). Aplicación 15.01.99.923M.222.00.",
+     "PCAP p.56–57"
+    ],
+    [
+     "Financiación",
+     "Presupuesto estatal. Sin fondos europeos.",
+     "PCAP p.61"
+    ],
+    [
+     "Revisión de precios",
+     "No procede durante la vigencia del contrato.",
+     "PCAP p.13"
+    ],
+    [
+     "Duración",
+     "Plazo máximo de 1 año, desde el día siguiente a la formalización, o desde el 1 de marzo de 2027 si la formalización es posterior (sin superar un mes desde la firma).",
+     "PCAP p.53–54"
+    ],
+    [
+     "Prórrogas",
+     "Sí: hasta 12 meses adicionales. Preaviso de 2 meses.",
+     "PCAP p.53"
+    ],
+    [
+     "Modificaciones previstas",
+     "Se prevén modificaciones por necesidades (disposición adicional 33 LCSP), con límite del 20 % del precio inicial. Ver incoherencias sobre el importe.",
+     "PCAP p.85 · PCAP p.56"
+    ],
+    [
+     "Subrogación de personal",
+     "No procede según el pliego. El texto remite a un anexo de personal que no figura entre los documentos. El pliego no indica número de trabajadores ni coste.",
+     "PCAP p.86"
+    ]
+   ]
+  },
+  {
+   "key": "can",
+   "h": "¿Puedo presentarme?",
+   "items": [
+    [
+     "Clasificación",
+     "No es obligatoria para participar. El cuadro marca «No», aunque en la página siguiente aparece el grupo V, subgrupo 4.1 (telecomunicaciones) marcado como «Sí».",
+     "PCAP p.16 · PCAP p.64–65"
+    ],
+    [
+     "Solvencia económica",
+     "Volumen anual de negocios de al menos 37.484,27 € sin IVA, en el mejor de los últimos 3 años. Se acredita con cuentas anuales depositadas y la inscripción en el ROLESP.",
+     "PCAP p.62–63"
+    ],
+    [
+     "Solvencia técnica",
+     "Servicios de igual o similar naturaleza en los últimos 3 años, con importe anual acumulado de al menos 25.021,07 € sin IVA en el año de mayor ejecución. Se identifica por los 3 primeros dígitos del CPV (642). Acreditación: relación de servicios (ANEXO V.1) con certificados de buena ejecución que incluyan importe, fecha y destinatario.",
+     "PCAP p.63–64 · PCAP p.96"
+    ],
+    [
+     "Operador de conectividad",
+     "Obligatorio: el operador propuesto debe ser socio oficial de conectividad homologado por Microsoft (ExpressRoute Connectivity Provider) para Spain-Central, y figurar en la relación oficial de Microsoft. Esta verificación es condición indispensable para adjudicar.",
+     "PCAP p.65–66"
+    ],
+    [
+     "Empresas de nueva creación",
+     "Si la empresa tiene menos de 5 años, debe declarar una plantilla media de al menos 12 personas.",
+     "PCAP p.64"
+    ],
+    [
+     "Personal técnico",
+     "El pliego no fija perfiles ni número de técnicos que haya que adscribir. Las casillas de personal aparecen sin marcar.",
+     "PCAP p.65–66"
+    ],
+    [
+     "Habilitación empresarial",
+     "Se marca como exigible, pero el pliego no detalla qué habilitación se pide.",
+     "PCAP p.66–67"
+    ],
+    [
+     "Inscripción",
+     "Hay que estar inscrito en el ROLESP (Registro Oficial de Licitadores y Empresas del Sector Público) para presentarse.",
+     "PCAP p.14–15 · PCAP p.63"
+    ],
+    [
+     "UTE",
+     "Admitida. La UTE debe durar al menos lo que el contrato, y cada miembro debe acreditar su parte.",
+     "PCAP p.15 · PCAP p.21 · PCAP p.69–70"
+    ],
+    [
+     "Subcontratación",
+     "Admitida. Hay que comunicarla con el modelo del ANEXO VI tras la adjudicación, y los servidores o servicios asociados a los datos deben identificarse en la oferta si se subcontratan.",
+     "PCAP p.35 · PCAP p.83 · PCAP p.99"
+    ]
+   ]
+  },
+  {
+   "key": "win",
+   "h": "Cómo se gana",
+   "criteria": [
+    {
+     "name": "Oferta económica (precio del servicio)",
+     "pts": 100,
+     "kind": "fórmula",
+     "how": "La oferta más baja obtiene la máxima puntuación. Las demás reciben puntos según la fórmula del pliego. El precio de cada oferta suma la alta y la cuota mensual de conectividad y equipamiento (multiplicadas por los meses) más el importe de migración. Los símbolos de la fórmula no se leen completos en el PDF."
+    }
+   ],
+   "cite": "PCAP p.72–73",
+   "items": [
+    [
+     "Juicio de valor",
+     "Ninguno: 0 puntos. Todo el contrato se puntúa con fórmula.",
+     "PCAP p.72"
+    ],
+    [
+     "Baja anormal",
+     "El cuadro remite al artículo 85 del RGLCAP, pero los parámetros (XX, ZZ, factores 0,90 y 0,85) están sin rellenar. Una oferta muy baja puede pedir justificación en 5 días hábiles.",
+     "PCAP p.73–74 · PCAP p.25"
+    ],
+    [
+     "Desempate",
+     "Se aplica el artículo 147.2 LCSP, con orden legal de preferencias.",
+     "PCAP p.73 · PCAP p.26"
+    ]
+   ],
+   "insight": "Como el precio es el único criterio que puntúa, la diferencia la marca la cuota mensual de conectividad y el importe de migración. El cumplimiento técnico no suma puntos, pero sí descalifica: una oferta sin operador verificado no entra."
+  },
+  {
+   "key": "when",
+   "h": "Qué entregar y cuándo",
+   "items": [
+    [
+     "Plazo",
+     "Hasta el 14 de diciembre de 2026 a las 19:00 (dato del anuncio de la Plataforma; no aparece en los pliegos leídos). Solo se admiten ofertas electrónicas.",
+     "Anuncio PLACSP · PCAP p.18–19"
+    ],
+    [
+     "Preguntas",
+     "El pliego no indica fecha límite para preguntas.",
+     "—"
+    ],
+    [
+     "Sobre único",
+     "Documentación general (archivo 1) y oferta evaluable por fórmula (archivo 2): ANEXO IV (precio) y ANEXO III. Aparece también la opción de dos sobres, pero sin juicio de valor el contenido real es sobre único.",
+     "PCAP p.20–21 · PCAP p.71–72"
+    ],
+    [
+     "Documentos generales",
+     "Declaración responsable múltiple (ANEXO II), compromiso de UTE si aplica, lista de servicios y personal (ANEXOS V.1 y V.2).",
+     "PCAP p.21 · PCAP p.91–93 · PCAP p.96–98"
+    ],
+    [
+     "Garantía provisional",
+     "No se exige.",
+     "PCAP p.28"
+    ],
+    [
+     "Garantía definitiva",
+     "5 % del presupuesto base sin IVA (1.787,22 €), según la corrección de 16/11/2026. El texto anterior hablaba del precio final ofertado.",
+     "PCAP p.28 · PCAP p.104"
+    ],
+    [
+     "Documentación previa a la adjudicación",
+     "7 días hábiles desde el requerimiento: garantía definitiva, medios, certificados tributarios y de la Seguridad Social, y datos de identidad y representación.",
+     "PCAP p.26–27 · PCAP p.67–70"
+    ],
+    [
+     "Formalización",
+     "Hasta 15 días hábiles tras la notificación de la adjudicación. Antes hay que declarar la ubicación de los servidores y desde dónde se prestará el servicio.",
+     "PCAP p.30 · PCAP p.76"
+    ],
+    [
+     "Apertura",
+     "El pliego no indica fecha ni acto de apertura.",
+     "—"
+    ],
+    [
+     "Visita",
+     "El pliego no prevé visita previa.",
+     "—"
+    ],
+    [
+     "Recurso",
+     "El valor estimado (49.979,03 €) está por debajo del umbral del recurso especial (art. 44 LCSP). Cabe el recurso administrativo ordinario.",
+     "PCAP p.47 · PCAP p.56"
+    ]
+   ]
+  },
+  {
+   "key": "risk",
+   "h": "Riesgos y letra pequeña",
+   "groups": [
+    {
+     "h": "Cobro",
+     "items": [
+      [
+       "Pago trimestral",
+       "Facturación trimestral. Los importes de alta de conectividad, equipamiento y migración se facturan en el primer trimestre, porque se cobran una sola vez.",
+       "PCAP p.84–85"
+      ],
+      [
+       "Conformidad",
+       "Cada pago exige certificado de conformidad firmado por la SGTIC, una vez comprobada la prestación.",
+       "PCAP p.85"
+      ],
+      [
+       "Facturas",
+       "Electrónicas, con firma avanzada y a través de FACe, en un plazo de 30 días desde la prestación.",
+       "PCAP p.37 · PCAP p.85"
+      ]
+     ]
+    },
+    {
+     "h": "Penalidades y niveles de servicio",
+     "items": [
+      [
+       "Disponibilidad de conectividad",
+       "Mínimo 99,9 % mensual de ExpressRoute. Caída de más de 1 hora: penalización del 3 % de la facturación mensual del servicio afectado. Disponibilidad entre 99,7 % y 99,9 %: 3 %. Por debajo de 99,7 %: 8 %.",
+       "PCAP p.81–82"
+      ],
+      [
+       "Migración de región",
+       "Máximo 2 meses. Si se retrasa, penalización adicional del 5 % acumulativo sobre la cuota mensual del servicio afectado.",
+       "PCAP p.81–82"
+      ],
+      [
+       "Demora en el plazo",
+       "Penalidades diarias de 10 € por cada 1.000 € del precio del contrato (unos 357 € al día sobre el precio inicial; cálculo nuestro).",
+       "PCAP p.82"
+      ],
+      [
+       "Subcontratación",
+       "Incumplir las condiciones: 1 % del importe del subcontrato, hasta el 10 % si es grave y hasta el 50 % si es muy grave. No aportar la documentación de pagos a tiempo: 1.000 €.",
+       "PCAP p.83"
+      ],
+      [
+       "Incumplir el convenio",
+       "Incumplimiento de obligaciones laborales o del convenio: 1.000 €. Las condiciones especiales de ejecución que son obligación esencial pueden llevar a resolver el contrato.",
+       "PCAP p.33 · PCAP p.83"
+      ],
+      [
+       "Adscripción de medios",
+       "Penalización diaria por perfil, pero el importe está en blanco en el pliego.",
+       "PCAP p.84"
+      ],
+      [
+       "Informes",
+       "Informes mensuales de disponibilidad y rendimiento, revisables y con posibles auditorías independientes.",
+       "PCAP p.82"
+      ]
+     ]
+    },
+    {
+     "h": "Obligaciones y resolución",
+     "items": [
+      [
+       "Condiciones especiales",
+       "Cumplir los convenios colectivos (obligación esencial). Formación o sensibilización en conciliación, al menos una acción (acreditada en la última factura). Cumplir la normativa de protección de datos.",
+       "PCAP p.77–79"
+      ],
+      [
+       "Pagos a subcontratistas",
+       "Hay que informar cuando el subcontrato llegue al 30 % del precio.",
+       "PCAP p.79"
+      ],
+      [
+       "Causas de resolución",
+       "Incumplimiento reiterado de las prescripciones técnicas, incumplimiento del compromiso de medios, facturar servicios no prestados (si llega al 1 % del contrato) y penalidades por demora que alcancen múltiplos del 5 % del precio.",
+       "PCAP p.44–46 · PCAP p.89–90"
+      ],
+      [
+       "Plan de trabajo y cronograma",
+       "Cronograma de migración que el cliente debe aprobar antes de empezar los trabajos. Además, plan de trabajo si el pliego lo exige.",
+       "PPT p.7 · PCAP p.76"
+      ],
+      [
+       "Protección de datos",
+       "El pliego contiene las dos cláusulas (con y sin acceso a datos personales) sin marcar cuál aplica. Hay que aclararlo antes de ofertar.",
+       "PCAP p.87–88"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "errors",
+   "h": "Incoherencias en los pliegos",
+   "items": [
+    [
+     "Garantía definitiva",
+     "El texto original fija el 5 % del precio final ofertado. La corrección de 16/11/2026 lo cambia por el presupuesto base sin IVA (1.787,22 €). Conviene confirmar cuál vale.",
+     "PCAP p.28 · PCAP p.104"
+    ],
+    [
+     "Modificaciones",
+     "El cuadro fija un límite del 20 % para modificaciones, pero el valor estimado asigna 0 € a ese concepto.",
+     "PCAP p.85 · PCAP p.56"
+    ],
+    [
+     "Clasificación",
+     "El cuadro marca «No», pero la página siguiente muestra el grupo V, subgrupo 4.1 con «Sí». La cláusula 7 dice que no es obligatoria.",
+     "PCAP p.64–65 · PCAP p.16"
+    ],
+    [
+     "Sistema de precio",
+     "Se marca «a tanto alzado», pero el objeto es por precios unitarios con importe máximo.",
+     "PCAP p.56 · PCAP p.49"
+    ],
+    [
+     "Sobres",
+     "Aparecen las dos opciones (sobre único y dos sobres). Sin juicio de valor, en la práctica es sobre único.",
+     "PCAP p.71–72"
+    ],
+    [
+     "Baja anormal",
+     "Parámetros sin cifrar (XX, ZZ, factores 0,90 y 0,85).",
+     "PCAP p.73–74"
+    ],
+    [
+     "Fórmulas",
+     "Fórmulas ilegibles en el PDF y fórmula 3 vacía.",
+     "PCAP p.72–73"
+    ],
+    [
+     "Horas de migración",
+     "288 horas en la tabla de honorarios y 306 horas en el desglose de costes.",
+     "PCAP p.59–60"
+    ],
+    [
+     "Objeto",
+     "El apartado 1.1 menciona «desarrollo y mantenimiento de aplicaciones informáticas», que no encaja con un servicio de conectividad.",
+     "PCAP p.49"
+    ],
+    [
+     "Lotes",
+     "El apartado 1.3 tiene casillas de lotes sin marcar, mientras el 5.1 indica que no está dividido en lotes.",
+     "PCAP p.49 · PCAP p.54"
+    ],
+    [
+     "Subrogación",
+     "El pliego remite al ANEXO IX, que no está entre los documentos.",
+     "PCAP p.86"
+    ],
+    [
+     "Penalidades en blanco",
+     "Adscripción de medios, condiciones especiales y subrogación no tienen importe.",
+     "PCAP p.84 · PCAP p.81 · PCAP p.86"
+    ],
+    [
+     "Protección de datos",
+     "Se mantienen las dos cláusulas sin marcar cuál aplica.",
+     "PCAP p.87–88"
+    ],
+    [
+     "Plazo de garantía",
+     "Aparece «X años» junto a «6 meses». Tomamos 6 meses por el texto.",
+     "PCAP p.75"
+    ],
+    [
+     "Referencias",
+     "Hay tres números: A01012601124 (expediente), SGTIC-PAS-2026-022 (declaración) y MES-2026-19 (corrección).",
+     "PCAP p.91 · PCAP p.104"
+    ],
+    [
+     "Órgano de contratación",
+     "El pliego habla de la Subdirección de Gestión Financiera. El PPT lo firma la Subdirección de TIC, y el apartado 19.1 menciona «SGTIG».",
+     "PCAP p.51 · PCAP p.85 · PPT p.8"
+    ],
+    [
+     "Fecha de cierre",
+     "La fecha límite (14/12/2026 a las 19:00) no aparece en los pliegos leídos. Procede de los datos del anuncio. Confirmar en la Plataforma.",
+     "Anuncio PLACSP"
+    ],
+    [
+     "Anexo IV",
+     "La oferta económica solo tiene la tabla del contrato inicial, aunque la nota pide totales «por 2 años».",
+     "PCAP p.95 · PCAP p.104"
+    ],
+    [
+     "Documentos repetidos",
+     "El PCAP aparece también como ANX y el PPT como ANX2, con el mismo contenido. Usamos solo los originales.",
+     "PCAP · PPT"
+    ]
+   ],
+   "advice": "Antes de presentar la oferta, pregunta por la Plataforma: (1) si el sistema de precio es a tanto alzado o por precios unitarios; (2) qué garantía definitiva vale, la original o la corregida; (3) el importe de penalidades en blanco; (4) el parámetro de baja anormal; (5) si hay personal a subrogar, con el ANEXO IX; y (6) si los servidores tratan datos personales."
+  }
+ ],
+ "headline": "Hacienda busca operador para conectar sus CPD con Azure (36.000 €)",
+ "headline_em": "operador para conectar sus CPD con Azure",
+ "lede": "La Subsecretaría de Hacienda contrata una conexión privada con Microsoft Azure, los 4 routers de sus centros de datos de Madrid y la migración de su nube a la región española. 35.744,39 € sin IVA, sin lotes, y solo precio puntúa.",
+ "crumbs": "Licitaciones › España › Estatales › Madrid",
+ "max_lots_per_bidder": 1,
+ "ti": {
+  "score": 90,
+  "cats": [
+   "net",
+   "cloud",
+   "hw",
+   "ops"
+  ],
+  "why": "Todo el servicio es infraestructura de red y nube: línea privada, equipos de red en alquiler y migración de recursos en Azure. Solo la coordinación administrativa no es técnica.",
+  "share": "Todo el contrato (100 %). La parte de migración (20.113,70 €) también es técnica.",
+  "buys": [
+   [
+    "Conectividad ExpressRoute",
+    "Línea privada dedicada entre los CPD y Azure. Mínimo 200 Mbps simétricos, nacional e internacional, con tecnología FTTH o superior. Un único PoP en Madrid con redundancia IntraPoP. Alta y cuota mensual.",
+    "PPT p.5–6 · PCAP p.54"
+   ],
+   [
+    "Electrónica de red",
+    "4 routers (2 por CPD) de uso exclusivo, suministrados, instalados, configurados y administrados por el operador, con mantenimiento preventivo y soporte. Capacidad escalable (la propuesta debe describirla). Cambios sin coste durante el contrato.",
+    "PPT p.6–7 · PCAP p.48"
+   ],
+   [
+    "Migración de región",
+    "Traslado de los servicios de Azure West-Europe a Spain-Central en un máximo de 2 meses, con ambas regiones coexistiendo y un cronograma aprobado antes de empezar.",
+    "PPT p.7 · PCAP p.48 · PCAP p.60"
+   ],
+   [
+    "Integración con Landing Zone",
+    "Topología Hub-Spoke de Microsoft Landing Zone. Tráfico entre controladores de dominio locales y Azure, sincronización de Active Directory con Microsoft Entra ID, monitorización de identidades y administración de servidores con Azure Arc.",
+    "PPT p.4–5 · PPT p.8"
+   ],
+   [
+    "Niveles de servicio",
+    "Disponibilidad mensual de ExpressRoute del 99,9 % y migración en 2 meses o menos. Informes mensuales de disponibilidad.",
+    "PCAP p.81–82"
+   ],
+   [
+    "Consumo de nube",
+    "El pliego no contrata máquinas virtuales ni licencias de Azure. Solo conectividad, equipos y migración.",
+    "PCAP p.48"
+   ]
+  ],
+  "amounts": [
+   {
+    "label": "Conectividad ExpressRoute (año 1: alta + 12 cuotas mensuales)",
+    "eur": 13883.37,
+    "estimate": false,
+    "text": "721,05 € de alta más 12 × 1.096,86 €. Cálculo a partir de las cuotas del cuadro.",
+    "cite": "PCAP p.54"
+   },
+   {
+    "label": "Equipamiento de red (año 1: alta + 12 cuotas mensuales)",
+    "eur": 1747.32,
+    "estimate": false,
+    "text": "675,00 € de alta más 12 × 89,36 €. Cálculo a partir de las cuotas del cuadro.",
+    "cite": "PCAP p.54"
+   },
+   {
+    "label": "Consultoría y migración de región",
+    "eur": 20113.7,
+    "estimate": false,
+    "text": "Desglose: personal 15.900,15 € sin gastos generales (288 o 306 horas, según el pliego), gastos generales 10 % y beneficio industrial 15 %.",
+    "cite": "PCAP p.58–60"
+   },
+   {
+    "label": "Prórroga (conectividad y equipamiento, año 2)",
+    "eur": 14234.64,
+    "estimate": false,
+    "text": "Solo cuotas mensuales de conectividad y equipamiento, sin migración.",
+    "cite": "PCAP p.55"
+   }
+  ],
+  "brands_named": [
+   "Microsoft Azure",
+   "Azure ExpressRoute",
+   "Azure Arc",
+   "Microsoft Entra ID",
+   "Microsoft 365",
+   "Microsoft Landing Zone",
+   "región Spain-Central"
+  ],
+  "brands_fit": [
+   "Microsoft",
+   "Juniper",
+   "HPE Aruba",
+   "Huawei",
+   "Allied Telesis"
+  ],
+  "reqs": [
+   [
+    "Operador con acuerdo oficial con Microsoft",
+    "Debe tener todos los acuerdos y autorizaciones oficiales con Microsoft y poder acreditarlos. Figurar como proveedor de ExpressRoute para Spain-Central en la web oficial de Microsoft. Es condición indispensable para adjudicar.",
+    "PPT p.6 · PCAP p.65–66"
+   ],
+   [
+    "Solvencia económica",
+    "Volumen anual de negocios de 37.484,27 € sin IVA (mejor de los 3 últimos años).",
+    "PCAP p.62"
+   ],
+   [
+    "Solvencia técnica",
+    "Servicios de igual o similar naturaleza por 25.021,07 € anuales en el año de mayor ejecución, por los 3 primeros dígitos del CPV (642). Acreditación con certificados de buena ejecución.",
+    "PCAP p.63–64"
+   ],
+   [
+    "Empresa de nueva creación",
+    "Si tiene menos de 5 años, plantilla media de al menos 12 personas.",
+    "PCAP p.64"
+   ],
+   [
+    "Habilitación",
+    "Se marca como exigible, sin detallar cuál.",
+    "PCAP p.66–67"
+   ],
+   [
+    "Subcontratación y UTE",
+    "Ambas admitidas. Comunicar la subcontratación con el ANEXO VI tras la adjudicación.",
+    "PCAP p.15 · PCAP p.35 · PCAP p.99"
+   ],
+   [
+    "Plazos y niveles de servicio",
+    "ExpressRoute con 99,9 % mensual. Migración en 2 meses como máximo.",
+    "PCAP p.81–82"
+   ],
+   [
+    "Garantía del servicio",
+    "Plazo de garantía de 6 meses desde la recepción.",
+    "PCAP p.75"
+   ]
+  ],
+  "win": "La parte técnica no puntúa: todo se decide por precio (100 puntos, por fórmula). La ventaja está en una cuota mensual ajustada y en un coste de migración bien calculado, con un operador verificado por Microsoft.",
+  "partners": "Un integrador o pyme de TI no puede presentarse solo sin ser operador con acuerdo ExpressRoute. Su hueco está como subcontratista (consultoría de migración a Azure o suministro de los 4 routers) o como socio de UTE con un operador. El mayorista puede aportar precios especiales de fabricante en equipos de red, financiación de la inversión en routers y de la alta, y de puente con operadores que tengan el acuerdo de Microsoft.",
+  "share_pct": 100,
+  "score_ai": 90,
+  "signal": 3,
+  "score_note": ""
+ },
+ "faq": [
+  {
+   "q": "¿Qué se compra exactamente?",
+   "a": "Una línea privada ExpressRoute entre los CPD de Madrid y Microsoft Azure, el alquiler y la administración de 4 routers, y la migración de los recursos de Azure de West-Europe a Spain-Central en un máximo de 2 meses.",
+   "cite": "PCAP p.48–49 · PPT p.5–7"
+  },
+  {
+   "q": "¿Cuánto cobra el adjudicatario?",
+   "a": "35.744,39 € sin IVA en el contrato inicial de 12 meses (43.250,71 € con IVA). De ese importe, 20.113,70 € son de migración. Si se prorroga, 14.234,64 € sin IVA al año, solo conectividad y equipos.",
+   "cite": "PCAP p.54–55"
+  },
+  {
+   "q": "¿Hay que tener un operador de telecomunicaciones?",
+   "a": "Sí. El servicio debe prestarlo un operador con acuerdos oficiales con Microsoft, y su condición de proveedor de ExpressRoute para Spain-Central debe constar en la web oficial de Microsoft. Sin esa verificación no hay adjudicación.",
+   "cite": "PPT p.6 · PCAP p.65–66"
+  },
+  {
+   "q": "¿Cómo se gana el contrato?",
+   "a": "Solo puntúa el precio, con 100 puntos por fórmula. La oferta más baja obtiene la máxima puntuación. No hay juicio de valor ni criterios técnicos puntuables.",
+   "cite": "PCAP p.72–73"
+  },
+  {
+   "q": "¿Qué solvencia hay que acreditar?",
+   "a": "Volumen anual de negocios de al menos 37.484,27 € sin IVA y servicios de igual naturaleza por 25.021,07 € en el año de mayor ejecución de los últimos 3 años. Se acredita con cuentas depositadas, relación de servicios y certificados de buena ejecución.",
+   "cite": "PCAP p.62–64"
+  },
+  {
+   "q": "¿Se puede subcontratar o ir en UTE?",
+   "a": "Ambas cosas. La subcontratación se comunica con el ANEXO VI tras la adjudicación. Si hay subcontratistas de servidores o servicios de datos, hay que identificarlos en la oferta. La UTE debe durar al menos lo que el contrato.",
+   "cite": "PCAP p.15 · PCAP p.35 · PCAP p.83"
+  },
+  {
+   "q": "¿Qué penalidades hay si la conexión cae?",
+   "a": "Si la disponibilidad mensual baja del 99,9 %, se penaliza el 3 % de la cuota mensual del servicio afectado. Por debajo del 99,7 %, el 8 %. Si la migración se retrasa más de 2 meses, un 5 % adicional acumulativo. Por demora general: 10 € por cada 1.000 € del precio al día.",
+   "cite": "PCAP p.81–82"
+  },
+  {
+   "q": "¿Hay que aprobar algo antes de empezar?",
+   "a": "Sí, el cronograma de la migración, con planificación de tiempos y recursos, debe ser aprobado por el cliente antes de empezar los trabajos. Antes de formalizar, hay que declarar dónde estarán los servidores.",
+   "cite": "PPT p.7 · PCAP p.76"
+  },
+  {
+   "q": "¿Qué pasa con las garantías?",
+   "a": "No hay garantía provisional. La definitiva es el 5 %; la corrección de 16/11/2026 la calcula sobre el presupuesto base sin IVA (1.787,22 €), no sobre el precio ofertado. No hay garantía complementaria.",
+   "cite": "PCAP p.28 · PCAP p.75 · PCAP p.104"
+  },
+  {
+   "q": "¿Hay contradicciones en los pliegos?",
+   "a": "Sí. Las principales: garantía definitiva corregida, límite del 20 % en modificaciones pero 0 € en el valor estimado, clasificación marcada como «No» y luego como «Sí», sistema de precio a tanto alzado o por precios unitarios, parámetros de baja anormal sin cifrar, y 288 frente a 306 horas de migración.",
+   "cite": "PCAP p.56 · PCAP p.59–60 · PCAP p.64–65 · PCAP p.85 · PCAP p.73–74"
+  }
+ ],
+ "files": [
+  {
+   "name": "Pliego de cláusulas administrativas particulares (PCAP), con su Cuadro de características (Anexo I) y anexos",
+   "file": "01_Legal.pdf",
+   "type": "PDF",
+   "pages": 105,
+   "bytes": 1317453
+  },
+  {
+   "name": "Pliego de prescripciones técnicas (PPT)",
+   "file": "02_Technical.pdf",
+   "type": "PDF",
+   "pages": 8,
+   "bytes": 118549
+  },
+  {
+   "name": "01_PCAP.pdf",
+   "file": "03_Additional.pdf",
+   "type": "PDF",
+   "pages": 105,
+   "bytes": 1317453
+  },
+  {
+   "name": "04-PPT.pdf",
+   "file": "04_Additional.pdf",
+   "type": "PDF",
+   "pages": 8,
+   "bytes": 118549
+  }
+ ]
+}

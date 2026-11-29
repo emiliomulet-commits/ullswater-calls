@@ -1,0 +1,203 @@
+{
+ "schema": 1,
+ "id": "20967885",
+ "reviewed": "2026-11-29",
+ "provisional": true,
+ "pending": "PCAP y anexos (no recibidos). Los criterios, la baja anormal y los puntos de esta hoja son provisionales hasta tener el PCAP.",
+ "title": "Arrendamiento de 75 impresoras y equipos multifunción para la ATSE",
+ "buyer": "Agencia Tributaria de Sevilla (ATSE)",
+ "buyer_key": "Consejo Rector de la Agencia Tributaria de Sevilla",
+ "province": "Sevilla",
+ "cpv": "30200000",
+ "ref": "2026/ASU7/000925",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=i4sMPtpRsztSYrkJkLlFdw%3D%3D",
+ "deadline": "2026-12-01",
+ "deadline_time": "15:00",
+ "questions_until": null,
+ "questions_cite": null,
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": null,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Todo el arrendamiento: 16 multifunción B/N, 55 sobremesa A4 y 4 multifunción color",
+   "budget": 152720,
+   "months": 48
+  }
+ ],
+ "lots_cite": "PPT p.9–10",
+ "max_lots_award": 1,
+ "max_lots_per_team": null,
+ "lots_rule": "El pliego no prevé lotes.",
+ "lots_rule_cite": null,
+ "requirements": [
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificación ENS nivel medio",
+   "rule": "Certificación de conformidad con el Esquema Nacional de Seguridad de nivel medio, también para subcontratistas",
+   "question": "¿Tu empresa tiene la certificación de conformidad ENS de nivel medio?",
+   "cite": "PPT p.7",
+   "proof": "Certificado de conformidad ENS"
+  },
+  {
+   "id": "official_service",
+   "kind": "yesno",
+   "label": "Servicio técnico oficial de la marca",
+   "rule": "Ser servicio técnico oficial de la marca de los equipos ofertados, con certificado del fabricante. Partners y distribuidores no cuentan",
+   "question": "¿Eres servicio técnico oficial de la marca que ofreces, con certificado del fabricante que lo diga expresamente?",
+   "cite": "PPT p.4",
+   "proof": "Certificado del fabricante"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (provisional)",
+   "pts": 60,
+   "formula": "mean_k",
+   "k_pct": 15,
+   "single_k_pct": 20,
+   "how": "Provisional, pendiente del PCAP. Si se usa la fórmula habitual: 0 puntos al presupuesto y máximo al 15 % por debajo de la media de ofertas.",
+   "cite": "PCAP pendiente (supuesto)"
+  },
+  {
+   "id": "response",
+   "kind": "choice",
+   "name": "Tiempo de respuesta mejorado (provisional)",
+   "pts": 20,
+   "question": "¿En cuánto tiempo puede tu servicio técnico responder a una avería?",
+   "options": [
+    {
+     "label": "8 horas laborables (el mínimo del pliego)",
+     "pts": 0
+    },
+    {
+     "label": "6 horas laborables",
+     "pts": 10
+    },
+    {
+     "label": "4 horas laborables",
+     "pts": 20
+    }
+   ],
+   "cite": "PPT p.5",
+   "note": "Supuesto: el pliego técnico fija el mínimo; no sabemos si el PCAP puntúa mejoras."
+  },
+  {
+   "id": "solution",
+   "kind": "choice",
+   "name": "Tiempo de reparación mejorado (provisional)",
+   "pts": 20,
+   "question": "¿En cuántos días hábiles reparas una avería?",
+   "options": [
+    {
+     "label": "2 días hábiles (el mínimo del pliego)",
+     "pts": 0
+    },
+    {
+     "label": "1 día hábil",
+     "pts": 10
+    },
+    {
+     "label": "Mismo día hábil",
+     "pts": 20
+    }
+   ],
+   "cite": "PPT p.5",
+   "note": "Supuesto: el pliego técnico fija el mínimo; no sabemos si el PCAP puntúa mejoras."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 15,
+  "single_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP pendiente (supuesto)",
+  "note": "Regla supuesta por defecto: el pliego no la indica. Confirmar con el PCAP antes de usar el resultado."
+ },
+ "effort": null,
+ "guarantee": null,
+ "risk_flags": [
+  {
+   "id": "sla",
+   "label": "Niveles de servicio exigentes (8 h de respuesta, 2 días de reparación) y penalidades remitidas al PCAP",
+   "cite": "PPT p.5–6",
+   "weight": 3
+  },
+  {
+   "id": "copies",
+   "label": "Cobro de copias sin compromiso de volumen",
+   "cite": "PPT p.10",
+   "weight": 2
+  },
+  {
+   "id": "ens_security",
+   "label": "Certificación ENS y comunicación de incidentes en 24 horas",
+   "cite": "PPT p.7–8",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no lo indica (falta el PCAP)",
+  "ute": null,
+  "subcontracting": "No se admite subcontratar el servicio técnico; los subcontratistas de otras prestaciones deben tener ENS de nivel medio",
+  "cite": "PPT p.4 · PPT p.7"
+ },
+ "specific_checks": [
+  {
+   "text": "Un partner o distribuidor no es servicio técnico oficial: necesitas certificado del fabricante para cada marca que ofrezcas",
+   "cite": "PPT p.4"
+  },
+  {
+   "text": "Todos los equipos deben ser del mismo fabricante y de un único modelo por tipología",
+   "cite": "PPT p.3–4"
+  },
+  {
+   "text": "Si ofreces equipos reacondicionados, el certificado del fabricante debe acreditar antigüedad (máximo 5 años) y vida útil (máximo 30 %)",
+   "cite": "PPT p.4"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -2,
+   "task": "Pide ya al fabricante el certificado de servicio técnico oficial de la marca",
+   "cite": "PPT p.4",
+   "help": "Lo primero que te exige el pliego"
+  },
+  {
+   "when": -2,
+   "task": "Confirma tu certificación ENS de nivel medio (o cuánto te falta)",
+   "cite": "PPT p.7",
+   "help": "Sin esto no se puede presentar"
+  },
+  {
+   "when": -1,
+   "task": "Prepara la cuota mensual por tipología y el precio por copia en B/N y en color",
+   "cite": "PPT p.9–10",
+   "help": "Precios de referencia del pliego: 2.515 €/mes y 0,008 € / 0,080 € por copia"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El valor estimado del anuncio (183.264 €) es exactamente un 20 % más del presupuesto (152.720 €), mientras el pliego aplica IVA del 21 %",
+   "cite": "ANUNCIO · PPT p.10"
+  },
+  {
+   "text": "Las anualidades no cuadran con el inicio del 29 de marzo de 2027 (2027: 8 meses; 2031: 4 meses) y la tabla tiene errores de cálculo",
+   "cite": "PPT p.6 · PPT p.10"
+  },
+  {
+   "text": "La variante de color del apartado 4.1 choca con la regla de un único modelo por tipología del apartado 4.2",
+   "cite": "PPT p.3–4"
+  }
+ ]
+}

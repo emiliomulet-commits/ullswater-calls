@@ -1,0 +1,211 @@
+{
+ "schema": 1,
+ "id": "21009113",
+ "reviewed": "2026-11-28",
+ "title": "Renovación del soporte Fortinet del Ayuntamiento de Guadalajara hasta 2030",
+ "buyer": "Ayuntamiento de Guadalajara",
+ "buyer_key": "Alcaldía del Ayuntamiento de Guadalajara",
+ "province": "Guadalajara",
+ "cpv": "48800000",
+ "ref": "CON-4764 (19766/2026)",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=i5xdtShMsDuIzo3LHNPGcQ%3D%3D",
+ "deadline": "2026-12-28",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "opening_days": 20,
+ "opening_cite": "PCAP p.14",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Renovación de soporte y garantía Fortinet (74 equipos y licencias) hasta 30/10/2030",
+   "budget": 353886,
+   "buildings": 1
+  }
+ ],
+ "lots_cite": "PCAP p.4–6",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: una sola oferta por licitador.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen de negocios del mejor de los 3 últimos ejercicios de al menos 176.943 € (1,5 veces la anualidad media)",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos ejercicios cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.17",
+   "proof": "Cuentas anuales calificadas por el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 82573.4,
+   "label": "Solvencia técnica",
+   "rule": "Servicios de igual o similar naturaleza en los últimos 3 años, con al menos 82.573,40 € en el año de mayor ejecución",
+   "question": "¿Cuánto facturaste en tu mejor año de los últimos 3 en suministro o soporte de ciberseguridad o redes similares?",
+   "unit": "€",
+   "cite": "PCAP p.17–18",
+   "proof": "Certificados de los clientes desglosados por año, importe y CPV"
+  },
+  {
+   "id": "fortinet",
+   "kind": "yesno",
+   "label": "Acceso al soporte oficial Fortinet",
+   "rule": "El soporte debe prestarlo el fabricante y se debe poder renovar y activar en la cuenta del Ayuntamiento",
+   "question": "¿Puedes comprar y activar renovaciones oficiales Fortinet (FortiCare, FortiGuard) a través de un distribuidor autorizado?",
+   "cite": "PPT p.4",
+   "proof": "Condición de partner Fortinet o presupuesto de un distribuidor autorizado"
+  },
+  {
+   "id": "replacement",
+   "kind": "yesno",
+   "label": "Sustitución de equipos",
+   "rule": "Si un equipo no se puede renovar, se sustituye a costa del adjudicatario por uno con fin de vida posterior a 2030",
+   "question": "¿Puedes asumir el coste y la puesta en marcha de equipos nuevos si algún equipo ya no se puede renovar?",
+   "cite": "PPT p.4–5",
+   "proof": "Presupuesto de equipos de sustitución"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "Gana el precio más bajo. El pliego no da fórmula de puntos. Se rechaza la oferta que supere el presupuesto o el precio máximo de cualquier línea",
+   "cite": "PCAP p.13 · PPT p.24"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.13",
+  "note": "El pliego remite al art. 85 RGLCAP sin repetir porcentajes; usamos 10 puntos bajo la media como supuesto orientativo."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 30,
+  "note": "Estimación nuestra: revisar 74 líneas, pedir precios al distribuidor, preparar DEUC y oferta"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.18"
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Forma de pago contradictoria: factura única tras el suministro (PCAP) o 3 facturas anuales (PPT)",
+   "cite": "PCAP p.24 · PPT p.23",
+   "weight": 3
+  },
+  {
+   "id": "unit_caps",
+   "label": "Se rechaza la oferta que supere el precio máximo de cualquier línea",
+   "cite": "PCAP p.11",
+   "weight": 3
+  },
+  {
+   "id": "replacement",
+   "label": "Sustitución de equipos a cargo del adjudicatario (13 puntos FortiAP-321E con soporte ya vencido)",
+   "cite": "PPT p.4–5",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora (0,60 € por 1.000 € y día) y hasta el 50 % del precio",
+   "cite": "PCAP p.26–27",
+   "weight": 2
+  },
+  {
+   "id": "margin",
+   "label": "Un único criterio de precio: margen estrecho",
+   "cite": "PCAP p.13",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite integrar solvencia con medios externos (art. 75, Anexo III)",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.4 · PCAP p.10–11 · PCAP p.25"
+ },
+ "specific_checks": [
+  {
+   "text": "Tu oferta no supera el presupuesto total ni el precio unitario de ninguna de las 74 líneas",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "El IVA va como partida independiente en la oferta económica",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "No presentes oferta sola y a la vez en una UTE",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "El DEUC se firma y se marca «SÍ» en la indicación global de la parte IV",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "El soporte lo debe prestar directamente el fabricante",
+   "cite": "PPT p.4"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -15,
+   "task": "Pide a tu distribuidor Fortinet los precios línea a línea y comprueba que ninguno supera el tope",
+   "cite": "PCAP p.5–6",
+   "help": "Rebaja recomendada"
+  },
+  {
+   "when": -7,
+   "task": "Prepara el DEUC firmado y, si hay UTE, el compromiso del Anexo I (archivo 1)",
+   "cite": "PCAP p.10–11",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Rellena y firma la oferta económica con el IVA aparte (archivo 2) y súbela a la Plataforma",
+   "cite": "PCAP p.11–12",
+   "help": "Rebaja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La hora de cierre es 14:00 en el anuncio y 23:59 en el PCAP",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "Solvencia económica: 1,5 veces el valor estimado (530.829 €) en la cláusula 5.9 frente a 176.943 € en la 17.3.1",
+   "cite": "PCAP p.4 · PCAP p.17"
+  },
+  {
+   "text": "Pago: factura única en el PCAP y 3 facturas anuales en el PPT",
+   "cite": "PCAP p.24 · PPT p.23"
+  },
+  {
+   "text": "Habilitación exigida del registro de empresas postales sin relación con el objeto",
+   "cite": "PCAP p.18"
+  },
+  {
+   "text": "El modelo de oferta habla de «precio anual», pero el tope es el total del contrato",
+   "cite": "PCAP p.11"
+  }
+ ]
+}

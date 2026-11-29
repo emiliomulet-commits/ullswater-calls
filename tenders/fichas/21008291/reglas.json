@@ -1,0 +1,291 @@
+{
+ "schema": 1,
+ "id": "21008291",
+ "reviewed": "2026-11-29",
+ "title": "Instrumentos de medida, válvulas y herramientas para buques de la Armada en Canarias",
+ "buyer": "Intendencia de Las Palmas (Armada)",
+ "buyer_key": "Intendente de las Palmas",
+ "province": "Las Palmas",
+ "cpv": "35120000",
+ "ref": "2026/AR45U/00002350",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=5xmDujF%2BDqWIzo3LHNPGcQ%3D%3D",
+ "deadline": "2026-12-11",
+ "deadline_time": "11:00",
+ "questions_until": null,
+ "questions_cite": null,
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Aparatos de medida analógicos de temperatura y presión de fluidos",
+   "budget": 25000,
+   "months": 11
+  },
+  {
+   "n": 2,
+   "label": "Válvulas de bloqueo y purga del sistema SICP",
+   "budget": 15000,
+   "months": 11
+  },
+  {
+   "n": 3,
+   "label": "Herramientas diversas para los mantenimientos",
+   "budget": 5000,
+   "months": 11
+  }
+ ],
+ "lots_cite": "PCAP p.57 · PCAP p.48",
+ "max_lots_award": 3,
+ "max_lots_per_team": null,
+ "lots_rule": "Máximo 3 lotes por licitador y 3 adjudicables: en la práctica el número de lotes no se limita.",
+ "lots_rule_cite": "PCAP p.52",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 3.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios en el mejor de los 3 últimos años de al menos 1,5 veces el valor estimado del lote (3 veces su presupuesto)",
+   "question": "¿Cuál fue tu facturación (importe neto de la cifra de negocios) en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.61",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Suministros similares en los 3 últimos años: en el año de mayor ejecución, al menos el 70 % de la anualidad media del lote",
+   "question": "¿Cuánto facturaste en suministros similares en el año en el que más vendiste en los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.62",
+   "proof": "Certificados de buena ejecución de los clientes (públicos visados; privados, certificado o declaración con documentos)"
+  },
+  {
+   "id": "rolece",
+   "kind": "yesno",
+   "label": "Inscripción en ROLECE",
+   "rule": "Estar inscrito en el Registro Oficial de Licitadores y Empresas Clasificadas en la fecha límite de presentación",
+   "question": "¿Estás inscrito en el ROLECE?",
+   "cite": "PCAP p.13",
+   "proof": "Certificado de inscripción en el ROLECE"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (descuento único)",
+   "pts": 95,
+   "formula": "linear_min",
+   "vrv_pct": 75,
+   "how": "100 × (presupuesto del lote − oferta valorada) / (presupuesto del lote − mínimo), donde mínimo es el menor entre el 75 % del presupuesto y la mejor oferta",
+   "note": "Fórmula lineal con tope (FormuLin-PIM). Se aplica por lote.",
+   "cite": "PCAP p.66"
+  },
+  {
+   "id": "delivery",
+   "kind": "choice",
+   "name": "Reducción del plazo de entrega",
+   "pts": 3,
+   "question": "¿Cuántos días naturales puedes reducir el plazo de entrega de 10 días?",
+   "options": [
+    {
+     "label": "Sin reducción",
+     "pts": 0
+    },
+    {
+     "label": "1 día menos",
+     "pts": 0.6
+    },
+    {
+     "label": "2 días menos",
+     "pts": 1.2
+    },
+    {
+     "label": "3 días menos",
+     "pts": 1.8
+    },
+    {
+     "label": "4 días menos",
+     "pts": 2.4
+    },
+    {
+     "label": "5 días menos",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.66–67"
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 2,
+   "question": "¿Cuánta garantía adicional ofreces sobre los 3 años?",
+   "options": [
+    {
+     "label": "Sin ampliación",
+     "pts": 0
+    },
+    {
+     "label": "3 meses",
+     "pts": 0.5
+    },
+    {
+     "label": "6 meses",
+     "pts": 1
+    },
+    {
+     "label": "9 meses",
+     "pts": 1.5
+    },
+    {
+     "label": "12 meses",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.66–67"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 25,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.68",
+  "note": "El pliego fija umbrales absolutos (baja global ponderada superior al 30 % en precio y al 25 % en el conjunto, con más del 90 % en el resto de criterios), no respecto a la media. Conviene confirmar el cálculo y el umbral con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 20,
+  "note": "Estimación nuestra para preparar la oferta, el catálogo NOC y la documentación. No sale del pliego."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 2,
+  "cite": "PCAP p.69–70 · PCAP p.28",
+  "note": "Complementaria del 2 % sobre el importe sin IGIC si la oferta es anormal. El pliego la marca como no requerida, pero marca el supuesto."
+ },
+ "risk_flags": [
+  {
+   "id": "open_contract",
+   "label": "Contrato abierto: el importe es un máximo y no hay compra garantizada",
+   "cite": "PCAP p.48 · PCAP p.66",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora en entrega, por requerimientos sin respuesta y por catalogación",
+   "cite": "PCAP p.73–78",
+   "weight": 2
+  },
+  {
+   "id": "catalog",
+   "label": "Catalogación OTAN (NOC) de cada artículo en 15 días naturales",
+   "cite": "PCAP p.32 · PCAP p.72",
+   "weight": 2
+  },
+  {
+   "id": "credit",
+   "label": "Adjudicación condicionada a crédito en 2027 (tramitación anticipada)",
+   "cite": "PCAP p.12 · PCAP p.60",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite, pero para la experiencia técnica solo si la otra entidad realiza colocación o instalación",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.14 · PCAP p.18 · PCAP p.84"
+ },
+ "specific_checks": [
+  {
+   "text": "Tener el número OTAN (NOC) de cada artículo o un informe de equivalencia del fabricante original o de un organismo oficial",
+   "cite": "PCAP p.48 · PCAP p.72"
+  },
+  {
+   "text": "Declaración de cumplimiento REACH y fichas de datos de seguridad",
+   "cite": "PCAP p.26 · PCAP p.31"
+  },
+  {
+   "text": "Inscripción en el ROLECE en la fecha límite de presentación",
+   "cite": "PCAP p.13"
+  },
+  {
+   "text": "Entrega en un máximo de 10 días desde la solicitud, DDP, de lunes a viernes de 7:30 a 14:30",
+   "cite": "PCAP p.58 · PCAP p.60"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Reúne las cuentas anuales de los últimos 3 ejercicios y la relación de suministros similares con certificados",
+   "cite": "PCAP p.61–62",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -7,
+   "task": "Consigue el número NOC y la referencia del fabricante de cada artículo, o el informe de equivalencia",
+   "cite": "PCAP p.48 · PCAP p.72",
+   "help": "Borrador de catalogación (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo III con el descuento, el plazo de entrega y la ampliación de garantía de cada lote",
+   "cite": "PCAP p.19–20 · PCAP p.97–100",
+   "help": "Descuento recomendado por lote"
+  },
+  {
+   "when": -2,
+   "task": "Adjunta la declaración REACH, la adhesión al código ético y, si subcontratas, el Anexo VII",
+   "cite": "PCAP p.26 · PCAP p.115",
+   "help": "Lista de comprobación"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Garantía definitiva: 10 días hábiles en el Anexo I y 7 días hábiles en la cláusula 25",
+   "cite": "PCAP p.69–70 · PCAP p.28"
+  },
+  {
+   "text": "IVA en la cláusula 8 e IGIC exento en el Anexo I",
+   "cite": "PCAP p.11 · PCAP p.57"
+  },
+  {
+   "text": "CPV distinto según el documento (35120000, 34913000, 38424000 y otros de la memoria). Afecta a la solvencia técnica",
+   "cite": "PCAP p.3 · PCAP p.48 · ANX2 p.1"
+  },
+  {
+   "text": "El listado de materiales suma más que el presupuesto en lote 1 y lote 3 (cálculo nuestro). Es orientativo",
+   "cite": "ANX3 p.1–8 · PCAP p.57"
+  },
+  {
+   "text": "Garantía complementaria marcada como no requerida pero con supuesto marcado",
+   "cite": "PCAP p.70"
+  },
+  {
+   "text": "Dos umbrales de baja anormal (30 % y 25 %)",
+   "cite": "PCAP p.68"
+  },
+  {
+   "text": "El pliego menciona recurso especial pero el valor estimado no llega a 100.000 €",
+   "cite": "PCAP p.56 · PCAP p.44"
+  },
+  {
+   "text": "Fecha y hora de cierre tomadas de los datos del anuncio; los pliegos no fijan la hora",
+   "cite": "PCAP p.18"
+  }
+ ]
+}

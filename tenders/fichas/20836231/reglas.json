@@ -1,0 +1,390 @@
+{
+ "schema": 1,
+ "id": "20836231",
+ "reviewed": "2026-11-29",
+ "title": "Telefonía, internet y comunicaciones del Ayuntamiento de Viveiro",
+ "buyer": "Ayuntamiento de Viveiro",
+ "buyer_key": "Pleno del Ayuntamiento de Viveiro",
+ "province": "Lugo",
+ "cpv": "64200000",
+ "ref": "2563/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=wOGygPpDUp59PLkba5eRog%3D%3D",
+ "deadline": "2026-12-03",
+ "deadline_time": "23:59",
+ "questions_until": "2026-11-23",
+ "questions_cite": "PCAP p.8",
+ "opening_days": null,
+ "opening_cite": "PCAP p.15",
+ "opening_note": "El pliego no fija una fecha de apertura: el sobre B se abre en acto público con 2 días de aviso y, si hay subsanación, en 7 días desde la apertura del sobre A.",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio integral completo (todas las sedes y servicios)",
+   "budget": 270000,
+   "months": 60
+  }
+ ],
+ "lots_cite": "PCAP p.2–3 · PPT p.5–6",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: el pliego no lo divide por razón técnica (art. 99.3 LCSP).",
+ "lots_rule_cite": "PCAP p.2–3",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 486000,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 486.000 € (1,5 veces el valor estimado) en el año de mayor facturación de los 3 últimos cerrados",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año entre los 3 últimos cerrados, en el ámbito de telecomunicaciones y servicios?",
+   "unit": "€",
+   "cite": "PCAP p.7",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 324000,
+   "label": "Solvencia técnica",
+   "rule": "Servicios similares en uno de los 3 últimos años por un importe de al menos 324.000 €, a clientes con mismo nivel de seguridad informática y tamaño análogo",
+   "question": "¿Cuánto has facturado en servicios de telecomunicaciones similares en el mejor de los 3 últimos años?",
+   "unit": "€",
+   "cite": "PCAP p.7",
+   "proof": "Certificados de buena ejecución del cliente o declaración con documentos"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Personal técnico y medios",
+   "rule": "Declarar el personal técnico y las capacidades que participarán en el contrato, sobre todo de calidad del servicio",
+   "question": "¿Tienes personal técnico y medios suficientes para prestar el servicio, y puedes declararlos?",
+   "cite": "PCAP p.7 · PCAP p.19",
+   "proof": "Declaración del personal técnico y relación de medios con contactos"
+  },
+  {
+   "id": "docs_tech",
+   "kind": "yesno",
+   "label": "Documentación técnica obligatoria (sobre A)",
+   "rule": "Arquitectura de red, prueba de que el tráfico entre sedes no pasa por internet, fichas del fabricante, cableado, continuidad de voz, cobertura 5G, sedes con respaldo y cronograma. Si falta uno, exclusión",
+   "question": "¿Puedes preparar la arquitectura de red, las fichas de fabricante, el cableado, la continuidad de la voz, la cobertura 5G y el cronograma?",
+   "cite": "PCAP p.12",
+   "proof": "Documentos técnicos firmados"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificación ENS categoría MEDIA",
+   "rule": "Certificado de conformidad con el Esquema Nacional de Seguridad en categoría MEDIA antes de la aceptación, válido todo el contrato",
+   "question": "¿Podrías obtener una certificación de conformidad con el Esquema Nacional de Seguridad en categoría MEDIA antes de la puesta en servicio?",
+   "cite": "PPT p.24",
+   "proof": "Certificado emitido por entidad acreditada por ENAC o equivalente europeo"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 45,
+   "formula": "proportional",
+   "how": "Cero puntos si no bajas del presupuesto. La mejor oferta obtiene 45 y el resto en proporción: (mejor oferta × 45) / tu oferta.",
+   "note": "El pliego no concreta el mínimo de baja desde el que se calcula; se aplica la fórmula proporcional escrita.",
+   "cite": "PCAP p.13"
+  },
+  {
+   "id": "firewall",
+   "kind": "choice",
+   "name": "Firewall en alta disponibilidad",
+   "pts": 15,
+   "question": "¿Ofreces dos firewall del mismo modelo en alta disponibilidad (activo/pasivo)?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.14"
+  },
+  {
+   "id": "switches",
+   "kind": "choice",
+   "name": "Switches de acceso 48 puertos gigabit con 4 SFP+",
+   "pts": 12,
+   "question": "¿Cuántos switches de 48 puertos ofreces instalar? (máximo 3 en el Ayuntamiento y 1 en Servicios Sociales)",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "1 switch",
+     "pts": 3
+    },
+    {
+     "label": "2 switches",
+     "pts": 6
+    },
+    {
+     "label": "3 switches",
+     "pts": 9
+    },
+    {
+     "label": "4 switches (3 en el Ayuntamiento y 1 en Servicios Sociales)",
+     "pts": 12
+    }
+   ],
+   "cite": "PCAP p.14"
+  },
+  {
+   "id": "sedes_5g",
+   "kind": "choice",
+   "name": "Sedes con respaldo 5G",
+   "pts": 9,
+   "question": "¿En cuántas sedes distintas de la principal ofreces respaldo 5G con cobertura acreditada?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "1 sede",
+     "pts": 3
+    },
+    {
+     "label": "2 sedes",
+     "pts": 6
+    },
+    {
+     "label": "3 sedes o más",
+     "pts": 9
+    }
+   ],
+   "cite": "PCAP p.14"
+  },
+  {
+   "id": "terminales",
+   "kind": "choice",
+   "name": "Terminales de repuesto en depósito",
+   "pts": 6,
+   "question": "¿Cuántos terminales de repuesto fijos IP o DECT dejarías en depósito en la sede principal?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "4 terminales",
+     "pts": 2
+    },
+    {
+     "label": "8 terminales",
+     "pts": 4
+    },
+    {
+     "label": "12 terminales o más",
+     "pts": 6
+    }
+   ],
+   "note": "El pliego da 0,5 puntos por terminal hasta 6 puntos. La calculadora usa escalones de 4 terminales; el resultado exacto puede diferir.",
+   "cite": "PCAP p.14"
+  },
+  {
+   "id": "bandwidth",
+   "kind": "choice",
+   "name": "Ancho de banda simétrico en la sede principal",
+   "pts": 10,
+   "question": "¿Qué ancho de banda simétrico garantizado ofreces en la sede principal?",
+   "options": [
+    {
+     "label": "Menos de 1 Gbps",
+     "pts": 0
+    },
+    {
+     "label": "1 Gbps o más",
+     "pts": 10
+    }
+   ],
+   "note": "El mínimo exigido es 600/600 Mbps.",
+   "cite": "PCAP p.14 · PPT p.15"
+  },
+  {
+   "id": "mdm",
+   "kind": "choice",
+   "name": "Licencias MDM adicionales",
+   "pts": 3,
+   "question": "¿Cuántas licencias MDM adicionales sobre las 3 exigidas ofreces?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "1 licencia",
+     "pts": 1
+    },
+    {
+     "label": "2 licencias",
+     "pts": 2
+    },
+    {
+     "label": "3 licencias o más",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.14"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "gate_points": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.16",
+  "note": "El pliego no fija un umbral numérico. Remite al art. 85 RGLCAP y solo aplica si la oferta alcanza 25 puntos en mejoras. Conviene confirmarlo con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de dedicación del equipo; la calculadora no puede estimar el esfuerzo."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "provisional": "El pliego no la fija en el texto",
+  "cite": "PCAP p.19"
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades: hasta el 10 % de la facturación mensual por disponibilidad, hasta el 20 % por reiteración y penalidad del 10 % si no se descuenta el servicio no prestado",
+   "cite": "PCAP p.27–28",
+   "weight": 3
+  },
+  {
+   "id": "sla",
+   "label": "Disponibilidad del 99,5 % en red y telefonía, con tiempos de resolución de incidencias críticas en minutos",
+   "cite": "PPT p.40–41",
+   "weight": 2
+  },
+  {
+   "id": "essential",
+   "label": "Obligaciones esenciales: pérdida de la certificación ENS, incumplimiento de plazos de entrega o de obligaciones esenciales pueden llevar a resolver el contrato",
+   "cite": "PPT p.24 · PCAP p.30",
+   "weight": 2
+  },
+  {
+   "id": "equipment",
+   "label": "Equipos financiados dentro de la cuota durante 5 años, sin pago adicional por sustitución o actualización",
+   "cite": "PPT p.9–10",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Pago mensual vencido: factura en 10 días, aprobación en un mes y pago en 30 días desde la aprobación",
+   "cite": "PCAP p.26",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite (art. 75 LCSP); cada empresa presenta su DEUC. El pliego no fija límites adicionales.",
+  "ute": true,
+  "subcontracting": "Permitida salvo tareas críticas y el propio servicio; hay que indicar en la oferta la subcontratación prevista",
+  "cite": "PCAP p.6 · PCAP p.9–11 · PCAP p.25"
+ },
+ "specific_checks": [
+  {
+   "text": "La documentación técnica del sobre A (apartado 4, letras a a g) es obligatoria: si falta una o no se puede verificar un requisito mínimo, la oferta queda excluida aunque no puntúe",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "La oferta es anual y no puede superar el presupuesto anual con impuestos de 65.340 €",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "Las mejoras se ofertan sin coste adicional y son contractuales; su incumplimiento tiene penalidades",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "Una sola oferta por licitador: no puedes presentar oferta individual y en UTE a la vez",
+   "cite": "PCAP p.9 · PCAP p.13"
+  },
+  {
+   "text": "La visita técnica es opcional, pero no asistir no te exime de conocer las sedes",
+   "cite": "PPT p.13"
+  },
+  {
+   "text": "Certificados tributarios y de Seguridad Social con antigüedad inferior a un mes",
+   "cite": "PCAP p.19"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -3,
+   "task": "Revisa y firma el DEUC o la declaración responsable del sobre A, con los anexos I y II",
+   "cite": "PCAP p.9–10 · PCAP p.32–33",
+   "help": "Próximamente"
+  },
+  {
+   "when": -2,
+   "task": "Prepara la documentación técnica obligatoria (arquitectura, fichas de fabricante, cableado, cobertura 5G, cronograma)",
+   "cite": "PCAP p.12",
+   "help": "Próximamente"
+  },
+  {
+   "when": -1,
+   "task": "Completa el Anexo III con la oferta anual y las 6 mejoras técnicas (sobre B)",
+   "cite": "PCAP p.37–38",
+   "help": "Próximamente"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La portada y el apartado 15.1 dicen que la clasificación no es exigible en servicios, pero el apartado 15 fija Grupo V, Subgrupo 4, categoría 3 como vía alternativa a la solvencia",
+   "cite": "PCAP p.1 · PCAP p.6–7"
+  },
+  {
+   "text": "Garantía provisional: la portada la menciona sin cifra y el cuerpo del pliego no la regula",
+   "cite": "PCAP p.1"
+  },
+  {
+   "text": "Solvencia técnica: el importe de 324.000 € no aclara si es un solo contrato o la suma de varios servicios",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "Fórmula del precio: la fórmula es proporcional a la mejor oferta, pero el texto habla de una baja desde un mínimo no concretado",
+   "cite": "PCAP p.13"
+  },
+  {
+   "text": "Baja anormal sin porcentaje fijo: se remite al art. 85 RGLCAP y al umbral de 25 puntos en mejoras",
+   "cite": "PCAP p.16"
+  },
+  {
+   "text": "La sede «Obras» aparece en el inventario actual con acceso 4G/LTE, pero no figura en el anexo de sedes y el pliego prohíbe el 4G como acceso principal",
+   "cite": "PPT p.7 · PPT p.15 · PPT p.50"
+  },
+  {
+   "text": "Penalidades: la cláusula 28 habla de hasta el 20 % mensual, mientras que el art. 34 limita cada penalidad al 10 % del precio",
+   "cite": "PCAP p.27 · PCAP p.29"
+  },
+  {
+   "text": "Fecha de inicio: la memoria prevé el 1 de febrero de 2027, pero los 5 años se cuentan desde el acta de inicio tras la implantación de hasta 12 semanas",
+   "cite": "ANX p.3 · PCAP p.3 · PPT p.46"
+  },
+  {
+   "text": "La fecha de cierre (3 de diciembre de 2026, 23:59) no aparece en los pliegos; procede del anuncio y conviene confirmarla en la Plataforma",
+   "cite": "PCAP p.8"
+  }
+ ]
+}

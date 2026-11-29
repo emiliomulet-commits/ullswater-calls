@@ -1,0 +1,280 @@
+{
+ "schema": 1,
+ "id": "21008057",
+ "reviewed": "2026-11-28",
+ "title": "Renting de 8 vehículos conectados y plataforma de flota en Archena",
+ "buyer": "Ayuntamiento de Archena",
+ "buyer_key": "Junta de Gobierno Local del Ayuntamiento de Archena",
+ "province": "Murcia",
+ "cpv": "34100000",
+ "ref": "4129/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=vPbTtOwuvCPi0Kd8%2Brcp6w%3D%3D",
+ "deadline": "2026-12-11",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.9",
+ "opening_days": null,
+ "opening_cite": "PCAP p.18",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 35,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Renting de 8 vehículos conectados y plataforma de gestión de flota",
+   "budget": 139932,
+   "buildings": 0,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.2 · PCAP p.4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: una sola proposición por licitador.",
+ "lots_rule_cite": "PCAP p.9",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 69966,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos 69.966 €",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 32650.8,
+   "label": "Solvencia técnica",
+   "rule": "Suministros similares (renting de vehículos, gestión de flotas o plataformas tecnológicas) de al menos 32.650,80 € en el mejor de los 3 últimos años",
+   "question": "¿Cuánto facturaste en tu mejor año reciente en renting de vehículos, gestión de flotas o plataformas similares?",
+   "unit": "€",
+   "cite": "PCAP p.6–7",
+   "proof": "Certificados del cliente (público o privado) o declaración con documentos"
+  },
+  {
+   "id": "vehicles",
+   "kind": "yesno",
+   "label": "Vehículos conformes",
+   "rule": "8 vehículos nuevos o de primera matriculación con máximo 3 años, distintivo C, ECO o CERO, seguro a todo riesgo sin franquicia y entrega en 30 días",
+   "question": "¿Puedes suministrar los 8 vehículos con las características del pliego técnico, seguro sin franquicia y sustitución en 48 horas?",
+   "cite": "PPT p.2–4",
+   "proof": "Fichas técnicas, documentación oficial del fabricante y condiciones de la póliza"
+  },
+  {
+   "id": "platform",
+   "kind": "yesno",
+   "label": "Plataforma de gestión de flota",
+   "rule": "Plataforma única con geolocalización, histórico de 5 años, reglas de uso, CANBUS o equivalente, CO₂ y cuadro de mando, implantada en 20 semanas",
+   "question": "¿Tienes (o tu socio tiene) una plataforma de gestión de flota que cubra geolocalización, reglas de uso, indicadores de CO₂ y cuadro de mando?",
+   "cite": "PPT p.4–6",
+   "proof": "Descripción técnica, capturas del cuadro de mando y plan de implantación"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 40,
+   "formula": "sqrt_min",
+   "k_pct": 0,
+   "single_k_pct": 0,
+   "how": "40 × raíz cuadrada de (oferta más baja ÷ tu oferta). La oferta más baja admitida saca 40 puntos",
+   "cite": "PCAP p.13"
+  },
+  {
+   "id": "delivery",
+   "kind": "choice",
+   "name": "Plazo de entrega de los 8 vehículos",
+   "pts": 15,
+   "question": "¿En cuántos días naturales puedes entregar los 8 vehículos tras la formalización?",
+   "options": [
+    {
+     "label": "30 días (el máximo)",
+     "pts": 0
+    },
+    {
+     "label": "25 días",
+     "pts": 5
+    },
+    {
+     "label": "20 días",
+     "pts": 10
+    },
+    {
+     "label": "15 días o menos",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.14"
+  },
+  {
+   "id": "km",
+   "kind": "choice",
+   "name": "Precio por kilómetro excedido",
+   "pts": 10,
+   "question": "¿Qué precio por kilómetro excedido (sin IVA) ofrecerías?",
+   "options": [
+    {
+     "label": "0,20 €/km (el máximo)",
+     "pts": 0
+    },
+    {
+     "label": "0,15 €/km",
+     "pts": 2.5
+    },
+    {
+     "label": "0,10 €/km",
+     "pts": 5
+    },
+    {
+     "label": "0,05 €/km",
+     "pts": 7.5
+    },
+    {
+     "label": "0,00 €/km",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.15"
+  },
+  {
+   "id": "memory",
+   "kind": "judgement",
+   "name": "Memoria técnica",
+   "pts": 35,
+   "how": "Hasta 30 páginas con 5 subcriterios (6+8+7+8+6 puntos). Hay que sacar al menos 17,5 puntos o quedas excluido",
+   "cite": "PCAP p.15–18"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.19",
+  "note": "El pliego remite al artículo 85 del RGLCAP sin dar cifras. Hemos supuesto los valores generales de esa norma (10 puntos bajo la media, 25 % con una sola oferta). Conviene confirmarlo con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 60,
+  "note": "Estimación nuestra: preparar la memoria de 30 páginas, la oferta económica y la documentación de los 3 archivos"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.7"
+ },
+ "risk_flags": [
+  {
+   "id": "price_closed",
+   "label": "Precio cerrado 36 meses sin revisión, con seguro a todo riesgo sin franquicia y mantenimiento incluidos",
+   "cite": "PCAP p.5 · PPT p.3",
+   "weight": 3
+  },
+  {
+   "id": "delivery_commit",
+   "label": "Plazo de entrega ofertado contractual, con penalidad de hasta el 5 % si no se cumple",
+   "cite": "PCAP p.14 · PCAP p.29",
+   "weight": 3
+  },
+  {
+   "id": "milestones",
+   "label": "Plataforma cobrada por hitos y soporte en mensualidades, tras una implantación de hasta 20 semanas",
+   "cite": "PCAP p.25–26",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 5 % del precio por incumplimientos y por demora diaria",
+   "cite": "PCAP p.29–30",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a medios de otras empresas con compromiso escrito durante toda la ejecución",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.23 · PCAP p.10 · PCAP p.30"
+ },
+ "specific_checks": [
+  {
+   "text": "No incluir en la memoria técnica datos de precio o plazo del archivo 3: es causa de exclusión",
+   "cite": "PCAP p.11 · PCAP p.16"
+  },
+  {
+   "text": "No superar 30 páginas en la memoria técnica; lo que sobre no se valora",
+   "cite": "PCAP p.15"
+  },
+  {
+   "text": "No ofrecer un precio por kilómetro por encima de 0,20 €/km ni un precio total por encima de 139.932 €",
+   "cite": "PCAP p.13 · PCAP p.15"
+  },
+  {
+   "text": "Los vehículos deben cumplir los mínimos del pliego técnico; si no, se excluye la oferta sin valorarla",
+   "cite": "PCAP p.18 · PPT p.2–3"
+  },
+  {
+   "text": "Presentar una sola proposición y no figurar a la vez en una UTE",
+   "cite": "PCAP p.9"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -8,
+   "task": "Prepara y firma el Anexo I o el DEUC (archivo 1) y, si vas en UTE, el compromiso",
+   "cite": "PCAP p.10",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Redacta la memoria técnica de hasta 30 páginas con los subcriterios A a E (archivo 2)",
+   "cite": "PCAP p.15–17",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el Anexo II con el precio total, el precio por km, el plazo de entrega y los 8 vehículos, con su documentación técnica (archivo 3)",
+   "cite": "PCAP p.11 · PCAP p.36–37",
+   "help": "Rebaja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La hora de cierre difiere: el anuncio dice 14:00 y el pliego dice hasta las 23:59 del día 15 natural",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "La cláusula 12 dice procedimiento abierto ordinario, pero los Anexos I y II dicen abierto simplificado",
+   "cite": "PCAP p.8 · PCAP p.33 · PCAP p.36"
+  },
+  {
+   "text": "La oferta económica va en el archivo 3, pero el Anexo II la titula archivo electrónico nº 2",
+   "cite": "PCAP p.9 · PCAP p.36"
+  },
+  {
+   "text": "La garantía definitiva se acredita en 7 días hábiles (cláusula 10) o en 10 días hábiles (cláusula 17)",
+   "cite": "PCAP p.7 · PCAP p.19"
+  },
+  {
+   "text": "El plazo de entrega de los vehículos es de 30 días en el PCAP, pero el cronograma del PPT los prevé en las semanas 1–2",
+   "cite": "PCAP p.14 · PPT p.7"
+  },
+  {
+   "text": "El PPT prevé demostración y mejoras de gobierno del dato si lo dice el PCAP, y el PCAP no las prevé",
+   "cite": "PPT p.5–6"
+  },
+  {
+   "text": "El pliego no da cifras de baja anormal y remite al artículo 85 del RGLCAP",
+   "cite": "PCAP p.19"
+  }
+ ]
+}

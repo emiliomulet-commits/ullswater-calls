@@ -1,0 +1,259 @@
+{
+ "schema": 1,
+ "id": "20967723",
+ "reviewed": "2026-11-29",
+ "title": "Cuatro cajeros ciudadanos de tramitación electrónica para el Ayuntamiento de Oviedo",
+ "buyer": "Ayuntamiento de Oviedo",
+ "buyer_key": "Junta de Gobierno del Ayuntamiento de Oviedo",
+ "province": "Asturias",
+ "cpv": "30123200",
+ "ref": "CS2026/149",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=LlAIWpHW9%2F1PpzdqOdhuWg%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "PCAP p.50–51 (el pliego no fija fecha)",
+ "opening_days": null,
+ "opening_cite": "PCAP p.36",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 49,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suministro de 4 cajeros, integraciones, formación, soporte y bolsa de 250 horas al año",
+   "budget": 131552.82,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.35–36",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único; el contrato no se divide.",
+ "lots_rule_cite": "PCAP p.35",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 71987.32,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor de los últimos 3 años de al menos 71.987,32 €",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año entre los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.41",
+   "proof": "Cuentas anuales o declaración del empresario"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 33594.08,
+   "label": "Solvencia técnica",
+   "rule": "Trabajos similares de los últimos 3 años: al menos 33.594,08 € acumulados en uno de esos años",
+   "question": "¿Cuánto has facturado en trabajos similares (suministro o servicios de equipos informáticos) en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.41–42",
+   "proof": "Relación de trabajos y certificados de buena ejecución"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificación ENS",
+   "rule": "Certificación de conformidad con el ENS en categoría media, con alcance acorde al objeto del contrato",
+   "question": "¿Tienes la certificación de conformidad con el Esquema Nacional de Seguridad en categoría media?",
+   "cite": "PCAP p.22 · ANX p.8",
+   "proof": "Certificado ENS vigente"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price_hw",
+   "kind": "price",
+   "name": "Precio por cajero (HW, SW, configuración, integraciones y formación)",
+   "pts": 33,
+   "formula": "linear_min",
+   "tmax": 24362.5,
+   "how": "Puntos proporcionales: (Tmax – tu oferta) / (Tmax – oferta más baja) × 33. Tmax 24.362,50 € sin IVA",
+   "cite": "PCAP p.43–44"
+  },
+  {
+   "id": "price_sup",
+   "kind": "price",
+   "name": "Soporte y mantenimiento anual por cajero",
+   "pts": 8,
+   "formula": "linear_min",
+   "tmax": 3500,
+   "how": "Misma fórmula. Tmax 3.500 € sin IVA al año",
+   "cite": "PCAP p.43–44"
+  },
+  {
+   "id": "price_hour",
+   "kind": "price",
+   "name": "Hora de desarrollo",
+   "pts": 4,
+   "formula": "linear_min",
+   "tmax": 26.21,
+   "floor": 24.63,
+   "how": "Misma fórmula. Entre 24,63 € (umbral de saciedad) y 26,21 € por hora, sin IVA",
+   "cite": "PCAP p.43–44"
+  },
+  {
+   "id": "integration",
+   "kind": "choice",
+   "name": "Integración con el registro electrónico ACCEDE RES",
+   "pts": 6,
+   "question": "¿Tu solución está integrada con el registro electrónico ACCEDE RES y puedes acreditarlo con documentación?",
+   "options": [
+    {
+     "label": "Integrada y acreditada con documentación",
+     "pts": 6
+    },
+    {
+     "label": "No integrada",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.44 · ANX p.10",
+   "note": "El PCAP da 6 puntos y la memoria 5. Usamos 6 (PCAP)."
+  },
+  {
+   "id": "judgement",
+   "kind": "judgement",
+   "name": "Criterios de juicio de valor (12 apartados)",
+   "pts": 49,
+   "how": "Categoría óptima = máximo; buena hasta 75 %; media hasta 50 %; baja hasta 25 %; nula = 0. Umbral mínimo del 50 % de los criterios cualitativos",
+   "cite": "PCAP p.44–46",
+   "note": "Los 12 apartados y sus puntos suman 49. Puntúa un comité de expertos o la mesa de contratación."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.46–47",
+  "note": "El pliego dice «más de un 10 %» de la media (relativo), no 10 puntos. Con dos licitadores el umbral es del 20 % frente a la otra oferta; con un único licitador, del 25 % frente al presupuesto máximo. Plazo de justificación: 3 días hábiles. Conviene confirmarlo con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 120,
+  "note": "Estimación nuestra, no sale del pliego: instalación de 4 equipos, integraciones con padrón y recaudación, formación de 2 horas y primer año de soporte. Ajustar con el partner técnico."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.42",
+  "note": "Sin garantía provisional ni complementaria"
+ },
+ "risk_flags": [
+  {
+   "id": "payments",
+   "label": "Pago en tres facturas tras cada instalación; soporte mensual; bolsa de horas solo si se usa",
+   "cite": "PCAP p.39–40 · PCAP p.55",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades: 50 € por día de retraso en la implantación; ANS con 50 € y 20 € por día",
+   "cite": "PCAP p.50 · PPT p.8",
+   "weight": 2
+  },
+  {
+   "id": "works_dependency",
+   "label": "Plazos del tercer y cuarto cajero dependen de obras municipales ajenas al contrato",
+   "cite": "PCAP p.41 · ANX p.4",
+   "weight": 2
+  },
+  {
+   "id": "data_gdpr",
+   "label": "Encargado del tratamiento de datos de padrón y tributos: aviso de brechas en 24 horas, ENS categoría media y datos dentro de la UE",
+   "cite": "PCAP p.73–76 · PCAP p.68–70",
+   "weight": 2
+  },
+  {
+   "id": "feder",
+   "label": "Obligaciones FEDER y de publicidad en la factura; gasto no subvencionable si se incumplen",
+   "cite": "PCAP p.80–81",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la solvencia de otras entidades con compromiso firmado y disponible durante todo el contrato",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.9–10 · PCAP p.15–16 · PCAP p.22 · PCAP p.48–49"
+ },
+ "specific_checks": [
+  {
+   "text": "Declaración de ausencia de conflicto de intereses de los intervinientes y de los subcontratistas (Anexo XVIII)",
+   "cite": "PCAP p.81–84"
+  },
+  {
+   "text": "Declaración responsable de la ubicación de sistemas y datos dentro de la Unión Europea antes de formalizar",
+   "cite": "PCAP p.68–70 · PPT p.9–10"
+  },
+  {
+   "text": "Certificado ENS en categoría media obligatorio como requisito previo",
+   "cite": "PCAP p.22 · ANX p.8"
+  },
+  {
+   "text": "Demostración telemática de la solución en 10 días hábiles desde el requerimiento",
+   "cite": "PCAP p.46–47 · ANX p.13"
+  },
+  {
+   "text": "Declaración del DNSH (Anexo XVII) firmada con la oferta",
+   "cite": "PCAP p.83"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Prepara el Sobre A: DEUC, declaración responsable, certificado ENS y datos de contacto",
+   "cite": "PCAP p.22 · PCAP p.15–17",
+   "help": "Lista de documentos (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo III con el precio por cajero, el soporte y la hora (Sobre B)",
+   "cite": "PCAP p.56–57",
+   "help": "Rebaja recomendada por partida (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Redacta la propuesta técnica de hasta 30 páginas con los 12 apartados (Sobre C)",
+   "cite": "PCAP p.48 · PCAP p.44–46",
+   "help": "Guía por apartado (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Documenta la integración con ACCEDE RES y prepara la demostración técnica",
+   "cite": "PCAP p.44 · PCAP p.46–47",
+   "help": "Checklist de evidencias (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Los puntos de los criterios aparecen como 52/48 en el índice del PCAP y como 51/49 en el cuerpo y en la memoria introductoria",
+   "cite": "PCAP p.3 · PCAP p.43–44 · ANX p.9"
+  },
+  {
+   "text": "La integración con ACCEDE RES vale 6 puntos en el PCAP y 5 en la memoria",
+   "cite": "PCAP p.44 · ANX p.10"
+  },
+  {
+   "text": "El plazo del cuarto cajero es el 30/12/2027 en el PCAP y el 15/12/2027 en la tabla de la memoria",
+   "cite": "PCAP p.41 · ANX p.4 · ANX p.16"
+  },
+  {
+   "text": "La solvencia técnica compara los tres primeros dígitos del CPV, pero hay dos códigos (30123200 y 72212000)",
+   "cite": "PCAP p.42 · PCAP p.35"
+  },
+  {
+   "text": "El pliego no fija la fecha límite de preguntas y el plazo de presentación (15 días naturales desde publicación) no coincide claramente con el 9 de diciembre del anuncio",
+   "cite": "PCAP p.50–51 · anuncio"
+  }
+ ]
+}

@@ -1,0 +1,302 @@
+{
+ "schema": 1,
+ "id": "20858487",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento CTC XC y Omnes del Metro de Barcelona",
+ "buyer": "Ferrocarril Metropolità de Barcelona, SA (FMB)",
+ "buyer_key": "Ferrocarril Metropolità de Barcelona, SA",
+ "province": "Barcelona",
+ "cpv": "72212140",
+ "ref": "16145844",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/c9378d9b-a98f-4b84-b16d-f93a55969e07/300929421",
+ "deadline": "2026-12-09",
+ "deadline_time": "09:00",
+ "questions_until": "2026-11-27",
+ "questions_cite": "PCAP p.6 · PCAP p.29",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.47",
+ "platform": "Plataforma de Contractació gencat.cat (contractaciopublica.cat)",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "criteria_by_lot": true,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Mantenimiento correctivo CTC XC (hardware y software, 24x7)",
+   "budget": 220000,
+   "months": 48
+  },
+  {
+   "n": 2,
+   "label": "Mantenimiento correctivo Omnes y bolsa de 450 horas anuales",
+   "budget": 200000,
+   "months": 48
+  }
+ ],
+ "lots_cite": "PCAP p.2–3",
+ "max_lots_award": 2,
+ "max_lots_per_team": null,
+ "lots_rule": "Sin límite de lotes por licitador ni de lotes a adjudicar. Puede ganar los dos.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "yesno",
+   "label": "Solvencia económica",
+   "rule": "El pliego no fija cifra; si no se concreta, se aplica el artículo 87.3 a) de la LCSP",
+   "question": "¿Tu volumen de negocios anual cubre un contrato de este tamaño (420.000 € sin IVA en 4 años)?",
+   "cite": "PCAP p.5 · PCAP p.32",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "lot1_contract",
+   "kind": "number_min",
+   "min": 1,
+   "label": "Experiencia CTC XC (lote 1)",
+   "rule": "Al menos 1 contrato de mantenimiento del software CTC XC en los últimos 3 años",
+   "question": "¿Cuántos contratos de mantenimiento del software CTC XC has ejecutado en los últimos 3 años?",
+   "unit": "",
+   "cite": "PCAP p.7",
+   "proof": "Certificados de buena ejecución"
+  },
+  {
+   "id": "lot2_install",
+   "kind": "number_min",
+   "min": 1,
+   "label": "Experiencia Omnes (lote 2)",
+   "rule": "Al menos 1 instalación de desarrollo del software Omnes en los últimos 3 años",
+   "question": "¿Cuántas instalaciones del software Omnes has desarrollado en los últimos 3 años?",
+   "unit": "",
+   "cite": "PCAP p.7–8",
+   "proof": "Certificados de buena ejecución"
+  },
+  {
+   "id": "security",
+   "kind": "yesno",
+   "label": "Certificado ENS o ISO 27001",
+   "rule": "Certificado ENS de nivel medio o ISO 27001 (u otro SGSI equivalente). Con ISO, compromiso de iniciar el ENS en 6 meses",
+   "question": "¿Tienes certificado ENS de nivel medio o ISO 27001 vigente?",
+   "cite": "PCAP p.7–8 · PCAP p.14",
+   "proof": "Certificado vigente o declaración responsable"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Lote 1: jefe de proyecto y técnicos especialistas en CTC XC con 24x7 y al menos 1 año de experiencia. Lote 2: jefe de proyecto y técnico especialista en Omnes con al menos 1 año",
+   "question": "¿Tu equipo incluye un jefe de proyecto y técnicos con al menos 1 año de experiencia en el sistema que ofrezcas?",
+   "cite": "PCAP p.8–9",
+   "proof": "CV (solo en sobre 3) y declaración de adscripción"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Póliza suficiente, con certificado original de la aseguradora. El pliego no fija importe mínimo",
+   "question": "¿Tienes una póliza de responsabilidad civil vigente y la aseguradora puede emitir el certificado que pide el pliego?",
+   "cite": "PCAP p.14",
+   "proof": "Certificado original de la aseguradora"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price1",
+   "kind": "price",
+   "lot": 1,
+   "name": "Oferta económica (lote 1)",
+   "pts": 98,
+   "formula": "proportional",
+   "how": "P = 98 × Pb/Pi. La oferta más baja recibe 98 puntos. Las demás, en proporción a su exceso de precio.",
+   "cite": "PCAP p.11"
+  },
+  {
+   "id": "exp1",
+   "kind": "choice",
+   "lot": 1,
+   "name": "Experiencia del técnico especialista en CTC XC",
+   "pts": 2,
+   "question": "¿Cuántos años de experiencia en mantenimiento del sistema CTC XC tiene tu técnico especialista?",
+   "options": [
+    {
+     "label": "Hasta 1 año (no suma)",
+     "pts": 0
+    },
+    {
+     "label": "Más de 1 año y hasta 3",
+     "pts": 1
+    },
+    {
+     "label": "Más de 3 y hasta 5 años",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.11"
+  }
+ ],
+ "criteria_lot2": [
+  {
+   "id": "price2",
+   "kind": "price",
+   "lot": 2,
+   "name": "Oferta económica (lote 2)",
+   "pts": 88,
+   "formula": "proportional",
+   "how": "P = 88 × Pb/Pi. La oferta más baja recibe 88 puntos. Las demás, en proporción a su exceso de precio.",
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "exp2",
+   "kind": "choice",
+   "lot": 2,
+   "name": "Experiencia del técnico especialista en Omnes",
+   "pts": 2,
+   "question": "¿Cuántos años de experiencia en desarrollo del sistema Omnes tiene tu técnico especialista?",
+   "options": [
+    {
+     "label": "Hasta 1 año (no suma)",
+     "pts": 0
+    },
+    {
+     "label": "Más de 1 año y hasta 3",
+     "pts": 1
+    },
+    {
+     "label": "Más de 3 y hasta 5 años",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "hours2",
+   "kind": "price",
+   "lot": 2,
+   "name": "Bolsa de horas (Anexo A)",
+   "pts": 10,
+   "formula": "proportional",
+   "how": "La bolsa de horas más barata del Anexo A recibe 10 puntos. Las demás, en proporción a su exceso. El Anexo A no está en los documentos.",
+   "cite": "PCAP p.12",
+   "note": "El Anexo A no se ha aportado; el cálculo requiere el importe de la bolsa de cada oferta."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.13 · PCAP p.48",
+  "note": "Con varios criterios, el apartado Z no fija los parámetros (campo en blanco). Para el precio remite al artículo 85 del Reglamento General de la LCAP. No se puede calcular el umbral con los documentos aportados."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours_year": 450,
+  "note": "Lote 2: bolsa estimada de 450 horas al año (PCAP p.3). Lote 1: guardia 24x7 sin horas estimadas en el pliego."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "provisional": false,
+  "cite": "PCAP p.13 · PCAP p.10",
+  "note": "El pliego no prevé garantía complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 10 % (muy grave), 8 % (grave) y 5 % (leve)",
+   "cite": "PCAP p.15 · PCAP p.75",
+   "weight": 3
+  },
+  {
+   "id": "team",
+   "label": "Compromiso de equipo: obligación esencial, cambio sin causa puede resolver el contrato",
+   "cite": "PCAP p.8 · PCAP p.14–16",
+   "weight": 2
+  },
+  {
+   "id": "security",
+   "label": "Ciberseguridad: ENS o ISO 27001, SLA de parches y auditorías, obligación esencial",
+   "cite": "PPT p.20–22",
+   "weight": 2
+  },
+  {
+   "id": "cae",
+   "label": "Pago bloqueado si la documentación CAE no está al día",
+   "cite": "PCAP p.64–65",
+   "weight": 1
+  },
+  {
+   "id": "co2",
+   "label": "Huella de carbono por lote, obligación esencial",
+   "cite": "PCAP p.66",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con responsabilidad solidaria. Para títulos y experiencia del equipo, solo si la entidad presta los servicios.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.5 · PCAP p.16 · PCAP p.31–33"
+ },
+ "specific_checks": [
+  {
+   "text": "El equipo que declaras es el que dedicarás. Cambiarlo sin causa puede resolver el contrato",
+   "cite": "PCAP p.8 · PCAP p.14"
+  },
+  {
+   "text": "No incluyas CV ni datos del equipo en el sobre 1. Hacerlo es motivo de exclusión sin posibilidad de subsanar",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "Guarda la contraseña de cada sobre digital. Sin ella no se puede valorar la oferta",
+   "cite": "PCAP p.34–35"
+  },
+  {
+   "text": "Solo una propuesta por empresa, y no puedes estar en solitario y en UTE a la vez",
+   "cite": "PCAP p.37"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Revisa las declaraciones del sobre 1: DEUC, anexos 3, 6, 7, 8 y 9 y compromiso de adscripción",
+   "cite": "PCAP p.9 · PCAP p.85–91",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Prepara el sobre 3: anexo 1, anexo A, CV del equipo y anexo 13 de subcontratación",
+   "cite": "PCAP p.9 · PCAP p.27",
+   "help": "Tabla de bolsa de horas (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Reúne los certificados de buena ejecución y el certificado ENS o ISO 27001",
+   "cite": "PCAP p.7–8",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -1,
+   "task": "Prueba la firma electrónica en la plataforma y guarda las contraseñas de cada sobre",
+   "cite": "PCAP p.17–19",
+   "help": ""
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Los pliegos mezclan FMB y TMB como entidad contratante",
+   "cite": "PCAP p.2 · PCAP p.21"
+  },
+  {
+   "text": "El cuadro fija 2 sobres y las cláusulas generales describen 3",
+   "cite": "PCAP p.9 · PCAP p.39"
+  },
+  {
+   "text": "Baja anormal con varios criterios: el apartado Z remite a parámetros que no aparecen escritos en el pliego",
+   "cite": "PCAP p.13 · PCAP p.48"
+  }
+ ]
+}

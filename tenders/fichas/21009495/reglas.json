@@ -1,0 +1,194 @@
+{
+ "schema": 1,
+ "id": "21009495",
+ "reviewed": "2026-11-29",
+ "title": "Licencias de MATLAB para la Universidad de Sevilla durante un año",
+ "buyer": "Universidad de Sevilla",
+ "buyer_key": "Rectorado de la Universidad de Sevilla",
+ "province": "Sevilla",
+ "cpv": "48000000",
+ "ref": "26/ANT/61612",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=AvKvqNZf4rbmnwcj%2BxbdTg%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "18:00",
+ "questions_until": null,
+ "questions_cite": "ANX2 p.2 (el pliego no indica fecha límite)",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.9",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Licencia campus MathWorks con mantenimiento y soporte, todos los centros",
+   "budget": 116582.0,
+   "months": 12
+  }
+ ],
+ "lots_cite": "ANX2 p.1",
+ "max_lots_award": 1,
+ "max_lots_per_team": null,
+ "lots_rule": "Un único lote: no hay límite por lotes.",
+ "lots_rule_cite": "ANX2 p.1",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos el valor estimado del contrato (116.582 €) en un año",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "ANX2 p.7",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.5,
+   "label": "Solvencia técnica",
+   "rule": "Servicios del mismo tipo (CPV 48) por al menos el 50 % del valor estimado (58.291 €) en el año de mayor ejecución de los tres últimos",
+   "question": "¿Cuánto facturaste en servicios de software o similares (CPV 48) en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "ANX2 p.8",
+   "proof": "Relación de servicios, importes, fechas y certificados de buena ejecución"
+  },
+  {
+   "id": "rolece",
+   "kind": "yesno",
+   "label": "Inscripción en ROLECE o en el Registro de Andalucía",
+   "rule": "Si estás inscrito, no tienes que acreditar la solvencia de nuevo",
+   "question": "¿Estás inscrito en ROLECE o en el Registro de Licitadores de Andalucía?",
+   "cite": "ANX2 p.7",
+   "proof": "Certificado del registro y declaración de que no ha cambiado"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "Puntos = 100 × oferta más baja ÷ tu oferta. La oferta más baja obtiene 100 puntos y las demás, proporcionalmente. El pliego no dice expresamente si se compara sin IVA.",
+   "cite": "ANX2 p.6"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "ANX2 p.6",
+  "note": "El pliego remite al artículo 85 del Reglamento General de la Ley de Contratos sin cifras. Las 10 unidades porcentuales son nuestra lectura de ese artículo: confirmar con la Universidad."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 6,
+  "note": "Estimación nuestra: Modelos A, B y C, documento de UTE si la hay, y revisión de la oferta"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "ANX2 p.1",
+  "note": "El pliego no menciona garantía provisional ni complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidad diaria por retraso (0,60 € por 1.000 €) y penalidad del 3 % si no presentas la documentación",
+   "cite": "PCAP p.19 · PCAP p.10–11",
+   "weight": 2
+  },
+  {
+   "id": "fiscal",
+   "label": "Transparencia fiscal: incumplirla es causa de resolución del contrato",
+   "cite": "ANX2 p.2",
+   "weight": 2
+  },
+  {
+   "id": "ens",
+   "label": "Obligaciones de seguridad (Esquema Nacional de Seguridad) y plan de contingencias",
+   "cite": "ANX2 p.2–3",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite basarse en los medios de otras entidades si demuestras que dispones de ellos para ejecutar el contrato",
+  "ute": true,
+  "subcontracting": true,
+  "subcontracting_note": "Penalidad de hasta el 50 % del importe del subcontrato si se incumplen las reglas",
+  "cite": "ANX2 p.8 · PCAP p.4 · PCAP p.18–19"
+ },
+ "specific_checks": [
+  {
+   "text": "El pliego nombra solo productos MathWorks y no aparece «o equivalente»: sin acceso al producto no hay oferta",
+   "cite": "PPT p.1 · ANX2 p.1"
+  },
+  {
+   "text": "Si quedas primero tienes 10 días hábiles para documentar; si no lo haces, pagas el 3 % del presupuesto sin IVA y se pasa al siguiente",
+   "cite": "PCAP p.10–11"
+  },
+  {
+   "text": "Las obligaciones de seguridad y la transparencia fiscal son condiciones de ejecución; su incumplimiento puede acabar en resolución",
+   "cite": "ANX2 p.2"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Reúne la relación de servicios de los últimos 3 años y los certificados de buena ejecución (solvencia técnica)",
+   "cite": "ANX2 p.8",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -8,
+   "task": "Firma las declaraciones responsables Modelo A y Modelo B (archivo 1)",
+   "cite": "ANX2 p.4",
+   "help": "Borrador del modelo (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Prepara la proposición económica (Modelo C) y la documentación técnica (archivo 3)",
+   "cite": "ANX2 p.5 · PCAP p.7",
+   "help": "Rebaja recomendada según tu coste"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El Anexo I dice «abierto simplificado» y el PCAP dice «procedimiento abierto»",
+   "cite": "ANX2 p.1 · PCAP p.2 · PCAP p.6"
+  },
+  {
+   "text": "El PCAP prevé tres sobres (dos si solo hay criterios automáticos); el Anexo II pide tres archivos, pero el archivo 2 «no procede»",
+   "cite": "PCAP p.6 · ANX2 p.4–5"
+  },
+  {
+   "text": "El IVA del presupuesto es del 21 % (24.482,22 €) y la anualidad 2027 suma un IVA no deducible del 9 % (22.278,82 €); la retención de crédito (138.861,00 €) no coincide con 138.860,82 €",
+   "cite": "ANX2 p.1"
+  },
+  {
+   "text": "La hora de cierre (18:00) solo aparece en el dato del anuncio; los pliegos no la indican",
+   "cite": "PPT p.1 · ANX2 p.4"
+  },
+  {
+   "text": "El pliego es de suministro, pero incluye mantenimiento y soporte; la solvencia técnica se exige por servicios y el Anexo I dice «contrato mixto: no»",
+   "cite": "PCAP p.2 · ANX2 p.8 · ANX2 p.2"
+  },
+  {
+   "text": "El PCAP fue informado en febrero de 2025 y los anexos son de 2026: confirmar que es la versión vigente",
+   "cite": "PCAP p.21 · PPT p.1"
+  },
+  {
+   "text": "La garantía de vicios no tiene plazo fijo («la vigencia de misma»), mientras el PCAP dice que lo fija el Anexo I",
+   "cite": "ANX2 p.1 · PCAP p.15"
+  }
+ ]
+}

@@ -1,0 +1,389 @@
+{
+ "schema": 1,
+ "id": "20963146",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento de cámaras de videovigilancia y control de accesos en Barcelona",
+ "buyer": "Institut Municipal Barcelona Innovació i Tecnologia (BIT)",
+ "buyer_key": "Institut Municipal Barcelona Innovació i Tecnologia",
+ "province": "Barcelona",
+ "cpv": "35120000",
+ "ref": "002_26000087",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/92242e8f-5115-485d-9928-00d5ababf2ec/300942897",
+ "deadline": "2026-12-21",
+ "deadline_time": "13:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.9",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.23",
+ "platform": "Portal de contratación electrónica del Ayuntamiento de Barcelona",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Todo el servicio (no dividido en lotes)",
+   "budget": 1903188.47,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.2–3",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: una sola adjudicación y una sola oferta por empresa.",
+ "lots_rule_cite": "PCAP p.3 · PCAP p.9",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 600000,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor de los 3 últimos ejercicios de al menos 600.000 €",
+   "question": "¿Cuál fue tu volumen anual de negocios en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.12",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil (PCAP p.24)"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 400000,
+   "label": "Solvencia técnica",
+   "rule": "Servicios de igual o similar naturaleza (mismos 3 primeros dígitos del CPV) por al menos 400.000 € en el año de mayor ejecución de los últimos 3",
+   "question": "¿Cuál fue tu mayor importe anual en servicios de videovigilancia o mantenimiento similares en los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.12",
+   "proof": "Relación de servicios con importe, fechas y destinatario, y certificados de buena ejecución (PCAP p.24)"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Responsable con 5 años en 10 (con ITIL Foundation), técnico CCTV con 3 años y técnico VMS y helpdesk con 3 años en las funciones indicadas",
+   "question": "¿Tienes un responsable de contrato, un técnico de campo CCTV y un técnico de VMS y helpdesk con la experiencia mínima que pide el pliego?",
+   "cite": "PPT p.47–48 · PCAP p.13",
+   "proof": "Currículos, certificados de obras o servicios y certificado ITIL"
+  },
+  {
+   "id": "telecom",
+   "kind": "yesno",
+   "label": "Habilitación de telecomunicaciones",
+   "rule": "Inscripción en el registro de telecomunicaciones (Orden ITC/1142/2010, tipo A, B o C) y en el registro de instaladores",
+   "question": "¿Tu empresa está inscrita en el registro de telecomunicaciones (tipo A, B o C) y en el registro de instaladores?",
+   "cite": "PCAP p.13–14",
+   "proof": "Copia de la inscripción en los registros"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Esquema Nacional de Seguridad (nivel medio)",
+   "rule": "Certificación de entidad acreditada o informe de cumplimiento del ENS nivel medio, también para subcontratistas",
+   "question": "¿Tienes certificación ENS de nivel medio o un informe de cumplimiento listo?",
+   "cite": "PCAP p.25 · PPT p.51–52",
+   "proof": "Certificado de entidad acreditada o informe de auditoría de cumplimiento"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "resp",
+   "label": "Responsable del contrato / coordinador del servicio",
+   "short": "responsable del contrato"
+  },
+  {
+   "id": "cctv",
+   "label": "Técnico CCTV de campo",
+   "short": "técnico CCTV de campo"
+  },
+  {
+   "id": "vms",
+   "label": "Técnico superior de VMS y helpdesk",
+   "short": "técnico VMS y helpdesk"
+  }
+ ],
+ "roles_question": "¿Cuántos años de experiencia adicional por encima del mínimo tiene cada técnico de tu equipo?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 70,
+   "formula": "linear_min",
+   "how": "70 puntos para la oferta más baja admisible (no anormal y no superior a 1.903.188,47 €); el resto, en proporción según la fórmula del pliego",
+   "cite": "PCAP p.19–21",
+   "note": "La fórmula del PDF aparece ilegible en parte; confirmar con el órgano"
+  },
+  {
+   "id": "exp_resp",
+   "kind": "choice",
+   "name": "Experiencia adicional: responsable del contrato",
+   "pts": 2,
+   "question": "¿Cuántos años de experiencia adicional por encima del mínimo tiene tu responsable del contrato?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "1 año adicional",
+     "pts": 1
+    },
+    {
+     "label": "2 años adicionales o más",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.20–21",
+   "note": "1 punto por año adicional, máximo 2 años"
+  },
+  {
+   "id": "exp_cctv",
+   "kind": "choice",
+   "name": "Experiencia adicional: técnico CCTV de campo",
+   "pts": 2,
+   "question": "¿Cuántos años de experiencia adicional por encima del mínimo tiene tu técnico CCTV de campo?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "1 año adicional",
+     "pts": 1
+    },
+    {
+     "label": "2 años adicionales o más",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.20–21",
+   "note": "1 punto por año adicional, máximo 2 años"
+  },
+  {
+   "id": "exp_vms",
+   "kind": "choice",
+   "name": "Experiencia adicional: técnico VMS y helpdesk",
+   "pts": 6,
+   "question": "¿Cuántos años de experiencia adicional por encima del mínimo tiene tu técnico de VMS y helpdesk?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "1 año adicional",
+     "pts": 3
+    },
+    {
+     "label": "2 años adicionales o más",
+     "pts": 6
+    }
+   ],
+   "cite": "PCAP p.20–21",
+   "note": "3 puntos por año adicional, máximo 2 años"
+  },
+  {
+   "id": "cert",
+   "kind": "choice",
+   "name": "Certificación técnica Milestone",
+   "pts": 5,
+   "question": "¿Qué certificaciones oficiales Milestone tiene tu técnico superior?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "MCIT y MCIE",
+     "pts": 2.5
+    },
+    {
+     "label": "MCIT, MCIE y MCDE",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.21",
+   "note": "2,5 puntos por las dos primeras; 2,5 adicionales por la tercera"
+  },
+  {
+   "id": "sla_crit",
+   "kind": "choice",
+   "name": "Mejora de ANS en averías críticas",
+   "pts": 5,
+   "question": "¿Qué mejoras ofreces en las averías críticas (respuesta base 4 h, resolución base 8 h)?",
+   "options": [
+    {
+     "label": "Sin mejora",
+     "pts": 0
+    },
+    {
+     "label": "Respuesta 2 h más rápida",
+     "pts": 2
+    },
+    {
+     "label": "Resolución 2 h más rápida",
+     "pts": 3
+    },
+    {
+     "label": "Ambas mejoras",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.21 · PPT p.42",
+   "note": "Opciones acumulativas: 2 puntos por respuesta y 3 por resolución"
+  },
+  {
+   "id": "sla_imp",
+   "kind": "choice",
+   "name": "Mejora de ANS en averías importantes",
+   "pts": 10,
+   "question": "¿Qué mejoras ofreces en las averías importantes (respuesta base 12 h, resolución base 48 h)?",
+   "options": [
+    {
+     "label": "Sin mejora",
+     "pts": 0
+    },
+    {
+     "label": "Respuesta 4 h más rápida",
+     "pts": 5
+    },
+    {
+     "label": "Resolución 8 h más rápida",
+     "pts": 5
+    },
+    {
+     "label": "Ambas mejoras",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.21 · PPT p.42",
+   "note": "5 puntos por respuesta y 5 por resolución"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.21–22",
+  "note": "Oferta anormal si su rebaja supera en más de 10 puntos porcentuales la media de las rebajas. Con una sola oferta, el límite es un 20 % por debajo del presupuesto neto. Con más de 10 licitadores se prescinde de la oferta más baja o más alta si el salto es mayor de 5 puntos."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 30194,
+  "cite": "PCAP p.7",
+  "note": "Horas de los perfiles de campo, VMS y helpdesk sumadas en 2027–2030 según el pliego (sin la coordinación, que es el 5 % del total)"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.25–26",
+  "note": "El pliego no exige garantía complementaria ni provisional"
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora (0,60 € por cada 1.000 € al día) y multas de hasta el 10 % por incumplimientos muy graves",
+   "cite": "PCAP p.25 · PCAP p.38",
+   "weight": 2
+  },
+  {
+   "id": "team",
+   "label": "Equipo adscrito obligatorio: cambiar técnicos sin consentimiento puede ser sancionado o causa de resolución",
+   "cite": "PCAP p.13 · PCAP p.33",
+   "weight": 2
+  },
+  {
+   "id": "replacement",
+   "label": "Sustitución temporal de equipos y nueva instalación a cargo del adjudicatario",
+   "cite": "PPT p.20",
+   "weight": 2
+  },
+  {
+   "id": "sla",
+   "label": "Mejoras de ANS ofrecidas se convierten en compromisos con penalización",
+   "cite": "PCAP p.21 · PPT p.42",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite; cada empresa cuya solvencia se use presenta su propio DEUC",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.12 · PCAP p.15 · PCAP p.23"
+ },
+ "specific_checks": [
+  {
+   "text": "Declarar y tener a disposición los medios materiales mínimos (vehículos, equipo de medida y cestas elevadoras propias o alquiladas) desde el inicio",
+   "cite": "PCAP p.13"
+  },
+  {
+   "text": "Estar inscrita en el registro de telecomunicaciones y en el de instaladores, y cumplir la Ley 5/2014 de seguridad privada, en la fecha de presentación y durante todo el contrato",
+   "cite": "PCAP p.13–14"
+  },
+  {
+   "text": "No haber participado en la elaboración de las especificaciones ni en la preparación del procedimiento",
+   "cite": "PCAP p.13"
+  },
+  {
+   "text": "Declarar sobre paraísos fiscales y el listado del Alto Comisionado de la ONU para los Derechos Humanos",
+   "cite": "PCAP p.12 · PCAP p.44–45"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Firma el DEUC (parte IV) y el Anexo 2 con las declaraciones responsables (sobre A)",
+   "cite": "PCAP p.15–16",
+   "help": "Checklist de declaraciones (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Rellena el Anexo 3A (precio y mejoras) y el Anexo 3B (desglose de costes) (sobre BC)",
+   "cite": "PCAP p.47–50",
+   "help": "Calculadora de precio (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Reúne certificados Milestone, experiencia de cada técnico y referencias de servicios (sobre BC)",
+   "cite": "PCAP p.20–21 · PCAP p.24",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -5,
+   "task": "Confirma la hora de cierre y la fórmula del precio con el órgano de contratación por la Plataforma",
+   "cite": "PCAP p.9 · PCAP p.21",
+   "help": "Preguntas tipo para enviar"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El anuncio indica cierre a las 13:00 h del 21/12/2026, pero el pliego dice las 23:59 h del último día",
+   "cite": "PCAP p.9 · PCAP p.6"
+  },
+  {
+   "text": "El pliego no fija fecha límite para preguntas; el PPT habla de consultas en los 3 días hábiles anteriores al cierre",
+   "cite": "PCAP p.9 · PPT p.70"
+  },
+  {
+   "text": "Otros gastos directos: 390.762,75 € en el desglose frente a 494.314,88 € en el detalle posterior",
+   "cite": "PCAP p.5 · PCAP p.10"
+  },
+  {
+   "text": "Coste de personal de 1.408.873,58 € frente a 1.113.734,06 € en el desglose salarial, Seguridad Social y formación",
+   "cite": "PCAP p.5 · PCAP p.8"
+  },
+  {
+   "text": "Número de cámaras a mantener distinto según el PCAP (309 en 2027, 420 en 2028) y el PPT (311 actuales y 730 previstas)",
+   "cite": "PCAP p.9 · PPT p.7"
+  },
+  {
+   "text": "Vehículos: el PCAP pide número suficiente y el PPT pide vehículo propio",
+   "cite": "PCAP p.13 · PPT p.9"
+  },
+  {
+   "text": "La fórmula del precio aparece ilegible en parte en el PDF del PCAP",
+   "cite": "PCAP p.21"
+  }
+ ]
+}

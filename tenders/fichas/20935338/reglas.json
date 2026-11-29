@@ -1,0 +1,317 @@
+{
+ "schema": 1,
+ "id": "20935338",
+ "reviewed": "2026-11-29",
+ "title": "Estudio de conectividad y movilidad sostenible del eje Alicante-Elche-Benidorm",
+ "buyer": "Diputación Provincial de Alicante",
+ "buyer_key": "Presidencia de la Diputación Provincial de Alicante",
+ "province": "Alicante",
+ "cpv": "71318000",
+ "ref": "A6S-188/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=6fTAVVY2UrpVYjgxA4nMUw%3D%3D",
+ "deadline": "2026-12-04",
+ "deadline_time": "23:59",
+ "questions_until": "2026-11-26",
+ "questions_cite": "PCAP p.18",
+ "opening_days": null,
+ "opening_cite": "PCAP p.19 (no fija plazo en días)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 25,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Estudio completo del eje Alicante-Elche-Benidorm (sin lotes)",
+   "budget": 31404.96,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.5 · PCAP p.6",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se adjudica un único contrato completo.",
+ "lots_rule_cite": "PCAP p.5",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor de los 3 últimos años de al menos 1,5 veces el valor estimado (contrato de 12 meses)",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.29 · PCAP p.35",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Servicios de igual o similar naturaleza (CPV 713) en 3 años, con importe anual en el año de mayor ejecución de al menos el 70 % del valor estimado",
+   "question": "¿Cuánto ejecutaste en servicios de ingeniería o consultoría similares (CPV 713) en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.29 · PCAP p.35",
+   "proof": "Relación de servicios y certificados de buena ejecución"
+  },
+  {
+   "id": "coord_exp",
+   "kind": "number_min",
+   "min": 36,
+   "label": "Experiencia del coordinador del proyecto",
+   "rule": "Al menos 36 meses de experiencia en estudios de movilidad o similares en los últimos 5 años",
+   "question": "¿Cuántos meses de experiencia en estudios de movilidad o similares tiene tu responsable técnico en los últimos 5 años?",
+   "unit": "meses",
+   "cite": "PCAP p.30 · PPT p.10",
+   "proof": "Relación de servicios con certificados o declaración con documentos"
+  },
+  {
+   "id": "degree",
+   "kind": "yesno",
+   "label": "Titulación del coordinador",
+   "rule": "Ingeniero de Caminos, Ingeniero Civil, Arquitecto urbanista, Geógrafo o titulación técnica adecuada",
+   "question": "¿Tu responsable técnico tiene una de estas titulaciones: Ingeniero de Caminos, Ingeniero Civil, Arquitecto urbanista, Geógrafo o una titulación técnica adecuada?",
+   "cite": "PCAP p.30 · PPT p.10",
+   "proof": "Título universitario y declaración responsable"
+  },
+  {
+   "id": "registry",
+   "kind": "yesno",
+   "label": "Inscripción en el Registro de licitadores",
+   "rule": "Inscrito en el Registro Oficial de Licitadores (o en el valenciano) a la fecha final de presentación, o solicitud de inscripción anterior a esa fecha",
+   "question": "¿Estás inscrito en el Registro Oficial de Licitadores o en el valenciano, o presentaste la solicitud antes del cierre?",
+   "cite": "PCAP p.31",
+   "proof": "Certificado de inscripción o acuse de recibo de la solicitud"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "coord",
+   "label": "Responsable técnico (coordinador del proyecto)",
+   "short": "coordinador del proyecto"
+  }
+ ],
+ "roles_question": "¿Cuántos meses de experiencia en estudios de movilidad o similares tiene el coordinador del proyecto en los últimos 5 años?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Menor precio",
+   "pts": 30,
+   "formula": "linear_min",
+   "k_pct": null,
+   "single_k_pct": null,
+   "how": "Escala por tramos de baja: 0,01–1,99 % = 25 % de los puntos; 2,00–3,99 % = 50 %; 4,00–5,99 % = 75 %; desde 6,00 % = 100 %. El resto, por interpolación lineal entre la mayor baja y cero. El pliego es ambiguo en esto: ver known_issues.",
+   "cite": "PCAP p.10–11"
+  },
+  {
+   "id": "exp_coord",
+   "kind": "choice",
+   "name": "Experiencia del coordinador del proyecto",
+   "pts": 35,
+   "question": "¿Cuántos meses de experiencia en estudios de movilidad o similares tiene tu coordinador en los últimos 5 años?",
+   "options": [
+    {
+     "label": "Hasta 36 meses (mínimo exigido)",
+     "pts": 0
+    },
+    {
+     "label": "Entre 37 y 48 meses",
+     "pts": 10
+    },
+    {
+     "label": "Entre 49 y 60 meses",
+     "pts": 20
+    },
+    {
+     "label": "Entre 61 y 72 meses",
+     "pts": 30
+    },
+    {
+     "label": "Más de 72 meses",
+     "pts": 35
+    }
+   ],
+   "cite": "PCAP p.10–12 · ANX p.1"
+  },
+  {
+   "id": "municipios",
+   "kind": "choice",
+   "name": "Municipios adicionales en el estudio",
+   "pts": 10,
+   "question": "¿Cuántos municipios adicionales (colindantes o de las comarcas del eje) incluirías en el estudio?",
+   "options": [
+    {
+     "label": "0 municipios adicionales",
+     "pts": 0
+    },
+    {
+     "label": "1 municipio adicional",
+     "pts": 1
+    },
+    {
+     "label": "2 municipios adicionales",
+     "pts": 2
+    },
+    {
+     "label": "3 municipios adicionales",
+     "pts": 3
+    },
+    {
+     "label": "4 municipios adicionales",
+     "pts": 4
+    },
+    {
+     "label": "5 municipios adicionales",
+     "pts": 5
+    },
+    {
+     "label": "6 municipios adicionales",
+     "pts": 6
+    },
+    {
+     "label": "7 municipios adicionales",
+     "pts": 7
+    },
+    {
+     "label": "8 municipios adicionales",
+     "pts": 8
+    },
+    {
+     "label": "9 municipios adicionales",
+     "pts": 9
+    },
+    {
+     "label": "10 municipios adicionales (máximo)",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "judgement",
+   "kind": "judgement",
+   "name": "Plan de trabajo (juicio de valor)",
+   "pts": 25,
+   "how": "Organización y estructura del plan: hasta 10. Claridad y coherencia con los objetivos: hasta 5. Grado de detalle y calidad técnica: hasta 10. Máximo 20 páginas, A4, Arial 11. Lo valoran los servicios técnicos de la Diputación.",
+   "cite": "PCAP p.12–13"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.15–16 · ANX p.2",
+  "note": "Con 1 oferta: más de 25 puntos bajo presupuesto. Con 2: más de 20 puntos bajo la otra oferta (no cubierto por el tipo below_mean_pp; confirmar). Con 3 o más: más de 10 puntos bajo la media; la oferta más cara se excluye del cálculo si supera la media en más de 10 puntos. Para el cálculo se resta 300 € por cada municipio adicional (máximo 3.000 €), según PCAP p.15: cómo se combina con una baja en % no está claro."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 1920,
+  "note": "Calculado como 160 h/mes × 12 meses para un técnico especializado, según la memoria del presupuesto (PCAP p.101). El número de técnicos no se indica."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.42 · PCAP p.43",
+  "note": "El pliego no fija el porcentaje: remite al artículo 107.1 de la ley (5 % del precio sin IVA en la norma general). Garantía complementaria: no se exige (PCAP p.42)."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades de 0,60 € por cada 1.000 € y día de retraso, y de 3 a 10 € por cada 1.000 € por otros incumplimientos",
+   "cite": "PCAP p.46–48",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Pago en dos facturas (17 % y resto) con pago a 30 días desde la conformidad técnica",
+   "cite": "PCAP p.60–62",
+   "weight": 2
+  },
+  {
+   "id": "critical_tasks",
+   "label": "Tareas críticas que no se pueden subcontratar: elaboración del estudio, análisis e informes finales",
+   "cite": "PCAP p.55",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite integrar solvencia con medios de otra entidad (art. 75 LCSP), con compromiso por escrito en el requerimiento.",
+  "ute": true,
+  "subcontracting": "Permitida salvo tareas críticas: elaboración del estudio, análisis de la información e informes finales (PCAP p.55)",
+  "cite": "PCAP p.27 · PCAP p.32 · PCAP p.36 · PCAP p.55"
+ },
+ "specific_checks": [
+  {
+   "text": "Las tareas críticas (elaboración del estudio, análisis de la información e informes finales) deben hacerlas tus técnicos, no un subcontratista",
+   "cite": "PCAP p.55"
+  },
+  {
+   "text": "El coordinador que ofertas es el que hará el trabajo. Cualquier sustitución debe ser autorizada y tener al menos la misma puntuación",
+   "cite": "PCAP p.12 · PCAP p.53–54"
+  },
+  {
+   "text": "La experiencia puntuada debe acreditarse con documentos válidos. Los servicios sin documento válido no se valoran",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "Hay que estar inscrito en el Registro de licitadores (o haber pedido la inscripción) a la fecha final de presentación",
+   "cite": "PCAP p.31"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -4,
+   "task": "Confirma tu inscripción en el Registro Oficial de Licitadores (o el acuse de la solicitud) y el correo para notificaciones",
+   "cite": "PCAP p.31 · PCAP p.38",
+   "help": "Checklist de documentos (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Prepara el sobre de criterios automáticos: proposición (Anexo III), oferta de precio con IVA, experiencia del coordinador con certificados y lista de municipios",
+   "cite": "PCAP p.38 · PCAP p.75–76 · PCAP p.98",
+   "help": "Simulador de puntos por precio y experiencia (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Escribe el plan de trabajo (máximo 20 páginas, Arial 11) para el sobre de juicio de valor, sin datos de precio ni de experiencia",
+   "cite": "PCAP p.12–14",
+   "help": "Índice orientativo del plan (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Número de expediente: A6S-188/2026 en el PCAP y 227/2026 en el PPT y el informe adicional",
+   "cite": "PCAP p.1 · PPT p.1 · ANX p.1"
+  },
+  {
+   "text": "La escala de experiencia dice «más de 72 meses = 35 puntos», pero el máximo puntuable es 72 meses",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "Escala de precio: tramos fijos (25/50/75/100 %) e interpolación lineal a la vez; confirmar cómo se puntúa cada oferta",
+   "cite": "PCAP p.10–11"
+  },
+  {
+   "text": "La minoración de 300 € por municipio se aplica a una baja expresada en porcentaje: confirmar cómo se combina",
+   "cite": "PCAP p.15 · ANX p.2"
+  },
+  {
+   "text": "El informe adicional de 27/10/2026 modifica experiencia y baja anormal, pero esos textos ya aparecen en el PCAP: confirmar la versión vigente",
+   "cite": "ANX p.1–2 · PCAP p.10–11 · PCAP p.15"
+  },
+  {
+   "text": "Fecha de cierre y de presentación: no aparecen en los pliegos; el plazo 4-12-2026 23:59 viene de los datos del anuncio",
+   "cite": "Datos del anuncio · PCAP p.40"
+  },
+  {
+   "text": "Garantía definitiva: el pliego no fija porcentaje; remite a la ley",
+   "cite": "PCAP p.42"
+  }
+ ]
+}

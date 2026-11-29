@@ -1,0 +1,270 @@
+{
+ "schema": 1,
+ "id": "20866642",
+ "reviewed": "2026-11-29",
+ "title": "Renovación de licencias Red Hat, SUSE y Nutanix de TMB para 2027-2030",
+ "buyer": "TMB (Transports de Barcelona y Ferrocarril Metropolità de Barcelona)",
+ "buyer_key": "Transports de Barcelona, SA",
+ "province": "Barcelona",
+ "cpv": "48781000",
+ "ref": "15013934",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/f772991d-5386-4b1d-a6ab-b791b09d2699/300933250",
+ "deadline": "2026-12-09",
+ "deadline_time": "09:00",
+ "questions_until": "2026-12-06",
+ "questions_cite": "PCAP p.7",
+ "opening_days": null,
+ "opening_cite": "PCAP p.45",
+ "platform": "Plataforma de Contratación de la Generalitat de Catalunya (gencat.cat)",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Red Hat: Enterprise Linux, Satellite, JBoss y almacenamiento",
+   "budget": 850000,
+   "months": 36
+  },
+  {
+   "n": 2,
+   "label": "SUSE: Linux Enterprise Server para SAP, Multi-Linux Manager y LTSS",
+   "budget": 900000,
+   "months": 36
+  },
+  {
+   "n": 3,
+   "label": "Nutanix: licencia NCI Pro y complemento de seguridad",
+   "budget": 150000,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.4–5",
+ "max_lots_award": 3,
+ "max_lots_per_team": 3,
+ "lots_rule": "No hay límite de lotes por licitador ni por adjudicatario. Cada lote se adjudica por separado.",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "yesno",
+   "label": "Solvencia económica",
+   "rule": "El pliego no fija cifra; remite al artículo 87.3 a) o b) de la LCSP",
+   "question": "¿Tu empresa cumple la solvencia económica que exige la ley para suministros de este tamaño?",
+   "cite": "PCAP p.7–8",
+   "proof": "DEUC (declaración responsable)"
+  },
+  {
+   "id": "similar_lot",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.33333,
+   "label": "Solvencia técnica",
+   "rule": "Suministros similares en los últimos 3 años por al menos 283.333 € (lote 1), 300.000 € (lote 2) y 50.000 € (lote 3), sin IVA, en el año de mayor ejecución. Equivale a un tercio del importe del lote",
+   "question": "¿Cuánto has suministrado en licencias similares en el año en que más facturaste (sin IVA)?",
+   "unit": "€",
+   "cite": "PCAP p.8",
+   "proof": "Certificados de buena ejecución con importe, fecha y destinatario"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificado ENS",
+   "rule": "Esquema Nacional de Seguridad en categoría Media como mínimo",
+   "question": "¿Tienes certificado ENS en categoría Media o superior?",
+   "cite": "PCAP p.8 · PCAP p.13",
+   "proof": "Certificado emitido por entidad acreditada"
+  },
+  {
+   "id": "partner",
+   "kind": "yesno",
+   "label": "Fabricante o partner autorizado",
+   "rule": "Ser el fabricante o un partner autorizado para suministrar la licencia del lote, sin OEM",
+   "question": "¿Eres fabricante o partner autorizado y suministras la licencia directamente del fabricante para el lote al que te presentas?",
+   "cite": "PCAP p.13 · PPT p.6",
+   "proof": "Documento de autorización del fabricante"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 95,
+   "formula": "proportional",
+   "how": "La oferta más baja obtiene 95 puntos; el resto, 95 × (oferta más baja ÷ tu oferta). Se calcula por lote",
+   "cite": "PCAP p.10–12"
+  },
+  {
+   "id": "activation",
+   "kind": "choice",
+   "name": "Plazo de activación de las suscripciones",
+   "pts": 5,
+   "question": "¿En cuántos días naturales activas las suscripciones desde el pedido?",
+   "options": [
+    {
+     "label": "Hasta 15 días",
+     "pts": 5
+    },
+    {
+     "label": "De 16 a 21 días",
+     "pts": 3
+    },
+    {
+     "label": "Más de 22 días",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.10–12",
+   "note": "El pliego no asigna el día 22"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.12",
+  "note": "El pliego remite al artículo 85 del RGLCAP y no fija el umbral. Usamos 10 unidades porcentuales sobre la media, a confirmar con el órgano. El pliego no fija porcentaje para oferta única."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 10,
+  "note": "Estimación nuestra: DEUC, certificados de buena ejecución y oferta por lote. El pliego no lo indica."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.13",
+  "note": "No se exige si el adjudicado suma menos de 60.000 € en lotes. Sin garantía provisional. El pliego no menciona garantía complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 10 %, 5 % o 3 % del importe adjudicado, según la gravedad",
+   "cite": "PCAP p.15",
+   "weight": 3
+  },
+  {
+   "id": "delay",
+   "label": "Retrasos de 2, 3 o 4 meses se castigan como faltas leves, graves o muy graves; también pueden causar la resolución",
+   "cite": "PCAP p.15 · PCAP p.80",
+   "weight": 2
+  },
+  {
+   "id": "partner_cert",
+   "label": "Dejar de ser fabricante o partner autorizado es falta muy grave",
+   "cite": "PCAP p.13 · PCAP p.15",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Cobro solo tras activar las suscripciones y dar conformidad; facturas devueltas si faltan datos",
+   "cite": "PCAP p.5 · PCAP p.60",
+   "weight": 2
+  },
+  {
+   "id": "social",
+   "label": "Mantener las condiciones laborales del convenio durante todo el contrato",
+   "cite": "PCAP p.13 · PCAP p.80",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite apoyarse en la solvencia de otra empresa sin responsabilidad solidaria exigida; esa empresa no puede estar incursa en prohibición de contratar",
+  "ute": true,
+  "subcontracting": "Solo tareas auxiliares o complementarias; incumplir las condiciones puede causar la resolución",
+  "cite": "PCAP p.8 · PCAP p.16 · PCAP p.30 · PCAP p.32"
+ },
+ "specific_checks": [
+  {
+   "text": "Las licencias deben venir directamente del fabricante o de un partner autorizado; no se aceptan OEM",
+   "cite": "PPT p.6 · PCAP p.13"
+  },
+  {
+   "text": "Certificado ENS en categoría Media que aportará el adjudicatario por entidad acreditada",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "Entrega en 1 mes desde la formalización del contrato",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "La oferta debe mantenerse 6 meses desde la apertura",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "Cada lote necesita sobre 3 propio, separado y bien identificado",
+   "cite": "PCAP p.9 · PCAP p.65"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -8,
+   "task": "Confirma por escrito tu condición de fabricante o partner autorizado para cada lote",
+   "cite": "PCAP p.13 · PPT p.6",
+   "help": "Lo que pide el pliego"
+  },
+  {
+   "when": -7,
+   "task": "Reúne certificados de buena ejecución con importe, fecha y destinatario, y el certificado ENS",
+   "cite": "PCAP p.8",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -5,
+   "task": "Prepara el DEUC y las declaraciones por lote, firmadas con certificado electrónico (sobre 1)",
+   "cite": "PCAP p.41–42",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Envía tus preguntas por la plataforma antes del 6 de diciembre",
+   "cite": "PCAP p.7",
+   "help": "Preguntas tipo para esta licitación"
+  },
+  {
+   "when": -1,
+   "task": "Presenta el sobre 3 por lote con el precio y el plazo de activación, con el sobre digital",
+   "cite": "PCAP p.10 · PCAP p.34",
+   "help": "Rebaja recomendada por lote"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Solo hay pliego técnico (PPT) del lote 1 Red Hat. No hay especificación técnica de SUSE ni de Nutanix en los documentos",
+   "cite": "PPT p.1 · PCAP p.3"
+  },
+  {
+   "text": "El PCAP admite un partner autorizado, pero el PPT exige suministro directo del fabricante, sin OEM",
+   "cite": "PCAP p.13 · PPT p.6"
+  },
+  {
+   "text": "Plazo de preguntas: el Apartado L dice que la respuesta llega 2 días antes del cierre; la cláusula 12.4 habla de 12 días para preguntar y 6 para la respuesta",
+   "cite": "PCAP p.7 · PCAP p.27"
+  },
+  {
+   "text": "La hora de cierre (09:00) procede del anuncio de la plataforma, no del pliego, que remite al anuncio",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "El contrato dura 3 años desde la formalización, pero las licencias van del 1/4/2027 al 31/3/2030 (5/8/2027 para JBoss) y la entrega es a 1 mes de la formalización",
+   "cite": "PCAP p.6 · PCAP p.14 · PPT p.5"
+  },
+  {
+   "text": "El pliego no fija umbral de baja anormal: remite al artículo 85 del RGLCAP. Confirmar con el órgano",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "El plazo de activación deja sin puntuación el día 22",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "Los pies de página del PCAP dicen aprobado el 19/01/2021; el PPT es de marzo de 2024. Confirmar la versión vigente",
+   "cite": "PCAP p.2 · PPT p.2"
+  }
+ ]
+}

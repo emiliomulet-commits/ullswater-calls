@@ -1,0 +1,298 @@
+{
+ "schema": 1,
+ "id": "21017939",
+ "reviewed": "2026-11-28",
+ "title": "Telefonía, internet, centralita y cortafuegos del Ayuntamiento de Huesca (4 años)",
+ "buyer": "Ayuntamiento de Huesca",
+ "buyer_key": "Alcaldía del Ayuntamiento de Huesca",
+ "province": "Huesca",
+ "cpv": "64210000",
+ "ref": "13383/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=RMYIBKi1iUoXhk1FZxEyvw%3D%3D",
+ "deadline": "2026-12-28",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-16",
+ "questions_cite": "PCAP p.25",
+ "opening_days": 7,
+ "opening_cite": "PCAP p.12",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 48,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Contrato único: telecomunicaciones, centralita, cortafuegos y terminales (4 años)",
+   "budget": 560000,
+   "months": 48
+  }
+ ],
+ "lots_cite": "PCAP p.1",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta el contrato completo.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "cnmc",
+   "kind": "yesno",
+   "label": "Habilitación de operador (CNMC)",
+   "rule": "Estar inscrito como operador en el registro de la CNMC para los servicios del contrato (en UTE basta con el miembro que preste las comunicaciones)",
+   "question": "¿Tu empresa, o el socio de la UTE que prestará las comunicaciones, está inscrita como operador en el registro de la CNMC para internet, datos, telefonía fija y móvil?",
+   "cite": "PCAP p.32",
+   "proof": "DEUC al presentar y certificado registral actualizado de la CNMC antes de adjudicar"
+  },
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 140000,
+   "label": "Solvencia económica",
+   "rule": "Facturación en el mejor de los 3 últimos años de al menos 140.000 €",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.31",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "contracts",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Solvencia técnica",
+   "rule": "Al menos 3 contratos de objeto igual o similar y cuantía igual o superior en los 3 últimos años, con certificados de buena ejecución",
+   "question": "¿Cuántos contratos similares (telecomunicaciones o servicios TIC de importe parecido) has ejecutado en los 3 últimos años con certificado de buena ejecución?",
+   "unit": "",
+   "cite": "PCAP p.31",
+   "proof": "Certificados de buena ejecución de los clientes"
+  },
+  {
+   "id": "visit",
+   "kind": "yesno",
+   "label": "Visita obligatoria",
+   "rule": "Visitar Casa Consistorial, Policía Local y Parque de Bomberos y presentar el certificado en el sobre 1; sin él, exclusión",
+   "question": "¿Puedes solicitar y hacer la visita a las tres sedes en los primeros 10 días naturales del plazo y adjuntar el certificado firmado?",
+   "cite": "PCAP p.44 · PCAP p.54",
+   "proof": "Anexo XXI firmado por la empresa y el técnico municipal"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Compromiso de suscribir una póliza de al menos 300.000 € (el PDF no deja ver si la casilla está marcada)",
+   "question": "¿Puedes contratar o tienes un seguro de responsabilidad civil de al menos 300.000 €?",
+   "cite": "PCAP p.32",
+   "proof": "Certificado de la aseguradora, si resultas propuesto"
+  }
+ ],
+ "classification": {
+  "group": "V",
+  "subgroup": "4",
+  "category": "1",
+  "required": false,
+  "note": "Servicios de telecomunicaciones, categoría inferior a 150.000 €. Sirve como alternativa a la solvencia técnica.",
+  "cite": "PCAP p.31"
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 44,
+   "formula": "proportional",
+   "how": "Puntos = oferta más baja ÷ tu oferta × 44. El precio máximo es de 560.000 € sin IVA, y el pliego añade que una oferta igual al presupuesto recibe 0 puntos.",
+   "cite": "PCAP p.43",
+   "note": "El pliego es contradictorio: la fórmula proporcional da puntos a una oferta igual al presupuesto, pero se dice que recibe 0."
+  },
+  {
+   "id": "deadline_cut",
+   "kind": "choice",
+   "name": "Reducción del plazo de puesta en marcha",
+   "pts": 8,
+   "question": "¿En cuánto tiempo puedes poner en marcha todo el servicio?",
+   "options": [
+    {
+     "label": "2 meses o menos",
+     "pts": 8
+    },
+    {
+     "label": "Más de 2 y hasta 3 meses",
+     "pts": 4
+    },
+    {
+     "label": "Más de 3 meses",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.43 · PCAP p.36"
+  },
+  {
+   "id": "j_solution",
+   "kind": "judgement",
+   "name": "Solución técnica",
+   "pts": 38,
+   "how": "Centralita y telefonía 12; internet, fibra y cortafuegos 10; móvil, M2M/IoT, SMS y cobertura 8; terminales 6; seguridad en red móvil 2.",
+   "cite": "PCAP p.41"
+  },
+  {
+   "id": "j_impl",
+   "kind": "judgement",
+   "name": "Implantación y puesta en servicio",
+   "pts": 4,
+   "how": "Equipo, plan de migración con funcionamiento en paralelo y vuelta atrás, pruebas y formación.",
+   "cite": "PCAP p.41"
+  },
+  {
+   "id": "j_ops",
+   "kind": "judgement",
+   "name": "Gestión, operación y mantenimiento",
+   "pts": 4,
+   "how": "Centro de gestión 24x7, SLAs mejores que los mínimos, postventa y reposición de terminales.",
+   "cite": "PCAP p.41"
+  },
+  {
+   "id": "j_control",
+   "kind": "judgement",
+   "name": "Control de inventario, facturación y gasto",
+   "pts": 2,
+   "how": "Herramienta web de inventario, informes por unidad orgánica y alertas de consumo.",
+   "cite": "PCAP p.41"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.13–14",
+  "note": "Se aplica el art. 85 del Reglamento. Con una oferta: baja superior a 25 puntos; con dos: más de 20 puntos sobre la otra; con tres o más: más de 10 puntos sobre la media. Con tres ofertas, es temeraria la baja superior a 25 puntos."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 300,
+  "note": "Estimación nuestra: memoria técnica de hasta 12.000 palabras, visita a 3 sedes, plan de migración, oferta económica y documentación."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.4"
+ },
+ "risk_flags": [
+  {
+   "id": "cnmc",
+   "label": "Sin habilitación de operador en la CNMC (propia o del socio de UTE) no se puede ofertar",
+   "cite": "PCAP p.32",
+   "weight": 3
+  },
+  {
+   "id": "visit",
+   "label": "Visita obligatoria a 3 sedes con certificado; sin él, exclusión",
+   "cite": "PCAP p.44",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 10 % del precio, con tope del 50 %, y oferta vinculante como obligación esencial",
+   "cite": "PCAP p.45",
+   "weight": 2
+  },
+  {
+   "id": "swap",
+   "label": "Sustitución de hasta 257 teléfonos Mitel y obra civil a cargo del adjudicatario, sin coste extra",
+   "cite": "PPT p.3 · PPT p.14",
+   "weight": 2
+  },
+  {
+   "id": "sla",
+   "label": "Servicio 24x7 con disponibilidad del 99,2 % mensual y resolución crítica en menos de 4 h",
+   "cite": "PPT p.15",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admiten medios externos con compromiso de disposición; el PDF no permite ver si un mismo empresario puede completar la solvencia de varios licitadores",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.15 · PCAP p.32"
+ },
+ "specific_checks": [
+  {
+   "text": "El certificado de visita (Anexo XXI) firmado va en el sobre 1; sin él, la oferta se excluye",
+   "cite": "PCAP p.44 · PCAP p.54"
+  },
+  {
+   "text": "La memoria técnica no puede superar 12.000 palabras ni incluir precio o plazo de puesta en marcha, o la oferta se anula o se excluye",
+   "cite": "PCAP p.41 · PCAP p.55"
+  },
+  {
+   "text": "Hace falta un mínimo de 24 puntos de 48 en juicio de valor para seguir en el proceso",
+   "cite": "PCAP p.42"
+  },
+  {
+   "text": "El precio no puede superar 430.124 € en gastos corrientes, 85.876 € en centralita, 280 € por unidad de Gama A ni 160 € por unidad de Gama B",
+   "cite": "ANX3 p.1–2"
+  },
+  {
+   "text": "Los smartphones deben figurar en el catálogo CPSTIC del CCN y ser compatibles con Knox",
+   "cite": "PPT p.12"
+  },
+  {
+   "text": "En UTE, cada miembro presenta su DRU y el modelo de oferta de UTE",
+   "cite": "PCAP p.28 · ANX p.1"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -25,
+   "task": "Solicita la visita obligatoria a las 3 sedes (primeros 10 días naturales del plazo) y consigue el certificado firmado",
+   "cite": "PCAP p.44",
+   "help": "Calendario de visitas"
+  },
+  {
+   "when": -16,
+   "task": "Envía tus preguntas sobre la fórmula del precio, el plazo de puesta en marcha y la memoria de condiciones",
+   "cite": "PCAP p.25",
+   "help": "Lista de dudas sugeridas"
+  },
+  {
+   "when": -14,
+   "task": "Redacta la memoria técnica (máximo 12.000 palabras, sin precio ni plazo) para el sobre 2",
+   "cite": "PCAP p.41",
+   "help": "Guion de la memoria"
+  },
+  {
+   "when": -7,
+   "task": "Prepara el sobre 1: DRU/DEUC firmados, declaraciones y certificado de visita",
+   "cite": "PCAP p.10–11",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el Anexo VII con el desglose por bloques y el plazo de puesta en marcha (sobre 3)",
+   "cite": "ANX3 p.1–3",
+   "help": "Rebaja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La fórmula del precio da puntos a una oferta igual al presupuesto, pero el pliego dice que recibe 0 puntos",
+   "cite": "PCAP p.43"
+  },
+  {
+   "text": "El criterio habla de «reducción del plazo» pero puntúa plazos absolutos; el PPT fija un máximo de 4 meses",
+   "cite": "PCAP p.36 · PCAP p.43 · PPT p.14"
+  },
+  {
+   "text": "El desempate cita normas distintas en la cláusula 2.3.1 y en el Anexo XI",
+   "cite": "PCAP p.14 · PCAP p.43"
+  },
+  {
+   "text": "Las casillas del cuadro resumen no se leen (prórroga, revisión de precios, garantía provisional, subrogación, póliza); conviene confirmarlo con el órgano",
+   "cite": "PCAP p.3–5 · PCAP p.32"
+  },
+  {
+   "text": "El pliego remite a una «Memoria de Condiciones» que no está entre los documentos",
+   "cite": "PPT p.12 · PPT p.15"
+  }
+ ]
+}

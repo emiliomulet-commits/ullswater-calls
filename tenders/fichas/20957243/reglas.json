@@ -1,0 +1,287 @@
+{
+ "schema": 1,
+ "id": "20957243",
+ "reviewed": "2026-11-29",
+ "title": "Dirección de obra de telecomunicaciones (ICT) de 107 viviendas en Alcalá de Guadaíra",
+ "buyer": "VIVE Empresa Pública de la Vivienda de Alcalá de Guadaíra",
+ "buyer_key": "Gerencia de VIVE Empresa Pública de la Vivienda de Alcalá de Guadaíra, S.L.",
+ "province": "Sevilla",
+ "cpv": "71356200",
+ "ref": "PA016SER2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=jxiLrAUjxdKopEMYCmrbmw%3D%3D",
+ "deadline": "2026-12-04",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "",
+ "opening_days": null,
+ "opening_cite": "",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Dirección de obra de ICT de las 107 viviendas (lote único)",
+   "budget": 14000,
+   "works": 13297656,
+   "buildings": null,
+   "months": null
+  }
+ ],
+ "lots_cite": "ANX p.3–4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: el contrato no se divide en lotes.",
+ "lots_rule_cite": "ANX p.3–4",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor de los tres últimos ejercicios de al menos 14.000 € (valor estimado del contrato)",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los tres últimos ejercicios disponibles?",
+   "unit": "€",
+   "cite": "ANX p.7 · PCAP p.15",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil o resumen del IVA (modelo 390)"
+  },
+  {
+   "id": "projects",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Actuaciones de director de obra de ICT",
+   "rule": "Tres actuaciones finalizadas en 10 años como director de obra de ICT en edificios plurifamiliares de más de 20 viviendas",
+   "question": "¿Cuántas actuaciones finalizadas en los últimos 10 años has dirigido como director de obra de ICT en edificios de más de 20 viviendas?",
+   "unit": "",
+   "cite": "ANX p.7–8",
+   "proof": "Certificados de buena ejecución, certificado final de ICT, visados o contratos"
+  },
+  {
+   "id": "director",
+   "kind": "yesno",
+   "label": "Titulación y experiencia del director de obra de ICT",
+   "rule": "Ingeniero o ingeniero técnico de telecomunicación (o grado habilitante), colegiado, con al menos 3 años como director de obra de ICT",
+   "question": "¿Tu director de obra de ICT es ingeniero o ingeniero técnico de telecomunicación, colegiado, y tiene al menos 3 años como director de obra de ICT?",
+   "cite": "ANX p.6–8",
+   "proof": "Título, certificado de colegiación y certificados de obra"
+  },
+  {
+   "id": "rolece",
+   "kind": "yesno",
+   "label": "Inscripción en el ROLECE",
+   "rule": "Inscripción en el Registro Oficial de Licitadores y Empresas Clasificadas (obligatoria según el CCP)",
+   "question": "¿Estás inscrito en el ROLECE?",
+   "cite": "ANX p.7 · PCAP p.16",
+   "proof": "Certificado del ROLECE"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil profesional",
+   "rule": "Responsabilidad civil profesional de 250.000 € por indemnización (según el CCP)",
+   "question": "¿Tienes un seguro de responsabilidad civil profesional de al menos 250.000 € por indemnización?",
+   "cite": "ANX p.6 · PCAP p.16",
+   "proof": "Póliza y recibo en vigor"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 60,
+   "formula": "linear_min",
+   "k_pct": 10,
+   "how": "Fórmula P = 60 × [(A − B) / (A − C)]^(1/6), con A presupuesto base, B tu oferta y C la oferta más baja. Igualar el presupuesto da 0 puntos. Desde un 10 % de baja no se gana más.",
+   "cite": "ANX p.8–9",
+   "note": "El motor usa una aproximación lineal con tope al 10 % de baja. La fórmula exacta del pliego es la raíz sexta indicada; conviene confirmarlo con VIVE."
+  },
+  {
+   "id": "exp_projects",
+   "kind": "choice",
+   "name": "Experiencia de director de obra de ICT en edificios de más de 50 viviendas (15 años)",
+   "pts": 20,
+   "question": "¿Cuántas actuaciones de este tipo puedes acreditar correctamente?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "1 actuación",
+     "pts": 5
+    },
+    {
+     "label": "2 actuaciones",
+     "pts": 10
+    },
+    {
+     "label": "3 actuaciones",
+     "pts": 15
+    },
+    {
+     "label": "4 actuaciones",
+     "pts": 20
+    }
+   ],
+   "cite": "ANX p.9 · ANX p.13",
+   "note": "Cada actuación debe ser distinta de las usadas para la solvencia y para el otro criterio."
+  },
+  {
+   "id": "exp_ind",
+   "kind": "choice",
+   "name": "Experiencia con sistemas constructivos industrializados (15 años)",
+   "pts": 20,
+   "question": "¿Cuántas actuaciones con sistemas industrializados y coordinación previa de la ICT puedes acreditar?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "1 actuación",
+     "pts": 5
+    },
+    {
+     "label": "2 actuaciones",
+     "pts": 10
+    },
+    {
+     "label": "3 actuaciones",
+     "pts": 15
+    },
+    {
+     "label": "4 actuaciones",
+     "pts": 20
+    }
+   ],
+   "cite": "ANX p.9–10 · ANX p.13–14",
+   "note": "Hay que aportar declaración responsable del sistema industrializado y certificados."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 75,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.34",
+  "note": "Con dos ofertas, la baja debe superar en 20 puntos a la otra. Con una sola, la oferta debe ser inferior al 25 % del presupuesto (baja mayor del 75 %). Si se adjudica a una oferta desproporcionada, garantía complementaria del 5 % del presupuesto base (700 €)."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de dedicación ni número de visitas. El diagnóstico no calcula la rentabilidad."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "ANX p.8",
+  "note": "La complementaria se calcula sobre el presupuesto base sin IVA (700 €), no sobre el precio de adjudicación."
+ },
+ "risk_flags": [
+  {
+   "id": "payments",
+   "label": "Cobro en hitos: el 70 % depende de las certificaciones de obra y el 10 % final llega un año después del certificado final",
+   "cite": "ANX p.5–6",
+   "weight": 3
+  },
+  {
+   "id": "licence",
+   "label": "Proyecto de ICT y licencia de obras aún sin aprobar (licencia solicitada)",
+   "cite": "PPT p.8–9",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora (0,60 € por cada 1.000 € y día) e incumplimiento de compromisos ofertados",
+   "cite": "PCAP p.64–66",
+   "weight": 2
+  },
+  {
+   "id": "key_person",
+   "label": "Director de obra de ICT no sustituible sin autorización de VIVE",
+   "cite": "ANX p.8",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite completar la solvencia con medios de otra empresa con compromiso escrito. En la solvencia económica el compromiso debe reflejar la responsabilidad solidaria.",
+  "ute": true,
+  "subcontracting": true,
+  "subcontracting_note": "Permitida con comunicación previa y por escrito. No hay tareas que deban hacerse directamente (H.1: no procede).",
+  "cite": "PCAP p.17–18 · PCAP p.36 · ANX p.21"
+ },
+ "specific_checks": [
+  {
+   "text": "El director de obra de ICT que ofertas es medio personal esencial: no puedes cambiarlo sin autorización expresa de VIVE",
+   "cite": "ANX p.8"
+  },
+  {
+   "text": "Una misma actuación no puede contar en la solvencia mínima ni en los criterios de experiencia, ni en ambos criterios a la vez",
+   "cite": "ANX p.9–10"
+  },
+  {
+   "text": "Marca en el Anexo A el número de actuaciones de cada criterio y aporta los certificados que lo acrediten",
+   "cite": "ANX p.13–14"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Revisa y firma el DEUC y las declaraciones (Anexo B, B.1 o B.2 y E)",
+   "cite": "ANX p.15–17 · ANX p.20",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo A con el precio y las actuaciones acreditadas para cada criterio",
+   "cite": "ANX p.13–14",
+   "help": "Rebaja recomendada"
+  },
+  {
+   "when": -3,
+   "task": "Reúne certificados de buena ejecución, certificados finales de ICT, título y colegiación del director de obra",
+   "cite": "ANX p.7–10",
+   "help": "Lo que te falta según este diagnóstico"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Recurso especial: el CCP dice que el contrato no es recurrible y el PCAP menciona recurso potestativo ante el Tribunal de Andalucía",
+   "cite": "ANX p.4 · PCAP p.14"
+  },
+  {
+   "text": "Seguro de responsabilidad civil: el CCP pide 250.000 € por indemnización; el PCAP pide cobertura igual al importe del lote y, en otro apartado, el 25 % del precio con mínimo de 300.000 € por víctima",
+   "cite": "ANX p.6 · PCAP p.16 · PCAP p.47"
+  },
+  {
+   "text": "Fórmula del precio: da 60 puntos a la oferta más baja, pero el CCP fija un tope en el 10 % de baja. El tope debe confirmarse con VIVE",
+   "cite": "ANX p.8–9"
+  },
+  {
+   "text": "Sobres: el PCAP describe sobres A, B y C con juicio de valor; el CCP fija un sobre único sin juicio de valor",
+   "cite": "PCAP p.25–27 · ANX p.10"
+  },
+  {
+   "text": "Solvencia técnica: el modelo del PCAP pide contratos de suministros similares; el CCP exige tres actuaciones de director de obra de ICT",
+   "cite": "PCAP p.16 · ANX p.7"
+  },
+  {
+   "text": "Entidad: el anuncio dice S.L. y los documentos dicen S.A.M.",
+   "cite": "Anuncio · PCAP p.79 · ANX p.22"
+  },
+  {
+   "text": "Garantía complementaria: el PCAP habla de hasta el 5 % del importe de adjudicación; el CCP fija el 5 % del presupuesto base",
+   "cite": "PCAP p.39–40 · ANX p.8"
+  },
+  {
+   "text": "El plazo para preguntas y la fecha de apertura no constan en los documentos",
+   "cite": "ANX p.6"
+  }
+ ]
+}

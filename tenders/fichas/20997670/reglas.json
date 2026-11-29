@@ -1,0 +1,329 @@
+{
+ "schema": 1,
+ "id": "20997670",
+ "reviewed": "2026-11-29",
+ "title": "Compra de 82 portátiles para el Área Metropolitana de Barcelona",
+ "buyer": "Área Metropolitana de Barcelona (AMB)",
+ "buyer_key": "Àrea Metropolitana de Barcelona",
+ "province": "Barcelona",
+ "cpv": "30213000",
+ "ref": "914778/2026",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/99cedc98-18e1-440e-84df-63cf5b3a3fce/300948412",
+ "deadline": "2026-12-09",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.11 (el pliego no fija plazo para preguntas)",
+ "opening_days": 7,
+ "opening_cite": "PCAP p.15",
+ "platform": "Plataforma de Serveis de Contractació Pública (Cataluña)",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "82 portátiles de 15,6 pulgadas con accesorios (lote único)",
+   "budget": 59860,
+   "months": 2
+  }
+ ],
+ "lots_cite": "PCAP p.6",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: solo puede adjudicarse a un licitador.",
+ "lots_rule_cite": "PCAP p.6",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen de negocio anual de al menos el valor estimado del contrato (59.860 €). El pliego no fija los años.",
+   "question": "¿Cuál fue tu volumen de negocio en tu mejor año reciente?",
+   "unit": "€",
+   "cite": "PCAP p.5–6",
+   "proof": "Cuentas anuales u otro documento equivalente (el pliego no lo concreta)"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Solvencia técnica",
+   "rule": "Relación de 3 trabajos de características similares en los últimos 3 años",
+   "question": "¿Cuántos trabajos similares de suministro de equipos informáticos has hecho en los últimos 3 años?",
+   "unit": "",
+   "cite": "PCAP p.5–6",
+   "proof": "El pliego no indica cómo se acredita; confirmar"
+  },
+  {
+   "id": "registry",
+   "kind": "yesno",
+   "label": "Inscripción en RELIC o ROLECE",
+   "rule": "Estar inscrito en el registro de licitadores de Cataluña (RELIC) o del Estado (ROLECE)",
+   "question": "¿Estás inscrito en el RELIC o en el ROLECE?",
+   "cite": "PCAP p.4",
+   "proof": "Certificado de inscripción"
+  },
+  {
+   "id": "specs",
+   "kind": "yesno",
+   "label": "Equipos que cumplen el mínimo técnico",
+   "rule": "Procesador Intel Core i5 120U como mínimo, 16 GB DDR4, SSD de 512 GB, Full HD, peso máximo de 1,8 kg, Windows 11 Pro y docking con accesorios",
+   "question": "¿Puedes ofrecer equipos que cumplan todos estos mínimos?",
+   "cite": "PPT p.1 · PCAP p.8",
+   "proof": "Ficha técnica del equipo ofertado"
+  },
+  {
+   "id": "warranty3",
+   "kind": "yesno",
+   "label": "Garantía de 3 años",
+   "rule": "Garantía mínima de 3 años que cubra material, mano de obra y traslado",
+   "question": "¿Puedes dar una garantía de al menos 3 años con material, mano de obra y traslado?",
+   "cite": "PPT p.2 · PCAP p.25",
+   "proof": "Compromiso del fabricante o del distribuidor"
+  },
+  {
+   "id": "delivery2m",
+   "kind": "yesno",
+   "label": "Entrega en 2 meses",
+   "rule": "Entrega máxima de 2 meses en la Planta 2 del Edificio B",
+   "question": "¿Puedes entregar los 82 equipos en 2 meses como máximo?",
+   "cite": "PPT p.2 · PCAP p.14",
+   "proof": "Compromiso en el modelo de oferta"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 60,
+   "formula": "proportional",
+   "how": "Más barato, más puntos. Máximo para la oferta más baja.",
+   "cite": "PCAP p.7",
+   "note": "La fórmula aparece como imagen en el PCAP p.7 y no se pudo leer. Se supone reparto proporcional; confirmar antes de usar el diagnóstico."
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Garantía",
+   "pts": 5,
+   "question": "¿Cuántos años de garantía ofreces?",
+   "options": [
+    {
+     "label": "3 años (mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "4 años",
+     "pts": 2.5
+    },
+    {
+     "label": "5 años",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.8",
+   "note": "La escala es una suposición razonable: la fórmula está en imagen. Confirmar."
+  },
+  {
+   "id": "cpu",
+   "kind": "choice",
+   "name": "Capacidad de CPU",
+   "pts": 10,
+   "question": "¿Qué CPU Marks tiene tu procesador?",
+   "options": [
+    {
+     "label": "Mínimo: 14.886 CPU Marks (Core i5 120U)",
+     "pts": 0
+    },
+    {
+     "label": "La mejor oferta en CPU Marks",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.8",
+   "note": "Los valores intermedios se calculan con una fórmula en imagen que no se pudo leer. Tabla del Anexo II también en imagen (PCAP p.29)."
+  },
+  {
+   "id": "memory",
+   "kind": "choice",
+   "name": "Memoria",
+   "pts": 10,
+   "question": "¿Cuánta memoria RAM ofreces?",
+   "options": [
+    {
+     "label": "16 GB DDR4 (mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "Más memoria que el mínimo",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.8 · PCAP p.14",
+   "note": "El criterio «Memòria» no define qué mide. Se supone RAM. Fórmula en imagen; confirmar."
+  },
+  {
+   "id": "disk",
+   "kind": "choice",
+   "name": "Disco SSD",
+   "pts": 5,
+   "question": "¿Qué capacidad de SSD ofreces?",
+   "options": [
+    {
+     "label": "512 GB (mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "Más de 512 GB",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.9",
+   "note": "Los valores intermedios dependen de una fórmula en imagen."
+  },
+  {
+   "id": "weight",
+   "kind": "choice",
+   "name": "Peso del equipo",
+   "pts": 10,
+   "question": "¿Cuánto pesa tu equipo?",
+   "options": [
+    {
+     "label": "1,8 kg (máximo permitido)",
+     "pts": 0
+    },
+    {
+     "label": "Menos de 1,8 kg (la mejor oferta)",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.9",
+   "note": "Los valores intermedios dependen de una fórmula en imagen."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.9–10",
+  "note": "Con 1 oferta: más de 25 unidades porcentuales bajo el presupuesto. Con 2: más de 20 unidades por debajo de la otra oferta. Con 3 o más: más de 10 unidades por debajo de la media (con 3, una baja de más de 25 unidades es siempre desproporcionada). Confirmar cómo se aplica la media."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 10,
+  "note": "Estimación nuestra para preparar la oferta (DEUC, ficha técnica y precio). No hay presencia en obra."
+ },
+ "guarantee": {
+  "definitive_pct": null,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.19",
+  "note": "El pliego menciona la garantía definitiva, pero no indica su porcentaje."
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Cobro tras entregar todo el material, con factura electrónica en 2 días y modelo 01C",
+   "cite": "PCAP p.19",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por retraso (0,60 € por cada 1.000 € al día) y por defectos (hasta 2 € por cada 1.000 € al día, con tope del 10 %)",
+   "cite": "PCAP p.19–20",
+   "weight": 2
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía de 3 años con material, mano de obra y traslado a cargo del adjudicatario",
+   "cite": "PCAP p.25 · PPT p.2",
+   "weight": 1
+  },
+  {
+   "id": "formulas",
+   "label": "Fórmulas de valoración en imagen en el pliego: no se pueden leer y dan el 100 % de los puntos",
+   "cite": "PCAP p.7–9",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la solvencia de otras empresas (art. 75 LCSP), con DEUC separado para cada una.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.4–5 · PCAP p.12 · PCAP p.21–22"
+ },
+ "specific_checks": [
+  {
+   "text": "Ofreces el Intel Core i5 120U o superior: los modelos inferiores no se admiten",
+   "cite": "PCAP p.8 · PPT p.1"
+  },
+  {
+   "text": "Si el CPU Mark de tu oferta no coincide con la tabla del Anexo II, el criterio no se valora",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "Incluyes en la oferta marca, modelo, ficha técnica, CPU Marks, RAM, SSD y peso",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "La entrega es en la Planta 2 del Edificio B del AMB, no en planta baja ni en la calle",
+   "cite": "PPT p.2 · PCAP p.16"
+  },
+  {
+   "text": "Si no presentas la documentación en 7 días hábiles tras la adjudicación, pagas el 3 % del presupuesto (1.795,80 €)",
+   "cite": "PCAP p.15"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Revisa el DEUC o la declaración responsable y el modelo de oferta (sobre único)",
+   "cite": "PCAP p.11–14",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Prepara la ficha técnica con la configuración ofertada (CPU Marks, RAM, SSD y peso)",
+   "cite": "PCAP p.8 · PCAP p.14",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -3,
+   "task": "Confirma por la Plataforma la fórmula de puntos y la tabla de CPU Marks del Anexo II",
+   "cite": "PCAP p.8–9 · PCAP p.29",
+   "help": "Preguntas y aclaraciones por la Plataforma"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El plazo de entrega aparece como 2 meses desde la formalización (PCAP 7) y como 2 meses desde la recepción del pedido (PCAP 14 · PPT 1–2). Preguntar desde cuándo cuentan",
+   "cite": "PCAP p.7 · PCAP p.14 · PPT p.1–2"
+  },
+  {
+   "text": "La cláusula 11.2 habla de «preu unitari màxim», pero el máximo fijado es el total de 59.860 €. La tabla de precios unitarios del PBL es una imagen",
+   "cite": "PCAP p.6 · PCAP p.10"
+  },
+  {
+   "text": "Las fórmulas de valoración (precio, garantía, memoria, disco, peso) y la tabla de CPU Marks (Anexo II) están en imagen y no se pudieron leer",
+   "cite": "PCAP p.7–9 · PCAP p.29"
+  },
+  {
+   "text": "El criterio «Memòria» no define qué mide; la oferta pide la RAM",
+   "cite": "PCAP p.8 · PCAP p.14"
+  },
+  {
+   "text": "El pliego no indica el porcentaje de la garantía definitiva ni la hora del plazo (14:00 viene del anuncio de la Plataforma)",
+   "cite": "PCAP p.19 · PCAP p.11"
+  },
+  {
+   "text": "El pliego no fija plazo para preguntas ni indica cómo se acredita la solvencia técnica",
+   "cite": "PCAP p.5–6"
+  }
+ ]
+}

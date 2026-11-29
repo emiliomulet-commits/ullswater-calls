@@ -1,0 +1,311 @@
+{
+ "schema": 1,
+ "id": "20982923",
+ "reviewed": "2026-11-29",
+ "title": "Alojamiento y soporte documental del Centro de Documentación del ONTSI",
+ "buyer": "Red.es (ONTSI)",
+ "buyer_key": "Dirección General de la Entidad Pública Empresarial RED.ES",
+ "province": null,
+ "cpv": "72212160",
+ "ref": "025/26-OT",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=7W1gjMFeH%2BBPpzdqOdhuWg%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "ANX p.9",
+ "opening_days": 20,
+ "opening_cite": "ANX p.10",
+ "platform": "Plataforma de Contratación del Sector Público (PLACSP) · según ANX p.6, plataforma de Red.es",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio completo: alojamiento, mantenimiento y soporte documental",
+   "budget": 21031.0,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.16",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: una única oferta por el total del servicio, sin alternativas.",
+ "lots_rule_cite": "PCAP p.4",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 31547,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 31.547 € en el mejor de los 3 últimos ejercicios",
+   "question": "¿Cuál fue tu volumen anual de negocios en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.10",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 14721.7,
+   "label": "Solvencia técnica",
+   "rule": "Servicios similares (CPV 72212160 o 92511000) por al menos 14.721,70 € en el año de mayor ejecución de los 3 últimos años",
+   "question": "¿Cuánto facturaste en servicios similares (software o servicios de bibliotecas) en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.11",
+   "proof": "Certificados de buena ejecución con importe, fecha y destinatario"
+  },
+  {
+   "id": "iso",
+   "kind": "yesno",
+   "label": "Certificado ISO 9001",
+   "rule": "Certificado EN ISO 9001 de organismo independiente que cubra los procesos del contrato",
+   "question": "¿Tienes un certificado ISO 9001 que cubra este tipo de servicio?",
+   "cite": "PCAP p.11",
+   "proof": "Certificado vigente del organismo independiente"
+  },
+  {
+   "id": "team_p1",
+   "kind": "yesno",
+   "label": "Perfil 1: responsable tecnológico",
+   "rule": "Grado en Ingeniería Informática o equivalente y 2 años de experiencia en proyectos Koha",
+   "question": "¿Tienes un responsable tecnológico con grado en Informática o equivalente y 2 años de experiencia en proyectos Koha?",
+   "cite": "PCAP p.12",
+   "proof": "Título, certificados de experiencia y currículum en formato Europass"
+  },
+  {
+   "id": "team_p2",
+   "kind": "yesno",
+   "label": "Perfil 2: técnico SEO",
+   "rule": "Grado en Informática o Marketing o equivalente y 2 años de experiencia en SEO técnico",
+   "question": "¿Tienes un técnico de SEO técnico con 2 años de experiencia demostrable?",
+   "cite": "PCAP p.12",
+   "proof": "Título, certificados de experiencia y currículum"
+  },
+  {
+   "id": "team_p3",
+   "kind": "yesno",
+   "label": "Perfil 3: responsable documentalista",
+   "rule": "Grado en Información y Documentación o equivalente y 2 años de experiencia en catalogación MARC21 y RDA",
+   "question": "¿Tienes un responsable documentalista con grado en Información y Documentación y 2 años de catalogación en MARC21 y RDA?",
+   "cite": "PCAP p.12",
+   "proof": "Título, certificados de experiencia y currículum"
+  }
+ ],
+ "classification": {
+  "text": "Grupo M, subgrupo 5, categoría 1 (sustituye a la solvencia económica y técnica)",
+  "cite": "PCAP p.13"
+ },
+ "roles": [
+  {
+   "id": "p1",
+   "label": "Responsable tecnológico (Perfil 1)",
+   "short": "responsable tecnológico"
+  },
+  {
+   "id": "p3",
+   "label": "Responsable documentalista (Perfil 3)",
+   "short": "responsable documentalista"
+  }
+ ],
+ "roles_question": "¿Cuántos años completos de experiencia por encima de los 2 exigidos tiene cada responsable en Koha (tecnológico) y en catalogación MARC21/RDA (documentalista)?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 80,
+   "formula": "linear_min",
+   "how": "Puntuación 10 × (Pmax − Pi) / (Pmax − Pmin), escalada al 80 %. 0 puntos si ofreces el máximo (21.031 €); máximo para la oferta más baja no anormal.",
+   "cite": "PCAP p.25"
+  },
+  {
+   "id": "ctc1",
+   "kind": "choice",
+   "name": "Experiencia adicional del responsable tecnológico (Koha)",
+   "pts": 10,
+   "question": "¿Cuántos años completos de experiencia en Koha tiene tu responsable tecnológico por encima de los 2 exigidos?",
+   "options": [
+    {
+     "label": "0 años extra",
+     "pts": 0
+    },
+    {
+     "label": "1 año extra",
+     "pts": 5
+    },
+    {
+     "label": "2 años o más extra",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.25"
+  },
+  {
+   "id": "ctc2",
+   "kind": "choice",
+   "name": "Experiencia adicional del responsable documentalista (MARC21/RDA)",
+   "pts": 10,
+   "question": "¿Cuántos años completos de catalogación en MARC21 y RDA tiene tu responsable documentalista por encima de los 2 exigidos?",
+   "options": [
+    {
+     "label": "0 años extra",
+     "pts": 0
+    },
+    {
+     "label": "1 año extra",
+     "pts": 5
+    },
+    {
+     "label": "2 años o más extra",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.26"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.26",
+  "note": "Con 2 o más ofertas, más de 20 unidades porcentuales por debajo de la media; con una sola oferta, más de 25 unidades porcentuales por debajo del presupuesto máximo. Interpretado como puntos sobre la media; conviene confirmarlo con Red.es."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas ni dedicación mínima. Sus estimaciones de coste son 5 % del perfil 1, 5 % del perfil 2 y 25 % del perfil 3 (PCAP p.17–18)."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "ANX p.30",
+  "note": "Sin garantía provisional (ANX p.14). El pliego no prevé garantía complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades por retraso en la puesta en marcha, en errores y por disponibilidad baja",
+   "cite": "PCAP p.21",
+   "weight": 2
+  },
+  {
+   "id": "ip",
+   "label": "Red.es se queda con todo el código fuente y la documentación del servicio",
+   "cite": "PCAP p.6 · ANX p.20",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Pago mensual solo tras aceptación, y la aceptación de un hito no supone conformidad",
+   "cite": "PCAP p.19–20",
+   "weight": 2
+  },
+  {
+   "id": "staff_change",
+   "label": "Cambios de personal con plazos de aviso y solapamiento de 7 días hábiles",
+   "cite": "PPT p.18–19",
+   "weight": 1
+  },
+  {
+   "id": "wages",
+   "label": "Impago de salarios o incumplimiento del convenio es causa de resolución",
+   "cite": "ANX p.26 · ANX p.32",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a la solvencia de otra entidad (art. 75 LCSP) con compromiso escrito de disponer de los recursos",
+  "ute": true,
+  "subcontracting": true,
+  "subcontracting_note": "Permitida; hay que indicar parte, porcentaje y perfil. Los servidores y servicios asociados también se nombran (obligación esencial). Penalidad de hasta el 50 % del subcontrato.",
+  "cite": "ANX p.7–8 · ANX p.15 · PCAP p.7 · PCAP p.21"
+ },
+ "specific_checks": [
+  {
+   "text": "Nombrar en la oferta el subcontratista de los servidores o servicios asociados (obligación esencial)",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "Acreditar al menos 10 horas lectivas de formación en protección de datos para los empleados",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "Declarar dónde estarán los servidores y mantenerlos dentro del Espacio Económico Europeo",
+   "cite": "PCAP p.9 · PCAP p.38"
+  },
+  {
+   "text": "Cumplir la ISO/IEC 27001 y el Esquema Nacional de Seguridad de Red.es",
+   "cite": "ANX p.29"
+  },
+  {
+   "text": "Estar inscrito en el Registro Oficial de Licitadores en la fecha final de presentación de ofertas, o haber solicitado la inscripción antes",
+   "cite": "PCAP p.22"
+  },
+  {
+   "text": "Cumplir el convenio colectivo aplicable (XIX Convenio de consultoría) y pagar las nóminas a tiempo durante toda la ejecución",
+   "cite": "PCAP p.8 · ANX p.26"
+  },
+  {
+   "text": "Cumplir al menos una de las cuatro condiciones especiales de ejecución (empleo, conciliación, formación en derechos laborales o igualdad)",
+   "cite": "PCAP p.14–15"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -8,
+   "task": "Revisa y firma el DEUC y la declaración del Anexo I (sobre 1)",
+   "cite": "PCAP p.30–34 · ANX p.6–8",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo II (precio) y el Anexo III (años de experiencia extra) en hoja de cálculo (sobre 2)",
+   "cite": "PCAP p.28 · PCAP p.35–36",
+   "help": "Simulador de rebaja por tramos (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Reúne el certificado ISO 9001, los certificados de solvencia y los currículums en formato Europass de los tres perfiles",
+   "cite": "PCAP p.11–13",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -2,
+   "task": "Confirma por escrito con Red.es la plataforma, el número de sobres y la disponibilidad correcta",
+   "cite": "ANX p.9 · PCAP p.22",
+   "help": "Plantilla de consulta (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El pliego específico dice que la solvencia está exenta por el art. 159.6.b LCSP, pero exige solvencia económica y técnica en los apartados 3.1 y 3.2",
+   "cite": "PCAP p.10–14"
+  },
+  {
+   "text": "Número de sobres: el pliego general y la declaración hablan de dos sobres, pero el sobre único del procedimiento simplificado solo aplica por debajo de 35.000 € de valor estimado, y aquí es 42.062 €",
+   "cite": "PCAP p.8 · PCAP p.30 · ANX p.14 · ANX p.17"
+  },
+  {
+   "text": "Plataforma de presentación: PLACSP en el pliego específico y licitacion.red.es en el general",
+   "cite": "PCAP p.22 · ANX p.6"
+  },
+  {
+   "text": "Disponibilidad del alojamiento: 99,9 % en el pliego técnico y 99 % en el acuerdo de nivel de servicio",
+   "cite": "PPT p.7 · PPT p.12"
+  },
+  {
+   "text": "Plazo de la garantía definitiva: 10 días hábiles en el pliego general y 7 días hábiles en otro apartado y en el específico",
+   "cite": "ANX p.16 · ANX p.30 · PCAP p.13"
+  },
+  {
+   "text": "Sustitución de personal por iniciativa del contratista: 10 días hábiles de aviso frente a 15 días naturales en otro apartado",
+   "cite": "PPT p.18–19"
+  },
+  {
+   "text": "No hay fecha límite de preguntas en el pliego específico",
+   "cite": "ANX p.9"
+  }
+ ]
+}

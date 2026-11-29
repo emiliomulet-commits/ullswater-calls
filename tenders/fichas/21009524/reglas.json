@@ -1,0 +1,260 @@
+{
+ "schema": 1,
+ "id": "21009524",
+ "reviewed": "2026-11-29",
+ "title": "Evaluación y certificación del barco puerta del dique de San Julián",
+ "buyer": "Armada – Intendencia de Ferrol",
+ "buyer_key": "Intendente de Ferrol",
+ "province": "A Coruña",
+ "cpv": "71356200",
+ "ref": "2026/AR42U/00003495E",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=eY7mLceu%2B6m7JOCXkOhcDg%3D%3D",
+ "deadline": "2026-12-10",
+ "deadline_time": "08:30",
+ "questions_until": null,
+ "questions_cite": "PCAP p.20 (el pliego no fija plazo)",
+ "opening_days": null,
+ "opening_cite": "PCAP p.24–25 (fecha no indicada)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Evaluación y certificación del proyecto (contrato único)",
+   "budget": 23820.0,
+   "months": null
+  }
+ ],
+ "lots_cite": "PCAP p.4 · PCAP p.51",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Contrato sin lotes: un único adjudicatario.",
+ "lots_rule_cite": "PCAP p.51",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos el importe del contrato en el mejor de los 3 últimos ejercicios",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.56",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Trabajos de la misma naturaleza (CPV 713) en los últimos 3 años: en el año de mayor ejecución, al menos el 70 % del valor anual",
+   "question": "¿Cuánto facturaste en trabajos de ingeniería o asistencia técnica (CPV 713) en tu año de mayor volumen de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.57",
+   "proof": "Certificados de buena ejecución con importe y fechas"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Dos titulados: ingeniero técnico naval o industrial e ingeniero superior naval o industrial",
+   "question": "¿Tienes un ingeniero técnico y un ingeniero superior, ambos navales o industriales, para el equipo?",
+   "cite": "PCAP p.58",
+   "proof": "Títulos y compromiso de adscripción"
+  },
+  {
+   "id": "classification_society",
+   "kind": "yesno",
+   "label": "Sociedad de clasificación",
+   "rule": "Los trabajos de clasificación los realiza una sociedad registrada conforme al RD 877/2011 (propia o subcontratada)",
+   "question": "¿Tienes acceso a una sociedad de clasificación naval registrada conforme al RD 877/2011 que pueda emitir el certificado?",
+   "cite": "PCAP p.57–58 · PPT p.2",
+   "proof": "Acuerdo con la sociedad o registro propio"
+  },
+  {
+   "id": "rolece",
+   "kind": "yesno",
+   "label": "Inscripción en ROLECE",
+   "rule": "Estar inscrito en el Registro Oficial de Licitadores y Empresas Clasificadas en la fecha final de presentación",
+   "question": "¿Estás inscrito en el ROLECE?",
+   "cite": "PCAP p.15",
+   "proof": "Certificado de inscripción"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Póliza de al menos 150.000 €, franquicia máxima del 10 % con tope de 10.000 €, antes de adjudicar",
+   "question": "¿Tienes un seguro de responsabilidad civil de al menos 150.000 € con franquicia de hasta el 10 % (máximo 10.000 €)?",
+   "cite": "PCAP p.66",
+   "proof": "Póliza en vigor"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 90,
+   "formula": "linear_min",
+   "how": "90 puntos para la oferta más baja y 0 para una oferta igual al presupuesto de 23.820 € sin IVA. Reparto lineal entre ambos.",
+   "cite": "PCAP p.59"
+  },
+  {
+   "id": "term",
+   "kind": "choice",
+   "name": "Plazo de entrega",
+   "pts": 10,
+   "question": "¿En cuántos meses puedes entregar el trabajo completo desde la formalización?",
+   "options": [
+    {
+     "label": "Hasta 4 meses",
+     "pts": 10
+    },
+    {
+     "label": "Más de 4 y hasta 5 meses",
+     "pts": 5
+    },
+    {
+     "label": "Más de 5 y hasta 6 meses",
+     "pts": 1
+    },
+    {
+     "label": "Más de 6 meses",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.60 · PCAP p.76"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.60",
+  "note": "El pliego remite al artículo 85 RGLCAP y no fija porcentajes. Hasta que el órgano lo confirme, el diagnóstico no puede marcar la baja anormal."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 522,
+  "note": "Horas estimadas por el propio pliego: 310 h de ingeniero superior, 192 h de ingeniero técnico, 10 h de ayudante y 10 h de administrativo.",
+  "cite": "PPT p.6"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.61"
+ },
+ "risk_flags": [
+  {
+   "id": "credit",
+   "label": "Adjudicación condicionada a que exista crédito en 2027 (tramitación anticipada)",
+   "cite": "PCAP p.14",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 10 % por incumplimiento y 0,60 € por cada 1.000 € de retraso al día",
+   "cite": "PCAP p.62–63",
+   "weight": 3
+  },
+  {
+   "id": "classification_dependency",
+   "label": "La certificación debe hacerla una sociedad de clasificación; solo se puede subcontratar planos y cálculos (30 %)",
+   "cite": "PCAP p.57–58 · PCAP p.65",
+   "weight": 3
+  },
+  {
+   "id": "timing",
+   "label": "Hasta 28 semanas de trabajo frente a un criterio de plazo que solo puntúa hasta 6 meses",
+   "cite": "PPT p.3 · PCAP p.60",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a medios de otras entidades si las dispones durante toda la ejecución del contrato",
+  "ute": true,
+  "subcontracting": "Solo revisión de planos y revisión de cálculos, hasta el 30 % del importe",
+  "cite": "PCAP p.16 · PCAP p.21–22 · PCAP p.65"
+ },
+ "specific_checks": [
+  {
+   "text": "Los trabajos de clasificación los debe hacer una sociedad de clasificación registrada conforme al RD 877/2011",
+   "cite": "PCAP p.57–58"
+  },
+  {
+   "text": "Debes indicar nombres y cualificación de las dos personas del equipo y mantenerlas durante el contrato; cambiarlas sin comunicarlo puede tener penalidad o causar resolución",
+   "cite": "PCAP p.16 · PCAP p.58"
+  },
+  {
+   "text": "Adhesión al código ético de compras del Ministerio de Defensa (Instrucción 16/2026), con la oferta y al firmar",
+   "cite": "PCAP p.20 · PCAP p.27"
+  },
+  {
+   "text": "Declaración de seguridad y compromiso REACH, aunque el contrato no está clasificado",
+   "cite": "PCAP p.21 · PCAP p.27 · PCAP p.32"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Reúne el certificado del ROLECE, la póliza de seguro y las cuentas de los 3 últimos años",
+   "cite": "PCAP p.15 · PCAP p.66",
+   "help": "Lista de documentos (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Acuerda con la sociedad de clasificación naval la emisión del certificado y su plazo (1 a 8 semanas)",
+   "cite": "PPT p.3 · PCAP p.57–58",
+   "help": "Calendario de hitos (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Completa la proposición económica (Anexo III) con el precio y el plazo de entrega en un único sobre",
+   "cite": "PCAP p.61 · PCAP p.75–76",
+   "help": "Simulador de precio (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP dice que el presupuesto se calcula con IVA, pero el Anexo I da 23.820 € sin IVA como presupuesto base",
+   "cite": "PCAP p.13 · PCAP p.54"
+  },
+  {
+   "text": "La fecha de cierre (10/12/2026 08:30) no aparece en los pliegos; viene de los datos del anuncio",
+   "cite": "PPT p.6"
+  },
+  {
+   "text": "El PPT pide hasta 28 semanas, pero el criterio de plazo solo puntúa hasta 6 meses",
+   "cite": "PPT p.3 · PCAP p.60"
+  },
+  {
+   "text": "El plazo de ejecución termina como máximo el 30/11/2027: una formalización tardía impediría cumplir 28 semanas",
+   "cite": "PCAP p.56 · PPT p.3"
+  },
+  {
+   "text": "La baja anormal remite al artículo 85 RGLCAP sin porcentajes propios",
+   "cite": "PCAP p.60"
+  },
+  {
+   "text": "Se exige declaración de seguridad y se incluyen textos de habilitaciones, aunque el contrato no está clasificado",
+   "cite": "PCAP p.21 · PCAP p.58"
+  },
+  {
+   "text": "El plazo de garantía está redactado para instalaciones, reparaciones y suministros",
+   "cite": "PCAP p.67"
+  },
+  {
+   "text": "La penalidad por daños a terceros es del 2 % con IVA incluido, mientras que el resto se calcula sin IVA",
+   "cite": "PCAP p.63"
+  }
+ ]
+}

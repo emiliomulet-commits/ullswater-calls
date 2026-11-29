@@ -1,0 +1,214 @@
+{
+ "schema": 1,
+ "id": "20849794",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento de licencias SAP 2027 para siete entidades públicas vascas",
+ "buyer": "EJIE, S.A. (Sociedad Informática del Gobierno Vasco)",
+ "buyer_key": "EJIE, S.A. - Sociedad Informática del Gobierno Vasco",
+ "province": "Álava",
+ "cpv": "48451000",
+ "ref": "EJIE-2026-136",
+ "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso757470/es_doc/index.html",
+ "deadline": "2026-12-04",
+ "deadline_time": "10:00",
+ "questions_until": "2026-11-22",
+ "questions_cite": "PCAP p.2",
+ "opening_days": null,
+ "opening_cite": "El pliego no indica fecha de apertura",
+ "platform": "Plataforma de licitación electrónica de Gobierno Vasco (KontratazioA)",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Mantenimiento de licencias SAP 2027 para todas las entidades",
+   "budget": 2853619.0,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.12 · PCAP p.17",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se adjudica un único contrato por importe total combinado.",
+ "lots_rule_cite": "PCAP p.12",
+ "requirements": [
+  {
+   "id": "iso27001",
+   "kind": "yesno",
+   "label": "Certificado ISO 27001 del fabricante",
+   "rule": "Copia del certificado ISO 27001 del fabricante con alcance al sistema de gestión de seguridad del servicio",
+   "question": "¿Tienes copia del certificado ISO 27001 del fabricante SAP o de tu empresa que cubra el servicio de licencias?",
+   "cite": "PCAP p.35",
+   "proof": "Copia del certificado ISO 27001"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Esquema Nacional de Seguridad (ENS) categoría media",
+   "rule": "Declaración responsable en la licitación; certificado de conformidad antes de la adjudicación. Si solo intermedias licencias, certificado del fabricante con alcance a los sistemas de soporte",
+   "question": "¿Tu empresa, o el fabricante cuyas licencias vendes, tiene certificado ENS de conformidad vigente que cubra los sistemas que dan soporte al servicio?",
+   "cite": "PCAP p.27–28 · PCAP p.98",
+   "proof": "Certificado de conformidad ENS o certificado del fabricante"
+  },
+  {
+   "id": "sap_auth",
+   "kind": "yesno",
+   "label": "Autorización del fabricante SAP",
+   "rule": "Tener autorización para ofertar productos SAP y aportar documentación firmada por el fabricante antes de adjudicar",
+   "question": "¿Tienes autorización del fabricante SAP para ofertar estas licencias y su mantenimiento?",
+   "cite": "PCAP p.36–37 · PCAP p.147",
+   "proof": "Declaración del Anexo XVII y documentación firmada por el fabricante"
+  },
+  {
+   "id": "dpa",
+   "kind": "yesno",
+   "label": "Acuerdo de protección de datos (DPA) del fabricante",
+   "rule": "Si el soporte puede dar acceso a datos personales de EJIE: DPA firmado por el fabricante (art. 28 RGPD)",
+   "question": "Si el soporte del fabricante puede acceder a datos personales, ¿podrás aportar el DPA firmado por el fabricante?",
+   "cite": "PCAP p.21 · PCAP p.36–38",
+   "proof": "DPA firmado por el fabricante"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (importe total sin IVA de todas las entidades)",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "Tu puntuación = 100 × (oferta más baja / tu oferta), sobre el importe total sin IVA del Anexo I",
+   "cite": "PCAP p.32 · PCAP p.81"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.33",
+  "note": "Con 3 o más ofertas: más de 20 puntos porcentuales bajo la media. Con 2: más de 20 puntos bajo la otra. Con una sola: más de un 25 % bajo el presupuesto. La casilla de anormalidad en coste está sin marcar; conviene confirmarlo con EJIE."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 30,
+  "note": "Estimación nuestra para reunir DEUC, certificados ENS e ISO 27001, autorización del fabricante y Anexo I; no sale del pliego"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.14",
+  "note": "Garantía provisional sin marcar en el pliego (PCAP p.14–15)"
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Pago único tras la activación por SAP de todo el servicio de 2027 y conformidad de EJIE",
+   "cite": "PCAP p.20",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por desviaciones de servicio (tope 10 %) e incidencias de seguridad",
+   "cite": "PCAP p.18 · PCAP p.22–25",
+   "weight": 2
+  },
+  {
+   "id": "ens",
+   "label": "Incumplir el ENS excluye la oferta o puede resolver el contrato",
+   "cite": "PCAP p.27",
+   "weight": 3
+  },
+  {
+   "id": "exit",
+   "label": "EJIE puede terminar antes con 30 días de aviso, sin reclamación del adjudicatario",
+   "cite": "PCAP p.49",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se puede basar en medios de terceras empresas o vinculadas, con su DEUC, y estas deben participar de verdad en la ejecución",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.62 · PCAP p.60 · PCAP p.66"
+ },
+ "specific_checks": [
+  {
+   "text": "Si solo revendes licencias y no das servicio propio, debes aportar el certificado ENS del fabricante con alcance a los sistemas que soportan el servicio",
+   "cite": "PCAP p.27 · PCAP p.98"
+  },
+  {
+   "text": "Un importe con más de dos decimales, decimales ocultos o celdas vacías en el Anexo I queda excluido",
+   "cite": "PCAP p.31"
+  },
+  {
+   "text": "Una oferta por encima de 2.853.619,00 € sin IVA se rechaza",
+   "cite": "PCAP p.17 · PCAP p.19"
+  },
+  {
+   "text": "Cambiar personal asignado sin autorización de EJIE puede resolver el contrato; los cambios se comunican con 15 días naturales de antelación",
+   "cite": "PCAP p.70–71"
+  },
+  {
+   "text": "Todo el personal propuesto debe figurar en la plantilla (certificado ITA) antes de formalizar",
+   "cite": "PCAP p.61–62"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -4,
+   "task": "Reúne la autorización del fabricante SAP, la copia de la ISO 27001 y la declaración o certificado ENS (sobre 1)",
+   "cite": "PCAP p.35 · PCAP p.147 · PCAP p.27",
+   "help": "Lista de documentos del sobre 1"
+  },
+  {
+   "when": -3,
+   "task": "Prepara el DEUC y los anexos obligatorios (sobre 1)",
+   "cite": "PCAP p.58–64 · PCAP p.80",
+   "help": "Anexos IV, III, VI, VIII, X, XVII, XIX, XX, XXII"
+  },
+  {
+   "when": -2,
+   "task": "Rellena el Anexo I con el importe de cada entidad y la tabla de licencias con precios (sobre 2)",
+   "cite": "PCAP p.31 · PCAP p.39 · PCAP p.112",
+   "help": "Revisa 2 decimales, celdas sin vacíos y sin decimales ocultos"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El plazo de consultas terminó el 22 de noviembre de 2026 y no se atienden consultas fuera de plazo",
+   "cite": "PCAP p.2"
+  },
+  {
+   "text": "La fecha de cierre (4 de diciembre, 10:00) viene de los datos del anuncio, no de los pliegos",
+   "cite": "Datos del anuncio"
+  },
+  {
+   "text": "Número de archivos: dos según el apartado de presentación y tres según el apartado 47 (uno de juicio de valor que no existe)",
+   "cite": "PCAP p.25–26 · PCAP p.47"
+  },
+  {
+   "text": "Criterio de paridad de 5 puntos en la tabla, frente a 100 puntos para el precio en el apartado 32; las casillas sí/no están sin marcar",
+   "cite": "PCAP p.32 · PCAP p.40–41"
+  },
+  {
+   "text": "Forma de pago: pago único tras la activación de SAP frente a presupuesto variable pagado por servicios efectivamente prestados",
+   "cite": "PCAP p.20 · PCAP p.49"
+  },
+  {
+   "text": "Nombre de Euskal Trenbide Sarea escrito de forma distinta en el Anexo I y en el pliego técnico",
+   "cite": "PCAP p.112 · PPT p.7"
+  },
+  {
+   "text": "El Anexo II (compromiso de adscripción de medios) no está marcado en el índice, pero el pliego lo trata como obligación esencial",
+   "cite": "PCAP p.110 · PCAP p.48 · PCAP p.113"
+  },
+  {
+   "text": "El pliego no fija cifra mínima de solvencia económica ni fecha de apertura",
+   "cite": "PCAP p.31–32 · PCAP p.52"
+  }
+ ]
+}

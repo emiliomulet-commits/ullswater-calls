@@ -1,0 +1,255 @@
+{
+ "schema": 1,
+ "id": "20864001",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento y evolución de Provincia Digital (Diputación de Guadalajara)",
+ "buyer": "Diputación Provincial de Guadalajara",
+ "buyer_key": "Presidencia de la Diputación Provincial de Guadalajara",
+ "province": "Guadalajara",
+ "cpv": "72212900",
+ "ref": "CSRV.7/27 (Exp. Gestiona 5543/2026)",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=QFAfF4y3CJns%2BnLj3vAg5A%3D%3D",
+ "deadline": "2026-12-07",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "opening_days": 20,
+ "opening_cite": "PCAP p.12",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 50,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio completo de 4 años: mantenimiento, almacenamiento y oficina técnica",
+   "budget": 227200,
+   "months": 48
+  }
+ ],
+ "lots_cite": "PCAP p.3–4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Un único lote: no hay límite de lotes por licitador. Solo cabe una proposición por licitador.",
+ "lots_rule_cite": "PCAP p.10",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 272640,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 272.640 € en el mejor de los últimos 3 años",
+   "question": "¿Cuál fue tu facturación en tu mejor año entre los 3 últimos?",
+   "unit": "€",
+   "cite": "PCAP p.9",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 272640,
+   "label": "Solvencia técnica",
+   "rule": "Servicios del mismo tipo en los últimos 3 años por importe de al menos 272.640 €",
+   "question": "¿Cuánto has facturado en servicios de software o mantenimiento similares en los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.10",
+   "proof": "Certificados del cliente o declaración con documentos de respaldo"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Jefe de proyecto con grado MECES 3 y 3 años en smart cities, y analista con grado MECES 2 y 3 años en análisis y programación",
+   "question": "¿Tienes un jefe de proyecto y un analista/desarrollador que cumplan la titulación y los 3 años de experiencia en smart cities?",
+   "cite": "PPT p.12–13 · PCAP p.10",
+   "proof": "CV, títulos y declaración responsable"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "jp",
+   "label": "Jefe de proyecto",
+   "short": "jefe de proyecto"
+  },
+  {
+   "id": "an",
+   "label": "Analista/Desarrollador",
+   "short": "analista"
+  }
+ ],
+ "roles_question": "¿Cuántos años por encima de los 3 exigidos tiene el equipo que propones en proyectos de smart cities?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 40,
+   "formula": "linear_min",
+   "k_pct": null,
+   "single_k_pct": null,
+   "how": "Puntos según la oferta frente al presupuesto. La fórmula no se lee en el texto del pliego; el cálculo es una aproximación que debe confirmarse antes de usarlo.",
+   "cite": "PCAP p.7–8",
+   "note": "El texto indica PMax 65 y la tabla 40. Se usa 40."
+  },
+  {
+   "id": "exp_team",
+   "kind": "choice",
+   "name": "Experiencia del equipo por encima del mínimo",
+   "pts": 10,
+   "question": "¿Cuántos años por encima del mínimo de 3 años tiene el equipo propuesto?",
+   "options": [
+    {
+     "label": "Igual que lo exigido (3 años)",
+     "pts": 0
+    },
+    {
+     "label": "1 año más",
+     "pts": 5
+    },
+    {
+     "label": "2 años o más",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.8 · PCAP p.24"
+  },
+  {
+   "id": "judgement",
+   "kind": "judgement",
+   "name": "Memoria técnica (juicio de valor)",
+   "pts": 50,
+   "min": 25,
+   "how": "Siete apartados: resumen 4, solución técnica 10, plan de trabajo 10, diagramas 6, arquitectura 10, seguridad 5, finalización y transferencia 5. Mínimo 25 puntos.",
+   "cite": "PCAP p.4–7 · PCAP p.12"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.13",
+  "note": "El pliego remite al art. 85 del RGLCAP y no fija porcentaje. Hasta que se confirme, el diagnóstico no calcula la baja anormal."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 2600,
+  "hours_year": 650,
+  "cite": "PPT p.11",
+  "note": "Estimación del pliego: 250 h de jefe de proyecto y 400 h de analista al año, que pueden variar durante 4 años."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.13",
+  "note": "Sin garantía provisional. El pliego no prevé garantía complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades: hasta 0,10 %, 0,50 % y 1 % del precio por incumplimiento leve, grave y muy grave, con tope del 10 %",
+   "cite": "PCAP p.18–20",
+   "weight": 3
+  },
+  {
+   "id": "payment",
+   "label": "Cobro de la oficina técnica solo al terminar cada trabajo autorizado",
+   "cite": "PCAP p.20–21 · PPT p.10",
+   "weight": 2
+  },
+  {
+   "id": "funding",
+   "label": "Adjudicación con condición suspensiva de consolidación de recursos (presupuesto 2027)",
+   "cite": "PCAP p.4",
+   "weight": 2
+  },
+  {
+   "id": "data",
+   "label": "Datos personales: servidores localizados, brechas en 72 horas y subcontratación restringida",
+   "cite": "PCAP p.17 · PPT p.20–21",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la solvencia de otra entidad (art. 75 LCSP), con DEUC propio para cada una",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.11 · PPT p.20–21"
+ },
+ "specific_checks": [
+  {
+   "text": "Alcanzar al menos 25 puntos en la memoria técnica; por debajo quedas excluido",
+   "cite": "PCAP p.7 · PCAP p.12"
+  },
+  {
+   "text": "Desglosar la oferta por fases (mantenimiento, almacenamiento, jefe de proyecto, analista); sin desglose, exclusión",
+   "cite": "PCAP p.23"
+  },
+  {
+   "text": "Declarar antes de firmar dónde están los servidores y desde dónde se prestan los servicios",
+   "cite": "PCAP p.17"
+  },
+  {
+   "text": "Presentar una sola proposición, sin variantes",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "Ningún cambio de persona del equipo sin aprobación previa por escrito con 15 días de antelación",
+   "cite": "PPT p.11"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Revisa el PPT y decide la arquitectura y el enfoque de la memoria técnica (sobre B)",
+   "cite": "PCAP p.4–7 · PPT p.13–15",
+   "help": "Guía de la memoria (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Reúne el DEUC, el compromiso de adscripción de medios (Anexo I) y, si es UTE, el compromiso de constitución (Anexo III) (sobre A)",
+   "cite": "PCAP p.10–11 · PCAP p.22 · PCAP p.25",
+   "help": "Checklist del sobre A (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Rellena el Anexo II con el desglose por fases de la oferta económica (sobre C)",
+   "cite": "PCAP p.23",
+   "help": "Desglose de referencia del pliego (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Duración: PCAP desde la formalización y PPT desde la adjudicación",
+   "cite": "PCAP p.4 · PPT p.15"
+  },
+  {
+   "text": "Fórmula del precio ilegible en el texto y máximo contradictorio (65 en el texto y 40 en la tabla)",
+   "cite": "PCAP p.7–8"
+  },
+  {
+   "text": "Hora de cierre: anuncio a las 14:00 frente al 23:59 indicado en el PCAP",
+   "cite": "Anuncio PLACSP · PCAP p.11"
+  },
+  {
+   "text": "Baja anormal sin porcentaje: remite al art. 85 del RGLCAP",
+   "cite": "PCAP p.13"
+  },
+  {
+   "text": "Coste de las horas ampliadas: PPT p.9 dice que no tienen coste y PPT p.10 que se facturan",
+   "cite": "PPT p.9–10"
+  },
+  {
+   "text": "Código CPV 72413000 en el PCAP frente a 72416000-8 en el PPT",
+   "cite": "PCAP p.1 · PPT p.1"
+  },
+  {
+   "text": "El Excel de presentación de la oferta mencionado en el PPT no está en los documentos",
+   "cite": "PPT p.15"
+  },
+  {
+   "text": "Subcontratación: el PCAP la permite con indicación de subcontratistas y el PPT la prohíbe sin consentimiento cuando hay datos personales",
+   "cite": "PCAP p.17 · PPT p.20"
+  }
+ ]
+}

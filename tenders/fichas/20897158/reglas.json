@@ -1,0 +1,313 @@
+{
+ "schema": 1,
+ "id": "20897158",
+ "reviewed": "2026-11-29",
+ "title": "Migración y refactorización de la aplicación CARI del ICO",
+ "buyer": "ICO",
+ "buyer_key": "Comité de Contratación del Instituto de Crédito Oficial (ICO)",
+ "province": "Madrid",
+ "cpv": "72262000",
+ "ref": "ICO_2026_66",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=IBbPAGtcPYPL1rX3q%2FMAPA%3D%3D",
+ "deadline": "2026-12-11",
+ "deadline_time": "14:00",
+ "questions_until": "2026-12-03",
+ "questions_cite": "PCAP p.8",
+ "opening_days": 20,
+ "opening_cite": "ANX2 p.20",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Migración y refactorización completa de CARI (lote único)",
+   "budget": 1073002.19,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.1–2 · ANX p.2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: el contrato es único y no se puede dividir.",
+ "lots_rule_cite": "PCAP p.1 · ANX p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 804751.64,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocio de al menos 804.751,64 € sin IVA en el mejor de los 3 últimos ejercicios",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año de los 3 últimos disponibles?",
+   "unit": "€",
+   "cite": "PCAP p.4–5",
+   "proof": "Cuentas anuales depositadas o declaración responsable (solo lo pide el ICO al adjudicatario)"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 375550,
+   "label": "Solvencia técnica",
+   "rule": "Un servicio de migración Natural/Adabas u otras tecnologías heredadas a Java, con CENIA o equivalente, en los últimos 10 años, de al menos 375.550 € al año",
+   "question": "¿Cuánto facturó tu mejor servicio de migración de este tipo en un año, dentro de los últimos 10 años?",
+   "unit": "€",
+   "cite": "PCAP p.4–5 · ANX p.4",
+   "proof": "Relación de trabajos y declaración responsable con importe, fecha y destinatario"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Jefe de proyecto, DBA, coordinadores técnicos, ingenieros y QA con los años exigidos por perfil, más consultores certificados",
+   "question": "¿Tienes un equipo que cumple los años y certificaciones mínimos de cada perfil del pliego (jefe de proyecto con 10 años TIC, coordinadores con 6 años, consultores certificados)?",
+   "cite": "PCAP p.4–7 · PPT p.17–24",
+   "proof": "Currículums, certificados del fabricante y títulos"
+  },
+  {
+   "id": "partner",
+   "kind": "yesno",
+   "label": "Fabricante o partner de la plataforma",
+   "rule": "Estar acreditado por el fabricante de la plataforma de conversión (CENIA o equivalente)",
+   "question": "¿Tu empresa es fabricante o partner acreditado de la plataforma de conversión?",
+   "cite": "PCAP p.7 · ANX p.5",
+   "proof": "Certificado del fabricante"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Esquema Nacional de Seguridad",
+   "rule": "Nivel Medio del ENS",
+   "question": "¿Tu empresa tiene el Esquema Nacional de Seguridad en nivel Medio o superior?",
+   "cite": "PCAP p.7",
+   "proof": "Certificación ENS"
+  },
+  {
+   "id": "refs",
+   "kind": "number_min",
+   "min": 2,
+   "label": "Referencias de migración con la plataforma",
+   "rule": "Al menos 2 migraciones Natural/Adabas a Java finalizadas en los últimos 5 años, de 500 o más programas Natural",
+   "question": "¿Cuántas migraciones Natural/Adabas a Java con esa plataforma has terminado en los últimos 5 años (con 500 o más programas)?",
+   "unit": "",
+   "cite": "PPT p.8",
+   "proof": "Referencias firmadas por el cliente"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "front",
+   "label": "Coordinador técnico front",
+   "short": "coordinación front"
+  },
+  {
+   "id": "back",
+   "label": "Coordinador técnico back",
+   "short": "coordinación back"
+  }
+ ],
+ "roles_question": "¿Cuántos años de experiencia demostrable en proyectos TIC en entidades financieras tiene cada coordinador técnico que propones?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 80,
+   "formula": "proportional",
+   "how": "Puntos = 80 × (oferta más baja admitida ÷ tu oferta)",
+   "cite": "PCAP p.9 · ANX p.7"
+  },
+  {
+   "id": "exp_front",
+   "kind": "choice",
+   "name": "Experiencia del coordinador técnico front en entidades financieras",
+   "pts": 10,
+   "question": "¿Cuántos años de experiencia en proyectos TIC en entidades financieras demuestra tu coordinador técnico front?",
+   "options": [
+    {
+     "label": "2 años o menos",
+     "pts": 0
+    },
+    {
+     "label": "3 años",
+     "pts": 2
+    },
+    {
+     "label": "4 años",
+     "pts": 4
+    },
+    {
+     "label": "5 años",
+     "pts": 6
+    },
+    {
+     "label": "6 años",
+     "pts": 8
+    },
+    {
+     "label": "7 años o más",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.9",
+   "note": "El pliego habla de años «adicionales» pero no fija la base; se cuenta el total demostrable."
+  },
+  {
+   "id": "exp_back",
+   "kind": "choice",
+   "name": "Experiencia del coordinador técnico back en entidades financieras",
+   "pts": 10,
+   "question": "¿Cuántos años de experiencia en proyectos TIC en entidades financieras demuestra tu coordinador técnico back?",
+   "options": [
+    {
+     "label": "2 años o menos",
+     "pts": 0
+    },
+    {
+     "label": "3 años",
+     "pts": 2
+    },
+    {
+     "label": "4 años",
+     "pts": 4
+    },
+    {
+     "label": "5 años",
+     "pts": 6
+    },
+    {
+     "label": "6 años",
+     "pts": 8
+    },
+    {
+     "label": "7 años o más",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.9",
+   "note": "El pliego habla de años «adicionales» pero no fija la base; se cuenta el total demostrable."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "ANX2 p.21 · PCAP p.9–10",
+  "note": "El pliego usa la mediana, no la media: con 3 o más ofertas, baja anormal si la rebaja supera el 20 %; con dos, más del 20 % frente a la otra; con una sola, más del 25 % por debajo del valor estimado. Aquí el 20 se usa como aproximación; el PCAP remite también a valoración por precios unitarios: conviene confirmarlo con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 22760,
+  "note": "Esfuerzo estimado por el ICO en 24 meses (unas 6,5 personas a tiempo completo). Es estimación del ICO."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.4 · ANX2 p.21",
+  "note": "No hay garantía definitiva. El ICO puede exigir garantías a una oferta anormal."
+ },
+ "risk_flags": [
+  {
+   "id": "milestone",
+   "label": "Cobro del 42 % solo tras aceptar el Hito de Migración; el 58 % va por unidades técnicas aceptadas",
+   "cite": "PCAP p.3",
+   "weight": 3
+  },
+  {
+   "id": "runtime",
+   "label": "Dependencia del runtime de la plataforma: licencia perpetua a nombre del ICO incluida en el precio y plan de salida en la Fase 2",
+   "cite": "PPT p.8 · PCAP p.11",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades del 2 % por prestación defectuosa, con tope del 50 %, y penalidades por demora e incumplimiento de compromisos ofertados",
+   "cite": "PCAP p.10–11 · ANX2 p.39–41",
+   "weight": 2
+  },
+  {
+   "id": "team",
+   "label": "Equipo clave: no se cambia sin autorización del ICO; incumplirlo puede ser incumplimiento esencial",
+   "cite": "PCAP p.10 · PPT p.18",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito del tercero para toda la ejecución del contrato",
+  "ute": true,
+  "ute_note": "Se admite con compromiso firmado de constituirse y responsabilidad solidaria",
+  "subcontracting": true,
+  "subcontracting_note": "Permitida; hay que declarar en la oferta la parte, el importe y el perfil del subcontratista",
+  "cite": "ANX2 p.10, p.16, p.24 · PCAP p.11"
+ },
+ "specific_checks": [
+  {
+   "text": "Ser fabricante o partner acreditado de la plataforma de conversión. Sin esto no cumples la solvencia técnica del equipo",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "Los perfiles clave (jefe de proyecto, coordinadores y consultor CENIA) no se sustituyen sin autorización del ICO y con un solapamiento mínimo de dos semanas",
+   "cite": "PPT p.18 · PCAP p.10"
+  },
+  {
+   "text": "Declarar en la oferta qué parte subcontratas, con importe y perfil",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "Si tienes 50 o más personas: plan de igualdad inscrito y al menos un 2 % de personas con discapacidad (o medidas alternativas)",
+   "cite": "ANX2 p.23–24"
+  },
+  {
+   "text": "Los datos reales solo se tratan en entornos del ICO; en el resto se usan datos enmascarados",
+   "cite": "PPT p.27"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -8,
+   "task": "Envía tus preguntas por la Plataforma antes del 3 de diciembre a las 14:00",
+   "cite": "PCAP p.8",
+   "help": "Preguntas sobre la baja anormal y la experiencia adicional"
+  },
+  {
+   "when": -3,
+   "task": "Prepara el sobre A: DEUC, declaraciones, compromiso de UTE o de subcontratación, certificados de partner y ENS",
+   "cite": "ANX2 p.15–17 · PCAP p.7",
+   "help": "Lista de documentos (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Rellena el Anexo I con el precio y los años de experiencia de cada coordinador (sobre B, sin datos económicos en el sobre A)",
+   "cite": "PCAP p.8–9 · ANX2 p.18",
+   "help": "Simulador de precio (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El desglose de costes directos (1.046.873,61 €) incluye el IVA; sin IVA suman 865.184,80 €",
+   "cite": "PCAP p.2"
+  },
+  {
+   "text": "El reparto por fases usa costes directos en el PCAP y el total con indirectos en la memoria (Fase 1: 443.732,65 €; Fase 2: 629.269,54 €)",
+   "cite": "PCAP p.2 · ANX p.3"
+  },
+  {
+   "text": "Sistema de precio: tanto alzado en el PCAP, pero la Fase 2 se factura por UT y la baja anormal menciona precios unitarios",
+   "cite": "PCAP p.2–3 · PCAP p.9–10"
+  },
+  {
+   "text": "Baja anormal: el pliego no aclara si se aplica en conjunto o por precios unitarios",
+   "cite": "PCAP p.9–10 · ANX2 p.21"
+  },
+  {
+   "text": "Experiencia adicional: no se define el mínimo de referencia de los años adicionales",
+   "cite": "PCAP p.9 · PPT p.20–21"
+  },
+  {
+   "text": "Sobre B: la fecha de apertura privada no está rellenada",
+   "cite": "PCAP p.8"
+  }
+ ]
+}

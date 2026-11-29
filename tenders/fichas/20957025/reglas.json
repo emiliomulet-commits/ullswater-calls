@@ -1,0 +1,206 @@
+{
+ "schema": 1,
+ "id": "20957025",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento de EDITRAN para el Ayuntamiento de Torre Pacheco",
+ "buyer": "Ayuntamiento de Torre Pacheco",
+ "buyer_key": "Ayuntamiento de Torre Pacheco",
+ "province": "Murcia",
+ "cpv": "72500000",
+ "ref": "2026/17166T",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=wHEI6mOeshZrSd8H4b2soA%3D%3D",
+ "deadline": "2026-12-04",
+ "deadline_time": "23:59",
+ "questions_until": "2026-11-22",
+ "questions_cite": "PCAP p.10",
+ "opening_days": null,
+ "opening_cite": "PCAP p.13 (sin plazo fijado)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio completo: licencias, implantación, nube y mantenimiento",
+   "budget": 68100,
+   "months": 48
+  }
+ ],
+ "lots_cite": "PCAP p.3 · PCAP p.41",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: se adjudica un único contrato.",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 25537.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 25.537,50 € en el mejor de los 3 últimos ejercicios",
+   "question": "¿Cuál fue tu volumen anual de negocios en tu mejor año de los tres últimos (en el ámbito de servicios informáticos)?",
+   "unit": "€",
+   "cite": "PCAP p.43",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 11917.5,
+   "label": "Solvencia técnica",
+   "rule": "Servicios de igual o similar naturaleza (CPV 725) con importe anual acumulado de al menos 11.917,50 € en el año de mayor ejecución de los 3 últimos",
+   "question": "¿Cuánto facturaste en servicios informáticos similares en el año de mayor ejecución de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.43–44",
+   "proof": "Certificados de buena ejecución (sector público) o certificado o declaración del cliente privado"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Conformidad con el ENS",
+   "rule": "Certificación o declaración de conformidad con el Esquema Nacional de Seguridad que cubra la nube y los sistemas que se usarían",
+   "question": "¿Tienes certificación o declaración ENS vigente que cubra la nube y los sistemas de este servicio?",
+   "cite": "PPT p.9",
+   "proof": "Certificación o declaración vigente del alcance del servicio"
+  },
+  {
+   "id": "rolece",
+   "kind": "yesno",
+   "label": "Inscripción en ROLECE",
+   "rule": "Inscrito en el Registro Oficial de Licitadores a la fecha final de presentación, o solicitud acreditada",
+   "question": "¿Estás inscrito en el Registro Oficial de Licitadores (ROLECE) o tienes solicitada la inscripción?",
+   "cite": "PCAP p.7",
+   "proof": "Certificado de inscripción o justificante de la solicitud"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "PE = 100 × Omin / Oi: la oferta más baja obtiene 100 puntos y las demás, proporcionalmente",
+   "cite": "PCAP p.45–46"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.46",
+  "note": "Reglas según el número de licitadores: con uno, más de 25 unidades porcentuales bajo el presupuesto; con dos, más de 20 unidades bajo la otra oferta; con tres o más, más de 10 unidades bajo la media (tope de 25). Conviene confirmarlo con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de dedicación. El equipo lo decide la empresa; el primer año incluye 3.000 € de implantación."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "complementary_pct": null,
+  "cite": "PCAP p.16–17",
+  "note": "Garantía complementaria no activada en el cuadro (p.45–50)."
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Cobro: factura mensual con conformidad en 30 días y pago 30 días después",
+   "cite": "PCAP p.21",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de 0,60 € por cada 1.000 € y día; resolución al llegar al 5 %",
+   "cite": "PCAP p.27",
+   "weight": 2
+  },
+  {
+   "id": "cloud_cpd",
+   "label": "La nube del proveedor se mezcla con la descripción de un CPD propio",
+   "cite": "PCAP p.40 · PPT p.4–5",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite; una entidad no puede completar la solvencia de dos licitadores",
+  "ute": true,
+  "subcontracting": true,
+  "subcontracting_note": "Permitida según el cuadro; el pliego no fija porcentaje",
+  "cite": "PCAP p.6–7 · PCAP p.41 · PCAP p.50"
+ },
+ "specific_checks": [
+  {
+   "text": "Confirma con el órgano si el servicio se presta solo en la nube del proveedor o si hace falta CPD propio",
+   "cite": "PCAP p.40 · PPT p.4–5"
+  },
+  {
+   "text": "Si participaste en preparar las especificaciones, puedes ser excluido",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "No puedes instrumentar personal a través del contrato",
+   "cite": "PCAP p.3"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -3,
+   "task": "Comprueba tu inscripción en ROLECE o pide la inscripción y guarda el justificante",
+   "cite": "PCAP p.7",
+   "help": ""
+  },
+  {
+   "when": -2,
+   "task": "Firma la declaración responsable (Anexo II) y el DEUC (Anexo I) para el sobre único",
+   "cite": "PCAP p.11 · PCAP p.53–55",
+   "help": ""
+  },
+  {
+   "when": -1,
+   "task": "Rellena la oferta económica (Anexo III) sin IVA, con el desglose anual, y envía la huella y luego la oferta en 24 horas",
+   "cite": "PCAP p.9 · PCAP p.56",
+   "help": ""
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La fecha de cierre (4 dic) no aparece en los pliegos; procede de los datos del anuncio",
+   "cite": "PCAP p.47"
+  },
+  {
+   "text": "El órgano figura como Concejalía en el cuadro y como Alcaldía en los datos del anuncio",
+   "cite": "PCAP p.40"
+  },
+  {
+   "text": "Garantía: la cláusula 46 exige al menos un año, pero el cuadro no fija plazo",
+   "cite": "PCAP p.35 · PCAP p.49"
+  },
+  {
+   "text": "Facturación: factura mensual (cláusula 28) frente a desglose por años (cuadro)",
+   "cite": "PCAP p.21 · PCAP p.42"
+  },
+  {
+   "text": "El PPT describe un CPD propio mientras que el pliego habla de nube del proveedor",
+   "cite": "PPT p.4–5 · PCAP p.40"
+  },
+  {
+   "text": "El desglose no incluye partida para soporte y mantenimiento",
+   "cite": "PCAP p.42"
+  },
+  {
+   "text": "No se dice si la fórmula compara precios con o sin IVA",
+   "cite": "PCAP p.46"
+  },
+  {
+   "text": "La tabla de respuesta de prioridad media usa como denominador la prioridad alta",
+   "cite": "PPT p.8"
+  }
+ ]
+}

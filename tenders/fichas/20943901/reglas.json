@@ -1,0 +1,319 @@
+{
+ "schema": 1,
+ "id": "20943901",
+ "reviewed": "2026-11-29",
+ "title": "Vigilancia de la marisma de Plaiaundi en Irún, 12 meses",
+ "buyer": "Gobierno Vasco (Industria, Transición Energética y Sostenibilidad)",
+ "buyer_key": "Gobierno Vasco-Dirección de Servicios",
+ "province": "Gipuzkoa",
+ "cpv": "79710000",
+ "ref": "DITES/039SV/2026",
+ "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso757895/es_doc/index.html",
+ "deadline": "2026-12-07",
+ "deadline_time": "14:00",
+ "questions_until": "2026-11-30",
+ "questions_cite": "PCAP p.17",
+ "opening_days": null,
+ "opening_cite": "PCAP p.31",
+ "platform": "Kontratazio Publikoa Euskadin / Contratación Pública en Euskadi",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio completo de vigilancia de las marismas de Plaiaundi (no se divide)",
+   "budget": 16446.28,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.5",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Un único lote; no se divide el contrato.",
+ "lots_rule_cite": "PCAP p.5",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 12396.69,
+   "unit": "€",
+   "label": "Solvencia económica",
+   "rule": "Volumen de negocio anual de al menos 12.396,69 € en el mejor de los 3 últimos ejercicios",
+   "question": "¿Cuál fue tu volumen de negocio en tu mejor año de los tres últimos, en actividades de seguridad o similares?",
+   "cite": "PCAP p.13",
+   "proof": "El pliego no lo indica en esta fase (el procedimiento abreviado exime de acreditarla)"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 2,
+   "unit": "servicios",
+   "label": "Solvencia técnica",
+   "rule": "Haber prestado correctamente al menos 2 servicios de igual o similar naturaleza (seguridad) en los últimos 3 años",
+   "question": "¿Cuántos servicios de seguridad similares has prestado correctamente en los últimos 3 años?",
+   "cite": "PCAP p.13",
+   "proof": "El pliego no lo indica en esta fase (el procedimiento abreviado exime de acreditarla)"
+  },
+  {
+   "id": "registry",
+   "kind": "yesno",
+   "label": "Inscripción en el Registro de Empresas de Seguridad",
+   "rule": "Inscrita con la actividad de vigilancia y protección de bienes, establecimientos, lugares y eventos, a la fecha final de presentación de ofertas",
+   "question": "¿Tu empresa está inscrita en el Registro de Empresas de Seguridad (Ministerio del Interior o Registro de Euskadi) con la actividad de vigilancia y protección?",
+   "cite": "PCAP p.13–14 · PPT p.7",
+   "proof": "Certificado de inscripción (original, copia notarial o copia compulsada)"
+  },
+  {
+   "id": "licitador_reg",
+   "kind": "yesno",
+   "label": "Inscripción como licitadora",
+   "rule": "Inscrita en el Registro de Empresas Licitadoras de Euskadi o en el Registro Oficial del Sector Público, o con la solicitud presentada antes del cierre",
+   "question": "¿Tu empresa está inscrita en el Registro de Empresas Licitadoras de Euskadi o en el Registro Oficial del Sector Público?",
+   "cite": "PCAP p.12 · PCAP p.25",
+   "proof": "Certificado de inscripción o acuse de recibo de la solicitud"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Límite de indemnización de al menos 800.000 €, vigente durante todo el contrato",
+   "question": "¿Tienes un seguro de responsabilidad civil con límite de al menos 800.000 €, vigente durante todo el contrato?",
+   "cite": "PCAP p.7",
+   "proof": "Póliza y justificante de vigencia"
+  }
+ ],
+ "classification": {
+  "group": "M",
+  "subgroup": 2,
+  "category": 1,
+  "cite": "PCAP p.13",
+  "note": "Alternativa a la solvencia económica y técnica, no obligatoria. Norma: Real Decreto 773/2015."
+ },
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 49,
+   "formula": "pliego_22_2_2",
+   "pmax": 49,
+   "loss_below_mean": 2.45,
+   "above_mean_max": 46.55,
+   "zero_at_mean_multiple": 2,
+   "how": "49 puntos para la oferta más baja que no sea anormal. Entre esa oferta y la media se pierde como mucho 2,45 puntos. Por encima de la media, el máximo baja a 46,55 y se reduce en proporción al exceso, hasta 0 al doble de la media.",
+   "cite": "PCAP p.14",
+   "note": "El motor debe aplicar exactamente la fórmula del punto 22.2.2 (formula B usa el 95 % de 49 = 46,55). Pmin es la oferta más baja no anormal; Pmed es la media de todas las ofertas admitidas."
+  },
+  {
+   "id": "hours",
+   "kind": "choice",
+   "name": "Bolsa de horas gratuita",
+   "pts": 20,
+   "question": "¿Cuántas horas al año de bolsa gratuita para situaciones extraordinarias ofreces?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0,
+     "hours_year": 0
+    },
+    {
+     "label": "5 horas al año",
+     "pts": 8,
+     "hours_year": 5
+    },
+    {
+     "label": "10 horas al año",
+     "pts": 12,
+     "hours_year": 10
+    },
+    {
+     "label": "15 horas al año",
+     "pts": 20,
+     "hours_year": 15
+    }
+   ],
+   "cite": "PCAP p.15",
+   "note": "El pliego no dice cuántos puntos da no ofrecer bolsa; ponemos 0."
+  },
+  {
+   "id": "control24",
+   "kind": "choice",
+   "name": "Centro de control con asistencia 24 h",
+   "pts": 25,
+   "question": "¿Tienes un centro de control con asistencia 24 horas para este contrato?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 25
+    }
+   ],
+   "cite": "PCAP p.15"
+  },
+  {
+   "id": "equality",
+   "kind": "choice",
+   "name": "Igualdad y conciliación",
+   "pts": 6,
+   "question": "¿Qué medidas de conciliación te comprometes a aplicar a la plantilla del contrato?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "Una (vacaciones flexibles o permisos para acompañar a consulta médica)",
+     "pts": 3
+    },
+    {
+     "label": "Las dos",
+     "pts": 6
+    }
+   ],
+   "cite": "PCAP p.15 · PCAP p.81"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.15",
+  "note": "El pliego fija porcentajes según los puntos de los demás criterios. Aquí usamos la banda de más de 25 puntos: 10 % sobre la media (más de dos ofertas), 20 % sobre el presupuesto (una sola oferta). Si los demás criterios suman 25 puntos o menos, el límite sube al 15 % sobre la media y al 25 % sobre el presupuesto."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 730,
+  "note": "2 horas diarias durante 365 días (PPT p.4), incluidos 30 minutos de tránsito al día"
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.7",
+  "note": "El pliego dice que no procede en el abreviado, pero PCAP p.33 y p.35 piden la definitiva al mejor postor. Confirmar con el órgano."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades de 1 % a 10 % del precio por incumplir compromisos ofertados u obligaciones esenciales",
+   "cite": "PCAP p.48 · PCAP p.8",
+   "weight": 2
+  },
+  {
+   "id": "salary",
+   "label": "Salarios no inferiores al convenio estatal de seguridad; penalidad de 0,5 % a 10 %",
+   "cite": "PCAP p.48 · PCAP p.71",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Cobro mensual por certificación: 30 días para aprobar y 30 para pagar",
+   "cite": "PCAP p.49–50",
+   "weight": 1
+  },
+  {
+   "id": "presence",
+   "label": "Presencia diaria en la Ekoetxea, ficha diaria e informe mensual",
+   "cite": "PPT p.7–8",
+   "weight": 1
+  },
+  {
+   "id": "free_means",
+   "label": "Uniformes, distintivos, comunicaciones y móvil sin coste adicional",
+   "cite": "PPT p.6–7",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no regula la integración de solvencia con otras empresas en este procedimiento abreviado",
+  "ute": true,
+  "ute_note": "Se admite UTE con compromiso formal (Anexo II.4)",
+  "subcontracting": true,
+  "subcontracting_note": "Sin límites declarados; indicar las subcontratas en el Anexo II.1, apartado 9",
+  "cite": "PCAP p.9 · PCAP p.25 · PCAP p.66"
+ },
+ "specific_checks": [
+  {
+   "text": "Tu inscripción en el Registro de Empresas de Seguridad debe tener la actividad de vigilancia a la fecha final de presentación de ofertas",
+   "cite": "PCAP p.13–14 · PCAP p.16"
+  },
+  {
+   "text": "La persona coordinadora debe tener un móvil que envíe y reciba correos electrónicos",
+   "cite": "PPT p.7"
+  },
+  {
+   "text": "Si marcas las medidas de conciliación del Anexo III.4, tienes que aplicarlas a la plantilla del contrato",
+   "cite": "PCAP p.17 · PCAP p.81"
+  },
+  {
+   "text": "No ofrezcas horas de bolsa, centro de control ni medidas que no puedas cumplir: su incumplimiento lleva penalidades de 1 % a 10 %",
+   "cite": "PCAP p.48"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Envía tus preguntas por escrito a través de la Plataforma antes del 30 de noviembre",
+   "cite": "PCAP p.17",
+   "help": "Preguntas tipo sobre garantía, valor estimado y datos personales"
+  },
+  {
+   "when": -4,
+   "task": "Revisa las aclaraciones del órgano antes del 3 de diciembre (son vinculantes)",
+   "cite": "PCAP p.17",
+   "help": "Qué cambia tras las respuestas (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Reúne la inscripción en el Registro de Empresas de Seguridad, el seguro de 800.000 € y las declaraciones (Anexos II.0, II.1, II.2, II.5, II.9, II.10, III.1 a III.4)",
+   "cite": "PCAP p.16–17 · PPT p.7",
+   "help": "Lista de documentos del sobre único (próximamente)"
+  },
+  {
+   "when": 0,
+   "task": "Pulsa «firma y envío» en la plataforma antes de las 14:00 del 7 de diciembre",
+   "cite": "PCAP p.26",
+   "help": "Consejos de presentación electrónica (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El valor estimado aparece como 49.211,96 € en el punto 4.1 y como 49.338,84 € en la tabla 4.2",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "La garantía definitiva no procede según el punto 8.2, pero la cláusula 18.5 la pide al mejor postor en 7 días hábiles y el punto 21.1 la menciona",
+   "cite": "PCAP p.7 · PCAP p.33 · PCAP p.35"
+  },
+  {
+   "text": "El punto 18.2 dice que no hay tratamiento de datos personales, pero el pliego incluye el Anexo VII.2 y la cláusula 29 sobre datos",
+   "cite": "PCAP p.10 · PCAP p.43 · PCAP p.97"
+  },
+  {
+   "text": "El punto 21.6 dice que no hay adscripción obligatoria de medios, pero el 13.1.3 exige el Anexo II.2",
+   "cite": "PCAP p.14 · PCAP p.28 · PCAP p.67"
+  },
+  {
+   "text": "El texto del criterio económico habla de reducir «95 puntos»; la fórmula usa el 95 % de 49 (46,55)",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "El pliego técnico permite adaptar el horario, pero el pliego administrativo no permite modificar el contrato",
+   "cite": "PPT p.4 · PCAP p.10"
+  },
+  {
+   "text": "La fecha y hora de cierre (7 de diciembre de 2026, 14:00) no aparece en los pliegos; viene de los datos del anuncio",
+   "cite": "PPT p.8"
+  },
+  {
+   "text": "El pliego indica la plataforma de Euskadi; los datos del anuncio citan la PLACSP",
+   "cite": "PCAP p.26 · PPT p.8"
+  }
+ ]
+}

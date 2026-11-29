@@ -1,0 +1,215 @@
+{
+ "schema": 1,
+ "id": "21008576",
+ "reviewed": "2026-11-28",
+ "title": "Licencias y soporte técnico de la plataforma analítica SAS de Sanidad",
+ "buyer": "Conselleria de Sanidad (Generalitat Valenciana)",
+ "buyer_key": "Dirección General de Gestión Económica, Contratación e Infraestructuras de la Conselleria de Sanidad",
+ "province": "Valencia",
+ "cpv": "48000000",
+ "ref": "137/2027 CESDA",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=n%2FpETEkKj8Fq1DdmE7eaXg%3D%3D",
+ "deadline": "2026-12-21",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "El pliego no lo indica",
+ "opening_days": null,
+ "opening_cite": "El pliego no lo indica",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Licencias SAS, soporte técnico y parches (lote 3 del SDA)",
+   "budget": 1983224.4,
+   "months": 12
+  }
+ ],
+ "lots_cite": "ANX p.2–4",
+ "max_lots_award": 1,
+ "max_lots_per_team": null,
+ "lots_rule": "Un único lote en esta contratación.",
+ "lots_rule_cite": "ANX p.2",
+ "requirements": [
+  {
+   "id": "admission",
+   "kind": "yesno",
+   "label": "Admisión en el SDA (lote 3)",
+   "rule": "Estar admitido en el lote 3 del sistema dinámico antes de recibir la invitación",
+   "question": "¿Estás admitido en el lote 3 (paquetes de software, gran suministro) del sistema dinámico de adquisición?",
+   "cite": "PCAP p.9 · PCAP p.13 · PCAP p.22",
+   "proof": "Resolución de admisión del SDA"
+  },
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 2000000,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 2.000.000 € en el mejor de los últimos 3 años",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año de los últimos 3 (en el ámbito del objeto)?",
+   "unit": "€",
+   "cite": "PCAP p.4 · PCAP p.16–17",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 1400000,
+   "label": "Solvencia técnica",
+   "rule": "Al menos 3 suministros similares que sumen 1.400.000 € en los últimos 3 años",
+   "question": "¿Cuánto suman tus 3 principales suministros similares de los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.4 · PCAP p.21",
+   "proof": "Relación de suministros con importe, fecha y destinatario"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "linear_min",
+   "how": "La oferta más baja obtiene 100 puntos. El resto se reparte de forma lineal: 100 × (precio de licitación − oferta) / (precio de licitación − oferta más baja). Precio sin IVA.",
+   "cite": "ANX p.5"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.29",
+  "note": "Con un solo criterio (precio), el pliego remite al artículo 85 del RGLCAP y no fija porcentaje. El 20 es solo un aviso del diagnóstico, no un dato del pliego. Conviene confirmarlo con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 20,
+  "note": "Estimación de la oficina: preparar la oferta y los precios unitarios. El pliego no exige presencia."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "ANX p.5 · PCAP p.30",
+  "note": "Provisional: no se exige. Complementaria: no."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades del soporte: 5 %, 3 % y 2 % de la factura según el indicador, y 3 % si el parche tarda más de 90 días",
+   "cite": "ANX p.7",
+   "weight": 3
+  },
+  {
+   "id": "payment",
+   "label": "Pago con una única factura al final de la entrega, tras recepción y en 30 días",
+   "cite": "ANX p.6 · PCAP p.34",
+   "weight": 2
+  },
+  {
+   "id": "licence_term",
+   "label": "Licencias perpetuas en el pliego técnico frente a un contrato de 12 meses",
+   "cite": "PPT p.4 · ANX p.4",
+   "weight": 2
+  },
+  {
+   "id": "support_split",
+   "label": "Soporte no desglosado en la tabla de precios",
+   "cite": "PCAP p.25 · ANX p.3",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso por escrito de la otra entidad, que debe mantenerse durante todo el SDA. No se puede usar la solvencia de otro licitador sin ese compromiso.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.16–17 · PCAP p.38 · ANX p.6"
+ },
+ "specific_checks": [
+  {
+   "text": "Sin admisión en el lote 3 del SDA no llega la invitación, aunque cumplas la solvencia",
+   "cite": "PCAP p.26"
+  },
+  {
+   "text": "Ningún precio unitario puede superar el máximo de la tabla; si la oferta supera el presupuesto, no se admite",
+   "cite": "ANX p.3 · ANX p.5 · PCAP p.27"
+  },
+  {
+   "text": "No puedes presentarte en más de una UTE ni en dos ofertas para la misma invitación",
+   "cite": "PCAP p.27"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Confirma tu admisión en el lote 3 del SDA y revisa la documentación de solvencia",
+   "cite": "PCAP p.16–23",
+   "help": "Lista de documentos (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Pide la cotización de las licencias y confirma que puedes suministrarlas con el fabricante",
+   "cite": "PPT p.4",
+   "help": "Precios máximos por producto (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Desglosa el soporte técnico en la oferta, sin superar el 20 % anual del importe de los productos",
+   "cite": "PCAP p.25",
+   "help": "Cálculo del tope (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Presenta la oferta en la Plataforma con firma electrónica del representante legal",
+   "cite": "ANX p.5",
+   "help": "Checklist de subida (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El CPV del anuncio (30200000) no coincide con el de la invitación (48000000-8)",
+   "cite": "ANX p.2"
+  },
+  {
+   "text": "El órgano del anuncio no coincide con el de la invitación (Conseller de Sanidad, por delegación Secretario Autonómico)",
+   "cite": "ANX p.1"
+  },
+  {
+   "text": "La Plataforma fija el cierre el 21/12/2026, pero la invitación fija 25 días naturales desde el envío; con firma del 17/11/2026 sería el 12/12/2026",
+   "cite": "ANX p.2 · ANX p.7"
+  },
+  {
+   "text": "Licencias perpetuas (pliego técnico) frente a contrato de 12 meses (invitación)",
+   "cite": "PPT p.4 · ANX p.4"
+  },
+  {
+   "text": "Inicio de la vigencia: formalización (pliego técnico) frente a día siguiente a la notificación (invitación); el PCAP no exige formalización",
+   "cite": "PPT p.4 · ANX p.4 · PCAP p.30"
+  },
+  {
+   "text": "Solvencia técnica: 3 contratos que sumen 1.400.000 € (cuadro) frente a importe anual acumulado en el año de mayor ejecución (cláusulas 10.2.2.2 y 21)",
+   "cite": "PCAP p.4 · PCAP p.17 · PCAP p.21"
+  },
+  {
+   "text": "El soporte debe desglosarse y no superar el 20 % anual, pero la tabla de precios no tiene línea de soporte",
+   "cite": "PCAP p.25 · ANX p.3"
+  },
+  {
+   "text": "El PCAP indica que el SDA puede cofinanciarse con fondos europeos; la invitación dice que no procede",
+   "cite": "PCAP p.2 · ANX p.2"
+  },
+  {
+   "text": "El umbral de baja anormal no está fijado para un contrato con solo precio",
+   "cite": "PCAP p.29"
+  },
+  {
+   "text": "El pliego no indica plazo para preguntas ni fecha de apertura",
+   "cite": "ANX p.1–7"
+  }
+ ]
+}

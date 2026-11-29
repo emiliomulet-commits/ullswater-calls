@@ -1,0 +1,225 @@
+{
+ "schema": 1,
+ "id": "20132486",
+ "reviewed": "2026-11-29",
+ "title": "Homologación de software para el telecontrol del agua de ATL",
+ "buyer": "Ens d'Abastament d'Aigua Ter-Llobregat (ATL)",
+ "buyer_key": "Ens d'Abastament d'Aigua Ter Llobregat (ATL)",
+ "province": "Barcelona",
+ "cpv": "72000000",
+ "ref": "2026-0200-RTSE",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/6f889dbc-00df-4166-bf85-86a160741fca/300895019",
+ "deadline": "2028-09-28",
+ "deadline_time": "13:00",
+ "questions_until": null,
+ "questions_cite": null,
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "Plataforma de Serveis de Contractació Pública de Catalunya (PSCP) y PLYCA",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Sistema completo de consultoría y evolutivos de telecontrol (sin lotes)",
+   "budget": 200000,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.2–3",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se contrata un único sistema dinámico (PCAP p.2)",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 150000,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios en el mejor de los últimos 3 años de al menos 150.000 €",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos?",
+   "unit": "€",
+   "cite": "PCAP p.4",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil (o libros de inventario si eres autónomo)"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 70000,
+   "label": "Solvencia técnica",
+   "rule": "Servicios de la misma naturaleza en los últimos 3 años: al menos 70.000 € en el año de mayor ejecución",
+   "question": "¿Cuánto facturaste en tu mejor año de los últimos 3 en servicios de software o consultoría TI?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Relación de servicios con importe, fecha y destinatario, y certificados de buena ejecución o declaración con documentos"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificado ENS nivel medio",
+   "rule": "Certificado oficial del Esquema Nacional de Seguridad de nivel MEDIO, que presenta el adjudicatario propuesto",
+   "question": "¿Tienes el certificado oficial del Esquema Nacional de Seguridad (ENS) de nivel medio?",
+   "cite": "PCAP p.7",
+   "proof": "Certificado oficial del ENS"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Póliza de responsabilidad civil que cubra todos los riesgos del trabajo, mantenida durante todo el contrato. El pliego no fija importe mínimo",
+   "question": "¿Tienes una póliza de responsabilidad civil que cubra todo el trabajo y que mantendrías durante el contrato?",
+   "cite": "PCAP p.8 · PCAP p.3–4",
+   "proof": "Póliza y recibo de pago"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 49,
+   "formula": null,
+   "k_pct": null,
+   "single_k_pct": null,
+   "how": "El pliego no fija la fórmula del precio; se concreta en cada contrato derivado",
+   "cite": "PCAP p.6",
+   "note": "Sin fórmula publicada: el diagnóstico no puede calcular esta puntuación con precisión"
+  },
+  {
+   "id": "auto_derived",
+   "kind": "choice",
+   "name": "Criterios automáticos (definidos en cada contrato derivado)",
+   "pts": 51,
+   "question": "¿Qué criterios automáticos puntúa cada contrato derivado?",
+   "options": [
+    {
+     "label": "Pendiente: se define en cada contrato derivado",
+     "pts": 51
+    }
+   ],
+   "cite": "PCAP p.6",
+   "note": "El sistema no define estos criterios. Hasta que se conozcan, todas las ofertas reciben los mismos puntos en esta parte"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 5,
+  "single_pct": 5,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.6–7",
+  "note": "Texto contradictorio para 2 ofertas o menos; conviene confirmarlo con ATL"
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas ni dedicación; depende de cada contrato derivado"
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.8",
+  "note": "Exento de garantía definitiva (art. 107.1 LCSP). El pliego no menciona garantía provisional"
+ },
+ "risk_flags": [
+  {
+   "id": "delay_penalty",
+   "label": "Penalidad del 5 % del precio del contrato derivado por cada semana de retraso, sin tope indicado",
+   "cite": "PCAP p.8",
+   "weight": 3
+  },
+  {
+   "id": "suspension",
+   "label": "Suspensión del sistema 3 meses por no ofertar o por 3 ejecuciones defectuosas",
+   "cite": "PCAP p.8",
+   "weight": 2
+  },
+  {
+   "id": "social_penalties",
+   "label": "Penalidades de hasta el 10 % del precio por incumplir condiciones especiales",
+   "cite": "PCAP p.9",
+   "weight": 2
+  },
+  {
+   "id": "criteria_unknown",
+   "label": "El 51 % de la puntuación se define en cada contrato derivado y no se conoce antes de la invitación",
+   "cite": "PCAP p.6",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso firmado y disponibilidad real durante todo el contrato",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.13–15"
+ },
+ "specific_checks": [
+  {
+   "text": "Sin certificado ENS de nivel medio no puedes ser adjudicatario",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "Si tienes menos de 5 años, presenta títulos y técnicos en lugar de la relación de contratos previos",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "El sobre único lleva DEUC, Anexo 2, certificados tributarios y de Seguridad Social, escrituras, DNI del apoderado y póliza de RC",
+   "cite": "PCAP p.3–4"
+  },
+  {
+   "text": "Declara en el Anexo 2 si subcontratas o vas en UTE",
+   "cite": "PCAP p.13–14"
+  },
+  {
+   "text": "Si no presentas oferta a las invitaciones, puedes quedar suspendido 3 meses",
+   "cite": "PCAP p.8"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Reúne el sobre único: DEUC, Anexo 2, certificados de Hacienda y Seguridad Social, escrituras, poder, DNI y póliza de RC",
+   "cite": "PCAP p.3–4",
+   "help": "Lista de documentos del sobre único"
+  },
+  {
+   "when": -3,
+   "task": "Prepara la relación de servicios de los 3 últimos años con importes, fechas y destinatarios",
+   "cite": "PCAP p.5",
+   "help": "Modelo de relación de servicios (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El título de la Plataforma («Tramitació i execució...») no coincide con el del pliego («Establiment del Sistema Dinàmic d'Adquisició...»)",
+   "cite": "PCAP p.1 · Datos del anuncio"
+  },
+  {
+   "text": "La fecha de cierre (28/09/2028 13:00) sale de los datos del anuncio; los pliegos no la indican",
+   "cite": "Datos del anuncio"
+  },
+  {
+   "text": "Los criterios automáticos del 51 % no se definen en el sistema; se fijan en cada contrato derivado",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "Texto contradictorio sobre baja anormal con 2 ofertas o menos",
+   "cite": "PCAP p.6–7"
+  },
+  {
+   "text": "La cláusula del seguro habla de «subministrament» y no fija importe mínimo",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "El pliego remite a cláusulas generales (36, 39, 45.1.2 y 48) que no aparecen en los documentos",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "No hay fórmula de precio publicada ni plazo para preguntas",
+   "cite": "PCAP p.6"
+  }
+ ]
+}

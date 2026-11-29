@@ -1,0 +1,314 @@
+{
+ "schema": 1,
+ "id": "20980245",
+ "reviewed": "2026-11-29",
+ "title": "Nueva aplicación para gestionar incapacidades, muertes y supervivencia en MC Mutual",
+ "buyer": "MC Mutual",
+ "buyer_key": "MUTUAL MIDAT CYCLOPS, Mutua Colaboradora con la Seguridad Social nº 1",
+ "province": "Barcelona",
+ "cpv": "72200000",
+ "ref": "N202600627",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Yftn6wLU2Ni9Hd5zqvq9cg%3D%3D",
+ "deadline": "2026-12-23",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-11",
+ "questions_cite": "PCAP p.30",
+ "opening_days": null,
+ "opening_cite": "PCAP p.31 (el pliego no indica fecha de apertura)",
+ "platform": "Portal de Licitación Electrónica de MC Mutual (econtrata) y Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 50,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Proyecto completo (sin lotes)",
+   "budget": 436000,
+   "buildings": null,
+   "months": 18
+  }
+ ],
+ "lots_cite": "PCAP p.8–9",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin división en lotes. Un único lote.",
+ "lots_rule_cite": "PCAP p.8",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 436.000 € sin IVA en el mejor de los 3 últimos años cerrados",
+   "question": "¿Cuál fue tu facturación sin IVA en tu mejor año de los tres últimos cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.124",
+   "proof": "Cuentas anuales aprobadas y depositadas en el Registro Mercantil y formulario de justificación (PCAP p.183–184)"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.4666667,
+   "label": "Solvencia técnica",
+   "rule": "Servicios del mismo tipo en los últimos 3 años: en el año de mayor ejecución, al menos 203.466,67 € sin IVA (70 % del valor anual medio, ver known_issues)",
+   "question": "¿Cuánto facturaste en servicios de software, consultoría o desarrollo similares en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.126–127",
+   "proof": "Certificados de buena ejecución de clientes públicos o declaración del cliente privado (PCAP p.185–186)"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo con experiencia mínima",
+   "rule": "Jefe de proyecto y analista funcional con 4 años en los últimos 5; analistas programadores (Java y Forms), maquetador e ingeniero de IA con 2 años en los últimos 4; personal que domine una lengua oficial de Cataluña",
+   "question": "¿Tu equipo cumple la experiencia mínima de cada perfil y el idioma catalán exigidos en el pliego técnico?",
+   "cite": "PPT p.65–66",
+   "proof": "Currículums firmados y certificados de experiencia"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Póliza de responsabilidad civil de al menos 300.000 €, vigente al formalizar y durante todo el contrato",
+   "question": "¿Tienes una póliza de responsabilidad civil de al menos 300.000 € que cubra todo el contrato?",
+   "cite": "PCAP p.132",
+   "proof": "Copia de la póliza y recibo de pago"
+  },
+  {
+   "id": "quality",
+   "kind": "yesno",
+   "label": "Garantía de calidad",
+   "rule": "Certificación ISO 9001 o equivalente",
+   "question": "¿Tienes la certificación ISO 9001 o un sistema equivalente de garantía de calidad?",
+   "cite": "PCAP p.129",
+   "proof": "Certificado ISO 9001 vigente"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "jp",
+   "label": "Jefe de proyecto",
+   "short": "jefe de proyecto"
+  },
+  {
+   "id": "af",
+   "label": "Analista funcional",
+   "short": "analista funcional"
+  },
+  {
+   "id": "apj",
+   "label": "Analista programador Java",
+   "short": "programador Java"
+  },
+  {
+   "id": "apf",
+   "label": "Analista programador Forms",
+   "short": "programador Forms"
+  },
+  {
+   "id": "m",
+   "label": "Maquetador",
+   "short": "maquetador"
+  },
+  {
+   "id": "ia",
+   "label": "Ingeniero de agentes de IA",
+   "short": "ingeniero de IA"
+  }
+ ],
+ "roles_question": "¿Cuántos años de experiencia tiene cada perfil del equipo en su puesto dentro de los últimos 4 o 5 años?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 40,
+   "formula": "proportional",
+   "how": "Puntos = 40 × (oferta más baja / oferta propia), importes sin IVA",
+   "cite": "PCAP p.112"
+  },
+  {
+   "id": "guarantee",
+   "kind": "choice",
+   "name": "Garantía de la solución",
+   "pts": 10,
+   "question": "¿Cuántos meses de garantía ofreces después de la entrega de la solución?",
+   "options": [
+    {
+     "label": "6 meses (mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "9 meses",
+     "pts": 5
+    },
+    {
+     "label": "12 meses o más",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.111–112 · PPT p.70"
+  },
+  {
+   "id": "jv_solution",
+   "kind": "judgement",
+   "name": "Descripción de la solución (enfoque)",
+   "pts": 12,
+   "how": "Escala A–E: 0 · 3,6 · 6 · 8,4 · 12 puntos. Juicio de valor, sobre B",
+   "cite": "PCAP p.106–111"
+  },
+  {
+   "id": "jv_team",
+   "kind": "judgement",
+   "name": "Equipo de trabajo y certificaciones",
+   "pts": 16,
+   "how": "Escala A–E: 0 · 4,8 · 8 · 11,2 · 16 puntos. Juicio de valor, sobre B",
+   "cite": "PCAP p.106–111"
+  },
+  {
+   "id": "jv_method",
+   "kind": "judgement",
+   "name": "Metodologías de ejecución",
+   "pts": 12,
+   "how": "Plan de proyecto 6 + gestión 3 + reutilización 3, cada uno con escala 0–100 %. Juicio de valor, sobre B",
+   "cite": "PCAP p.108–111"
+  },
+  {
+   "id": "jv_tests",
+   "kind": "judgement",
+   "name": "Estrategia de pruebas y calidad",
+   "pts": 7,
+   "how": "Escala A–E: 0 · 2,1 · 3,5 · 4,9 · 7 puntos. Juicio de valor, sobre B",
+   "cite": "PCAP p.109–111"
+  },
+  {
+   "id": "jv_risk",
+   "kind": "judgement",
+   "name": "Gestión de riesgos y transición",
+   "pts": 3,
+   "how": "Escala A–E: 0 · 0,9 · 1,5 · 2,1 · 3 puntos. Juicio de valor, sobre B",
+   "cite": "PCAP p.109–111"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "tech_gate_pct": 70,
+  "cite": "PCAP p.42–43 · PCAP p.113",
+  "note": "Varios criterios: presunción de temeridad si los puntos técnicos superan el 70 % del máximo y el precio cumple el artículo 85 RGLCAP. El pliego no fija cifra de baja: confirmar con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas. Depende del equipo ofertado (PPT p.63–64)."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "provisional_pct": 0,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.114–115"
+ },
+ "risk_flags": [
+  {
+   "id": "milestones",
+   "label": "Cobro por hitos: 8, 22, 23, 23 y 24 % según fase, con acta firmada",
+   "cite": "PCAP p.148",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por retraso (1 % + 1 % por mes) y tope del 50 % total",
+   "cite": "PCAP p.140–143",
+   "weight": 2
+  },
+  {
+   "id": "rotation",
+   "label": "Máximo 4 cambios de personal; el jefe de proyecto es perfil crítico",
+   "cite": "PPT p.72",
+   "weight": 2
+  },
+  {
+   "id": "ai_cost",
+   "label": "El coste de tokens y de IA generativa corre a cargo de la empresa",
+   "cite": "PPT p.76",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite. Cada empresa presenta su DEUC y el compromiso firmado. Una empresa no puede integrar solvencia para dos licitadores.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.25 · PCAP p.70–73 · PCAP p.132 · PCAP p.154"
+ },
+ "specific_checks": [
+  {
+   "text": "Los perfiles deben cumplir la experiencia mínima y el entorno tecnológico (Java íntegro para programador Java, Forms para programador Forms)",
+   "cite": "PPT p.65–66"
+  },
+  {
+   "text": "Presentar el currículum firmado de todo el equipo antes de formalizar. Sin él no hay contrato",
+   "cite": "PPT p.66–67 · PCAP p.93"
+  },
+  {
+   "text": "No tratar datos personales reales fuera del EEE, ni directa ni indirectamente por subcontratistas",
+   "cite": "PPT p.82"
+  },
+  {
+   "text": "Declarar en la oferta dónde están los servidores y desde dónde se presta el servicio",
+   "cite": "PCAP p.64 · PCAP p.178–179"
+  },
+  {
+   "text": "Si el sobre B incluye datos del sobre C (garantía o precio), la oferta se rechaza",
+   "cite": "PCAP p.106"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Enviar las preguntas técnicas por el portal del licitador (último día: 11 de diciembre)",
+   "cite": "PCAP p.30",
+   "help": "Lista de preguntas (próximamente)"
+  },
+  {
+   "when": -10,
+   "task": "Preparar el DEUC, las declaraciones complementarias y el formulario de UTE o concurrencia individual (sobre A)",
+   "cite": "PCAP p.32–36",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Redactar la memoria técnica de 60 páginas como máximo y el resumen ejecutivo de 10 (sobre B)",
+   "cite": "PCAP p.95–97",
+   "help": "Índice de la memoria según criterios (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Completar el formulario de oferta técnica objetiva (garantía en meses) y la oferta económica sin IVA (sobre C)",
+   "cite": "PCAP p.193–195",
+   "help": "Calculadora de precio por puntos (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El contrato dura 30 meses, pero el proyecto tiene un máximo de 18 meses y un mínimo de 10. Los pliegos no aclaran qué ocurre con el resto del periodo.",
+   "cite": "PCAP p.8–9 · PPT p.9–10 · PPT p.67"
+  },
+  {
+   "text": "La solvencia técnica (203.466,67 €) es el 70 % de un valor anual medio de 290.666,67 €, que solo cuadra con 18 meses y no con los 30 del contrato.",
+   "cite": "PCAP p.127 · PCAP p.9"
+  },
+  {
+   "text": "El pliego remite a la baja anormal del artículo 85 RGLCAP sin fijar la cifra aplicable. Hay que confirmarla con el órgano de contratación.",
+   "cite": "PCAP p.42–43 · PCAP p.113"
+  },
+  {
+   "text": "El anexo de adscripción de medios dice «No procede», pero el pliego técnico exige un equipo concreto con experiencia y títulos.",
+   "cite": "PCAP p.127 · PPT p.63–66"
+  }
+ ]
+}

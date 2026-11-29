@@ -1,0 +1,287 @@
+{
+ "schema": 1,
+ "id": "21008880",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento de CCTV, accesos y audiovisual de 4 BAM en Las Palmas",
+ "buyer": "Intendencia de Las Palmas (Ministerio de Defensa)",
+ "buyer_key": "Intendente de las Palmas",
+ "province": "Las Palmas",
+ "cpv": "50640000",
+ "ref": "2026/AR45U/00002401",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=nV2qZttDFbazz8fXU2i3eQ%3D%3D",
+ "deadline": "2026-12-10",
+ "deadline_time": "11:00",
+ "questions_until": null,
+ "questions_cite": "El pliego no fija plazo para preguntas",
+ "opening_days": null,
+ "opening_cite": "PCAP p.20 (sin plazo fijado)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Mantenimiento de CCTV, accesos, audiovisual y periféricos de 4 BAM",
+   "budget": 20000,
+   "months": 6
+  }
+ ],
+ "lots_cite": "PCAP p.43",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: una sola adjudicación.",
+ "lots_rule_cite": "PCAP p.43",
+ "requirements": [
+  {
+   "id": "hsem",
+   "kind": "yesno",
+   "label": "Habilitación de seguridad de empresa",
+   "rule": "HSEM en grado RESERVADO en vigor",
+   "question": "¿Tu empresa tiene la Habilitación de Seguridad de Empresa (HSEM) en grado RESERVADO y en vigor?",
+   "cite": "PCAP p.44 · PPT p.4",
+   "proof": "Resolución de la Autoridad Nacional de Seguridad"
+  },
+  {
+   "id": "hps",
+   "kind": "yesno",
+   "label": "Personal con HPS",
+   "rule": "Los trabajadores que intervengan tienen HPS en grado RESERVADO",
+   "question": "¿Las personas de tu equipo que trabajarían en las instalaciones tienen la Habilitación Personal de Seguridad (HPS) en grado RESERVADO?",
+   "cite": "PPT p.4 · PCAP p.14",
+   "proof": "Certificados de HPS vigentes"
+  },
+  {
+   "id": "seg_privada",
+   "kind": "yesno",
+   "label": "Registro de Seguridad Privada",
+   "rule": "Inscrita en el Registro Nacional de Seguridad Privada o autonómico",
+   "question": "¿Tu empresa está inscrita en el Registro de Seguridad Privada para instalar o mantener equipos conectados a centrales de alarma o videovigilancia?",
+   "cite": "PCAP p.44",
+   "proof": "Certificado de inscripción"
+  },
+  {
+   "id": "rolece",
+   "kind": "yesno",
+   "label": "ROLECE",
+   "rule": "Inscripción en el registro de licitadores, presentada dentro del sobre",
+   "question": "¿Estás inscrito en ROLECE (Registro Oficial de Licitadores y Empresas Clasificadas)?",
+   "cite": "PCAP p.13 · PCAP p.43",
+   "proof": "Certificado ROLECE"
+  },
+  {
+   "id": "bosch",
+   "kind": "yesno",
+   "label": "Técnicos y acceso Bosch",
+   "rule": "Técnicos con conocimiento de Bosch y acceso a herramientas del fabricante o a un servicio técnico autorizado",
+   "question": "¿Tienes técnicos formados en equipos Bosch y acceso a sus herramientas, directamente o mediante un servicio técnico autorizado por Bosch?",
+   "cite": "PPT p.4",
+   "proof": "Certificados de formación y acuerdo con el servicio autorizado"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "pmo",
+   "kind": "price",
+   "name": "Descuento en mano de obra",
+   "pts": 60,
+   "formula": "linear_vrv",
+   "vrv_pct": 75,
+   "ref_budget": 20000,
+   "how": "Descuento único sobre las tarifas de 34, 29 y 28 €/h. Con un 25 % de descuento se obtienen 100 puntos; cada 1 % suma 4 puntos. Nunca por debajo del coste laboral del convenio.",
+   "cite": "PCAP p.57–58",
+   "note": "Fórmula FormuLin-PIM del pliego: 100 × (PBL − oferta) / (PBL − mejor valor de referencia). El valor de referencia es el 75 % del PBL, salvo que haya una oferta más baja."
+  },
+  {
+   "id": "pmat",
+   "kind": "price",
+   "name": "Descuento en materiales",
+   "pts": 35,
+   "formula": "linear_vrv",
+   "vrv_pct": 75,
+   "ref_budget": 20000,
+   "how": "Descuento único sobre la lista de materiales. Mismo cálculo: 25 % de descuento = 100 puntos.",
+   "cite": "PCAP p.59",
+   "note": "Mismo tipo de fórmula que la mano de obra."
+  },
+  {
+   "id": "iso",
+   "kind": "choice",
+   "name": "Certificados ISO 14001, 9001 o 45001",
+   "pts": 3,
+   "question": "¿Qué certificado ISO (o equivalente) tienes?",
+   "options": [
+    {
+     "label": "ISO 14001",
+     "pts": 1.2
+    },
+    {
+     "label": "ISO 9001",
+     "pts": 0.9
+    },
+    {
+     "label": "ISO 45001",
+     "pts": 0.9
+    },
+    {
+     "label": "Ninguno",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.60 · PCAP p.84",
+   "note": "Puntos ya ponderados por el 3 %. El pliego no aclara si pueden sumarse varios certificados; aquí se toma uno."
+  },
+  {
+   "id": "ag",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 2,
+   "question": "¿Cuánto ampliarías el plazo de garantía?",
+   "options": [
+    {
+     "label": "3 meses",
+     "pts": 0.4
+    },
+    {
+     "label": "6 meses",
+     "pts": 0.8
+    },
+    {
+     "label": "9 meses",
+     "pts": 1.2
+    },
+    {
+     "label": "12 meses",
+     "pts": 1.6
+    },
+    {
+     "label": "15 meses",
+     "pts": 2.0
+    }
+   ],
+   "cite": "PCAP p.60 · PCAP p.84",
+   "note": "Puntos ya ponderados por el 2 %."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 30,
+  "pct_all": 25,
+  "non_price_min_share": 0.9,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.61",
+  "note": "El pliego fija un umbral absoluto (30 % de baja global ponderada en precio, y 25 % con el resto de criterios al 90 %), no una media. Hay que ajustar el cálculo en engine.js. La tasa de aceptación es un supuesto nuestro."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas ni presencia. Es un mantenimiento por necesidad y pedido."
+ },
+ "guarantee": {
+  "definitive_pct": null,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.37",
+  "note": "El pliego no fija porcentaje de garantía definitiva ni provisional."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora (0,60 € por cada 1.000 € al día), instrucciones y requerimientos; tope del 50 % del precio",
+   "cite": "PCAP p.64–66 · PCAP p.70",
+   "weight": 2
+  },
+  {
+   "id": "security",
+   "label": "Si se cancelan o suspenden la HSEM o la HSES, se resuelve el contrato",
+   "cite": "PCAP p.15",
+   "weight": 3
+  },
+  {
+   "id": "materials",
+   "label": "Materiales no previstos: autorización previa, precio de mercado y tope del 10 %",
+   "cite": "PCAP p.43 · PPT p.3",
+   "weight": 2
+  },
+  {
+   "id": "schedule",
+   "label": "Horario de lunes a viernes; fuera de horario solo con aceptación previa",
+   "cite": "PCAP p.43 · PPT p.4",
+   "weight": 1
+  },
+  {
+   "id": "payment",
+   "label": "Cobro mensual tras la conformidad, con 30 días y factura por FACE",
+   "cite": "PCAP p.29–30 · PCAP p.71",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": false,
+  "integration_note": "No hay solvencia económica ni técnica que integrar: el pliego no fija cifras",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.18 · PCAP p.73 · PPT p.2"
+ },
+ "specific_checks": [
+  {
+   "text": "Indica en la oferta qué parte subcontratas, cuánto vale y quién es (los andamios son obligatorios subcontratados)",
+   "cite": "PCAP p.73 · PPT p.2"
+  },
+  {
+   "text": "Ten el HSEM y el HPS en grado RESERVADO vigentes antes de empezar, y mantenlos todo el contrato",
+   "cite": "PCAP p.44 · PCAP p.15"
+  },
+  {
+   "text": "Presenta la inscripción en el Registro de Seguridad Privada con la oferta",
+   "cite": "PCAP p.44"
+  },
+  {
+   "text": "Los certificados ISO deben ir dentro del sobre, si quieres que puntúen",
+   "cite": "PCAP p.60"
+  },
+  {
+   "text": "Firma el compromiso de adhesión al código ético del Ministerio de Defensa",
+   "cite": "PCAP p.22 · PCAP p.83"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -6,
+   "task": "Reúne HSEM, HPS y la inscripción en el Registro de Seguridad Privada, con copias vigentes",
+   "cite": "PCAP p.44",
+   "help": "Lista de documentos (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Rellena el Anexo III con los descuentos en mano de obra, materiales y los compromisos de garantía e ISO",
+   "cite": "PCAP p.81–84",
+   "help": "Calculadora de descuento (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Pide por la Plataforma las aclaraciones sobre horario, ampliación por baja y financiación de la prórroga",
+   "cite": "PCAP p.17",
+   "help": "Preguntas tipo (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El Anexo I fija horario de 7:30 a 14:30 y la cláusula de entrega de 08:00 a 13:30",
+   "cite": "PCAP p.43 · PCAP p.55"
+  },
+  {
+   "text": "La ampliación por baja aparece como SÍ y la del 10 % como NO",
+   "cite": "PCAP p.53"
+  },
+  {
+   "text": "El valor estimado incluye una prórroga de 20.000 €, pero la financiación prevista es solo de 20.000 € en 2027",
+   "cite": "PCAP p.4 · PCAP p.53"
+  },
+  {
+   "text": "La fecha y hora de cierre (10/12/2026 a las 11:00) procede del anuncio de PLACSP; los pliegos no la fijan",
+   "cite": "PCAP p.8 · PCAP p.16"
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+{
+ "schema": 1,
+ "id": "21009904",
+ "reviewed": "2026-11-29",
+ "title": "Seis conmutadores de red para la UNIA (Sevilla)",
+ "buyer": "Universidad Internacional de Andalucía (UNIA)",
+ "buyer_key": "Rectorado de la Universidad Internacional de Andalucía",
+ "province": "Sevilla",
+ "cpv": "32420000",
+ "ref": "AB28/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=4CeqKUodME0kJPJS%2BPS9vg%3D%3D",
+ "deadline": "2026-12-11",
+ "deadline_time": "10:00",
+ "questions_until": "2026-12-06",
+ "questions_cite": "PCAP p.46",
+ "opening_days": null,
+ "opening_cite": "El pliego no lo indica (PCAP p.14)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Seis conmutadores, suscripciones de cinco años y soporte (lote único)",
+   "budget": 18923.52,
+   "months": 60
+  }
+ ],
+ "lots_cite": "PCAP p.44–45",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no aplica.",
+ "lots_rule_cite": "PCAP p.44–45",
+ "requirements": [
+  {
+   "id": "matrix",
+   "kind": "yesno",
+   "label": "Matriz de cumplimiento con pruebas del fabricante",
+   "rule": "Cada requisito del PPT con cumple o no cumple, referencia, evidencia y página oficial del fabricante",
+   "question": "¿Puedes demostrar, requisito por requisito y con documentos oficiales del fabricante, que tus equipos cumplen el pliego?",
+   "cite": "PPT p.3",
+   "proof": "Matriz firmada y documentación oficial del fabricante"
+  },
+  {
+   "id": "support",
+   "kind": "yesno",
+   "label": "Soporte oficial durante 60 meses",
+   "rule": "Juniper Care Core con acceso a JTAC durante todo el periodo, o un nivel superior sin coste",
+   "question": "¿Tu oferta incluye soporte oficial del fabricante durante los 60 meses, con acceso a JTAC?",
+   "cite": "PPT p.4–5",
+   "proof": "Certificados de soporte y cobertura"
+  },
+  {
+   "id": "subs",
+   "kind": "yesno",
+   "label": "Suscripciones de gestión de 5 años a nombre de la Universidad",
+   "rule": "Seis suscripciones de 60 meses dentro de la organización Juniper Mist existente, sin crear organizaciones nuevas",
+   "question": "¿Puedes dar de alta seis suscripciones de gestión de 60 meses dentro de la organización Juniper Mist existente de la Universidad?",
+   "cite": "PPT p.5",
+   "proof": "Documentación de las suscripciones"
+  },
+  {
+   "id": "compat",
+   "kind": "yesno",
+   "label": "Compatibilidad con Juniper Mist",
+   "rule": "Si ofreces un equipo distinto al de referencia, debes demostrar la integración con pruebas concretas, no con declaraciones genéricas",
+   "question": "Si ofreces un equipo distinto al de referencia, ¿puedes demostrar con pruebas concretas que se integra en Juniper Mist?",
+   "cite": "PPT p.5",
+   "proof": "Pruebas de compatibilidad y documentación oficial"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Al menos 100.000 €, acreditado antes de adjudicar",
+   "question": "¿Tienes un seguro de responsabilidad civil de al menos 100.000 € que cubra este contrato?",
+   "cite": "PCAP p.52",
+   "proof": "Certificado de la aseguradora"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "linear_min",
+   "how": "0 puntos si ofreces el presupuesto (18.923,52 €); 100 puntos a la oferta más baja admitida; reparto lineal entre ambos. Las ofertas por encima del presupuesto se excluyen.",
+   "cite": "PCAP p.48",
+   "note": "Único criterio. Fórmula lineal sobre el presupuesto base y la oferta más baja."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 15,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.49",
+  "note": "Con una oferta: más de 25 unidades porcentuales por debajo del presupuesto. Con dos: más de 20 puntos por debajo de la otra. Con tres o más: más de 15 puntos por debajo de la media. Conviene confirmar la interpretación de «unidades porcentuales»."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de trabajo. Es un suministro con entrega en 40 días."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.50–53",
+  "note": "No se exige garantía definitiva. El pliego no indica garantía provisional."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades del 10 % (muy grave) y del 5 % (grave) del precio sin IVA",
+   "cite": "PCAP p.50–52",
+   "weight": 2
+  },
+  {
+   "id": "conformity",
+   "label": "Si la matriz o las soluciones equivalentes no se acreditan: penalidad del 3 % (567,71 €) y oferta retirada",
+   "cite": "PPT p.3 · PCAP p.48–49",
+   "weight": 3
+  },
+  {
+   "id": "confidentiality",
+   "label": "Confidencialidad de toda la información durante 10 años",
+   "cite": "PCAP p.53",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no lo indica",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.13 · PCAP p.32 · PCAP p.49"
+ },
+ "specific_checks": [
+  {
+   "text": "Cualquier equipo distinto al de referencia debe probar la compatibilidad con Juniper Mist; sin eso, la oferta no vale",
+   "cite": "PPT p.5 · PPT p.3"
+  },
+  {
+   "text": "Las suscripciones van a nombre de la Universidad y dentro de su organización Juniper Mist existente, sin crear organizaciones nuevas",
+   "cite": "PPT p.5"
+  },
+  {
+   "text": "No incluye instalación física, migración ni puesta en producción: no cuentes con ese ingreso",
+   "cite": "PPT p.1"
+  },
+  {
+   "text": "Residuos: debes entregar certificados de punto limpio o de gestor autorizado",
+   "cite": "PCAP p.49"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Reúne el sobre único: declaración responsable unificada (Anexo II), confidencialidad si procede (Anexo III), UTE si procede (Anexo IV) y proposición económica (Anexo V)",
+   "cite": "PCAP p.12–14 · PCAP p.55–60",
+   "help": "Borrador de la DRU (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Prepara la matriz de cumplimiento con la referencia comercial, la evidencia y la página del fabricante para cada requisito",
+   "cite": "PPT p.3",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -5,
+   "task": "Último día para preguntar por la Plataforma (al menos 5 días naturales antes del cierre)",
+   "cite": "PCAP p.46",
+   "help": "Preguntas sugeridas (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Presenta la oferta por la Plataforma; si envías la huella, la oferta completa debe llegar en 24 horas",
+   "cite": "PCAP p.12",
+   "help": "Checklist de presentación (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Desempate: la cláusula 10.3 enumera seis criterios, pero el Anexo I solo recoge el de discapacidad (más del 2 %)",
+   "cite": "PCAP p.15–16 · PCAP p.49"
+  },
+  {
+   "text": "Solvencia: el pliego no fija cifras de solvencia económica ni técnica",
+   "cite": "PCAP p.13 · PCAP p.47"
+  },
+  {
+   "text": "Equivalentes: el PPT admite soluciones equivalentes, pero el Anexo I justifica el precio como único criterio porque los productos están perfectamente definidos",
+   "cite": "PPT p.2 · PCAP p.47–48"
+  },
+  {
+   "text": "ENS: el PCAP prevé el Esquema Nacional de Seguridad si hay sistemas de información, pero el Anexo I indica que no hay habilitación y que no hay tratamiento de datos. Conviene preguntar",
+   "cite": "PCAP p.9 · PCAP p.47 · PCAP p.54"
+  },
+  {
+   "text": "La fecha de cierre (11/12/2026 a las 10:00) procede de los datos del anuncio, no de los pliegos. Confirmar en la Plataforma",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "El pliego no indica garantía provisional",
+   "cite": "PCAP p.46–53"
+  }
+ ]
+}

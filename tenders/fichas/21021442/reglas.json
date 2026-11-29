@@ -1,0 +1,320 @@
+{
+ "schema": 1,
+ "id": "21021442",
+ "reviewed": "2026-11-29",
+ "title": "Obra de cocina en la Escola Samuntada de Sabadell (338.384 € sin IVA)",
+ "buyer": "Departament d’Educació i Formació Professional (Generalitat de Catalunya)",
+ "buyer_key": "Departament d’Educació i Formació Professional",
+ "province": "Barcelona",
+ "cpv": "45214210",
+ "ref": "ED-2027-43",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/398fb20f-db44-484a-bdb1-6dab23bf36f6/300952791",
+ "deadline": "2026-12-18",
+ "deadline_time": "12:00",
+ "questions_until": "2026-12-06",
+ "questions_cite": "PCAP p.23",
+ "opening_days": null,
+ "opening_cite": "El pliego no fija días de apertura",
+ "platform": "Sobre Digital (Plataforma de Contratación Pública de la Generalitat)",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Obra completa: edificio anexo al comedor (cocina), Escola Samuntada de Sabadell",
+   "budget": 338384.76,
+   "months": 8
+  }
+ ],
+ "lots_cite": "PCAP p.4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: una sola obra. No procede limitación.",
+ "lots_rule_cite": "PCAP p.4",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor de los 3 últimos ejercicios de al menos el presupuesto base sin IVA (338.384,76 €)",
+   "question": "¿Cuál fue tu facturación en tu mejor año entre los 3 últimos ejercicios disponibles?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Declaración del volumen anual de negocios"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Obras similares",
+   "rule": "Tres obras iguales o similares, cada una de al menos 338.384,76 € sin IVA, ejecutadas en los últimos 5 años",
+   "question": "¿Cuántas obras de edificación similares, de al menos 338.384 € cada una, has ejecutado en los últimos 5 años?",
+   "unit": "",
+   "cite": "PCAP p.6",
+   "proof": "Certificados de buena ejecución con importe, fechas y lugar, firmados por el director de obra y ratificados por la entidad contratante"
+  },
+  {
+   "id": "staff",
+   "kind": "yesno",
+   "label": "Titulado responsable",
+   "rule": "Al menos una persona titulada (arquitecto, arquitecto técnico o ingeniero) entre los responsables de la obra",
+   "question": "¿Tienes en plantilla al menos un arquitecto, arquitecto técnico o ingeniero responsable de obras?",
+   "cite": "PCAP p.7",
+   "proof": "Títulos y contratos de trabajo"
+  },
+  {
+   "id": "workers",
+   "kind": "number_min",
+   "min": 5,
+   "label": "Plantilla de obra",
+   "rule": "Al menos 5 trabajadores no administrativos vinculados directamente a la ejecución de obras",
+   "question": "¿Cuántos trabajadores no administrativos tienes vinculados directamente a la ejecución de obras?",
+   "unit": "",
+   "cite": "PCAP p.7",
+   "proof": "Contratos y RNT o ITA"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil (solo adjudicataria)",
+   "rule": "Seguro de responsabilidad civil de 600.000 € por siniestro y año durante todo el contrato, que se aporta si te adjudican",
+   "question": "¿Tienes o podrías contratar un seguro de responsabilidad civil de 600.000 € por siniestro y año?",
+   "cite": "PCAP p.13",
+   "proof": "Póliza y certificado de vigencia"
+  }
+ ],
+ "classification": {
+  "group": "C",
+  "subgroup": 2,
+  "category": 2,
+  "required": false,
+  "cite": "PCAP p.7",
+  "note": "Voluntaria: sustituye la solvencia económica y técnica si la tienes."
+ },
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 50,
+   "formula": "linear_min",
+   "how": "Puntos según la fórmula del pliego; las ofertas por encima del presupuesto quedan excluidas",
+   "cite": "PCAP p.10",
+   "note": "La fórmula aparece como imagen en el PCAP p.10 y no se pudo leer. Usamos una aproximación lineal hasta confirmarla con el órgano."
+  },
+  {
+   "id": "guarantee_term",
+   "kind": "choice",
+   "name": "Mejora del plazo de garantía de la obra",
+   "pts": 35,
+   "question": "¿Cuántos años extra de garantía de obra puedes ofrecer sobre el año obligatorio?",
+   "options": [
+    {
+     "label": "Ninguno (1 año obligatorio)",
+     "pts": 0
+    },
+    {
+     "label": "+1 año",
+     "pts": 10
+    },
+    {
+     "label": "+2 años",
+     "pts": 20
+    },
+    {
+     "label": "+3 años",
+     "pts": 35
+    }
+   ],
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "reduction",
+   "kind": "choice",
+   "name": "Reducción del plazo de ejecución",
+   "pts": 15,
+   "question": "¿Cuántos días naturales de reducción sobre los 240 días puedes ofrecer?",
+   "options": [
+    {
+     "label": "0 días",
+     "pts": 0
+    },
+    {
+     "label": "1 día",
+     "pts": 3
+    },
+    {
+     "label": "2 días",
+     "pts": 6
+    },
+    {
+     "label": "3 días",
+     "pts": 9
+    },
+    {
+     "label": "4 días",
+     "pts": 12
+    },
+    {
+     "label": "5 días o más",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.10"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.11–12",
+  "note": "Con dos o más ofertas, el límite depende de los puntos no económicos de cada oferta (entre el 5 % y el 10 % bajo la media). La fórmula es una imagen ilegible en el PCAP p.12. Confirmar con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "Obra sin compromisos de presencia: no se estima dedicación de personal."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.12 · PCAP p.37–38",
+  "note": "El Cuadro (p.12) pide la garantía complementaria a toda adjudicataria; la cláusula 15.9 (p.38) solo si la oferta es anormal."
+ },
+ "risk_flags": [
+  {
+   "id": "late_penalty",
+   "label": "Penalidad diaria por demora: 0,60 € por cada 1.000 € sin IVA (unos 203 € al día)",
+   "cite": "PCAP p.15",
+   "weight": 2
+  },
+  {
+   "id": "guarantee_extra",
+   "label": "Garantía complementaria del 5 %, con redacción contradictoria",
+   "cite": "PCAP p.12 · PCAP p.38",
+   "weight": 2
+  },
+  {
+   "id": "improvements_breach",
+   "label": "Incumplir la mejora de garantía o la reducción ofertadas: falta grave y obligación esencial",
+   "cite": "PCAP p.14",
+   "weight": 3
+  },
+  {
+   "id": "warranty_15y",
+   "label": "Responsabilidad de 15 años por daños graves a la estructura",
+   "cite": "PCAP p.44",
+   "weight": 2
+  },
+  {
+   "id": "catalan",
+   "label": "Uso del catalán como condición especial de ejecución esencial",
+   "cite": "PCAP p.15 · PCAP p.45",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito de la entidad que presta la solvencia",
+  "ute": true,
+  "subcontracting": "Permitida. Indicar en la oferta la parte, el importe y el perfil. El subcontratista debe acreditar una obra similar por al menos el importe del subcontrato (IVA incluido)",
+  "cite": "PCAP p.13 · PCAP p.16 · PCAP p.22–23 · PCAP p.35"
+ },
+ "specific_checks": [
+  {
+   "text": "Las ofertas por encima de 338.384,76 € sin IVA quedan excluidas; sin oferta económica o sin programa de trabajo también",
+   "cite": "PCAP p.8 · PCAP p.18"
+  },
+  {
+   "text": "El sobre único debe llevar declaración responsable (Anexo 1), oferta (Anexo 2) y programa de trabajo",
+   "cite": "PCAP p.8 · PCAP p.55–57"
+  },
+  {
+   "text": "Solo una oferta por empresa; no puedes firmar otra en UTE",
+   "cite": "PCAP p.26"
+  },
+  {
+   "text": "Guardar la clave de cifrado del Sobre Digital: sin ella no se abre la oferta",
+   "cite": "PCAP p.24"
+  },
+  {
+   "text": "Documentos sin virus: si llegan infectados, puede excluirse la oferta",
+   "cite": "PCAP p.25–26"
+  },
+  {
+   "text": "Firma con certificado digital cualificado en la declaración y en la oferta",
+   "cite": "PCAP p.22"
+  },
+  {
+   "text": "Si la reducción de plazo no coincide con el programa de trabajo, prevalece el programa",
+   "cite": "PCAP p.8"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Pide aclaraciones por la Plataforma antes del 6 de diciembre",
+   "cite": "PCAP p.23",
+   "help": "Preguntas sobre la garantía complementaria y la fórmula del precio"
+  },
+  {
+   "when": -7,
+   "task": "Prepara la declaración responsable (Anexo 1) y el programa de trabajo con la reducción de plazo",
+   "cite": "PCAP p.8 · PCAP p.55",
+   "help": "Calcula los días de reducción (máximo 5)"
+  },
+  {
+   "when": -5,
+   "task": "Calcula la oferta económica (Anexo 2): precio sin IVA, IVA, mejora de garantía y reducción",
+   "cite": "PCAP p.57 · PCAP p.10",
+   "help": "Tabla de puntos (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Activa la oferta en Sobre Digital y guarda el correo de activación y las claves",
+   "cite": "PCAP p.24",
+   "help": "Guía de la Plataforma"
+  },
+  {
+   "when": -1,
+   "task": "Pasa antivirus a todos los documentos y envía la oferta; si envías en dos fases, completa el envío en 24 horas",
+   "cite": "PCAP p.25",
+   "help": "Checklist de envío"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La garantía complementaria del 5 %: el Cuadro la pide a toda adjudicataria; la cláusula 15.9 solo si la oferta es anormal",
+   "cite": "PCAP p.12 · PCAP p.38"
+  },
+  {
+   "text": "Las fórmulas de puntuación del precio y de la baja anormal son imágenes ilegibles; las reglas usan aproximaciones",
+   "cite": "PCAP p.10 · PCAP p.12"
+  },
+  {
+   "text": "El PPT solo tiene portada; las prescripciones técnicas están en el proyecto de obras, que no está en el expediente",
+   "cite": "PPT p.1 · PCAP p.18"
+  },
+  {
+   "text": "La cláusula M.3 remite a un «apartado E del informe justificativo» que no aparece en los documentos",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "Fechas del pliego: informe de 2018 y aprobación de 2018 frente a un Cuadro de 2026 y citas de informes de 12/11/2026",
+   "cite": "PCAP p.1 · PCAP p.4"
+  },
+  {
+   "text": "Destinatario de la factura en Vallès Occidental y contacto técnico en Lleida",
+   "cite": "PCAP p.16–17"
+  },
+  {
+   "text": "La fecha y hora de cierre (18/12/2026 12:00) solo constan en la cabecera del PPT, no en el PCAP",
+   "cite": "PPT p.1"
+  }
+ ]
+}

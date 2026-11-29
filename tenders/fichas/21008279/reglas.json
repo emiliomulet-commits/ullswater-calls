@@ -1,0 +1,386 @@
+{
+ "schema": 1,
+ "id": "21008279",
+ "reviewed": "2026-11-28",
+ "title": "Supervisión de la migración de EMACSA a Microsoft Dynamics 365",
+ "buyer": "EMACSA (Empresa Municipal de Aguas de Córdoba)",
+ "buyer_key": "Empresa Municipal de Aguas de Córdoba, S.A. (EMACSA)",
+ "province": "Córdoba",
+ "cpv": "72224000",
+ "ref": "2026-72",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=YFeq637g714Xhk1FZxEyvw%3D%3D",
+ "deadline": "2026-12-28",
+ "deadline_time": "14:00",
+ "questions_until": "2026-12-22",
+ "questions_cite": "PCAP p.44",
+ "opening_days": null,
+ "opening_cite": "PCAP p.46",
+ "platform": "Vortal (perfil de contratante de EMACSA)",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio completo de oficina técnica de proyecto (24 meses)",
+   "budget": 240000.0,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.40–41",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Un único lote. Cada empresa presenta una sola oferta.",
+ "lots_rule_cite": "PCAP p.13 · PCAP p.40",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 202500,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos 202.500 € sin IVA",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los tres últimos (sin IVA)?",
+   "unit": "€",
+   "cite": "PCAP p.43 · ANX p.7",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 94500,
+   "label": "Solvencia técnica",
+   "rule": "Al menos un servicio de igual o similar naturaleza de 94.500 € o más en los 3 últimos años",
+   "question": "¿Cuál es el importe del mayor servicio similar que has prestado en los 3 últimos años?",
+   "unit": "€",
+   "cite": "PCAP p.43 · ANX p.7",
+   "proof": "Certificados del cliente, o declaración con documentos del servicio"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificación ENS",
+   "rule": "Certificación ENS de categoría MEDIA vigente durante todo el contrato, con alcance sobre los sistemas del servicio",
+   "question": "¿Tienes certificación ENS de categoría media vigente que cubra los sistemas para prestar este servicio?",
+   "cite": "PCAP p.42 · PPT p.19",
+   "proof": "Certificado ENS con alcance"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Responsable (5 años dirigiendo proyectos ERP y un proyecto D365 F&O), consultor GMAO (2 años) y consultores D365 F&O por áreas",
+   "question": "¿Tienes un responsable con 5 años de experiencia en proyectos ERP y un proyecto de Dynamics 365 F&O, y un consultor de activos y mantenimiento con 2 años?",
+   "cite": "PPT p.10–12 · PCAP p.42",
+   "proof": "CV, certificados de proyectos y vida laboral"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "rof",
+   "label": "Responsable de la Oficina Técnica de Proyecto",
+   "short": "responsable"
+  },
+  {
+   "id": "gmao",
+   "label": "Consultor especialista en Gestión de Activos y Mantenimiento",
+   "short": "consultor GMAO"
+  }
+ ],
+ "roles_question": "El pliego no pide cifras por técnico para la solvencia; la experiencia de cada perfil se puntúa con años y proyectos.",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 49,
+   "formula": "proportional",
+   "how": "Vi = (Omin / Oi) × 49. La oferta más baja obtiene 49 puntos; no se admiten ofertas superiores al presupuesto.",
+   "cite": "PCAP p.46 · ANX p.9"
+  },
+  {
+   "id": "exp_rof",
+   "kind": "choice",
+   "name": "Experiencia adicional del responsable",
+   "pts": 10,
+   "question": "¿Cuántos años completos de experiencia tiene el responsable por encima de los 5 exigidos?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "1 año extra",
+     "pts": 2
+    },
+    {
+     "label": "2 años extra",
+     "pts": 4
+    },
+    {
+     "label": "3 años extra",
+     "pts": 6
+    },
+    {
+     "label": "4 años extra",
+     "pts": 8
+    },
+    {
+     "label": "5 años extra o más",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.46–47",
+   "note": "2 puntos por año completo adicional, máximo 10. Las fracciones no cuentan."
+  },
+  {
+   "id": "exp_gmao",
+   "kind": "choice",
+   "name": "Experiencia adicional del especialista en GMAO",
+   "pts": 10,
+   "question": "¿Cuántos años completos de experiencia en GMAO tiene el especialista por encima de los 2 exigidos?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "1 año extra",
+     "pts": 2
+    },
+    {
+     "label": "2 años extra",
+     "pts": 4
+    },
+    {
+     "label": "3 años extra",
+     "pts": 6
+    },
+    {
+     "label": "4 años extra",
+     "pts": 8
+    },
+    {
+     "label": "5 años extra o más",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.47 · ANX p.10",
+   "note": "2 puntos por año completo adicional, máximo 10."
+  },
+  {
+   "id": "exp_sector",
+   "kind": "choice",
+   "name": "Experiencia sectorial del equipo",
+   "pts": 9,
+   "question": "¿Cuántos proyectos acreditados tiene el equipo en entidades públicas o en agua, gas o electricidad?",
+   "options": [
+    {
+     "label": "0 proyectos",
+     "pts": 0
+    },
+    {
+     "label": "1 proyecto",
+     "pts": 1
+    },
+    {
+     "label": "2 proyectos",
+     "pts": 2
+    },
+    {
+     "label": "3 proyectos",
+     "pts": 3
+    },
+    {
+     "label": "4 proyectos",
+     "pts": 4
+    },
+    {
+     "label": "5 proyectos",
+     "pts": 5
+    },
+    {
+     "label": "6 proyectos",
+     "pts": 6
+    },
+    {
+     "label": "7 proyectos",
+     "pts": 7
+    },
+    {
+     "label": "8 proyectos",
+     "pts": 8
+    },
+    {
+     "label": "9 proyectos o más",
+     "pts": 9
+    }
+   ],
+   "cite": "PCAP p.47–48",
+   "note": "1 punto por proyecto, tope de 3 por subcriterio (responsable sector público; responsable utilities; GMAO utilities)."
+  },
+  {
+   "id": "certs_ms",
+   "kind": "choice",
+   "name": "Certificaciones Microsoft del equipo",
+   "pts": 12,
+   "question": "¿Qué certificaciones Microsoft tiene el equipo (MB-310, MB-330, AZ-305, AZ-104)?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "MB-310 o MB-330",
+     "pts": 4
+    },
+    {
+     "label": "MB-310 y MB-330",
+     "pts": 8
+    },
+    {
+     "label": "MB-310, MB-330 y una de Azure",
+     "pts": 10
+    },
+    {
+     "label": "Las cuatro",
+     "pts": 12
+    }
+   ],
+   "cite": "PCAP p.48–49 · ANX p.11",
+   "note": "Cada certificación cuenta una vez. Si la combinación no encaja, la oferta debe valorarse por la opción más próxima en la hoja."
+  },
+  {
+   "id": "certs_pm",
+   "kind": "choice",
+   "name": "Certificaciones en dirección de proyectos",
+   "pts": 10,
+   "question": "¿Qué certificaciones de dirección de proyectos tiene el responsable (PMP, PRINCE2)?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "PMP o PRINCE2 Practitioner",
+     "pts": 5
+    },
+    {
+     "label": "PMP y PRINCE2 Practitioner",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.49 · ANX p.11"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.49–50 · ANX p.12–13",
+  "note": "Con una sola oferta: más de un 20 % bajo presupuesto. Con dos: más de 15 puntos bajo la otra oferta. Con tres o más: más de 10 puntos bajo la media (con la excepción que indica el pliego). La hoja aplica 10 puntos; conviene confirmar el caso de dos ofertas."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas. La dedicación es global a precio cerrado (PPT p.19); el coste de personal depende de la plantilla que ofrezcas."
+ },
+ "guarantee": {
+  "definitive_pct": 4,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.51 · ANX p.17"
+ },
+ "risk_flags": [
+  {
+   "id": "adscription",
+   "label": "Cambio de equipo sin autorización: obligación esencial, puede llevar a la resolución",
+   "cite": "PCAP p.42 · PCAP p.53",
+   "weight": 3
+  },
+  {
+   "id": "penalties_commit",
+   "label": "1 % del precio por cada incumplimiento de compromisos ofertados, hasta 50 % en total",
+   "cite": "PCAP p.54",
+   "weight": 2
+  },
+  {
+   "id": "monthly_penalties",
+   "label": "Penalidades de 10 % y 25 % de la facturación mensual por faltas leves y graves",
+   "cite": "PCAP p.55–56 · ANX p.18",
+   "weight": 2
+  },
+  {
+   "id": "ens",
+   "label": "ENS de categoría MEDIA obligatorio durante todo el contrato",
+   "cite": "PCAP p.42 · PPT p.19",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito y responsabilidad solidaria; la misma solvencia no puede servir para dos licitadores.",
+  "ute": true,
+  "subcontracting": false,
+  "cite": "PCAP p.14–15 · PCAP p.44 · PCAP p.56"
+ },
+ "specific_checks": [
+  {
+   "text": "No puedes ser la UTE adjudicataria del lote 1 del expediente 2026-03, ni tus empresas vinculadas (art. 42 Código de Comercio)",
+   "cite": "PCAP p.39 · ANX p.3"
+  },
+  {
+   "text": "El responsable y el consultor GMAO deben estar desde el inicio; cambiarlos sin autorización puede dar lugar a la resolución",
+   "cite": "PCAP p.42 · PPT p.13"
+  },
+  {
+   "text": "Las certificaciones Microsoft deben identificar a las personas y estar adscritas al contrato",
+   "cite": "PCAP p.49"
+  },
+  {
+   "text": "Debes presentar con la oferta la declaración de ubicación de los servidores dentro de la UE",
+   "cite": "PCAP p.58 · ANX p.20"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Revisa y firma el DEUC (Anexo VIII), la declaración de subcontratación si procede y la declaración de servidores UE (Anexo XIV). Son el sobre 1.",
+   "cite": "PCAP p.45 · PCAP p.71–73 · PCAP p.93",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -6,
+   "task": "Reúne los certificados de experiencia, CV y certificaciones Microsoft y PMP/PRINCE2 de cada persona propuesta.",
+   "cite": "ANX p.15–16 · PCAP p.58–60",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -4,
+   "task": "Rellena la oferta económica por año (Anexo II.A) y la ficha de criterios (Anexo II.B). Son el sobre 3.",
+   "cite": "PCAP p.45–46 · PCAP p.61–64",
+   "help": "Simulador de puntos por precio"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP describe 3 sobres y juicio de valor en el sobre 2, pero el Anexo I y la memoria fijan 2 archivos y ningún juicio de valor",
+   "cite": "PCAP p.13–17 · PCAP p.45 · ANX p.8"
+  },
+  {
+   "text": "El umbral de solvencia económica (202.500 €) se calcula sobre el valor estimado; sobre el presupuesto daría 180.000 €. Conviene confirmarlo",
+   "cite": "PCAP p.43 · ANX p.7"
+  },
+  {
+   "text": "La fecha de cierre (28/12/2026 14:00) viene del anuncio de la Plataforma; el pliego dice 30 días naturales",
+   "cite": "PCAP p.44"
+  },
+  {
+   "text": "La duración se cuenta desde el inicio efectivo (PPT) o desde la formalización (memoria)",
+   "cite": "PPT p.18 · ANX p.5"
+  },
+  {
+   "text": "El plazo para la documentación previa es de 7 o 10 días hábiles sin decidir cuál",
+   "cite": "PCAP p.19"
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+{
+ "schema": 1,
+ "id": "21008123",
+ "reviewed": "2026-11-29",
+ "title": "Transporte y montaje de una exposición itinerante en 13 localidades de Castilla y León",
+ "buyer": "Fundación Valores CyL",
+ "buyer_key": "Patronato de la Fundación para la promoción de los valores y la identidad de Castilla y León",
+ "province": "Valladolid",
+ "cpv": "60000000",
+ "ref": "No indicado en los pliegos",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=CSGVE6J7RS170UvEyYJSGw%3D%3D",
+ "deadline": "2026-12-14",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": null,
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Contrato único: transporte, montaje, desmontaje y almacenaje en 13 sedes",
+   "budget": 45123.97,
+   "buildings": 13,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.4–8",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único, no dividido. Un solo adjudicatario.",
+ "lots_rule_cite": "PCAP p.4",
+ "requirements": [
+  {
+   "id": "registry",
+   "kind": "yesno",
+   "label": "Inscripción en registro de licitadores",
+   "rule": "Inscrito en el ROLECE o en el Registro de Licitadores de Castilla y León al cierre, o solicitud presentada antes del cierre",
+   "question": "¿Estás inscrito en el ROLECE o en el Registro de Licitadores de Castilla y León (o presentaste la solicitud antes del cierre)?",
+   "cite": "PCAP p.9–10",
+   "proof": "Certificado de inscripción o acuse de recibo de la solicitud"
+  },
+  {
+   "id": "transport_auth",
+   "kind": "yesno",
+   "label": "Autorización de transporte",
+   "rule": "Autorización de transporte público de mercancías, cuando proceda",
+   "question": "¿Tienes la autorización de transporte público de mercancías que exige tu actividad?",
+   "cite": "PPT p.3",
+   "proof": "Copia de la autorización"
+  },
+  {
+   "id": "habilitation",
+   "kind": "yesno",
+   "label": "Objeto dentro de tus fines",
+   "rule": "Si eres persona jurídica, el servicio debe estar dentro de tus estatutos",
+   "question": "¿Tus estatutos incluyen el transporte y montaje de exposiciones (si eres sociedad o fundación)?",
+   "cite": "PCAP p.9",
+   "proof": "Estatutos"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 85,
+   "formula": "linear_min",
+   "how": "85 puntos a la oferta más baja; el resto: (oferta más baja ÷ tu oferta) × 85, IVA excluido",
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "preaviso",
+   "kind": "choice",
+   "name": "Reducción del plazo de preaviso",
+   "pts": 15,
+   "question": "¿Con cuántas horas de preaviso aceptas un servicio?",
+   "options": [
+    {
+     "label": "Sin mejora (mínimo 72 horas)",
+     "pts": 0
+    },
+    {
+     "label": "48 horas",
+     "pts": 5
+    },
+    {
+     "label": "36 horas",
+     "pts": 10
+    },
+    {
+     "label": "24 horas",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.12–13 · PCAP p.30"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 25,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.13",
+  "note": "El pliego dice «más de un 25 por ciento», en sentido relativo. Con 3 o más ofertas la referencia es la media; con 2, la otra oferta; con 1, el presupuesto base."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 312,
+  "note": "Estimación nuestra: 13 sedes × 3 días de montaje y desmontaje × 8 horas. El pliego no fija horas de trabajo."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.9 · PCAP p.16",
+  "note": "No se exige garantía provisional ni definitiva"
+ },
+ "risk_flags": [
+  {
+   "id": "payment_per_sede",
+   "label": "Cobro por sede: 1/13 del precio, solo al terminar y desmontar cada sede",
+   "cite": "PCAP p.17",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades del 5 % y 10 % del precio, y resolución con el 20 % de la parte no realizada",
+   "cite": "PCAP p.21–22",
+   "weight": 2
+  },
+  {
+   "id": "tight_deadlines",
+   "label": "Montaje en 2 días naturales, desmontaje en 1, confirmación en 24 horas y preaviso de 3 días naturales",
+   "cite": "PPT p.6 · PPT p.9",
+   "weight": 3
+  },
+  {
+   "id": "no_price_review",
+   "label": "Sin revisión de precios durante tres años y ejecución a riesgo",
+   "cite": "PCAP p.9 · PCAP p.18",
+   "weight": 2
+  },
+  {
+   "id": "insurance",
+   "label": "Seguros: responsabilidad civil de 100.000 € y daños de la exposición (valor de reposición estimado en 20.000 €)",
+   "cite": "PPT p.10–11",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": false,
+  "integration_note": "No aplica: el pliego no exige solvencia",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.10 · PCAP p.20"
+ },
+ "specific_checks": [
+  {
+   "text": "El plazo de preaviso que ofrezcas pasa a ser obligación esencial: si no lo cumples, puedes perder el contrato",
+   "cite": "PCAP p.13"
+  },
+  {
+   "text": "Solo una oferta por licitador y no puedes estar en más de una UTE; si lo incumples, se excluyen todas tus ofertas",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "Tu oferta no puede superar 45.123,97 € sin IVA",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "Firma la declaración responsable (Anexo I) sin prohibiciones para contratar",
+   "cite": "PCAP p.26–28"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Rellena la declaración responsable (Anexo I) y la oferta económica (Anexo II) con la mejora de preaviso elegida",
+   "cite": "PCAP p.26–30",
+   "help": "Calculadora de oferta (próximamente)"
+  },
+  {
+   "when": -9,
+   "task": "Revisa si el almacenaje y el preaviso necesitan aclaración en la Plataforma antes del cierre",
+   "cite": "PCAP p.11",
+   "help": "Modelo de consulta (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Comprueba que todo el archivo está en PDF y firmado, y súbelo a la Plataforma",
+   "cite": "PCAP p.10–11",
+   "help": "Lista de comprobación (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La fecha y hora de cierre (14/12/2026, 23:59) no aparecen en el texto del PCAP; vienen del anuncio",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "El criterio de preaviso no aclara si la mejora es el aviso de la Fundación (mínimo 3 días) o tu confirmación (24 horas)",
+   "cite": "PCAP p.12 · PPT p.9"
+  },
+  {
+   "text": "El desglose de personal suma 17.266,95 € frente a 17.266,99 € del total",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "El pliego no fija plazo para preguntas ni fecha de apertura",
+   "cite": "PCAP p.11 · PCAP p.16"
+  },
+  {
+   "text": "La resolución menciona la subrogación de trabajadores, pero no hay cláusula de subrogación",
+   "cite": "PCAP p.21"
+  }
+ ]
+}

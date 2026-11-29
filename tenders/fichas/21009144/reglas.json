@@ -1,0 +1,206 @@
+{
+ "schema": 1,
+ "id": "21009144",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento de servidores de dos mutuas (Ibermutua y CESMA)",
+ "buyer": "Ibermutua (con CESMA)",
+ "buyer_key": "Dirección General de IBERMUTUA, Mutua Colaboradora con la Seguridad Social nº 274",
+ "province": "Madrid",
+ "cpv": "50312600",
+ "ref": "CG-2026/2815/0129",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=v%2B3crsAGBqfECtSnloz%2BZQ%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "12:00",
+ "questions_until": "2026-12-06",
+ "questions_cite": "PCAP p.21",
+ "opening_days": null,
+ "opening_cite": "El pliego no indica fecha de apertura (PCAP p.21–22)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Mantenimiento de los servidores de Ibermutua (6.300 €) y de CESMA (1.032,20 €), en una sola prestación",
+   "budget": 7332.2,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.5–7",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se adjudica un único contrato.",
+ "lots_rule_cite": "PCAP p.5 · PCAP p.17",
+ "requirements": [
+  {
+   "id": "certs",
+   "kind": "yesno",
+   "label": "Certificaciones ISO y ENS",
+   "rule": "ISO 9001, ISO 14001, ISO/IEC 20000-1, ISO/IEC 27001 vigentes, con alcance aplicable, y ENS de categoría ALTA",
+   "question": "¿Tienes vigentes las certificaciones ISO 9001, ISO 14001, ISO/IEC 20000-1, ISO/IEC 27001 y el Esquema Nacional de Seguridad en categoría ALTA, con alcance que cubra este servicio?",
+   "cite": "PPT p.1 · ANX p.1",
+   "proof": "Certificados vigentes. El pliego no indica cómo se acreditan en esta fase"
+  },
+  {
+   "id": "cisco",
+   "kind": "yesno",
+   "label": "Técnicos Cisco UCS",
+   "rule": "Personal con formación acreditada y experiencia demostrable en servidores Cisco UCS series B y C",
+   "question": "¿Tienes técnicos con formación acreditada y experiencia demostrable en servidores Cisco UCS B y C (diagnóstico, sustitución de componentes, firmware y microcódigo)?",
+   "cite": "PPT p.1 · ANX p.1",
+   "proof": "El pliego no indica documento concreto"
+  },
+  {
+   "id": "coverage",
+   "kind": "yesno",
+   "label": "Cobertura 24x7x4 con presencia",
+   "rule": "Atención 24 horas, 7 días, respuesta en menos de 15 minutos e intervención en menos de 4 horas, con presencia física si hace falta",
+   "question": "¿Puedes dar atención 24 horas, todos los días, con técnico en sitio en menos de 4 horas desde el aviso?",
+   "cite": "PPT p.4",
+   "proof": "Compromiso de niveles de servicio"
+  },
+  {
+   "id": "fixed",
+   "kind": "yesno",
+   "label": "Personal fijo y de inserción",
+   "rule": "Al menos el 20 % de las personas trabajadoras fijas y el 20 % en itinerarios de inserción",
+   "question": "¿Al menos el 20 % del personal que trabajaría en este contrato sería fijo, y otro 20 % estaría en itinerarios de inserción?",
+   "cite": "PCAP p.9–10",
+   "proof": "Declaración responsable con cada factura"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "100 × (oferta más baja ÷ tu oferta). La más barata obtiene 100 puntos y el resto, la parte proporcional.",
+   "cite": "PCAP p.16–17"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.17–18",
+  "note": "Con tres o más ofertas: 10 puntos por debajo de la media. Con dos ofertas: 20 puntos por debajo de la otra. Con una: 25 % bajo presupuesto. Tope general: 25 puntos."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de trabajo; dependen de las incidencias reales. Conviene estimar con el histórico del parque."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.9 · PCAP p.26",
+  "note": "No se exige garantía (procedimiento simplificado, artículo 159.6 f)"
+ },
+ "risk_flags": [
+  {
+   "id": "billing",
+   "label": "Factura por FACE; penalización de 15 %, 30 %, 50 % y 75 % si no se presenta así",
+   "cite": "PCAP p.12",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades: 5 % de la factura por incumplir personal fijo o inserción; 1–10 % del precio por obligaciones esenciales",
+   "cite": "PCAP p.12 · PCAP p.48",
+   "weight": 2
+  },
+  {
+   "id": "sla",
+   "label": "SLA 24x7x4: respuesta en menos de 15 minutos e intervención en menos de 4 horas, también fines de semana",
+   "cite": "PPT p.4",
+   "weight": 3
+  },
+  {
+   "id": "staffing",
+   "label": "Personal: 20 % fijos y 20 % de inserción; nóminas atrasadas más de 2 meses incumplen",
+   "cite": "PCAP p.9–10",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": false,
+  "integration_note": "Solvencia exenta: no procede integrar solvencia de otra empresa",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.11 · PCAP p.13 · PCAP p.51"
+ },
+ "specific_checks": [
+  {
+   "text": "Sin ENS ALTA ni las certificaciones ISO exigidas, la oferta no cumple el PPT y puede rechazarse",
+   "cite": "PPT p.1 · PCAP p.32"
+  },
+  {
+   "text": "No puedes subcontratar la totalidad del servicio; los subcontratistas deben cumplir las mismas condiciones especiales",
+   "cite": "PCAP p.13 · PCAP p.10"
+  },
+  {
+   "text": "Si eres la mejor oferta, debes aportar un seguro de responsabilidad civil sin franquicia a favor de Ibermutua",
+   "cite": "PCAP p.65"
+  },
+  {
+   "text": "Las ofertas por encima de 7.332,20 € sin IVA se rechazan",
+   "cite": "PCAP p.8"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -8,
+   "task": "Reúne los certificados ISO y ENS y prepara el DEUC (sobre único)",
+   "cite": "PCAP p.30 · PCAP p.62",
+   "help": "Lista de documentos (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo III.1 con el precio sin IVA y con IVA para Ibermutua y CESMA",
+   "cite": "PCAP p.87",
+   "help": "Rebaja recomendada (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Firma las declaraciones II.2, II.4, II.5, II.6 y II.9 y el seguro de responsabilidad civil",
+   "cite": "PCAP p.63–86",
+   "help": "Revisión de declaraciones (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Dos expedientes: CG-2026/2815/0129 (pliego principal) y CG-2026/5101/0187 (PPT de CESMA)",
+   "cite": "PCAP p.1 · ANX p.1"
+  },
+  {
+   "text": "Dos PPT con listas de equipos distintas (18 equipos en el de Ibermutua y 4 en el de CESMA); no se aclara cuál rige",
+   "cite": "PPT p.1–2 · ANX p.1"
+  },
+  {
+   "text": "El cuadro dice que no hay modificación, pero prevé un 20 % de modificación",
+   "cite": "PCAP p.13–14 · PCAP p.7"
+  },
+  {
+   "text": "El Anexo III.1 habla de precio total, aunque el presupuesto se divide en dos mutuas",
+   "cite": "PCAP p.87 · PCAP p.6–7"
+  },
+  {
+   "text": "Servidores: la UE para datos de salud (cuadro) frente al EEE (Anexo II.9)",
+   "cite": "PCAP p.12 · PCAP p.85"
+  },
+  {
+   "text": "Adscripción de medios: «No» en la cláusula 18.6, pero remisión a compromiso de medios",
+   "cite": "PCAP p.16 · PCAP p.11"
+  },
+  {
+   "text": "Hora de cierre (12:00) tomada del anuncio; el pliego no la indica",
+   "cite": "PCAP p.21"
+  }
+ ]
+}

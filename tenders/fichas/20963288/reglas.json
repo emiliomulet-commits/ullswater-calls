@@ -1,0 +1,231 @@
+{
+ "schema": 1,
+ "id": "20963288",
+ "reviewed": "2026-11-29",
+ "title": "Soporte anual de Solmicro ERP para la Agencia Vasca del Agua (2027-2029)",
+ "buyer": "EJIE, S.A. - Sociedad Informática del Gobierno Vasco",
+ "buyer_key": "EJIE, S.A. - Sociedad Informática del Gobierno Vasco",
+ "province": "Álava",
+ "cpv": "48440000",
+ "ref": "EJIE-2026-147",
+ "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso764614/es_doc/index.html",
+ "deadline": "2026-12-03",
+ "deadline_time": "10:00",
+ "questions_until": null,
+ "questions_cite": null,
+ "opening_days": null,
+ "opening_cite": "PCAP p.51",
+ "platform": "Plataforma de licitación electrónica de Euskadi (KontratazioA)",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Soporte y actualización anual de Solmicro ERP (V.5.R.2, 2 usuarios)",
+   "budget": 13095.0,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.11 · PCAP p.14",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único; no hay límite por lotes.",
+ "lots_rule_cite": "PCAP p.11",
+ "requirements": [
+  {
+   "id": "equality_plan",
+   "kind": "yesno",
+   "label": "Plan de igualdad",
+   "rule": "Empresas con más de 50 personas trabajadoras deben tener el plan de igualdad inscrito en el registro",
+   "question": "Si tienes más de 50 personas trabajadoras, ¿tienes el plan de igualdad inscrito en el registro?",
+   "cite": "PCAP p.30 · PCAP p.52",
+   "proof": "Resolución de inscripción del plan de igualdad"
+  },
+  {
+   "id": "manufacturer",
+   "kind": "yesno",
+   "label": "Autorización del fabricante",
+   "rule": "Autorización de la empresa fabricante y titular de las licencias para ofrecer el soporte. Los revendedores aportan además el certificado del fabricante",
+   "question": "¿Tienes autorización del fabricante y titular de las licencias de Solmicro ERP para ofrecer soporte y actualizaciones?",
+   "cite": "PCAP p.31 · PCAP p.129–131",
+   "proof": "Declaración del Anexo XVII y certificado del fabricante"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Esquema Nacional de Seguridad (categoría media)",
+   "rule": "Certificado de conformidad con el ENS, categoría media, de organismo independiente, que cubra los sistemas que dan soporte al servicio",
+   "question": "¿Tus sistemas que dan soporte al servicio tienen certificado de conformidad con el Esquema Nacional de Seguridad en categoría media?",
+   "cite": "PCAP p.24 · PCAP p.31 · PCAP p.86",
+   "proof": "Certificado de conformidad vigente",
+   "note": "La casilla de exención del PCAP p.24 contradice el texto. Confirmar con EJIE antes de presentar la oferta."
+  },
+  {
+   "id": "staff_ss",
+   "kind": "yesno",
+   "label": "Equipo en plantilla",
+   "rule": "Todo el personal que dará el servicio debe figurar en la plantilla, con alta en la Seguridad Social (ITA), antes de la formalización",
+   "question": "¿Todo el personal que daría el servicio está en tu plantilla y con alta en la Seguridad Social?",
+   "cite": "PCAP p.49 · PCAP p.55",
+   "proof": "Informe de trabajadores en activo (ITA) o equivalente"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "Pi = 100 × Omin / Oi: la oferta válida más barata obtiene 100 puntos y las demás, en proporción directa",
+   "cite": "PCAP p.32–33"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.33 · PCAP p.61",
+  "note": "La casilla de anormalidad del PCAP p.33 está sin marcar; usamos los umbrales escritos. Con dos ofertas, la regla es 20 puntos respecto de la otra oferta. Conviene confirmarlo con EJIE."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de dedicación. El soporte se presta por incidencias y consultas, sin presencia obligatoria."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.12",
+  "note": "El PCAP p.49 dice que en el súper simplificado no se exige garantía definitiva. Confirmar."
+ },
+ "risk_flags": [
+  {
+   "id": "single_invoice",
+   "label": "Pago único al inicio del contrato, con posible presupuesto variable a precios unitarios",
+   "cite": "PCAP p.17 · PCAP p.42",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 3 % por mes en mantenimiento, 5 % en incidencias muy graves y tope del 10 %",
+   "cite": "PCAP p.18–22",
+   "weight": 2
+  },
+  {
+   "id": "ens",
+   "label": "ENS en categoría media: si no se cumple, la oferta queda excluida",
+   "cite": "PCAP p.24 · PCAP p.86",
+   "weight": 3
+  },
+  {
+   "id": "team_lock",
+   "label": "Equipo y adscripción de medios esenciales: cambios sin autorización pueden resolver el contrato",
+   "cite": "PCAP p.56 · PCAP p.66",
+   "weight": 2
+  },
+  {
+   "id": "liability",
+   "label": "Responsabilidad: indemnización del daño causado más el 50 % adicional",
+   "cite": "PCAP p.69–70",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": false,
+  "integration_note": "No procede: el procedimiento súper simplificado exime de solvencia (PCAP p.49)",
+  "ute": true,
+  "ute_note": "Se admiten. Cada empresa aporta el compromiso de constituirse (Anexo XVIII). El PCAP p.23 pide solvencia de todas, lo que contradice el PCAP p.49",
+  "subcontracting": true,
+  "subcontracting_note": "Se admite con comunicación previa de al menos 15 días naturales antes de formalizar",
+  "cite": "PCAP p.13 · PCAP p.23 · PCAP p.64 · PCAP p.132"
+ },
+ "specific_checks": [
+  {
+   "text": "En la oferta de subcontratación solo puedes indicar porcentaje y perfil. Si pones importes de subcontratación en otro archivo, la oferta queda excluida",
+   "cite": "PCAP p.64 · PCAP p.76"
+  },
+  {
+   "text": "La oferta económica incluye todos los impuestos salvo el IVA y el beneficio industrial. No puede superar 13.095 € sin IVA",
+   "cite": "PCAP p.49 · PCAP p.14"
+  },
+  {
+   "text": "Si la oferta no se ajusta al pliego técnico, puntúa cero y queda excluida",
+   "cite": "PCAP p.52"
+  },
+  {
+   "text": "Hay que aportar los términos de licencia, de soporte, las guías del producto y las métricas",
+   "cite": "PCAP p.31 · PCAP p.37"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -3,
+   "task": "Pregunta a ContratacionEJIE@ejie.eus sobre el pago (único o variable), la garantía definitiva, el ENS y el CPSTIC, y pide los anexos técnicos confidenciales por lote",
+   "cite": "PCAP p.2 · PCAP p.82–83",
+   "help": "Plantilla de consulta (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Prepara el Anexo I con el importe sin IVA, el IVA y el total del periodo 2027-2029",
+   "cite": "PCAP p.92–93",
+   "help": "Cálculo de precio (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Reúne la autorización del fabricante, las licencias, el certificado ENS, el plan de igualdad si aplica y la declaración DACI",
+   "cite": "PCAP p.31 · PCAP p.129–131 · PCAP p.133",
+   "help": "Lista de documentos (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Pago: el PCAP p.17 fija pago único al inicio, pero el PCAP p.42 habla de presupuesto variable con precios unitarios",
+   "cite": "PCAP p.17 · PCAP p.42"
+  },
+  {
+   "text": "Garantía definitiva: el PCAP p.12 exige el 5 %, pero el PCAP p.49 dice que en el súper simplificado no se exige",
+   "cite": "PCAP p.12 · PCAP p.49"
+  },
+  {
+   "text": "ENS: la casilla de exención está marcada, pero el texto exige categoría media. Los componentes certificados aparecen sin marcar",
+   "cite": "PCAP p.24–25 · PCAP p.86"
+  },
+  {
+   "text": "Solvencia y UTE: el PCAP p.49 exime de solvencia, pero el PCAP p.23 pide que todas las empresas de la UTE la acrediten. Los criterios del PCAP p.27–30 están sin completar",
+   "cite": "PCAP p.23 · PCAP p.27–30 · PCAP p.49"
+  },
+  {
+   "text": "Baja anormal: la casilla del PCAP p.33 está sin marcar, aunque los umbrales están escritos",
+   "cite": "PCAP p.33"
+  },
+  {
+   "text": "Apertura: el PCAP p.51 dice que no es pública, pero el PCAP p.53.3 la describe como acto público",
+   "cite": "PCAP p.51 · PCAP p.60"
+  },
+  {
+   "text": "Plataforma: el anuncio figura en la plataforma estatal, pero el pliego exige presentar la oferta en la de Euskadi",
+   "cite": "PCAP p.23 · PCAP p.44"
+  },
+  {
+   "text": "Desempate: los textos de los criterios de desempate están sin completar («<xxx>»)",
+   "cite": "PCAP p.33"
+  },
+  {
+   "text": "Tipo de contrato: el PCAP marca suministros, pero el objeto es un servicio. El PPT tiene un pie de página de otro proyecto (Redis Enterprise)",
+   "cite": "PCAP p.1 · PPT p.1–6"
+  },
+  {
+   "text": "Fechas: la fecha límite de presentación y la de publicación del anuncio no aparecen en los pliegos; solo en los datos del anuncio. Las preguntas no tienen fecha límite en los pliegos",
+   "cite": "PCAP p.2"
+  },
+  {
+   "text": "Anexos técnicos por lote: los pliegos los citan como confidenciales, pero no los hemos recibido",
+   "cite": "PCAP p.82–83"
+  }
+ ]
+}

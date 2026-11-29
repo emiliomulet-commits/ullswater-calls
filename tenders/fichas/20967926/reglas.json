@@ -1,0 +1,198 @@
+{
+ "schema": 1,
+ "id": "20967926",
+ "reviewed": "2026-11-29",
+ "title": "Verificación de cuentas bancarias por API para el Ayuntamiento de Sevilla",
+ "buyer": "Ayuntamiento de Sevilla",
+ "buyer_key": "Órganos Directivos del Ayuntamiento de Sevilla",
+ "province": "Sevilla",
+ "cpv": "72321000",
+ "ref": "2026/SSV/001153",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=qxXgVIv22Vt70UvEyYJSGw%3D%3D",
+ "deadline": "2026-12-04",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "PCAP p.9",
+ "opening_days": 20,
+ "opening_cite": "ANX p.12",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio completo de verificación de cuentas (IBAN) por API",
+   "budget": 40000,
+   "months": 48
+  }
+ ],
+ "lots_cite": "ANX p.1–3",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no se divide (ANX p.1).",
+ "lots_rule_cite": "ANX p.1",
+ "requirements": [
+  {
+   "id": "payguard",
+   "kind": "yesno",
+   "label": "Alta en Payguard o equivalente",
+   "rule": "Estar dado de alta en Payguard o sistema equivalente antes de la adjudicación y mantenerlo durante todo el contrato",
+   "question": "¿Estás dado de alta en Payguard o en un sistema antifraude equivalente?",
+   "cite": "ANX p.6 · PPT p.4",
+   "proof": "Certificado de alta"
+  },
+  {
+   "id": "iberpay",
+   "kind": "yesno",
+   "label": "Acceso a Iberpay",
+   "rule": "Para verificar cuentas de otras entidades hay que participar en Iberpay. Si eres banco, puedes verificar tus propias cuentas con tus mecanismos internos",
+   "question": "¿Participas en Iberpay para verificar cuentas de otras entidades bancarias?",
+   "cite": "PPT p.4",
+   "proof": "El pliego no indica cómo se acredita"
+  },
+  {
+   "id": "rolece",
+   "kind": "yesno",
+   "label": "Inscripción en el registro de licitadores",
+   "rule": "Inscrito en el ROLECE o en el registro andaluz, o con la solicitud presentada antes del cierre",
+   "question": "¿Estás inscrito en el ROLECE o en el Registro de Licitadores de Andalucía, o has presentado la solicitud?",
+   "cite": "ANX p.5–6",
+   "proof": "Certificado del registro o acuse de la solicitud"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price_own",
+   "kind": "price",
+   "name": "Oferta económica: consultas de cuentas de la propia entidad",
+   "pts": 50,
+   "formula": "mean_k",
+   "k_pct": 15,
+   "single_k_pct": 20,
+   "how": "0 puntos si ofreces el precio máximo (0,10 €). El máximo para la oferta un 15 % por debajo de la media (o la más baja, si hay alguna aún más baja).",
+   "cite": "ANX p.10–11"
+  },
+  {
+   "id": "price_other",
+   "kind": "price",
+   "name": "Oferta económica: consultas de cuentas de otras entidades",
+   "pts": 50,
+   "formula": "mean_k",
+   "k_pct": 15,
+   "single_k_pct": 20,
+   "how": "0 puntos si ofreces el precio máximo (0,40 €). El máximo para la oferta un 15 % por debajo de la media (o la más baja, si hay alguna aún más baja).",
+   "cite": "ANX p.11–12"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 15,
+  "single_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "ANX p.8–9",
+  "note": "El pliego habla de «15 puntos porcentuales» sobre la media de las ofertas. Conviene confirmarlo con el órgano. Con una sola oferta, el umbral es el 20 % por debajo del presupuesto."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 40,
+  "note": "Estimación nuestra para integración, pruebas y gestión. El pliego no indica horas."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "ANX p.3–4 · PCAP p.30",
+  "note": "No procede garantía provisional ni definitiva en este procedimiento."
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Una sola factura al año, a principios de diciembre, por las consultas realizadas; el saldo limita el número de consultas",
+   "cite": "ANX p.3 · PPT p.3",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por salarios impagados (del 20 % al 100 %) y por no presentar documentos (0,2 % por día)",
+   "cite": "ANX p.7",
+   "weight": 2
+  },
+  {
+   "id": "data",
+   "label": "Protección de datos como obligación esencial; hay que declarar dónde están los servidores",
+   "cite": "ANX p.8 · ANX p.14",
+   "weight": 2
+  },
+  {
+   "id": "budget_cap",
+   "label": "El presupuesto es el máximo de gasto: si se agota, se paran las consultas",
+   "cite": "PPT p.3 · ANX p.2",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": false,
+  "integration_note": "No hay solvencia que completar: el pliego no exige solvencia en este procedimiento abreviado.",
+  "ute": true,
+  "subcontracting": null,
+  "cite": "ANX p.5 · PCAP p.29"
+ },
+ "specific_checks": [
+  {
+   "text": "Sin alta en Payguard o equivalente no puedes ser adjudicatario",
+   "cite": "ANX p.6"
+  },
+  {
+   "text": "Para verificar cuentas de otras entidades hay que participar en Iberpay",
+   "cite": "PPT p.4"
+  },
+  {
+   "text": "Hay que declarar si una empresa vinculada se presenta a la misma licitación",
+   "cite": "ANX p.19"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Confirma el alta en Payguard o equivalente y tu inscripción en el ROLECE",
+   "cite": "ANX p.5–6",
+   "help": "Lista de comprobación (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Firma la declaración responsable del Anexo II (sobre único)",
+   "cite": "ANX p.16–19",
+   "help": "Borrador del Anexo II (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el Anexo III con tus precios unitarios (máximo 0,10 € y 0,40 €) y súbelo al sobre único",
+   "cite": "ANX p.20–21",
+   "help": "Simulador de puntuación por precio (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP describe tres sobres y juicio de valor; el Anexo I fija un sobre único sin juicio de valor",
+   "cite": "PCAP p.14–15 · ANX p.5"
+  },
+  {
+   "text": "El Anexo I dice que no hay que indicar la subcontratación, pero obliga a indicar los subcontratistas de servidores y servicios asociados",
+   "cite": "ANX p.13–14 · PCAP p.44"
+  },
+  {
+   "text": "La finalidad de la cesión de datos describe herramientas de colaboración digital, no la verificación de cuentas bancarias",
+   "cite": "ANX p.14"
+  },
+  {
+   "text": "La fórmula usa el presupuesto base total (40.000 €), pero las ofertas son precios unitarios (0,10 € y 0,40 €); no se explica cómo se convierte",
+   "cite": "ANX p.10–12 · PPT p.4"
+  },
+  {
+   "text": "El PPT dice que no hay límite de consultas, pero el importe máximo limita su número",
+   "cite": "PPT p.3–4 · ANX p.2"
+  }
+ ]
+}

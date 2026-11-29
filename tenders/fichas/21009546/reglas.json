@@ -1,0 +1,228 @@
+{
+ "schema": 1,
+ "id": "21009546",
+ "reviewed": "2026-11-29",
+ "title": "Telefonía fija, móvil e internet del Ayuntamiento de El Viso",
+ "buyer": "Ayuntamiento de El Viso (Córdoba)",
+ "buyer_key": "Alcaldia del Ayuntamiento de El Viso",
+ "province": "Córdoba",
+ "cpv": "64200000",
+ "ref": "327/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=%2F9lAM2kAgE%2Fs%2BnLj3vAg5A%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "12:00",
+ "questions_until": "2026-11-27",
+ "questions_cite": "PCAP p.9",
+ "opening_days": 3,
+ "opening_cite": "PCAP p.13",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Telefonía fija, móvil e internet (contrato único)",
+   "budget": 18720,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.3–4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se adjudica un único contrato.",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 95680,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 95.680 € en el mejor de los 3 últimos ejercicios. El pliego indica que este mínimo no debe superar 1,5 veces el valor estimado salvo justificación",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año de los tres últimos disponibles?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Cuentas anuales (el pliego no concreta el documento)"
+  },
+  {
+   "id": "liability",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil o patrimonio neto (alternativa)",
+   "rule": "Seguro de responsabilidad civil profesional de 130.000 € o más durante el contrato, «en su caso». Alternativa: patrimonio neto de 130.000 € o más",
+   "question": "¿Tienes un seguro de responsabilidad civil de 130.000 € o más, o un patrimonio neto de 130.000 € o más?",
+   "cite": "PCAP p.6",
+   "proof": "Póliza y recibo, o cuentas anuales"
+  },
+  {
+   "id": "technical",
+   "kind": "yesno",
+   "label": "Experiencia en servicios similares",
+   "rule": "Relación de servicios de telecomunicaciones de igual o similar naturaleza en los últimos 3 años, con importe, fecha y destinatario. El pliego no fija una cifra mínima",
+   "question": "¿Has prestado en los últimos 3 años servicios de telefonía o internet para clientes públicos o privados, con importe, fecha y destinatario que puedas acreditar?",
+   "cite": "PCAP p.6–7",
+   "proof": "Relación de servicios, certificados o declaración del cliente"
+  },
+  {
+   "id": "registry",
+   "kind": "yesno",
+   "label": "Inscripción en el Registro de Operadores (CMT)",
+   "rule": "Estar inscrito en el Registro de Operadores de la Comisión del Mercado de las Telecomunicaciones (CMT) y tener el certificado",
+   "question": "¿Estás inscrito en el Registro de Operadores de la Comisión del Mercado de las Telecomunicaciones (CMT)?",
+   "cite": "PPT p.2",
+   "proof": "Certificado de inscripción"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Precio",
+   "pts": 100,
+   "formula": "linear_min",
+   "how": "De 0 a 100 puntos. El pliego no explica la fórmula; el motor la supone lineal respecto a la oferta más baja (confirmar con el órgano)",
+   "cite": "PCAP p.11",
+   "note": "Fórmula no indicada en el pliego"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.11–12",
+  "note": "El pliego no fija umbral de baja anormal; no lo suponemos. El 50 % de aceptación es un supuesto nuestro."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no pide equipo ni presencia en obra; el esfuerzo principal es el registro de operador y la preparación de la oferta."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.2 · PCAP p.13",
+  "note": "El cuadro indica que no hay garantía; la cláusula 16 menciona la definitiva (ver known_issues)."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora de 0,60 € por cada 1.000 € al día; resolución al sumar un 5 % del precio",
+   "cite": "PCAP p.18–19",
+   "weight": 2
+  },
+  {
+   "id": "coverage",
+   "label": "Cobertura del 90 % del interior de los edificios y soluciones sin coste adicional",
+   "cite": "PPT p.8",
+   "weight": 2
+  },
+  {
+   "id": "implantation",
+   "label": "Implantación completa en 2 meses, con plan de implantación penalizable",
+   "cite": "PPT p.1 · PPT p.6",
+   "weight": 2
+  },
+  {
+   "id": "special",
+   "label": "Condiciones especiales de ejecución; incumplirlas es muy grave",
+   "cite": "PCAP p.14 · PCAP p.19",
+   "weight": 1
+  },
+  {
+   "id": "payment",
+   "label": "Pago a 30 días desde la conformidad; facturas en 10 días",
+   "cite": "PCAP p.15–16",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no menciona la integración de solvencia",
+  "ute": true,
+  "ute_note": "Se admiten UTE; cada empresa presenta su declaración responsable",
+  "subcontracting": false,
+  "cite": "PCAP p.10 · PCAP p.18"
+ },
+ "specific_checks": [
+  {
+   "text": "Sin inscripción en el Registro de Operadores de la CMT no puedes presentarte",
+   "cite": "PPT p.2"
+  },
+  {
+   "text": "El asesoramiento comercial y personal lo presta personal de la propia operadora; no se puede ceder a distribuidores",
+   "cite": "PPT p.2"
+  },
+  {
+   "text": "No se autoriza subcontratar ni ceder el contrato",
+   "cite": "PCAP p.18"
+  },
+  {
+   "text": "El plan de implantación se presenta con la oferta; los retrasos pueden penalizarse",
+   "cite": "PPT p.6"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -9,
+   "task": "Solicita el certificado de inscripción en el Registro de Operadores de la CMT",
+   "cite": "PPT p.2",
+   "help": "Lo más urgente: sin él no hay oferta"
+  },
+  {
+   "when": -6,
+   "task": "Prepara la relación de servicios similares de los últimos 3 años (importe, fecha y destinatario)",
+   "cite": "PCAP p.6–7",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -3,
+   "task": "Rellena la declaración responsable y la proposición económica (modelos del pliego) para el sobre único",
+   "cite": "PCAP p.10 · PCAP p.23–24",
+   "help": "Borrador de la proposición (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Prepara el plan de implantación con fases y fechas, y los indicadores de cobertura y servicio",
+   "cite": "PPT p.6 · PPT p.8",
+   "help": "Plantilla del plan (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Confirma la vía de presentación y presenta la oferta antes de las 14:00 si es en registro",
+   "cite": "PCAP p.8",
+   "help": "Confirma antes el canal con el Ayuntamiento"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El pliego indica presentación solo en el registro del Ayuntamiento y sin vía electrónica; el anuncio fija el cierre a las 12:00 en la Plataforma. Preguntar",
+   "cite": "PCAP p.1 · PCAP p.8 · anuncio Plataforma"
+  },
+  {
+   "text": "El volumen de negocios exigido (95.680 €) supera 1,5 veces el valor estimado (28.080 €), límite que el mismo pliego fija salvo justificación",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "El cuadro y la cláusula 17 dicen que no hay garantía definitiva, pero la cláusula 16 exige constituirla en 7 días hábiles",
+   "cite": "PCAP p.2 · PCAP p.13"
+  },
+  {
+   "text": "El cuadro dice que no hay condiciones especiales de ejecución, pero la cláusula 21 las establece; algunas remisiones (cláusulas 24 y 30) no existen",
+   "cite": "PCAP p.2 · PCAP p.14 · PCAP p.19–20"
+  },
+  {
+   "text": "No se fija el umbral de baja anormal ni la fórmula de precio",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "El PPT menciona GPRS como tecnología de la telefonía fija y de la centralita virtual; puede ser un error de redacción",
+   "cite": "PPT p.2–3"
+  },
+  {
+   "text": "El número de terminales móviles (7) no se corresponde con una tabla legible de modelos",
+   "cite": "PPT p.2 · PPT p.7–8"
+  }
+ ]
+}

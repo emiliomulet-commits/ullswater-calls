@@ -1,0 +1,220 @@
+{
+ "schema": 1,
+ "id": "21021514",
+ "reviewed": "2026-11-29",
+ "title": "Suscripciones Elastic para la plataforma corporativa de Lantik",
+ "buyer": "LANTIK S.A. M.P.",
+ "buyer_key": "LANTIK S.A. M.P.",
+ "province": "Bizkaia",
+ "cpv": "48000000",
+ "ref": "6355",
+ "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expgebizkaia3731217/es_doc/index.html",
+ "deadline": "2026-12-28",
+ "deadline_time": "12:00",
+ "questions_until": "2026-12-16",
+ "questions_cite": "PCAP p.13",
+ "opening_days": null,
+ "opening_cite": "PCAP p.8",
+ "platform": "Plataforma de licitación electrónica de Lantik",
+ "envelopes": 3,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "5 suscripciones Elastic base y ampliación bajo demanda (3 años)",
+   "budget": 330495.0,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único; no hay división (PCAP p.2).",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.5,
+   "label": "Solvencia económica",
+   "rule": "Facturación anual en el mejor de los 3 últimos años de al menos 1,5 veces la anualidad media (165.247,50 €)",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año de los últimos 3 concluidos?",
+   "unit": "€",
+   "cite": "PCAP p.5–6",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 77115.5,
+   "label": "Solvencia técnica",
+   "rule": "Suministros o servicios similares en los 3 últimos años, con importe anual acumulado en el año de mayor ejecución de al menos el 70 % de la anualidad media (77.115,50 €)",
+   "question": "¿Cuánto facturaste en suministros o servicios similares en el año de mayor ejecución de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Relación de suministros y certificados de buena ejecución"
+  },
+  {
+   "id": "partner",
+   "kind": "yesno",
+   "label": "Certificación de partner Elastic",
+   "rule": "Certificación «Authorized Reseller Partner for Elastic», acreditada con documento del fabricante",
+   "question": "¿Tu empresa es Authorized Reseller Partner de Elastic y tienes el documento del fabricante?",
+   "cite": "PCAP p.6",
+   "proof": "Documento del fabricante"
+  },
+  {
+   "id": "insurance",
+   "kind": "number_min",
+   "min": 600000,
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Al menos 600.000 € por siniestro, vigente hasta el fin del plazo de ofertas, con compromiso de renovación",
+   "question": "¿Tu seguro de responsabilidad civil cubre al menos 600.000 € por siniestro?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Póliza y justificante de vigencia"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price_base",
+   "kind": "price",
+   "name": "Oferta económica: 5 suscripciones base",
+   "pts": 92,
+   "formula": "proportional",
+   "how": "Al precio más bajo, 92 puntos; el resto, de forma proporcional (Pi = Ofx / Ofi × Pmax)",
+   "cite": "PCAP p.7",
+   "note": "Hay dos criterios de precio (base y bajo demanda); ambos son fórmula proporcional."
+  },
+  {
+   "id": "price_demand",
+   "kind": "price",
+   "name": "Oferta económica: nuevas suscripciones bajo demanda",
+   "pts": 8,
+   "formula": "proportional",
+   "how": "Al precio más bajo, 8 puntos; el resto, de forma proporcional",
+   "cite": "PCAP p.7"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.8",
+  "note": "El pliego no fija umbral: remite al artículo 85 del RD 1098/2001. No usar un umbral sin confirmarlo con Lantik."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 12,
+  "note": "Estimación nuestra: gestión de la oferta, datos de soporte y documentación de partner. No hay ejecución en obra."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.4",
+  "note": "5 % del precio final ofertado sin IVA. Sin garantía provisional. El pliego no fija complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades: el pliego dice que no hay, pero las condiciones especiales prevén hasta el 10 %",
+   "cite": "PCAP p.8 · PCAP p.27",
+   "weight": 2
+  },
+  {
+   "id": "data_location",
+   "label": "Declarar ubicación de servidores antes de formalizar; obligación esencial",
+   "cite": "PCAP p.29",
+   "weight": 2
+  },
+  {
+   "id": "labour",
+   "label": "Condiciones laborales y sociales con penalidades (convenio, discapacidad, igualdad)",
+   "cite": "PCAP p.24–26",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Admitida según el artículo 75 LCSP; el pliego no detalla más",
+  "ute": true,
+  "subcontracting": null,
+  "subcontracting_note": "Hay que declarar la parte y el importe; no se fija tope",
+  "cite": "PCAP p.6 · PCAP p.18 · PCAP p.45"
+ },
+ "specific_checks": [
+  {
+   "text": "Tener el documento del fabricante de «Authorized Reseller Partner for Elastic»; sin él la oferta se excluye",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "Indicar en la oferta el correo electrónico para formalizar el contrato",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "Incluir los datos de acceso al soporte de Elastic (mínimo 8 contactos) y las tipologías de casos por prioridad",
+   "cite": "PPT p.4"
+  },
+  {
+   "text": "No usar tildes en nombres de archivos ni rutas; si no, la oferta no se registra",
+   "cite": "PCAP p.15"
+  },
+  {
+   "text": "No incluir información cuantificable por fórmula en el Sobre C",
+   "cite": "PCAP p.19"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Confirma la certificación de partner de Elastic y el seguro de 600.000 € por siniestro",
+   "cite": "PCAP p.5–6",
+   "help": "Lista de comprobación (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Prepara el Sobre A: DEUC y Anexo 2 firmados (y Anexo 8 si vas en UTE)",
+   "cite": "PCAP p.17–18 · PCAP p.32–45",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Prepara el Sobre C: datos de acceso y tipologías de casos del soporte",
+   "cite": "PPT p.4",
+   "help": "Plantilla (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el Anexo 1 del Sobre B: precio de las 5 base y de las nuevas suscripciones, con plazo de entrega",
+   "cite": "PCAP p.33 · PCAP p.7",
+   "help": "Rebaja recomendada por tramo (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP dice que hay penalidades «no se contemplan», pero las condiciones especiales prevén penalidades de hasta el 4 %, 7 % y 10 %",
+   "cite": "PCAP p.8 · PCAP p.27–28"
+  },
+  {
+   "text": "El PCAP remite al anuncio para el plazo. La fecha (28/12/2026 12:00) aparece solo en una nota del PPT, y el PCAP menciona la plataforma de Lantik y la de Euskadi, mientras la nota cita PLACSP",
+   "cite": "PCAP p.5 · PCAP p.9 · PPT p.7"
+  },
+  {
+   "text": "No se fija porcentaje de baja anormal; remite al artículo 85 del RD 1098/2001",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "Las ampliaciones bajo demanda tienen un máximo de 130.500 € y un precio anual de 14.500 € por suscripción, pero no se indica cuántas suscripciones pueden pedirse",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "Subrogación marcada como «no procede», pero las condiciones especiales regulan la subrogación «en su caso»",
+   "cite": "PCAP p.9 · PCAP p.25–26"
+  }
+ ]
+}

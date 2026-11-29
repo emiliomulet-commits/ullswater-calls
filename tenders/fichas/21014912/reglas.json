@@ -1,0 +1,289 @@
+{
+ "schema": 1,
+ "id": "21014912",
+ "reviewed": "2026-11-29",
+ "title": "Ampliación de la librería de cintas del Hospital Vall d'Hebron",
+ "buyer": "Institut Català de la Salut (ICS)",
+ "buyer_key": "ICS - Hospital Universitari Vall Hebron",
+ "province": "Barcelona",
+ "cpv": "30233120",
+ "ref": "CS/AH01/1101489178/26/PSS",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/40e2dad3-77c4-40db-a090-c1fc36f68626/300954254",
+ "deadline": "2026-12-14",
+ "deadline_time": "14:00",
+ "questions_until": "2026-12-02",
+ "questions_cite": "PCAP19 p.12",
+ "opening_days": null,
+ "opening_cite": "PCAP19 p.16",
+ "platform": "Plataforma de Serveis de Contractació Pública (Sobre Digital)",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Módulo de expansión, dos unidades LTO-8, rack, fuente, cables e instalación",
+   "budget": 15000,
+   "months": null
+  }
+ ],
+ "lots_cite": "PCAP2 p.1",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: un único contrato.",
+ "lots_rule_cite": "PCAP2 p.1",
+ "requirements": [
+  {
+   "id": "rel_roleceh",
+   "kind": "yesno",
+   "label": "Inscripción RELI o ROLECE",
+   "rule": "Estar inscrito en el RELI o en el ROLECE en la fecha límite de presentación",
+   "question": "¿Tu empresa está inscrita en el RELI o en el ROLECE?",
+   "cite": "PCAP19 p.8 · PCAP19 p.13",
+   "proof": "Certificado de inscripción"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificado ENS",
+   "rule": "El proveedor debe estar certificado en el Esquema Nacional de Seguridad",
+   "question": "¿Tienes el certificado del Esquema Nacional de Seguridad (ENS) vigente?",
+   "cite": "PPT p.5",
+   "proof": "Certificado ENS"
+  },
+  {
+   "id": "habil",
+   "kind": "yesno",
+   "label": "Habilitación y objeto social",
+   "rule": "Tener la habilitación exigible y que el objeto social incluya esta prestación",
+   "question": "¿El objeto social de tu empresa incluye el suministro e instalación de equipos de almacenamiento?",
+   "cite": "PCAP19 p.8",
+   "proof": "Escrituras o estatutos"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 64,
+   "formula": "proportional",
+   "how": "Puntuación según la fórmula del Anexo 4 (la fórmula no es legible en el texto aportado; a confirmar con el órgano)",
+   "cite": "PCAP4 p.1",
+   "note": "La fórmula aparece como imagen en el documento; se ha tratado como proporcional y debe confirmarse."
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Ampliación del periodo de garantía",
+   "pts": 12,
+   "question": "¿Cuántos meses de garantía ofreces por encima de los 2 años mínimos?",
+   "options": [
+    {
+     "label": "0 meses (ninguno)",
+     "pts": 0
+    },
+    {
+     "label": "3 meses",
+     "pts": 1.5
+    },
+    {
+     "label": "6 meses",
+     "pts": 3
+    },
+    {
+     "label": "9 meses",
+     "pts": 4.5
+    },
+    {
+     "label": "12 meses",
+     "pts": 6
+    },
+    {
+     "label": "18 meses",
+     "pts": 9
+    },
+    {
+     "label": "24 meses (máximo)",
+     "pts": 12
+    }
+   ],
+   "cite": "PCAP4 p.2",
+   "note": "El pliego da 0,5 puntos por mes; se usan tramos de 3 meses. El cálculo exacto es lineal."
+  },
+  {
+   "id": "delivery",
+   "kind": "choice",
+   "name": "Tiempo de aprovisionamiento",
+   "pts": 12,
+   "question": "¿En cuántas semanas entregas todo el material desde la firma?",
+   "options": [
+    {
+     "label": "6 semanas (el máximo, 0 puntos)",
+     "pts": 0
+    },
+    {
+     "label": "5 semanas",
+     "pts": 6
+    },
+    {
+     "label": "4 semanas",
+     "pts": 12
+    }
+   ],
+   "cite": "PCAP4 p.2"
+  },
+  {
+   "id": "install",
+   "kind": "choice",
+   "name": "Tiempo de instalación",
+   "pts": 12,
+   "question": "¿En cuántas semanas dejas toda la solución instalada desde la recepción?",
+   "options": [
+    {
+     "label": "2 semanas (el máximo, 0 puntos)",
+     "pts": 0
+    },
+    {
+     "label": "1 semana",
+     "pts": 12
+    }
+   ],
+   "cite": "PCAP4 p.2"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP6 p.1",
+  "note": "El Anexo 6 usa 10 puntos (3 o más ofertas) y 25 % (oferta única). El Anexo 4 usa 15 puntos y 20 %. Conviene confirmarlo con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 24,
+  "note": "Estimación: el pliego no fija horas. Incluye verificación, instalación en el hospital, pruebas, documentación y traspaso. A ajustar."
+ },
+ "guarantee": {
+  "definitive_pct": null,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP9 p.1",
+  "note": "El pliego no fija el porcentaje de garantía definitiva ni menciona la provisional."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades del 10 % por entrega tardía o incompleta y del 10 % del total por paralización",
+   "cite": "PCAP8 p.1",
+   "weight": 2
+  },
+  {
+   "id": "resolution",
+   "label": "Dos incumplimientos en dos meses pueden llevar a resolver el contrato y a prohibición de contratar de hasta 3 años",
+   "cite": "PCAP8 p.1",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Pago a 30 días naturales con factura electrónica y número de expediente obligatorio",
+   "cite": "PCAP19 p.27–29",
+   "weight": 1
+  },
+  {
+   "id": "ens",
+   "label": "Certificado ENS exigido al proveedor",
+   "cite": "PPT p.5",
+   "weight": 2
+  },
+  {
+   "id": "language",
+   "label": "Manuales y documentación técnica en catalán",
+   "cite": "PCAP19 p.22–23",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no regula la integración de solvencia (el cuadro de solvencia no se incluye)",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP19 p.9 · PCAP19 p.31–32"
+ },
+ "specific_checks": [
+  {
+   "text": "Estar inscrito en RELI o ROLECE antes del cierre",
+   "cite": "PCAP19 p.8 · PCAP19 p.13"
+  },
+  {
+   "text": "Tener el certificado ENS del proveedor, no solo cumplirlo",
+   "cite": "PPT p.5"
+  },
+  {
+   "text": "Presentar la declaración de ausencia de conflicto de intereses (anexo 19)",
+   "cite": "PCAP18 p.1"
+  },
+  {
+   "text": "Si sois fabricante o distribuidor de equipos cubiertos (servidores y almacenamiento), entregar el formulario de divulgación de fábricas en 25 días laborables desde la formalización",
+   "cite": "PCAP7 p.1"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Enviar las preguntas antes del 2 de diciembre (solvencia, garantía, fórmula de precio, IVA, ENS)",
+   "cite": "PCAP19 p.12",
+   "help": "Lista de preguntas sugeridas (próximamente)"
+  },
+  {
+   "when": -10,
+   "task": "Reunir el certificado ENS y la inscripción en RELI o ROLECE",
+   "cite": "PPT p.5 · PCAP19 p.8",
+   "help": "Checklist de documentos (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Preparar la oferta única: precio, semanas de entrega e instalación y meses de garantía (anexos 14 y 15)",
+   "cite": "PCAP19 p.13–14 · PCAP4 p.2",
+   "help": "Simulador de puntos por criterio (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Firmar la declaración responsable (anexo 9), el compromiso de medios (anexo 12) y, si procede, la intención de subcontratar (anexo 13)",
+   "cite": "PCAP19 p.13–14 · PCAP9 p.1",
+   "help": "Modelos en la ficha"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El Anexo 2 indica 15.000 € sin IVA, pero el PCAP dice que el presupuesto base incluye IVA",
+   "cite": "PCAP2 p.1 · PCAP19 p.6"
+  },
+  {
+   "text": "El Anexo 6 y el Anexo 4 dan umbrales distintos para la oferta anormal (10 y 25 % frente a 15 y 20 %)",
+   "cite": "PCAP6 p.1 · PCAP4 p.1–2"
+  },
+  {
+   "text": "El PCAP exige inscripción en RELI o ROLECE, pero el modelo de declaración permite marcar «no inscrita»",
+   "cite": "PCAP19 p.8 · PCAP9 p.1"
+  },
+  {
+   "text": "El PPT pide certificado ENS; el PCAP solo habla de cumplir el ENS",
+   "cite": "PPT p.5 · PCAP19 p.23"
+  },
+  {
+   "text": "El cuadro de características (solvencia, garantía, plazo, prórroga, precio, financiación) no está en los documentos",
+   "cite": "PCAP19 p.6–9"
+  },
+  {
+   "text": "La fórmula de precio del Anexo 4 es una imagen no legible",
+   "cite": "PCAP4 p.1"
+  },
+  {
+   "text": "La fecha y hora de cierre se toman del anuncio, no de los pliegos (que dejan la hora en blanco)",
+   "cite": "PCAP19 p.9 · anuncio"
+  }
+ ]
+}

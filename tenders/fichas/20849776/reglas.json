@@ -1,0 +1,419 @@
+{
+ "schema": 1,
+ "id": "20849776",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento de SAP y de las licencias del IAS (Salt)",
+ "buyer": "Institut d'Assistència Sanitària (IAS)",
+ "buyer_key": "Institut d'Assistència Sanitària (IAS)",
+ "province": "Girona",
+ "cpv": "72000000",
+ "ref": "CONTR/2026/000000144",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/8d9295bc-92d8-4827-8ae0-4cdd8947863a/300928221",
+ "deadline": "2026-12-04",
+ "deadline_time": "14:00",
+ "questions_until": "2026-11-22",
+ "questions_cite": "PCAP p.15",
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "Plataforma de Serveis de Contractació Pública de la Generalitat (sobre digital)",
+ "envelopes": 3,
+ "judgement_pts": 20,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Mantenimiento SAP: licencias, servidores y consultoría (2 años)",
+   "budget": 351128.1,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.3 · PPT p.2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "El pliego indica «Lots: NO», pero la cláusula 11.1 habla de dos lotes. Tratado como lote único.",
+ "lots_rule_cite": "PCAP p.3 · PCAP p.12",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "yesno",
+   "label": "Solvencia económica (volumen de negocio)",
+   "rule": "Volumen anual de negocio en el ámbito del contrato, en el mejor de los 3 últimos años. El pliego no fija cifra: su techo es 1,5 veces el valor estimado (1.165.649,52 €)",
+   "question": "¿Tu facturación anual en servicios de este tipo, en tu mejor año de los últimos 3, es suficiente para un contrato de 777.000 € en dos años?",
+   "cite": "PCAP p.4",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "rc_insurance",
+   "kind": "number_min",
+   "min": 100000,
+   "label": "Seguro de responsabilidad civil profesional",
+   "rule": "Seguro de responsabilidad civil por riesgos profesionales de al menos 100.000 €",
+   "question": "¿Cuál es tu seguro de responsabilidad civil por riesgos profesionales (en euros)?",
+   "unit": "€",
+   "cite": "PCAP p.4",
+   "proof": "Póliza y recibo"
+  },
+  {
+   "id": "equity",
+   "kind": "yesno",
+   "label": "Patrimonio neto o ratio activos/pasivos",
+   "rule": "Patrimonio neto o ratio entre activos y pasivos de al menos 100.000 € al cierre del último ejercicio (basta cumplir uno de los dos medios)",
+   "question": "¿Tu patrimonio neto al cierre del último ejercicio es de al menos 100.000 €, o cumples el ratio activos/pasivos equivalente?",
+   "cite": "PCAP p.4",
+   "proof": "Cuentas anuales"
+  },
+  {
+   "id": "similar",
+   "kind": "yesno",
+   "label": "Solvencia técnica (servicios similares)",
+   "rule": "Servicios de igual o similar naturaleza de los últimos 5 años, con fecha, importe y destinatario, acreditados con certificados. No hay cifra mínima",
+   "question": "¿Has prestado en los últimos 5 años servicios de mantenimiento o consultoría SAP similares, con certificado de cliente (fecha, importe y destinatario)?",
+   "cite": "PCAP p.4",
+   "proof": "Certificados de buena ejecución de los clientes"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificación ENS nivel ALTO",
+   "rule": "Cumplimiento del Esquema Nacional de Seguridad en nivel ALTO como mínimo, acreditado en el sobre técnico y mantenido durante todo el contrato",
+   "question": "¿Tienes certificado ENS (Esquema Nacional de Seguridad) de nivel ALTO, o puedes obtenerlo antes de la adjudicación?",
+   "cite": "PPT p.9 · PPT p.7",
+   "proof": "Certificado ENS en vigor"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo: perfiles SAP con CV",
+   "rule": "Relación de perfiles técnicos con currículum, funciones, conocimientos y experiencia, con compromiso de adscripción",
+   "question": "¿Tienes el equipo de perfiles SAP con currículum, funciones y experiencia que pide el pliego?",
+   "cite": "PPT p.5 · PCAP p.12",
+   "proof": "Currículum y compromiso firmado"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 60,
+   "formula": "linear_min",
+   "how": "La oferta más económica que cumpla los requisitos obtiene 60 puntos. Las demás, según una fórmula con factor de modulación M = 1,6. La fórmula no se reproduce en el texto del pliego.",
+   "cite": "PPT p.11",
+   "note": "Confirmar la fórmula con el órgano. El factor M = 1,6 sugiere una curva no lineal; hemos usado «linear_min» como aproximación."
+  },
+  {
+   "id": "cert_itil",
+   "kind": "choice",
+   "name": "Consultores con ITIL Foundation",
+   "pts": 3,
+   "question": "¿Cuántos consultores de tu equipo tienen certificación ITIL Foundation?",
+   "options": [
+    {
+     "label": "0 consultores",
+     "pts": 0
+    },
+    {
+     "label": "1 consultor",
+     "pts": 1
+    },
+    {
+     "label": "2 consultores",
+     "pts": 2
+    },
+    {
+     "label": "3 o más consultores",
+     "pts": 3
+    }
+   ],
+   "cite": "PPT p.11"
+  },
+  {
+   "id": "cert_dbadm",
+   "kind": "choice",
+   "name": "Consultores con C_DBADM (SAP HANA)",
+   "pts": 3,
+   "question": "¿Cuántos consultores de tu equipo tienen la certificación SAP C_DBADM (Database Administrator, SAP HANA)?",
+   "options": [
+    {
+     "label": "0 consultores",
+     "pts": 0
+    },
+    {
+     "label": "1 consultor",
+     "pts": 1
+    },
+    {
+     "label": "2 consultores",
+     "pts": 2
+    },
+    {
+     "label": "3 o más consultores",
+     "pts": 3
+    }
+   ],
+   "cite": "PPT p.11"
+  },
+  {
+   "id": "cert_tadm",
+   "kind": "choice",
+   "name": "Consultores con C_TADM (S/4HANA)",
+   "pts": 3,
+   "question": "¿Cuántos consultores de tu equipo tienen la certificación SAP C_TADM (S/4HANA System Administration)?",
+   "options": [
+    {
+     "label": "0 consultores",
+     "pts": 0
+    },
+    {
+     "label": "1 consultor",
+     "pts": 1
+    },
+    {
+     "label": "2 consultores",
+     "pts": 2
+    },
+    {
+     "label": "3 o más consultores",
+     "pts": 3
+    }
+   ],
+   "cite": "PPT p.11"
+  },
+  {
+   "id": "cert_e_s4con",
+   "kind": "choice",
+   "name": "Consultores con E_S4CON",
+   "pts": 3,
+   "question": "¿Cuántos consultores de tu equipo tienen la certificación SAP E_S4CON (conversión y upgrade a S/4HANA)?",
+   "options": [
+    {
+     "label": "0 consultores",
+     "pts": 0
+    },
+    {
+     "label": "1 consultor",
+     "pts": 1
+    },
+    {
+     "label": "2 consultores",
+     "pts": 2
+    },
+    {
+     "label": "3 o más consultores",
+     "pts": 3
+    }
+   ],
+   "cite": "PPT p.11"
+  },
+  {
+   "id": "partner",
+   "kind": "choice",
+   "name": "Partner de SAP",
+   "pts": 2,
+   "question": "¿Qué certificación de partner de SAP tiene tu empresa?",
+   "options": [
+    {
+     "label": "PCoE Gold Partner",
+     "pts": 2
+    },
+    {
+     "label": "PCoE Silver Partner",
+     "pts": 1
+    },
+    {
+     "label": "Ninguna de las anteriores",
+     "pts": 0
+    }
+   ],
+   "cite": "PPT p.11–12"
+  },
+  {
+   "id": "quality",
+   "kind": "choice",
+   "name": "Certificados ISO 27001, ISO 9001 e ISO 20000",
+   "pts": 3,
+   "question": "¿Cuántas de estas certificaciones tiene tu empresa: ISO 27001, ISO 9001 e ISO 20000?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "1 certificado",
+     "pts": 1
+    },
+    {
+     "label": "2 certificados",
+     "pts": 2
+    },
+    {
+     "label": "Los 3 certificados",
+     "pts": 3
+    }
+   ],
+   "cite": "PPT p.12"
+  },
+  {
+   "id": "refs_health",
+   "kind": "choice",
+   "name": "Referencias en sanidad (SAP ECC + PI, 5 años)",
+   "pts": 3,
+   "question": "¿Cuántas referencias de mantenimiento SAP ECC y PI en clientes sanitarios públicos tienes en los últimos 5 años?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "1 referencia",
+     "pts": 1
+    },
+    {
+     "label": "2 referencias",
+     "pts": 2
+    },
+    {
+     "label": "3 o más referencias",
+     "pts": 3
+    }
+   ],
+   "cite": "PPT p.12"
+  },
+  {
+   "id": "judgement",
+   "kind": "judgement",
+   "name": "Oferta técnica (juicio de valor)",
+   "pts": 20,
+   "how": "Contenido y claridad del checklist diario (5). Plan de transición del servicio (5). Propuesta de valor en la gestión de las licencias SAP (5). Mejoras: tecnológicas (2), formación (2) e informes de revisión (1).",
+   "cite": "PPT p.10"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.5 · PCAP p.22",
+  "note": "El pliego dice «inferior al 20 % de la mitjana» sin aclarar si son puntos o un porcentaje relativo. Lo tratamos como 20 puntos sobre la rebaja media; confirmar. No regula el caso de oferta única."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 560,
+  "note": "Horas al año: 260 de checklist diario (52 semanas × 5 días × 1 h) y 300 de consultoría (PPT p.4–5). En los dos años, 1.120 horas."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.4 · PCAP p.25",
+  "note": "El pliego no prevé garantía complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "vat_cash",
+   "label": "Pagas a SAP las facturas de licencias cada trimestre, como VAR",
+   "cite": "PPT p.5",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 10 % del precio por incumplimiento, con máximo del 50 %",
+   "cite": "PCAP p.29",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Si el IAS demora el pago más de 6 meses, puede resolverse el contrato",
+   "cite": "PCAP p.36 · PCAP p.40",
+   "weight": 1
+  },
+  {
+   "id": "language",
+   "label": "Documentación y trabajos en catalán",
+   "cite": "PCAP p.32–33",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la solvencia de terceros con compromiso por escrito. Títulos y experiencia solo si esas entidades prestan los servicios.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.11–12 · PCAP p.15 · PCAP p.38"
+ },
+ "specific_checks": [
+  {
+   "text": "Si ganas, debes poder tramitar como VAR de SAP y pagar las facturas de licencias de cada trimestre",
+   "cite": "PPT p.5"
+  },
+  {
+   "text": "El personal ofertado debe ser el que de verdad trabaje; falsear conocimientos puede resolver el contrato",
+   "cite": "PPT p.5"
+  },
+  {
+   "text": "Cada empresa solo puede presentar una oferta; no puede figurar en una UTE si presenta oferta sola",
+   "cite": "PCAP p.15"
+  },
+  {
+   "text": "Si has ayudado a preparar el pliego, debes demostrar que tu participación no falsea la competencia",
+   "cite": "PCAP p.11"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -4,
+   "task": "Revisa y firma el DEUC y las declaraciones del sobre A, con las personas designadas para notificaciones",
+   "cite": "PCAP p.15–16",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Prepara la memoria técnica (apartados 2.1 a 2.4), el certificado ENS nivel ALTO y el juicio de valor (sobre B)",
+   "cite": "PPT p.9 · PCAP p.18",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -2,
+   "task": "Rellena la oferta económica (Anexo 2 y tabla del PPT) y reúne certificados ITIL, SAP, partner e ISO (sobre C)",
+   "cite": "PPT p.9–12 · PCAP p.18",
+   "help": "Rebaja recomendada por tramo"
+  },
+  {
+   "when": -1,
+   "task": "Comprueba la firma electrónica y el envío en dos fases (huella y contenido, máximo 24 horas)",
+   "cite": "PCAP p.13–14",
+   "help": ""
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "IVA contradictorio: PCAP dice «exempt IVA» y PPT calcula un 21 % (73.736,90 €)",
+   "cite": "PCAP p.3 · PPT p.2"
+  },
+  {
+   "text": "Prórroga contradictoria: PCAP prevé dos anualidades más y PPT prevé dos prórrogas de una anualidad",
+   "cite": "PCAP p.3 · PPT p.2"
+  },
+  {
+   "text": "Lotes contradictorios: «Lots: NO» frente a la cláusula 11.1 que menciona dos lotes",
+   "cite": "PCAP p.3 · PCAP p.12"
+  },
+  {
+   "text": "El PCAP indica «IVA inclòs» en la cláusula 3.3, pero «IVA exclòs» en el cuadro de características",
+   "cite": "PCAP p.7 · PCAP p.3"
+  },
+  {
+   "text": "CPV distinto en el anuncio (72000000) y en el pliego (4800000-8)",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "La fórmula de precio no se reproduce en el texto y la tabla económica está sin rellenar",
+   "cite": "PPT p.9 · PPT p.11"
+  },
+  {
+   "text": "La fecha de cierre no aparece en los pliegos; viene del anuncio de la Plataforma",
+   "cite": ""
+  }
+ ]
+}

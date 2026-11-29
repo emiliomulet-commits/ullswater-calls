@@ -1,0 +1,303 @@
+{
+ "schema": 1,
+ "id": "20906450",
+ "reviewed": "2026-11-29",
+ "title": "Tres sistemas de IA para entrenamiento de RTVE",
+ "buyer": "RTVE",
+ "buyer_key": "Compras de la Corporación de Radio y Televisión Española S.A.",
+ "province": "Madrid",
+ "cpv": "48820000",
+ "ref": "S-04875-2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=FazgcZMVdStSYrkJkLlFdw%3D%3D",
+ "deadline": "2026-12-17",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": null,
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "Plataforma de Licitación Electrónica de RTVE (licitaciones.rtve.es)",
+ "envelopes": 3,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Tres sistemas de IA idénticos: suministro, instalación y mantenimiento de 3 años",
+   "budget": 459000
+  }
+ ],
+ "lots_cite": "PCAP p.1–2 · ANX p.2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Un único lote: no hay límite de lotes por empresa, los tres sistemas se adjudican juntos.",
+ "lots_rule_cite": "ANX p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.75,
+   "label": "Solvencia económica",
+   "rule": "Facturación anual de al menos el 75 % del valor estimado (344.250 €) en alguno de los 3 últimos ejercicios",
+   "question": "¿Cuál fue tu facturación anual en tu mejor ejercicio de los tres últimos disponibles?",
+   "unit": "€",
+   "cite": "PCAP p.3 · ANX p.2",
+   "proof": "Cuentas anuales auditadas depositadas en el Registro Mercantil, o libros de contabilidad legalizados"
+  },
+  {
+   "id": "reference",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.5,
+   "label": "Solvencia técnica: una referencia",
+   "rule": "Una referencia de servidores o sistemas con GPU para IA o computación de altas prestaciones, nuevos, en los últimos 3 años, por al menos 229.500 € (50 % del valor estimado)",
+   "question": "¿Cuál es el importe de tu mejor referencia de servidores con GPU para IA en los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.3–4",
+   "proof": "Certificado del cliente (si es sector público, del órgano competente)"
+  },
+  {
+   "id": "gpu_spec",
+   "kind": "yesno",
+   "label": "Configuración técnica mínima",
+   "rule": "Sistema con GPU de al menos 250 GB de memoria, compatible con CUDA, y al menos 700 GB de memoria total por sistema",
+   "question": "¿Puedes ofrecer un sistema con una GPU de al menos 250 GB de memoria de alto ancho de banda, compatible con CUDA, y 700 GB de memoria total?",
+   "cite": "PPT p.3",
+   "proof": "Ficha técnica oficial del fabricante y matriz de cumplimiento"
+  },
+  {
+   "id": "oem",
+   "kind": "yesno",
+   "label": "Acuerdos con fabricantes",
+   "rule": "Si no eres fabricante de algún componente, debes acreditar acuerdos de colaboración para el soporte de 3 años",
+   "question": "Si no fabricas alguno de los componentes, ¿tienes acuerdos firmados con sus fabricantes para el soporte de 3 años?",
+   "cite": "PPT p.3",
+   "proof": "Acuerdos de colaboración con los fabricantes"
+  },
+  {
+   "id": "delivery",
+   "kind": "yesno",
+   "label": "Plazo de entrega",
+   "rule": "Entrega, instalación y puesta en marcha en 20 semanas como máximo desde la formalización",
+   "question": "¿Puedes entregar, instalar y poner en marcha los sistemas en 20 semanas o menos desde la firma del contrato?",
+   "cite": "PCAP p.2",
+   "proof": "Plan de entrega del fabricante o del integrador"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 60,
+   "formula": "proportional",
+   "how": "Puntos = 60 × oferta más baja ÷ tu oferta. La más baja obtiene 60.",
+   "cite": "PCAP p.5"
+  },
+  {
+   "id": "gpu",
+   "kind": "choice",
+   "name": "Capacidad de la GPU (memoria y rendimiento FP8)",
+   "pts": 20,
+   "question": "¿Qué memoria de GPU y qué rendimiento FP8 ofreces, frente a los mayores del conjunto de ofertas?",
+   "options": [
+    {
+     "label": "Igual a la mayor memoria y al mayor rendimiento",
+     "pts": 20
+    },
+    {
+     "label": "Cerca del 80 % de ambos valores respecto al mayor",
+     "pts": 16
+    },
+    {
+     "label": "Cerca del 50 % de ambos valores respecto al mayor",
+     "pts": 10
+    }
+   ],
+   "note": "Fórmula continua en el pliego: 10 × (tu memoria ÷ mayor memoria) + 10 × (tu FP8 ÷ mayor FP8). Las opciones son aproximaciones; el valor exacto depende de las ofertas presentadas.",
+   "cite": "PCAP p.5 · ANX p.3"
+  },
+  {
+   "id": "response",
+   "kind": "choice",
+   "name": "Reducción del plazo de entrega",
+   "pts": 15,
+   "question": "¿En cuántas semanas entregas, instalas y pones en marcha los sistemas?",
+   "options": [
+    {
+     "label": "20 semanas (el máximo, sin reducción)",
+     "pts": 0
+    },
+    {
+     "label": "19 semanas",
+     "pts": 3
+    },
+    {
+     "label": "18 semanas",
+     "pts": 6
+    },
+    {
+     "label": "17 semanas",
+     "pts": 9
+    },
+    {
+     "label": "16 semanas",
+     "pts": 12
+    },
+    {
+     "label": "15 semanas o menos",
+     "pts": 15
+    }
+   ],
+   "note": "3 puntos por cada semana completa de reducción sobre 20 semanas, con máximo de 15 puntos.",
+   "cite": "PCAP p.5"
+  },
+  {
+   "id": "support4h",
+   "kind": "choice",
+   "name": "Soporte en sitio con sustitución en 4 horas",
+   "pts": 5,
+   "question": "¿Te comprometes a sustituir componentes averiados en 4 horas durante los 3 años de mantenimiento?",
+   "options": [
+    {
+     "label": "Sí, en 4 horas en días laborables de 8:00 a 18:00",
+     "pts": 5
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.5"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 25,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.4",
+  "note": "El pliego habla de «puntuación total» superior en más de 25 puntos a la media del resto, no del precio. No indica cómo se aplica con una sola oferta. Conviene confirmarlo con RTVE."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 120,
+  "note": "Estimación nuestra para preparar la oferta (no sale del pliego)"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.2"
+ },
+ "risk_flags": [
+  {
+   "id": "demo",
+   "label": "Demostración del equipo en 15 días naturales; si no la haces, quedas excluido",
+   "cite": "PCAP p.4–5",
+   "weight": 3
+  },
+  {
+   "id": "binding",
+   "label": "Los valores de GPU declarados son vinculantes: el equipo entregado debe corresponder a la oferta",
+   "cite": "PCAP p.5 · PCAP p.7",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por retraso (hasta 1 % semanal) y por GPU o 4 horas incumplidas (hasta 5 % y 0,5 %)",
+   "cite": "PCAP p.6–7",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Pago a 60 días desde la conformidad, con factura única y posible incoherencia con 30 días",
+   "cite": "PCAP p.6 · PCAP p.21",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no lo indica",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.10 · PCAP p.6"
+ },
+ "specific_checks": [
+  {
+   "text": "La configuración ofertada debe estar soportada por el fabricante del sistema y de la GPU; si no, queda excluida",
+   "cite": "PPT p.4"
+  },
+  {
+   "text": "Los valores de GPU y FP8 declarados en el Anexo III son vinculantes",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "Puedes tener que hacer una demostración en 15 días naturales; si no, quedas excluido",
+   "cite": "PCAP p.4–5"
+  },
+  {
+   "text": "El Anexo III es imprescindible: sin él no se puede valorar tu oferta",
+   "cite": "PCAP p.11"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Pide a los fabricantes la ficha técnica de la GPU y la configuración soportada (sobre C)",
+   "cite": "PPT p.5 · PCAP p.5",
+   "help": "Revisar antes de presentar"
+  },
+  {
+   "when": -8,
+   "task": "Prepara la matriz de cumplimiento con referencias a las fichas técnicas (sobre C)",
+   "cite": "PPT p.2 · PPT p.5",
+   "help": "Revisar antes de presentar"
+  },
+  {
+   "when": -7,
+   "task": "Firma la declaración responsable (Anexo II) y el DEUC (sobre A)",
+   "cite": "PCAP p.10 · PCAP p.15–16",
+   "help": "Revisar antes de presentar"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo III (GPU, FP8, plazo y soporte) y el Anexo I (precio por sistema) (sobre C)",
+   "cite": "PCAP p.9 · PCAP p.11",
+   "help": "Revisar antes de presentar"
+  },
+  {
+   "when": -3,
+   "task": "Reúne la prueba de solvencia: cuentas auditadas y certificado de la referencia",
+   "cite": "PCAP p.3–4",
+   "help": "Revisar antes de presentar"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP describe un sobre B para juicio de valor, pero no hay criterios de ese tipo",
+   "cite": "PCAP p.3 · PCAP p.5"
+  },
+  {
+   "text": "El pago es a 60 días desde la conformidad (PCAP) y a 30 días desde la factura válida (condiciones generales)",
+   "cite": "PCAP p.6 · PCAP p.21"
+  },
+  {
+   "text": "El PCAP indica presentar en la plataforma de RTVE, mientras el anuncio figura en la Plataforma de Contratación del Sector Público",
+   "cite": "PCAP p.3 · PPT p.5"
+  },
+  {
+   "text": "El PCAP cita dos códigos CPV (48820000 y 50300000); el anuncio solo usa 48820000",
+   "cite": "PCAP p.1"
+  },
+  {
+   "text": "Las condiciones generales mencionan posibles prórrogas; la memoria dice que no hay prórrogas",
+   "cite": "PCAP p.14 · ANX p.4"
+  },
+  {
+   "text": "El umbral de baja anormal de 25 puntos se refiere a la puntuación total y no dice cómo se aplica al precio",
+   "cite": "PCAP p.4"
+  }
+ ]
+}

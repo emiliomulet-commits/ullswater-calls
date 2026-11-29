@@ -1,0 +1,281 @@
+{
+ "schema": 1,
+ "id": "21008070",
+ "reviewed": "2026-11-29",
+ "title": "Copias de seguridad para Microsoft 365 en la Cámara de Cuentas de Madrid",
+ "buyer": "Cámara de Cuentas de la Comunidad de Madrid",
+ "buyer_key": "Presidencia de la Cámara de Cuentas de la Comunidad de Madrid",
+ "province": "Madrid",
+ "cpv": "48710000",
+ "ref": "CSUM04/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=0HdP7v%2FG2TYzjChw4z%2FXvw%3D%3D",
+ "deadline": "2026-12-14",
+ "deadline_time": "14:00",
+ "questions_until": "2026-12-07",
+ "questions_cite": "PCAP p.14",
+ "opening_days": null,
+ "opening_cite": "PCAP p.20",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suministro, soporte y consultoría de la solución (sin lotes)",
+   "budget": 39669.42,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.1–2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: un único contrato.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificación ENS categoría media",
+   "rule": "Certificación del Esquema Nacional de Seguridad de categoría media como mínimo, que cuenta como habilitación profesional",
+   "question": "¿Tu empresa tiene certificación ENS de categoría media o superior?",
+   "cite": "PCAP p.3",
+   "proof": "Certificado ENS vigente"
+  },
+  {
+   "id": "declaration",
+   "kind": "yesno",
+   "label": "Declaración responsable (Anexo II)",
+   "rule": "No se exige solvencia económica ni técnica; basta con presentar el Anexo II firmado",
+   "question": "¿Puedes firmar la declaración responsable de cumplir las condiciones para contratar?",
+   "cite": "PCAP p.10 · PCAP p.44–48",
+   "proof": "Anexo II firmado"
+  },
+  {
+   "id": "rolece",
+   "kind": "yesno",
+   "label": "Inscripción en el Registro de Licitadores",
+   "rule": "Estar inscrito a la fecha final de ofertas, o haber presentado la solicitud antes de esa fecha",
+   "question": "¿Estás inscrito en el Registro Oficial de Licitadores o tienes la solicitud presentada?",
+   "cite": "PCAP p.13",
+   "proof": "Certificado ROLECE o acuse de recibo"
+  },
+  {
+   "id": "licences",
+   "kind": "yesno",
+   "label": "Licencias de canal oficial",
+   "rule": "Licencias originales y nuevas de canal oficial del fabricante, con soporte y actualizaciones; no OEM desvinculadas ni transferidas",
+   "question": "¿Vendes las licencias por canal oficial del fabricante, nuevas y con soporte?",
+   "cite": "PPT p.5",
+   "proof": "Acreditación de distribuidor autorizado"
+  },
+  {
+   "id": "cloud_certs",
+   "kind": "yesno",
+   "label": "Certificaciones de nube (StateRAMP, FedRAMP, SOC 2 Type II)",
+   "rule": "El pliego las lista pero no dice si son obligatorias; confirmar con el órgano antes de presentar",
+   "question": "¿Tu solución tiene StateRAMP o FedRAMP y SOC 2 Type II, y se aloja en la UE?",
+   "cite": "PPT p.4",
+   "proof": "Informes SOC 2 y certificados del fabricante"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 85,
+   "formula": "linear_min",
+   "how": "Puntuación = 85 – 85 × (oferta – mejor oferta) / precio de licitación (39.669,42 € sin IVA). La oferta más baja obtiene 85 puntos.",
+   "cite": "PCAP p.4",
+   "note": "El denominador es el presupuesto de licitación, no la oferta más baja. Confirmar con el órgano que se aplica así."
+  },
+  {
+   "id": "jornadas",
+   "kind": "choice",
+   "name": "Incremento de jornadas de consultoría",
+   "pts": 15,
+   "question": "¿Cuántas jornadas adicionales de consultoría (de 8 horas) ofreces?",
+   "options": [
+    {
+     "label": "0 jornadas",
+     "pts": 0
+    },
+    {
+     "label": "1 jornada",
+     "pts": 1.5
+    },
+    {
+     "label": "2 jornadas",
+     "pts": 3
+    },
+    {
+     "label": "3 jornadas",
+     "pts": 4.5
+    },
+    {
+     "label": "4 jornadas",
+     "pts": 6
+    },
+    {
+     "label": "5 jornadas",
+     "pts": 7.5
+    },
+    {
+     "label": "6 jornadas",
+     "pts": 9
+    },
+    {
+     "label": "7 jornadas",
+     "pts": 10.5
+    },
+    {
+     "label": "8 jornadas",
+     "pts": 12
+    },
+    {
+     "label": "9 jornadas",
+     "pts": 13.5
+    },
+    {
+     "label": "10 jornadas",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.5"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.5",
+  "note": "El pliego dice «un 10 %» por debajo de la media aritmética (con 3 o más ofertas), no 10 puntos. Con dos ofertas, 15 % por debajo de la otra; con una sola, 20 % por debajo del presupuesto."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 60,
+  "note": "Estimación nuestra, no dato del pliego: implantación, pruebas conjuntas y de recuperación (PPT p.3–4) más las 40 horas de consultoría base (PPT p.7)."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.9",
+  "note": "El pliego no exige garantía definitiva (art. 159.6 f LCSP) ni prevé garantía complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora (100 € por cada 1.000 € al día), 160 € por jornada no atendida y hasta el 10 % del precio anual por incumplimientos de protección de datos",
+   "cite": "PCAP p.8",
+   "weight": 3
+  },
+  {
+   "id": "data",
+   "label": "Encargado del tratamiento con datos de salud y afiliación sindical; incumplir la protección de datos puede resolver el contrato",
+   "cite": "PCAP p.10 · PCAP p.50–51",
+   "weight": 3
+  },
+  {
+   "id": "ens_servers",
+   "label": "Habilitación ENS obligatoria y servidores en la UE con declaración previa a la formalización",
+   "cite": "PCAP p.3 · PCAP p.39",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no regula la integración de solvencia porque no exige solvencia (PCAP p.10).",
+  "ute": true,
+  "subcontracting": null,
+  "subcontracting_note": "Los pliegos se contradicen: la cláusula 17 dice «No se admite» y la cláusula 25 lo permite.",
+  "cite": "PCAP p.9 · PCAP p.19 · PCAP p.31–32"
+ },
+ "specific_checks": [
+  {
+   "text": "Certificación ENS de categoría media vigente antes de formalizar (habilitación profesional)",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "Declarar dónde están los servidores y desde dónde se presta el servicio, con ubicación en la UE, antes de formalizar",
+   "cite": "PCAP p.39 · PCAP p.53"
+  },
+  {
+   "text": "Licencias originales y de canal oficial: no OEM desvinculadas ni transferidas entre organizaciones",
+   "cite": "PPT p.5"
+  },
+  {
+   "text": "No modificar registros MX, conectores SMTP ni reglas de transporte sin aprobación expresa",
+   "cite": "PPT p.4"
+  },
+  {
+   "text": "Hacer una prueba de recuperación masiva y una restauración granular con medición de tiempos",
+   "cite": "PPT p.3"
+  },
+  {
+   "text": "Reuniones de trabajo por videoconferencia salvo excepciones justificadas (condición ambiental)",
+   "cite": "PCAP p.7"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Reúne el certificado ENS de categoría media y la acreditación de canal oficial del fabricante (sobre único)",
+   "cite": "PCAP p.3 · PPT p.5",
+   "help": ""
+  },
+  {
+   "when": -8,
+   "task": "Prepara la matriz de compatibilidad y exclusiones y la declaración de ubicación de servidores",
+   "cite": "PPT p.3–4 · PCAP p.39",
+   "help": ""
+  },
+  {
+   "when": -6,
+   "task": "Rellena el Anexo I: base imponible, IVA, total y número de jornadas de consultoría (máximo 10)",
+   "cite": "PCAP p.43",
+   "help": ""
+  },
+  {
+   "when": -4,
+   "task": "Firma el Anexo II (declaración responsable) con tu inscripción en el ROLECE",
+   "cite": "PCAP p.13 · PCAP p.44–48",
+   "help": ""
+  },
+  {
+   "when": -1,
+   "task": "Presenta la oferta en la Plataforma de Contratación con firma digital",
+   "cite": "PCAP p.16–17 · PCAP p.5",
+   "help": ""
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La cláusula 17 dice que no se admite subcontratar, pero la cláusula 25 y los anexos sí lo permiten",
+   "cite": "PCAP p.9 · PCAP p.31–32 · PCAP p.46–47"
+  },
+  {
+   "text": "El presupuesto nombra solo «Licencia copia seguridad mail», pero el alcance del PPT incluye Exchange, OneDrive, SharePoint y Teams",
+   "cite": "PCAP p.2 · PPT p.1–2"
+  },
+  {
+   "text": "El PPT pide cubrir entre 105 y 130 usuarios, pero no se indica para cuántos se cotiza el precio cerrado",
+   "cite": "PPT p.1–2 · PCAP p.2"
+  },
+  {
+   "text": "El valor estimado incluye un cuarto año de prórroga, pero el presupuesto cubre 3 años y no hay precio de la prórroga",
+   "cite": "PCAP p.3 · PCAP p.6–7"
+  },
+  {
+   "text": "El PPT pide StateRAMP y FedRAMP sin decir si son obligatorias",
+   "cite": "PPT p.4"
+  },
+  {
+   "text": "La cláusula 25 prohíbe tratar datos, pero el Anexo III marca tratamiento de datos de salud y afiliación sindical",
+   "cite": "PCAP p.10 · PCAP p.50–51"
+  }
+ ]
+}

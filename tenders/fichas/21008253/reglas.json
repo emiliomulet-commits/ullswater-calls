@@ -1,0 +1,275 @@
+{
+ "schema": 1,
+ "id": "21008253",
+ "reviewed": "2026-11-29",
+ "title": "Licencias y servicios informáticos para el Consorcio de Transportes de Asturias",
+ "buyer": "Consorcio de Transportes de Asturias",
+ "buyer_key": "Dirección General del Consorcio de Transportes de Asturias",
+ "province": "Asturias",
+ "cpv": "48000000",
+ "ref": "CO-031/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=YQkXVH7RPWY4NavIWzMcHA%3D%3D",
+ "deadline": "2026-12-11",
+ "deadline_time": "23:59",
+ "questions_until": "2026-11-29",
+ "questions_cite": "PCAP p.15",
+ "opening_days": null,
+ "opening_cite": "PCAP p.18 (el pliego no fija el día de apertura)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Microsoft 365, Teams, Visual Studio, Veeam y Exchange Online",
+   "budget": 19313.55,
+   "estimated": 25107.61,
+   "months": 12
+  },
+  {
+   "n": 2,
+   "label": "Adobe Acrobat y Creative Cloud",
+   "budget": 7285.25,
+   "estimated": 9470.83,
+   "months": 12
+  },
+  {
+   "n": 3,
+   "label": "Fortinet (FortiClient y FortiGuard)",
+   "budget": 6650.0,
+   "estimated": 8645.0,
+   "months": 12
+  },
+  {
+   "n": 4,
+   "label": "CrowdStrike Falcon",
+   "budget": 4200.0,
+   "estimated": 5460.0,
+   "months": 12
+  },
+  {
+   "n": 5,
+   "label": "Apple Developer",
+   "budget": 181.25,
+   "estimated": 235.63,
+   "months": 12
+  },
+  {
+   "n": 6,
+   "label": "Dominios, DNS y certificado SAN",
+   "budget": 855.0,
+   "estimated": 1111.5,
+   "months": 12
+  },
+  {
+   "n": 7,
+   "label": "Google Maps Platform",
+   "budget": 28638.0,
+   "estimated": 37229.4,
+   "months": 12
+  },
+  {
+   "n": 8,
+   "label": "Amazon SES",
+   "budget": 750.0,
+   "estimated": 975.0,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.6–7",
+ "max_lots_award": 8,
+ "max_lots_per_team": 8,
+ "lots_rule": "El pliego no limita el número de lotes que puede ganar una empresa; cada lote se adjudica por separado. Ver known_issues sobre la proposición única.",
+ "lots_rule_cite": "PCAP p.9 · PCAP p.17",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "estimated",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Facturación en el mejor año de los últimos 3 de al menos 1,5 veces la suma del valor estimado de los lotes a los que te presentes",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.8",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "estimated",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Suministros o servicios similares: en el año de mayor ejecución de los últimos 3, al menos el 70 % de la suma del valor estimado de los lotes a los que te presentes",
+   "question": "¿Cuánto facturaste en tu mejor año de los últimos tres en licencias o servicios de igual o similar naturaleza?",
+   "unit": "€",
+   "cite": "PCAP p.8–9",
+   "proof": "Relación de suministros con importe, fecha y destinatario; certificados si el cliente es público"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificación ENS",
+   "rule": "Certificado ENS de categoría media para los lotes 6, 7 y 8",
+   "question": "¿Tienes la certificación del Esquema Nacional de Seguridad (ENS) de categoría media para los servicios?",
+   "cite": "PCAP p.9",
+   "proof": "Certificado ENS vigente"
+  },
+  {
+   "id": "rolece",
+   "kind": "yesno",
+   "label": "Inscripción en ROLECE",
+   "rule": "Estar inscrito en el ROLECE al cierre, o haber solicitado la inscripción antes del plazo",
+   "question": "¿Estás inscrito en el Registro Oficial de Licitadores (ROLECE) o has presentado la solicitud antes del plazo?",
+   "cite": "PCAP p.14",
+   "proof": "Certificado de inscripción o acuse de la solicitud"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "proportional",
+   "k_pct": 25,
+   "how": "Puntos = 100 × tu baja ÷ máx(25 %; mejor baja). Son 4 puntos por cada 1 % de baja hasta el 25 % (100 puntos). Si alguien baja más del 25 %, la mejor saca 100 y el resto en proporción.",
+   "cite": "PCAP p.9",
+   "note": "La fórmula de 4 puntos por 1 % está en el pliego (K = 4 si la mejor baja es igual o inferior al 25 %). El pliego remite a un documento externo de referencia para el modelo."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "two_bids_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.9",
+  "note": "Con tres o más ofertas: más de un 10 % por debajo de la media (en %, no en puntos). Con dos ofertas: más de un 20 % frente a la otra. Con una sola oferta: más de un 25 % bajo presupuesto."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 40,
+  "note": "Estimación nuestra para control de vencimientos, avisos, renovaciones e informes mensuales de los 8 lotes. El pliego no fija horas."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.10",
+  "note": "Sobre el presupuesto de licitación sin IVA. No hay garantía provisional ni complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades del 3 %, 5 % y 10 % del presupuesto por renovaciones no avisadas, caducidades o pérdida de dominios",
+   "cite": "PCAP p.10",
+   "weight": 2
+  },
+  {
+   "id": "data",
+   "label": "Encargado de datos personales: aviso de violaciones en 24 horas y ubicación de servidores",
+   "cite": "PCAP p.24–26",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Pago mensual a 30 días desde la conformidad; suspensión posible si la demora supera 4 meses",
+   "cite": "PCAP p.8 · PCAP p.29",
+   "weight": 1
+  },
+  {
+   "id": "renewals",
+   "label": "Renovaciones con fechas escalonadas: un retraso puede provocar caducidad",
+   "cite": "PPT p.2–4",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la solvencia de otras entidades con compromiso escrito; los títulos y la experiencia profesional solo si esas entidades ejecutan el servicio",
+  "ute": true,
+  "subcontracting": false,
+  "cite": "PCAP p.14–15 · PCAP p.10"
+ },
+ "specific_checks": [
+  {
+   "text": "No puedes presentar más de una proposición ni figurar en más de una UTE",
+   "cite": "PCAP p.17"
+  },
+  {
+   "text": "Exchange Online Plan 2 (lote 1) debe formalizarse antes del 15/1/2027",
+   "cite": "PPT p.2"
+  },
+  {
+   "text": "Declara dónde están los servidores antes de formalizar el contrato",
+   "cite": "PCAP p.26"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Último día para preguntar por la Plataforma con respuesta garantizada (29 de noviembre)",
+   "cite": "PCAP p.15",
+   "help": "Preguntas sugeridas en known_issues"
+  },
+  {
+   "when": -7,
+   "task": "Prepara el DEUC (Anexo I en XML) y el Anexo III (declaración complementaria) (sobre único)",
+   "cite": "PCAP p.16–17 · ANX2 p.1",
+   "help": "Instrucciones del DEUC: ANX2 p.1"
+  },
+  {
+   "when": -5,
+   "task": "Ten listas las cuentas anuales y la relación de suministros de los últimos 3 años",
+   "cite": "PCAP p.8–9",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el Anexo IV con el precio de cada lote en que te presentes (sobre único)",
+   "cite": "PCAP p.17",
+   "help": "Rebaja recomendada por lote"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Vigencia: el PCAP fija el contrato del 1 de enero al 31 de diciembre de 2027, pero el PPT renueva cada producto desde el día siguiente a su vencimiento (fechas escalonadas)",
+   "cite": "PCAP p.8 · PPT p.2–4"
+  },
+  {
+   "text": "Tratamiento de datos: el cuadro A.5 dice «No», pero las cláusulas 27.3 y 12.8.7 regulan un encargo de tratamiento",
+   "cite": "PCAP p.5 · PCAP p.17–18 · PCAP p.24–27"
+  },
+  {
+   "text": "Lote 6: el PCAP cuenta 17 dominios y 17 DNS, y el PPT lista 13 dominios y 11 DNS",
+   "cite": "PCAP p.7 · PPT p.4"
+  },
+  {
+   "text": "Lote 6: el PCAP habla de 11 unidades de certificado con cobertura para 11 URLs; el PPT dice hasta 9 URLs",
+   "cite": "PCAP p.7 · PPT p.4"
+  },
+  {
+   "text": "Una sola proposición por empresa (12.6) frente a la adjudicación lote a lote: no queda claro si hay una oferta para todos los lotes",
+   "cite": "PCAP p.17 · PCAP p.9"
+  },
+  {
+   "text": "Unidades estimadas del PCAP distintas de las actuales del PPT (Microsoft 365, Veeam, Adobe, CrowdStrike)",
+   "cite": "PCAP p.6 · PPT p.2–3"
+  },
+  {
+   "text": "Garantía definitiva del 5 % sobre el presupuesto total o sobre el lote adjudicado: el pliego no lo aclara",
+   "cite": "PCAP p.10 · PCAP p.22"
+  },
+  {
+   "text": "Procedimiento: «abierto simplificado» (PCAP) frente a «abierto» (PPT)",
+   "cite": "PCAP p.1 · PPT p.1"
+  },
+  {
+   "text": "La tabla de consumo estimado de Amazon SES del PPT aparece vacía",
+   "cite": "PPT p.5"
+  }
+ ]
+}

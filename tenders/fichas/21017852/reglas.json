@@ -1,0 +1,249 @@
+{
+ "schema": 1,
+ "id": "21017852",
+ "reviewed": "2026-11-29",
+ "title": "Soporte de licencias Autodesk Flame en 4 estaciones de RTVE",
+ "buyer": "RTVE (Compras de la Corporación de Radio y Televisión Española)",
+ "buyer_key": "Compras de la Corporación de Radio y Televisión Española S.A.",
+ "province": "Madrid",
+ "cpv": "50324100",
+ "ref": "S-04820-2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=WQUCXVe8yZKS81gZFETWmA%3D%3D",
+ "deadline": "2026-12-15",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "El pliego no lo indica",
+ "opening_days": null,
+ "opening_cite": "El pliego no lo indica",
+ "platform": "Plataforma de Licitación Electrónica de RTVE",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Soporte y mantenimiento de licencias Flame en 4 estaciones (Torrespaña, Prado del Rey y Sant Cugat)",
+   "budget": 12000,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.1",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Un único lote.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "rolece",
+   "kind": "yesno",
+   "label": "Inscripción en el ROLECE",
+   "rule": "Estar inscrito en el Registro Oficial de Licitadores (ROLECE) o haber pedido la inscripción antes del cierre",
+   "question": "¿Estás inscrito en el ROLECE o has pedido la inscripción antes del 15 de diciembre de 2026?",
+   "cite": "PCAP p.8",
+   "proof": "Certificado de inscripción o justificante de la solicitud"
+  },
+  {
+   "id": "tax_ss",
+   "kind": "yesno",
+   "label": "Al corriente con Hacienda y Seguridad Social",
+   "rule": "Estar al corriente de las obligaciones fiscales y con la Seguridad Social",
+   "question": "¿Estás al corriente de tus obligaciones con Hacienda y con la Seguridad Social?",
+   "cite": "PCAP p.8",
+   "proof": "Certificados de Hacienda y de la Seguridad Social"
+  },
+  {
+   "id": "no_prohibition",
+   "kind": "yesno",
+   "label": "Sin prohibiciones de contratar",
+   "rule": "No estar incurso en ninguna prohibición para contratar del artículo 71 LCSP",
+   "question": "¿Tu empresa no está incursa en ninguna prohibición para contratar con el sector público?",
+   "cite": "PCAP p.8",
+   "proof": "Declaración responsable del Anexo II"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 90,
+   "formula": "proportional",
+   "how": "Puntos = 90 × (oferta más baja ÷ tu oferta). La más barata saca 90; las demás, en proporción.",
+   "cite": "PCAP p.3–4"
+  },
+  {
+   "id": "support_7d",
+   "kind": "choice",
+   "name": "Soporte telefónico 7 días a la semana",
+   "pts": 5,
+   "question": "¿Ofreces soporte telefónico 7 días a la semana, y no solo de lunes a viernes?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.3 · PCAP p.9"
+  },
+  {
+   "id": "onsite_6h",
+   "kind": "choice",
+   "name": "Asistencia in situ con respuesta máxima de 6 horas",
+   "pts": 5,
+   "question": "¿Puedes garantizar asistencia técnica in situ con respuesta máxima de 6 horas? El pliego técnico exige 24 horas como mínimo.",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.3 · PPT p.2"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 25,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.3",
+  "note": "El pliego fija el umbral de 25 puntos sobre la puntuación total, no sobre el precio. Conviene confirmarlo con RTVE."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de dedicación. El servicio es de soporte telefónico y por correo, con asistencia in situ solo por avería grave."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.2",
+  "note": "Garantías provisional y definitiva no exigibles"
+ },
+ "risk_flags": [
+  {
+   "id": "late_penalty",
+   "label": "Penalidad del 1 % semanal por retraso, día a día",
+   "cite": "PCAP p.5",
+   "weight": 2
+  },
+  {
+   "id": "onsite_penalty",
+   "label": "Penalidad del 10 % diario si no se responde in situ a tiempo",
+   "cite": "PCAP p.5",
+   "weight": 2
+  },
+  {
+   "id": "payment_delay",
+   "label": "Pago en 60 días según el PCAP, frente a 30 días según las condiciones generales",
+   "cite": "PCAP p.4 · CG p.20",
+   "weight": 2
+  },
+  {
+   "id": "ownership",
+   "label": "Derechos y código fuente de los trabajos a favor de RTVE",
+   "cite": "CG p.17",
+   "weight": 1
+  },
+  {
+   "id": "transport_bcn",
+   "label": "Transporte a Barcelona excluido de la asistencia in situ en el pliego técnico",
+   "cite": "PPT p.2",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": false,
+  "integration_note": "No aplica: el pliego no exige solvencia",
+  "ute": true,
+  "ute_note": "Se admite el compromiso de UTE; cada empresa presenta su declaración",
+  "subcontracting": true,
+  "subcontracting_note": "Hay que indicar en la oferta la parte que se subcontrata",
+  "cite": "PCAP p.2 · PCAP p.4 · PCAP p.8"
+ },
+ "specific_checks": [
+  {
+   "text": "Marca SÍ en las mejoras solo si puedes cumplirlas: el incumplimiento de la respuesta in situ se penaliza con un 10 % diario",
+   "cite": "PCAP p.5 · PCAP p.9"
+  },
+  {
+   "text": "El mantenimiento sigue en los equipos nuevos si cambia el hardware, pero la migración de licencias no es tarea del adjudicatario",
+   "cite": "PPT p.1"
+  },
+  {
+   "text": "Hay que entregar un informe trimestral y mantener actualizado el inventario de elementos bajo soporte",
+   "cite": "PPT p.2 · PCAP p.5"
+  },
+  {
+   "text": "Los derechos de explotación y el código fuente de los trabajos son de RTVE",
+   "cite": "CG p.17"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Envía por la plataforma las preguntas que tengas sobre el plazo de pago, la respuesta in situ y la baja anormal",
+   "cite": "PCAP p.2 · PCAP p.3",
+   "help": "Preguntas tipo (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Firma la declaración responsable del Anexo II (sobre único)",
+   "cite": "PCAP p.8",
+   "help": "Borrador de la declaración (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Rellena el Anexo III (mejoras SÍ/NO) y el Anexo I (precio sin IVA) en el único sobre",
+   "cite": "PCAP p.7 · PCAP p.9",
+   "help": "Rebaja recomendada (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Sobres: las condiciones generales describen tres sobres; el PCAP fija un único sobre",
+   "cite": "CG p.13–14 · PCAP p.2"
+  },
+  {
+   "text": "Pago: 60 días en el PCAP frente a 30 días en las condiciones generales",
+   "cite": "PCAP p.4 · CG p.20"
+  },
+  {
+   "text": "Barcelona: las condiciones generales incluyen los desplazamientos en el precio, pero el pliego técnico excluye el transporte a Barcelona en la asistencia in situ",
+   "cite": "CG p.12 · PPT p.2"
+  },
+  {
+   "text": "Respuesta in situ: el pliego técnico pide 24 horas y la mejora puntúa 6 horas; no se aclara qué plazo aplica a la penalidad",
+   "cite": "PPT p.2 · PCAP p.3 · PCAP p.5"
+  },
+  {
+   "text": "Baja anormal: el umbral de 25 puntos se aplica a la puntuación total y no al precio",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "Plataforma: el PCAP usa la de RTVE y el pliego técnico lleva el identificador de PLACSP",
+   "cite": "PCAP p.2 · PPT p.2"
+  },
+  {
+   "text": "Hora de cierre: el pliego no indica la hora; las 14:00 salen del anuncio",
+   "cite": "PCAP p.2 · anuncio"
+  },
+  {
+   "text": "El valor estimado aparece escrito como «12.000.00 €»",
+   "cite": "PCAP p.1"
+  },
+  {
+   "text": "ROLECE o ROLECSP: el pliego usa ambos nombres para el mismo registro",
+   "cite": "PCAP p.8 · CG p.13"
+  }
+ ]
+}

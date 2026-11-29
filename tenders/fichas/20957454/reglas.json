@@ -1,0 +1,200 @@
+{
+ "schema": 1,
+ "id": "20957454",
+ "reviewed": "2026-11-29",
+ "title": "Software de control horario para la plantilla de Emfesa",
+ "buyer": "Emfesa",
+ "buyer_key": "Dirección General de Enajenación de Materiales Ferroviarios S.A, S.M.E, M.P",
+ "province": "No consta",
+ "cpv": "72416000",
+ "ref": "No consta en los pliegos",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=JC4gYB7LCFuLAncw3qdZkA%3D%3D",
+ "deadline": "2026-12-16",
+ "deadline_time": "18:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.6",
+ "opening_days": 1,
+ "opening_cite": "PCAP p.10",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 15,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio completo de control horario en la nube",
+   "budget": 4889.25,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.4 · ANX p.1",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Un único lote: una sola oferta por empresa.",
+ "lots_rule_cite": "PCAP p.6",
+ "requirements": [
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "ENS categoría ALTA",
+   "rule": "Obligatorio desde la oferta, con documentación acreditativa. No puntúa, pero es un mínimo técnico.",
+   "question": "¿Tienes el Esquema Nacional de Seguridad en categoría ALTA y puedes aportar la documentación que lo acredita?",
+   "cite": "PCAP p.8 · PPT p.11",
+   "proof": "Documentación acreditativa del ENS"
+  },
+  {
+   "id": "functional",
+   "kind": "yesno",
+   "label": "Requisitos funcionales mínimos",
+   "rule": "Fichaje móvil y web, credenciales individuales, geolocalización solo al fichar, flujos de aprobación, informes en PDF, XLSX y CSV y registro de auditoría",
+   "question": "¿Tu software cumple todos los requisitos funcionales mínimos del pliego técnico sin desarrollos futuros?",
+   "cite": "PPT p.5–10",
+   "proof": "Memoria técnica (PPT 22)"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 85,
+   "formula": "proportional",
+   "how": "Máximo de puntos a la oferta con mayor porcentaje de baja. El resto, en proporción a su baja: 85 × baja propia / baja máxima.",
+   "cite": "PCAP p.8",
+   "note": "La fórmula del pliego aparece sin paréntesis; interpretamos la baja como (presupuesto − oferta) / presupuesto."
+  },
+  {
+   "id": "func",
+   "kind": "judgement",
+   "name": "Funcionalidad del aplicativo e integración",
+   "pts": 15,
+   "how": "3,75 puntos por cada una de estas 4 funciones acreditadas en la memoria técnica: integración con SAGE, Business Central, Google, Teams y Outlook; portal del empleado; firma electrónica propia; gestión documental.",
+   "cite": "PCAP p.8 · PPT p.13",
+   "note": "El pliego no fija cómo se valora cada apartado. Tratamos los 15 puntos como juicio de valor y asumimos que cada función acreditada suma 3,75. Confirmar con el órgano. La memoria técnica no aparece en ningún sobre."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 30,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.9–10",
+  "note": "Con 3 o más ofertas: más de 10 unidades porcentuales por debajo de la media. Con 2: más de 25 sobre la baja de la otra. Con 1: más de 30 por debajo del presupuesto. Interpretamos «unidades porcentuales» como puntos de baja."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de trabajo. El esfuerzo depende de la memoria técnica y de la implantación en 90 días."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.7",
+  "note": "No se exige garantía provisional ni definitiva."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades por retraso en la implantación, por disponibilidad inferior al 99 % y por migración de datos (5 % por incumplimiento)",
+   "cite": "PCAP p.16–18",
+   "weight": 2
+  },
+  {
+   "id": "data",
+   "label": "Datos personales, geolocalización, ENS ALTA obligatorio y brecha de seguridad en 24 horas",
+   "cite": "PCAP p.12–14 · PPT p.5, p.10–11",
+   "weight": 3
+  },
+  {
+   "id": "availability",
+   "label": "Disponibilidad del 99 % mensual con penalidades escalonadas del 1,5 %, 3 % y 5 %",
+   "cite": "PCAP p.16–17",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no exige solvencia económica ni técnica, así que no hay integración que aplicar.",
+  "ute": null,
+  "ute_note": "El pliego solo prohíbe presentarse individualmente y en UTE a la vez.",
+  "subcontracting": null,
+  "subcontracting_note": "El pliego no fija límite general. Los subencargados de datos requieren autorización previa y por escrito.",
+  "cite": "PCAP p.5–6 · PCAP p.13–14"
+ },
+ "specific_checks": [
+  {
+   "text": "El ENS categoría ALTA es obligatorio desde la oferta. Sin él no se supera el mínimo técnico.",
+   "cite": "PCAP p.8 · PPT p.11"
+  },
+  {
+   "text": "La geolocalización solo puede activarse al fichar, nunca de forma continua.",
+   "cite": "PPT p.5 · PPT p.8"
+  },
+  {
+   "text": "Los sistemas biométricos no son obligatorios; si los ofreces como mejora, debes justificar necesidad y proporcionalidad.",
+   "cite": "PPT p.8 · PPT p.11"
+  },
+  {
+   "text": "Los fichajes deben conservarse 4 años.",
+   "cite": "PPT p.16"
+  },
+  {
+   "text": "Indica en la oferta dónde se alojan los datos, en qué países, qué proveedores de infraestructura y qué subencargados hay.",
+   "cite": "PPT p.11 · PPT p.16"
+  },
+  {
+   "text": "Cumplir el convenio colectivo y pagar salarios conforme a él. Incumplirlo es causa de resolución.",
+   "cite": "PCAP p.11–12"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Reúne la documentación que acredita el ENS categoría ALTA y revisa los requisitos funcionales mínimos",
+   "cite": "PCAP p.8 · PPT p.11",
+   "help": "Lista de documentos (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Prepara el sobre A: DEUC, personalidad jurídica, escrituras y poderes, DNI del representante y declaración de PYME",
+   "cite": "PCAP p.7",
+   "help": "Lista de documentos (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Rellena el Anexo 1 con el importe anual sin IVA, el desglose y el precio máximo de la prórroga (sobre B)",
+   "cite": "ANX p.1–2 · PCAP p.7",
+   "help": "Revisión del desglose (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Redacta la memoria técnica con las 4 funciones acreditadas y los niveles de servicio",
+   "cite": "PCAP p.8 · PPT p.15–16",
+   "help": "Plantilla de memoria (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP da 7.099,19 € con IVA incluido (unos 5.867,10 € sin IVA, cálculo nuestro) y el anuncio publica 4.889,25 € sin IVA. Hemos usado el importe del anuncio; conviene confirmarlo.",
+   "cite": "PCAP p.4 · ANX p.1"
+  },
+  {
+   "text": "El valor estimado de 11.411,10 € (1 año más prórroga) implica unos 5.705,55 € al año, que no coincide con ninguna de las dos cifras anteriores.",
+   "cite": "PCAP p.4 · PCAP p.5"
+  },
+  {
+   "text": "El PCAP describe dos sobres (A y B), pero el criterio de funcionalidad (15 puntos) se valora con la memoria técnica, que no está asignada a ningún sobre.",
+   "cite": "PCAP p.7–8 · PPT p.15"
+  },
+  {
+   "text": "El plazo del PCAP es de 15 días hábiles desde la publicación; el anuncio fija el 16 de diciembre a las 18:00. No consta la fecha de publicación para verificarlo.",
+   "cite": "PCAP p.6 · anuncio"
+  },
+  {
+   "text": "La fórmula del criterio de precio aparece mal escrita (sin paréntesis). Confirmar la interpretación.",
+   "cite": "PCAP p.8"
+  }
+ ]
+}

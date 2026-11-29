@@ -1,0 +1,475 @@
+{
+ "schema": 1,
+ "id": "21017959",
+ "reviewed": "2026-11-28",
+ "title": "Desarrollo de Magec HCE para el Servicio Canario de la Salud",
+ "buyer": "Servicio Canario de la Salud (Consejería de Sanidad)",
+ "buyer_key": "Consejería de Sanidad",
+ "province": "Canarias",
+ "cpv": "72000000",
+ "ref": "SER/2026/0000145369",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=pcPBOcbCkRMXhk1FZxEyvw%3D%3D",
+ "deadline": "2026-11-26",
+ "deadline_time": "09:00",
+ "questions_until": "2026-11-14",
+ "questions_cite": "PCAP p.23",
+ "opening_days": null,
+ "opening_cite": "PCAP p.34",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 42,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Magec HCE completo (sin lotes)",
+   "budget": 34795284.01,
+   "months": 60
+  }
+ ],
+ "lots_cite": "PCAP p.3",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se adjudica un único contrato.",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 7167828.51,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor de los tres últimos ejercicios de al menos 7.167.828,51 €",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los tres últimos cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 5017479.95,
+   "label": "Solvencia técnica",
+   "rule": "Servicios de igual o similar naturaleza en los tres últimos años, con al menos 5.017.479,95 € acumulados en el año de mayor ejecución",
+   "question": "¿Cuánto facturaste en tu mejor año de los últimos tres en servicios de igual o similar naturaleza (software, TI o consultoría de sistemas)?",
+   "unit": "€",
+   "cite": "PCAP p.7",
+   "proof": "Certificados de buena ejecución o certificados de clientes privados"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificación ENS",
+   "rule": "ENS de categoría alta, o los medios alternativos del pliego (delegado de protección de datos, registro de actividades, protocolos de derechos y de brechas)",
+   "question": "¿Tienes certificación de conformidad con el ENS de categoría alta, o los medios alternativos que pide el pliego?",
+   "cite": "PCAP p.7 · PCAP p.26",
+   "proof": "Certificado ENS o documentos de los medios alternativos"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (menor precio)",
+   "pts": 40,
+   "formula": "log",
+   "how": "Fórmula logarítmica en base 10 sobre la oferta más económica. El pliego no escribe la fórmula en texto.",
+   "cite": "PCAP p.14 · PCAP p.23"
+  },
+  {
+   "id": "f1",
+   "kind": "choice",
+   "name": "Herramienta de inventario AS-IS (F1)",
+   "pts": 2,
+   "question": "¿Cuántos meses ofreces la herramienta de inventario AS-IS?",
+   "options": [
+    {
+     "label": "60 meses",
+     "pts": 2
+    },
+    {
+     "label": "48 meses",
+     "pts": 1.6
+    },
+    {
+     "label": "36 meses",
+     "pts": 1.2
+    },
+    {
+     "label": "24 meses",
+     "pts": 0.8
+    },
+    {
+     "label": "12 meses",
+     "pts": 0.4
+    },
+    {
+     "label": "0 meses",
+     "pts": 0
+    }
+   ],
+   "note": "Escala proporcional a 60 meses. El pliego puntúa respecto de la mejor oferta (fórmula directa, PCAP p.22): el motor debe recalcular con la mejor oferta real.",
+   "cite": "PCAP p.12–14"
+  },
+  {
+   "id": "f2",
+   "kind": "choice",
+   "name": "Herramienta de modelado de procesos (F2)",
+   "pts": 2,
+   "question": "¿Cuántos meses ofreces la herramienta de modelado y análisis de procesos?",
+   "options": [
+    {
+     "label": "60 meses",
+     "pts": 2
+    },
+    {
+     "label": "48 meses",
+     "pts": 1.6
+    },
+    {
+     "label": "36 meses",
+     "pts": 1.2
+    },
+    {
+     "label": "24 meses",
+     "pts": 0.8
+    },
+    {
+     "label": "12 meses",
+     "pts": 0.4
+    },
+    {
+     "label": "0 meses",
+     "pts": 0
+    }
+   ],
+   "note": "Igual que F1.",
+   "cite": "PCAP p.12–14"
+  },
+  {
+   "id": "f3",
+   "kind": "choice",
+   "name": "Herramienta de trazabilidad (F3)",
+   "pts": 5,
+   "question": "¿Cuántos meses ofreces la herramienta de trazabilidad AS-IS, TO-BE y requisitos?",
+   "options": [
+    {
+     "label": "60 meses",
+     "pts": 5
+    },
+    {
+     "label": "48 meses",
+     "pts": 4
+    },
+    {
+     "label": "36 meses",
+     "pts": 3
+    },
+    {
+     "label": "24 meses",
+     "pts": 2
+    },
+    {
+     "label": "12 meses",
+     "pts": 1
+    },
+    {
+     "label": "0 meses",
+     "pts": 0
+    }
+   ],
+   "note": "Igual que F1, con escala de 5 puntos.",
+   "cite": "PCAP p.13–14"
+  },
+  {
+   "id": "f4",
+   "kind": "choice",
+   "name": "Herramienta de linaje de datos (F4)",
+   "pts": 5,
+   "question": "¿Cuántos meses ofreces la herramienta de catálogo, calidad y linaje de datos?",
+   "options": [
+    {
+     "label": "60 meses",
+     "pts": 5
+    },
+    {
+     "label": "48 meses",
+     "pts": 4
+    },
+    {
+     "label": "36 meses",
+     "pts": 3
+    },
+    {
+     "label": "24 meses",
+     "pts": 2
+    },
+    {
+     "label": "12 meses",
+     "pts": 1
+    },
+    {
+     "label": "0 meses",
+     "pts": 0
+    }
+   ],
+   "note": "Igual que F1, con escala de 5 puntos.",
+   "cite": "PCAP p.13–14"
+  },
+  {
+   "id": "f5",
+   "kind": "choice",
+   "name": "Federación de identidad (F5)",
+   "pts": 3,
+   "question": "¿Incluyes la federación de identidad para la integración con Magec HCE?",
+   "options": [
+    {
+     "label": "Sí, incluida",
+     "pts": 3
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.13–14 · PCAP p.64"
+  },
+  {
+   "id": "m1",
+   "kind": "choice",
+   "name": "Criterio medioambiental (M1)",
+   "pts": 1,
+   "question": "¿Tienes EMAS o ISO 14001 (o equivalentes)?",
+   "options": [
+    {
+     "label": "EMAS (o equivalente)",
+     "pts": 0.75
+    },
+    {
+     "label": "ISO 14001 (o equivalente)",
+     "pts": 0.25
+    },
+    {
+     "label": "Ambas",
+     "pts": 1
+    },
+    {
+     "label": "Ninguna",
+     "pts": 0
+    }
+   ],
+   "note": "El pliego da 0,75 a EMAS y 0,25 a ISO 14001; la opción «Ambas» suma 1 punto. Confirmar con el órgano.",
+   "cite": "PCAP p.13 · PCAP p.16"
+  },
+  {
+   "id": "S1",
+   "kind": "judgement",
+   "name": "S1 Planificación de módulos por versiones",
+   "pts": 10,
+   "how": "Juicio de valor, 40 páginas máximo",
+   "cite": "PCAP p.17"
+  },
+  {
+   "id": "S2",
+   "kind": "judgement",
+   "name": "S2 Aceleradores funcionales",
+   "pts": 8,
+   "how": "Juicio de valor, 20 páginas máximo",
+   "cite": "PCAP p.18"
+  },
+  {
+   "id": "S3",
+   "kind": "judgement",
+   "name": "S3 Aceleradores técnicos",
+   "pts": 6,
+   "how": "Juicio de valor, 15 páginas máximo",
+   "cite": "PCAP p.18–19"
+  },
+  {
+   "id": "S4",
+   "kind": "judgement",
+   "name": "S4 Arquitectura de IA nativa",
+   "pts": 5,
+   "how": "Juicio de valor, 10 páginas máximo",
+   "cite": "PCAP p.19"
+  },
+  {
+   "id": "S5",
+   "kind": "judgement",
+   "name": "S5 Componentes de interfaz",
+   "pts": 2,
+   "how": "Juicio de valor, 5 páginas máximo",
+   "cite": "PCAP p.20"
+  },
+  {
+   "id": "S6",
+   "kind": "judgement",
+   "name": "S6 Algoritmos de IA",
+   "pts": 4,
+   "how": "Juicio de valor, 5 páginas máximo",
+   "cite": "PCAP p.20–21"
+  },
+  {
+   "id": "S7",
+   "kind": "judgement",
+   "name": "S7 Observabilidad",
+   "pts": 5,
+   "how": "Juicio de valor, 5 páginas máximo",
+   "cite": "PCAP p.21"
+  },
+  {
+   "id": "S8",
+   "kind": "judgement",
+   "name": "S8 Planes de contingencia",
+   "pts": 2,
+   "how": "Juicio de valor, 5 páginas máximo",
+   "cite": "PCAP p.21–22"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.34",
+  "note": "El pliego fija 20 unidades porcentuales por debajo del presupuesto base sin IGIC (34.795.284,01 €), no por debajo de la media. El motor debe usar el presupuesto como referencia. Confirmar con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours_total": null,
+  "note": "El pliego no fija horas de dedicación; el diagnóstico no puede estimar el esfuerzo."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.38",
+  "note": "Sobre el presupuesto base sin IGIC"
+ },
+ "risk_flags": [
+  {
+   "id": "milestones",
+   "label": "Pago por hitos: 46 % en desarrollos y 48 % en despliegues, con retenciones del 10 % por módulo",
+   "cite": "PCAP p.48–53",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora (0,60 € por 1.000 € al día) y por cumplimiento defectuoso (hasta 10 %)",
+   "cite": "PCAP p.55–56",
+   "weight": 2
+  },
+  {
+   "id": "ip",
+   "label": "Cesión total del código y de los aceleradores; renuncia a reutilizar lo desarrollado",
+   "cite": "PCAP p.47–48 · PPT p.116",
+   "weight": 3
+  },
+  {
+   "id": "bonus",
+   "label": "Bonificaciones por adelantar plazos, pagadas de la misma bolsa del presupuesto base",
+   "cite": "PCAP p.53–54",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite el uso de medios de terceros si los tienes durante toda la ejecución y el tercero no está incurso en prohibición",
+  "ute": true,
+  "ute_note": "Cada miembro aporta DEUC; la escritura de constitución se aporta antes de firmar",
+  "subcontracting": true,
+  "subcontracting_note": "Hay que indicar en la oferta la parte, el importe y el perfil del subcontratista. Las tareas críticas no se pueden subcontratar",
+  "cite": "PCAP p.7 · PCAP p.24–26 · PCAP p.57–58"
+ },
+ "specific_checks": [
+  {
+   "text": "Declara dónde estarán los servidores y desde dónde se prestará el servicio antes de firmar; es obligación esencial",
+   "cite": "PCAP p.39 · PCAP p.41"
+  },
+  {
+   "text": "La oferta técnica (60 puntos automáticos y de juicio) debe llegar a 30 como mínimo, o queda fuera",
+   "cite": "PCAP p.22"
+  },
+  {
+   "text": "Cada acelerador necesita un certificado de la entidad donde está o estuvo en producción, y cesión plena del código",
+   "cite": "PPT p.24"
+  },
+  {
+   "text": "Las herramientas de F1 a F4 necesitan nombre, versión, módulos y ficha técnica; sin ello no se valoran",
+   "cite": "PCAP p.31–32"
+  },
+  {
+   "text": "El precio sin IGIC y con IGIC debe ir con dos decimales, sin tachaduras, y no superar el presupuesto",
+   "cite": "PCAP p.31"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Revisa y firma el DEUC y el Anexo IV con las declaraciones (archivo 1)",
+   "cite": "PCAP p.24–26",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Prepara las memorias S1 a S8 con los límites de páginas (archivo 2)",
+   "cite": "PCAP p.26–29",
+   "help": "Estructura de memorias (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el Anexo I con el precio y la documentación de F1 a F5 y M1 (archivo 3)",
+   "cite": "PCAP p.30–32",
+   "help": "Simulador de precio (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El anuncio fija el cierre el 26/11/2026 a las 09:00 y la consulta es del 28/11/2026: el plazo ya ha vencido. Los pliegos no fijan fecha propia",
+   "cite": "PCAP p.23"
+  },
+  {
+   "text": "La tabla de personal del PCAP no coincide con la orientación del PPT (backend 25 frente a 20; frontend 16 frente a 12)",
+   "cite": "PCAP p.8 · PPT p.97–103"
+  },
+  {
+   "text": "La numeración de hitos del PCAP (H09 PRO, H10–H14 desarrollos, H29 devolución) no coincide con la tabla 5 del PPT (H10 PRO, H11–H15, H31)",
+   "cite": "PCAP p.10–11 · PPT p.93"
+  },
+  {
+   "text": "La anualidad media de solvencia (7.167.828,51 €) se calcula sobre el valor estimado y no sobre el presupuesto (6.959.056,80 €)",
+   "cite": "PCAP p.6–7"
+  },
+  {
+   "text": "El PCAP calcula las bonificaciones con el importe adjudicado con IGIC incluido, mientras el precio ofertado va sin IGIC",
+   "cite": "PCAP p.53–54"
+  },
+  {
+   "text": "ENS alto «o bien algunos o todos» los medios alternativos, frente a certificado obligatorio para la categoría alta en el Anexo VII",
+   "cite": "PCAP p.7 · PCAP p.26 · PCAP p.72–74"
+  },
+  {
+   "text": "Se cita la «Ley Orgánica 3/2027, de 22 de marzo» en materia de igualdad; confirmar la norma correcta",
+   "cite": "PCAP p.36"
+  },
+  {
+   "text": "El desempate remite al artículo 147.2 LCSP sin transcribir los criterios",
+   "cite": "PCAP p.23"
+  },
+  {
+   "text": "El pliego no indica la base de cálculo de las penalidades tipo 1 a 3",
+   "cite": "PCAP p.56"
+  },
+  {
+   "text": "La fórmula logarítmica aparece como imagen; el texto solo indica base 10",
+   "cite": "PCAP p.23"
+  },
+  {
+   "text": "La baja anormal se mide sobre el presupuesto base y no sobre la media de ofertas",
+   "cite": "PCAP p.34"
+  },
+  {
+   "text": "El pliego no fija horas de dedicación, por lo que el esfuerzo no se puede estimar",
+   "cite": "PCAP p.14 · PPT p.97"
+  }
+ ]
+}

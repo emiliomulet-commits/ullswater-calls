@@ -1,0 +1,455 @@
+{
+ "schema": 1,
+ "id": "21008205",
+ "reviewed": "2026-11-29",
+ "title": "Software SaaS de gestión de la Policía Local de La Unión",
+ "buyer": "Ayuntamiento de La Unión",
+ "buyer_key": "Junta de Gobierno del Ayuntamiento de La Unión",
+ "province": "Murcia",
+ "cpv": "72416000",
+ "ref": "6256/2025",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=cXMPzDJ40G1t5r0ngvMetA%3D%3D",
+ "deadline": "2026-12-11",
+ "deadline_time": "14:00",
+ "questions_until": "2026-12-01",
+ "questions_cite": "PCAP p.9",
+ "opening_days": null,
+ "opening_cite": "El pliego no fija fecha de apertura",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 20,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Aplicación SaaS de gestión policial con implantación, migración, integraciones, soporte y formación",
+   "budget": 54000,
+   "months": 48
+  }
+ ],
+ "lots_cite": "PCAP p.3 · PCAP p.5",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no se divide en lotes.",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos el valor estimado del contrato (54.000 €) en el mejor de los 3 últimos años",
+   "question": "¿Cuál fue tu volumen anual de negocios en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.10–11",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil y declaración responsable"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 9450,
+   "label": "Solvencia técnica",
+   "rule": "Servicios similares (SaaS de gestión policial, municipal o administrativa, o su implantación, mantenimiento o soporte) por al menos 9.450 € en el año de mayor ejecución de los últimos 3 años",
+   "question": "¿Cuánto has facturado en el año de mayor ejecución de servicios SaaS de gestión policial, municipal o administrativa, o de su implantación o soporte?",
+   "unit": "€",
+   "cite": "PCAP p.11",
+   "proof": "Certificados de los clientes o declaración responsable con documentación suficiente"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificación ENS ALTA",
+   "rule": "Certificado vigente de conformidad con el ENS en categoría ALTA cuyo alcance cubra el SaaS completo, disponible al cerrar el plazo",
+   "question": "¿Tienes un certificado ENS en categoría ALTA vigente, con alcance que cubra el SaaS completo que ofreces?",
+   "cite": "PCAP p.21 · PPT p.13 · PPT p.55",
+   "proof": "Certificado de conformidad, documento de alcance y certificados de terceros que correspondan"
+  },
+  {
+   "id": "means",
+   "kind": "yesno",
+   "label": "Medios mínimos",
+   "rule": "Responsable del proyecto, persona o unidad de soporte y mantenimiento, e infraestructura SaaS adscritos a la ejecución",
+   "question": "¿Tienes una persona responsable del proyecto, una persona o unidad de soporte y mantenimiento, y la infraestructura SaaS necesaria, y puedes adscribirlos al contrato?",
+   "cite": "PCAP p.12–13",
+   "proof": "Compromiso de adscripción de medios y documentación que lo acredite"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Seguro de responsabilidad civil profesional o de explotación de 300.000 € por siniestro y anualidad durante todo el contrato",
+   "question": "¿Tienes un seguro de responsabilidad civil de al menos 300.000 € por siniestro y anualidad?",
+   "cite": "PCAP p.39",
+   "proof": "Póliza y recibo vigente"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 40,
+   "formula": "proportional",
+   "how": "Puntos = 40 × (oferta más baja ÷ tu oferta), sin IVA. Empate en el precio más bajo: 40 puntos para todos.",
+   "cite": "PCAP p.16"
+  },
+  {
+   "id": "judgement",
+   "kind": "judgement",
+   "name": "Juicio de valor C1 a C5 (memoria y vídeos)",
+   "pts": 20,
+   "how": "C1 6 · C2 5 · C3 4 · C4 3 · C5 2. Cada aspecto vale 0, 0,5 o 1; el subcriterio = máximo × suma de aspectos ÷ nº de aspectos. Sólo puntúan las ofertas que cumplen los mínimos.",
+   "cite": "PCAP p.14–15",
+   "note": "Lo valora un técnico con la memoria de 40 caras y los vídeos; la hoja no lo calcula."
+  },
+  {
+   "id": "m1",
+   "kind": "choice",
+   "name": "M1 Padrón de Gestiona",
+   "pts": 4,
+   "question": "¿Tu solución consulta el Padrón de Gestiona con un conector operativo en producción al cerrar el plazo, con ficha y vídeo o certificado?",
+   "options": [
+    {
+     "label": "No lo ofrezco",
+     "pts": 0
+    },
+    {
+     "label": "Sí, lo ofrezco y lo puedo acreditar",
+     "pts": 4
+    }
+   ],
+   "cite": "PCAP p.16 · PPT p.18"
+  },
+  {
+   "id": "m2",
+   "kind": "choice",
+   "name": "M2 Territorio y callejero de Gestiona",
+   "pts": 4,
+   "question": "¿Tu solución consulta vías, numeración y delimitaciones en el módulo de callejero de Gestiona, con conector operativo al cierre?",
+   "options": [
+    {
+     "label": "No lo ofrezco",
+     "pts": 0
+    },
+    {
+     "label": "Sí, lo ofrezco y lo puedo acreditar",
+     "pts": 4
+    }
+   ],
+   "cite": "PCAP p.16 · PPT p.18"
+  },
+  {
+   "id": "m3",
+   "kind": "choice",
+   "name": "M3 Comunicaciones judiciales (LexNET)",
+   "pts": 2,
+   "question": "¿Tu solución prepara, envía y recibe escritos en LexNET o en el sistema judicial oficial, con estados y justificantes?",
+   "options": [
+    {
+     "label": "No lo ofrezco",
+     "pts": 0
+    },
+    {
+     "label": "Sí, lo ofrezco y lo puedo acreditar",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.17 · PPT p.18–19"
+  },
+  {
+   "id": "m4",
+   "kind": "choice",
+   "name": "M4 Emergencias 112 de la Región de Murcia",
+   "pts": 1,
+   "question": "¿Tu solución intercambia información con el servicio 112 de la Región de Murcia, con trazabilidad?",
+   "options": [
+    {
+     "label": "No lo ofrezco",
+     "pts": 0
+    },
+    {
+     "label": "Sí, lo ofrezco y lo puedo acreditar",
+     "pts": 1
+    }
+   ],
+   "cite": "PCAP p.17 · PPT p.19"
+  },
+  {
+   "id": "m5",
+   "kind": "choice",
+   "name": "M5 Identidad corporativa (Entra ID o AD)",
+   "pts": 1,
+   "question": "¿Tu solución permite iniciar sesión con la identidad corporativa del Ayuntamiento, con MFA en el flujo federado?",
+   "options": [
+    {
+     "label": "No lo ofrezco",
+     "pts": 0
+    },
+    {
+     "label": "Sí, lo ofrezco y lo puedo acreditar",
+     "pts": 1
+    }
+   ],
+   "cite": "PCAP p.17 · PPT p.19"
+  },
+  {
+   "id": "m6",
+   "kind": "choice",
+   "name": "M6 Servicio gestionado con Punto de Presencia de Red SARA",
+   "pts": 5,
+   "question": "¿Tienes un Punto de Presencia de Red SARA reconocido, o un tercero vinculante que lo presta, durante toda la vigencia del contrato?",
+   "options": [
+    {
+     "label": "No lo ofrezco",
+     "pts": 0
+    },
+    {
+     "label": "Sí, lo ofrezco y lo puedo acreditar",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.17 · PPT p.20"
+  },
+  {
+   "id": "m7",
+   "kind": "choice",
+   "name": "M7 SOC integrado en la Red Nacional de SOC",
+   "pts": 5,
+   "question": "¿Tienes constancia oficial del CCN sobre un SOC que cubra tu SaaS, con medios disponibles y compromiso durante el contrato?",
+   "options": [
+    {
+     "label": "No lo ofrezco",
+     "pts": 0
+    },
+    {
+     "label": "Sí, lo ofrezco y lo puedo acreditar",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.17 · PPT p.19–20"
+  },
+  {
+   "id": "m8",
+   "kind": "choice",
+   "name": "M8 Atención funcional al agente 24x365",
+   "pts": 5,
+   "question": "¿Tienes atención humana 24x365 por teléfono y chat integrado, con registro de comunicaciones durante todo el contrato?",
+   "options": [
+    {
+     "label": "No lo ofrezco",
+     "pts": 0
+    },
+    {
+     "label": "Sí, lo ofrezco y lo puedo acreditar",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.17 · PPT p.19–20"
+  },
+  {
+   "id": "m9",
+   "kind": "choice",
+   "name": "M9 Alarma de establecimientos",
+   "pts": 5,
+   "question": "¿Tienes una aplicación de alarma para comercios que genere una actuación automática en la plataforma policial, demostrado en vídeo?",
+   "options": [
+    {
+     "label": "No lo ofrezco",
+     "pts": 0
+    },
+    {
+     "label": "Sí, lo ofrezco y lo puedo acreditar",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.17 · PPT p.19"
+  },
+  {
+   "id": "m10",
+   "kind": "choice",
+   "name": "M10 Alertas automáticas por reglas",
+   "pts": 3,
+   "question": "¿Puedes configurar alertas automáticas por condiciones de actuación o servicio y demostrar el aviso recibido, en vídeo?",
+   "options": [
+    {
+     "label": "No lo ofrezco",
+     "pts": 0
+    },
+    {
+     "label": "Sí, lo ofrezco y lo puedo acreditar",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.17 · PPT p.19"
+  },
+  {
+   "id": "m11a",
+   "kind": "choice",
+   "name": "M11a Registro en Gestiona",
+   "pts": 2.5,
+   "question": "¿Puedes dar de alta desde la aplicación policial un asiento de registro relacionado con el expediente, recuperando número y fecha?",
+   "options": [
+    {
+     "label": "No lo ofrezco",
+     "pts": 0
+    },
+    {
+     "label": "Sí, lo ofrezco y lo puedo acreditar",
+     "pts": 2.5
+    }
+   ],
+   "cite": "PCAP p.17 · PPT p.18–19"
+  },
+  {
+   "id": "m11b",
+   "kind": "choice",
+   "name": "M11b Tareas en Gestiona",
+   "pts": 2.5,
+   "question": "¿Puedes crear o actualizar desde la aplicación policial una tarea relacionada con el expediente, con su estado y persona asignada?",
+   "options": [
+    {
+     "label": "No lo ofrezco",
+     "pts": 0
+    },
+    {
+     "label": "Sí, lo ofrezco y lo puedo acreditar",
+     "pts": 2.5
+    }
+   ],
+   "cite": "PCAP p.17 · PPT p.18–19"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.23",
+  "note": "El pliego no fija umbrales numéricos: remite al artículo 149 LCSP y al artículo 85 del RGLCAP. Antes de usar esta regla hay que confirmarlos con el órgano de contratación."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de dedicación del equipo. Las horas de la oferta dependen del plan de implantación que presente cada licitador."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.30",
+  "note": "El pliego no prevé garantía complementaria por oferta anormal."
+ },
+ "risk_flags": [
+  {
+   "id": "ens",
+   "label": "Mantener la certificación ENS ALTA durante todo el contrato; su pérdida es incumplimiento esencial",
+   "cite": "PCAP p.33 · PPT p.13",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 10 % por incumplimiento y de hasta el 50 % en total; penalidad por cada 4 horas de incidencia crítica sin solución",
+   "cite": "PCAP p.44–45 · PPT p.44",
+   "weight": 3
+  },
+  {
+   "id": "plurianual",
+   "label": "Pago condicionado al crédito de cada anualidad (2027 a 2030)",
+   "cite": "PCAP p.6–7",
+   "weight": 2
+  },
+  {
+   "id": "sla",
+   "label": "Niveles de servicio con respuesta de 1 hora en incidencias críticas y resolución de 4 horas",
+   "cite": "PPT p.43",
+   "weight": 2
+  },
+  {
+   "id": "means",
+   "label": "Medios mínimos (responsable, soporte e infraestructura) como obligación esencial",
+   "cite": "PCAP p.12–13",
+   "weight": 2
+  },
+  {
+   "id": "sovereignty",
+   "label": "Alojamiento, copias y accesos de soporte dentro de la UE y sujetos a comunicación de cambios",
+   "cite": "PPT p.13 · PCAP p.51–52",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite completar la solvencia con medios de otra empresa con compromiso escrito y responsabilidad solidaria presentado por el mejor licitador.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.9 · PCAP p.12 · PCAP p.36–37"
+ },
+ "specific_checks": [
+  {
+   "text": "La certificación ENS ALTA debe cubrir el SaaS completo al cerrar el plazo; un certificado solo del centro de datos no vale",
+   "cite": "PPT p.13 · PPT p.55"
+  },
+  {
+   "text": "Las mejoras solo puntúan si el conector o el vídeo existe en producción al cerrar el plazo; un compromiso de desarrollo futuro no cuenta",
+   "cite": "PPT p.18–20 · PCAP p.19"
+  },
+  {
+   "text": "Los vídeos de integración deben mostrar un intercambio real con el sistema externo; no valen simulaciones ni maquetas, y los datos deben ser ficticios",
+   "cite": "PPT p.47 · PPT p.56"
+  },
+  {
+   "text": "El alojamiento, las copias y las réplicas deben estar en la Unión Europea",
+   "cite": "PPT p.13 · PCAP p.51"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -8,
+   "task": "Revisa la declaración responsable (Anexo I), el compromiso de UTE si aplica y la memoria técnica de 40 caras (sobre A)",
+   "cite": "PCAP p.18–21 · PCAP p.59 · PPT p.50–52",
+   "help": "Borrador de la memoria (próximamente)"
+  },
+  {
+   "when": -6,
+   "task": "Rellena el Anexo II con el precio y las mejoras marcadas, y reúne la documentación de cada mejora (sobre B)",
+   "cite": "PCAP p.22 · PCAP p.63–66 · PPT p.55–57",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -5,
+   "task": "Graba los vídeos E1 a E12 (máximo 5 minutos cada uno y 50 minutos en total) con reseñas de 200 palabras",
+   "cite": "PPT p.47–49 · PPT p.53",
+   "help": "Guion de vídeos (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Ten listo el certificado ENS ALTA y su documento de alcance, y el seguro de responsabilidad civil",
+   "cite": "PPT p.55 · PCAP p.21 · PCAP p.39",
+   "help": "Checklist de documentos (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El anuncio indica CPV 48000000; el pliego indica 72416000-9",
+   "cite": "Anuncio · PCAP p.3"
+  },
+  {
+   "text": "El pliego califica el contrato como mixto de suministro y servicios; los anexos lo llaman suministro",
+   "cite": "PCAP p.4 · PCAP p.59"
+  },
+  {
+   "text": "El anuncio fija el cierre el 11 de diciembre de 2026 a las 14:00; el pliego cuenta 15 días naturales desde el día siguiente a la publicación, cuya fecha no consta",
+   "cite": "Anuncio · PCAP p.18"
+  },
+  {
+   "text": "La formación continua se describe como un curso anual por perfil en un punto y como «al menos dos acciones al año» en otro",
+   "cite": "PPT p.11 · PPT p.54"
+  },
+  {
+   "text": "La baja anormal remite al artículo 85 del RGLCAP sin cifras; hay que confirmar los umbrales",
+   "cite": "PCAP p.23"
+  }
+ ]
+}

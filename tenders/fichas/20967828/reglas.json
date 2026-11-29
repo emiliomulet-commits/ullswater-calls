@@ -1,0 +1,500 @@
+{
+ "schema": 1,
+ "id": "20967828",
+ "reviewed": "2026-11-29",
+ "title": "Monolitos, jornadas y web para el SIPAM Montañas de León",
+ "buyer": "Diputación Provincial de León",
+ "buyer_key": "Junta de Gobierno de la Diputación Provincial de León",
+ "province": "León",
+ "cpv": "79951000 (lotes: 34928400, 79951000, 72413000)",
+ "ref": "1354479X",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=4eM3g%2BH%2FxyHLIx6q1oPaMg%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": null,
+ "opening_days": null,
+ "opening_cite": "PCAP p.25",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suministro de 98 monolitos y colocación de 78 paneles",
+   "budget": 200972.02
+  },
+  {
+   "n": 2,
+   "label": "37 jornadas, 12 seminarios especializados, 1 seminario SIPAM Ibérico, cartelería y formadores",
+   "budget": 234170.15
+  },
+  {
+   "n": 3,
+   "label": "Diseño y puesta en marcha de la web SIPAM",
+   "budget": 59158.66
+  }
+ ],
+ "lots_cite": "PCAP p.8",
+ "max_lots_award": 3,
+ "max_lots_per_team": 3,
+ "lots_rule": "El pliego no limita el número de lotes por empresa. Si ganas varios, la solvencia exigida es la suma de la de cada lote.",
+ "lots_rule_cite": "PCAP p.14",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Cifra de negocios del mejor año de los 3 últimos de al menos 1,5 veces el valor estimado del lote",
+   "question": "¿Cuál fue tu cifra de negocios en tu mejor año de los últimos tres concluidos?",
+   "unit": "€",
+   "cite": "PCAP p.14",
+   "proof": "Certificado de la Agencia Tributaria sobre la cifra de negocios, o póliza de responsabilidad civil con ese capital"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Servicios de igual o similar naturaleza en los 3 últimos años por al menos el 70 % del valor estimado del lote",
+   "question": "¿Cuánto has facturado en servicios de igual o similar naturaleza en los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.14–15",
+   "proof": "Certificados de buena ejecución; si el cliente es privado, certificado o declaración con facturas"
+  },
+  {
+   "id": "media_means",
+   "kind": "yesno",
+   "label": "Medios materiales y equipo (alternativa a la solvencia técnica)",
+   "rule": "Declaración de medios materiales y del equipo humano para cada lote",
+   "question": "¿Puedes declarar los medios materiales y el equipo humano con los que ejecutarías cada lote?",
+   "cite": "PCAP p.15",
+   "proof": "Declaración del licitador y documentación acreditativa si se requiere"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Póliza de responsabilidad civil profesional con capital de 1,5 veces el valor del lote (alternativa a la cifra de negocios)",
+   "question": "¿Tienes una póliza de responsabilidad civil profesional con capital suficiente para el lote?",
+   "cite": "PCAP p.14 · PPT p.11",
+   "proof": "Certificado de la entidad aseguradora"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "l1_price",
+   "lot": 1,
+   "kind": "price",
+   "name": "Lote 1 · Oferta económica",
+   "pts": 70,
+   "formula": "linear_min",
+   "k_pct": null,
+   "single_k_pct": null,
+   "how": "70 × (presupuesto − oferta) / (presupuesto − oferta más baja). Cero si ofreces al tipo.",
+   "cite": "PCAP p.8–9"
+  },
+  {
+   "id": "l1_monoliths",
+   "lot": 1,
+   "kind": "choice",
+   "name": "Lote 1 · Mayor número de monolitos",
+   "pts": 30,
+   "question": "¿Cuántos monolitos puedes ofrecer por encima de los 98 mínimos?",
+   "options": [
+    {
+     "label": "Sin mejora (98 monolitos)",
+     "pts": 0
+    },
+    {
+     "label": "La mejor oferta del lote (proporcional, máximo 30)",
+     "pts": 30
+    }
+   ],
+   "note": "Puntuación proporcional a la mejor oferta: 30 × Oi / OM. Las opciones son los extremos.",
+   "cite": "PCAP p.9"
+  }
+ ],
+ "criteria_lots_2_3": [
+  {
+   "id": "l2_price",
+   "lot": 2,
+   "kind": "price",
+   "name": "Lote 2 · Oferta económica",
+   "pts": 25,
+   "formula": "linear_min",
+   "k_pct": null,
+   "single_k_pct": null,
+   "how": "Fórmula lineal igual que el lote 1. Ojo: el texto de la fórmula dice 45 puntos.",
+   "note": "Incoherencia del pliego: 25 puntos en la tabla y 45 en la fórmula. Se usa 25 hasta que lo aclare el órgano.",
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "l2_jornadas",
+   "lot": 2,
+   "kind": "choice",
+   "name": "Lote 2 · Mayor número de jornadas de difusión",
+   "pts": 5,
+   "question": "¿Cuántas jornadas de difusión por encima de 37 puedes ofrecer?",
+   "options": [
+    {
+     "label": "Ninguna (37)",
+     "pts": 0
+    },
+    {
+     "label": "La mejor oferta (proporcional)",
+     "pts": 5
+    }
+   ],
+   "note": "Proporcional a la mejor oferta.",
+   "cite": "PCAP p.9–10"
+  },
+  {
+   "id": "l2_seminarios",
+   "lot": 2,
+   "kind": "choice",
+   "name": "Lote 2 · Mayor número de seminarios especializados",
+   "pts": 5,
+   "question": "¿Cuántos seminarios especializados por encima de 12 puedes ofrecer?",
+   "options": [
+    {
+     "label": "Ninguno (12)",
+     "pts": 0
+    },
+    {
+     "label": "La mejor oferta (proporcional)",
+     "pts": 5
+    }
+   ],
+   "note": "Proporcional a la mejor oferta.",
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "l2_ibericos",
+   "lot": 2,
+   "kind": "choice",
+   "name": "Lote 2 · Mayor número de seminarios SIPAM Ibéricos",
+   "pts": 5,
+   "question": "¿Cuántos seminarios SIPAM Ibéricos por encima de 1 puedes ofrecer?",
+   "options": [
+    {
+     "label": "Ninguno (1)",
+     "pts": 0
+    },
+    {
+     "label": "La mejor oferta (proporcional)",
+     "pts": 5
+    }
+   ],
+   "note": "Proporcional a la mejor oferta.",
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "l2_cartel",
+   "lot": 2,
+   "kind": "choice",
+   "name": "Lote 2 · Cartelería",
+   "pts": 5,
+   "question": "¿Cuántos carteles, xbanner y pop-up puedes ofrecer por encima del mínimo?",
+   "options": [
+    {
+     "label": "Sin extras",
+     "pts": 0
+    },
+    {
+     "label": "Extras con tope de 5 puntos (0,02 por cartel, 0,10 por xbanner, 1,00 por pop-up)",
+     "pts": 5
+    }
+   ],
+   "note": "El pliego no aclara cómo se aplica el tope de 5 puntos si se suman los puntos por unidad.",
+   "cite": "PCAP p.10–11"
+  },
+  {
+   "id": "l2_formacion",
+   "lot": 2,
+   "kind": "choice",
+   "name": "Lote 2 · Calidad de la formación de las jornadas",
+   "pts": 30,
+   "question": "¿Cuántos formadores tienen grado, máster o formación SIPAM?",
+   "options": [
+    {
+     "label": "Ningún formador con esa formación",
+     "pts": 0
+    },
+    {
+     "label": "Por cada formador con grado universitario en geografía, medioambiente o economía",
+     "pts": 5
+    },
+    {
+     "label": "Por cada formador con máster en esas materias",
+     "pts": 7
+    },
+    {
+     "label": "Por cada formador con formación SIPAM",
+     "pts": 10
+    }
+   ],
+   "note": "Se suma por formador; cada formador puntúa en una sola categoría. El pliego no fija tope.",
+   "cite": "PCAP p.11"
+  },
+  {
+   "id": "l2_formadores",
+   "lot": 2,
+   "kind": "choice",
+   "name": "Lote 2 · Calidad de los formadores",
+   "pts": 25,
+   "question": "¿Cuántos formadores tienen experiencia en jornadas de geografía, medioambiente o economía, o en SIPAM?",
+   "options": [
+    {
+     "label": "Ningún formador con esa experiencia",
+     "pts": 0
+    },
+    {
+     "label": "Por cada formador con experiencia en geografía, medioambiente o economía",
+     "pts": 5
+    },
+    {
+     "label": "Por cada formador con experiencia en SIPAM",
+     "pts": 10
+    }
+   ],
+   "note": "Se suma por formador; cada formador puntúa en una sola categoría. El pliego no fija tope.",
+   "cite": "PCAP p.11"
+  },
+  {
+   "id": "l3_price",
+   "lot": 3,
+   "kind": "price",
+   "name": "Lote 3 · Oferta económica",
+   "pts": 35,
+   "formula": "linear_min",
+   "k_pct": null,
+   "single_k_pct": null,
+   "how": "35 × (presupuesto − oferta) / (presupuesto − oferta más baja). Cero si ofreces al tipo.",
+   "note": "Incoherencia del pliego: 35 puntos en la tabla y 45 en la fórmula. Se usa 35.",
+   "cite": "PCAP p.11–12"
+  },
+  {
+   "id": "l3_plazo",
+   "lot": 3,
+   "kind": "choice",
+   "name": "Lote 3 · Reducción del plazo de ejecución",
+   "pts": 10,
+   "question": "¿Cuántos días antes de la fecha máxima (31 de diciembre de 2026) entregas la web?",
+   "options": [
+    {
+     "label": "Sin reducción",
+     "pts": 0
+    },
+    {
+     "label": "La mayor reducción ofertada (proporcional)",
+     "pts": 10
+    }
+   ],
+   "note": "Proporcional a la mejor reducción en días.",
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "l3_idiomas",
+   "lot": 3,
+   "kind": "choice",
+   "name": "Lote 3 · Idiomas",
+   "pts": 20,
+   "question": "¿Cuántos idiomas europeos y no europeos ofreces en la web?",
+   "options": [
+    {
+     "label": "Por cada idioma europeo",
+     "pts": 2
+    },
+    {
+     "label": "Por cada idioma no europeo",
+     "pts": 1
+    }
+   ],
+   "note": "El pliego no fija tope, aunque el apartado dice hasta 20 puntos.",
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "l3_seo",
+   "lot": 3,
+   "kind": "choice",
+   "name": "Lote 3 · Campaña de posicionamiento SEO",
+   "pts": 20,
+   "question": "¿Cuántos días de campaña SEO ofreces por encima de los 15 mínimos?",
+   "options": [
+    {
+     "label": "Sin días extra (15)",
+     "pts": 0
+    },
+    {
+     "label": "La mejor oferta (proporcional)",
+     "pts": 20
+    }
+   ],
+   "note": "Proporcional a la mejor oferta.",
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "l3_devs",
+   "lot": 3,
+   "kind": "choice",
+   "name": "Lote 3 · Calidad de los desarrolladores",
+   "pts": 15,
+   "question": "¿Cuántos desarrolladores tienen experiencia en webs de geografía, medioambiente o turismo, o en webs SIPAM?",
+   "options": [
+    {
+     "label": "Por cada desarrollador con experiencia en geografía, medioambiente o turismo",
+     "pts": 2
+    },
+    {
+     "label": "Por cada desarrollador con experiencia en webs SIPAM",
+     "pts": 5
+    }
+   ],
+   "note": "Cada desarrollador puntúa en una sola categoría. El pliego no fija tope.",
+   "cite": "PCAP p.12"
+  }
+ ],
+ "criteria_note": "La rejilla de puntos se calcula por lote: el lote 1 suma 100 en criteria; los lotes 2 y 3 suman 100 cada uno en criteria_lots_2_3 (la suma total de las tres rejillas es 300 porque son tres lotes independientes).",
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 50,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.16",
+  "note": "El pliego compara la puntuación total con la media de puntos del resto (un 50 % más), no baja en puntos porcentuales. Con una sola oferta, el umbral es el 90 % de la puntuación máxima y una baja superior al 25 % del valor estimado. Interpretación nuestra."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas. El esfuerzo depende de 37 jornadas, 12 seminarios, 1 seminario Ibérico y la web."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.16 · PCAP p.23"
+ },
+ "risk_flags": [
+  {
+   "id": "penalties_units",
+   "label": "Penalidades del 5 % del lote por cada monolito no entregado, cada acto no realizado y cada día de retraso en la web",
+   "cite": "PCAP p.17",
+   "weight": 3
+  },
+  {
+   "id": "timeline",
+   "label": "Todo debe estar entregado antes del 31 de diciembre de 2026, con formalización no antes de 15 días hábiles tras la adjudicación",
+   "cite": "PCAP p.7 · PCAP p.25",
+   "weight": 3
+  },
+  {
+   "id": "payment_end",
+   "label": "Cobro solo al terminar cada lote, sin anticipos",
+   "cite": "PCAP p.16",
+   "weight": 2
+  },
+  {
+   "id": "critical_tasks",
+   "label": "Tareas críticas que no se pueden subcontratar (maquetación de monolitos, gestión de jornadas, diseño de la web)",
+   "cite": "PCAP p.13",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a la solvencia de otra empresa con su declaración responsable. La solvencia se suma por lotes adjudicados.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.14 · PCAP p.13 · PCAP p.29"
+ },
+ "specific_checks": [
+  {
+   "text": "Las tareas críticas (maquetación de monolitos, gestión de jornadas, diseño y creación de la web) debes hacerlas tú directamente",
+   "cite": "PCAP p.13"
+  },
+  {
+   "text": "Certificado negativo de delitos de naturaleza sexual de todo el personal adscrito, en la primera semana tras la formalización",
+   "cite": "PPT p.13"
+  },
+  {
+   "text": "Sin la propuesta de cartel (lotes 1 y 2) o el dosier o demo de la web (lote 3), queda excluido de forma automática",
+   "cite": "PCAP p.15 · PCAP p.33"
+  },
+  {
+   "text": "Condiciones especiales: al menos un 50 % de personas desempleadas en nuevas contrataciones, bajas y sustituciones; gestores de residuos y productos de limpieza con criterios ambientales",
+   "cite": "PCAP p.16"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Prepara el DEUC (Anexo I) desde la herramienta de la Plataforma y el Anexo II, para el sobre A de cada lote",
+   "cite": "PCAP p.22 · PCAP p.28–29",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Rellena el Anexo III de cada lote con el precio y los compromisos, y prepara el cartel o el dosier o demo (sobre D)",
+   "cite": "PCAP p.15 · PCAP p.31–33",
+   "help": "Rebaja recomendada por lote (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Reúne los certificados de solvencia: cifra de negocios de la AEAT, relación de servicios y póliza de responsabilidad civil",
+   "cite": "PCAP p.14–15",
+   "help": "Lo que te falta según este diagnóstico"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Lote 2: 25 puntos en la tabla y 45 en la fórmula de precio",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "Lote 3: 35 puntos en la tabla y 45 en la fórmula de precio",
+   "cite": "PCAP p.11–12"
+  },
+  {
+   "text": "Lote 3: el pliego administrativo pide dosier gráfico y el Anexo III pide demo de la web",
+   "cite": "PCAP p.15 · PCAP p.33"
+  },
+  {
+   "text": "CPV: el anuncio solo recoge 79951000, pero el pliego asigna 34928400-2, 79951000-5 y 72413000-8 por lote",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "Regulación armonizada: el resumen dice NO, pero el valor estimado de 494.300,83 € supera el umbral general de 216.000 €. El umbral sería 750.000 € si el objeto es un servicio del anexo IV. Confirmar con el órgano",
+   "cite": "PCAP p.5 · PCAP p.18"
+  },
+  {
+   "text": "Penalidad por incumplir las condiciones especiales: el pliego remite al apartado T, que no la fija",
+   "cite": "PCAP p.16 · PCAP p.23"
+  },
+  {
+   "text": "Habilitación: el pliego remite al apartado Z, que no aparece en el texto",
+   "cite": "PCAP p.21 · PCAP p.23"
+  },
+  {
+   "text": "Fórmula de precio: no está claro si «T» (presupuesto de licitación) es sin IVA o con IVA",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "Lote 2: el tope de 5 puntos de cartelería no aclara la suma por unidad",
+   "cite": "PCAP p.10–11"
+  },
+  {
+   "text": "Ubicación de la ejecución del lote 3: en las dependencias del adjudicatario (PCAP) frente a la infraestructura de la Diputación (PPT)",
+   "cite": "PCAP p.13 · PPT p.14"
+  },
+  {
+   "text": "El pliego no fija fecha de preguntas, fecha de apertura ni duración del periodo de soporte de la web",
+   "cite": "PCAP p.15 · PPT p.18"
+  }
+ ]
+}

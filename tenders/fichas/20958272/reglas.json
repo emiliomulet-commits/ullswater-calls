@@ -1,0 +1,393 @@
+{
+ "schema": 1,
+ "id": "20958272",
+ "reviewed": "2026-11-29",
+ "title": "Suscripción y soporte de los sistemas Oracle de la Autoridad Portuaria de Pasaia",
+ "buyer": "Autoridad Portuaria de Pasaia",
+ "buyer_key": "Presidencia de la Autoridad Portuaria de Pasaia",
+ "province": "Gipuzkoa",
+ "cpv": "30211300",
+ "ref": "1507/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=e%2F24JrMYFyyGCFcHcNGIlQ%3D%3D",
+ "deadline": "2026-12-17",
+ "deadline_time": "12:00",
+ "questions_until": "2026-12-11",
+ "questions_cite": "PCAP p.6",
+ "opening_days": null,
+ "opening_cite": "PCAP p.31",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 50,
+ "judgement_pts_by_lot": {
+  "1": 0,
+  "2": 50,
+  "3": 36
+ },
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suscripción SaaS a Oracle ERP Cloud",
+   "budget": 78172.2,
+   "months": 12
+  },
+  {
+   "n": 2,
+   "label": "Soporte a la explotación de Oracle ERP Cloud, SII y GOBINT",
+   "budget": 51631.25,
+   "months": 12
+  },
+  {
+   "n": 3,
+   "label": "Licencias eBusiness Suite y base de datos, IaaS OCI y soporte",
+   "budget": 27846.81,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.75–76",
+ "max_lots_award": null,
+ "max_lots_per_team": null,
+ "lots_rule": "Sin límite de lotes a presentar ni a ganar: las casillas de limitación no están marcadas.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor de los 3 últimos ejercicios de al menos 1,5 veces el presupuesto del lote",
+   "question": "¿Cuál fue tu volumen anual de negocios en tu mejor año de los tres últimos ejercicios cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.6–7",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Suministros similares (mismos 3 primeros dígitos del CPV) en el año de mayor ejecución de los 3 últimos, por al menos el 70 % del presupuesto del lote",
+   "question": "¿Cuánto facturaste en el año de mayor ejecución de los últimos tres en suministros o servicios similares a Oracle?",
+   "unit": "€",
+   "cite": "PCAP p.7",
+   "proof": "Relación de suministros con importe, fecha y destinatario, y certificados de buena ejecución"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Director de proyecto, consultor, técnico, desarrollador y analista (lote 2) o equivalente (lote 3), todos con grado MECES 2 y más de 3 años de experiencia",
+   "question": "¿Tienes el equipo mínimo del lote con titulación de grado y más de 3 años de experiencia en cada perfil?",
+   "cite": "PCAP p.9–10 · PPT p.17–18 · PPT p.24",
+   "proof": "Currículum, títulos y declaración responsable de cada persona"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificación ENS",
+   "rule": "Certificación en Esquema Nacional de Seguridad nivel medio o alto (lotes 2 y 3)",
+   "question": "¿Tu empresa tiene certificación ENS de nivel medio o alto?",
+   "cite": "PCAP p.3",
+   "proof": "Certificado ENS vigente"
+  },
+  {
+   "id": "oracle_partner",
+   "kind": "yesno",
+   "label": "Partner Oracle de distribución",
+   "rule": "Ser partner de Oracle para la distribución de suscripciones de Oracle ERP Cloud (lote 1)",
+   "question": "¿Eres partner de Oracle para distribuir suscripciones de Oracle ERP Cloud?",
+   "cite": "PCAP p.3",
+   "proof": "Acreditación de partner de Oracle"
+  },
+  {
+   "id": "oracle_certs",
+   "kind": "yesno",
+   "label": "Certificaciones Oracle de personas",
+   "rule": "Lote 2: ERP Cloud, APEX Cloud Developer, OCI Architect Professional y AI Cloud Database, cada una en al menos un miembro. Lote 3: eBS R12.1 General Ledger Essentials en al menos un miembro",
+   "question": "¿Tu equipo tiene las certificaciones Oracle exigidas para el lote?",
+   "cite": "PCAP p.3",
+   "proof": "Certificados Oracle vigentes de cada persona"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Responsabilidad civil de al menos 1.000.000 €",
+   "question": "¿Tienes un seguro de responsabilidad civil de al menos 1.000.000 €?",
+   "cite": "PCAP p.11",
+   "proof": "Póliza y certificado de la aseguradora (Anexo 4)"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "l2_price_services",
+   "kind": "price",
+   "formula": "pasaia_curve",
+   "lot": 2,
+   "name": "Precio de los servicios SII, GOBINT y PaaS",
+   "pts": 35,
+   "how": "La oferta más baja no anormal obtiene el máximo y la oferta igual al presupuesto obtiene la mitad. Curva no lineal con exponente según la baja máxima.",
+   "note": "Fórmula propia del pliego (PCAP p.81–87). Confirmar la base P0 de 36.506,25 €.",
+   "cite": "PCAP p.83–85"
+  },
+  {
+   "id": "l2_price_hour",
+   "kind": "price",
+   "formula": "linear_min",
+   "lot": 2,
+   "name": "Precio hora del soporte a Oracle ERP Cloud",
+   "pts": 15,
+   "how": "El precio hora más bajo obtiene 15 puntos y el resto se reparte de forma lineal. Referencia 75,625 €/hora.",
+   "cite": "PCAP p.84"
+  },
+  {
+   "id": "l2_sii_memory",
+   "kind": "judgement",
+   "lot": 2,
+   "name": "Servicio de declaración al SII (memoria)",
+   "pts": 15,
+   "how": "Arquitectura e integraciones con GOBINT (10) y parámetros del servicio (5). Baremo 0, 25, 50, 75 o 100 %.",
+   "cite": "PCAP p.89–90"
+  },
+  {
+   "id": "l2_gobint_memory",
+   "kind": "judgement",
+   "lot": 2,
+   "name": "Mantenimiento de GOBINT (memoria)",
+   "pts": 10,
+   "how": "Metodología de calidad para mantenimiento (5) y plan de gestión del entorno PaaS (5).",
+   "cite": "PCAP p.90"
+  },
+  {
+   "id": "l2_support_memory",
+   "kind": "judgement",
+   "lot": 2,
+   "name": "Soporte a la explotación (memoria)",
+   "pts": 10,
+   "how": "Metodología (8) y mejora de los tiempos de atención (2).",
+   "cite": "PCAP p.90"
+  },
+  {
+   "id": "l2_return_memory",
+   "kind": "judgement",
+   "lot": 2,
+   "name": "Plan de devolución del servicio",
+   "pts": 5,
+   "how": "Plan de devolución con documentación y transición.",
+   "cite": "PCAP p.90"
+  },
+  {
+   "id": "l2_team_memory",
+   "kind": "judgement",
+   "lot": 2,
+   "name": "Recursos humanos asignados (memoria)",
+   "pts": 10,
+   "how": "Equipo asignado al proyecto, con perfil y dedicación.",
+   "cite": "PCAP p.90"
+  }
+ ],
+ "criteria_other_lots": {
+  "1": [
+   {
+    "id": "l1_price",
+    "kind": "price",
+    "formula": "pasaia_curve",
+    "lot": 1,
+    "name": "Precio de la suscripción",
+    "pts": 100,
+    "how": "Misma curva que el lote 2. Sin juicio de valor.",
+    "cite": "PCAP p.81–82"
+   }
+  ],
+  "3": [
+   {
+    "id": "l3_price_licences",
+    "kind": "price",
+    "formula": "pasaia_curve",
+    "lot": 3,
+    "name": "Precio de licencias y IaaS",
+    "pts": 50,
+    "how": "Licencias de base de datos (10), licencias eBusiness Suite (20) e IaaS (20). Misma curva. Presupuesto de referencia 25.866,81 € en la fórmula.",
+    "cite": "PCAP p.87–88"
+   },
+   {
+    "id": "l3_support_iaas",
+    "kind": "price",
+    "formula": "linear_min",
+    "lot": 3,
+    "name": "Precio hora del soporte IaaS",
+    "pts": 10,
+    "how": "Precio hora más bajo obtiene 10 puntos y el resto lineal. Referencia 82,50 €/hora.",
+    "cite": "PCAP p.88"
+   },
+   {
+    "id": "l3_pmp",
+    "kind": "choice",
+    "lot": 3,
+    "name": "Director de proyecto con PMP",
+    "pts": 4,
+    "options": [
+     {
+      "label": "Sí, con certificación PMP",
+      "pts": 4
+     },
+     {
+      "label": "No",
+      "pts": 0
+     }
+    ],
+    "cite": "PCAP p.89 · PCAP p.90"
+   },
+   {
+    "id": "l3_method",
+    "kind": "judgement",
+    "lot": 3,
+    "name": "Metodología del soporte a la explotación",
+    "pts": 15,
+    "how": "Baremo 0, 25, 50, 75 o 100 %.",
+    "cite": "PCAP p.91"
+   },
+   {
+    "id": "l3_team",
+    "kind": "judgement",
+    "lot": 3,
+    "name": "Recursos humanos asignados",
+    "pts": 15,
+    "how": "Baremo 0, 25, 50, 75 o 100 %.",
+    "cite": "PCAP p.91"
+   },
+   {
+    "id": "l3_sla",
+    "kind": "judgement",
+    "lot": 3,
+    "name": "Términos del SLA ofertado",
+    "pts": 6,
+    "how": "Baremo 0, 25, 50, 75 o 100 %.",
+    "cite": "PCAP p.91"
+   }
+  ]
+ },
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "two_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.33",
+  "note": "Con 1 oferta: más de 25 % bajo presupuesto. Con 2: más de 20 puntos sobre la otra. Con 3 o 4 o más: más de 10 puntos sobre la media. Baja superior a 25 puntos siempre desproporcionada con 3 ofertas. Ojo: el engine debe aplicar el umbral según número de ofertas."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours_year": 314,
+  "note": "Horas estimadas por año: 200 de consultas (lote 2), 90 de intervenciones (lote 2) y 24 de IaaS (lote 3). Son volumetrías orientativas, no vinculantes."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.10 · PCAP p.23",
+  "note": "Provisional no clara en el cuadro (ver known_issues)."
+ },
+ "risk_flags": [
+  {
+   "id": "payment_30",
+   "label": "Pago a 30 días con aprobación previa y pago en suspenso sin certificado de Hacienda",
+   "cite": "PCAP p.60",
+   "weight": 2
+  },
+  {
+   "id": "penalties_ded",
+   "label": "Penalidades por demora (0,60 € por cada 1.000 € y día) y por incumplir compromisos ofertados",
+   "cite": "PCAP p.45 · PCAP p.67",
+   "weight": 3
+  },
+  {
+   "id": "confidentiality",
+   "label": "Penalidad por incumplir confidencialidad igual al importe del contrato",
+   "cite": "PCAP p.139",
+   "weight": 3
+  },
+  {
+   "id": "team_change",
+   "label": "Cambiar personal sin aceptación formal puede ser causa de resolución",
+   "cite": "PCAP p.46",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso por escrito; la experiencia de terceros solo vale si esas entidades prestan el servicio.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.20–22 · PCAP p.43–44"
+ },
+ "specific_checks": [
+  {
+   "text": "Ser partner de Oracle para distribuir suscripciones de Oracle ERP Cloud, si vas al lote 1",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "Tener certificación ENS de nivel medio o alto para los lotes 2 y 3",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "Equipo constante durante el contrato; cualquier cambio requiere aceptación formal de la APP",
+   "cite": "PCAP p.46 · PPT p.7"
+  },
+  {
+   "text": "Firmar NDA y cumplir la confidencialidad durante 5 años; incumplir supone penalidad igual al importe del contrato",
+   "cite": "PCAP p.51 · PCAP p.139"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Redacta la memoria técnica de los lotes 2 y 3 (máximo 100 páginas, sin precios) (sobre 2)",
+   "cite": "PCAP p.78–79 · PCAP p.89",
+   "help": "Índice de criterios de juicio de valor (próximamente)"
+  },
+  {
+   "when": -8,
+   "task": "Revisa y firma el DEUC, la declaración responsable (Anexo 2) y el compromiso de medios (Anexo 8) (sobre 1)",
+   "cite": "PCAP p.28–29 · PCAP p.98–102",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Prepara la proposición económica de cada lote (Anexo 3, V1, V2 y V3) (sobre 3)",
+   "cite": "PCAP p.30 · PCAP p.98–102",
+   "help": "Simulador de la fórmula por lote (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Reúne los certificados Oracle, los CV y la certificación PMP del equipo (anejos a la memoria)",
+   "cite": "PCAP p.89 · PCAP p.91",
+   "help": "Lista de certificados por lote (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La cláusula 14.3 cuenta el inicio desde la formalización, pero el anejo fija el 23/03/2027",
+   "cite": "PCAP p.10 · PCAP p.76"
+  },
+  {
+   "text": "Las licencias del lote 3 van del 24/02/2027 al 23/02/2028 y el IaaS del 23/03/2027 al 22/03/2028",
+   "cite": "PPT p.21 · PPT p.23"
+  },
+  {
+   "text": "La base de la fórmula del lote 2 (36.506,25 €) y del lote 3 (25.866,81 €) no coincide con los presupuestos de lote (51.631,25 € y 27.846,81 €)",
+   "cite": "PCAP p.75 · PCAP p.84 · PCAP p.87"
+  },
+  {
+   "text": "La garantía provisional no está clara en el cuadro 13.1",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "El cuadro dice que no hay comisión técnica, pero la cláusula 9.2 la describe",
+   "cite": "PCAP p.6 · PCAP p.31"
+  }
+ ]
+}

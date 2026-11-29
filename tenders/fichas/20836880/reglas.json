@@ -1,0 +1,309 @@
+{
+ "schema": 1,
+ "id": "20836880",
+ "reviewed": "2026-11-29",
+ "title": "Desarrollo y mantenimiento del ecosistema digital de Visit València y Microsoft 365",
+ "buyer": "Fundació Visit València",
+ "buyer_key": "Fundació Visit València de la Comunitat Valenciana",
+ "province": "Valencia",
+ "cpv": "72200000",
+ "ref": "CONT26.SERV.21",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=kbiOxPUjUF%2BP66GS%2BONYvQ%3D%3D",
+ "deadline": "2026-12-03",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "PCAP p.27",
+ "opening_days": null,
+ "opening_cite": "PCAP p.31–32",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 49,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio único (no se divide en lotes)",
+   "budget": 277470.39,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.5",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: un único contrato.",
+ "lots_rule_cite": "PCAP p.5",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 2.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos el doble del valor anual del contrato, en el mejor de los tres últimos ejercicios",
+   "question": "¿Cuál fue tu volumen anual de negocios en tu mejor año entre los tres últimos ejercicios?",
+   "unit": "€",
+   "cite": "PCAP p.8",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil",
+   "note": "Valor anual = presupuesto anual 277.470,39 €. Si se usa el valor estimado repartido en 5 años, el mínimo sería 665.928,94 €. El pliego no lo define."
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 2,
+   "label": "Solvencia técnica",
+   "rule": "Dos servicios similares en los últimos tres años, cada uno de al menos 138.735,20 € (50 % del valor anual)",
+   "question": "¿Cuántos servicios similares de al menos 138.735 € cada uno has realizado en los últimos tres años?",
+   "unit": "",
+   "cite": "PCAP p.8",
+   "proof": "Relación de servicios con importe, fecha y destinatario",
+   "note": "El motor cuenta servicios; revisa que cada uno llegue al importe mínimo."
+  },
+  {
+   "id": "certs",
+   "kind": "yesno",
+   "label": "Certificaciones obligatorias",
+   "rule": "ENS Medio, ISO 27001, Solutions Partner for Cloud & AI Platforms y Solutions Partner for AI Business Solutions (o equivalentes)",
+   "question": "¿Tienes el ENS Medio, la ISO 27001 y las dos certificaciones de Solutions Partner (Cloud & AI Platforms y AI Business Solutions)?",
+   "cite": "PCAP p.9",
+   "proof": "Certificados vigentes"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Cinco perfiles con los años mínimos: jefe de proyecto 10, consultor 5, desarrollador 5, analista de datos 5 y técnico de soporte 2",
+   "question": "¿Tienes personas que cumplan los años y titulaciones mínimas de cada uno de los cinco perfiles?",
+   "cite": "PCAP p.9 · PPT p.17–18",
+   "proof": "Currículos, titulaciones y certificados de experiencia"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "jp",
+   "label": "Jefe de Proyecto",
+   "short": "jefe de proyecto",
+   "min_years": 10
+  },
+  {
+   "id": "cs",
+   "label": "Consultor / Analista senior",
+   "short": "consultor",
+   "min_years": 5
+  },
+  {
+   "id": "dv",
+   "label": "Desarrollador Power Platform / Dynamics 365",
+   "short": "desarrollador",
+   "min_years": 5
+  },
+  {
+   "id": "ad",
+   "label": "Analista de datos / Power BI",
+   "short": "analista de datos",
+   "min_years": 5
+  },
+  {
+   "id": "ts",
+   "label": "Técnico de soporte (niveles 1 y 2)",
+   "short": "soporte",
+   "min_years": 2
+  }
+ ],
+ "roles_question": "¿Cuántos años de experiencia mínima tiene cada perfil que propones (mínimos: 10, 5, 5, 5 y 2 años)?",
+ "criteria": [
+  {
+   "id": "judgement",
+   "kind": "judgement",
+   "name": "Propuesta técnica (6 criterios de juicio de valor)",
+   "pts": 49,
+   "min_pts": 30,
+   "how": "Plan de adaptación (3), mantenimiento (10), soporte (8), licenciamiento y Azure (10), adopción y Copilot (11), seguimiento (7). Se valora la concreción; el mínimo para seguir es 30 puntos.",
+   "cite": "PCAP p.12–14"
+  },
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (precio por hora y perfil)",
+   "pts": 24,
+   "formula": "proportional",
+   "how": "Cada perfil vale 5 puntos (soporte 4). El precio más bajo por perfil obtiene el máximo; el resto en proporción (POi = Pmax × MOE / Oi). Precios máximos sin IVA: 60, 50, 40, 40 y 35 €/hora.",
+   "cite": "PCAP p.14 · PCAP p.7"
+  },
+  {
+   "id": "margin",
+   "kind": "price",
+   "name": "Margen sobre licencias (GG y BI)",
+   "pts": 10,
+   "formula": "proportional",
+   "how": "10 puntos con margen del 0 %. Resto: hasta 9 puntos con 9 × (MOE / Oi), siendo MOE la siguiente oferta más baja por encima del 0 %. Margen máximo: 19 %.",
+   "cite": "PCAP p.15",
+   "note": "La fórmula del pliego da 10 puntos al 0 % y se calcula sobre la siguiente oferta más baja."
+  },
+  {
+   "id": "exp",
+   "kind": "choice",
+   "name": "Experiencia por encima del mínimo",
+   "pts": 8,
+   "question": "¿Cuántos años adicionales de experiencia, sumando todos los perfiles, puedes acreditar?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "4 años adicionales",
+     "pts": 2
+    },
+    {
+     "label": "8 años adicionales",
+     "pts": 4
+    },
+    {
+     "label": "12 años adicionales",
+     "pts": 6
+    },
+    {
+     "label": "16 años o más (tope por perfil)",
+     "pts": 8
+    }
+   ],
+   "cite": "PCAP p.15–16",
+   "note": "0,5 puntos por año adicional con tope por perfil: 2,5 / 1,5 / 1,5 / 1,5 / 1. Hay que sumar por perfil."
+  },
+  {
+   "id": "certs_extra",
+   "kind": "choice",
+   "name": "Certificaciones por encima del mínimo",
+   "pts": 9,
+   "question": "¿Cuántas de las certificaciones valorables (ENS alta, ISO 27701, Azure Expert MSP, AB-731, AB-730, AB-100 y otras) puedes acreditar con la oferta?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "Hasta 3 puntos (por ejemplo ENS alta, ISO 27701 y Azure MSP)",
+     "pts": 3
+    },
+    {
+     "label": "De 4 a 6 puntos",
+     "pts": 6
+    },
+    {
+     "label": "De 7 a 9 puntos",
+     "pts": 9
+    }
+   ],
+   "cite": "PCAP p.16",
+   "note": "Valores: ENS alta 1; ISO 27701 1; Copilot Specialization 0,5; Analytics Azure 0,5; Azure MSP 1; AB-731 1; AB-730 1; AB-100 1; DW-102 0,5; PL-500 0,5; DP-600 0,5; AB-620 0,5. Total 9."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.14",
+  "note": "Se mide sobre la media de precios de cada perfil. El pliego no fija regla para oferta única."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas. Las horas previstas son orientativas y no obligan a consumirlas (PPT p.6)."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.7 · PCAP p.26",
+  "note": "Base: precio final ofertado sin IVA (nota del PCAP p.26) o presupuesto máximo (cuadro PCAP p.7). Los pliegos se contradicen."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades por interrupción (5 % cada 4 horas, máx. 20 %) y por documentación tardía (1 %)",
+   "cite": "PCAP p.17–18",
+   "weight": 3
+  },
+  {
+   "id": "adaptation",
+   "label": "Fase de adaptación de 6 semanas con penalidad de 0,60 € por día y cada 1.000 €, y posible resolución",
+   "cite": "PCAP p.17 · PPT p.6",
+   "weight": 2
+  },
+  {
+   "id": "hours_billing",
+   "label": "Solo cobras horas aceptadas y conformadas; no hay consumo mínimo y hay horas no facturables",
+   "cite": "PPT p.19 · PCAP p.6",
+   "weight": 2
+  },
+  {
+   "id": "team",
+   "label": "El equipo no puede cambiarse sin conformidad: penalidad de hasta el 5 % y riesgo de resolución",
+   "cite": "PCAP p.16 · PCAP p.18 · PPT p.18",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Puedes basarte en la solvencia de otras entidades si demuestras que dispones efectivamente de sus medios",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.8 · PCAP p.23 · PCAP p.25 · PCAP p.40"
+ },
+ "specific_checks": [
+  {
+   "text": "Los perfiles que propongas deben nombrarse en el sobre A y cumplir los años mínimos; cambiarlos sin autorización es causa de penalidad o resolución",
+   "cite": "PCAP p.11 · PCAP p.17–18 · PPT p.18"
+  },
+  {
+   "text": "Sin ENS Medio, ISO 27001 y los dos Solutions Partner no cumples la solvencia",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "La propuesta técnica no puede incluir datos económicos ni de los criterios de fórmula; si los incluye, quedas excluido",
+   "cite": "PPT p.21"
+  },
+  {
+   "text": "La propuesta técnica tiene un máximo de 30 páginas (Arial 11, interlineado 1,5); lo que exceda no se valora",
+   "cite": "PPT p.22"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -4,
+   "task": "Revisa el DEUC (Anexo II) y el compromiso de UTE si aplica (sobre A)",
+   "cite": "PCAP p.10–11",
+   "help": "Revisión de documentación (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Redacta las seis propuestas técnicas, máximo 30 páginas, con ejemplos y plazos concretos (sobre B)",
+   "cite": "PPT p.21–22",
+   "help": "Esquema de propuesta por criterio (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Rellena el Anexo IV con precios por hora, margen de licencias y certificaciones (sobre C)",
+   "cite": "PCAP p.71 · PCAP p.12",
+   "help": "Precios de referencia por perfil (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Fecha de cierre: el PCAP fija 30 días naturales desde el envío al DOUE; los datos del anuncio dan el 3 de diciembre de 2026 a las 23:59. Confirmar en la Plataforma.",
+   "cite": "PCAP p.9 · PPT p.24"
+  },
+  {
+   "text": "Garantía definitiva: el cuadro la calcula sobre el presupuesto máximo y la nota sobre el precio final ofertado sin IVA.",
+   "cite": "PCAP p.7 · PCAP p.26"
+  },
+  {
+   "text": "Valor anual para la solvencia económica sin definir: 554.940,78 € (presupuesto anual) o 665.928,94 € (valor estimado entre 5 años).",
+   "cite": "PCAP p.8 · PCAP p.6"
+  },
+  {
+   "text": "La relación del personal cita el anexo V, que no existe; el modelo es el Anexo VI. El registro de licitadores cita el Anexo I, que no aparece.",
+   "cite": "PCAP p.11 · PCAP p.33 · PCAP p.73"
+  }
+ ]
+}

@@ -1,0 +1,354 @@
+{
+ "schema": 1,
+ "id": "20823693",
+ "reviewed": "2026-11-29",
+ "title": "IA para los servicios municipales de Don Benito",
+ "buyer": "Ayuntamiento de Don Benito",
+ "buyer_key": "Alcaldia del Ayuntamiento de Don Benito",
+ "province": "Badajoz",
+ "cpv": "72000000",
+ "ref": "CON/2026/0168",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=AygXW6WRn394zIRvjBVCSw%3D%3D",
+ "deadline": "2026-12-23",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.7 (el pliego no fija plazo para preguntas)",
+ "opening_days": null,
+ "opening_cite": "PCAP p.15–17",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 40,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Todo el servicio (sin lotes)",
+   "budget": 289010.5
+  }
+ ],
+ "lots_cite": "PCAP p.2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se adjudica un único contrato.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor de los 3 últimos ejercicios de al menos el valor estimado del contrato (289.010,50 €)",
+   "question": "¿Cuál fue tu volumen de negocios (facturación anual) en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Modelo 100 (IRPF) o modelo 200 (Impuesto sobre Sociedades)"
+  },
+  {
+   "id": "tech_services",
+   "kind": "yesno",
+   "label": "Solvencia técnica",
+   "rule": "Servicios de igual o similar naturaleza en los últimos 3 años, con importe, fecha, destinatario y teléfono de contacto",
+   "question": "¿Tienes en los últimos 3 años trabajos similares de TI o IA para clientes públicos o privados, con importe, fecha y destinatario?",
+   "cite": "PCAP p.5 · PPT p.24",
+   "proof": "Relación de servicios y certificados de buena ejecución"
+  },
+  {
+   "id": "iso20000",
+   "kind": "yesno",
+   "label": "ISO/IEC 20000-1",
+   "rule": "Certificación vigente para servicios de TI en CPD o nube (o equivalente)",
+   "question": "¿Tienes la certificación ISO/IEC 20000-1 vigente para la operación de servicios de TI en CPD o nube?",
+   "cite": "PCAP p.5 · PPT p.24",
+   "proof": "Certificado vigente"
+  },
+  {
+   "id": "iso9001",
+   "kind": "yesno",
+   "label": "ISO 9001",
+   "rule": "Sistema de gestión de la calidad vigente (o equivalente)",
+   "question": "¿Tienes la certificación ISO 9001 vigente?",
+   "cite": "PCAP p.6 · PPT p.24",
+   "proof": "Certificado vigente"
+  },
+  {
+   "id": "iso27001",
+   "kind": "yesno",
+   "label": "ISO/IEC 27001",
+   "rule": "Sistema de gestión de seguridad de la información vigente (o equivalente)",
+   "question": "¿Tienes la certificación ISO/IEC 27001 vigente?",
+   "cite": "PCAP p.6 · PPT p.24",
+   "proof": "Certificado vigente"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificado ENS ALTA",
+   "rule": "Certificado de conformidad con el Esquema Nacional de Seguridad en categoría ALTA; requisito de habilitación",
+   "question": "¿Tienes el certificado ENS de categoría ALTA vigente?",
+   "cite": "PCAP p.5 · PCAP p.10 · PPT p.24",
+   "proof": "Certificado ENS ALTA emitido por entidad competente"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Siete perfiles con años mínimos: director de proyecto (4), especialista IA y datos (3), analista BI (3), desarrollador full-stack (3), responsable de seguridad (2), consultor funcional (5), consultor de transformación digital (3). Se admite «o equivalente»",
+   "question": "¿Tienes personas con esas experiencias mínimas para los siete perfiles del pliego (dirección de proyecto, IA y datos, analítica, desarrollo, seguridad, consultoría funcional y transformación digital)?",
+   "cite": "PPT p.15–16",
+   "proof": "Titulaciones, certificaciones y CV con experiencia"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 30,
+   "formula": "sqrt_min",
+   "how": "30 × raíz cuadrada de (oferta más baja ÷ tu oferta). El pliego dice 0 puntos al presupuesto, pero la fórmula no lo cumple; ver known_issues.",
+   "cite": "PCAP p.12 · PPT p.23",
+   "note": "Fórmula con raíz cuadrada tal como figura en el pliego; el motor debe aplicarla literal"
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Ampliación del mantenimiento-garantía",
+   "pts": 25,
+   "question": "¿Cuántos meses extra de mantenimiento y garantía ofreces sobre los 12 mínimos?",
+   "options": [
+    {
+     "label": "Ninguno (12 meses)",
+     "pts": 0,
+     "months": 0
+    },
+    {
+     "label": "+6 meses",
+     "pts": 6,
+     "months": 6
+    },
+    {
+     "label": "+12 meses",
+     "pts": 12,
+     "months": 12
+    },
+    {
+     "label": "+18 meses",
+     "pts": 18,
+     "months": 18
+    },
+    {
+     "label": "+24 meses",
+     "pts": 24,
+     "months": 24
+    },
+    {
+     "label": "+25 meses o más",
+     "pts": 25,
+     "months": 25
+    }
+   ],
+   "how": "1 punto por cada mes ampliado, hasta 25 puntos",
+   "cite": "PCAP p.12 · PPT p.23"
+  },
+  {
+   "id": "reduction",
+   "kind": "choice",
+   "name": "Reducción del plazo del 80 % (hito H3)",
+   "pts": 5,
+   "question": "¿Cuántas semanas puedes reducir el plazo para el 80 % del proyecto (hoy 10 semanas)?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "1 semana",
+     "pts": 2.5
+    },
+    {
+     "label": "2 semanas o más",
+     "pts": 5
+    }
+   ],
+   "how": "2,5 puntos por semana, hasta 5 puntos",
+   "cite": "PCAP p.12 · PPT p.23"
+  },
+  {
+   "id": "memoria",
+   "kind": "judgement",
+   "name": "Memoria técnica",
+   "pts": 10,
+   "how": "Hasta 10 puntos en diez apartados (solución, gestión, integración, dimensionamiento, seguridad, calidad de la IA, plan de trabajo, equipo, formación y mantenimiento). Cuenta para el umbral mínimo de 20 puntos junto con la demostración.",
+   "cite": "PCAP p.12 · PPT p.21–22",
+   "note": "Los apartados suman 9 puntos, no 10; ver known_issues"
+  },
+  {
+   "id": "demo",
+   "kind": "judgement",
+   "name": "Demostración funcional",
+   "pts": 30,
+   "how": "IA externa: 10 funciones de 1 punto. IA interna: 20 puntos en 9 funciones (de 1 a 3 puntos). Si alguna función no se cumple, excluido.",
+   "cite": "PCAP p.13 · PPT p.22–23"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.14",
+  "note": "El pliego no fija un umbral numérico: remite al artículo 85 del RGLCAP y da 5 días hábiles para justificar. La calculadora no marca baja anormal hasta confirmarlo con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 1800,
+  "note": "Estimación nuestra, no del pliego: equipo de 4 a 5 personas durante 20 semanas, con dedicación alta en tres perfiles"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.17"
+ },
+ "risk_flags": [
+  {
+   "id": "deadline_eu",
+   "label": "Fecha fija del 15 de marzo de 2027 para el 80 % del proyecto; con formalización posterior al 4 de enero de 2027 el plazo de 10 semanas no cabe",
+   "cite": "PCAP p.4 · PPT p.17",
+   "weight": 3
+  },
+  {
+   "id": "milestones",
+   "label": "Cobro por hitos certificados: 20 %, 20 %, 40 % y el resto",
+   "cite": "PPT p.16 · PPT p.10",
+   "weight": 2
+  },
+  {
+   "id": "sla_pen",
+   "label": "Niveles de servicio (99,5 % y tiempos de respuesta) sin penalidades fijadas",
+   "cite": "PPT p.19",
+   "weight": 2
+  },
+  {
+   "id": "ai_thresholds",
+   "label": "Umbrales de calidad de la IA a confirmar; su incumplimiento abre subsanación y posible rechazo de la fase",
+   "cite": "PPT p.11–12",
+   "weight": 2
+  },
+  {
+   "id": "certs",
+   "label": "Certificados ENS ALTA, ISO 20000-1, 9001 y 27001 vigentes desde el inicio",
+   "cite": "PCAP p.5–6 · PPT p.24",
+   "weight": 2
+  },
+  {
+   "id": "fund_audit",
+   "label": "Financiación FEDER: trazabilidad, auditoría y certificación de cada hito",
+   "cite": "PPT p.3 · PPT p.11",
+   "weight": 2
+  },
+  {
+   "id": "video_scope",
+   "label": "Video-actas: alcance y coste dependen del equipamiento de la sala de plenos, que no está valorado",
+   "cite": "PPT p.10 · PPT p.4",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a la solvencia de otras empresas (artículo 75 LCSP); cada una presenta su declaración responsable",
+  "ute": true,
+  "subcontracting": "Parcial, solo prestaciones accesorias, con comunicación previa y declaración de quien aloja servidores o servicios asociados (artículo 215 LCSP)",
+  "cite": "PCAP p.8–9 · PCAP p.11 · PCAP p.23"
+ },
+ "specific_checks": [
+  {
+   "text": "Si alguna función de la demostración no se cumple, quedas excluido automáticamente",
+   "cite": "PCAP p.13 · PPT p.23"
+  },
+  {
+   "text": "La memoria del sobre 3 no puede mencionar precio, ampliación de garantía ni reducción de plazo: se rechaza sin subsanación",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "Solo puedes presentar una oferta y no puedes figurar en más de una UTE",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "La memoria no puede superar 50 páginas sin portada ni índice",
+   "cite": "PCAP p.11 · PPT p.20"
+  },
+  {
+   "text": "Antes de formalizar hay que declarar dónde están los servidores y desde dónde se prestan los servicios",
+   "cite": "PCAP p.21"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -20,
+   "task": "Revisa el DEUC firmado y los anexos I (declaración), II (conflicto de intereses) y III (medio ambiente) para el sobre 1",
+   "cite": "PCAP p.8–10 · PCAP p.29–34",
+   "help": ""
+  },
+  {
+   "when": -15,
+   "task": "Reúne el certificado ENS ALTA y las certificaciones ISO vigentes (sobre 1 y solvencia)",
+   "cite": "PCAP p.5–6 · PCAP p.10",
+   "help": ""
+  },
+  {
+   "when": -10,
+   "task": "Redacta la memoria técnica (máximo 50 páginas) y la guía de la demostración para el sobre 3",
+   "cite": "PCAP p.11 · PPT p.20–22",
+   "help": ""
+  },
+  {
+   "when": -5,
+   "task": "Prepara la oferta económica y los compromisos de ampliación de garantía y reducción de plazo (sobre 2)",
+   "cite": "PCAP p.10–12",
+   "help": ""
+  },
+  {
+   "when": -3,
+   "task": "Deja listo el entorno web de la demostración para que el equipo municipal pueda evaluarlo",
+   "cite": "PCAP p.11 · PPT p.22",
+   "help": ""
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La fórmula del precio (30 × raíz de la oferta más baja entre la oferta) no da 0 puntos a la oferta igual al presupuesto, como dice el pliego. Preguntar al órgano",
+   "cite": "PCAP p.12 · PPT p.23"
+  },
+  {
+   "text": "Los apartados de la memoria técnica suman 9 puntos, no los 10 del criterio",
+   "cite": "PCAP p.12 · PPT p.21"
+  },
+  {
+   "text": "El plazo del 80 % (10 semanas) y la fecha fija del 15 de marzo de 2027 no cuadran si la formalización es posterior al 4 de enero de 2027",
+   "cite": "PCAP p.4 · PPT p.17"
+  },
+  {
+   "text": "El contrato no admite prórroga, pero la propuesta de mantenimiento debe ser prorrogable al menos por dos años",
+   "cite": "PCAP p.4 · PPT p.21"
+  },
+  {
+   "text": "Los umbrales de calidad de la IA (0,80, 0,90 y 0,95) están marcados como a confirmar por el Ayuntamiento",
+   "cite": "PPT p.11–12"
+  },
+  {
+   "text": "La tabla de dimensionamiento tiene valores mínimos sin unidad clara (por ejemplo, consultas «Min 20 usuarios»)",
+   "cite": "PPT p.15"
+  },
+  {
+   "text": "El SLA mezcla disponibilidad 24x7 con tiempos de respuesta en horario de cobertura de lunes a viernes; no aclara la cobertura de las incidencias críticas",
+   "cite": "PPT p.19"
+  },
+  {
+   "text": "El anexo III (DNSH) menciona residuos de construcción y demolición, que no aplican a un servicio de TI",
+   "cite": "PCAP p.33–34"
+  }
+ ]
+}

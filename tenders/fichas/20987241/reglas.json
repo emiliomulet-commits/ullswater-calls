@@ -1,0 +1,395 @@
+{
+ "schema": 1,
+ "id": "20987241",
+ "reviewed": "2026-11-29",
+ "title": "Plataforma de reclutamiento online para la UOC (1 año, 6.700 €)",
+ "buyer": "Universitat Oberta de Catalunya (UOC)",
+ "buyer_key": "Fundació per a la Universitat Oberta de Catalunya",
+ "province": "Barcelona",
+ "cpv": "30211300",
+ "ref": "OSU00005/2026",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/581515e0-63aa-487c-aff7-41680e7dcb08/300939646",
+ "deadline": "2026-12-04",
+ "deadline_time": "14:00",
+ "questions_until": "2026-11-29",
+ "questions_cite": "PCAP p.5 · PCAP p.24",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.33",
+ "platform": "Plataforma de Serveis de Contractació Pública de la Generalitat",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suscripción SaaS de la plataforma (sin lotes)",
+   "budget": 6700,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.2 · PCAP p.3",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Contrato único sin lotes: se adjudica a una sola oferta.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 10050,
+   "label": "Solvencia económica",
+   "rule": "Volumen de negocio del mejor año de los 3 últimos de al menos 10.050 €",
+   "question": "¿Cuál fue tu volumen de negocio en tu mejor año de los últimos 3 disponibles?",
+   "unit": "€",
+   "cite": "PCAP p.5–6",
+   "proof": "Cuentas anuales del ejercicio correspondiente"
+  },
+  {
+   "id": "insurance",
+   "kind": "number_min",
+   "min": 10050,
+   "label": "Seguro de responsabilidad",
+   "rule": "Seguro de responsabilidad por riesgos profesionales de al menos 10.050 €",
+   "question": "¿Qué cobertura mínima tiene tu seguro de responsabilidad por riesgos profesionales?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Póliza vigente y compromiso de renovación si se adjudica"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 2,
+   "label": "Solvencia técnica",
+   "rule": "Al menos 2 trabajos iguales o similares en los últimos 3 años (4 primeros dígitos del CPV)",
+   "question": "¿Cuántos trabajos iguales o similares has hecho en los últimos 3 años?",
+   "unit": "trabajos",
+   "cite": "PCAP p.6",
+   "proof": "Relación de servicios con importes y fechas"
+  },
+  {
+   "id": "features",
+   "kind": "yesno",
+   "label": "Funciones obligatorias",
+   "rule": "La plataforma incluye preguntas de filtrado (killer questions) y la opción de archivar ofertas antiguas para republicarlas",
+   "question": "¿Tu plataforma incluye preguntas de filtrado por oferta y la opción de archivar ofertas para republicarlas?",
+   "cite": "PCAP p.6 · PPT p.4, p.6",
+   "proof": "Capturas o manual de funciones"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 50,
+   "formula": "proportional",
+   "how": "Puntos = 50 × (oferta más barata ÷ tu oferta)",
+   "cite": "PCAP p.8–9"
+  },
+  {
+   "id": "users_db",
+   "kind": "choice",
+   "name": "Usuarios activos en la base de datos",
+   "pts": 10,
+   "question": "¿Cuántos perfiles tiene tu base de datos?",
+   "options": [
+    {
+     "label": "Menos de 1 millón",
+     "pts": 0
+    },
+    {
+     "label": "Entre 1 y 2 millones",
+     "pts": 2
+    },
+    {
+     "label": "Más de 2 y hasta 3 millones",
+     "pts": 5
+    },
+    {
+     "label": "Más de 3 millones",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.8–9"
+  },
+  {
+   "id": "cands_updated",
+   "kind": "choice",
+   "name": "Candidaturas actualizadas en 2 años",
+   "pts": 5,
+   "question": "¿Cuántas candidaturas se han actualizado en los últimos 2 años?",
+   "options": [
+    {
+     "label": "Menos de 1 millón",
+     "pts": 0
+    },
+    {
+     "label": "Entre 1 y 2 millones",
+     "pts": 1.5
+    },
+    {
+     "label": "Más de 2 y hasta 3 millones",
+     "pts": 3
+    },
+    {
+     "label": "Más de 3 millones",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "cands_total",
+   "kind": "choice",
+   "name": "Candidaturas en la base de datos",
+   "pts": 5,
+   "question": "¿Cuántas candidaturas tiene tu base de datos en total?",
+   "options": [
+    {
+     "label": "Menos de 4 millones",
+     "pts": 0
+    },
+    {
+     "label": "Entre 4 y 7 millones",
+     "pts": 1.5
+    },
+    {
+     "label": "Más de 7 y hasta 10 millones",
+     "pts": 3
+    },
+    {
+     "label": "Más de 10 millones",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "app_users",
+   "kind": "choice",
+   "name": "Usuarios que han dado de alta la app",
+   "pts": 10,
+   "question": "¿Cuántos usuarios han dado de alta la app Android o iOS?",
+   "options": [
+    {
+     "label": "Menos de 1 millón",
+     "pts": 0
+    },
+    {
+     "label": "Entre 1 y 1,5 millones",
+     "pts": 2
+    },
+    {
+     "label": "Más de 1,5 y hasta 4 millones",
+     "pts": 5
+    },
+    {
+     "label": "Más de 4 millones",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "active_web_app",
+   "kind": "choice",
+   "name": "Usuarios activos al mes en web y app",
+   "pts": 5,
+   "question": "¿Cuántos usuarios activos al mes tienen la web y la app?",
+   "options": [
+    {
+     "label": "Menos de 1 millón",
+     "pts": 0
+    },
+    {
+     "label": "Entre 1 y 4 millones",
+     "pts": 2
+    },
+    {
+     "label": "Más de 4 millones",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "offers_12m",
+   "kind": "choice",
+   "name": "Ofertas publicadas al mes (últimos 12 meses)",
+   "pts": 5,
+   "question": "¿Cuántas ofertas publicáis de media al mes en la plataforma?",
+   "options": [
+    {
+     "label": "Menos de 100.000",
+     "pts": 0
+    },
+    {
+     "label": "Entre 100.000 y 450.000",
+     "pts": 2
+    },
+    {
+     "label": "Más de 450.000",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "kpi",
+   "kind": "choice",
+   "name": "Indicadores de seguimiento (KPI)",
+   "pts": 5,
+   "question": "¿La plataforma ofrece indicadores de seguimiento de las ofertas?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "app_filters",
+   "kind": "choice",
+   "name": "Filtros de búsqueda en la app de candidatos",
+   "pts": 5,
+   "question": "¿La app permite buscar ofertas filtrando por población, edad, estudios, experiencia y fecha de inscripción?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.9"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.10",
+  "note": "El pliego usa reglas distintas: con una oferta, más de un 25 % por debajo del presupuesto y más de un 80 % de puntos automáticos restantes; con dos, más de un 20 % sobre la puntuación más baja; con tres o más, más de un 10 % sobre la media de puntos. El motor no replica exactamente estas reglas: el resultado es orientativo."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no prevé presencia física ni horas de dedicación. El esfuerzo depende de vuestra propuesta técnica y de la integración con el ATS."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.8 · PCAP p.10"
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Pago único tras la puesta a disposición, con pago en 30 y 60 días",
+   "cite": "PCAP p.3 · PCAP p.47",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades del 10 %, 5 % y 2 % sobre el importe adjudicado",
+   "cite": "PCAP p.12",
+   "weight": 3
+  },
+  {
+   "id": "data",
+   "label": "Encargado del tratamiento: notificar brechas en 24 horas y cumplir el anexo de seguridad",
+   "cite": "PCAP p.57 · PCAP p.91–119",
+   "weight": 3
+  },
+  {
+   "id": "ip",
+   "label": "Cesión a la UOC de todos los derechos y código fuente de los desarrollos",
+   "cite": "PCAP p.66 · PCAP p.106",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con responsabilidad solidaria; la experiencia técnica debe venir de quien presta el servicio",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.6 · PCAP p.13 · PCAP p.25–26"
+ },
+ "specific_checks": [
+  {
+   "text": "Declara los datos de volumen de tu plataforma con documentación que los acredite (usuarios, candidaturas, audiencia, ofertas)",
+   "cite": "PCAP p.32–33"
+  },
+  {
+   "text": "Declara la ubicación de los servidores y de los servicios asociados antes de firmar",
+   "cite": "PCAP p.91–92"
+  },
+  {
+   "text": "Los datos deben tratarse dentro del Espacio Económico Europeo",
+   "cite": "PCAP p.57"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -4,
+   "task": "Reúne cuentas anuales de los 3 últimos años, póliza de seguro y la relación de 2 trabajos similares",
+   "cite": "PCAP p.6",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -3,
+   "task": "Prepara la declaración responsable (Anexo 3), la declaración de grupo (Anexo 5) y la de confidencialidad (Anexo 14)",
+   "cite": "PCAP p.31–33 · PCAP p.78 · PCAP p.80 · PCAP p.123",
+   "help": "Borrador (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Rellena la plantilla Excel de oferta económica (Anexo 1) con dos decimales e IVA desglosado",
+   "cite": "PCAP p.8 · PCAP p.20 · PCAP p.75",
+   "help": "Simulador de puntos por precio (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Prepara la documentación que acredita los datos de la plataforma para la valoración de criterios",
+   "cite": "PCAP p.32–33",
+   "help": "Lista de documentos por criterio (próximamente)"
+  },
+  {
+   "when": 0,
+   "task": "Activa la oferta en Sobre Digital, sube los PDF (máx. 25 MB por archivo) y firma electrónicamente el resumen",
+   "cite": "PCAP p.27–29",
+   "help": "Guía de Sobre Digital (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Plazo de preguntas: el quadro dice 5 días antes del cierre (29/11/2026); el art. 12 dice 12 días antes con respuesta 6 días antes, ya pasado",
+   "cite": "PCAP p.5 · PCAP p.24"
+  },
+  {
+   "text": "El PPT habla de adjudicatarios por lote y de varias plataformas, pero el PCAP dice que no hay lotes",
+   "cite": "PPT p.8 · PCAP p.2"
+  },
+  {
+   "text": "El PCAP dice que la apertura no es pública, pero el art. 19 prevé acto público en 20 días si el quadro lo indica",
+   "cite": "PCAP p.9 · PCAP p.33"
+  },
+  {
+   "text": "No queda claro si el presupuesto que limita las ofertas es el importe con IVA (8.107 €) o sin IVA (6.700 €)",
+   "cite": "PCAP p.3 · PCAP p.20"
+  },
+  {
+   "text": "El pliego no indica la fecha de cierre: la fecha 4/12/2026 14:00 viene del anuncio publicado en la Plataforma",
+   "cite": "PCAP p.8"
+  }
+ ]
+}

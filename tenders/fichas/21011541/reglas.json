@@ -1,0 +1,463 @@
+{
+ "schema": 1,
+ "id": "21011541",
+ "reviewed": "2026-11-29",
+ "title": "Centralita telefónica 3CX de Castelló d'Empúries: suministro y mantenimiento",
+ "buyer": "Ayuntamiento de Castelló d'Empúries",
+ "buyer_key": "Ajuntament de Castelló d'Empúries",
+ "province": "Girona",
+ "cpv": "64214200",
+ "ref": "2026/2186",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/00050940-e3fb-481e-82db-c14a5c0b1b68/300951984",
+ "deadline": "2026-12-11",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "El pliego no indica plazo para preguntas",
+ "opening_days": null,
+ "opening_cite": "El pliego no indica fecha de apertura",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suministro y mantenimiento de la centralita 3CX (contrato único)",
+   "budget": 24124.0,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.3 · PCAP p.5",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Contrato sin lotes: un único adjudicatario.",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "cert_gold",
+   "kind": "yesno",
+   "label": "Partner 3CX Gold",
+   "rule": "Partner 3CX Gold con certificado vigente",
+   "question": "¿Tu empresa tiene el certificado de partner 3CX Gold en vigor?",
+   "cite": "PCAP p.9 · PPT p.8",
+   "proof": "Certificado de partner 3CX"
+  },
+  {
+   "id": "cert_hpe",
+   "kind": "yesno",
+   "label": "HPE Business Partner",
+   "rule": "Certificado HPE Business Partner vigente",
+   "question": "¿Tu empresa tiene el certificado HPE Business Partner vigente?",
+   "cite": "PCAP p.10 · PPT p.8",
+   "proof": "Certificado HPE"
+  },
+  {
+   "id": "tech_3cx",
+   "kind": "yesno",
+   "label": "Técnico Certified Advanced 3CX",
+   "rule": "Un técnico en nómina con la certificación Certified Advanced 3CX",
+   "question": "¿Tienes un técnico en plantilla con la certificación Certified Advanced 3CX?",
+   "cite": "PCAP p.9 · PPT p.8",
+   "proof": "Certificado del fabricante"
+  },
+  {
+   "id": "tech_sys",
+   "kind": "yesno",
+   "label": "Técnico ingeniero de sistemas",
+   "rule": "Un técnico en nómina con titulación de ingeniero/a de sistemas",
+   "question": "¿Tienes un técnico en plantilla con titulación de ingeniero/a de sistemas?",
+   "cite": "PCAP p.9–10 · PPT p.8",
+   "proof": "Título y contrato laboral"
+  },
+  {
+   "id": "cpd_eu",
+   "kind": "yesno",
+   "label": "Centros de datos en la UE",
+   "rule": "Certificados de que los centros de datos que alojan el servicio están en la Unión Europea",
+   "question": "¿Puedes acreditar que los centros de datos que alojan el servicio están en la Unión Europea?",
+   "cite": "PCAP p.9 · PCAP p.20",
+   "proof": "Certificados de ubicación"
+  },
+  {
+   "id": "seat_200",
+   "kind": "yesno",
+   "label": "Sede a menos de 200 km",
+   "rule": "Sede social o delegación propia a menos de 200 km del Ayuntamiento",
+   "question": "¿Tienes sede propia (social o delegación) a menos de 200 km de Castelló d'Empúries?",
+   "cite": "PPT p.17",
+   "proof": "Contrato de alquiler, compra o documento oficial de la sede"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "c3cx",
+   "label": "Técnico Certified Advanced 3CX",
+   "short": "certificación 3CX"
+  },
+  {
+   "id": "sys",
+   "label": "Técnico ingeniero de sistemas",
+   "short": "ingeniería de sistemas"
+  },
+  {
+   "id": "ciso",
+   "label": "Técnico con CISSP o CISM",
+   "short": "CISSP o CISM"
+  }
+ ],
+ "roles_question": "¿Tu empresa tiene un técnico con CISSP o CISM que ejecutaría el contrato?",
+ "criteria": [
+  {
+   "id": "price_mant",
+   "kind": "price",
+   "name": "Servicio de mantenimiento 3CX",
+   "pts": 48,
+   "formula": "linear_min",
+   "il": 5000.0,
+   "how": "La oferta más barata gana 48 puntos; las demás pierden puntos según lo que superen a la mejor, sobre el importe de referencia de 5.000 €/año",
+   "cite": "PCAP p.11–12"
+  },
+  {
+   "id": "price_sip",
+   "kind": "price",
+   "name": "Gestión del SIP Trunk (30 líneas)",
+   "pts": 20,
+   "formula": "linear_min",
+   "il": 3277.0,
+   "how": "Igual que el mantenimiento, con referencia de 3.277 €/año",
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "price_aruba",
+   "kind": "price",
+   "name": "Licencias Aruba Central",
+   "pts": 5,
+   "formula": "linear_min",
+   "il": 2500.0,
+   "how": "Igual que el mantenimiento, con referencia de 2.500 €/año",
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "price_3cx",
+   "kind": "price",
+   "name": "Suscripción centralita 3CX",
+   "pts": 5,
+   "formula": "linear_min",
+   "il": 1285.0,
+   "how": "Igual que el mantenimiento, con referencia de 1.285 €/año",
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "resp_crit",
+   "kind": "choice",
+   "name": "Tiempo de resolución: incidencia crítica",
+   "pts": 4,
+   "question": "¿En cuánto tiempo resolverías una incidencia crítica (caída de la centralita)?",
+   "options": [
+    {
+     "label": "4 horas (el mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "3 horas",
+     "pts": 1
+    },
+    {
+     "label": "2 horas",
+     "pts": 2
+    },
+    {
+     "label": "1 hora",
+     "pts": 4
+    }
+   ],
+   "cite": "PCAP p.12–13"
+  },
+  {
+   "id": "resp_grave",
+   "kind": "choice",
+   "name": "Tiempo de resolución: incidencia grave",
+   "pts": 1,
+   "question": "¿En cuánto tiempo resolverías una incidencia grave?",
+   "options": [
+    {
+     "label": "8 horas (el mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "6 horas",
+     "pts": 0.5
+    },
+    {
+     "label": "4 horas",
+     "pts": 1
+    }
+   ],
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "resp_leve",
+   "kind": "choice",
+   "name": "Tiempo de resolución: incidencia leve",
+   "pts": 1,
+   "question": "¿En cuánto tiempo resolverías una incidencia leve?",
+   "options": [
+    {
+     "label": "48 horas (el mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "24 horas",
+     "pts": 0.5
+    },
+    {
+     "label": "12 horas",
+     "pts": 1
+    }
+   ],
+   "cite": "PCAP p.13"
+  },
+  {
+   "id": "cpd_double",
+   "kind": "choice",
+   "name": "Doble CPD redundante",
+   "pts": 1,
+   "question": "¿Tienes un doble CPD redundante con certificado?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 1
+    }
+   ],
+   "cite": "PCAP p.13 · PCAP p.30"
+  },
+  {
+   "id": "cpd_tier3",
+   "kind": "choice",
+   "name": "CPD Tier III redundante",
+   "pts": 1,
+   "question": "¿Tienes un CPD Tier III redundante con certificado?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 1
+    }
+   ],
+   "cite": "PCAP p.13 · PCAP p.30"
+  },
+  {
+   "id": "cpd_backup",
+   "kind": "choice",
+   "name": "Copia de seguridad del CPD con reposición en 30 min",
+   "pts": 1,
+   "question": "¿Tienes backup del CPD con reposición en 30 minutos?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 1
+    }
+   ],
+   "cite": "PCAP p.13 · PCAP p.31"
+  },
+  {
+   "id": "iso27001",
+   "kind": "choice",
+   "name": "Certificación ISO 27001",
+   "pts": 1,
+   "question": "¿Tienes certificación ISO 27001 vigente?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 1
+    }
+   ],
+   "cite": "PCAP p.13 · PCAP p.31"
+  },
+  {
+   "id": "ens_alto",
+   "kind": "choice",
+   "name": "Certificación ENS nivel alto",
+   "pts": 1,
+   "question": "¿Tienes certificación ENS de nivel alto?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 1
+    }
+   ],
+   "cite": "PCAP p.13 · PCAP p.31"
+  },
+  {
+   "id": "ciso_cert",
+   "kind": "choice",
+   "name": "Técnico con CISSP o CISM",
+   "pts": 11,
+   "question": "¿Tienes un técnico con CISSP o CISM que ejecutaría el contrato?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 11
+    }
+   ],
+   "cite": "PCAP p.13 · PCAP p.31"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.14–15",
+  "note": "El PCAP remite al art. 85 RGLCAP sin cifras. La hoja usa 10 unidades por debajo de la media como referencia provisional; confirmar con el órgano de contratación."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 40,
+  "note": "Estimación orientativa del consultor (el pliego no fija horas): implantación de 2 meses y mantenimiento continuo."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.16",
+  "note": "Sin garantía provisional ni definitiva (art. 159.6 LCSP). Ver incoherencia con PPT p.8."
+ },
+ "risk_flags": [
+  {
+   "id": "sla",
+   "label": "Penalidades por SLA: 10 %, 5 % o 2 % de la factura mensual; tope del 20 %",
+   "cite": "PCAP p.19",
+   "weight": 2
+  },
+  {
+   "id": "onsite",
+   "label": "Presencia en menos de 2 horas en incidencia crítica: obligación esencial",
+   "cite": "PCAP p.19 · PCAP p.23",
+   "weight": 3
+  },
+  {
+   "id": "penalty_cap",
+   "label": "Penalidades acumuladas hasta el 50 % del precio; más del 20 % permite resolver",
+   "cite": "PCAP p.23",
+   "weight": 2
+  },
+  {
+   "id": "implant",
+   "label": "Retraso en la implantación: 1 % del precio total por semana",
+   "cite": "PCAP p.23",
+   "weight": 2
+  },
+  {
+   "id": "warranty_phys",
+   "label": "Garantía de 2 años de los equipos físicos",
+   "cite": "PCAP p.21",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": false,
+  "integration_note": "No hay solvencia que completar: el pliego exime de solvencia económica y técnica.",
+  "ute": null,
+  "ute_note": "El pliego no regula UTE.",
+  "subcontracting": true,
+  "subcontracting_note": "Parcial permitida; no la totalidad ni la centralita ni el mantenimiento principal.",
+  "cite": "PCAP p.9 · PCAP p.22"
+ },
+ "specific_checks": [
+  {
+   "text": "Los certificados 3CX Gold, Certified Advanced, HPE Business Partner y CPD en la UE deben estar vigentes al ser propuesto como adjudicatario",
+   "cite": "PCAP p.9–10"
+  },
+  {
+   "text": "Compromiso de presencia en menos de 2 horas en incidencia crítica: obligación esencial",
+   "cite": "PCAP p.19"
+  },
+  {
+   "text": "Si no cumples un requisito mínimo del Annex 1 del PPT, la oferta queda excluida",
+   "cite": "PCAP p.10–11"
+  },
+  {
+   "text": "Inscripción en el ROLECE o en el RELI en la fecha de cierre",
+   "cite": "PCAP p.8–9"
+  },
+  {
+   "text": "Un cambio de técnico exige comunicación previa y mismas competencias",
+   "cite": "PCAP p.22"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Verifica el ROLECE o RELI y la vigencia de los certificados (3CX Gold, HPE Business Partner y técnicos)",
+   "cite": "PCAP p.8–9",
+   "help": "Lista de certificados (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Rellena la declaración responsable (Annex A) y el Annex B con la oferta económica",
+   "cite": "PCAP p.27–29",
+   "help": "Simulador de oferta (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Completa el Annex 1 del PPT (Sí/No con justificación) y el Annex 2 de mejoras",
+   "cite": "PCAP p.10–11 · PPT p.10",
+   "help": "Revisión de requisitos mínimos (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Redacta la memoria técnica (implantación, mantenimiento, contingencia y devolución) y el Annex 3 de precios unitarios",
+   "cite": "PCAP p.10 · PPT p.10",
+   "help": "Plantilla de memoria (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP dice que no hay garantía definitiva, pero el PPT habla de presentar un compromiso al requerirse la garantía definitiva",
+   "cite": "PCAP p.16 · PPT p.8"
+  },
+  {
+   "text": "El PCAP exige dos técnicos distintos (ingeniero certificado y técnico de sistemas); el PPT permite que el técnico de sistemas comparta rol con el ingeniero certificado",
+   "cite": "PCAP p.22 · PPT p.8"
+  },
+  {
+   "text": "El plazo exacto (11/12/2026, 14:00) viene del anuncio; el pliego fija 10 días hábiles desde la publicación",
+   "cite": "PCAP p.10 · PLACSP"
+  },
+  {
+   "text": "El PCAP remite al art. 85 RGLCAP para la baja anormal sin porcentajes; la hoja usa 10 puntos como referencia provisional",
+   "cite": "PCAP p.14–15"
+  },
+  {
+   "text": "El PPT fija un inicio de intervención de 4 horas, pero el SLA crítico exige respuesta en 15 minutos",
+   "cite": "PPT p.24 · PCAP p.19"
+  },
+  {
+   "text": "El PPT pide una sede a menos de 200 km como requisito; el PCAP no lo menciona en su lista de requisitos",
+   "cite": "PPT p.17 · PCAP p.10"
+  }
+ ]
+}

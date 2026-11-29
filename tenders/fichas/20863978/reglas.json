@@ -1,0 +1,296 @@
+{
+ "schema": 1,
+ "id": "20863978",
+ "reviewed": "2026-11-29",
+ "title": "Arrendamiento de 100 equipos de impresión para la sanidad de La Palma",
+ "buyer": "Gerencia de los Servicios Sanitarios del Área de Salud de La Palma",
+ "buyer_key": "Gerencia de los servicios Sanitarios del Area de Salud de La Palma",
+ "province": "Santa Cruz de Tenerife",
+ "cpv": "30120000",
+ "ref": "SUM/2026/0000094172",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=EG%2BuhL%2FOWBGqb7rCcv76BA%3D%3D",
+ "deadline": "2026-12-15",
+ "deadline_time": "15:00",
+ "questions_until": "2026-12-09",
+ "questions_cite": "PCAP p.16",
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 25,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Todo el contrato: 100 equipos, mantenimiento y consumibles (sin lotes)",
+   "budget": 566734.95,
+   "works": null,
+   "buildings": null,
+   "months": 48
+  }
+ ],
+ "lots_cite": "PCAP p.1 · PCAP p.5–7",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se adjudica un único contrato.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 247422.2,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor año de los 3 últimos de al menos 247.422,20 €",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los tres últimos ejercicios?",
+   "unit": "€",
+   "cite": "PCAP p.4",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 115463.7,
+   "label": "Solvencia técnica",
+   "rule": "Suministros similares (CPV 301, 302 o 503) en los 3 últimos años, con un importe anual de al menos 115.463,70 € en el año de mayor ejecución",
+   "question": "¿Cuánto facturaste en tu año de mayor ejecución con suministros de equipos de impresión o similares en los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.4",
+   "proof": "Relación de suministros con certificados de buena ejecución"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Declaración de conformidad con el ENS",
+   "rule": "Declaración de conformidad con el Esquema Nacional de Seguridad, nivel básico",
+   "question": "¿Tienes la declaración de conformidad con el Esquema Nacional de Seguridad (ENS)?",
+   "cite": "PCAP p.4–5",
+   "proof": "Declaración de conformidad del ENS"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo técnico",
+   "rule": "Jefe de proyecto (formación universitaria TIC y 2 años en implantación de impresión), técnico de implantación (ciclo superior TIC y 1 año) y técnico de soporte in situ (ciclo superior TIC y 3 años, dedicación exclusiva en La Palma)",
+   "question": "¿Tienes tres personas con esos perfiles, y una de ellas puede dedicarse en exclusiva a La Palma desde el primer día?",
+   "cite": "PPT p.21",
+   "proof": "Títulos, certificados de experiencia y compromisos de dedicación"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Cuota fija: arrendamiento y mantenimiento",
+   "pts": 35,
+   "formula": "log_best",
+   "how": "Fórmula logarítmica: 35 × (1 + log10(mejor oferta / oferta)). La mejor oferta saca 35 puntos.",
+   "note": "Curva logarítmica del PCAP. Confirmar con el órgano la base de la fórmula, porque el texto menciona el importe máximo de licitación pero la fórmula usa la mejor oferta.",
+   "cite": "PCAP p.15"
+  },
+  {
+   "id": "copy_bw",
+   "kind": "price",
+   "name": "Precio de la copia en blanco y negro",
+   "pts": 5,
+   "formula": "log_best",
+   "how": "Misma fórmula logarítmica sobre el precio por copia B/N.",
+   "note": "Cuota variable (copias B/N).",
+   "cite": "PCAP p.14–15"
+  },
+  {
+   "id": "copy_color",
+   "kind": "price",
+   "name": "Precio de la copia en color",
+   "pts": 5,
+   "formula": "log_best",
+   "how": "Misma fórmula logarítmica sobre el precio por copia color.",
+   "note": "Cuota variable (copias color).",
+   "cite": "PCAP p.14–15"
+  },
+  {
+   "id": "speed",
+   "kind": "choice",
+   "name": "Velocidad de impresión",
+   "pts": 10,
+   "question": "¿Cuánto supera tu oferta el mínimo del PPT en velocidad de impresión en cada tipo de equipo?",
+   "options": [
+    {
+     "label": "Solo el mínimo",
+     "pts": 0
+    },
+    {
+     "label": "Mejora alta en todos los tipos",
+     "pts": 10
+    }
+   ],
+   "note": "2,5 puntos por tipo, proporcional a la mejor oferta. Solo cuentan las mejoras sobre el mínimo del PPT.",
+   "cite": "PCAP p.9 · PCAP p.41"
+  },
+  {
+   "id": "feeder",
+   "kind": "choice",
+   "name": "Capacidad del alimentador",
+   "pts": 10,
+   "question": "¿Cuánto supera tu oferta el mínimo del PPT en capacidad del alimentador en cada tipo de equipo?",
+   "options": [
+    {
+     "label": "Solo el mínimo",
+     "pts": 0
+    },
+    {
+     "label": "Mejora alta en todos los tipos",
+     "pts": 10
+    }
+   ],
+   "note": "2,5 puntos por tipo, proporcional a la mejor oferta. Solo cuentan las mejoras sobre el mínimo del PPT.",
+   "cite": "PCAP p.9 · PCAP p.41"
+  },
+  {
+   "id": "scan",
+   "kind": "choice",
+   "name": "Velocidad de escaneo",
+   "pts": 10,
+   "question": "¿Cuánto supera tu oferta el mínimo del PPT en velocidad de escaneo en cada tipo de equipo?",
+   "options": [
+    {
+     "label": "Solo el mínimo",
+     "pts": 0
+    },
+    {
+     "label": "Mejora alta en todos los tipos",
+     "pts": 10
+    }
+   ],
+   "note": "2,5 puntos por tipo, proporcional a la mejor oferta. Solo cuentan las mejoras sobre el mínimo del PPT.",
+   "cite": "PCAP p.9 · PCAP p.41"
+  },
+  {
+   "id": "platform",
+   "kind": "judgement",
+   "name": "Plataforma tecnológica",
+   "pts": 10,
+   "how": "Cinco subcriterios de 2 puntos. Nivel básico 0 %, medio 50 %, alto 100 %.",
+   "cite": "PCAP p.10–14"
+  },
+  {
+   "id": "design",
+   "kind": "judgement",
+   "name": "Diseño y metodología del proyecto",
+   "pts": 10,
+   "how": "Plan de implantación (5) y continuidad y resiliencia (5). Mismos niveles.",
+   "cite": "PCAP p.11–14"
+  },
+  {
+   "id": "org",
+   "kind": "judgement",
+   "name": "Modelo organizativo",
+   "pts": 5,
+   "how": "Estructura y responsabilidades (2), adecuación de recursos (1), cobertura y continuidad (1) y gobernanza (1).",
+   "cite": "PCAP p.12–14"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.21",
+  "note": "Con 1 oferta: más de 25 puntos porcentuales bajo el presupuesto. Con 2: más de 20 puntos por debajo de la otra oferta. Con 3 o más: más de 10 puntos por debajo de la media. Una baja de más de 25 puntos es siempre desproporcionada."
+ },
+ "effort": {
+  "kind": "presence",
+  "weeks_per_building": null,
+  "default_hours_week": null,
+  "note": "El pliego exige un técnico de soporte a jornada completa y en exclusiva en La Palma (PPT p.21), pero no fija horas por centro."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.24"
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades por incidencias críticas, medias y bajas, y por incumplir lo ofertado",
+   "cite": "PCAP p.34–36",
+   "weight": 3
+  },
+  {
+   "id": "payments",
+   "label": "Cobro mensual contra factura, con retrasos y descuentos por copias defectuosas",
+   "cite": "PCAP p.33–34",
+   "weight": 2
+  },
+  {
+   "id": "tight_sla",
+   "label": "Plazos de respuesta muy cortos (2 a 4 horas) y 3 perfiles TIC exigidos",
+   "cite": "PCAP p.35 · PPT p.21 · PPT p.23",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a medios de otras empresas con compromiso escrito; no pueden completar la solvencia de dos licitadores",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.4 · PCAP p.16–17 · PCAP p.36"
+ },
+ "specific_checks": [
+  {
+   "text": "El jefe de proyecto, el técnico de implantación y el técnico de soporte deben cumplir los títulos y años de experiencia exigidos",
+   "cite": "PPT p.21"
+  },
+  {
+   "text": "El técnico de soporte debe dedicarse en exclusiva a La Palma desde el inicio del contrato",
+   "cite": "PPT p.21"
+  },
+  {
+   "text": "Los certificados de la conexión VPN son responsabilidad del contratista; su caducidad es incumplimiento",
+   "cite": "PPT p.21"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Reúne el DEUC, las declaraciones responsables y la hoja resumen (sobre 1)",
+   "cite": "PCAP p.17–18 · PCAP p.44–50",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Prepara la memoria técnica con el índice de páginas y los tres criterios de juicio de valor (sobre 2)",
+   "cite": "PCAP p.18–19",
+   "help": "Guía de la memoria (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Completa el Anexo I y el Anexo I bis con precios y mejoras por tipo de equipo (sobre 3)",
+   "cite": "PCAP p.19–20 · PCAP p.40–41",
+   "help": "Simulador de precio (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "No está claro si hay prórroga de 12 meses: el PCAP 10.2 la prevé y el PCAP 36 dice que no procede al ejercer la opción de compra",
+   "cite": "PCAP p.9 · PCAP p.38–39"
+  },
+  {
+   "text": "El PCAP 25.2 menciona un plazo de garantía de los equipos, pero el PCAP 37 dice que no hay plazo de garantía",
+   "cite": "PCAP p.31 · PCAP p.39"
+  },
+  {
+   "text": "El importe máximo de consumibles aparece como 98.901,11 € en un punto y 98.901,12 € en otro",
+   "cite": "PCAP p.5 · PCAP p.7"
+  },
+  {
+   "text": "La base de cálculo de la solvencia económica (1,5 veces el valor medio anual) no está explicada; conviene confirmarla",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "La fórmula del precio se describe como minoración sobre el importe máximo, pero usa la mejor oferta; conviene confirmarlo",
+   "cite": "PCAP p.15"
+  }
+ ]
+}

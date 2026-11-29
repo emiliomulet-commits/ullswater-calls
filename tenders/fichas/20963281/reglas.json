@@ -1,0 +1,360 @@
+{
+ "schema": 1,
+ "id": "20963281",
+ "reviewed": "2026-11-29",
+ "title": "Impresoras láser en blanco y negro para los puestos de trabajo de Lantik (Bizkaia)",
+ "buyer": "LANTIK S.A. M.P.",
+ "buyer_key": "LANTIK-Director-Gerente",
+ "province": "Bizkaia",
+ "cpv": "30232110",
+ "ref": "6315",
+ "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expgebizkaia3738367/es_doc/index.html",
+ "deadline": "2026-12-09",
+ "deadline_time": "12:00",
+ "questions_until": "2026-11-27",
+ "questions_cite": "PCAP p.13",
+ "opening_days": null,
+ "opening_cite": "PCAP p.8",
+ "platform": "Plataforma de licitación electrónica de Lantik",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suministro de impresoras láser monocromo de puesto (sin lotes)",
+   "budget": 30000,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "El contrato no tiene lotes. Solo hay un contrato y cada empresa presenta una oferta.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.75,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor año de los tres últimos de al menos 22.500 € (una vez y media el valor anual medio de 15.000 €)",
+   "question": "¿Cuál fue tu volumen anual de negocios en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.4–5",
+   "proof": "El pliego no indica el documento; normalmente cuentas anuales"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.35,
+   "label": "Solvencia técnica",
+   "rule": "Suministros o servicios similares en los tres últimos años, con al menos 10.500 € en el año de mayor ejecución (70 % de 15.000 €)",
+   "question": "¿Cuánto has facturado en suministros similares en tu año de mayor ejecución de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Relación de servicios; el pliego no indica certificados"
+  },
+  {
+   "id": "insurance",
+   "kind": "number_min",
+   "min": 300000,
+   "label": "Seguro de riesgos profesionales",
+   "rule": "Seguro de indemnización por riesgos profesionales de al menos 300.000 €, vigente hasta el cierre, o compromiso de contratarlo si ganas",
+   "question": "¿Qué importe de seguro de riesgos profesionales tienes contratado?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Póliza y recibo vigente, o compromiso vinculante"
+  },
+  {
+   "id": "authorisations",
+   "kind": "yesno",
+   "label": "Autorizaciones para la actividad",
+   "rule": "Tener las autorizaciones para ejercer la actividad y no estar incurso en prohibiciones para contratar",
+   "question": "¿Tienes las autorizaciones necesarias para ejercer la actividad y no estás incurso en prohibiciones para contratar?",
+   "cite": "PCAP p.18 · PCAP p.36",
+   "proof": "Declaración responsable (Anexo 2)"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Precio por dispositivo",
+   "pts": 75,
+   "formula": "proportional",
+   "max_unit": 350,
+   "how": "Se divide el precio de la oferta más barata entre el tuyo y se multiplica por 75",
+   "cite": "PCAP p.6"
+  },
+  {
+   "id": "speed",
+   "kind": "choice",
+   "name": "Velocidad ISO",
+   "pts": 6,
+   "question": "¿Cuántas páginas por minuto (A4, una cara) ofrece tu equipo?",
+   "options": [
+    {
+     "label": "38 ppm (mínimo exigido)",
+     "pts": 0
+    },
+    {
+     "label": "41 ppm (+3)",
+     "pts": 3
+    },
+    {
+     "label": "44 ppm o más (+6)",
+     "pts": 6
+    }
+   ],
+   "note": "Un punto por cada hoja adicional por minuto, hasta 6. Las opciones son los niveles clave; el diagnóstico usa la más cercana.",
+   "cite": "PCAP p.6–7 · PPT p.3"
+  },
+  {
+   "id": "first_page",
+   "kind": "choice",
+   "name": "Tiempo de primera página",
+   "pts": 6,
+   "question": "¿Cuántos segundos tarda la primera página?",
+   "options": [
+    {
+     "label": "9 s (mínimo exigido)",
+     "pts": 0
+    },
+    {
+     "label": "7 s",
+     "pts": 2
+    },
+    {
+     "label": "5 s",
+     "pts": 4
+    },
+    {
+     "label": "3 s o menos",
+     "pts": 6
+    }
+   ],
+   "note": "Un punto por cada segundo menos que el mínimo, hasta 6.",
+   "cite": "PCAP p.7 · PPT p.3"
+  },
+  {
+   "id": "resolution",
+   "kind": "choice",
+   "name": "Resolución",
+   "pts": 3,
+   "question": "¿Qué resolución ofrece tu equipo?",
+   "options": [
+    {
+     "label": "1.200 ppp (mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "1.500 ppp",
+     "pts": 1.5
+    },
+    {
+     "label": "1.800 ppp o más",
+     "pts": 3
+    }
+   ],
+   "note": "0,5 puntos por cada 100 ppp adicionales, hasta 3.",
+   "cite": "PCAP p.7"
+  },
+  {
+   "id": "tray",
+   "kind": "choice",
+   "name": "Bandeja automática",
+   "pts": 3,
+   "question": "¿Cuántas hojas tiene la bandeja automática?",
+   "options": [
+    {
+     "label": "200 hojas (mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "250 hojas",
+     "pts": 2.5
+    },
+    {
+     "label": "260 hojas o más",
+     "pts": 3
+    }
+   ],
+   "note": "0,25 puntos por cada 5 hojas adicionales, hasta 3.",
+   "cite": "PCAP p.7 · PPT p.4"
+  },
+  {
+   "id": "dims",
+   "kind": "choice",
+   "name": "Dimensiones (ancho, fondo y alto)",
+   "pts": 3,
+   "question": "¿Qué medidas tiene el equipo frente a las 41 × 38 × 25 cm del pliego?",
+   "options": [
+    {
+     "label": "Iguales a las del pliego",
+     "pts": 0
+    },
+    {
+     "label": "2,5 cm menos en cada medida",
+     "pts": 1.5
+    },
+    {
+     "label": "5 cm menos en cada medida o más",
+     "pts": 3
+    }
+   ],
+   "note": "0,2 puntos por cada cm menos en cada medida, hasta 1 punto por medida. El PPT dice «valor mínimo», pero el criterio premia medidas menores: confirmar con Lantik.",
+   "cite": "PCAP p.7 · PPT p.3"
+  },
+  {
+   "id": "delivery",
+   "kind": "choice",
+   "name": "Plazo de entrega",
+   "pts": 4,
+   "question": "¿En cuántas semanas entregas desde el pedido?",
+   "options": [
+    {
+     "label": "4 semanas (máximo del pliego)",
+     "pts": 0
+    },
+    {
+     "label": "3 semanas",
+     "pts": 2.5
+    },
+    {
+     "label": "2 semanas o menos",
+     "pts": 4
+    }
+   ],
+   "note": "2,5 puntos por cada semana menos, hasta 4.",
+   "cite": "PCAP p.7 · PPT p.6"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.6",
+  "note": "El pliego no fija cifra: remite al artículo 85 del Real Decreto 1098/2001. Umbral pendiente de confirmar con Lantik."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 10,
+  "note": "Estimación nuestra: preparar la declaración, el Anexo 1, las tablas técnicas y la ficha del fabricante"
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.4"
+ },
+ "risk_flags": [
+  {
+   "id": "no_commit",
+   "label": "Sin compromiso de compra mínimo: el volumen depende de los pedidos de Lantik",
+   "cite": "PCAP p.2 · PPT p.3",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidad del 0,5 % por día de retraso en entrega o garantía",
+   "cite": "PCAP p.7",
+   "weight": 2
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía de 3 años y atención a averías de lunes a viernes, al menos 7 h al día",
+   "cite": "PCAP p.4",
+   "weight": 2
+  },
+  {
+   "id": "sample",
+   "label": "Muestra del equipo en 10 días naturales, por cuenta del licitador",
+   "cite": "PPT p.4",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no menciona la integración de solvencia de otras empresas",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.16–17 · PCAP p.5 · PCAP p.47"
+ },
+ "specific_checks": [
+  {
+   "text": "Rellenar correctamente las Tablas 1 y 2 del Anexo A del PPT. Si faltan, la oferta queda excluida",
+   "cite": "PCAP p.6–7 · PPT p.4"
+  },
+  {
+   "text": "Adjuntar la hoja de características técnicas oficial del fabricante con cada modelo",
+   "cite": "PCAP p.5 · PPT p.4"
+  },
+  {
+   "text": "Los equipos deben cumplir las especificaciones con la configuración de fábrica, sin adaptadores ni configuración adicional. No se admiten modelos a color ni otra tecnología de impresión",
+   "cite": "PPT p.3"
+  },
+  {
+   "text": "Indicar en la oferta el teléfono o correo para avisos de avería y el correo para formalizar el contrato",
+   "cite": "PCAP p.4 · PCAP p.8"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -9,
+   "task": "Revisa la declaración responsable (Anexo 2) y el seguro de 300.000 € o el compromiso de contratarlo (sobre A)",
+   "cite": "PCAP p.18 · PCAP p.5",
+   "help": "Borrador de la declaración (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Prepara el Anexo 1 y las Tablas 1 y 2 del Anexo A con la ficha técnica del fabricante (sobre B)",
+   "cite": "PCAP p.5 · PCAP p.34–35 · PPT p.4",
+   "help": "Comparador de modelos frente a las especificaciones (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Confirma el plazo de entrega y la garantía de 3 años con el fabricante, y la disponibilidad de una muestra",
+   "cite": "PCAP p.4 · PPT p.4",
+   "help": "Lo que te falta según este diagnóstico"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Sobres: el PCAP habla de tres sobres «en principio», pero la carátula solo usa el sobre B y la cláusula 12.2 describe un único sobre",
+   "cite": "PCAP p.13 · PCAP p.5 · PCAP p.19"
+  },
+  {
+   "text": "Procedimiento: la carátula marca «ordinaria» (artículo 159.1), pero las cláusulas 12.1 y 12.2 describen ambas modalidades sin dejar claro cuál aplica",
+   "cite": "PCAP p.1 · PCAP p.3 · PCAP p.17–20"
+  },
+  {
+   "text": "Solvencia: la carátula exige solvencia, pero la modalidad 159.6 la exime",
+   "cite": "PCAP p.4–5 · PCAP p.19–20"
+  },
+  {
+   "text": "La solvencia técnica habla de servicios, aunque el contrato es un suministro",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "Las anualidades de 18.150 € suman 36.300 € (total con IVA), mientras el presupuesto sin IVA es 30.000 €",
+   "cite": "PCAP p.2–3"
+  },
+  {
+   "text": "Dimensiones: el PPT llama «valor mínimo» a 41 × 38 × 25 cm, pero el criterio premia medidas menores",
+   "cite": "PPT p.3 · PCAP p.7"
+  },
+  {
+   "text": "El umbral de baja anormal no está fijado en el pliego, que remite al artículo 85 del Real Decreto 1098/2001",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "La hora de cierre (12:00) no aparece en el pliego, que remite al anuncio",
+   "cite": "PCAP p.4"
+  }
+ ]
+}

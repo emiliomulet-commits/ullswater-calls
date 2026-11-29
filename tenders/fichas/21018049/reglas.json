@@ -1,0 +1,208 @@
+{
+ "schema": 1,
+ "id": "21018049",
+ "reviewed": "2026-11-29",
+ "title": "Renovación de licencias Microsoft para el entorno de BI del Ejército de Tierra",
+ "buyer": "Isdefe",
+ "buyer_key": "Ingeniería de Sistemas para la Defensa de España, S.A., S.M.E., M.P.",
+ "province": "Madrid",
+ "cpv": "48000000",
+ "ref": "2026-01624",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=7xQCa2elsqjCfVQHDepjGQ%3D%3D",
+ "deadline": "2026-12-16",
+ "deadline_time": "14:00",
+ "questions_until": "2026-12-04",
+ "questions_cite": "PCAP p.13",
+ "opening_days": null,
+ "opening_cite": "PCAP p.23",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Renovación de licencias SQL Server, Visual Studio y Power BI con soporte del fabricante",
+   "budget": 28800,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.6–7",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Una sola proposición por empresa. El contrato no se divide en lotes.",
+ "lots_rule_cite": "PCAP p.19 · PCAP p.30",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 28000,
+   "label": "Solvencia económica",
+   "rule": "Volumen de negocios en el ámbito del contrato de al menos 28.000 € sin IVA en el mejor de los 3 últimos ejercicios",
+   "question": "¿Cuál fue tu volumen de negocios en licencias y software en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.9",
+   "proof": "Declaración y cuentas anuales"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 2,
+   "label": "Solvencia técnica",
+   "rule": "Al menos 2 contratos de mantenimiento de licencias BI de al menos 20.160 € cada uno en los últimos 3 años",
+   "question": "¿Cuántos contratos de mantenimiento de licencias de BI, de al menos 20.160 € cada uno, has ejecutado en los últimos 3 años?",
+   "unit": "",
+   "cite": "PCAP p.9",
+   "proof": "Declaración responsable con fecha, importe y características"
+  },
+  {
+   "id": "partner",
+   "kind": "yesno",
+   "label": "Socio de Microsoft",
+   "rule": "Documentación de la asociación (partnership) con Microsoft y de la suscripción con el fabricante por la totalidad de las licencias",
+   "question": "¿Tienes la asociación con Microsoft y la suscripción con el fabricante para las 8 licencias (3 SQL Server, 2 Visual Studio y 3 Power BI)?",
+   "cite": "PCAP p.10 · PPT p.4",
+   "proof": "Documento del fabricante con la suscripción"
+  },
+  {
+   "id": "coordinator",
+   "kind": "yesno",
+   "label": "Coordinador del suministro",
+   "rule": "Designar un coordinador que sea el interlocutor único con Isdefe y con el fabricante",
+   "question": "¿Puedes designar un coordinador del suministro como interlocutor único con Isdefe y con el fabricante?",
+   "cite": "PCAP p.10",
+   "proof": "Designación por escrito"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "La oferta más baja obtiene 100 puntos. Las demás reciben (precio más bajo ÷ tu precio) × 100.",
+   "cite": "PCAP p.11–12",
+   "note": "El pliego define COEi = PMED / P y PE = COEi / COEmax × 100. Equivale a lo indicado aquí, porque la media se anula. Conviene confirmarlo con Isdefe."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 30,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.24",
+  "note": "Con una sola oferta, más de 30 puntos porcentuales por debajo del importe máximo. Con varias, más de 20 puntos por debajo de la media de bajadas. Hay 5 días hábiles para justificarla."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 16,
+  "note": "Estimación nuestra: preparar el archivo único (ROLECE o acuse, DEUC, anexos, solvencia y oferta)."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.32",
+  "note": "Retención del 5 % por factura, no garantía en metálico. Otros apartados (7 y 11.2) dicen que no aplica."
+ },
+ "risk_flags": [
+  {
+   "id": "payments",
+   "label": "Cobro en una factura única al recibir el suministro, con retención del 5 % por factura",
+   "cite": "PCAP p.8 · PCAP p.32",
+   "weight": 2
+  },
+  {
+   "id": "penalties_delay",
+   "label": "Penalidad de 0,60 € por cada 1.000 € de licencias no activadas, por día de retraso",
+   "cite": "PCAP p.13",
+   "weight": 2
+  },
+  {
+   "id": "essential",
+   "label": "Condiciones esenciales: licencias por la totalidad y trazabilidad documental; su incumplimiento puede dar lugar a resolución",
+   "cite": "PCAP p.46",
+   "weight": 2
+  },
+  {
+   "id": "sku_term",
+   "label": "Licencias de 1 año frente a SKU de 3 años (cláusula 26.5)",
+   "cite": "PCAP p.46 · PPT p.3",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito de la entidad externa (Anexo VII) y responsabilidad conjunta y solidaria.",
+  "ute": true,
+  "ute_note": "Se admite con compromiso de constitución (Anexo XI).",
+  "subcontracting": false,
+  "cite": "PCAP p.9–10 · PCAP p.12 · PCAP p.22"
+ },
+ "specific_checks": [
+  {
+   "text": "Acreditar la suscripción con Microsoft para las 8 licencias (3 + 2 + 3), no solo para algunas",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "Una sola oferta por empresa y por la totalidad del suministro; no se admiten variantes ni ofertas parciales",
+   "cite": "PCAP p.17 · PPT p.4"
+  },
+  {
+   "text": "Las ofertas sin IVA por encima de 28.800 € no se tienen en cuenta",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "El adjudicatario debe inscribirse en el registro de proveedores de Isdefe",
+   "cite": "PCAP p.18"
+  },
+  {
+   "text": "No citar a Isdefe como referencia comercial sin autorización por escrito",
+   "cite": "PCAP p.36"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Enviar las preguntas por la Plataforma antes del 4 de diciembre (las respuestas son vinculantes)",
+   "cite": "PCAP p.13",
+   "help": "Lista de dudas sobre garantía, penalidades y fecha de inicio"
+  },
+  {
+   "when": -4,
+   "task": "Reunir el certificado ROLECE (o acuse), las pruebas de partnership y la suscripción con el fabricante, y los dos contratos de BI",
+   "cite": "PCAP p.9–10 · PCAP p.21",
+   "help": "Lo que falta según este diagnóstico"
+  },
+  {
+   "when": -2,
+   "task": "Preparar el archivo único (DEUC, Anexos II, III, IV, V, VI, certificados de Hacienda y Seguridad Social) y subirlo antes de las 14:00",
+   "cite": "PCAP p.21–23",
+   "help": "Revisión final de firmas y del precio con IVA aparte"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Garantía: las cláusulas 7 y 11.2 dicen que no aplica, pero prevén retención del 5 % por factura (10 % si la oferta es anormal)",
+   "cite": "PCAP p.12 · PCAP p.32"
+  },
+  {
+   "text": "Inicio de la ejecución: 12 meses desde la formalización (PCAP) frente a licencias válidas desde el 18 de diciembre de 2026 (PPT)",
+   "cite": "PCAP p.6 · PPT p.3"
+  },
+  {
+   "text": "Facturación: el mismo apartado dice que se factura al inicio de la prestación y con una única factura a la recepción",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "Base de la penalidad por demora: licencias no activadas (cláusula 16) frente a precio total del contrato (cláusula 26.4)",
+   "cite": "PCAP p.13 · PCAP p.46"
+  },
+  {
+   "text": "Licencias SKU de 3 años que se sustituyen por anuales (cláusula 26.5) frente a licencias de un año (PPT)",
+   "cite": "PCAP p.46 · PPT p.3"
+  }
+ ]
+}

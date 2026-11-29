@@ -1,0 +1,223 @@
+{
+ "schema": 1,
+ "id": "21008981",
+ "reviewed": "2026-11-29",
+ "title": "Limpieza de los parques de maquinaria de Zamora",
+ "buyer": "Junta de Castilla y León · Consejería de Movilidad, Transformación Digital e Inteligencia Artificial",
+ "buyer_key": "Consejería de Movilidad, Transformación Digital e Inteligencia Artificial de la Junta de Castilla y León",
+ "province": "Zamora",
+ "cpv": "90919200",
+ "ref": "A2027/000078",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=I8Up9FLhwyY36J9Lctlsuw%3D%3D",
+ "deadline": "2026-12-14",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.5 · PCAP p.12",
+ "opening_days": null,
+ "opening_cite": "El pliego no indica el plazo de apertura",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Limpieza ordinaria de los parques de maquinaria de Zamora, Puebla de Sanabria y Benavente",
+   "budget": 56240.66,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.1–2 · PCAP p.5",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Contrato único, sin lotes.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "rolecsp",
+   "kind": "yesno",
+   "label": "Inscripción en el registro de licitadores",
+   "rule": "Estar inscrito en el ROLECSP o en el Registro de Licitadores de Castilla y León en la fecha final de presentación de ofertas",
+   "question": "¿Tu empresa está inscrita en el ROLECSP o en el Registro de Licitadores de Castilla y León?",
+   "cite": "PCAP p.11",
+   "proof": "Certificado de inscripción en el registro"
+  },
+  {
+   "id": "habilitacion",
+   "kind": "yesno",
+   "label": "Habilitación empresarial o profesional",
+   "rule": "Tener la habilitación exigible para prestar el servicio de limpieza",
+   "question": "¿Tu empresa tiene la habilitación que exige la actividad de limpieza, si es exigible?",
+   "cite": "PCAP p.11",
+   "proof": "Documento de la habilitación"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 95,
+   "formula": "proportional",
+   "how": "Puntuación = (Pb / Po) × 95. Pb es el precio de la oferta más barata y Po el de tu oferta, sin IVA. La más barata saca 95 puntos.",
+   "cite": "PCAP p.34"
+  },
+  {
+   "id": "hours",
+   "kind": "choice",
+   "name": "Horas gratuitas anuales",
+   "pts": 5,
+   "question": "¿Cuántas horas gratuitas al año para el conjunto de centros puedes ofrecer?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0,
+     "hours_year": 0
+    },
+    {
+     "label": "5 horas",
+     "pts": 1.25,
+     "hours_year": 5
+    },
+    {
+     "label": "10 horas",
+     "pts": 2.5,
+     "hours_year": 10
+    },
+    {
+     "label": "15 horas",
+     "pts": 3.75,
+     "hours_year": 15
+    },
+    {
+     "label": "20 horas o más",
+     "pts": 5,
+     "hours_year": 20
+    }
+   ],
+   "note": "El pliego usa (Ho / Hm) × 5 con tope de 20 horas en Hm. Si Hm es la mayor oferta o el tope de 20 cambia los puntos. Conviene preguntarlo.",
+   "cite": "PCAP p.34"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.34 · PCAP p.19",
+  "note": "El pliego dice «más de un 10 %» por debajo de la media; lo tratamos como 10 puntos sobre la media. Si solo hay una oferta, más de un 25 % por debajo del presupuesto."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 2075,
+  "note": "El pliego no fija horas totales. Los puestos del Anexo 7 suman 13,30 h/semana (6 + 4,30 + 3), unas 2.075 h en 36 meses."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.4–5 · PCAP p.15"
+ },
+ "risk_flags": [
+  {
+   "id": "subrogation",
+   "label": "Subrogación de 3 trabajadores con sus salarios y antigüedad; responsabilidad por salarios impagados",
+   "cite": "PCAP p.2 · PCAP p.27 · PCAP p.37",
+   "weight": 4
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 15 % del importe mensual y tope del 50 %",
+   "cite": "PCAP p.3 · PCAP p.31",
+   "weight": 2
+  },
+  {
+   "id": "fixed_price",
+   "label": "Precio cerrado a tanto alzado, sin revisión de precios",
+   "cite": "PCAP p.4 · PCAP p.26",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": false,
+  "integration_note": "No procede: la solvencia está exenta en contratos de menos de 60.000 €",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.12 · PCAP p.5 · PCAP p.24"
+ },
+ "specific_checks": [
+  {
+   "text": "Debes subrogar a las tres personas del Anexo 7 con sus condiciones salariales y de jornada",
+   "cite": "PCAP p.2 · PCAP p.37"
+  },
+  {
+   "text": "El precio se calcula con el convenio provincial de limpieza de Zamora (Grupo IV); hay que cumplirlo durante todo el contrato",
+   "cite": "PCAP p.10 · PCAP p.24"
+  },
+  {
+   "text": "Separar y reciclar residuos es condición especial de ejecución; 2 % de penalidad por incumplimiento, con máximo del 10 %",
+   "cite": "PCAP p.3 · PCAP p.36"
+  },
+  {
+   "text": "Si tienes 50 o más trabajadores, declara el 2 % de personas con discapacidad o tu plan de igualdad",
+   "cite": "PCAP p.32–33"
+  },
+  {
+   "text": "Inscripción en la Plataforma Duero de Contratación si no actualizaste tus datos después del 19 de mayo de 2017",
+   "cite": "PCAP p.13"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -5,
+   "task": "Comprueba tu inscripción en el ROLECSP o en el Registro de Licitadores de Castilla y León y tu alta en la Plataforma Duero",
+   "cite": "PCAP p.11 · PCAP p.13",
+   "help": ""
+  },
+  {
+   "when": -4,
+   "task": "Pide a la empresa actual el listado completo del personal a subrogar (categoría, jornada, antigüedad, vencimiento, salario bruto y pactos)",
+   "cite": "PCAP p.26",
+   "help": ""
+  },
+  {
+   "when": -3,
+   "task": "Prepara la oferta económica (Anexo 1, sin IVA) y las horas gratuitas en el sobre único",
+   "cite": "PCAP p.30 · PCAP p.16–18",
+   "help": ""
+  },
+  {
+   "when": -2,
+   "task": "Firma electrónicamente la declaración responsable (Anexo 3) y la oferta por la Plataforma",
+   "cite": "PCAP p.15 · PCAP p.32",
+   "help": ""
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Las partidas de costes indirectos, beneficio industrial y otros gastos no coinciden entre dos páginas del PCAP (suman lo mismo)",
+   "cite": "PCAP p.2 · PCAP p.10"
+  },
+  {
+   "text": "El Anexo 7 y el PCAP remiten a los anexos 6A y 6B del personal, que no están en el expediente",
+   "cite": "PCAP p.2 · PCAP p.37"
+  },
+  {
+   "text": "No queda claro si Hm en el criterio de horas gratuitas es la mayor oferta o el tope de 20 horas",
+   "cite": "PCAP p.34"
+  },
+  {
+   "text": "La portada del órgano indica Valladolid como provincia; el resto del pliego indica Zamora",
+   "cite": "PCAP p.1 · PCAP p.6"
+  },
+  {
+   "text": "El inicio del contrato se cuenta desde la aceptación de la adjudicación (PCAP) o desde la adjudicación (PPT)",
+   "cite": "PCAP p.2 · PPT p.1"
+  },
+  {
+   "text": "Los pliegos no fijan la fecha de cierre ni el plazo de apertura; la fecha de cierre viene del anuncio en la Plataforma",
+   "cite": "PCAP p.15 · anuncio"
+  }
+ ]
+}

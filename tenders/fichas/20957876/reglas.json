@@ -1,0 +1,286 @@
+{
+ "schema": 1,
+ "id": "20957876",
+ "reviewed": "2026-11-29",
+ "title": "Soporte y mantenimiento del SSO de la Universidad de Burgos",
+ "buyer": "Universidad de Burgos",
+ "buyer_key": "Rectorado de la Universidad de Burgos",
+ "province": "Burgos",
+ "cpv": "72250000",
+ "ref": "UBU/2026/0041",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=9ORebnNImvnpxJFXpLZ%2B2A%3D%3D",
+ "deadline": "2026-12-10",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.9",
+ "opening_days": null,
+ "opening_cite": "PCAP p.29–30",
+ "platform": "Plataforma de Contratación Electrónica PLYCA",
+ "envelopes": 3,
+ "judgement_pts": 45,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Soporte y mantenimiento del SSO-UBU (1 año) con bolsa de horas adicionales",
+   "budget": 24150,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.2–4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: un único contrato.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 96600,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los últimos 3 años de al menos el valor estimado del contrato (96.600 €)",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.15–16",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "yesno",
+   "label": "Solvencia técnica",
+   "rule": "Relación de servicios similares de los últimos 3 años, con importe, fecha y destinatario. No hay cifra mínima en el pliego",
+   "question": "¿Has prestado en los últimos tres años servicios de soporte o mantenimiento de sistemas de autenticación similares, con certificados del cliente?",
+   "cite": "PCAP p.16",
+   "proof": "Relación de servicios y certificados de buena ejecución"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo técnico",
+   "rule": "Un técnico principal y otro de respaldo, con experiencia en SSO, SimpleSAMLphp y LDAP",
+   "question": "¿Tienes dos técnicos (uno principal y otro de respaldo) con experiencia en SSO, SimpleSAMLphp y LDAP que puedan dedicarse al contrato?",
+   "cite": "PCAP p.10 · PPT p.7",
+   "proof": "CV y compromiso de adscripción de medios"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguros",
+   "rule": "Seguros obligatorios y seguro de responsabilidad por la ejecución del contrato. El pliego no fija importe",
+   "question": "¿Tienes los seguros obligatorios y un seguro de responsabilidad civil que cubra la ejecución de este servicio?",
+   "cite": "PCAP p.38",
+   "proof": "Pólizas y recibos"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Componentes certificados (ENS)",
+   "rule": "Referencia documentada de que los productos de seguridad cumplen la medida de componentes certificados del Esquema Nacional de Seguridad",
+   "question": "¿Puedes documentar que los componentes de seguridad que usarías están certificados según el Esquema Nacional de Seguridad?",
+   "cite": "PCAP p.41–42",
+   "proof": "Documentación de certificación de los productos"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (soporte anual)",
+   "pts": 35,
+   "formula": "proportional",
+   "how": "Puntos = 35 × (oferta más baja ÷ tu oferta). La más baja gana los 35 puntos",
+   "cite": "PCAP p.6"
+  },
+  {
+   "id": "hour_price",
+   "kind": "choice",
+   "name": "Precio por hora de soporte adicional",
+   "pts": 10,
+   "question": "¿Cuál es tu precio por hora de soporte adicional frente al más bajo de las ofertas?",
+   "options": [
+    {
+     "label": "El precio hora más bajo de todas las ofertas",
+     "pts": 10
+    },
+    {
+     "label": "Un 10 % por encima del más bajo",
+     "pts": 9
+    },
+    {
+     "label": "Un 25 % por encima del más bajo",
+     "pts": 8
+    }
+   ],
+   "cite": "PCAP p.6",
+   "note": "Reparto proporcional V = 10 × (mejor ÷ tu oferta). Las opciones son aproximaciones; el resultado real depende de la oferta más baja."
+  },
+  {
+   "id": "hours_bag",
+   "kind": "choice",
+   "name": "Horas adicionales ofrecidas por encima de 200",
+   "pts": 10,
+   "question": "¿Cuántas horas adicionales (sobre las 200) ofreces?",
+   "options": [
+    {
+     "label": "Ninguna (200 h)",
+     "pts": 0
+    },
+    {
+     "label": "25 horas",
+     "pts": 5
+    },
+    {
+     "label": "40 horas",
+     "pts": 8
+    },
+    {
+     "label": "50 horas (máximo valorado)",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.6 · PCAP p.49",
+   "note": "El pliego da el máximo a quien más horas ofrezca y reparte el resto de forma proporcional. Las opciones suponen reparto lineal desde 0 hasta 50 horas; conviene confirmarlo con la Mesa."
+  },
+  {
+   "id": "memoria",
+   "kind": "judgement",
+   "name": "Memoria técnica (juicio de valor)",
+   "pts": 45,
+   "how": "Escala: excelente 100 %, buena 75 %, genérica 50 %, insuficiente 0 %. Mínimo 22,5 puntos para seguir",
+   "cite": "PCAP p.7–8",
+   "note": "Mínimo de 22,5 puntos (la mitad). La puntuación depende de la calidad descrita: equipo, incidencias 24x7, acuerdos de nivel de servicio y plan de calidad."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "two_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.6",
+  "note": "Con tres o más ofertas: más de 10 puntos porcentuales por debajo de la media de las bajas. Interpretamos «unidades porcentuales» como puntos; conviene confirmarlo con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 200,
+  "note": "Bolsa anual mínima de 200 horas (PPT p.7). El horario de soporte es de al menos 8 horas diarias, de lunes a viernes, con franja de 9 a 15 h (PPT p.8). El pliego no estima las horas de soporte ordinario."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.12"
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades por incumplimiento, con tope del 10 % por penalidad y del 50 % del total",
+   "cite": "PCAP p.14",
+   "weight": 3
+  },
+  {
+   "id": "sla",
+   "label": "Disponibilidad del 99,98 % mensual y tiempos de respuesta y resolución por prioridad",
+   "cite": "PPT p.9–10",
+   "weight": 3
+  },
+  {
+   "id": "ip_data",
+   "label": "Cesión de todos los desarrollos a la UBU y obligaciones de protección de datos y ENS",
+   "cite": "PCAP p.21 · PCAP p.20 · PPT p.13",
+   "weight": 2
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía mínima de tres meses y reposición de garantía si se ejecuta",
+   "cite": "PCAP p.12 · PCAP p.37",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite basarse en la solvencia de otra entidad, con compromiso firmado y disposición efectiva durante todo el contrato (Anexos IV y IX)",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.13 · PCAP p.16 · PCAP p.20 · PCAP p.39"
+ },
+ "specific_checks": [
+  {
+   "text": "El equipo de dos técnicos (principal y de respaldo) debe estar disponible; cambiarlo sin comunicación previa y perfil igual o superior es infracción grave",
+   "cite": "PCAP p.10 · PCAP p.36 · PPT p.7"
+  },
+  {
+   "text": "Todos los desarrollos y configuraciones pasan a la UBU; no puedes reutilizarlos sin autorización por escrito",
+   "cite": "PCAP p.21 · PPT p.13"
+  },
+  {
+   "text": "Los datos deben tratarse solo en España o en la UE/EEE, y hay que declarar desde dónde se prestará el servicio antes de firmar",
+   "cite": "PCAP p.20 · PCAP p.71"
+  },
+  {
+   "text": "Hay que documentar los componentes certificados del Esquema Nacional de Seguridad en el sobre administrativo",
+   "cite": "PCAP p.41–42"
+  },
+  {
+   "text": "Ni en el sobre administrativo ni en el técnico puede aparecer información de la oferta económica (causa de exclusión)",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "Solo puedes presentar una oferta: si vas en UTE no puedes presentarte solo, ni figurar en dos UTE",
+   "cite": "PCAP p.11–12"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Reúne el DEUC (Anexo III), la declaración de integración de solvencia si aplica y las certificaciones de Hacienda, Seguridad Social e IAE (sobre 1)",
+   "cite": "PCAP p.9–10 · PCAP p.50–51",
+   "help": "Lista de documentos (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Redacta la memoria técnica: equipo, incidencias, portal 24x7, horario, acuerdos de nivel de servicio y plan de calidad (sobre 2)",
+   "cite": "PCAP p.7 · PCAP p.10–11",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -3,
+   "task": "Rellena la oferta económica (Anexo II): soporte anual, precio por hora y horas adicionales (sobre 3)",
+   "cite": "PCAP p.11 · PCAP p.49",
+   "help": "Rebaja recomendada por partida"
+  },
+  {
+   "when": -1,
+   "task": "Sube los sobres a PLYCA y comprueba que cada documento no supera 8 MB",
+   "cite": "PCAP p.9",
+   "help": "Guía de presentación"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El criterio 1.C del PCAP cita el apartado 4.5 del PPT para las 200 horas, pero esas horas están en el apartado 3.3",
+   "cite": "PCAP p.6 · PPT p.7"
+  },
+  {
+   "text": "La tabla de crédito reparte 24.457,13 € en 2027 y 2.223,37 € en 2028, pero el texto dice que se reserva todo en 2027",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "La solvencia económica exige 96.600 € (valor estimado con prórrogas), no el presupuesto de un año (24.150 €). Conviene confirmarlo con el órgano",
+   "cite": "PCAP p.3 · PCAP p.15"
+  },
+  {
+   "text": "El anuncio cita el «Rectorado» como órgano; el pliego se refiere al Rector",
+   "cite": "anuncio PLACSP · PCAP p.29"
+  },
+  {
+   "text": "El pliego no fija fecha para preguntas ni fecha de apertura pública; la fecha de cierre viene del anuncio",
+   "cite": "PCAP p.9 · PCAP p.29–30"
+  },
+  {
+   "text": "No aparece claramente marcado el sistema de precio, la admisión de variantes ni la regulación armonizada",
+   "cite": "PCAP p.4–5 · PCAP p.8 · PCAP p.1"
+  }
+ ]
+}

@@ -1,0 +1,299 @@
+{
+ "schema": 1,
+ "id": "21009095",
+ "reviewed": "2026-11-29",
+ "title": "Plataforma Aplicación Dixital Val Miñor Cultural (software como servicio)",
+ "buyer": "Deputación Provincial de Pontevedra",
+ "buyer_key": "Presidencia de la Diputación Provincial de Pontevedra",
+ "province": "Pontevedra",
+ "cpv": "72260000",
+ "ref": "2026004370",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=cvub7OSwgog%2B1TMyIiZmzw%3D%3D",
+ "deadline": "2026-12-11",
+ "deadline_time": "10:00",
+ "questions_until": "2026-11-29",
+ "questions_cite": "PCAP p.38 · PCAP p.54",
+ "opening_days": null,
+ "opening_cite": "PCAP p.60",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 25,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Plataforma completa (contrato único, sin lotes)",
+   "budget": 50060.44,
+   "months": 6
+  }
+ ],
+ "lots_cite": "PCAP p.14 · PCAP p.16",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "El pliego no divide el contrato en lotes.",
+ "lots_rule_cite": "PCAP p.9",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos 1,5 veces el valor estimado (75.090,66 €)",
+   "question": "¿Cuál fue tu volumen de negocios en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.31–32",
+   "proof": "Certificado de cifra de negocios de la AEAT, resumen del modelo 390 o cuentas anuales depositadas"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Servicios similares en los últimos 3 años por al menos el 70 % del valor estimado en el año de mayor ejecución (35.042,30 € según el pliego)",
+   "question": "¿Cuánto facturaste en tu mejor año de servicios de software o similares de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.32",
+   "proof": "Certificados de buena ejecución de los clientes; si son privados, certificado o declaración con documentos"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Siete perfiles adscritos: jefe de proyecto TIC, analista programador sénior, full stack, apps móviles, UX/UI y accesibilidad, cloud y ciberseguridad, y consultor TIC de implantación y formación",
+   "question": "¿Puedes comprometer a 7 personas con esos perfiles para este contrato?",
+   "cite": "PCAP p.25",
+   "proof": "Currículos, certificados de formación, certificaciones técnicas y compromiso de adscripción"
+  },
+  {
+   "id": "pm_years",
+   "kind": "number_min",
+   "min": 1,
+   "label": "Experiencia del jefe de proyecto",
+   "rule": "Al menos 1 año de experiencia en proyectos de desarrollo, implantación o evolución de plataformas software",
+   "question": "¿Cuántos años de experiencia tiene tu jefe de proyecto TIC en plataformas software?",
+   "unit": "años",
+   "cite": "PCAP p.25",
+   "proof": "Currículo y certificados de experiencia"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificado ENS",
+   "rule": "Certificado del Esquema Nacional de Seguridad en categoría media, emitido por entidad acreditada",
+   "question": "¿Tienes el certificado ENS en categoría media vigente?",
+   "cite": "PCAP p.25 · PPT p.23",
+   "proof": "Copia del certificado en vigor"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 65,
+   "formula": "proportional",
+   "how": "Menor precio sin IVA. Anexo III: la puntuación crece con el porcentaje de baja sobre el presupuesto, por tramos y con reescalado si la baja máxima es inferior al 20 %. Ver anexo III.",
+   "cite": "PCAP p.34 · PCAP p.96–98",
+   "note": "Aproximación: el anexo III usa una fórmula por tramos que el motor no reproduce exactamente. Validar antes de publicar."
+  },
+  {
+   "id": "response",
+   "kind": "choice",
+   "name": "Tiempo de respuesta a incidencias de prioridad baja",
+   "pts": 10,
+   "question": "¿En cuánto tiempo resolverás una incidencia de prioridad baja durante la garantía?",
+   "options": [
+    {
+     "label": "Menos de 1 día hábil",
+     "pts": 10
+    },
+    {
+     "label": "1 día hábil (menos de 2)",
+     "pts": 5
+    },
+    {
+     "label": "2 días hábiles (menos de 3)",
+     "pts": 2.5
+    },
+    {
+     "label": "3 días hábiles o más",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.34–35"
+  },
+  {
+   "id": "memoria",
+   "kind": "judgement",
+   "name": "Memoria técnica y solución propuesta",
+   "pts": 15,
+   "how": "Tres subcriterios de 5 puntos: objetivos y necesidades; solución propuesta; riesgos y medidas",
+   "cite": "PCAP p.33–34"
+  },
+  {
+   "id": "programa",
+   "kind": "judgement",
+   "name": "Programa de trabajo y planificación",
+   "pts": 10,
+   "how": "10 si la planificación es detallada y coherente; 6 si tiene carencias; 4 si es general; 0 si no se presenta",
+   "cite": "PCAP p.34"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.99–100 · PCAP p.61–62",
+  "note": "Con una sola oferta, baja superior al 25 %. Con dos, la regla es 20 puntos sobre la otra oferta; con tres o más, 10 puntos sobre la media. Conviene confirmar la aplicación con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 2010,
+  "note": "Horas de dedicación estimadas por el pliego (2.010 h en 7 perfiles). Es una estimación del pliego, no un compromiso de horario.",
+  "cite": "PCAP p.15"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.36–37 · PCAP p.67",
+  "note": "La garantía complementaria solo se exige si la oferta es anormal, hasta el 5 %."
+ },
+ "risk_flags": [
+  {
+   "id": "cloud_costs",
+   "label": "Nube, licencias y soporte durante la garantía a cargo de la empresa, sin repercusión (1.550 € de partida de nube y licencias)",
+   "cite": "PPT p.44–45 · PCAP p.15",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por hora de retraso en incidencias (50 a 300 €) y por demora (0,60 € por cada 1.000 € al día)",
+   "cite": "PCAP p.43 · PCAP p.46",
+   "weight": 2
+  },
+  {
+   "id": "milestones",
+   "label": "Pago por fases: 50,5 % tras la fase 1 y 16,5 % en cada una de las tres siguientes",
+   "cite": "PCAP p.18–19",
+   "weight": 2
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía de 12 meses con soporte integral sin coste adicional y disponibilidad de 99,5 %",
+   "cite": "PCAP p.37 · PPT p.45 · PPT p.53",
+   "weight": 2
+  },
+  {
+   "id": "ownership",
+   "label": "Código fuente y propiedad intelectual cedidos; apps en cuentas de la Diputación",
+   "cite": "PCAP p.84 · PPT p.33",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso de disponibilidad durante toda la ejecución; la entidad no puede estar en prohibición de contratar",
+  "ute": true,
+  "subcontracting": "Permitida; hay que indicarla en la oferta. Si se subcontratan servidores o servicios de datos, nombre o perfil. No hay tareas excluidas.",
+  "cite": "PCAP p.64–65 · PCAP p.51–52 · PCAP p.36 · PCAP p.30"
+ },
+ "specific_checks": [
+  {
+   "text": "Aclara antes de presentarte cuándo hay que acreditar el certificado ENS: a la fecha final de ofertas (PCAP) o antes de empezar (PPT)",
+   "cite": "PCAP p.25 · PPT p.23"
+  },
+  {
+   "text": "Si tu empresa tiene menos de 5 años, la relación de servicios se sustituye por una declaración del equipo técnico",
+   "cite": "PCAP p.32"
+  },
+  {
+   "text": "Indica en la oferta los servidores y los subcontratistas de tratamiento de datos (nombre o perfil)",
+   "cite": "PCAP p.30 · PCAP p.41"
+  },
+  {
+   "text": "Declara dónde estarán los servidores antes de formalizar el contrato",
+   "cite": "PCAP p.41"
+  },
+  {
+   "text": "Debes estar inscrito en el ROLECE o en el Rexistro de Contratistas de Galicia a la fecha final de ofertas, o haber solicitado la inscripción antes",
+   "cite": "PCAP p.10 · PCAP p.25–26"
+  },
+  {
+   "text": "No incluyas datos del precio ni de los criterios automáticos en el sobre de juicio de valor",
+   "cite": "PCAP p.29"
+  },
+  {
+   "text": "Declaración de ausencia de conflicto de intereses (Anexo VI) y, si se pide, declaración DNSH (Anexo IV)",
+   "cite": "PCAP p.13 · PCAP p.102 · PCAP p.104"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Revisa y firma el DEUC o la declaración responsable, el correo para notificaciones y la declaración de conflicto de intereses (sobre A)",
+   "cite": "PCAP p.23–24 · PCAP p.13 · PCAP p.104",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Redacta la memoria técnica (máx. 40 páginas, letra mínima 10 puntos, interlineado 1,15) y el programa de trabajo (sobre A)",
+   "cite": "PCAP p.26–27",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -5,
+   "task": "Prepara el Anexo I con el precio sin IVA y el plazo de resolución de incidencias de prioridad baja (sobre B)",
+   "cite": "PCAP p.90 · PCAP p.35",
+   "help": "Rebaja recomendada"
+  },
+  {
+   "when": -3,
+   "task": "Reúne las cuentas, los certificados de servicios (Anexo V) y el certificado ENS",
+   "cite": "PCAP p.31–32 · PCAP p.103",
+   "help": "Checklist de solvencia"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Plazo de preguntas: 10 días naturales en PCAP p.38 frente a 12 días en PCAP p.54. Usamos el plazo más exigente (29 de noviembre)",
+   "cite": "PCAP p.38 · PCAP p.54"
+  },
+  {
+   "text": "Sobres: los criterios automáticos aparecen como sobre B y como sobre C",
+   "cite": "PCAP p.29 · PCAP p.59 · PCAP p.90"
+  },
+  {
+   "text": "Plazo de valoración del juicio de valor: 10 días hábiles (PCAP p.59) frente a 7 días naturales (PCAP p.60)",
+   "cite": "PCAP p.59 · PCAP p.60"
+  },
+  {
+   "text": "Certificado ENS: copia a la fecha final de ofertas (PCAP) frente a antes de la ejecución (PPT)",
+   "cite": "PCAP p.25 · PPT p.23"
+  },
+  {
+   "text": "Tipo de precio no marcado con claridad (tanto alzado o precios unitarios); el desglose es por horas",
+   "cite": "PCAP p.18 · PCAP p.14–15"
+  },
+  {
+   "text": "CPV del anuncio (72260000) distinto de los CPV listados en el pliego (72262000, 72267100, 72268000, 72416000)",
+   "cite": "PCAP p.9 · anuncio"
+  },
+  {
+   "text": "Umbral de solvencia técnica: 70 % de 50.060,44 € son 35.042,31 €; el pliego indica 35.042,30 €",
+   "cite": "PCAP p.32"
+  },
+  {
+   "text": "El PPT titula el contrato como subministración, mientras el PCAP y el anuncio lo tratan como servicio",
+   "cite": "PPT p.1 · PCAP p.9"
+  },
+  {
+   "text": "Presupuesto de nube y licencias (2.430,63 € en total) frente a la obligación de asumirlas durante el contrato y la garantía",
+   "cite": "PCAP p.15 · PPT p.44–45"
+  }
+ ]
+}

@@ -1,0 +1,264 @@
+{
+ "schema": 1,
+ "id": "20928171",
+ "reviewed": "2026-11-29",
+ "title": "Alojamiento en la nube del servidor SALTO de Reactivació Badalona",
+ "buyer": "Reactivació Badalona, SA (REBASA)",
+ "buyer_key": "Reactivació Badalona, SA",
+ "province": "Barcelona",
+ "cpv": "72410000",
+ "ref": "067-26",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/79a43024-f3e6-4629-8257-c5cf7a019766/300948335",
+ "deadline": "2026-12-15",
+ "deadline_time": "11:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.5 (sin fecha fija)",
+ "opening_days": null,
+ "opening_cite": "PCAP p.8",
+ "platform": "Plataforma de serveis de contractació pública de Catalunya",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio único: alojamiento del servidor SALTO",
+   "budget": 10500,
+   "months": 60
+  }
+ ],
+ "lots_cite": "PCAP p.3 · PPT p.3",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes. Cada empresa solo puede presentar una proposición.",
+ "lots_rule_cite": "PCAP p.5",
+ "requirements": [
+  {
+   "id": "capacity",
+   "kind": "yesno",
+   "label": "Capacidad y habilitación",
+   "rule": "Plena capacidad de obrar, sin prohibiciones de contratar, con la habilitación empresarial o profesional exigible e inscripción en RELI o ROLECE (o solicitud)",
+   "question": "¿Tu empresa puede contratar con el sector público y tiene la habilitación necesaria para prestar servicios de alojamiento en la nube?",
+   "cite": "PCAP p.5",
+   "proof": "Declaración responsable en el sobre único; inscripción o solicitud en RELI o ROLECE"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 80,
+   "formula": "linear_min",
+   "how": "La oferta más baja obtiene 80 puntos. El resto: 80 × (1 − (oferta − la más baja) / 10.500). Cada 1 % de diferencia resta 0,8 puntos.",
+   "cite": "PCAP p.6"
+  },
+  {
+   "id": "vcpu",
+   "kind": "choice",
+   "name": "Incremento de vCPU",
+   "pts": 8,
+   "question": "¿Cuántas vCPU ofreces para la máquina virtual?",
+   "options": [
+    {
+     "label": "6 vCPU (mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "7 vCPU",
+     "pts": 4
+    },
+    {
+     "label": "8 vCPU o más",
+     "pts": 8
+    }
+   ],
+   "cite": "PCAP p.7",
+   "note": "Lineal: 4 puntos por vCPU extra hasta 8."
+  },
+  {
+   "id": "ram",
+   "kind": "choice",
+   "name": "Incremento de memoria RAM",
+   "pts": 6,
+   "question": "¿Cuántos GB de RAM ofreces?",
+   "options": [
+    {
+     "label": "8 GB (mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "10 GB",
+     "pts": 1.5
+    },
+    {
+     "label": "12 GB",
+     "pts": 3
+    },
+    {
+     "label": "14 GB",
+     "pts": 4.5
+    },
+    {
+     "label": "16 GB o más",
+     "pts": 6
+    }
+   ],
+   "cite": "PCAP p.7",
+   "note": "Lineal: 0,75 puntos por GB extra. Valores intermedios con la fórmula exacta."
+  },
+  {
+   "id": "nvme",
+   "kind": "choice",
+   "name": "Incremento de almacenamiento NVMe",
+   "pts": 6,
+   "question": "¿Cuántos GB de NVMe ofreces?",
+   "options": [
+    {
+     "label": "300 GB (mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "400 GB",
+     "pts": 3
+    },
+    {
+     "label": "500 GB o más",
+     "pts": 6
+    }
+   ],
+   "cite": "PCAP p.7",
+   "note": "Lineal: 0,03 puntos por GB extra. Valores intermedios con la fórmula exacta."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.9",
+  "note": "El pliego no fija el umbral numérico de baja anormal; remite al artículo 149 LCSP. Conviene confirmarlo con REBASA."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 12,
+  "note": "Estimación nuestra, no sale del pliego: preparar la oferta, la declaración responsable y las mejoras."
+ },
+ "guarantee": {
+  "definitive_pct": null,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.9",
+  "note": "El apartado 15 dice que no se exige garantía definitiva; el apartado 17 remite al Anexo A, que no se incluye."
+ },
+ "risk_flags": [
+  {
+   "id": "annex_missing",
+   "label": "Anexo A no incluido: condiciones clave (garantías, modificaciones, pagos, condiciones especiales) pendientes",
+   "cite": "PCAP p.3–6",
+   "weight": 3
+  },
+  {
+   "id": "eu_data",
+   "label": "Servidor, datos y copias obligatoriamente en la UE; incumplir es causa de resolución",
+   "cite": "PCAP p.10 · PCAP p.11",
+   "weight": 3
+  },
+  {
+   "id": "no_sla",
+   "label": "Sin niveles de servicio numéricos ni penalidades específicas; responde por daños",
+   "cite": "PCAP p.11 · PPT p.5",
+   "weight": 2
+  },
+  {
+   "id": "modification",
+   "label": "Modificación de hasta el 20 % sin cobrar mejoras ya ofertadas",
+   "cite": "PCAP p.7 · PCAP p.10",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": false,
+  "integration_note": "No procede: no se exige solvencia en este procedimiento",
+  "ute": true,
+  "subcontracting": "Permitida según el artículo 215 LCSP; las copias de seguridad deben ir con un proveedor distinto",
+  "cite": "PCAP p.5 · PCAP p.12"
+ },
+ "specific_checks": [
+  {
+   "text": "Presentación en un único sobre electrónico con declaración responsable, oferta económica y criterios automáticos; no hay juicio de valor",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "Una oferta por encima de 10.500 € sin IVA queda excluida",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "Los mínimos técnicos (6 vCPU, 8 GB, 300 GB NVMe, IP fija, sistema operativo) son obligatorios; si no los cumples, quedas excluido",
+   "cite": "PCAP p.7 · PPT p.3"
+  },
+  {
+   "text": "Las mejoras deben estar disponibles desde el inicio, sin coste adicional, y no pueden modificarse después",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "No se admiten variantes ni ofertas parciales; no puedes presentar oferta individual y en UTE a la vez",
+   "cite": "PCAP p.5 · PCAP p.8"
+  },
+  {
+   "text": "Las declaraciones de confidencialidad genéricas no se admiten",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "Las ofertas fuera de plazo no se admiten",
+   "cite": "PCAP p.5"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Revisa la declaración responsable y tu inscripción en RELI o ROLECE (sobre único)",
+   "cite": "PCAP p.5",
+   "help": "Lista de comprobación (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Prepara la oferta económica y las mejoras de vCPU, RAM y NVMe, con el coste sin IVA de cada una",
+   "cite": "PCAP p.6–7",
+   "help": "Simulador de puntos (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Pregunta por la Plataforma lo que falta: Anexo A, garantía definitiva, baja anormal y desempate",
+   "cite": "PCAP p.3 · PCAP p.9",
+   "help": "Modelo de consulta (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El Anexo A (apartados A a U) se cita en todo el pliego pero no está en los documentos",
+   "cite": "PCAP p.3–6"
+  },
+  {
+   "text": "Garantía definitiva: el apartado 15 dice que no se exige y el 17 remite al apartado P del Anexo A",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "El apartado 9 habla de un único sobre y el apartado 14 de «sobres» en plural",
+   "cite": "PCAP p.5 · PCAP p.8"
+  },
+  {
+   "text": "No se fija fecha límite para preguntas ni umbral numérico de baja anormal",
+   "cite": "PCAP p.5 · PCAP p.9"
+  },
+  {
+   "text": "No consta fecha de publicación del anuncio, necesaria para comprobar los 10 días hábiles",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "El pie del PPT cita el identificador PLACSP 20928171, mientras el pliego remite a la Plataforma catalana",
+   "cite": "PPT p.7 · PCAP p.4"
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+ "schema": 1,
+ "id": "21009093",
+ "reviewed": "2026-11-28",
+ "title": "Telefonía fija, móvil, datos e Internet del Ayuntamiento de Cuevas del Almanzora",
+ "buyer": "Ayuntamiento de Cuevas del Almanzora",
+ "buyer_key": "Junta de Gobierno Local del Ayuntamiento de Cuevas del Almanzora",
+ "province": "Almería",
+ "cpv": "64200000",
+ "ref": "682/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=V8wWu3pouFGFQ%2FlhRK79lA%3D%3D",
+ "deadline": "2026-12-15",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-08",
+ "questions_cite": "PCAP p.18",
+ "opening_days": 3,
+ "opening_cite": "PCAP p.44",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 34,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Lote único: telefonía fija, móvil, datos, Internet y terminales",
+   "budget": 123862.5,
+   "months": 45
+  }
+ ],
+ "lots_cite": "ANX p.1–2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no hay límite de lotes que aplicar.",
+ "lots_rule_cite": "ANX p.1",
+ "requirements": [
+  {
+   "id": "cnmc",
+   "kind": "yesno",
+   "label": "Habilitación como operador",
+   "rule": "Inscripción en el Registro de Operadores de la CNMC para comunicaciones electrónicas (en una UTE, cada miembro)",
+   "question": "¿Tu empresa está inscrita en el Registro de Operadores de la CNMC para prestar comunicaciones electrónicas?",
+   "cite": "ANX p.3",
+   "proof": "Certificado de inscripción en el Registro de Operadores"
+  },
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.48,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos 59.454,00 €",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "ANX p.3",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil o libros legalizados"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.224,
+   "label": "Solvencia técnica",
+   "rule": "Servicios de telefonía, datos o Internet en un año de los 3 últimos por al menos 27.745,20 €",
+   "question": "¿Cuánto facturaste en tu mejor año reciente por servicios de telefonía fija o móvil, datos o acceso a Internet?",
+   "unit": "€",
+   "cite": "ANX p.3",
+   "proof": "Certificados de buena ejecución de los clientes"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificación ENS media",
+   "rule": "Acreditar la certificación del Esquema Nacional de Seguridad en categoría media antes del acta de inicio (en la oferta, compromiso)",
+   "question": "¿Tienes la certificación ENS categoría media, o puedes obtenerla antes de que empiece la prestación?",
+   "cite": "ANX p.6 · ANX p.10",
+   "proof": "Certificado ENS en vigor"
+  },
+  {
+   "id": "servers",
+   "kind": "yesno",
+   "label": "Servidores y servicios en la UE",
+   "rule": "Declarar dónde están los servidores y desde dónde se presta el servicio; datos tratados en la Unión Europea",
+   "question": "¿Tus servidores y servicios asociados están en la Unión Europea y puedes declarar su ubicación?",
+   "cite": "ANX p.10 · ANX p.18",
+   "proof": "Declaración responsable (Anexo II.A, punto 7º)"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "300.000 € por víctima y 600.000 € por siniestro, al formalizar el contrato",
+   "question": "¿Tienes, o puedes contratar, un seguro de responsabilidad civil de 300.000 € por víctima y 600.000 € por siniestro?",
+   "cite": "PCAP p.62",
+   "proof": "Copia de la póliza y recibo al corriente de pago"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 50,
+   "formula": "linear_min",
+   "reference": "budget",
+   "single_k_pct": 25,
+   "how": "0 puntos si ofreces el importe de referencia; los 50 puntos para la oferta más barata. Reparto lineal entre ambos",
+   "cite": "ANX p.4"
+  },
+  {
+   "id": "bag",
+   "kind": "choice",
+   "name": "Bolsa de renovación de terminales adicional",
+   "pts": 6,
+   "question": "¿Qué importe adicional (sin IVA) de bolsa de terminales puedes ofrecer sobre el mínimo de 6.000 €?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "Unos 4.500 € adicionales (puntos orientativos: dependen de la mayor oferta)",
+     "pts": 3
+    },
+    {
+     "label": "9.000 € adicionales (máximo valorable)",
+     "pts": 6
+    }
+   ],
+   "how": "Puntos proporcionales al importe adicional, con tope de 9.000 €",
+   "cite": "ANX p.4"
+  },
+  {
+   "id": "deadline_impl",
+   "kind": "choice",
+   "name": "Reducción del plazo de implantación",
+   "pts": 4,
+   "question": "¿En cuántos días naturales puedes completar la implantación (máximo 60; mínimo valorable 30)?",
+   "options": [
+    {
+     "label": "60 días (sin reducción)",
+     "pts": 0
+    },
+    {
+     "label": "45 días (puntos orientativos: dependen de la mayor reducción ofertada)",
+     "pts": 2
+    },
+    {
+     "label": "30 días o menos",
+     "pts": 4
+    }
+   ],
+   "how": "Puntos proporcionales a los días de reducción sobre 60",
+   "cite": "ANX p.4"
+  },
+  {
+   "id": "ai",
+   "kind": "choice",
+   "name": "Asistente de atención telefónica con IA",
+   "pts": 6,
+   "question": "¿Puedes ofrecer el asistente de IA que cumple los requisitos de la cláusula 11.2 del PPT?",
+   "options": [
+    {
+     "label": "No lo ofrezco",
+     "pts": 0
+    },
+    {
+     "label": "Sí, en español e inglés",
+     "pts": 5
+    },
+    {
+     "label": "Sí, con 2 o más idiomas adicionales",
+     "pts": 6
+    }
+   ],
+   "how": "5 puntos por ofertarlo y 0,5 por idioma adicional, hasta 1 punto",
+   "cite": "ANX p.4"
+  },
+  {
+   "id": "jv_impl",
+   "kind": "judgement",
+   "name": "Plan de implantación, portabilidad y migración",
+   "pts": 15,
+   "how": "Un técnico municipal valora el cronograma, la portabilidad, las pruebas y la retirada de equipos con la escala muy buena a muy mala",
+   "cite": "ANX p.5"
+  },
+  {
+   "id": "jv_arch",
+   "kind": "judgement",
+   "name": "Arquitectura, respaldo y cobertura",
+   "pts": 10,
+   "how": "Se valoran la centralita virtual y la continuidad del 092, el respaldo en las 3 sedes principales y la cobertura móvil con mapa",
+   "cite": "ANX p.5"
+  },
+  {
+   "id": "jv_term",
+   "kind": "judgement",
+   "name": "Catálogo de terminales",
+   "pts": 9,
+   "how": "Solo se valoran las mejoras sobre los mínimos: años de actualizaciones, prestaciones superiores y resistencia, eSIM y reparabilidad",
+   "cite": "ANX p.5"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "two_offers_pp": 20,
+  "accept_rate": 0.5,
+  "cite": "ANX p.5",
+  "note": "Con 3 o más ofertas, más de 10 puntos porcentuales por debajo de la media aritmética, con las exclusiones del art. 85 RGLCAP. Con una sola oferta, más de 25 puntos; con dos, más de 20 puntos por debajo de la otra. Solo se mide sobre el precio."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 80,
+  "note": "Estimación nuestra: DEUC y declaraciones, memoria técnica de hasta 40 páginas, cálculo de los 18 precios unitarios y cotización de terminales"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "ANX p.4",
+  "note": "El PCAP habla de una complementaria del 10 % si la oferta es anormalmente baja (PCAP p.50); el CCP, de hasta un 5 % adicional"
+ },
+ "risk_flags": [
+  {
+   "id": "capex",
+   "label": "Hay que suministrar terminales nuevos para todo el parque y la implantación no se factura",
+   "cite": "PPT p.11 · ANX p.2",
+   "weight": 3
+  },
+  {
+   "id": "sla",
+   "label": "Penalidades por disponibilidad e incidencias de hasta el 30 % de la facturación mensual",
+   "cite": "ANX p.7–8",
+   "weight": 3
+  },
+  {
+   "id": "ens",
+   "label": "Certificación ENS media a acreditar antes del acta de inicio, obligación esencial",
+   "cite": "ANX p.6",
+   "weight": 2
+  },
+  {
+   "id": "noreview",
+   "label": "Sin revisión de precios durante 45 meses",
+   "cite": "ANX p.7",
+   "weight": 2
+  },
+  {
+   "id": "fixedprices",
+   "label": "Modificaciones solo a precios unitarios ofertados, hasta el 20 %",
+   "cite": "ANX p.7",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito y DEUC de la otra empresa; la inscripción en la CNMC debe tenerla quien concurre",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.22–23 · ANX p.3 · ANX p.7"
+ },
+ "specific_checks": [
+  {
+   "text": "No superar ninguno de los 18 precios unitarios máximos ni dejar ninguno sin ofertar: es causa de exclusión",
+   "cite": "ANX p.2 · ANX p.13"
+  },
+  {
+   "text": "No incluir en el sobre B precios, bolsa adicional, plazo total de implantación ni referencias al asistente de IA: es causa de exclusión",
+   "cite": "ANX p.5 · ANX p.25"
+  },
+  {
+   "text": "La memoria técnica no puede pasar de 40 páginas; lo que exceda no se valora",
+   "cite": "ANX p.25"
+  },
+  {
+   "text": "Declarar en la oferta dónde están los servidores y si se subcontratan",
+   "cite": "ANX p.10"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -14,
+   "task": "Comprueba tu inscripción en la CNMC y tu plan para el certificado ENS media",
+   "cite": "ANX p.3 · ANX p.6",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -10,
+   "task": "Prepara el DEUC (sección α) y la declaración responsable complementaria Anexo II.A (sobre A)",
+   "cite": "ANX p.9–10",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Envía tus preguntas por la Plataforma (último día: 8 de diciembre)",
+   "cite": "PCAP p.18",
+   "help": "Dudas sobre disponibilidad anual y garantía complementaria"
+  },
+  {
+   "when": -6,
+   "task": "Redacta la memoria técnica de hasta 40 páginas con la estructura del Anexo XVI, sin datos del sobre C (sobre B)",
+   "cite": "ANX p.25",
+   "help": "Guía de la memoria técnica"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el Anexo III.B con los 18 precios, la bolsa adicional, los días de implantación y el asistente de IA (sobre C)",
+   "cite": "ANX p.12–13",
+   "help": "Rebaja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La extensión máxima de la memoria técnica es de 50 páginas en el PCAP y de 40 en el CCP; prevalece el CCP",
+   "cite": "PCAP p.31 · ANX p.5"
+  },
+  {
+   "text": "La garantía complementaria por oferta anormalmente baja es del 10 % en el PCAP y de hasta un 5 % adicional en el CCP",
+   "cite": "PCAP p.50 · ANX p.4"
+  },
+  {
+   "text": "La solvencia económica es 1 vez el valor estimado en el PCAP y 59.454,00 € (1,5 veces el valor anual medio) en el CCP; prevalece el CCP",
+   "cite": "PCAP p.20 · ANX p.3"
+  },
+  {
+   "text": "El PPT mide la disponibilidad de las sedes sin respaldo en cómputo anual y el CCP penaliza por décimas mensuales: no queda claro cómo se aplica",
+   "cite": "PPT p.14 · ANX p.7"
+  },
+  {
+   "text": "El inicio previsto de la prestación (1 de abril de 2027) no encaja del todo con los 45 meses si se retrasa la formalización; el CCP prevé reajustar las anualidades",
+   "cite": "ANX p.1–3"
+  }
+ ]
+}

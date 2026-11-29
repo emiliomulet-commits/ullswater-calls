@@ -1,0 +1,368 @@
+{
+ "schema": 1,
+ "id": "20846153",
+ "reviewed": "2026-11-29",
+ "title": "Servicio de telefonía, Internet, interconexión y seguridad para la Zona Franca de Cádiz",
+ "buyer": "Consorcio de la Zona Franca de Cádiz",
+ "buyer_key": "Comité Ejecutivo del Consorcio de la Zona Franca de Cádiz",
+ "province": "Cádiz",
+ "cpv": "64200000",
+ "ref": "CA-0233-2026-00-A",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Ex90IOGTEHz%2Fa9DgO%2BoYKQ%3D%3D",
+ "deadline": "2026-12-04",
+ "deadline_time": "15:00",
+ "questions_until": null,
+ "questions_cite": null,
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 42,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio de comunicaciones completo (sin división en lotes)",
+   "budget": 1121544,
+   "buildings": 16,
+   "months": 48
+  }
+ ],
+ "lots_cite": "PCAP p.2 · PCAP p.15",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Un único lote, no se divide por la interconexión entre servicios.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 309010,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 309.010 € en el mejor de los últimos 3 años",
+   "question": "¿Cuál fue tu volumen anual de negocios global en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.7 · PCAP p.22",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil y declaración del volumen de negocios"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 280386,
+   "label": "Solvencia técnica",
+   "rule": "Servicios de igual o similar naturaleza en los últimos 3 años que sumen al menos 280.386 € en el año de mayor ejecución",
+   "question": "¿Cuánto facturaste en servicios de telecomunicaciones similares en el año de mayor ejecución de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.7–8 · PCAP p.22",
+   "proof": "Relación de servicios con importe, fecha, destinatario y CPV, y certificados de buena ejecución"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Responsable de cuenta, técnico de redes y técnico de seguridad informática, cada uno con al menos 3 años de experiencia en entornos similares",
+   "question": "¿Tienes un responsable de cuenta, un técnico de redes y un técnico de seguridad informática, cada uno con al menos 3 años de experiencia?",
+   "cite": "PCAP p.14–15",
+   "proof": "Currículums y compromiso de adscripción"
+  },
+  {
+   "id": "cnmc",
+   "kind": "yesno",
+   "label": "Inscripción CNMC",
+   "rule": "Inscripción en el Registro de Operadores de Redes de Comunicaciones Electrónicas de la CNMC",
+   "question": "¿Estás inscrito en el Registro de Operadores de Redes de Comunicaciones Electrónicas de la CNMC?",
+   "cite": "PCAP p.8 · PCAP p.22",
+   "proof": "Certificado de inscripción en el registro"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Seguridad ENS",
+   "rule": "Certificación o declaración de conformidad ENS, o memoria de seguridad firmada por el responsable de seguridad",
+   "question": "¿Tienes certificación o declaración de conformidad ENS, o una memoria de seguridad firmada por tu responsable de seguridad?",
+   "cite": "PCAP p.62",
+   "proof": "Certificado ENS o memoria de seguridad firmada"
+  }
+ ],
+ "classification": {
+  "required": false,
+  "alternative": "Grupo V, Subgrupo 4, Categoría 2",
+  "note": "Alternativa a la solvencia; no es obligatoria",
+  "cite": "PCAP p.8 · PCAP p.22"
+ },
+ "roles": [
+  {
+   "id": "ac",
+   "label": "Responsable de cuenta (técnico comercial)",
+   "short": "responsable de cuenta"
+  },
+  {
+   "id": "net",
+   "label": "Técnico de redes",
+   "short": "técnico de redes"
+  },
+  {
+   "id": "sec",
+   "label": "Técnico de seguridad informática",
+   "short": "técnico de seguridad"
+  }
+ ],
+ "roles_question": "¿Cuántos años de experiencia tiene cada persona de tu equipo en entornos similares?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (precio mensual)",
+   "pts": 40,
+   "formula": "linear_min",
+   "how": "Puntuación lineal: máximo para la oferta más baja y 0 para el presupuesto máximo",
+   "cite": "PCAP p.52–53",
+   "note": "La fórmula exacta está en una imagen del pliego (p.53); confirmar con el Consorcio"
+  },
+  {
+   "id": "mej_ua1",
+   "kind": "choice",
+   "name": "Mejora de caudal en la Sede Social (UA1)",
+   "pts": 4,
+   "question": "¿Cuántos Mbps simétricos de Internet ofreces en la Sede Social?",
+   "options": [
+    {
+     "label": "1.500 Mbps (mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "2.250 Mbps",
+     "pts": 2
+    },
+    {
+     "label": "3.000 Mbps o más",
+     "pts": 4
+    }
+   ],
+   "cite": "PCAP p.48",
+   "note": "Los valores intermedios siguen una fórmula lineal; la opción de 2.250 Mbps es aproximada"
+  },
+  {
+   "id": "mej_interco",
+   "kind": "choice",
+   "name": "Mejora de caudal de interconexión (UA2 a UA16)",
+   "pts": 10.75,
+   "question": "¿Qué caudal de interconexión ofreces en cada unidad de actuación?",
+   "options": [
+    {
+     "label": "100 Mbps en todas las unidades (mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "150 Mbps en todas las unidades",
+     "pts": 8.5
+    },
+    {
+     "label": "200 Mbps en UA2 a UA4 y 150 Mbps en el resto",
+     "pts": 10.75
+    }
+   ],
+   "cite": "PCAP p.48–50",
+   "note": "La opción de 150 Mbps asume 0,75 puntos por cada una de UA2–4 por interpolación lineal"
+  },
+  {
+   "id": "mej_backup",
+   "kind": "choice",
+   "name": "Caudal de backup respecto al principal",
+   "pts": 1.25,
+   "question": "¿Qué porcentaje de caudal de backup ofreces respecto al principal?",
+   "options": [
+    {
+     "label": "Mínimo del pliego",
+     "pts": 0
+    },
+    {
+     "label": "Intermedio",
+     "pts": 0.6
+    },
+    {
+     "label": "Máximo ofrecido por el mejor licitador",
+     "pts": 1.25
+    }
+   ],
+   "cite": "PCAP p.51–52",
+   "note": "El pliego compara con el máximo ofrecido por los licitadores; las opciones son orientativas"
+  },
+  {
+   "id": "mej_cloud",
+   "kind": "choice",
+   "name": "Asistencia para 5 TB de nube",
+   "pts": 2,
+   "question": "¿Incluyes la asistencia técnica para 5 TB de nube compatible con envío y recuperación?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.51 · PCAP p.31"
+  },
+  {
+   "id": "jg_plan",
+   "kind": "judgement",
+   "name": "Planteamiento global de la solución",
+   "pts": 32,
+   "how": "Detalle y concreción de la solución, tecnología y compromisos de calidad",
+   "cite": "PCAP p.45–46",
+   "note": "Sin escala publicada en el pliego"
+  },
+  {
+   "id": "jg_soporte",
+   "kind": "judgement",
+   "name": "Soporte del servicio y del equipamiento",
+   "pts": 5,
+   "how": "Fiabilidad del soporte y agilidad del protocolo de incidencias",
+   "cite": "PCAP p.46",
+   "note": "Sin escala publicada"
+  },
+  {
+   "id": "jg_seg",
+   "kind": "judgement",
+   "name": "Propuesta de consultoría de seguridad",
+   "pts": 3,
+   "how": "Grado de análisis y alcance de los informes",
+   "cite": "PCAP p.46",
+   "note": "Sin escala publicada"
+  },
+  {
+   "id": "jg_cat",
+   "kind": "judgement",
+   "name": "Catálogo de terminales",
+   "pts": 2,
+   "how": "Mejora de los requisitos mínimos de terminales",
+   "cite": "PCAP p.46",
+   "note": "Sin escala publicada"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 17,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.53–54",
+  "note": "Con dos licitadores, baja anormal si una oferta es más de 14 puntos inferior a la otra. Con un solo licitador, más de 17 puntos por debajo del presupuesto."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de dedicación. Preparar la oferta exige completar las tablas A, B, C y D y la propuesta técnica (PCAP p.27–43)."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.8 · PCAP p.58",
+  "note": "5 % del presupuesto sin IVA, es decir 56.077,20 €. El pliego no prevé garantía complementaria por baja anormal."
+ },
+ "risk_flags": [
+  {
+   "id": "volume",
+   "label": "Importes orientativos: el Consorcio paga lo realmente consumido",
+   "cite": "PCAP p.4 · PCAP p.37",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades del 1 % y el 3 % del precio anual, y 0,60 € por cada 1.000 € de demora diaria",
+   "cite": "PCAP p.70–71",
+   "weight": 3
+  },
+  {
+   "id": "ens",
+   "label": "Incidentes de seguridad en 24 horas y cumplimiento del ENS como condición especial",
+   "cite": "PCAP p.62–63",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso firmado por ambas empresas (art. 75 LCSP)",
+  "ute": true,
+  "subcontracting": null,
+  "subcontracting_note": "Permitida según la Ley 9/2017; el pliego no fija límite",
+  "cite": "PCAP p.23 · PCAP p.26–27 · PCAP p.67"
+ },
+ "specific_checks": [
+  {
+   "text": "Estar inscrito en el Registro de Operadores de la CNMC antes de presentar la oferta",
+   "cite": "PCAP p.8 · PCAP p.22"
+  },
+  {
+   "text": "Declarar dónde están los servidores antes de formalizar; deben estar en el Espacio Económico Europeo",
+   "cite": "PCAP p.61"
+  },
+  {
+   "text": "Cumplir el convenio sectorial y tener al menos el 50 % de personal fijo",
+   "cite": "PCAP p.68"
+  },
+  {
+   "text": "La oferta no puede superar el presupuesto; si hay errores o tachaduras en las tablas económicas se excluye",
+   "cite": "PCAP p.16 · PCAP p.43"
+  },
+  {
+   "text": "Mantener la numeración pública y gestionar la portabilidad sin interrupción",
+   "cite": "PCAP p.13 · PCAP p.18"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -4,
+   "task": "Revisa el DEUC, la declaración de empresas vinculadas y el compromiso de UTE si la hay (sobre 1)",
+   "cite": "PCAP p.26–27 · PCAP p.74–77",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Prepara la propuesta técnica con planteamiento, soporte, consultoría de seguridad y catálogo de terminales (sobre 2)",
+   "cite": "PCAP p.27–29",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -2,
+   "task": "Completa las tablas económicas A, B, C y D y las mejoras de caudal, backup y nube (sobre 3)",
+   "cite": "PCAP p.30–43",
+   "help": "Calculadora de la oferta (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Edificio IRO: Algeciras en el PCAP, Chiclana en las tablas y en la mejora de caudales",
+   "cite": "PCAP p.2 · PCAP p.30"
+  },
+  {
+   "text": "Edificio El Trocadero: Puerto Real en el PCAP, Cádiz en el detalle de telefonía",
+   "cite": "PCAP p.2–3 · PCAP p.41"
+  },
+  {
+   "text": "Zona Base: Recinto Fiscal Bahía de Algeciras en el PCAP, Cádiz en el detalle de telefonía",
+   "cite": "PCAP p.2 · PCAP p.41"
+  },
+  {
+   "text": "127 extensiones IP en la Sede Social frente a 125 terminales listados (108 + 9 + 4 + 4)",
+   "cite": "PCAP p.38 · PPT p.14"
+  },
+  {
+   "text": "Anualidades de 2027 a 2031 frente a 4 años de contrato con una prórroga",
+   "cite": "PCAP p.5 · PCAP p.9"
+  },
+  {
+   "text": "La fórmula del precio aparece como imagen en el PCAP p.53 y no es legible; confirmar la puntuación",
+   "cite": "PCAP p.52–53"
+  },
+  {
+   "text": "Gran parte del PPT está en imágenes o tablas no legibles en el texto extraído; revisar las especificaciones técnicas antes de ofertar",
+   "cite": "PPT p.8–83"
+  },
+  {
+   "text": "El pliego no fija fecha de preguntas ni fecha de apertura del sobre 3 en el texto del anuncio",
+   "cite": "PCAP p.44–45"
+  }
+ ]
+}

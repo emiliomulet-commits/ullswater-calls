@@ -1,0 +1,185 @@
+{
+ "schema": 1,
+ "id": "21008221",
+ "reviewed": "2026-11-29",
+ "title": "Licencias VMware para los servidores municipales de El Campello (3 años)",
+ "buyer": "Ayuntamiento de El Campello",
+ "buyer_key": "Alcaldía del Ayuntamiento de El Campello",
+ "province": "Alicante",
+ "cpv": "48781000",
+ "ref": "10030/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=LuCIFo5VnRlVYjgxA4nMUw%3D%3D",
+ "deadline": "2026-12-03",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "PCAP p.3",
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suministro completo: 48 núcleos de VVF y 1 instancia de vCenter, 36 meses",
+   "budget": 33120.0,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.24",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: el pliego no divide por lotes.",
+ "lots_rule_cite": "PCAP p.24",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica (según el cuadro)",
+   "rule": "Volumen anual de negocios del mejor de los 3 últimos ejercicios de al menos 33.120 €. Aviso: el procedimiento abreviado la exime.",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.26",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica (según el cuadro)",
+   "rule": "Suministros de igual naturaleza (CPV 487) en los 3 últimos años por al menos el 70 % del valor estimado: 23.184 €. Aviso: el procedimiento abreviado la exime.",
+   "question": "¿Cuánto has suministrado en licencias de software similares en los últimos tres años?",
+   "unit": "€",
+   "cite": "PCAP p.26",
+   "proof": "Certificados del cliente o declaración con los documentos que lo acrediten"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "Puntos = (oferta más baja ÷ tu oferta) × 100. La más baja obtiene 100 puntos.",
+   "cite": "PCAP p.27"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.27",
+  "note": "El pliego remite a parámetros objetivos del artículo 85 del Reglamento sin cifra. Sin umbral numérico, el diagnóstico no puede calcular si una oferta es anormal. Preguntar al órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 6,
+  "note": "Estimación: rellenar la declaración responsable, la oferta y las pruebas. No hay visitas ni presencia en obra."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.28"
+ },
+ "risk_flags": [
+  {
+   "id": "activation",
+   "label": "Activar o renovar en 10 días hábiles; sin cortes de cobertura imputables",
+   "cite": "PPT p.3 · PCAP p.32",
+   "weight": 2
+  },
+  {
+   "id": "licence_origin",
+   "label": "Solo licencias oficiales de canal autorizado; si no, incumplimiento grave o muy grave",
+   "cite": "PPT p.3 · PCAP p.32–33",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora (0,60 € por cada 1.000 € y día) y baremo de hasta el 10 %",
+   "cite": "PCAP p.19 · PCAP p.32",
+   "weight": 2
+  },
+  {
+   "id": "annual_payment",
+   "label": "Pago anual tras comprobar la activación de 48 núcleos y la conformidad",
+   "cite": "PPT p.4 · PCAP p.31",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con declaración de la empresa a la que recurres y responsabilidad solidaria. El procedimiento abreviado exime de solvencia; confirmar.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.7 · PCAP p.26–27 · PCAP p.30"
+ },
+ "specific_checks": [
+  {
+   "text": "Las licencias deben ser oficiales y de canal autorizado, aptas para la Administración española. No valen usadas, de mercado gris, educativas, de prueba ni NFR",
+   "cite": "PPT p.3"
+  },
+  {
+   "text": "Debes poder activar o renovar los 48 núcleos y el vCenter en 10 días hábiles desde el pedido, sin interrupción de cobertura",
+   "cite": "PPT p.3"
+  },
+  {
+   "text": "Las ofertas que superen los 33.120 € sin IVA se rechazan. Las variantes no se admiten",
+   "cite": "PCAP p.8 · PCAP p.25"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -4,
+   "task": "Reúne la declaración responsable del modelo de oferta y las pruebas de solvencia si las pide el órgano (archivo único)",
+   "cite": "PCAP p.25–26",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -3,
+   "task": "Confirma con tu canal VMware la disponibilidad de 48 núcleos de VVF y 1 vCenter, y la fecha de activación",
+   "cite": "PPT p.3–4",
+   "help": "Checklist de activación (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Calcula la oferta económica con la fórmula de precio más bajo. Pide el modelo del anexo del CCP al órgano si no lo tienes",
+   "cite": "PCAP p.8 · PCAP p.27",
+   "help": "Simulador de puntos por precio"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El cuadro lista umbrales de solvencia (23.184 € y 33.120 €), pero el procedimiento abreviado exime de solvencia (art. 159.6.a LCSP)",
+   "cite": "PCAP p.26 · PCAP p.7 · PCAP p.11"
+  },
+  {
+   "text": "Plazo de presentación: el cuadro fija 5 días hábiles por compra corriente; la regla general del abreviado es de 10 días hábiles",
+   "cite": "PCAP p.3 · PCAP p.25"
+  },
+  {
+   "text": "Baja anormal: el pliego remite a parámetros objetivos sin cifra concreta",
+   "cite": "PCAP p.27"
+  },
+  {
+   "text": "El cuadro deja sin completar el acuerdo de delegación del órgano de contratación",
+   "cite": "PCAP p.23"
+  },
+  {
+   "text": "El modelo de oferta económica está en un anexo del CCP que no está entre los documentos recibidos",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "La fecha límite para preguntas con respuesta garantizada (12 días antes del cierre, unos 21 de noviembre) ya ha pasado",
+   "cite": "PCAP p.3"
+  }
+ ]
+}

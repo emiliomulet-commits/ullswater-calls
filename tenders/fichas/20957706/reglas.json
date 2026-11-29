@@ -1,0 +1,284 @@
+{
+ "schema": 1,
+ "id": "20957706",
+ "reviewed": "2026-11-29",
+ "title": "Equipos informáticos y servidores para el CEIS del Levante Almeriense",
+ "buyer": "Diputación de Almería",
+ "buyer_key": "Junta de Gobierno de la Diputación Provincial de Almería",
+ "province": "Almería",
+ "cpv": "30200000",
+ "ref": "2026/D22240/006-202/00003",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=FxHk0SJoyi8%2Bk2oCbDosIw%3D%3D",
+ "deadline": "2026-12-03",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-03",
+ "questions_cite": "PCAP p.50",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.13",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Microinformática y periféricos",
+   "budget": 34360.6,
+   "works": null,
+   "months": null
+  },
+  {
+   "n": 3,
+   "label": "Servidores y nube privada",
+   "budget": 133813.57,
+   "works": null,
+   "months": null
+  }
+ ],
+ "lots_cite": "PCAP p.38–41",
+ "max_lots_award": 2,
+ "max_lots_per_team": null,
+ "lots_rule": "Cada lote se adjudica por separado. No hay límite de lotes por licitador: puede ganar uno o los dos.",
+ "lots_rule_cite": "PCAP p.38",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.5,
+   "label": "Solvencia económica",
+   "rule": "Facturación del año de mayor ejecución de los 3 últimos años de al menos el 50 % del valor del lote. Exento si el lote no supera 35.000 €",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos?",
+   "unit": "€",
+   "cite": "PCAP p.62–63",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil (o modelo 100 si eres autónomo)"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.5,
+   "label": "Solvencia técnica",
+   "rule": "Suministros de igual o similar naturaleza en los 3 últimos años por al menos el 50 % del valor del lote. Exento si el lote no supera 35.000 €",
+   "question": "¿Cuánto has suministrado en equipos informáticos o servidores en los 3 últimos años?",
+   "unit": "€",
+   "cite": "PCAP p.63–64",
+   "proof": "Relación firmada de suministros y certificados de buena ejecución"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificación ENS",
+   "rule": "Certificado de conformidad con el Esquema Nacional de Seguridad, nivel Medio o superior, vigente durante todo el contrato (obligatorio para el adjudicatario)",
+   "question": "¿Tienes certificado ENS de nivel Medio o superior vigente?",
+   "cite": "PCAP p.64 · PCAP p.73–74",
+   "proof": "Certificado ENS"
+  },
+  {
+   "id": "iso27001",
+   "kind": "yesno",
+   "label": "ISO/IEC 27001",
+   "rule": "Certificado vigente del sistema de gestión de seguridad de la información, con alcance relacionado con los servicios",
+   "question": "¿Tienes certificado ISO 27001 vigente con alcance de servicios TI?",
+   "cite": "PPT p.33",
+   "proof": "Certificado de entidad acreditada"
+  },
+  {
+   "id": "partner",
+   "kind": "yesno",
+   "label": "Socio autorizado de fabricantes",
+   "rule": "Ser socio, distribuidor o integrador autorizado (o con relación contractual vigente) de los fabricantes de servidores, cabina, switches y software que ofertes (exigido al adjudicatario)",
+   "question": "¿Tienes la condición de socio o distribuidor autorizado con los fabricantes que ofertas?",
+   "cite": "PPT p.32–33",
+   "proof": "Acreditación de partner de cada fabricante"
+  },
+  {
+   "id": "iso9001",
+   "kind": "yesno",
+   "label": "ISO 9001 (solo empresas de menos de 5 años)",
+   "rule": "Si tienes menos de 5 años de antigüedad, ISO 9001 o equivalente vigente, emitida por entidad acreditada por ENAC",
+   "question": "Si tienes menos de 5 años de antigüedad, ¿tienes ISO 9001 vigente?",
+   "cite": "PCAP p.64",
+   "proof": "Certificado ISO 9001"
+  },
+  {
+   "id": "equality",
+   "kind": "yesno",
+   "label": "Igualdad y discapacidad (50 o más trabajadores)",
+   "rule": "Si tienes 50 o más trabajadores: Plan de Igualdad inscrito (o solicitada su inscripción) y al menos un 2 % de empleados con discapacidad",
+   "question": "Si tienes 50 o más empleados, ¿tienes el Plan de Igualdad inscrito y el 2 % de plantilla con discapacidad?",
+   "cite": "PCAP p.65–66",
+   "proof": "Certificado REGCON y declaración responsable"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 90,
+   "formula": "linear_min",
+   "how": "Puntuación = 90 × (A − B) / (A − C). A = presupuesto del lote; B = tu oferta; C = el menor entre la oferta más baja válida y el precio límite (PL). Máximo al llegar al PL; cero con el presupuesto.",
+   "cite": "PCAP p.52–54"
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 10,
+   "question": "¿Cuántos años de garantía adicionales a los 3 exigidos ofreces para servidores y cabina?",
+   "options": [
+    {
+     "label": "Ninguno (3 años)",
+     "pts": 0
+    },
+    {
+     "label": "+1 año (4 años)",
+     "pts": 5
+    },
+    {
+     "label": "+2 años (5 años)",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.54–55"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 30,
+  "single_pct": 35,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.54–55",
+  "note": "Con un solo licitador: 35 % por debajo del presupuesto del lote. Con dos: 30 puntos porcentuales por debajo de la otra oferta. Con tres o más: 30 puntos porcentuales por debajo de la media. También presunción si la puntuación supera el 95 % de los puntos máximos."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de dedicación. El esfuerzo principal es preparar la documentación técnica del sobre B y, en el Lote 3, la instalación."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.16 · PCAP p.45"
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades por retraso (0,60 € por 1.000 € al día), entrega defectuosa (50 € por día) e incumplimientos FEDER (500 €)",
+   "cite": "PCAP p.25 · PCAP p.45–47",
+   "weight": 3
+  },
+  {
+   "id": "ens_condition",
+   "label": "Mantener el ENS nivel Medio durante todo el contrato; su incumplimiento es causa de resolución",
+   "cite": "PCAP p.48 · PCAP p.64",
+   "weight": 3
+  },
+  {
+   "id": "payment",
+   "label": "Plazo de pago de 30 días con dos conformidades internas y plazo de pago con redacción contradictoria",
+   "cite": "PCAP p.42–43 · PCAP p.29",
+   "weight": 2
+  },
+  {
+   "id": "exclusion_docs",
+   "label": "La documentación técnica del sobre B no puntúa, pero si falta la oferta se excluye",
+   "cite": "PCAP p.56 · PCAP p.70–71",
+   "weight": 2
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía de 3 años con reparación sin cargo y soporte con tiempos de respuesta exigentes",
+   "cite": "PPT p.35 · PPT p.26–29",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la integración de solvencia con medios de otras empresas (art. 75 LCSP) con compromiso escrito; no se puede completar la solvencia de dos licitadores a la vez",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.8–9 · PCAP p.16 · PCAP p.38"
+ },
+ "specific_checks": [
+  {
+   "text": "Debes estar dado de alta en el Registro de Terceros de la Diputación; sin ese justificante no hay admisión",
+   "cite": "PCAP p.11–12"
+  },
+  {
+   "text": "Las marcas se aceptan «o equivalente», pero el equipo de desarrollo de macOS y Xcode exige fabricante Apple, justificado por compatibilidad",
+   "cite": "PCAP p.37 · PPT p.20–22"
+  },
+  {
+   "text": "El adjudicatario debe ser socio o distribuidor autorizado de los fabricantes que ofrece, y tener ENS nivel Medio e ISO 27001",
+   "cite": "PPT p.32–33 · PCAP p.64"
+  },
+  {
+   "text": "No pueden presentarse empresas que hayan participado en la elaboración de las especificaciones técnicas",
+   "cite": "PCAP p.8–9"
+  },
+  {
+   "text": "Cada oferta debe incluir todos los productos del lote; no se admiten variantes",
+   "cite": "PCAP p.38 · PPT p.4"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -4,
+   "task": "Regístrate en la Plataforma y en el Registro de Terceros de la Diputación (justificante en el sobre A)",
+   "cite": "PCAP p.11–12",
+   "help": "Guía del operador económico (enlace en PCAP p.10)"
+  },
+  {
+   "when": -3,
+   "task": "Prepara el sobre A: DEUC en xml, declaración del Anexo V y compromiso de UTE si la hay",
+   "cite": "PCAP p.12 · PCAP p.58–60 · PCAP p.72–74",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Prepara el sobre B: Anexo IV con precio por lote y por artículo, años de garantía, fichas técnicas, fabricante, marca y modelo, servicio técnico y resumen de garantía (en el Lote 3, memoria técnica)",
+   "cite": "PCAP p.51 · PCAP p.56 · PCAP p.67–71",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -1,
+   "task": "Comprueba que ningún precio supera el presupuesto del lote ni el precio máximo de cada artículo",
+   "cite": "PCAP p.39–40 · PCAP p.53",
+   "help": "Calculadora de precio límite (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El CPV del anuncio (30237200) no coincide con el del PCAP (30200000-1 principal; 48820000-2 y 32420000-3 en el Lote 3)",
+   "cite": "PCAP p.38"
+  },
+  {
+   "text": "La referencia del expediente cambia en la nota de régimen interior (2026/D22200/006-202/00003 frente a 2026/D22240/006-202/00003)",
+   "cite": "PCAP p.1 · ANX2 p.1"
+  },
+  {
+   "text": "El ENS se remite al «Anexo VII», que no existe en el pliego (los anexos llegan al VI)",
+   "cite": "PCAP p.63 · PCAP p.73"
+  },
+  {
+   "text": "El plazo de pago aparece como 30 días naturales desde la aprobación (PCAP 29) y como 30 días desde la recepción de la factura (PCAP 43)",
+   "cite": "PCAP p.29 · PCAP p.43"
+  },
+  {
+   "text": "Se publican umbrales de solvencia para el Lote 1, aunque ese lote queda exento por ser inferior a 35.000 €",
+   "cite": "PCAP p.62–63"
+  },
+  {
+   "text": "La hora de cierre (23:59) no figura en los pliegos; viene de los datos del anuncio en la Plataforma",
+   "cite": "PCAP p.38"
+  },
+  {
+   "text": "Las preguntas deben llegar antes de las 09:00 del último día de presentación",
+   "cite": "PCAP p.50"
+  }
+ ]
+}

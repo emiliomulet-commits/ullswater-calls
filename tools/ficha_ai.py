@@ -27,7 +27,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-import sample_ficha as S  # noqa: E402  (feed reading and document download, already proven against PLACSP's WAF)
+import sample_ficha as S  # noqa: E402
+sys.path.insert(0, str(ROOT / "tenders" / "ti"))
+import ti_rules  # noqa: E402  (the selector's CPV/title rules keep the AI's «interés TI» score honest)  (feed reading and document download, already proven against PLACSP's WAF)
 import ficha_render as R  # noqa: E402
 
 EXAMPLE = ROOT / "tenders" / "fichas" / "20957771"
@@ -39,8 +41,42 @@ MAX_CHARS = int(os.environ.get("FICHA_MAX_CHARS", "2400000"))  # ~700k tokens of
 PRICES = {  # $ per million tokens: input, output, cache read (cache write = 1.25 x input)
     "claude-opus-5-5": (4.0, 20.0, 0.20), "claude-sonnet-5-5": (2.0, 10.0, 0.10), "claude-haiku-5-5": (0.10, 0.50, 0.01),
 }
+LONG = {"claude-haiku-5-5": (100_000, 5.0)}  # Haiku 5.5: prompts over 100k tokens cost 5x ($0.50 / $2.50 per M)
 EUR_PER_USD = float(os.environ.get("EUR_PER_USD", "0.92"))
 CODE = {"Legal": "PCAP", "Technical": "PPT", "General": "ANU"}
+TI = os.environ.get("FICHA_TI", "") in ("1", "true", "yes")  # add the «Servicios TI, IA y digitales» section (V-Valley partners)
+TI_CATS = {"cloud": "Nube, Azure y centro de datos", "hw": "Servidores, almacenamiento y puestos", "net": "Redes, wifi y comunicaciones",
+           "sec": "Ciberseguridad", "data": "Datos, analítica e IA", "sw": "Software y licencias", "dev": "Desarrollo y servicios digitales",
+           "ops": "Soporte, mantenimiento y outsourcing TI", "cctv": "Videovigilancia y seguridad IP"}
+# vendors seen at the V-Valley Tech Summit 2025 (press release), plus xFusion / StorONE from esprinet.com: examples, not an official catalogue
+VV_BRANDS = ("Microsoft, HPE, HPE Aruba, Dell, Lenovo, xFusion, Huawei, Juniper, Alcatel, Allied Telesis, EnGenius, Synology, Hitachi, Quantum, Scality, "
+             "StorONE, Syneto, ExaGrid, Object First, Veeam, Cohesity, Arctera, Acronis, Check Point, WatchGuard, Kaspersky, Trellix, CyberArk, A10, "
+             "Cloudflare, Ivanti, Red Hat, Canonical, Elastic, OpenText, Adobe, Foxit, Zebra, APC, Eaton, Wasabi, Flexxible")
+TI_PROMPT = f"""
+
+SECCIÓN EXTRA «ti» (Servicios TI, IA y digitales), OBLIGATORIA en esta tanda
+Esta ficha la leerán integradores y distribuidores informáticos (partners de un mayorista de tecnología). Añade a la ficha la clave «ti»:
+"ti": {{
+ "score": nota de interés TI de 0 a 100 (100 = todo el contrato es tecnología; 50 = una parte clara del contrato es TI; 10 = TI anecdótica; 0 = nada),
+ "cats": lista de claves de categoría TI presentes, solo de: {json.dumps(TI_CATS, ensure_ascii=False)},
+ "why": una frase que explica la nota,
+ "share": qué parte del contrato es TI, en palabras y con % o importe si se puede (ej. «Todo el contrato», «Lote 3 de 5 (≈18 %)»),
+ "buys": lista de [etiqueta, texto, cita] con la tecnología concreta que se compra o se presta: equipos y cantidades, software y licencias, consumo de nube (Azure, AWS, M365…), máquinas virtuales, redes, wifi, comunicaciones, datos, IA, ciberseguridad, servicios digitales, con requisitos técnicos mínimos (capacidades, prestaciones, niveles de servicio),
+ "amounts": lista de {{"label", "eur" (número sin IVA o null), "estimate" (true si es estimación tuya, false si sale del pliego), "text" (explicación corta, con horquilla si es estimación), "cite" (cita, vacía si es estimación)}}: importe de cada bloque TI. Si el pliego no desglosa, estima un reparto razonable y márcalo estimate=true,
+ "brands_named": marcas, productos o tecnologías que el pliego nombra (literal, con «o equivalente» si lo dice); lista vacía si no nombra ninguna,
+ "brands_fit": fabricantes que podrían cumplir lo pedido, sin recomendar uno en exclusiva. Prioriza, si encajan, los de este ecosistema: {VV_BRANDS}; puedes añadir otros si el pliego lo exige (ej. una tecnología concreta),
+ "reqs": lista de [etiqueta, texto, cita] con lo que filtra a un partner TI: solvencia y experiencia TI, certificaciones (ENS, ISO 27001, ISO 20000, partner de fabricante…), perfiles técnicos exigidos, si se permite subcontratar, UTE, plazos de entrega, garantías y SLA,
+ "win": cómo se gana la parte TI (qué criterios puntúan la tecnología y dónde está la ventaja), 1–3 frases,
+ "partners": oportunidad para el ecosistema de partners y para un mayorista (qué tipo de partner encaja, qué puede aportar el mayorista: precio especial de fabricante, preventa, financiación, socio para UTE), 1–3 frases
+}}
+Si la licitación no tiene contenido TI real, pon score bajo, explica por qué y deja listas cortas; no inventes tecnología que no está en los documentos.
+
+CLAVE EXTRA «faq» en la ficha, OBLIGATORIA: las 8 a 10 preguntas que de verdad haría una empresa o un partner TI antes de presentarse a ESTA licitación
+(qué se compra, importes por lote, solvencia y cómo se acredita, criterios y dónde se ganan los puntos, plazos y garantías, tecnología o marcas exigidas,
+subcontratación o UTE, penalidades, dudas o contradicciones de los pliegos…), contestadas solo con lo que dicen los documentos.
+"faq": lista de {{"q": pregunta corta, "a": respuesta clara de 1 a 4 frases con cifras exactas, "cite": cita en el formato de la ficha (ej. «PCAP 12 · PPT 3»)}}.
+No repitas la misma pregunta con otras palabras. Si el pliego no lo dice, no hagas la pregunta.
+"""
 
 
 # ---------- 1. which tenders ----------
@@ -90,19 +126,95 @@ def candidates(n):
     return picked
 
 
+AGG_FEED = "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores.atom"
+
+
+BUDGET_END = [0.0]  # FICHA_COLLECT_MINUTES: stop looking after this long and go with what was found (the rest waits for the next run)
+
+
+def over_budget():
+    return bool(BUDGET_END[0]) and time.time() > BUDGET_END[0]
+
+
+def by_ids_zips(want, months=int(os.environ.get("FICHA_ZIP_MONTHS") or 3)):
+    """Latest entry of each wanted id from <feed>_YYYYMM.zip, newest month first; stops when all are found
+    (an id found in a month keeps its newest entry of that month: later months were read before)."""
+    import zipfile
+    import urllib.request
+    out, t0 = [], time.time()
+    d = date.today().replace(day=1)
+    yms = []
+    for _ in range(months):
+        yms.append(f"{d.year}{d.month:02d}")
+        d = (d - timedelta(days=1)).replace(day=1)
+    for feed in (S.FEED, AGG_FEED):
+        for ym in yms:
+            if not want or over_budget():
+                break
+            zurl = feed.replace(".atom", f"_{ym}.zip")
+            try:
+                with tempfile.TemporaryFile() as tmp:
+                    with urllib.request.urlopen(urllib.request.Request(zurl, headers={"User-Agent": S.UA}), timeout=900) as r:
+                        while True:
+                            ch = r.read(1 << 20)
+                            if not ch:
+                                break
+                            tmp.write(ch)
+                    tmp.seek(0)
+                    zf = zipfile.ZipFile(tmp)
+                    best = {}
+                    for m in (m for m in zf.namelist() if m.endswith(".atom")):
+                        root = ET.fromstring(zf.read(m))
+                        for entry in (e for e in root if S.local(e.tag) == "entry"):
+                            eid = S.first(entry, "id").rsplit("/", 1)[-1]
+                            if eid in want:
+                                upd = S.first(entry, "updated")
+                                if upd >= best.get(eid, ("",))[0]:
+                                    best[eid] = (upd, entry)
+            except Exception as e:  # noqa: BLE001  (the current month may not be zipped yet)
+                print("zip", zurl.rsplit("/", 1)[-1], type(e).__name__, str(e)[:120], flush=True)
+                continue
+            for eid, (_, entry) in best.items():
+                cfs = next((e for e in entry if S.local(e.tag) == "ContractFolderStatus"), None)
+                if cfs is not None:
+                    out.append((eid, entry, cfs, S.docs_of(cfs))); want.discard(eid)
+            print(f"zip {feed.rsplit('/', 2)[-2]} {ym}: +{len(best)} ({len(want)} left, {time.time() - t0:.0f}s)", flush=True)
+    return out
+
+
 def by_ids(ids):
-    want, found, url, pages = set(ids), [], S.FEED, 0
-    while url and want and pages < 60:
-        raw, _, _ = S.get(url); pages += 1
-        root = ET.fromstring(raw)
-        for entry in (e for e in root if S.local(e.tag) == "entry"):
+    """The feed entries of these ids: PLACSP profiles first, then the regional platforms (feed 1044).
+    FICHA_ENTRIES=<file> reads them from a file written before by FICHA_COLLECT=<file> (one feed walk for many parallel jobs)."""
+    want, found = set(ids), []
+    if os.environ.get("FICHA_ENTRIES"):
+        root = ET.parse(os.environ["FICHA_ENTRIES"]).getroot()
+        for entry in root:
             eid = S.first(entry, "id").rsplit("/", 1)[-1]
             if eid in want:
                 cfs = next(e for e in entry if S.local(e.tag) == "ContractFolderStatus")
                 found.append((eid, entry, cfs, S.docs_of(cfs))); want.discard(eid)
-        url = next((l.get("href") for l in root if S.local(l.tag) == "link" and l.get("rel") == "next"), None)
+    else:
+        maxp = int(os.environ.get("FICHA_MAX_PAGES") or 25)  # recent pages: the latest state of tenders updated lately
+        for feed in (S.FEED, AGG_FEED):
+            url, pages = feed, 0
+            t1 = time.time()
+            while url and want and pages < maxp and not over_budget():
+                raw, _, _ = S.get(url); pages += 1
+                root = ET.fromstring(raw)
+                for entry in (e for e in root if S.local(e.tag) == "entry"):
+                    eid = S.first(entry, "id").rsplit("/", 1)[-1]
+                    if eid in want:
+                        cfs = next((e for e in entry if S.local(e.tag) == "ContractFolderStatus"), None)
+                        if cfs is not None:
+                            found.append((eid, entry, cfs, S.docs_of(cfs))); want.discard(eid)
+                url = next((l.get("href") for l in root if S.local(l.tag) == "link" and l.get("rel") == "next"), None)
+                if pages % 5 == 0:
+                    print(f"  page {pages}: {len(found)} found, {len(want)} left ({time.time() - t1:.0f}s, {len(raw) / 1e6:.1f} MB/page)", flush=True)
+            print(f"feed {feed.rsplit('/', 2)[-2]}: {pages} pages, {len(found)} found ({time.time() - t1:.0f}s)", flush=True)
+        if want:  # older ones: the monthly zips of each feed (every Atom page of the month), much faster than paging back
+            found += by_ids_zips(want)
     if want:
-        print("not found in the feed:", ", ".join(sorted(want)))
+        print(f"not found ({len(want)}):", ", ".join(sorted(want)[:50]))
     return found
 
 
@@ -260,7 +372,7 @@ lots[].budget sin IVA y que cuadre con la ficha, deadline igual que en la ficha.
 
 === EJEMPLO: reglas.json de la licitación 20957771 ===
 {ex_r}
-"""
+""" + (TI_PROMPT if TI else "")
 
 
 def price(usage):
@@ -270,6 +382,8 @@ def price(usage):
         return round(((usage.get("input_tokens", 0) - c) * pin + c * pc + usage.get("output_tokens", 0) * pout) / 1e6, 4)
     if MODEL.startswith("@cf/"):  # Workers AI: free daily allowance, then ~0.27 $/M input and 0.85 $/M output (llama-4-scout)
         return round((usage.get("input_tokens", 0) * 0.27 + usage.get("output_tokens", 0) * 0.85) / 1e6, 4)
+    if "usd_calls" in usage:  # priced call by call (long-context tiers)
+        return round(usage["usd_calls"] / (2 if BATCH else 1), 4)
     pin, pout, pcache = PRICES.get(MODEL, PRICES["claude-opus-5-5"])
     u = usage
     usd = (u["input_tokens"] * pin + u["cache_creation_input_tokens"] * pin * 1.25 + u["cache_read_input_tokens"] * pcache + u["output_tokens"] * pout) / 1e6
@@ -421,6 +535,13 @@ def call(client, system, messages, usage):
     for k in ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"):
         usage[k] = usage.get(k, 0) + (getattr(u, k, 0) or 0)
     usage["calls"] = usage.get("calls", 0) + 1
+    pin, pout, pcache = PRICES.get(MODEL, PRICES["claude-opus-5-5"])
+    g = lambda k: getattr(u, k, 0) or 0  # noqa: E731
+    prompt = g("input_tokens") + g("cache_creation_input_tokens") + g("cache_read_input_tokens")
+    lim, mult = LONG.get(MODEL, (10**12, 1))
+    m = mult if prompt > lim else 1
+    usage["usd_calls"] = usage.get("usd_calls", 0) + m * (g("input_tokens") * pin + g("cache_creation_input_tokens") * pin * 1.25
+                                                          + g("cache_read_input_tokens") * pcache + g("output_tokens") * pout) / 1e6
     if msg.stop_reason == "refusal":
         raise RuntimeError("refusal")
     text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
@@ -441,7 +562,11 @@ def finish_ficha(f, eid, idx, entry, cfs, parts, cut):
     f["reviewed"] = date.today().isoformat()
     f["official_url"] = idx["link"] or f.get("official_url", "")
     f["updated"] = S.first(entry, "updated")[:10]
-    f.setdefault("published", f["updated"])
+    try:  # the model sometimes writes it as dd/mm/yyyy or leaves it empty: the feed has the real date
+        date.fromisoformat(f.get("published") or "")
+    except ValueError:
+        iss = sorted(x.text[:10] for x in cfs.iter() if S.local(x.tag) == "IssueDate" and x.text and re.match(r"\d{4}-\d{2}-\d{2}", x.text))
+        f["published"] = iss[0] if iss else f["updated"]
     file_of = {p["code"]: p for p in parts}
     docs = {}
     for k, v in (f.get("docs") or {}).items():
@@ -457,6 +582,16 @@ def finish_ficha(f, eid, idx, entry, cfs, parts, cut):
                    "pages": x.get("pages"), "bytes": x.get("bytes", 0)} for x in idx["docs"] if x.get("file")]
     if cut:
         f["not_read"] = cut
+    if TI and isinstance(f.get("ti"), dict):
+        pp = next((e for e in cfs if S.local(e.tag) == "ProcurementProject"), cfs)
+        cpvs = list(dict.fromkeys((e.text or "").strip()[:8] for e in S.deep(pp, "ItemClassificationCode") if (e.text or "").strip()))
+        vals = []
+        for n in ("TaxExclusiveAmount", "EstimatedOverallContractAmount"):
+            try:
+                vals.append(float(S.first(pp, n) or 0))
+            except ValueError:
+                pass
+        ti_rules.adjust(f["ti"], S.first(pp, "Name") or f.get("title_official") or f.get("title"), cpvs, max(vals or [0]) or None)
     return f
 
 
@@ -475,6 +610,15 @@ def check_ficha(f, idx):
             date.fromisoformat(f.get(k) or "")
         except ValueError:
             errs.append(f"{k} no es una fecha AAAA-MM-DD")
+    if TI:
+        t = f.get("ti")
+        if not isinstance(t, dict) or not isinstance(t.get("score"), (int, float)) or not isinstance(t.get("buys"), list):
+            errs.append("falta la sección ti (score numérico y buys como lista)")
+        else:
+            t["cats"] = [c for c in (t.get("cats") or []) if c in TI_CATS]
+        fq = f.get("faq")
+        if not isinstance(fq, list) or len(fq) < 4 or not all(isinstance(x, dict) and x.get("q") and x.get("a") for x in fq):
+            errs.append("falta faq: lista de al menos 4 objetos con q, a y cite")
     if not errs:
         try:
             R.body(f, idx)
@@ -570,6 +714,22 @@ def process(client, system, item):
 def main():
     global MAX_CHARS
     client = None
+    ids = [x.strip() for x in os.environ.get("FICHA_IDS", "").split(",") if x.strip()]
+    if os.environ.get("FICHA_IDS_FILE"):  # a JSON list of ids; FICHA_SHARD="i/n" keeps every n-th one from i
+        ids = [str(x) for x in json.loads(Path(os.environ["FICHA_IDS_FILE"]).read_text(encoding="utf-8"))]
+        ids = [x for x in ids if not ((FICHAS / x / "ficha.json").exists() and (FICHAS / x / "ficha.pdf").exists())]
+        if os.environ.get("FICHA_SHARD"):
+            i, n = map(int, os.environ["FICHA_SHARD"].split("/"))
+            ids = ids[i::n]
+        print(len(ids), "ids to do", flush=True)
+    if os.environ.get("FICHA_COLLECT"):  # only walk the feeds once and save the entries for the parallel jobs
+        BUDGET_END[0] = time.time() + 60 * float(os.environ.get("FICHA_COLLECT_MINUTES") or 25)
+        items = by_ids(ids)
+        root = ET.Element("entries")
+        root.extend(e for _, e, _, _ in items)
+        ET.ElementTree(root).write(os.environ["FICHA_COLLECT"], encoding="utf-8")
+        print("saved", len(items), "entries to", os.environ["FICHA_COLLECT"])
+        return
     if MODEL.startswith("@cf/"):  # free comparison: Cloudflare Workers AI reads at most ~131k tokens
         MAX_CHARS = min(MAX_CHARS, int(os.environ.get("FICHA_CF_MAX_CHARS", "280000")))
     elif MODEL.startswith("kimi"):  # 256k-token context
@@ -595,7 +755,6 @@ def main():
             client.messages.create(model=MODEL, max_tokens=16, messages=[{"role": "user", "content": "ok"}])
         except anthropic.AuthenticationError:
             sys.exit("The Claude API rejects ANTHROPIC_API_KEY (401): the key in GitHub secrets is not valid")
-    ids = [x.strip() for x in os.environ.get("FICHA_IDS", "").split(",") if x.strip()]
     items = by_ids(ids) if ids else candidates(int(os.environ.get("FICHA_N", "10")))
     system = system_prompt()
     with ThreadPoolExecutor(int(os.environ.get("FICHA_WORKERS", "3"))) as ex:

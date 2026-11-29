@@ -16,7 +16,7 @@ from html import escape
 from pathlib import Path
 
 FICHAS_DIR = Path(__file__).resolve().parent / "fichas"
-FICHAS = sorted(d.name for d in FICHAS_DIR.glob("*") if (d / "ficha.json").exists()) if FICHAS_DIR.exists() else []
+FICHAS = sorted(d.name for d in FICHAS_DIR.glob("*") if (d / "ficha.json").exists() and (d / "ficha.pdf").exists()) if FICHAS_DIR.exists() else []
 # temporary side-by-side tests asked by Emilio: the same tenders written by another AI model, at /es/espana/licitacion/<id>-<model>/
 COMPARE_ROOT = FICHAS_DIR.parent / "fichas_compare"
 COMPARE_SHOW = {"kimi": "Kimi (Moonshot AI)"}  # only these comparison folders become pages
@@ -76,6 +76,12 @@ def ficha_faq(m):
     """Questions a company asks about a tender, answered with the text shown on the ficha (FAQPage for search engines and AI assistants)."""
     f, secs = m["f"], m["secs"]
     qa = []
+    for x in f.get("faq") or []:  # AI fichas with FICHA_TI: questions written from the pliegos
+        if isinstance(x, dict) and x.get("q") and x.get("a"):
+            qa.append((_plain(x["q"]), _plain(x["a"])))
+    if qa:
+        return {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "es",
+                "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a[:1200]}} for q, a in qa]}
     if f.get("summary"):
         qa.append((f"¿Qué contrata {m['buyer']}?", " ".join(f["summary"][:2])))
     if m["value"]:
@@ -205,6 +211,23 @@ def fichas_llms_full(base, ids=None, full=False):
                 rows += [f"- {_plain(g.get('h'))} · {_plain(it[0])}: {_plain(it[1])}" for it in g.get("items") or []]
             if rows:
                 t.append(f"\n### {sec.get('h')}\n" + "\n".join(rows))
+        ti = f.get("ti") if full else None
+        if isinstance(ti, dict):  # V-Valley: what a technology partner needs to know
+            rows = [f"- Interés TI: {ti.get('score')}/100" + (f" (la IA dio {ti.get('score_ai')}; ajustada: {_plain(ti.get('score_note'))})" if ti.get("score_note") else ""),
+                    f"- Categorías: {', '.join(ti.get('cats') or [])}", f"- Por qué: {_plain(ti.get('why'))}", f"- Parte TI: {_plain(ti.get('share'))}"]
+            rows += [f"- Compra · {_plain(x[0])}: {_plain(x[1])}" + (f" ({_plain(x[2])})" if len(x) > 2 and x[2] else "") for x in ti.get("buys") or [] if isinstance(x, list) and len(x) >= 2]
+            rows += [f"- Importe · {_plain(a.get('label'))}: " + (_eur(a["eur"]) if isinstance(a.get("eur"), (int, float)) else "sin cifra") + (" (estimación)" if a.get("estimate") else "")
+                     + f". {_plain(a.get('text'))}" for a in ti.get("amounts") or [] if isinstance(a, dict)]
+            if ti.get("brands_named"):
+                rows.append("- Marcas que cita el pliego: " + ", ".join(map(_plain, ti["brands_named"])))
+            if ti.get("brands_fit"):
+                rows.append("- Fabricantes que podrían cumplir (orientativo): " + ", ".join(map(_plain, ti["brands_fit"])))
+            rows += [f"- Requisito · {_plain(x[0])}: {_plain(x[1])}" + (f" ({_plain(x[2])})" if len(x) > 2 and x[2] else "") for x in ti.get("reqs") or [] if isinstance(x, list) and len(x) >= 2]
+            rows += [f"- Cómo se gana la parte TI: {_plain(ti.get('win'))}", f"- Oportunidad para partners: {_plain(ti.get('partners'))}"]
+            t.append("\n### Servicios TI, IA y digitales\n" + "\n".join(rows))
+        if full and f.get("faq"):
+            t.append("\n### Preguntas frecuentes\n" + "\n".join(f"\n**{_plain(x.get('q'))}**\n{_plain(x.get('a'))}" + (f" ({_plain(x.get('cite'))})" if x.get("cite") else "")
+                                                         for x in f["faq"] if isinstance(x, dict) and x.get("q")))
         parts.append("\n".join(t) + "\n")
     return "".join(parts)
 
@@ -621,6 +644,19 @@ def build_fichas(write, page, ctx):
         return
     (ctx["site_dir"] / "data" / "es" / "fichas").mkdir(parents=True, exist_ok=True)
     (ctx["site_dir"] / "data" / "es" / "fichas" / "index.json").write_text(json.dumps(FICHAS + [c for c, _ in COMPARE]), encoding="utf-8")
+    drive = []  # V-Valley IT fichas: the Google Drive script (tools/drive_fichas.gs) makes one folder per tender from this list
+    for i in FICHAS:
+        try:
+            f0 = json.loads((FICHAS_DIR / i / "ficha.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        t0 = f0.get("ti")
+        if isinstance(t0, dict):
+            drive.append({"id": i, "ref": f0.get("ref"), "title": f0.get("title"), "buyer": f0.get("buyer"), "place": f0.get("place"), "deadline": f0.get("deadline"),
+                          "reviewed": f0.get("reviewed"), "ti_score": t0.get("score"), "ti_cats": t0.get("cats") or [], "faq": len(f0.get("faq") or []),
+                          "page": ctx["base"] + ficha_path(i), "pdf": ctx["base"] + f"/docs/es/{i}/ficha-ullswater-{i}.pdf",
+                          "md": ctx["base"] + f"/docs/es/{i}/ficha-ullswater-{i}.md", "json": ctx["base"] + f"/data/es/fichas/{i}.json", "official": f0.get("official_url")})
+    (ctx["site_dir"] / "data" / "es" / "fichas" / "ti-drive.json").write_text(json.dumps(drive, ensure_ascii=False), encoding="utf-8")
     sys.path.insert(0, str(FICHAS_DIR.parent.parent / "tools"))
     import ficha_render as R
     sys.path.insert(0, str(FICHAS_DIR.parent / "diagnostico"))

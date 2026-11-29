@@ -1,0 +1,305 @@
+{
+ "schema": 1,
+ "id": "20963311",
+ "reviewed": "2026-11-29",
+ "title": "Sistema de software de teragnosi para Medicina Nuclear del Hospital Vall d'Hebron",
+ "buyer": "ICS - Hospital Universitari Vall Hebron",
+ "buyer_key": "ICS - Hospital Universitari Vall Hebron",
+ "province": "Barcelona",
+ "cpv": "48814000",
+ "ref": "CS/AH01/1101489149/26/PO",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/2799fc6a-3529-468a-9acd-8a8d148f85e4/300943269",
+ "deadline": "2026-12-03",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "Pliego no lo indica",
+ "opening_days": null,
+ "opening_cite": "Pliego no lo indica",
+ "platform": "Plataforma de Serveis de Contractació Pública de Catalunya (contractaciopublica.cat)",
+ "envelopes": 4,
+ "judgement_pts": 15,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Sistema completo: software, licencias, implantación, integración y formación",
+   "budget": 170000
+  }
+ ],
+ "lots_cite": "PCAP2 1 · Anuncio PLACSP",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: se adjudica todo junto (no se puede ganar por partes).",
+ "lots_rule_cite": "PCAP2 1",
+ "requirements": [
+  {
+   "id": "visit",
+   "kind": "yesno",
+   "label": "Asistencia a la sesión informativa",
+   "rule": "Asistir a la sesión informativa obligatoria y presentar el certificado en el sobre 1. Sin él, la oferta queda excluida",
+   "question": "¿Tu empresa ha asistido o asistirá a la sesión informativa obligatoria y tiene el certificado de asistencia?",
+   "cite": "PCAP5 1 · PPT 4",
+   "proof": "Certificado de asistencia a la visita"
+  },
+  {
+   "id": "iso",
+   "kind": "yesno",
+   "label": "Certificado ISO 13485:2016",
+   "rule": "Tener un sistema de gestión de calidad certificado según la norma ISO 13485:2016",
+   "question": "¿Tu empresa tiene la certificación ISO 13485:2016 vigente?",
+   "cite": "PPT 11",
+   "proof": "Certificado de la norma"
+  },
+  {
+   "id": "maintenance",
+   "kind": "yesno",
+   "label": "Oferta de mantenimiento posterior",
+   "rule": "Presentar obligatoriamente la oferta de mantenimiento posterior a la garantía, sin superar el 10 % del presupuesto sin IVA (17.000 € si el presupuesto es 170.000 €)",
+   "question": "¿Puedes presentar una oferta de mantenimiento posterior a la garantía que no supere 17.000 € sin IVA?",
+   "cite": "PCAP4 4 · PPT 12",
+   "proof": "Oferta económica de mantenimiento en el sobre 3"
+  },
+  {
+   "id": "warranty",
+   "kind": "yesno",
+   "label": "Garantía mínima de 1 año",
+   "rule": "Ofrecer una garantía de al menos 1 año; con menos, la oferta queda excluida",
+   "question": "¿Puedes ofrecer al menos 1 año de garantía del sistema?",
+   "cite": "PCAP4 4",
+   "proof": "Oferta técnica (sobre 2)"
+  },
+  {
+   "id": "demo",
+   "kind": "yesno",
+   "label": "Demostración (DEMO) de 10 días hábiles",
+   "rule": "Poner el sistema a disposición del servicio durante 10 días hábiles, operativo y sin funciones nuevas",
+   "question": "¿Puedes tener el sistema ofertado listo para una prueba de 10 días hábiles?",
+   "cite": "PCAP5 3.1",
+   "proof": "Entorno de demostración y soporte técnico"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 35,
+   "formula": "linear_min",
+   "how": "La oferta más barata recibe el máximo. Las demás pierden puntos según la diferencia con la más barata, dividida entre el presupuesto y multiplicada por 1,35",
+   "cite": "PCAP4 2",
+   "note": "El anexo pone P = 30 en la fórmula pero el criterio vale 35 puntos. Confirmar con el órgano"
+  },
+  {
+   "id": "functions",
+   "kind": "choice",
+   "name": "Funciones técnicas ampliadas",
+   "pts": 35,
+   "question": "¿Cuántas de las 12 funciones opcionales de la lista cumple tu sistema?",
+   "options": [
+    {
+     "label": "Ninguna de las funciones opcionales",
+     "pts": 0
+    },
+    {
+     "label": "Funciones de peso bajo (1 a 2,5 puntos cada una)",
+     "pts": 10
+    },
+    {
+     "label": "Funciones de peso alto (8,5 puntos: SPECT y neurología)",
+     "pts": 20
+    },
+    {
+     "label": "Todas las funciones de la lista",
+     "pts": 35
+    }
+   ],
+   "cite": "PCAP4 2–4",
+   "note": "Simplificación: el anexo puntúa cada función por separado (1 a 8,5 puntos). Ajustar en la hoja con la lista exacta"
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Ampliación de la garantía",
+   "pts": 15,
+   "question": "¿Cuánta garantía ofreces en total?",
+   "options": [
+    {
+     "label": "1 año (el mínimo, 0 puntos)",
+     "pts": 0
+    },
+    {
+     "label": "1,5 años",
+     "pts": 3
+    },
+    {
+     "label": "2 años",
+     "pts": 6
+    },
+    {
+     "label": "2,5 años",
+     "pts": 9
+    },
+    {
+     "label": "3 años",
+     "pts": 12
+    },
+    {
+     "label": "3,5 años",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP4 4"
+  },
+  {
+   "id": "judgement",
+   "kind": "judgement",
+   "name": "Valoración de la muestra (DEMO y memoria)",
+   "pts": 15,
+   "how": "Usabilidad clínica 2; integración 2; automatización y estandarización 9; escalabilidad 1; plan de formación 1. Lo decide un informe técnico tras la DEMO",
+   "cite": "PCAP4 5 · PCAP5 3.3",
+   "note": "Juicio de valor: no lo puede calcular la calculadora"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP6 1",
+  "note": "Umbrales según el número de ofertas: 1 oferta, 25 % bajo presupuesto; 2 ofertas, 20 puntos bajo la otra; 3 o más, 10 puntos bajo la media (máx. 25 %). Además se combina con la nota de funciones y juicio"
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas ni dedicación. Pendiente de estimar"
+ },
+ "guarantee": {
+  "definitive_pct": null,
+  "abnormal_extra_pct": null,
+  "cite": "",
+  "note": "El pliego no indica garantía provisional ni definitiva"
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades de suministro (pedidos, stock, productos sanitarios) que pueden no encajar con software",
+   "cite": "PCAP8 1–2",
+   "weight": 2
+  },
+  {
+   "id": "demo",
+   "label": "DEMO de 10 días hábiles con el sistema operativo y sin cambios",
+   "cite": "PCAP5 3.1",
+   "weight": 2
+  },
+  {
+   "id": "integration_costs",
+   "label": "Costes de integración y actualización de los sistemas del hospital a cargo del adjudicatario",
+   "cite": "PPT 9",
+   "weight": 2
+  },
+  {
+   "id": "hardware",
+   "label": "Servidor físico y licencias Veeam si el hospital no pone las máquinas virtuales",
+   "cite": "PPT 7 · PPT 13",
+   "weight": 1
+  },
+  {
+   "id": "data",
+   "label": "Encargado del tratamiento de datos y cumplimiento del ENS",
+   "cite": "PPT 6 · PCAP11 1",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "Los documentos recibidos no dicen si se admite la integración de solvencia",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP13 1 · PCAP15 1"
+ },
+ "specific_checks": [
+  {
+   "text": "Certificado de asistencia a la visita en el sobre 1; sin él, la oferta queda excluida",
+   "cite": "PCAP5 1"
+  },
+  {
+   "text": "El mantenimiento posterior no puede superar el 10 % del presupuesto sin IVA; si falta, excluida",
+   "cite": "PCAP4 4"
+  },
+  {
+   "text": "El sistema debe funcionar sin cloud, en una máquina virtual con Windows Server 2025 sobre VMware sin GPU",
+   "cite": "PPT 7"
+  },
+  {
+   "text": "Nombrar a los subcontratistas de servidores y servicios asociados en la oferta",
+   "cite": "PCAP7 2"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -3,
+   "task": "Asistir a la sesión informativa obligatoria y guardar el certificado (sobre 1)",
+   "cite": "PCAP5 1",
+   "help": "Fecha no publicada: consultar el perfil del contratante"
+  },
+  {
+   "when": -2,
+   "task": "Preparar el DEUC, la declaración responsable y el compromiso de UTE o de medios (sobre 1)",
+   "cite": "PCAP9 1 · PCAP11 1 · PCAP13 1",
+   "help": "Plantilla del DEUC en la plataforma"
+  },
+  {
+   "when": -2,
+   "task": "Preparar la memoria técnica y el montaje de la DEMO (sobre 2 bis)",
+   "cite": "PPT 4 · PCAP5 3",
+   "help": "Lista de 12 funciones y tiempo de respuesta"
+  },
+  {
+   "when": -1,
+   "task": "Rellenar la oferta económica y la oferta de mantenimiento (sobre 3)",
+   "cite": "PCAP16 1 · PCAP4 4",
+   "help": "Límite de mantenimiento: 10 % del presupuesto sin IVA"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La fórmula del precio usa P = 30 y el criterio vale 35 puntos",
+   "cite": "PCAP4 2"
+  },
+  {
+   "text": "Las penalidades de suministro (pedidos, stock, productos sanitarios) no parecen encajar con un contrato de software",
+   "cite": "PCAP8 1–2 · PCAP7 1"
+  },
+  {
+   "text": "El anexo de incumplimientos remite al anexo 16, que es el modelo de oferta económica",
+   "cite": "PCAP8 1 · PCAP16 1"
+  },
+  {
+   "text": "El anexo de condiciones especiales remite a un anexo 12 que es el compromiso de UTE",
+   "cite": "PCAP7 2 · PCAP13 1"
+  },
+  {
+   "text": "No está claro hasta qué fecha debe durar la garantía: 1 año desde la aceptación o hasta el 31 de diciembre con al menos 1 año desde la implantación",
+   "cite": "PCAP4 4 · PPT 7 · PPT 12"
+  },
+  {
+   "text": "La DEMO se pide con el sobre 2 bis (PPT) o después de abrir la documentación técnica (anexo 5)",
+   "cite": "PPT 4 · PCAP5 3"
+  },
+  {
+   "text": "No se sabe quién paga el servidor físico si el hospital no pone las máquinas virtuales",
+   "cite": "PPT 7 · PPT 13"
+  },
+  {
+   "text": "El pliego principal (cláusulas 12.5 y 30 del PCAP, anexo de condiciones específicas) no está en los documentos recibidos",
+   "cite": "PCAP6 1 · PCAP8 1"
+  },
+  {
+   "text": "El presupuesto de 170.000 € sin IVA viene del anuncio; los documentos no lo indican",
+   "cite": "Anuncio PLACSP"
+  }
+ ]
+}

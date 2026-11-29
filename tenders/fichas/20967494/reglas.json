@@ -1,0 +1,176 @@
+{
+ "schema": 1,
+ "id": "20967494",
+ "reviewed": "2026-11-29",
+ "title": "Renovación del hardware del CPD de Daganzo de Arriba",
+ "buyer": "Ayuntamiento de Daganzo de Arriba",
+ "buyer_key": "Junta de Gobierno del Ayuntamiento de Daganzo de Arriba",
+ "province": "Madrid",
+ "cpv": "30210000",
+ "ref": "CONC-338 (4101/2026)",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=RCF32El%2BByEadbH3CysQuQ%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "El pliego no lo indica",
+ "opening_days": null,
+ "opening_cite": "El pliego no lo indica",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": null,
+ "judgement_pts": 50,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suministro, instalación, migración y puesta en producción del equipamiento del CPD",
+   "budget": 66049.66,
+   "months": null
+  }
+ ],
+ "lots_cite": "PPT p.11",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Contrato de un solo lote. No procede límite de lotes.",
+ "lots_rule_cite": "PPT p.11",
+ "requirements": [
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificación ENS de categoría ALTA",
+   "rule": "Certificación ENS de categoría ALTA en vigor al presentar la oferta",
+   "question": "¿Tienes la certificación ENS de categoría ALTA y está en vigor?",
+   "cite": "PPT p.9",
+   "proof": "Certificado ENS en vigor"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 50,
+   "formula": "proportional",
+   "how": "Puntos = 50 × oferta más baja / tu oferta",
+   "cite": "PCAP p.44"
+  },
+  {
+   "id": "judgement",
+   "kind": "judgement",
+   "name": "Propuesta técnica (12 subcriterios)",
+   "pts": 25,
+   "how": "Se reparten de 1 a 3 puntos por subcriterio: adecuación (3), coherencia del diseño (3), fiabilidad y escalabilidad (3), detalle del plan (2), minimizar impacto (2), contingencia (2), medidas adicionales (1), refuerzo ENS (2), buenas prácticas (2), calidad del soporte (1), SLA adicionales (2), soporte post-implantación (2)",
+   "cite": "PCAP p.45–46"
+  },
+  {
+   "id": "unassigned",
+   "kind": "judgement",
+   "name": "Puntos sin desglosar en los pliegos",
+   "pts": 25,
+   "how": "El pliego no indica cómo se reparten estos 25 puntos. No se puede calcular la puntuación de este bloque hasta confirmarlo con el órgano.",
+   "cite": "PCAP p.44–46",
+   "note": "Los criterios visibles suman 75 puntos. Este bloque de 25 puntos se incluye para cuadrar los 100 puntos, pero no tiene reparto publicado. Confirmar con el órgano."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "El pliego no lo indica",
+  "note": "El pliego no indica el umbral de baja anormal. No se aplica ninguna regla hasta confirmarlo."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica plazo de ejecución ni horas de dedicación. No se estima esfuerzo de presencia."
+ },
+ "guarantee": {
+  "definitive_pct": null,
+  "abnormal_extra_pct": null,
+  "cite": "El pliego no lo indica",
+  "note": "El pliego no indica garantía provisional ni definitiva."
+ },
+ "risk_flags": [
+  {
+   "id": "ens",
+   "label": "Certificación ENS de categoría ALTA necesaria para presentarse",
+   "cite": "PPT p.9",
+   "weight": 3
+  },
+  {
+   "id": "firewall_brand",
+   "label": "Firewall de la misma gama y familia que el actual, o equivalente con total compatibilidad",
+   "cite": "PPT p.8",
+   "weight": 3
+  },
+  {
+   "id": "sla",
+   "label": "Respuesta a incidencias críticas en 4 horas y reemplazo de piezas en 4 horas",
+   "cite": "PPT p.10 · PPT p.5",
+   "weight": 2
+  },
+  {
+   "id": "migration",
+   "label": "Migración completa sin pérdida de datos y sin entrega parcial",
+   "cite": "PPT p.7–8",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no lo indica",
+  "ute": null,
+  "subcontracting": null,
+  "cite": "PCAP p.58–59"
+ },
+ "specific_checks": [
+  {
+   "text": "Certificación ENS de categoría ALTA en vigor al presentar la oferta",
+   "cite": "PPT p.9"
+  },
+  {
+   "text": "Firewall de la misma gama y familia que el actual (SonicWall NSA 2800) o equivalente con total compatibilidad; confirmar qué se acepta",
+   "cite": "PPT p.8 · PPT p.4"
+  },
+  {
+   "text": "Declarar si se subcontratan servidores o servicios asociados y dónde están ubicados (EEE o países con decisión de adecuación)",
+   "cite": "PCAP p.59"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -8,
+   "task": "Confirma que tu certificado ENS de categoría ALTA está en vigor",
+   "cite": "PPT p.9",
+   "help": "Revisa la fecha de vencimiento del certificado"
+  },
+  {
+   "when": -6,
+   "task": "Firma la declaración de protección de datos (Anexo VI), incluida la subcontratación de servidores",
+   "cite": "PCAP p.58–59",
+   "help": "Borrador de declaración (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Prepara la propuesta técnica frente a los 12 subcriterios de juicio de valor",
+   "cite": "PCAP p.45–46",
+   "help": "Lista de subcriterios con puntos"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Los criterios visibles suman 75 puntos (50 precio y 25 juicio de valor), no 100. El pliego no explica el reparto de los 25 puntos restantes ni qué significan las columnas CC y CI.",
+   "cite": "PCAP p.44–46"
+  },
+  {
+   "text": "El ENS aparece como «categoría ALTA» para presentarse (PPT p.9) y como «nivel ALTO» para la ejecución (PPT p.11). Son formulaciones distintas.",
+   "cite": "PPT p.9 · PPT p.11"
+  },
+  {
+   "text": "El firewall debe ser de la misma gama y familia que el actual (SonicWall NSA 2800, PPT p.4) o «equivalente que garantice la TOTAL compatibilidad» (PPT p.8): es ambiguo y puede excluir o admitir otras marcas.",
+   "cite": "PPT p.8 · PPT p.4"
+  }
+ ]
+}

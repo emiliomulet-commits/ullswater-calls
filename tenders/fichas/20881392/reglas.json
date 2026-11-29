@@ -1,0 +1,388 @@
+{
+ "schema": 1,
+ "id": "20881392",
+ "reviewed": "2026-11-29",
+ "title": "Software en la nube para el archivo digital de 35 municipios de Barcelona",
+ "buyer": "Diputació de Barcelona",
+ "buyer_key": "Diputació de Barcelona",
+ "province": "Barcelona",
+ "cpv": "48311100",
+ "ref": "2026/0028490",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/39313466-d436-441c-94d8-13b25b74fbba/300933067",
+ "deadline": "2026-12-10",
+ "deadline_time": "14:00",
+ "questions_until": "2026-12-02",
+ "questions_cite": "PCAP p.9",
+ "opening_days": null,
+ "opening_cite": "",
+ "platform": "Plataforma de Serveis de Contractació Pública de Catalunya (Sobre Digital)",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Solución integral del dipósito digital: software en la nube, alojamiento, mantenimiento, soporte y puesta en marcha",
+   "budget": 87819.94,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.4 · PCAP p.5",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Contrato único sin lotes; el pliego no admite división.",
+ "lots_rule_cite": "PCAP p.4",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 91404.44,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 91.404,44 € en el mejor de los tres últimos ejercicios",
+   "question": "¿Cuál fue tu facturación en tu mejor año entre los tres últimos ejercicios disponibles?",
+   "unit": "€",
+   "cite": "PCAP p.11",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 42655.4,
+   "label": "Solvencia técnica",
+   "rule": "Suministros de igual o similar naturaleza por al menos 42.655,40 € en los últimos tres años",
+   "question": "¿Cuánto has facturado en suministros de software o solución similar a esta en los últimos tres años?",
+   "unit": "€",
+   "cite": "PCAP p.11",
+   "proof": "Certificados de los clientes públicos o declaración firmada con documentos para clientes privados"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "1 responsable del contrato y 1 referente técnico con 3 años, y 2 técnicos con 2 años, en gestión documental",
+   "question": "¿Tienes un responsable del contrato y un referente técnico con al menos 3 años en proyectos de gestión documental, y dos técnicos con al menos 2 años?",
+   "cite": "PCAP p.12",
+   "proof": "Currículums firmados y nóminas, contratos o colaboración"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Esquema Nacional de Seguridad",
+   "rule": "Cumplimiento del ENS en categoría BÁSICA (certificado o declaración responsable)",
+   "question": "¿Tu servicio cumple el Esquema Nacional de Seguridad en categoría básica?",
+   "cite": "PCAP p.12 · PCAP p.46",
+   "proof": "Declaración responsable (Anexo 2) o certificado"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "resp",
+   "label": "Responsable del contrato",
+   "short": "responsable"
+  },
+  {
+   "id": "ref",
+   "label": "Referente técnico",
+   "short": "referente"
+  },
+  {
+   "id": "tec",
+   "label": "Técnicos (2)",
+   "short": "técnicos"
+  }
+ ],
+ "roles_question": "¿Cuántos años de experiencia en gestión documental tiene cada persona del equipo?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 54,
+   "formula": "linear_min",
+   "how": "0 puntos sin baja; máximo a la oferta más baja; el resto, proporcional entre el presupuesto y la oferta más baja",
+   "cite": "PCAP p.12–13"
+  },
+  {
+   "id": "migra",
+   "kind": "choice",
+   "name": "Reducción de la migración de datos",
+   "pts": 10,
+   "question": "¿Cuántos días naturales menos que el máximo de 30 puedes garantizar en la migración de datos?",
+   "options": [
+    {
+     "label": "Ninguna mejora (0 puntos)",
+     "pts": 0
+    },
+    {
+     "label": "1 día menos (29 días)",
+     "pts": 2
+    },
+    {
+     "label": "2 días menos (28 días)",
+     "pts": 4
+    },
+    {
+     "label": "3 días menos (27 días)",
+     "pts": 6
+    },
+    {
+     "label": "4 días menos (26 días)",
+     "pts": 8
+    },
+    {
+     "label": "5 días menos (25 días)",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.13 · PCAP p.43"
+  },
+  {
+   "id": "estab",
+   "kind": "choice",
+   "name": "Reducción de la estabilización",
+   "pts": 10,
+   "question": "¿Cuántos días naturales menos que el máximo de 20 puedes garantizar en la estabilización?",
+   "options": [
+    {
+     "label": "Ninguna mejora (0 puntos)",
+     "pts": 0
+    },
+    {
+     "label": "1 día menos (19 días)",
+     "pts": 2
+    },
+    {
+     "label": "2 días menos (18 días)",
+     "pts": 4
+    },
+    {
+     "label": "3 días menos (17 días)",
+     "pts": 6
+    },
+    {
+     "label": "4 días menos (16 días)",
+     "pts": 8
+    },
+    {
+     "label": "5 días menos (15 días)",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.13 · PCAP p.44"
+  },
+  {
+   "id": "inc_imp",
+   "kind": "choice",
+   "name": "Incidencias importantes",
+   "pts": 8,
+   "question": "¿Cuántos días laborables menos que el máximo de 4 puedes garantizar en la resolución de incidencias importantes?",
+   "options": [
+    {
+     "label": "Ninguna mejora (0 puntos)",
+     "pts": 0
+    },
+    {
+     "label": "1 día menos (3 días)",
+     "pts": 4
+    },
+    {
+     "label": "2 días menos (2 días)",
+     "pts": 8
+    }
+   ],
+   "cite": "PCAP p.14 · PCAP p.44"
+  },
+  {
+   "id": "inc_std",
+   "kind": "choice",
+   "name": "Incidencias estándar",
+   "pts": 8,
+   "question": "¿Cuántos días laborables menos que el máximo de 15 puedes garantizar en la resolución de incidencias estándar?",
+   "options": [
+    {
+     "label": "Ninguna mejora (0 puntos)",
+     "pts": 0
+    },
+    {
+     "label": "1 día menos (14 días)",
+     "pts": 2
+    },
+    {
+     "label": "2 días menos (13 días)",
+     "pts": 4
+    },
+    {
+     "label": "3 días menos (12 días)",
+     "pts": 6
+    },
+    {
+     "label": "4 días menos (11 días)",
+     "pts": 8
+    }
+   ],
+   "cite": "PCAP p.14 · PCAP p.45"
+  },
+  {
+   "id": "ens_cert",
+   "kind": "choice",
+   "name": "Certificación ENS de nivel Medio o Alto",
+   "pts": 10,
+   "question": "¿Tienes certificación del Esquema Nacional de Seguridad en categoría Media o Alta aplicable a este servicio?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí, certificado ENS Medio o Alto",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.14 · PCAP p.45"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.15",
+  "note": "El pliego no fija un umbral en puntos. Remite al artículo 85 del Reglamento General de la LCAP y exige además que la suma del resto de criterios sea de al menos 40 puntos. El diagnóstico no puede calcular la baja anormal con precisión; confirmar con el órgano de contratación."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 145,
+  "note": "Solo consta la bolsa de horas de mejora (145 h). El resto del esfuerzo del equipo no está estimado en el pliego."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.16",
+  "note": "Definitiva: 5 % del precio final (parte fija) y 5 % del presupuesto base (parte variable), sin IVA. El pliego no prevé garantía complementaria por baja anormal. No hay garantía provisional."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades por puesta en marcha, incidencias y disponibilidad, con tope del 50 % del importe",
+   "cite": "PCAP p.21–24",
+   "weight": 3
+  },
+  {
+   "id": "payments",
+   "label": "Implantación en un único pago y facturación mensual a período vencido",
+   "cite": "PCAP p.20",
+   "weight": 2
+  },
+  {
+   "id": "personnel",
+   "label": "Cambios de personal en 5 días hábiles y cobertura de bajas; obligación esencial",
+   "cite": "PCAP p.19 · PPT p.28",
+   "weight": 2
+  },
+  {
+   "id": "data",
+   "label": "Datos en la UE, comunicación de cambios de servidores y notificación de incidentes en 24 horas",
+   "cite": "PCAP p.17 · PCAP p.34",
+   "weight": 2
+  },
+  {
+   "id": "sla",
+   "label": "Disponibilidad mínima del 99,7 % y tiempos de resolución de incidencias",
+   "cite": "PPT p.24 · PPT p.38",
+   "weight": 2
+  },
+  {
+   "id": "exit",
+   "label": "Devolución del servicio en 2 semanas con 40 horas sin coste",
+   "cite": "PPT p.40",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite el compromiso de integración de solvencia con medios externos; el pliego no fija un límite de uso.",
+  "ute": true,
+  "subcontracting": "Permitida con comunicación previa por escrito; penalidad de hasta el 50 % del subcontrato si se incumplen sus condiciones",
+  "cite": "PCAP p.17–18 · PCAP p.25–26"
+ },
+ "specific_checks": [
+  {
+   "text": "El responsable del contrato de la Diputació no puede licitar, ni a través de empresas en las que tenga más del 10 % del capital o cargos de administración",
+   "cite": "PCAP p.29"
+  },
+  {
+   "text": "Si la oferta propuesta no supera la prueba de concepto, se pasa a la siguiente en la clasificación",
+   "cite": "PCAP p.16 · PPT p.32"
+  },
+  {
+   "text": "La documentación del adjudicatario debe presentarse en 10 días hábiles desde el requerimiento; si no se presenta, penalidad del 3 % del presupuesto base sin IVA",
+   "cite": "PCAP p.16–17"
+  },
+  {
+   "text": "Los cambios de personal deben documentarse en 5 días hábiles desde el cambio: obligación esencial",
+   "cite": "PCAP p.19"
+  },
+  {
+   "text": "La condición de igualdad salarial se extiende a los subcontratistas",
+   "cite": "PCAP p.19–20"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Revisa el DEUC (Guía rápida de la Plataforma) y el Anexo 0 de declaraciones: son el sobre A",
+   "cite": "PCAP p.10 · PCAP p.38–41",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -8,
+   "task": "Envía tus preguntas sobre el pliego por la Plataforma antes del 2 de diciembre",
+   "cite": "PCAP p.9",
+   "help": "Plantilla de preguntas (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Rellena el Anexo 1 con precios y compromisos de plazo e incidencias: es el sobre B",
+   "cite": "PCAP p.10 · PCAP p.42–45",
+   "help": "Simulador de reducción de plazos (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Pide certificados de los clientes que acrediten 42.655,40 € en suministros similares",
+   "cite": "PCAP p.11",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -3,
+   "task": "Prepara la prueba de concepto: acceso al gestor, carga masiva, búsquedas y pruebas de API",
+   "cite": "PCAP p.16 · PPT p.32–33",
+   "help": "Lista de verificación (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El precio de la bolsa de horas no cuadra: 145 h × 61,80 € = 8.961,00 €, pero el pliego fija 8.961,22 €",
+   "cite": "PCAP p.5 · PCAP p.43"
+  },
+  {
+   "text": "El PPT indica 600 MB iniciales y luego 1,2 TB y 1,8 TB en años siguientes: confusión de unidades en la capacidad",
+   "cite": "PPT p.22"
+  },
+  {
+   "text": "El contrato es mixto, pero la solvencia técnica solo se pide por suministros similares",
+   "cite": "PCAP p.4 · PCAP p.11"
+  },
+  {
+   "text": "El Anexo 2 cita el expediente 2026/002849; el correcto es 2026/0028490",
+   "cite": "PCAP p.46"
+  },
+  {
+   "text": "La fecha de cierre y hora (10 de diciembre a las 14:00) procede del anuncio; los pliegos no la fijan. La fecha de apertura no está indicada",
+   "cite": ""
+  },
+  {
+   "text": "La fórmula del precio aparece como imagen y no es legible en el texto del pliego",
+   "cite": "PCAP p.12–13"
+  }
+ ]
+}

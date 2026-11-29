@@ -1,0 +1,240 @@
+{
+ "schema": 1,
+ "id": "21017577",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento y licencias de la copia de seguridad Commvault en la Diputación de Badajoz",
+ "buyer": "Diputación Provincial de Badajoz",
+ "buyer_key": "Diputación Provincial de Badajoz",
+ "province": "Badajoz",
+ "cpv": "48000000",
+ "ref": "647/26",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=hKUv8pxxgL4%2Bk2oCbDosIw%3D%3D",
+ "deadline": "2026-12-14",
+ "deadline_time": "14:00",
+ "questions_until": "2026-12-02",
+ "questions_cite": "PCAP p.7",
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "Plataforma de Licitación Electrónica de la Diputación Provincial de Badajoz",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Mantenimiento de la infraestructura hardware de la plataforma de backup",
+   "budget": 43914.5,
+   "months": 36
+  },
+  {
+   "n": 2,
+   "label": "Licencias Commvault, actualizaciones y soporte del fabricante",
+   "budget": 48060.0,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.1 · PCAP p.4",
+ "max_lots_award": 2,
+ "max_lots_per_team": 2,
+ "lots_rule": "No hay límite de lotes por licitador ni por adjudicación. Solo se presenta una oferta electrónica que cubre todos los lotes a los que te presentes.",
+ "lots_rule_cite": "PCAP p.8",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor de los 3 últimos años de al menos 1,5 veces el valor anual del lote (21.957,25 € lote 1 y 24.030,00 € lote 2). Si licitas a varios lotes, se suman.",
+   "question": "¿Cuál fue tu volumen de negocios en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil, o declaración responsable",
+   "note": "El factor 0,5 equivale a 1,5 veces el valor anual medio (presupuesto dividido entre 3)."
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.23333,
+   "label": "Solvencia técnica",
+   "rule": "Trabajos similares de los últimos 3 años, con importe acumulado en el año de mayor ejecución de al menos el 70 % del valor anual del lote (10.246,72 € lote 1 y 11.214,00 € lote 2). Si licitas a varios lotes, se suman.",
+   "question": "¿Cuánto has facturado en trabajos similares en el año de mayor ejecución de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.6–7",
+   "proof": "Relación de trabajos y certificados de buena ejecución",
+   "note": "El factor 0,23333 equivale al 70 % del valor anual medio (presupuesto dividido entre 3)."
+  },
+  {
+   "id": "commvault",
+   "kind": "yesno",
+   "label": "Capacitación Commvault",
+   "rule": "Documentación que acredite la capacitación de tu personal en instalación y configuración de Commvault, para cada lote",
+   "question": "¿Tu personal tiene la capacitación oficial de Commvault para instalar y configurar la plataforma?",
+   "cite": "PCAP p.8 · PPT p.10",
+   "proof": "Certificados de capacitación de los titulares del producto"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificación ENS (lote 1)",
+   "rule": "Certificación de Conformidad con el Esquema Nacional de Seguridad de categoría MEDIA, antes de adjudicar el lote 1 y durante todo el contrato",
+   "question": "¿Tienes la Certificación de Conformidad con el ENS de categoría MEDIA?",
+   "cite": "PCAP p.14 · PPT p.6–7",
+   "proof": "Certificado ENS vigente"
+  },
+  {
+   "id": "rolece",
+   "kind": "yesno",
+   "label": "Inscripción en ROLECE",
+   "rule": "Estar inscrito en el ROLECE o en el registro de Extremadura en la fecha final de ofertas (o haber solicitado la inscripción antes)",
+   "question": "¿Estás inscrito en el ROLECE o en el registro de Extremadura?",
+   "cite": "PCAP p.5",
+   "proof": "Certificado de inscripción en el ROLECE"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "linear_min",
+   "how": "0 puntos si ofreces el presupuesto del lote. El resto se puntúa con la fórmula P = 100 × (1 – (baja máxima – tu baja) / 50).",
+   "cite": "PCAP p.12",
+   "note": "El pliego dice que la oferta igual al presupuesto tiene 0 puntos, pero la fórmula da puntos positivos sin baja. Confirmar con la Diputación."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 30,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.13",
+  "note": "El pliego dice «se aparte en más de un 20 % a la baja de la media»; interpretamos 20 puntos porcentuales. Confirmar con la Diputación."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 1520,
+  "note": "Horas de personal del lote 1 según la hipótesis del pliego (840 + 440 + 240 en tres años). El lote 2 no tiene horas estimadas.",
+  "cite": "PCAP p.3"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.1 · PCAP p.14"
+ },
+ "risk_flags": [
+  {
+   "id": "ens",
+   "label": "Certificación ENS de categoría MEDIA exigida para el lote 1 antes de adjudicar y durante todo el contrato",
+   "cite": "PCAP p.14 · PPT p.6–7",
+   "weight": 3
+  },
+  {
+   "id": "price_fixed",
+   "label": "Sin revisión de precios en 3 años, con licencias y soporte que pueden subir",
+   "cite": "PCAP p.5",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "El lote 2 se cobra un 50 % en 2027 y un 50 % en 2028, pero el contrato dura 3 años",
+   "cite": "PCAP p.18 · PPT p.11",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 10 % por penalización y el 50 % en total; 3 % si se retira la oferta",
+   "cite": "PCAP p.18 · PCAP p.14",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso firmado. La empresa que presta la solvencia también debe estar inscrita en el ROLECE.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.6–7 · PCAP p.15–16"
+ },
+ "specific_checks": [
+  {
+   "text": "Capacitación Commvault para instalación y configuración, por cada lote, dentro del sobre",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "Oferta en PDF y en .xlsx con el mismo precio; si no coinciden, la oferta se rechaza",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "Declaración de pertenencia a grupo empresarial (si no la presentas, se entiende que no perteneces a ninguno)",
+   "cite": "PCAP p.9 · PCAP p.27"
+  },
+  {
+   "text": "El lote 1 exige plan de soporte con interlocutor único, procedimiento de incidencias y planificación de tareas",
+   "cite": "PCAP p.8–9"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Envía las preguntas sobre el pliego antes del 2 de diciembre",
+   "cite": "PCAP p.7",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -10,
+   "task": "Consigue la capacitación Commvault para instalación y configuración de cada lote",
+   "cite": "PCAP p.8 · PPT p.10",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -7,
+   "task": "Prepara la declaración de grupo, el Anexo I con el precio sin IVA y el porcentaje de IVA, en PDF y en .xlsx",
+   "cite": "PCAP p.9 · PCAP p.24–25",
+   "help": "Rebaja recomendada por lote"
+  },
+  {
+   "when": -3,
+   "task": "Haz el alta en la plataforma y prueba el envío del sobre con antelación",
+   "cite": "PCAP p.10",
+   "help": "Lo que te falta según este diagnóstico"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El presupuesto del lote 1 aparece como 43.908,63 € en el desglose del PCAP y como 43.914,50 € en el resto del PCAP. El PPT dice 43.915,00 €.",
+   "cite": "PCAP p.3 · PCAP p.1 · PPT p.10"
+  },
+  {
+   "text": "La cabecera del PCAP dice que no procede prórroga, pero la cláusula 25 permite una prórroga de hasta 9 meses.",
+   "cite": "PCAP p.1 · PCAP p.17"
+  },
+  {
+   "text": "El PCAP define el contrato como mixto (suministro) y el PPT como «otros».",
+   "cite": "PCAP p.1 · PPT p.1"
+  },
+  {
+   "text": "El PCAP habla de sobres electrónicos en plural y de un sobre único en otra parte.",
+   "cite": "PCAP p.11 · PCAP p.13"
+  },
+  {
+   "text": "La fórmula del precio no es coherente con el texto de 0 puntos para la oferta igual al presupuesto.",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "Las anualidades incluyen 2029, pero el pago del lote 2 solo se reparte en 2027 y 2028.",
+   "cite": "PCAP p.4 · PCAP p.18"
+  },
+  {
+   "text": "El PPT menciona componentes hardware en el lote 2, que es de licencias y soporte.",
+   "cite": "PPT p.7 · PPT p.3"
+  },
+  {
+   "text": "La baja anormal se expresa como «un 20 %» de la media; no está claro si son puntos porcentuales.",
+   "cite": "PCAP p.13"
+  }
+ ]
+}

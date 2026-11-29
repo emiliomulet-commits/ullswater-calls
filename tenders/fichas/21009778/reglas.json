@@ -1,0 +1,211 @@
+{
+ "schema": 1,
+ "id": "21009778",
+ "reviewed": "2026-11-29",
+ "title": "Reparación de tarjetas y equipos AMPER para la navegación aérea de Aena",
+ "buyer": "Aena S.M.E., S.A.",
+ "buyer_key": "Aena S.M.E., S.A. (Dirección de Contratación)",
+ "province": "Madrid",
+ "cpv": "50333000",
+ "ref": "DSA-504/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=amrpJhgqXGfkY6rls5tG9A%3D%3D",
+ "deadline": "2026-12-04",
+ "deadline_time": "12:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.45",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.56",
+ "platform": "ELICITA (Aena)",
+ "envelopes": 3,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Reparación y sustitución de equipos AMPER (lote único)",
+   "budget": 120000,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: se adjudica a la totalidad.",
+ "lots_rule_cite": "PCAP p.5",
+ "requirements": [
+  {
+   "id": "equity",
+   "kind": "number_min",
+   "min": 12000,
+   "label": "Patrimonio neto",
+   "rule": "Patrimonio neto del último ejercicio cerrado de al menos 12.000 € (20 % del valor anual medio)",
+   "question": "¿Cuál es tu patrimonio neto del último ejercicio cerrado y depositado?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Cuentas anuales depositadas o certificado del registro de licitadores"
+  },
+  {
+   "id": "liability",
+   "kind": "number_min",
+   "min": 240000,
+   "label": "Seguro de responsabilidad civil profesional",
+   "rule": "Seguro de responsabilidad civil por riesgos profesionales de al menos 240.000 €",
+   "question": "¿Cuál es el límite de tu seguro de responsabilidad civil profesional?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Póliza y certificado de la aseguradora"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 42000,
+   "label": "Solvencia técnica",
+   "rule": "En el año de mayor ejecución de los últimos 5 años, servicios similares por al menos 42.000 €",
+   "question": "¿Cuánto facturaste en tu mejor año de los últimos 5 en reparación de equipos de navegación aérea o suministro de repuestos similares?",
+   "unit": "€",
+   "cite": "PCAP p.7",
+   "proof": "Relación de servicios y certificados de buena ejecución"
+  },
+  {
+   "id": "amper",
+   "kind": "yesno",
+   "label": "Servicio técnico oficial AMPER",
+   "rule": "Certificado del fabricante AMPER como Servicio Técnico Oficial Autorizado para este expediente",
+   "question": "¿Tienes certificado del fabricante AMPER que te autorice a reparar y vender repuestos en España para este expediente?",
+   "cite": "PCAP p.8",
+   "proof": "Certificado del fabricante con número y título del expediente y fecha"
+  },
+  {
+   "id": "iso",
+   "kind": "yesno",
+   "label": "ISO 9001 y 14001",
+   "rule": "Certificados ISO 9001 e ISO 14001 o equivalentes en vigor",
+   "question": "¿Tienes ISO 9001 e ISO 14001 (o equivalentes) en vigor?",
+   "cite": "PCAP p.7",
+   "proof": "Certificados de entidad acreditada"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (baja sobre la tabla)",
+   "pts": 100,
+   "formula": "linear_min",
+   "how": "Gana el precio más bajo: la mayor baja (%) sobre la tabla de importes máximos",
+   "note": "El pliego no publica fórmula de puntos; el criterio es el precio más bajo (PCAP p.67)",
+   "cite": "PCAP p.5 · PCAP p.67"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 30,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.20–21",
+  "note": "Umbral del 30 % por debajo de la media corregida de ofertas (no 30 puntos sobre la media). La media corregida excluye ofertas más de un 10 % por encima de la media. Confirmar con Aena."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas. Es un servicio de taller con asistencia in situ puntual (PPT p.12)."
+ },
+ "guarantee": {
+  "provisional_pct": 3,
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.5–6 · PCAP p.21–23",
+  "note": "La garantía complementaria no aparece marcada en PCAP p.6; confirmar."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 50 % del precio por causa (el PPT dice 20 %)",
+   "cite": "PCAP p.35 · PPT p.14",
+   "weight": 3
+  },
+  {
+   "id": "returns",
+   "label": "Devolver equipos aunque no se reparen; penalidad si no se pueden devolver",
+   "cite": "PPT p.9 · PPT p.12",
+   "weight": 2
+  },
+  {
+   "id": "payments",
+   "label": "Cobro mensual tras aceptación de la relación valorada; sin reclamación si no se gasta",
+   "cite": "PPT p.5–6",
+   "weight": 2
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía técnica de 6 meses en reparaciones y 2 años en sustituciones",
+   "cite": "PPT p.13–14",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite integrar solvencia con medios externos con compromiso firmado; la misma experiencia no puede completar la solvencia de dos licitadores",
+  "ute": true,
+  "subcontracting": "Permitida sin límite de porcentaje; comunicar con 20 días naturales de antelación",
+  "cite": "PCAP p.6–8 · PCAP p.26–27"
+ },
+ "specific_checks": [
+  {
+   "text": "Certificado AMPER del fabricante para este expediente: si falta, la oferta queda fuera",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "Declaración de cumplir íntegramente el PPT y la oferta (Anexo XXIV), sin matices",
+   "cite": "PCAP p.8 · PCAP p.198"
+  },
+  {
+   "text": "El sobre DT no puede contener datos económicos; si los incluyes, la oferta queda excluida",
+   "cite": "PCAP p.55"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -4,
+   "task": "Reúne el certificado AMPER, las ISO y el DEUC para los sobres DA y DT",
+   "cite": "PCAP p.8 · PCAP p.52–54 · ANX2 p.1",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Constituye la garantía provisional de 3.600 € (3 %) antes del cierre",
+   "cite": "PCAP p.5 · PCAP p.22",
+   "help": ""
+  },
+  {
+   "when": -1,
+   "task": "Rellena el Anexo II con tu porcentaje de baja sobre la tabla de precios y sube el sobre OE",
+   "cite": "PCAP p.55–56 · PCAP p.140",
+   "help": "Baja de referencia (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Penalidades: el PCAP fija hasta el 50 % del precio por causa y el PPT limita a un 20 % del presupuesto total. Prevalece el PCAP.",
+   "cite": "PCAP p.35 · PPT p.14"
+  },
+  {
+   "text": "El PPT dice que el importe límite no admite baja y después pide un % de baja sobre los precios unitarios.",
+   "cite": "PPT p.4 · PPT p.6"
+  },
+  {
+   "text": "La garantía complementaria del 5 % aparece sin marcar en el cuadro de características.",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "El seguro de responsabilidad civil profesional de 240.000 € se pide «en caso de servicios profesionales». No está claro si aplica a una reparación.",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "Los pliegos no indican la fecha de cierre. Se toma la del anuncio (4 dic 2026, 12:00).",
+   "cite": ""
+  }
+ ]
+}

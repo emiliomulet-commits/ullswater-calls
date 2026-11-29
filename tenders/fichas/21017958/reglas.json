@@ -1,0 +1,309 @@
+{
+ "schema": 1,
+ "id": "21017958",
+ "reviewed": "2026-11-29",
+ "title": "Oficina de automatización de procesos de Adif (Appian)",
+ "buyer": "Administrador de Infraestructuras Ferroviarias (Adif)",
+ "buyer_key": "ADIF - Presidencia",
+ "province": "Madrid",
+ "cpv": "72262000, 72267000",
+ "ref": "4.26/41110.0224",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=MjL%2BBNQybuB%2BF6L2uCfUWg%3D%3D",
+ "deadline": "2027-01-08",
+ "deadline_time": "13:00",
+ "questions_until": "2026-12-27",
+ "questions_cite": "PCAP p.24 (fecha calculada: 12 días naturales antes del cierre)",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.35",
+ "platform": "Portal del Licitador de Adif (elicitadores.adif.es)",
+ "envelopes": 3,
+ "judgement_pts": 49,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio completo (24 meses), sin división en lotes",
+   "budget": 3585200,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.2 · PCAP p.6",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Contrato único sin división en lotes; una sola oferta por empresa.",
+ "lots_rule_cite": "PCAP p.6",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 2688900,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos 2.688.900 € (1,5 veces la anualidad media)",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año de los 3 últimos cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.4",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 1254820,
+   "label": "Solvencia técnica",
+   "rule": "Servicios de igual o similar naturaleza (CPV 722) en los 3 últimos años, por al menos 1.254.820 € en el año de mayor ejecución",
+   "question": "¿Cuánto facturaste en servicios de consultoría o desarrollo de software similares en tu mejor año de los 3 últimos?",
+   "unit": "€",
+   "cite": "PCAP p.4",
+   "proof": "Certificados de buena ejecución de los clientes"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "14 personas con los perfiles y años de experiencia del cuadro 6.3",
+   "question": "¿Tienes el equipo mínimo: 1 jefe de proyecto (7 años), 1 analista de procesos (5), 2 arquitectos Appian (5), 2 consultores expertos Appian (3), 7 desarrolladores Appian (1) y 1 consultor en gestión del cambio (5)?",
+   "cite": "PCAP p.4–5",
+   "proof": "CV firmados, titulación y relación nominal"
+  },
+  {
+   "id": "partner",
+   "kind": "yesno",
+   "label": "Partner Appian",
+   "rule": "Partner oficial Appian Elite o Premier con certificación vigente",
+   "question": "¿Eres partner oficial de Appian de nivel Elite o Premier con certificación vigente?",
+   "cite": "PPT p.17",
+   "proof": "Certificado del fabricante o registro público de partners"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Póliza de al menos 2.000.000 € durante todo el contrato",
+   "question": "¿Tienes, o te comprometes a tener, un seguro de responsabilidad civil de al menos 2.000.000 €?",
+   "cite": "PCAP p.15",
+   "proof": "Póliza y certificado del asegurador"
+  },
+  {
+   "id": "quality",
+   "kind": "yesno",
+   "label": "Sistema de calidad certificado",
+   "rule": "Sistema de calidad certificado según las normas vigentes, antes de la adjudicación",
+   "question": "¿Tu sistema de calidad está certificado con las normas oficiales?",
+   "cite": "PPT p.43",
+   "proof": "Certificados oficiales"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "solution",
+   "kind": "judgement",
+   "name": "Solución técnica ofertada (5 subcriterios)",
+   "pts": 38,
+   "how": "Excelente, alta, media, baja o muy baja por subcriterio: enfoque 8, metodología 5, cumplimiento de requisitos 10, conocimiento de tecnologías de Adif 10, aporte de valor 5",
+   "cite": "PCAP p.12–13"
+  },
+  {
+   "id": "planning",
+   "kind": "judgement",
+   "name": "Planificación del servicio",
+   "pts": 8,
+   "how": "Excelente 8; alta 6; media 4; baja 1; muy baja 0",
+   "cite": "PCAP p.14"
+  },
+  {
+   "id": "transfer",
+   "kind": "judgement",
+   "name": "Plan de transferencia del servicio",
+   "pts": 3,
+   "how": "Excelente 3; alta 2; media 1; baja 0,5; muy baja 0",
+   "cite": "PCAP p.14"
+  },
+  {
+   "id": "appian_cert",
+   "kind": "choice",
+   "name": "Certificaciones Appian del equipo",
+   "pts": 2,
+   "question": "¿Cuántos de tus recursos adscritos tienen certificación Appian?",
+   "options": [
+    {
+     "label": "Menos de 3 recursos",
+     "pts": 0
+    },
+    {
+     "label": "Entre 3 y 6 recursos",
+     "pts": 1
+    },
+    {
+     "label": "7 o más recursos",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 49,
+   "formula": "linear_min",
+   "how": "0 puntos a la oferta igual al presupuesto (3.585.200 €); 49 puntos a la oferta más baja; reparto lineal entre ambos",
+   "cite": "PCAP p.9"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "formula": "Tolerancia UT = 100 / (2 · BR) si hay 5 o más ofertas; UT = 100 / (2 · BM) si hay menos de 5",
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.7–8",
+  "note": "El pliego no fija una tolerancia en puntos fija. La fórmula mezcla unidades; conviene confirmar con Adif. No se indica el umbral si solo hay una oferta. El 50 % de aceptación es un supuesto nuestro."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 51840,
+  "note": "Horas mínimas del equipo en 24 meses, sin contar bajo demanda: 3.840 + 3.840 + 7.680 + 7.680 + 26.880 + 1.920. El pliego no fija horas mensuales.",
+  "cite": "PCAP p.2 · PPT p.19–20"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.6"
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades por niveles de servicio (tope 2 % por factura) y resolución por incumplimiento reiterado",
+   "cite": "PCAP p.17–18 · PPT p.25–26",
+   "weight": 2
+  },
+  {
+   "id": "payments",
+   "label": "Pagos con 30 días adicionales para aprobar la conformidad",
+   "cite": "PCAP p.47",
+   "weight": 2
+  },
+  {
+   "id": "staff",
+   "label": "Cambios en el equipo sin autorización pueden resolver el contrato",
+   "cite": "PCAP p.60 · PPT p.36–37",
+   "weight": 2
+  },
+  {
+   "id": "on_demand",
+   "label": "Parte del importe (417.200 €) es bajo demanda y no está garantizado su consumo",
+   "cite": "PCAP p.9 · PPT p.42–43",
+   "weight": 1
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía de 6 meses sin coste y 3 meses por historia de usuario",
+   "cite": "PCAP p.20 · PPT p.37",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite. La responsabilidad solidaria solo cubre la solvencia económica. Hay que indicarlo en el DEUC.",
+  "ute": true,
+  "subcontracting": "Se admite con comunicación previa. Para desarrollo o equipamiento de software, autorización expresa de Adif. Penalidad del 5 % del subcontrato.",
+  "cite": "PCAP p.5 · PCAP p.34 · PCAP p.54–55"
+ },
+ "specific_checks": [
+  {
+   "text": "Relación nominal del personal con experiencia exigida, presentada antes de la adjudicación. Cambiar personal sin autorización puede resolver el contrato",
+   "cite": "PCAP p.5 · PCAP p.60"
+  },
+  {
+   "text": "Declarar si participaste en la elaboración de las especificaciones técnicas (incompatibilidad)",
+   "cite": "PCAP p.6 · PPT p.44–45"
+  },
+  {
+   "text": "Partner oficial de Appian Elite o Premier con certificación vigente al presentar la oferta",
+   "cite": "PPT p.17"
+  },
+  {
+   "text": "Sistema de calidad certificado antes de la adjudicación",
+   "cite": "PPT p.43"
+  },
+  {
+   "text": "Confidencialidad y tratamiento de datos personales como encargado del tratamiento (RGPD)",
+   "cite": "PCAP p.24–31"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Último día para enviar preguntas por la Plataforma (27 de diciembre de 2026)",
+   "cite": "PCAP p.24",
+   "help": "Preguntas sugeridas en known_issues"
+  },
+  {
+   "when": -10,
+   "task": "Revisa y firma el DEUC y la declaración complementaria (Anejo 2) para el sobre 1",
+   "cite": "PCAP p.33–34 · PCAP p.64–66",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -8,
+   "task": "Rellena el Anejo 1 (precio sin IVA) y el Anejo 1 Bis (tarifas por perfil y recursos con certificación Appian) para el sobre 2",
+   "cite": "PCAP p.9 · PCAP p.62–63",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -6,
+   "task": "Prepara la memoria técnica en PDF, Arial 11: 30 páginas de solución, 10 de planificación y 10 de transferencia (sobre 3)",
+   "cite": "PCAP p.10–11",
+   "help": "Índice orientativo por subcriterio"
+  },
+  {
+   "when": -3,
+   "task": "Firma electrónica cualificada y prueba de envío en el Portal del Licitador de Adif",
+   "cite": "PCAP p.21–23",
+   "help": "Guía de firma (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La fórmula del precio se llama parabólica pero se describe como interpolación lineal. Pregunta cuál se aplica",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "No queda claro si la baja se aplica solo a las horas del equipo (3.168.000 €) o también a los bajo demanda (417.200 €), que no admiten baja pero sí piden tarifas por hora",
+   "cite": "PCAP p.9 · PCAP p.63"
+  },
+  {
+   "text": "La tolerancia de baja anormal usa UT = 100 / (2 · BR) con unidades mezcladas. Pregunta la fórmula exacta",
+   "cite": "PCAP p.7–8"
+  },
+  {
+   "text": "Cobertura de pruebas unitarias: 10 % en el Anexo III y 75 % en el Anexo IV",
+   "cite": "PPT p.61 · PPT p.68"
+  },
+  {
+   "text": "Periodicidad de una penalidad: el pliego de condiciones dice ANS-10 anual (mes 12) y el técnico dice trimestral (mes 3)",
+   "cite": "PCAP p.17 · PPT p.25"
+  },
+  {
+   "text": "Duración de los sprints: de 2 a 8 semanas en un apartado y de 1 a 8 en otro",
+   "cite": "PPT p.52 · PPT p.54"
+  },
+  {
+   "text": "El Anexo VIII menciona Documentum, no Appian. Confirma si aplica a esta licitación",
+   "cite": "PPT p.95–96"
+  },
+  {
+   "text": "El importe de referencia de las penalidades por niveles de servicio no está definido",
+   "cite": "PCAP p.17 · PPT p.26"
+  },
+  {
+   "text": "El experto de Appian del equipo tiene una descripción de experiencia distinta en el pliego de condiciones (planificación de presupuestos) y en el técnico (gestión de proyectos tecnológicos)",
+   "cite": "PCAP p.4 · PPT p.18"
+  },
+  {
+   "text": "El pliego dice que no hay visado, pero menciona verificación por el Colegio de Ingenieros de Caminos para ciertos trabajos",
+   "cite": "PCAP p.19"
+  }
+ ]
+}

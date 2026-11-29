@@ -1,0 +1,263 @@
+{
+ "schema": 1,
+ "id": "20957374",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento de los discos EMC del archivo de Torrespaña durante 2027",
+ "buyer": "RTVE (Corporación de Radio y Televisión Española)",
+ "buyer_key": "Compras de la Corporación de Radio y Televisión Española S.A.",
+ "province": "Madrid",
+ "cpv": "50324100",
+ "ref": "S/04143/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=wdbAhu0Oijr%2Fa9DgO%2BoYKQ%3D%3D",
+ "deadline": "2026-12-04",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.3",
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "Plataforma de Licitación Electrónica de RTVE (licitaciones.rtve.es)",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Soporte EMC de 12 meses en Torrespaña más 100 horas de técnico especialista",
+   "budget": 41700,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: un único contrato, que solo puede ganar una oferta.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "rolecsp",
+   "kind": "yesno",
+   "label": "Inscripción en el ROLECSP",
+   "rule": "Inscrito en el registro oficial de licitadores a la fecha de cierre, o con la solicitud presentada antes de esa fecha",
+   "question": "¿Estás inscrito en el Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público (ROLECSP), o has presentado la solicitud antes del cierre?",
+   "cite": "PCAP p.4",
+   "proof": "Certificado de inscripción o acuse de recibo de la solicitud"
+  },
+  {
+   "id": "emc_cert",
+   "kind": "number_min",
+   "min": 1,
+   "label": "Técnico acreditado por EMC",
+   "rule": "Al menos un técnico con certificado de acreditación de EMC emitido después de 2016, presentado con la oferta técnica",
+   "question": "¿Cuántos técnicos tienes con certificado de acreditación de EMC emitido después de 2016?",
+   "unit": "técnicos",
+   "cite": "PPT p.4",
+   "proof": "Certificados de acreditación de EMC"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 90,
+   "formula": "proportional",
+   "how": "Tus puntos = 90 × (oferta más baja / tu oferta). La más baja saca 90 y el resto, proporcionalmente menos.",
+   "cite": "PCAP p.5"
+  },
+  {
+   "id": "resp_in_situ",
+   "kind": "choice",
+   "name": "Respuesta in situ en 24 horas",
+   "pts": 5,
+   "question": "¿Garantizas la primera respuesta in situ en un máximo de 24 horas?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 5
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.5 · PCAP p.10"
+  },
+  {
+   "id": "resp_n3",
+   "kind": "choice",
+   "name": "Respuesta de gravedad nivel 3: 4 horas en 24x7",
+   "pts": 3,
+   "question": "¿Garantizas la respuesta de gravedad nivel 3 en 4 horas, 24x7?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 3
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.5 · PCAP p.10"
+  },
+  {
+   "id": "resp_n4",
+   "kind": "choice",
+   "name": "Respuesta de gravedad nivel 4: 6 horas en jornada laboral",
+   "pts": 2,
+   "question": "¿Garantizas la respuesta de gravedad nivel 4 en 6 horas laborables?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 2
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.5 · PCAP p.10"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 25,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.4",
+  "note": "El pliego habla de una valoración total que supere la media en 25 puntos, no de un porcentaje de precio. Lo tratamos como umbral de puntos y conviene confirmarlo con RTVE. El pliego no indica nada para oferta única."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 100,
+  "note": "Solo las 100 horas de técnico son fijas y se pagan si se ejecutan. El soporte se factura por mes y depende de incidencias."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.3",
+  "note": "No aplica: no hay garantía provisional ni definitiva."
+ },
+ "risk_flags": [
+  {
+   "id": "response_penalty",
+   "label": "Descuento del 10 % diario sobre la cuota mensual si se incumplen los tiempos de respuesta",
+   "cite": "PCAP p.6",
+   "weight": 3
+  },
+  {
+   "id": "quarterly_report",
+   "label": "Descuento del 5 % mensual sobre lo facturado si falta el informe trimestral",
+   "cite": "PCAP p.6 · PPT p.3",
+   "weight": 2
+  },
+  {
+   "id": "payment_60",
+   "label": "Pago a 60 días y cobro solo de las horas efectivamente usadas",
+   "cite": "PCAP p.5",
+   "weight": 2
+  },
+  {
+   "id": "ip_rights",
+   "label": "Todos los derechos y el código fuente de los trabajos son de RTVE",
+   "cite": "PCAP p.18",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no lo indica.",
+  "ute": true,
+  "ute_note": "Se admiten: el Anexo II incluye el compromiso de constituirse en UTE si se gana",
+  "subcontracting": true,
+  "cite": "PCAP p.6 · PCAP p.9"
+ },
+ "specific_checks": [
+  {
+   "text": "Al menos un técnico con certificado de EMC posterior a 2016 debe presentarse con la oferta técnica",
+   "cite": "PPT p.4"
+  },
+  {
+   "text": "El Anexo III (SÍ/NO de los tres tiempos) es imprescindible; sin él no se puede valorar la parte técnica",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "Las 100 horas de técnico se pagan solo si se ejecutan, dentro del tope de horas aceptado por RTVE",
+   "cite": "PPT p.3 · PCAP p.1"
+  },
+  {
+   "text": "Indica en la oferta qué parte subcontratas; cualquier cambio debe comunicarse a RTVE",
+   "cite": "PCAP p.6"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -4,
+   "task": "Pregunta a RTVE por la Plataforma sobre sobres, tiempos de respuesta y baja anormal",
+   "cite": "PCAP p.3 · PPT p.2",
+   "help": "Lista de dudas de este diagnóstico"
+  },
+  {
+   "when": -3,
+   "task": "Prepara el Anexo III (SÍ/NO de los tres tiempos) y los certificados EMC del técnico",
+   "cite": "PCAP p.10 · PPT p.4",
+   "help": "Certificados EMC requeridos"
+  },
+  {
+   "when": -2,
+   "task": "Firma el Anexo II (declaración responsable) y el Anexo I con el precio",
+   "cite": "PCAP p.8–9",
+   "help": "Precio y modelo de oferta"
+  },
+  {
+   "when": -1,
+   "task": "Sube la oferta a la Plataforma con firma electrónica antes del cierre",
+   "cite": "PCAP p.3",
+   "help": "Cómo presentar la oferta"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Los tiempos de respuesta de los niveles 3 y 4 no coinciden entre el pliego técnico (4 h y 10 h laborables) y el criterio de puntos (4 h 24x7 y 6 h laborables)",
+   "cite": "PPT p.2 · PCAP p.5"
+  },
+  {
+   "text": "El pliego técnico pide respuesta in situ «next business day» y el criterio de puntos pide 24 horas",
+   "cite": "PPT p.2 · PCAP p.5"
+  },
+  {
+   "text": "Número de sobres: un sobre en la cláusula 7 del pliego de cláusulas frente a tres sobres en las condiciones generales",
+   "cite": "PCAP p.3 · PCAP p.14–15"
+  },
+  {
+   "text": "Plazo de pago: 60 días en la cláusula 13 frente a 30 días desde la factura válida en las condiciones generales",
+   "cite": "PCAP p.5 · PCAP p.21"
+  },
+  {
+   "text": "Certificados RLC y RNT: no exigibles según la cláusula 15, pero obligatorios con cada factura según las cláusulas 6 y 11",
+   "cite": "PCAP p.5 · PCAP p.6 · PCAP p.21"
+  },
+  {
+   "text": "Modificaciones: «no se contemplan» en la cláusula 19 frente al máximo del 20 % de las condiciones generales",
+   "cite": "PCAP p.7 · PCAP p.23"
+  },
+  {
+   "text": "El anexo económico menciona precios para años de posibles prórrogas, pero el contrato no prevé prórrogas",
+   "cite": "PCAP p.8 · PCAP p.3"
+  },
+  {
+   "text": "La cláusula de solvencia habla de solvencia económica y técnica, pero solo exige la inscripción en el ROLECSP. No hay cifras",
+   "cite": "PCAP p.4 · PCAP p.9"
+  },
+  {
+   "text": "El umbral de baja anormal se expresa en puntos de la valoración total, no en porcentaje de precio",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "La fecha y hora de cierre (4 de diciembre de 2026, 14:00) no aparecen en los pliegos; vienen del anuncio de la Plataforma",
+   "cite": "PCAP p.3"
+  }
+ ]
+}

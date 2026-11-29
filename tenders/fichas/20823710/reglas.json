@@ -1,0 +1,319 @@
+{
+ "schema": 1,
+ "id": "20823710",
+ "reviewed": "2026-11-29",
+ "title": "Suministro de contadores de agua para El Ejido (3 lotes)",
+ "buyer": "Desarrollo Urbanístico de El Ejido, S.L.",
+ "buyer_key": "Consejo de Administración de Desarrollo Urbanístico de El Ejido, S.L.",
+ "province": "Almería",
+ "cpv": "38421100",
+ "ref": "1701/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=qyffjDy1kj%2B5HQrHoP3G5A%3D%3D",
+ "deadline": "2026-12-04",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": null,
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Contadores DN13 y DN20 de chorro único (sin radio)",
+   "budget": 32600,
+   "months": 12
+  },
+  {
+   "n": 2,
+   "label": "Contadores DN13 y DN20 de chorro único con módulo LoRaWAN",
+   "budget": 280600,
+   "months": 12
+  },
+  {
+   "n": 3,
+   "label": "Accesorios para telelectura (módulo LoRaWAN Medis+, pulsos, imán, interfaz radio y partida alzada)",
+   "budget": 239875,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.2 · ANX p.8–9",
+ "max_lots_award": 3,
+ "max_lots_per_team": 3,
+ "lots_rule": "El pliego no limita el número de lotes que puedes ganar.",
+ "lots_rule_cite": "PCAP p.1–2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "yesno",
+   "label": "Solvencia económica",
+   "rule": "Declarar el volumen de negocio de los dos últimos años (el pliego no fija cifra mínima)",
+   "question": "¿Puedes declarar tu volumen de negocio de los dos últimos años o presentar tus cuentas anuales?",
+   "cite": "PCAP p.12",
+   "proof": "Declaración jurada del volumen de negocio o cuentas anuales"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia técnica",
+   "rule": "Al menos una referencia de suministros similares de los últimos 3 años por un importe igual o superior al importe de licitación. Interpretamos que es por lote (ver known_issues).",
+   "question": "¿Cuál fue tu mayor suministro similar en los últimos 3 años (importe sin IVA)?",
+   "unit": "€",
+   "cite": "PCAP p.12",
+   "proof": "Certificados de buena ejecución con importe y fechas"
+  },
+  {
+   "id": "iso9001",
+   "kind": "yesno",
+   "label": "ISO 9001",
+   "rule": "Certificado ISO 9001 para diseño, fabricación y comercialización del suministro",
+   "question": "¿Tienes certificado ISO 9001 para diseño, fabricación y comercialización de contadores?",
+   "cite": "PCAP p.12",
+   "proof": "Certificado vigente"
+  },
+  {
+   "id": "water_materials",
+   "kind": "yesno",
+   "label": "Materiales en contacto con agua",
+   "rule": "Certificado de conformidad de los materiales (WRAS, ACS u otro)",
+   "question": "¿Tienes certificado de conformidad de los materiales en contacto con agua (WRAS, ACS u otro)?",
+   "cite": "PCAP p.12",
+   "proof": "Certificado del material ofertado"
+  },
+  {
+   "id": "mid",
+   "kind": "yesno",
+   "label": "Certificados MID",
+   "rule": "Certificados de evaluación de conformidad MID de organismo notificado y fichas técnicas de los modelos ofertados",
+   "question": "¿Tienes los certificados MID de organismo notificado y las fichas técnicas de los modelos que ofreces?",
+   "cite": "PPT p.2",
+   "proof": "Certificados MID y fichas técnicas"
+  },
+  {
+   "id": "samples",
+   "kind": "yesno",
+   "label": "Muestras",
+   "rule": "Entregar 1 muestra por lote en el plazo del cierre. Sin ellas se excluye sin posibilidad de subsanar",
+   "question": "¿Puedes entregar una muestra de cada lote en la oficina de DUE antes del cierre?",
+   "cite": "PCAP p.8–9",
+   "proof": "Justificante de entrega de muestras"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 75,
+   "formula": "proportional",
+   "how": "Puntos = 75 × (mejor precio ofertado ÷ precio de tu oferta), en cada lote. La oferta más barata saca 75 y no hay umbral.",
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "improvements",
+   "kind": "choice",
+   "name": "Mejoras técnicas adicionales",
+   "pts": 15,
+   "question": "¿Cuántas mejoras técnicas adicionales al pliego técnico incluyes en tus equipos?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "1 mejora",
+     "pts": 5
+    },
+    {
+     "label": "2 mejoras",
+     "pts": 10
+    },
+    {
+     "label": "3 o más mejoras",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.9",
+   "note": "5 puntos por mejora, máximo 15. El pliego no dice cuántas mejoras se pueden contar: suponemos que a partir de 3 se llega a 15."
+  },
+  {
+   "id": "manufacturer",
+   "kind": "choice",
+   "name": "Fabricación propia de los contadores",
+   "pts": 10,
+   "question": "¿Eres fabricante de los contadores que ofreces?",
+   "options": [
+    {
+     "label": "Sí, soy fabricante",
+     "pts": 10
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.9"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 25,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.10",
+  "note": "El pliego dice «inferior en un 25 % a la media». Lo tratamos como 25 % por debajo de la media por lote. Con una sola oferta, el 25 % se calcula sobre el presupuesto de licitación."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "Sin presencia en obra. El esfuerzo es documental y de muestras; el diagnóstico no calcula horas."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.14",
+  "note": "Sin garantía provisional (PCAP p.13). El pliego no prevé garantía complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Pago tras la conformidad y sin plazo fijado en días; los intereses quedan en suspenso hasta la liquidación",
+   "cite": "PCAP p.3",
+   "weight": 2
+  },
+  {
+   "id": "samples",
+   "label": "Muestras obligatorias: si faltan, exclusión sin subsanación",
+   "cite": "PCAP p.9",
+   "weight": 3
+  },
+  {
+   "id": "delivery",
+   "label": "Plazo de entrega contradictorio: 15 días (PPT) o 5 días hábiles (PCAP)",
+   "cite": "PPT p.1–2 · PCAP p.16",
+   "weight": 2
+  },
+  {
+   "id": "tramas",
+   "label": "Entregar en 10 días el formato de tramas para decodificar sin software intermedio",
+   "cite": "PPT p.2",
+   "weight": 2
+  },
+  {
+   "id": "volume",
+   "label": "Cantidades orientativas: el volumen real de pedidos puede ser menor",
+   "cite": "PPT p.1 · PCAP p.3",
+   "weight": 2
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía de 2 años con responsabilidad limitada al valor neto",
+   "cite": "PPT p.5",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no indica si se admite la integración de solvencia.",
+  "ute": true,
+  "subcontracting": null,
+  "subcontracting_note": "Se rige por los artículos 214 y siguientes de la LCSP (PCAP 16).",
+  "cite": "PCAP p.5 · PCAP p.16"
+ },
+ "specific_checks": [
+  {
+   "text": "Las muestras se entregan en cajas cerradas en la oficina de DUE, a más tardar el día del cierre. Si faltan, no se puede subsanar",
+   "cite": "PCAP p.8–9"
+  },
+  {
+   "text": "Solo puedes presentar una proposición. Si presentas más de una, se inadmiten todas",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "Ningún precio unitario puede superar el precio máximo de cada artículo, y se rechaza la oferta que no incluya todos los artículos del lote",
+   "cite": "PCAP p.3 · PPT p.1"
+  },
+  {
+   "text": "La partida alzada de 15.000 € del lote 3 es fija y no admite descuento",
+   "cite": "PPT p.1 · ANX p.9"
+  },
+  {
+   "text": "Las ofertas con cifras comparativas respecto a la más ventajosa no son válidas",
+   "cite": "PCAP p.6"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -4,
+   "task": "Prepara el sobre 1: Anexo I, declaraciones de PRL y discapacidad, domicilio para notificaciones y compromiso de UTE si procede",
+   "cite": "PCAP p.7–8 · ANX p.1–5",
+   "help": "Borrador del Anexo I (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Reúne ISO 9001, certificados de materiales en contacto con agua y certificados MID con fichas técnicas",
+   "cite": "PCAP p.12 · PPT p.2",
+   "help": "Lista de certificados (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Prepara las muestras (1 por lote) en cajas cerradas con el nombre de la empresa y el número de licitación, y el documento que las justifica",
+   "cite": "PCAP p.8",
+   "help": "Checklist de muestras (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Entrega las muestras en la oficina de DUE antes del cierre y guarda el justificante",
+   "cite": "PCAP p.8",
+   "help": ""
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El plazo de entrega es 15 días desde el pedido en el PPT, pero 5 días hábiles en el PCAP",
+   "cite": "PPT p.1–2 · PCAP p.16"
+  },
+  {
+   "text": "El PCAP exige una factura por suministro; el PPT habla de una factura mensual",
+   "cite": "PCAP p.4 · PPT p.2"
+  },
+  {
+   "text": "El PPT dice que el módulo radio no es objeto de la licitación, pero el lote 2 incluye los módulos en el anexo de precios",
+   "cite": "PPT p.4 · ANX p.8"
+  },
+  {
+   "text": "La cifra de la solvencia técnica aparece en blanco en el PCAP; no sabemos si es el importe del lote o el total",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "El PPT cita un Anexo VII que no está en los anexos entregados",
+   "cite": "PPT p.1 · ANX p.8"
+  },
+  {
+   "text": "El PPT dice que se valorará la atención al cliente, pero no aparece en los criterios del PCAP",
+   "cite": "PPT p.3 · PCAP p.9"
+  },
+  {
+   "text": "Las muestras se entregan en Calle Mayor 19; el registro está en Calle Cervantes 132 y la mercancía va a Diseminado Simón de Acién 118",
+   "cite": "PCAP p.6 · PCAP p.8 · PPT p.1"
+  },
+  {
+   "text": "La memoria técnica (mejoras) va en el mismo sobre que el precio; conviene preguntar si es juicio de valor",
+   "cite": "PCAP p.7–8 · PCAP p.9"
+  },
+  {
+   "text": "El valor estimado de 1.327.380 € no se desglosa en el pliego",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "El PPT cita el apartado 4.2.2, que no existe, y repite el número 4.2.3",
+   "cite": "PPT p.4–5"
+  }
+ ]
+}

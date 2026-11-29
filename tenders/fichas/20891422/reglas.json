@@ -1,0 +1,313 @@
+{
+ "schema": 1,
+ "id": "20891422",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento de equipos del Control F y Plató 7 del canal 3Catinfo (CCMA)",
+ "buyer": "Corporació Catalana de Mitjans Audiovisuals, S. A. (CCMA, S. A.)",
+ "buyer_key": "Corporació Catalana de Mitjans Audiovisuals, SA (CCMA, SA)",
+ "province": "Barcelona",
+ "cpv": "50312610",
+ "ref": "2611OB03",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/240a6e78-9e00-4da5-8a54-86435498c7c9/300933589",
+ "deadline": "2026-12-16",
+ "deadline_time": "13:00",
+ "questions_until": "2026-12-10",
+ "questions_cite": "PCAP p.7",
+ "opening_days": null,
+ "opening_cite": "PCAP p.8",
+ "platform": "Sobre digital (contractaciopublica.cat)",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Mantenimiento de los equipos del Control F y Plató 7 (todo el contrato, 2 años)",
+   "budget": 305000,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.23",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: se adjudica un único contrato.",
+ "lots_rule_cite": "PCAP p.23",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 300000,
+   "label": "Solvencia económica",
+   "rule": "Facturación anual de al menos 300.000 € en el mejor de los 3 últimos ejercicios",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.24–25",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil (auditadas si no están exentas) o Impuesto de Sociedades; modelo 390 si eres empresario individual"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 150000,
+   "label": "Solvencia técnica",
+   "rule": "Prestaciones similares de 150.000 € anuales o más en los últimos 3 años",
+   "question": "¿Cuál es el importe anual más alto de un servicio similar de mantenimiento que hayas prestado en los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.25 · PCAP p.32",
+   "proof": "Relación de prestaciones (Anexo 1) con contactos del cliente"
+  },
+  {
+   "id": "vendors",
+   "kind": "yesno",
+   "label": "Certificados de fabricante",
+   "rule": "Certificado de cada fabricante del apartado 1.2 del PPT que confirme que puedes prestar el servicio",
+   "question": "¿Tienes el certificado oficial de cada uno de los fabricantes de la lista (Panasonic, Nevion/Sony, Rohde & Schwarz, Imagine, Ross, Directout y Audinate)?",
+   "cite": "PCAP p.25 · PPT p.4",
+   "proof": "Certificados o documentos de cada fabricante"
+  },
+  {
+   "id": "netbox",
+   "kind": "yesno",
+   "label": "Experiencia en NetBox",
+   "rule": "Experiencia previa en proyectos de implantación, configuración y uso de NetBox",
+   "question": "¿Tienes proyectos previos de implantación, configuración y uso de NetBox?",
+   "cite": "PCAP p.25 · PPT p.4",
+   "proof": "Descripción de los proyectos y referencias"
+  },
+  {
+   "id": "support247",
+   "kind": "yesno",
+   "label": "Soporte 24x7",
+   "rule": "Primera respuesta en 4 horas y asistencia presencial en 12 horas si hace falta",
+   "question": "¿Puedes dar primera respuesta en 4 horas y asistencia presencial en 12 horas, todos los días?",
+   "cite": "PCAP p.25–26 · PCAP p.33",
+   "proof": "Declaración responsable (Anexo 2)"
+  },
+  {
+   "id": "programmed",
+   "kind": "yesno",
+   "label": "Intervenciones fuera de horario",
+   "rule": "Medios para intervenciones programadas fuera de horario, sobre todo de noche",
+   "question": "¿Puedes hacer actualizaciones y cambios de configuración fuera del horario laboral, de noche si hace falta?",
+   "cite": "PCAP p.26 · PCAP p.34",
+   "proof": "Declaración responsable (Anexo 3)"
+  },
+  {
+   "id": "workers50",
+   "kind": "yesno",
+   "label": "Empresas de 50 o más trabajadores",
+   "rule": "Certificado del 2 % de empleo de personas con discapacidad (o medida alternativa) y plan de igualdad",
+   "question": "¿Tu empresa tiene 50 o más trabajadores? Si es así, ¿tienes el certificado de discapacidad y el plan de igualdad?",
+   "cite": "PCAP p.27",
+   "proof": "Certificados correspondientes"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 80,
+   "formula": "linear_min",
+   "how": "Se compara tu precio sin IVA con el máximo (305.000 €) y con la oferta más baja. Precio en blanco = máximo. 0 € cuenta como 1 €. Por encima de 305.000 € quedas excluido.",
+   "cite": "PCAP p.28–29",
+   "note": "La fórmula no se lee completa en el texto del pliego (VP = 2). Tratada como lineal hasta la oferta más baja; confirmar con el órgano."
+  },
+  {
+   "id": "bfe_videoipath",
+   "kind": "choice",
+   "name": "Instalaciones con BFE y VideoIpath",
+   "pts": 10,
+   "question": "¿Cuántas instalaciones realizadas combinan BFE con VideoIpath?",
+   "options": [
+    {
+     "label": "Igual al número más alto presentado por cualquier licitador",
+     "pts": 10
+    },
+    {
+     "label": "La mitad de ese número",
+     "pts": 5
+    },
+    {
+     "label": "Ninguna",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.29",
+   "note": "El pliego reparte los 10 puntos en proporción (p = N·n/m). Aquí se usan tres tramos orientativos; el resultado real depende de la oferta más alta."
+  },
+  {
+   "id": "smpte2110",
+   "kind": "choice",
+   "name": "Instalaciones en entorno SMPTE-2110",
+   "pts": 5,
+   "question": "¿Cuántas instalaciones realizadas en entorno SMPTE-2110 tienes?",
+   "options": [
+    {
+     "label": "Igual al número más alto presentado por cualquier licitador",
+     "pts": 5
+    },
+    {
+     "label": "La mitad de ese número",
+     "pts": 2.5
+    },
+    {
+     "label": "Ninguna",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.29–30",
+   "note": "Mismo criterio que el anterior: proporcional al número de instalaciones (p = N·n/m). Tramos orientativos."
+  },
+  {
+   "id": "ticketing",
+   "kind": "choice",
+   "name": "Plataforma de ticketing propia",
+   "pts": 5,
+   "question": "¿Dispones de plataforma de ticketing propia?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 5
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.30"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.30",
+  "note": "El pliego dice «20 % inferior» a la media (rebaja relativa, no puntos porcentuales). El pliego no indica qué pasa si solo hay una oferta."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 200,
+  "cite": "PPT p.3–4",
+  "note": "200 horas de asistencia para toda la duración (o 100 h al año). Excluye gestión, traslados y transporte de material. Confirmar si es tope anual o total."
+ },
+ "guarantee": {
+  "definitive_pct": null,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.30",
+  "note": "No se exige garantía definitiva (cuadro I). Garantía provisional: el pliego no lo indica."
+ },
+ "risk_flags": [
+  {
+   "id": "payments",
+   "label": "Dos pagos anuales (enero 2027 y enero 2028) frente al pago a 30 días de la cláusula general",
+   "cite": "PCAP p.31 · PCAP p.13",
+   "weight": 2
+  },
+  {
+   "id": "vendor_certs",
+   "label": "Certificados de siete fabricantes necesarios antes de presentar la oferta",
+   "cite": "PCAP p.25 · PPT p.4",
+   "weight": 3
+  },
+  {
+   "id": "start_date",
+   "label": "Inicio el 1 de enero de 2027 con adjudicación de hasta 60 días desde la apertura",
+   "cite": "PCAP p.10 · PCAP p.24",
+   "weight": 2
+  },
+  {
+   "id": "subcontract",
+   "label": "Cambiar de subcontratista requiere autorización escrita",
+   "cite": "PCAP p.19",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a la solvencia de otras entidades con compromiso escrito; en títulos y experiencia profesional solo si esa entidad presta el servicio",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.4 · PCAP p.3 · PCAP p.19"
+ },
+ "specific_checks": [
+  {
+   "text": "Tener el certificado de cada fabricante de la lista antes de presentar la oferta",
+   "cite": "PCAP p.25"
+  },
+  {
+   "text": "Acreditar la experiencia en NetBox con proyectos concretos",
+   "cite": "PCAP p.25"
+  },
+  {
+   "text": "El precio sin IVA no puede superar 305.000 €; si lo superas quedas excluido",
+   "cite": "PCAP p.29"
+  },
+  {
+   "text": "El precio debe incluir los 2 años de mantenimiento",
+   "cite": "PCAP p.28"
+  },
+  {
+   "text": "Declarar la ubicación de los servidores (Anexo 8) y si subcontratas los servicios",
+   "cite": "PCAP p.45"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Revisa y firma el DEUC y el Anexo 4 de trabajadores (sobre A)",
+   "cite": "PCAP p.26–27 · PCAP p.35",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Prepara el Anexo 1 con las prestaciones similares y los certificados de fabricante",
+   "cite": "PCAP p.25 · PCAP p.32",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo 6 con la oferta económica sin IVA y el Anexo 7 con instalaciones y ticketing (sobre B)",
+   "cite": "PCAP p.38 · PCAP p.43",
+   "help": "Rebaja recomendada"
+  },
+  {
+   "when": -3,
+   "task": "Revisa las declaraciones de 24x7 y de intervenciones nocturnas (Anexos 2 y 3) y guarda las palabras clave",
+   "cite": "PCAP p.33–34 · PCAP p.5–6",
+   "help": "Checklist de envío"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Presupuesto: el PCAP 3.2 dice que incluye IVA, pero el cuadro B2 y el apartado H fijan 305.000 € sin IVA",
+   "cite": "PCAP p.2 · PCAP p.23 · PCAP p.28"
+  },
+  {
+   "text": "Pago: la cláusula 18.1 fija pago a 30 días de factura; el cuadro J fija dos pagos (enero 2027 y enero 2028)",
+   "cite": "PCAP p.13 · PCAP p.31"
+  },
+  {
+   "text": "Modelo de oferta: el apartado H cita el Anexo 4, pero el modelo de oferta económica es el Anexo 6",
+   "cite": "PCAP p.28 · PCAP p.38"
+  },
+  {
+   "text": "Penalidades: la cláusula 19.g remite al apartado L, que marca «No»",
+   "cite": "PCAP p.17 · PCAP p.31"
+  },
+  {
+   "text": "Lotes: la cláusula 10.1 habla de lotes indicados en el apartado A, que indica que no hay lotes",
+   "cite": "PCAP p.5 · PCAP p.23"
+  },
+  {
+   "text": "Horas de asistencia: 100 h/año o 200 h para toda la duración; no queda claro si es tope anual o total",
+   "cite": "PPT p.3–4"
+  },
+  {
+   "text": "Fórmula de precio no reproducida completa en el texto del pliego",
+   "cite": "PCAP p.28–29"
+  }
+ ]
+}

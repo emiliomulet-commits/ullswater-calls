@@ -1,0 +1,206 @@
+{
+ "schema": 1,
+ "id": "20934973",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento y administración de Documentum de Correos",
+ "buyer": "Correos",
+ "buyer_key": "Sociedad Estatal Correos y Telégrafos, S.A. S.M.E.",
+ "province": "Madrid",
+ "cpv": "72267100",
+ "ref": "MT270004",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=ed4GgxVVmtht5r0ngvMetA%3D%3D",
+ "deadline": "2026-12-21",
+ "deadline_time": "10:00",
+ "questions_until": "2026-12-15",
+ "questions_cite": "PCAP p.8",
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "Plataforma de Contratación de Correos",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Mantenimiento y soporte de Documentum y CYA HotBackup, más bolsa de horas",
+   "budget": 514868.3,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.37",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no hay división en lotes.",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 259366.7,
+   "label": "Solvencia económica",
+   "rule": "Volumen de negocios del mejor año de los tres últimos de al menos 259.366,70 €, en el ámbito del contrato",
+   "question": "¿Cuál fue tu volumen de negocios en tu mejor año de los tres últimos, en servicios de este tipo?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 181556.69,
+   "label": "Solvencia técnica",
+   "rule": "Dos servicios similares en los tres últimos años que sumen al menos 181.556,69 € en el año de mayor ejecución",
+   "question": "¿Cuánto suman tus servicios similares en el año de mayor ejecución de los tres últimos años?",
+   "unit": "€",
+   "cite": "PCAP p.7",
+   "proof": "Certificados de buena ejecución expedidos por el cliente"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Consultor certificado",
+   "rule": "Un consultor con Technical Fundamentals, Administration Fundamentals y Partner Support, y 5 años administrando Documentum o equivalente",
+   "question": "¿Tienes una persona con las tres certificaciones (Technical Fundamentals, Administration Fundamentals y Partner Support) y 5 años administrando Documentum o equivalente?",
+   "cite": "PCAP p.7 · PCAP p.28",
+   "proof": "Certificados y CV sin datos personales"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (importe total)",
+   "pts": 100,
+   "formula": "linear_min",
+   "how": "Puntos = 100 × (1 − (Pon − Pse) / PL). Pon es tu importe, Pse el más barato y PL el presupuesto de licitación (514.868,30 € sin IVA). Cada 5.148,68 € de diferencia con la más barata resta 1 punto.",
+   "note": "Fórmula literal del Anexo VIII. Se mide sobre el presupuesto, no sobre la oferta más barata.",
+   "cite": "PCAP p.46"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.11",
+  "note": "El pliego no fija un porcentaje para licitador único: solo dice que se mide frente al presupuesto de licitación."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 320,
+  "note": "Bolsa mínima de 320 horas más el mantenimiento y soporte 24x7. El pliego no indica las horas de mantenimiento."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "provisional": false,
+  "cite": "PCAP p.13"
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades del 5 % de la cuota trimestral por cada incumplimiento de acuerdos de nivel de servicio, acumulables",
+   "cite": "PCAP p.35",
+   "weight": 3
+  },
+  {
+   "id": "payment",
+   "label": "Pago a 60 días naturales desde la recepción de la factura",
+   "cite": "PCAP p.20",
+   "weight": 2
+  },
+  {
+   "id": "security",
+   "label": "Requisitos de ciberseguridad y penalidades por vulnerabilidades sin subsanar (hasta 2.000 € por día)",
+   "cite": "PCAP p.53 · PCAP p.61–63",
+   "weight": 2
+  },
+  {
+   "id": "migration",
+   "label": "Costes de migración y compatibilidad a cargo del adjudicatario si ofrece otra solución",
+   "cite": "PCAP p.4–5",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admiten medios externos si se demuestra que los tendrás para el contrato (compromiso de disposición).",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.10–11 · PCAP p.17–19"
+ },
+ "specific_checks": [
+  {
+   "text": "Las tareas críticas (administración, usuarios y permisos, seguridad, copias, cambios de arquitectura e incidencias críticas) no se pueden subcontratar",
+   "cite": "PCAP p.18–19"
+  },
+  {
+   "text": "Debes indicar en la oferta qué parte subcontratas, su importe y su nombre o perfil",
+   "cite": "PCAP p.17"
+  },
+  {
+   "text": "Si ofreces otra solución, debes acreditar equivalencia funcional, técnica, operativa y de interoperabilidad",
+   "cite": "PCAP p.4–5"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -6,
+   "task": "Haz las preguntas que necesites por la Plataforma de Correos antes del 15 de diciembre",
+   "cite": "PCAP p.8",
+   "help": "Lista de dudas (próximamente)"
+  },
+  {
+   "when": -8,
+   "task": "Revisa y firma el DEUC y el Anexo IV con las declaraciones (sobre 1)",
+   "cite": "PCAP p.9–10 · PCAP p.41",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo IX con el importe de cada producto sin superar los máximos, y el total (sobre 2)",
+   "cite": "PCAP p.47–48",
+   "help": "Cuadro de importes máximos (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Prepara el compromiso de adscripción (Anexo XV) y el CV del consultor sin datos personales",
+   "cite": "PCAP p.41 · PCAP p.68",
+   "help": "Plantilla del compromiso (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Prepara la lista de subcontratistas con su parte del contrato e importe",
+   "cite": "PCAP p.17",
+   "help": "Plantilla (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El archivo PPT repite el texto del PCAP: no hay pliego técnico separado",
+   "cite": "PCAP p.1 · PPT p.1"
+  },
+  {
+   "text": "El pliego manda presentar en la Plataforma de Correos, pero el anuncio figura en PLACSP",
+   "cite": "PCAP p.8 · ANU"
+  },
+  {
+   "text": "La anualidad media de 259.366,70 € no cuadra con dividir la base entre 2 años (257.434,15 €)",
+   "cite": "PCAP p.6–7 · PCAP p.39"
+  },
+  {
+   "text": "La facturación remite al Anexo X en vez de al Anexo IX (modelo económico)",
+   "cite": "PCAP p.21"
+  },
+  {
+   "text": "Hay tres anualidades (2027–2029) sin fecha de inicio, así que no cuadran con 24 meses",
+   "cite": "PCAP p.5–6"
+  },
+  {
+   "text": "La hora de cierre y la fecha de publicación no aparecen en el pliego (vienen del anuncio)",
+   "cite": "ANU · PCAP p.8"
+  }
+ ]
+}

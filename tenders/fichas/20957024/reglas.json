@@ -1,0 +1,207 @@
+{
+ "schema": 1,
+ "id": "20957024",
+ "reviewed": "2026-11-29",
+ "title": "Renovación de Tenable One y gestión de vulnerabilidades para Ibermutua",
+ "buyer": "IBERMUTUA, Mutua Colaboradora con la Seguridad Social nº 274",
+ "buyer_key": "Dirección General de IBERMUTUA, Mutua Colaboradora con la Seguridad Social nº 274",
+ "province": "Madrid",
+ "cpv": "48730000",
+ "ref": "CG-2026/2815/0130",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=QS9%2B4Pha%2FFiHCIsjvJ3rhQ%3D%3D",
+ "deadline": "2026-12-04",
+ "deadline_time": "12:00",
+ "questions_until": "2026-11-28",
+ "questions_cite": "PCAP p.18",
+ "opening_days": null,
+ "opening_cite": "El pliego no fija fecha de apertura (PCAP p.34)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Renovación de Tenable One y Splunk Enterprise, con servicio de operación y gestión de vulnerabilidades",
+   "budget": 155400.0,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: una sola oferta por empresa.",
+ "lots_rule_cite": "PCAP p.4",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 200000,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 200.000 € en el año de mayor volumen de los tres últimos ejercicios cerrados",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año de los tres últimos ejercicios cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.13",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil o certificado del registrador (PCAP p.17–18)"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 150000,
+   "label": "Solvencia técnica",
+   "rule": "Contratos análogos por al menos 150.000 € en el año de mayor ejecución de los últimos tres",
+   "question": "¿Cuál fue el importe de tus contratos de servicios análogos en tu año de mayor ejecución de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.13",
+   "proof": "Relación de contratos y certificados de buena ejecución (PCAP p.18)"
+  },
+  {
+   "id": "platinum",
+   "kind": "yesno",
+   "label": "Certificado Platinum Partner de Tenable",
+   "rule": "Tener el certificado Platinum Partner del fabricante Tenable a la fecha final de presentación de ofertas",
+   "question": "¿Tienes el certificado Platinum Partner de Tenable vigente a la fecha límite de presentación de ofertas?",
+   "cite": "PCAP p.14",
+   "proof": "Certificado del fabricante (sobre 1, PCAP p.17)"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (precio)",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "La oferta más barata obtiene 100 puntos y el resto, de forma proporcional: 100 × (oferta más baja / tu oferta). Precio sin IVA; tope 155.400 €.",
+   "cite": "PCAP p.15"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.15–16",
+  "note": "Un solo licitador: más de 25 puntos por debajo del presupuesto. Tres o más: más de 10 puntos por debajo de la media (excluyendo la oferta más cara si supera la media en más de 10); siempre es desproporcionada una baja de más de 25 puntos. Con dos licitadores el pliego fija más de 20 puntos por debajo de la otra oferta, que la calculadora no modela: conviene confirmarlo. El aceptación del 50 % es un supuesto de cálculo."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 600,
+  "note": "600 horas de servicio profesional en 12 meses (PCAP p.6 · PPT p.3)"
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.7",
+  "note": "No se exige garantía provisional ni definitiva; devolución en 2 meses si la hubiera."
+ },
+ "risk_flags": [
+  {
+   "id": "payment_hours",
+   "label": "El 20 % del precio depende de las horas validadas por Ibermutua (600 horas)",
+   "cite": "PCAP p.6 · PPT p.3",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por no facturar en FACE, por la condición social y por incumplir compromisos u obligaciones esenciales (1 % a 10 % del precio)",
+   "cite": "PCAP p.10 · PCAP p.53",
+   "weight": 2
+  },
+  {
+   "id": "continuity",
+   "label": "Continuidad sin interrupciones desde el 15/12/2026 y soporte 12×5, sin prórroga prevista",
+   "cite": "PPT p.2 · PPT p.4 · PCAP p.6",
+   "weight": 2
+  },
+  {
+   "id": "ambiguity",
+   "label": "Contradicciones del pliego: anualidad 2028, modificación del 20 % y tipo de contrato",
+   "cite": "PCAP p.5 · PCAP p.11 · PCAP p.4",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a la solvencia de otra entidad con compromiso de disponibilidad durante todo el contrato y DEUC de esa entidad",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.25 · PCAP p.31 · PCAP p.120 · PCAP p.10"
+ },
+ "specific_checks": [
+  {
+   "text": "Certificado Platinum Partner de Tenable vigente a la fecha límite de presentación de ofertas",
+   "cite": "PCAP p.14 · PCAP p.17"
+  },
+  {
+   "text": "Oferta técnica conforme al PPT en el sobre 2; si incumple el pliego técnico, puede ser rechazada",
+   "cite": "PCAP p.17 · PCAP p.32"
+  },
+  {
+   "text": "Precio sin IVA igual o inferior a 155.400 €; por encima se rechaza",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "Si subcontratas parte del servicio, no puede ser la totalidad; hay que aportar el anexo V.5 y comunicar antes de empezar",
+   "cite": "PCAP p.10 · PCAP p.130"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -6,
+   "task": "Envía las preguntas por la Plataforma antes del 28 de noviembre (anualidad 2028, modificación del 20 %, garantía, oferta técnica del sobre 2, Anexos II.2 y II.11)",
+   "cite": "PCAP p.18",
+   "help": "Preguntas tipo para el órgano (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Reúne el certificado Platinum Partner, las cuentas anuales y la relación de contratos de los últimos tres años (sobre 1)",
+   "cite": "PCAP p.13–14 · PCAP p.17–18",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -4,
+   "task": "Revisa y firma el DEUC y las declaraciones de los Anexos II.9, II.10, II.12 y II.14 a II.17 (sobre 1)",
+   "cite": "PCAP p.29–30 · PCAP p.65",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Prepara el Anexo III.1 con el precio sin IVA y la oferta técnica conforme al PPT (sobre 2)",
+   "cite": "PCAP p.17 · PCAP p.118",
+   "help": "Rebaja recomendada frente a la media de ofertas"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La tabla de anualidades pone importes en 2026, 2027 y 2028, pero el plazo es de 12 meses (15/12/2026 a 14/12/2027)",
+   "cite": "PCAP p.5 · PCAP p.6"
+  },
+  {
+   "text": "El cuadro dice que no cabe modificar el contrato, pero admite hasta un 20 % del importe",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "La garantía definitiva figura como no exigida, pero hay modelos de aval y de seguro de caución",
+   "cite": "PCAP p.7 · PCAP p.124 · PCAP p.126"
+  },
+  {
+   "text": "El contrato se califica de suministro y CPV de software, pero incluye 600 horas de servicios profesionales",
+   "cite": "PCAP p.4 · PCAP p.6"
+  },
+  {
+   "text": "El sobre 2 exige oferta técnica conforme al PPT, pero ningún criterio la puntúa",
+   "cite": "PCAP p.14 · PCAP p.17"
+  },
+  {
+   "text": "La cláusula 13.1 exige los Anexos II.2 y II.11, que el cuadro resumen marca como no obligatorios",
+   "cite": "PCAP p.29 · PCAP p.65"
+  },
+  {
+   "text": "El pliego no fija la fecha de cierre; la de 4 de diciembre de 2026 a las 12:00 procede del anuncio y debe verificarse en la Plataforma",
+   "cite": "PCAP p.18"
+  }
+ ]
+}

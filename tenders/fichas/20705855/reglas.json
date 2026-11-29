@@ -1,0 +1,312 @@
+{
+ "schema": 1,
+ "id": "20705855",
+ "reviewed": "2026-11-29",
+ "title": "Soporte informático a los usuarios de FIAP y gestión de sus sistemas y redes",
+ "buyer": "FIAP (Fundación para la Internacionalización de las Administraciones Públicas)",
+ "buyer_key": "Dirección de la Fundación para la Internacionalización de las Administraciones Públicas",
+ "province": "Madrid",
+ "cpv": "72611000",
+ "ref": "SEGE-2026-024",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=XPb79ox2D9%2BOUi78BmzhOQ%3D%3D",
+ "deadline": "2026-12-14",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": null,
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 40,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio único: soporte CAU y gestión de aplicativos, sistemas y redes",
+   "budget": 250592.0,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.1–2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: una sola adjudicación.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 5.2,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor de los 3 últimos ejercicios de al menos 1.303.078,40 € (100 % del valor estimado)",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año de los 3 últimos?",
+   "unit": "€",
+   "cite": "PCAP p.4",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 3.9,
+   "label": "Solvencia técnica",
+   "rule": "Contratos de igual o similar naturaleza en los últimos 3 años por al menos el 75 % del valor estimado (977.308,80 €)",
+   "question": "¿Cuánto has facturado en contratos de servicios similares (soporte, CAU, sistemas) en los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Certificados de buena ejecución de los clientes"
+  },
+  {
+   "id": "iso",
+   "kind": "yesno",
+   "label": "Certificados de calidad",
+   "rule": "ISO 20000-1, ISO 9001 e ISO 27001, o equivalentes",
+   "question": "¿Tienes certificados vigentes ISO 20000-1, ISO 9001 e ISO 27001 (o equivalentes)?",
+   "cite": "PCAP p.5",
+   "proof": "Copia de los certificados"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Perfiles mínimos",
+   "rule": "Nivel 1 (4 años), nivel 2 (15 años), intermedio (10 años) y sistemas y redes (5 años) en puestos similares, con currículum",
+   "question": "¿Tienes un equipo con esa experiencia mínima para cada perfil?",
+   "cite": "PCAP p.5–10",
+   "proof": "Currículums de cada perfil"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro (solo empresas de nueva creación)",
+   "rule": "Seguro de responsabilidad civil por el mismo importe del contrato",
+   "question": "Si eres de nueva creación, ¿tienes seguro de responsabilidad civil por el importe exigido?",
+   "cite": "PCAP p.5",
+   "proof": "Póliza"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "n1",
+   "label": "Técnico de soporte CAU (nivel 1)",
+   "short": "soporte nivel 1"
+  },
+  {
+   "id": "n2",
+   "label": "Técnico de soporte avanzado (nivel 2)",
+   "short": "nivel 2"
+  },
+  {
+   "id": "int",
+   "label": "Técnico intermedio CAU (nivel 1/2 sin coordinación)",
+   "short": "intermedio"
+  },
+  {
+   "id": "sr",
+   "label": "Técnico de sistemas y redes",
+   "short": "sistemas y redes"
+  }
+ ],
+ "roles_question": "¿Cumple cada perfil la experiencia mínima exigida (nivel 1: 4 años; nivel 2: 15 años; intermedio: 10 años; sistemas y redes: 5 años)?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (precio por partidas)",
+   "pts": 50,
+   "formula": "proportional",
+   "k_pct": null,
+   "single_k_pct": null,
+   "how": "Cinco partidas con puntos máximos de 12, 11, 7, 16 y 4. Cada partida puntúa según el precio más bajo entre el precio tuyo. Si la partida coincide con el máximo, vale 0.",
+   "cite": "PCAP p.16–17"
+  },
+  {
+   "id": "cert",
+   "kind": "choice",
+   "name": "Certificaciones del equipo de nivel 2",
+   "pts": 10,
+   "question": "¿En cuántos de los cuatro ámbitos (Microsoft, VMware, Fortinet, Veeam) tiene tu equipo de nivel 2 certificaciones oficiales vigentes?",
+   "options": [
+    {
+     "label": "Los cuatro ámbitos",
+     "pts": 10
+    },
+    {
+     "label": "Tres ámbitos",
+     "pts": 8
+    },
+    {
+     "label": "Dos ámbitos",
+     "pts": 5
+    },
+    {
+     "label": "Un ámbito",
+     "pts": 2
+    },
+    {
+     "label": "Ninguno",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.14–16"
+  },
+  {
+   "id": "memoria_cau",
+   "kind": "judgement",
+   "name": "Memoria técnica: servicio CAU",
+   "pts": 20,
+   "how": "Excelente 20, alta 15, media 10, baja 5, insuficiente 0",
+   "note": "Una sola memoria para ambos criterios, de máximo 40 páginas. Mínimo para seguir: 20 de 40 puntos.",
+   "cite": "PCAP p.13–14"
+  },
+  {
+   "id": "memoria_sr",
+   "kind": "judgement",
+   "name": "Memoria técnica: sistemas, aplicativos y redes",
+   "pts": 20,
+   "how": "Excelente 20, alta 15, media 10, baja 5, insuficiente 0",
+   "note": "Misma memoria que el criterio CAU. Mínimo conjunto: 20 de 40 puntos.",
+   "cite": "PCAP p.13–14"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.17–18",
+  "note": "Con dos ofertas, la regla es 20 puntos por debajo de la otra. Además, el requisito del 85 % sobre el resto de criterios es poco claro; confirmar con FIAP."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 7840,
+  "note": "Horas anuales de referencia: 3 perfiles CAU × 1.816 h, técnico de sistemas 1.992 h y bolsa de 400 h. Son horas de referencia, no un compromiso."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.19",
+  "note": "5 % del presupuesto. El pliego no aclara si es con o sin IVA (12.529,60 € sobre 250.592 €). Garantía provisional y complementaria: no indicadas."
+ },
+ "risk_flags": [
+  {
+   "id": "volume",
+   "label": "Presupuesto estimativo: no hay horas mínimas garantizadas",
+   "cite": "PCAP p.2 · PPT p.11",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora, ANS y falta de registro sobre el importe del contrato",
+   "cite": "PCAP p.22–29",
+   "weight": 3
+  },
+  {
+   "id": "staff",
+   "label": "Eres el empleador: responsabilidad laboral, reposición de ausencias y mantener indemne a FIAP",
+   "cite": "PPT p.13–14",
+   "weight": 2
+  },
+  {
+   "id": "security",
+   "label": "ENS categoría media como mínimo y RGPD como obligación esencial",
+   "cite": "PCAP p.19 · PCAP p.31",
+   "weight": 2
+  },
+  {
+   "id": "prices",
+   "label": "Sin revisión de precios en todo el contrato (hasta 60 meses)",
+   "cite": "PCAP p.2",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite usar la solvencia de otras entidades (Anexo I.A, punto 19). El pliego no fija límites específicos.",
+  "ute": true,
+  "subcontracting": null,
+  "cite": "PCAP p.35–36"
+ },
+ "specific_checks": [
+  {
+   "text": "Ningún precio unitario puede superar el presupuesto máximo de la partida; un precio superior es motivo de exclusión",
+   "cite": "PCAP p.42–43"
+  },
+  {
+   "text": "No pongas datos de los criterios con fórmula en la memoria técnica; si lo haces, te excluyen sin subsanación",
+   "cite": "PCAP p.3–4 · PCAP p.14"
+  },
+  {
+   "text": "La memoria técnica no puede superar 40 páginas (Arial 10, interlineado simple); lo que exceda no se valora",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "Debes aportar el currículum de cada perfil y las certificaciones del equipo de nivel 2 antes de la adjudicación",
+   "cite": "PCAP p.9–10 · PCAP p.15"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Pide acceso a la arquitectura por correo a juridico@fiap.gob.es y envía el acuerdo de confidencialidad firmado (opcional)",
+   "cite": "PCAP p.4",
+   "help": "Plazo estimado de entrega: al menos 5 días hábiles"
+  },
+  {
+   "when": -7,
+   "task": "Prepara el sobre 1: DEUC, Anexo I.A y Anexo I.B firmados",
+   "cite": "PCAP p.3 · PCAP p.32–41",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Redacta la memoria técnica del sobre 2 (máximo 40 páginas, sin datos de fórmulas)",
+   "cite": "PCAP p.14",
+   "help": "Lo que puntúa cada apartado según el diagnóstico"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el Anexo II del sobre 3 con precios por partida y certificaciones marcadas",
+   "cite": "PCAP p.42–43",
+   "help": "Simulación de puntos por partida"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El cuadro dice «presupuesto máximo limitativo» (p.1) y luego «presupuesto máximo estimativo» sin compromiso (p.2)",
+   "cite": "PCAP p.1 · PCAP p.2"
+  },
+  {
+   "text": "Línea 1.2 de la tabla: 1.816 h × 30 € = 54.480 €, pero pone 54.448 €. El subtotal de 148.912 € cuadra con 54.480 €",
+   "cite": "PCAP p.2"
+  },
+  {
+   "text": "El PPT habla de hasta 3 FTE; el CCP tiene 3 perfiles CAU y 1 de sistemas. El coordinador CAU del precio no tiene perfil exigido en la adscripción",
+   "cite": "PPT p.2 · PCAP p.2 · PCAP p.5–10"
+  },
+  {
+   "text": "La solvencia económica pide el 100 % del valor estimado (1,3 M€); verificar si es anual o total",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "La garantía definitiva del 5 % se calcula sobre «presupuesto» sin aclarar si incluye IVA",
+   "cite": "PCAP p.19"
+  },
+  {
+   "text": "No se aclara si se piden los tres certificados ISO o basta con uno",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "Baja anormal: el criterio del 85 % sobre el resto de criterios no es claro",
+   "cite": "PCAP p.18"
+  },
+  {
+   "text": "El desempate y la garantía provisional no aparecen en el cuadro; remiten al pliego modelo no recibido",
+   "cite": "PCAP p.1 · PCAP p.19"
+  },
+  {
+   "text": "El plazo de presentación es de 30 días naturales, pero no hay fecha de publicación para verificarlo; el anuncio fija el cierre el 14/12/2026",
+   "cite": "PCAP p.3 · anuncio"
+  }
+ ]
+}

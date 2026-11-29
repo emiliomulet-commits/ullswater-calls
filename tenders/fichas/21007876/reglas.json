@@ -1,0 +1,214 @@
+{
+ "schema": 1,
+ "id": "21007876",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento de los servidores HPE del CEDEX (Madrid)",
+ "buyer": "CEDEX",
+ "buyer_key": "Centro de Estudios y Experimentación de Obras Públicas (CEDEX)",
+ "province": "Madrid",
+ "cpv": "50300000",
+ "ref": "No indicado en los pliegos",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=4iemCPx5%2FQcadbH3CysQuQ%3D%3D",
+ "deadline": "2026-12-14",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-08",
+ "questions_cite": "PCAP p.6",
+ "opening_days": null,
+ "opening_cite": "PCAP p.20",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Mantenimiento de 4 servidores y 1 cabina HPE, más bolsa de 48 horas",
+   "budget": 27253.02,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.1 · PPT p.4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: el contrato no se divide.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "hpe_partner",
+   "kind": "yesno",
+   "label": "Certificado HPE",
+   "rule": "HPE Partner Gold Services Specialist con HPE Partner Ready Service Delivery, o autorización expresa del fabricante. Debe cumplirse al cierre y al firmar el contrato",
+   "question": "¿Tienes el certificado HPE Partner Gold Services Specialist con la acreditación HPE Partner Ready Service Delivery, o una autorización por escrito del fabricante para dar este servicio?",
+   "cite": "PPT p.1",
+   "proof": "Certificado HPE y, en su caso, autorización del fabricante"
+  },
+  {
+   "id": "reg",
+   "kind": "yesno",
+   "label": "Inscripción en el ROLECSP",
+   "rule": "Estar inscrito en el Registro Oficial de Licitadores en la fecha de cierre, o haber pedido la inscripción antes",
+   "question": "¿Estás inscrito en el Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público?",
+   "cite": "PCAP p.18",
+   "proof": "Certificado de inscripción o acuse de solicitud"
+  },
+  {
+   "id": "response",
+   "kind": "yesno",
+   "label": "Soporte in situ en Madrid",
+   "rule": "Respuesta in situ al siguiente día hábil, con devolución de llamada en 2 horas",
+   "question": "¿Puedes atender en las instalaciones del CEDEX en Madrid al día siguiente hábil de una incidencia?",
+   "cite": "PPT p.1",
+   "proof": "Personal propio o acuerdo de servicio con el fabricante"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "ENS y productos CPSTIC",
+   "rule": "Cumplir el ENS en categoría media y usar productos del catálogo CPSTIC o certificados según el art. 19 del ENS",
+   "question": "¿Puedes cumplir el Esquema Nacional de Seguridad en categoría media y usar productos del catálogo CPSTIC o certificados?",
+   "cite": "PCAP p.32 · PPT p.1–2",
+   "proof": "Políticas de seguridad y certificados de los productos"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "linear_min",
+   "k_pct": null,
+   "how": "Puntúa la baja sobre el presupuesto base sin IVA. Si la dispersión es menor de 5, la fórmula es proporcional a la oferta más económica; si no, lineal. El pliego menciona un «importe umbral» sin definirlo del todo.",
+   "cite": "PCAP p.8–9"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.9",
+  "note": "El pliego remite al art. 85 RGLCAP sin escribir la cifra. Usamos 10 unidades porcentuales sobre la media y 25 % si solo hay una oferta, como supuesto a confirmar con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 48,
+  "note": "Bolsa de 48 horas para la vigencia; el mantenimiento es precio fijo (PPT p.3–4)"
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.7 · PCAP p.12",
+  "note": "El pliego no exige garantía"
+ },
+ "risk_flags": [
+  {
+   "id": "hpe_cert",
+   "label": "Certificado HPE exigido antes de adjudicar; sin él, no se puede adjudicar",
+   "cite": "PPT p.1",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 10 % por cada una y el 50 % en total",
+   "cite": "PCAP p.11 · PCAP p.28",
+   "weight": 2
+  },
+  {
+   "id": "data",
+   "label": "Protección de datos: incumplir es causa de resolución sin indemnización",
+   "cite": "PCAP p.33",
+   "weight": 2
+  },
+  {
+   "id": "withdrawal",
+   "label": "Penalidad del 3 % del presupuesto sin IVA si se retira la oferta o no se presenta documentación",
+   "cite": "PCAP p.25",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se contempla en el pliego, aunque la solvencia está exenta",
+  "ute": true,
+  "subcontracting": null,
+  "subcontracting_note": "Contradictorio: el cuadro dice «No procede», pero se permite subcontratar con indicación en la oferta",
+  "cite": "PCAP p.19 · PCAP p.12 · PCAP p.24"
+ },
+ "specific_checks": [
+  {
+   "text": "Tener el certificado HPE Partner Gold Services Specialist con la acreditación Partner Ready Service Delivery, o autorización del fabricante, al cierre y al firmar el contrato",
+   "cite": "PPT p.1"
+  },
+  {
+   "text": "Cumplir el ENS en categoría media y usar productos del catálogo CPSTIC o certificados según el art. 19 del ENS",
+   "cite": "PCAP p.32 · PPT p.1–2"
+  },
+  {
+   "text": "Indicar en la oferta si se subcontratan servidores o servicios asociados, con nombre o perfil del subcontratista",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "Acceso al CPD restringido al mínimo de personas necesario por seguridad",
+   "cite": "PCAP p.1"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Confirma la vigencia del certificado HPE Partner y la acreditación de servicio técnico autorizado",
+   "cite": "PPT p.1",
+   "help": "Requisito previo a la adjudicación"
+  },
+  {
+   "when": -7,
+   "task": "Prepara la declaración responsable (Anexo 1) y la oferta económica (Anexo 4)",
+   "cite": "PCAP p.36–41",
+   "help": "Modelos incluidos en el pliego"
+  },
+  {
+   "when": -6,
+   "task": "Envía las preguntas antes de la fecha límite",
+   "cite": "PCAP p.6",
+   "help": "Último día: 8 de diciembre de 2026"
+  },
+  {
+   "when": -1,
+   "task": "Presenta la oferta completa por la Plataforma antes de las 23:59",
+   "cite": "PCAP p.15–16",
+   "help": "Revisa el justificante de presentación"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Costes directos: el texto dice 21.350,02 € y la tabla 22.901,70 €",
+   "cite": "PCAP p.4 · PCAP p.5"
+  },
+  {
+   "text": "Subcontratación: el cuadro dice «No procede», pero el pliego permite subcontratar",
+   "cite": "PCAP p.12 · PCAP p.27"
+  },
+  {
+   "text": "Recurso especial: el valor estimado de 45.421,70 € queda por debajo del umbral de 100.000 € para servicios; confirmar",
+   "cite": "PCAP p.1 · PCAP p.35"
+  },
+  {
+   "text": "Baja anormal: el pliego remite al art. 85 RGLCAP sin cifra; el 10 y el 25 % son supuestos",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "Fórmula del precio: menciona un «importe umbral» sin definir del todo",
+   "cite": "PCAP p.8–9"
+  },
+  {
+   "text": "Adscripción de medios: obligación esencial sin detalle de medios en el apartado II.3",
+   "cite": "PCAP p.18 · PCAP p.6"
+  },
+  {
+   "text": "Anualidades: 2028 con 10.992,08 € en PCAP y 10.992,05 € anuales en PPT",
+   "cite": "PCAP p.3 · PPT p.4"
+  }
+ ]
+}

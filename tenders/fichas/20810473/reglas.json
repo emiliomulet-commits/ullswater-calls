@@ -1,0 +1,328 @@
+{
+ "schema": 1,
+ "id": "20810473",
+ "reviewed": "2026-11-29",
+ "title": "Oficina técnica de observabilidad para EJIE (Gobierno Vasco)",
+ "buyer": "EJIE, S.A.",
+ "buyer_key": "EJIE, S.A. - Sociedad Informática del Gobierno Vasco",
+ "province": "Álava",
+ "cpv": "72600000",
+ "ref": "EJIE-2026-134",
+ "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso753319/es_doc/index.html",
+ "deadline": "2026-12-04",
+ "deadline_time": "09:00",
+ "questions_until": "2026-11-22",
+ "questions_cite": "PCAP p.2",
+ "opening_days": null,
+ "opening_cite": "PCAP p.74–75",
+ "platform": "KontratazioA (Plataforma de licitación electrónica de Gobierno Vasco)",
+ "envelopes": 3,
+ "judgement_pts": 49,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio completo (no hay lotes)",
+   "budget": 1740000,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.12 · PCAP p.17",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes; un único adjudicatario.",
+ "lots_rule_cite": "PCAP p.12",
+ "requirements": [
+  {
+   "id": "tech_service",
+   "kind": "number_min",
+   "min": 500000,
+   "label": "Solvencia técnica: servicios de observabilidad",
+   "rule": "Al menos 2 servicios similares de oficinas de observabilidad, finalizados en los 3 años anteriores al cierre, por 500.000 € acumulados sin IVA",
+   "question": "¿Cuánto has facturado (sin IVA) en servicios de oficina de observabilidad finalizados en los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.33",
+   "proof": "Certificados de buena ejecución (o declaración responsable con documentos si el cliente es EJIE)"
+  },
+  {
+   "id": "insurance",
+   "kind": "number_min",
+   "min": 1740000,
+   "label": "Seguro de responsabilidad civil profesional",
+   "rule": "Suma asegurada igual al presupuesto base sin IVA (1.740.000 €)",
+   "question": "¿Qué suma asegurada tiene tu seguro de responsabilidad civil profesional (€)?",
+   "unit": "€",
+   "cite": "PCAP p.33",
+   "proof": "Copia de la póliza y último recibo"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Perfiles del equipo con experiencia",
+   "rule": "Responsable de servicio, consultor, SRE, automatización, gestor de eventos (5 años cada uno), referente (2 años) y gestor de monitorización con experiencia en Nagios, Check_MK y otras herramientas",
+   "question": "¿Tienes personas para cada uno de estos perfiles con la experiencia exigida en observabilidad?",
+   "cite": "PCAP p.34–35",
+   "proof": "CV con fechas y funciones"
+  },
+  {
+   "id": "certs",
+   "kind": "yesno",
+   "label": "Certificaciones del equipo",
+   "rule": "Dynatrace Professional, Elastic (Solutions Architect o Engineer) y ServiceNow CIS-EM, o equivalentes. Se admite compromiso de obtenerlas en 4 meses",
+   "question": "¿Tienes las certificaciones de Dynatrace, Elastic y ServiceNow para tu equipo, o te comprometes a obtenerlas en 4 meses?",
+   "cite": "PCAP p.35",
+   "proof": "Certificados o compromiso firmado"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificado ENS (categoría MEDIA)",
+   "rule": "Certificado de conformidad con el Esquema Nacional de Seguridad de organismo independiente, antes de la adjudicación",
+   "question": "¿Tienes el certificado de conformidad con el Esquema Nacional de Seguridad (categoría MEDIA) o estás en proceso de obtenerlo?",
+   "cite": "PCAP p.28–29 · PCAP p.41–42",
+   "proof": "Certificado ENS en vigor"
+  },
+  {
+   "id": "igualdad",
+   "kind": "yesno",
+   "label": "Plan de igualdad (si tienes 50 o más personas)",
+   "rule": "Empresas con 50 o más personas trabajadoras deben tener plan de igualdad registrado",
+   "question": "Si tu empresa tiene 50 o más personas trabajadoras, ¿tienes el plan de igualdad registrado?",
+   "cite": "PCAP p.37 · PCAP p.68",
+   "proof": "Certificado de inscripción del plan de igualdad"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 46,
+   "formula": "proportional",
+   "how": "La oferta más baja obtiene 46 puntos; el resto de forma proporcional (46 × oferta más baja ÷ tu oferta). Se valora el total fijo más variable.",
+   "cite": "PCAP p.50"
+  },
+  {
+   "id": "parity",
+   "kind": "choice",
+   "name": "Compromiso de paridad",
+   "pts": 5,
+   "question": "¿Te comprometes a que al menos el 40 % de la plantilla que ejecuta el contrato sean mujeres (o un 15 % por encima de la media de la EPA)?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 5
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.50 · PCAP p.122"
+  },
+  {
+   "id": "org",
+   "kind": "judgement",
+   "name": "Modelo organizativo",
+   "pts": 8,
+   "how": "Excelente 100 %, Buena 75 %, Media 50 %, Deficiente 25 %, No aporta 0 %",
+   "cite": "PCAP p.44"
+  },
+  {
+   "id": "op",
+   "kind": "judgement",
+   "name": "Modelo operativo",
+   "pts": 8,
+   "how": "Excelente 100 %, Buena 75 %, Media 50 %, Deficiente 25 %, No aporta 0 %",
+   "cite": "PCAP p.44–45"
+  },
+  {
+   "id": "madurez",
+   "kind": "judgement",
+   "name": "Modelo de evolución de la madurez",
+   "pts": 8,
+   "how": "Excelente 100 %, Buena 75 %, Media 50 %, Deficiente 25 %, No aporta 0 %",
+   "cite": "PCAP p.45–46"
+  },
+  {
+   "id": "gobierno",
+   "kind": "judgement",
+   "name": "Seguimiento, gobierno y evaluación",
+   "pts": 8,
+   "how": "Excelente 100 %, Buena 75 %, Media 50 %, Deficiente 25 %, No aporta 0 %",
+   "cite": "PCAP p.46"
+  },
+  {
+   "id": "mejora",
+   "kind": "judgement",
+   "name": "Mejora continua",
+   "pts": 5,
+   "how": "Excelente 100 %, Buena 75 %, Media 50 %, Deficiente 25 %, No aporta 0 %",
+   "cite": "PCAP p.46–47"
+  },
+  {
+   "id": "formacion",
+   "kind": "judgement",
+   "name": "Formación continua y desarrollo de capacidades",
+   "pts": 2,
+   "how": "Excelente 100 %, Buena 75 %, Media 50 %, Deficiente 25 %, No aporta 0 %",
+   "cite": "PCAP p.47–48"
+  },
+  {
+   "id": "caso1",
+   "kind": "judgement",
+   "name": "Caso de uso 1",
+   "pts": 5,
+   "how": "Propuesta para dos aplicaciones (tradicional y contenedores). Excelente 100 %, Buena 75 %, Media 50 %, Deficiente 25 %, No aporta 0 %",
+   "cite": "PCAP p.48–49"
+  },
+  {
+   "id": "caso2",
+   "kind": "judgement",
+   "name": "Caso de uso 2",
+   "pts": 5,
+   "how": "Plan de implantación para un cliente y su extensión. Excelente 100 %, Buena 75 %, Media 50 %, Deficiente 25 %, No aporta 0 %",
+   "cite": "PCAP p.49–50"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.51",
+  "note": "Con 3 o más ofertas: más de 20 puntos porcentuales por debajo de la media. Con 2: más de 20 puntos por debajo de la otra. Con una sola: más de 25 % por debajo del presupuesto. La tasa de aceptación es un supuesto nuestro."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 600,
+  "note": "Bolsa máxima de 600 horas en la duración inicial (300 al año); es un techo, no un compromiso de consumo"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.14",
+  "note": "El pliego no fija garantía complementaria por oferta anormal."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 10 % de la facturación, con tabla de penalizaciones sin rellenar",
+   "cite": "PCAP p.18 · PCAP p.23",
+   "weight": 3
+  },
+  {
+   "id": "security",
+   "label": "Incidencias de seguridad con penalidades del 1 % al 5 % y obligación de certificado ENS",
+   "cite": "PCAP p.24–26 · PCAP p.28–29",
+   "weight": 3
+  },
+  {
+   "id": "variable_hours",
+   "label": "Bolsa de horas sin compromiso de consumo: la facturación variable depende de lo que EJIE pida",
+   "cite": "PCAP p.21 · PPT p.8",
+   "weight": 2
+  },
+  {
+   "id": "termination",
+   "label": "EJIE puede terminar el contrato antes con 30 días de preaviso",
+   "cite": "PCAP p.59",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite completar la solvencia con medios de terceros, con su DEUC y disponibilidad efectiva durante la ejecución",
+  "ute": true,
+  "subcontracting": "Permitida, sin tareas críticas reservadas. Declarar porcentaje y perfil en la oferta (Anexo X)",
+  "cite": "PCAP p.70–72 · PCAP p.16 · PCAP p.97"
+ },
+ "specific_checks": [
+  {
+   "text": "Si tu empresa ha participado en preparar este contrato o ha asesorado a EJIE, puede excluirte el órgano de contratación",
+   "cite": "PCAP p.67"
+  },
+  {
+   "text": "No puedes vigilar o coordinar contratos que tú mismo ejecutas, si afecta a la imparcialidad",
+   "cite": "PCAP p.64"
+  },
+  {
+   "text": "El precio no puede aparecer en el sobre de juicio de valor; si aparece, la oferta queda excluida",
+   "cite": "PCAP p.31 · PCAP p.54"
+  },
+  {
+   "text": "Máximo dos decimales en el precio, sin decimales ocultos ni celdas vacías en el Anexo I",
+   "cite": "PCAP p.32"
+  },
+  {
+   "text": "Ofertas por encima del presupuesto máximo (1.740.000 € sin IVA) quedan excluidas",
+   "cite": "PCAP p.19 · PCAP p.76"
+  },
+  {
+   "text": "El equipo que propones es el que ejecuta; las discrepancias entre solvencia y oferta llevan a la exclusión",
+   "cite": "PCAP p.66 · PCAP p.123"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -5,
+   "task": "Revisa el Anexo I: precio con 2 decimales, sin celdas vacías y sin alterar el modelo. No pongas precios en el sobre técnico",
+   "cite": "PCAP p.31–32",
+   "help": "Revisión de formato del Anexo I"
+  },
+  {
+   "when": -4,
+   "task": "Prepara el DEUC y los anexos de capacidad y solvencia (sobre 1): ENS, plan de igualdad, póliza de seguro, certificados y declaraciones",
+   "cite": "PCAP p.68–72 · PCAP p.120",
+   "help": "Lista de documentos del sobre 1"
+  },
+  {
+   "when": -3,
+   "task": "Redacta la memoria técnica de juicio de valor (máximo 80 páginas, Arial 11) con el índice exigido (sobre 2)",
+   "cite": "PCAP p.31–32",
+   "help": "Índice de 8 apartados del pliego"
+  },
+  {
+   "when": -2,
+   "task": "Confirma la plataforma de presentación y la tabla de penalizaciones, y reúne los compromisos de certificación del equipo",
+   "cite": "PCAP p.2 · PCAP p.23 · PCAP p.35",
+   "help": "Dudas para el órgano de contratación"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Los pliegos mencionan KontratazioA y el perfil de EJIE; el anuncio da la hora 09:00 sin que el pliego la fije",
+   "cite": "PCAP p.2 · PCAP p.62"
+  },
+  {
+   "text": "El plazo de preguntas (12 días) venció el 22 de noviembre de 2026; las consultas nuevas ya no se atenderán",
+   "cite": "PCAP p.2"
+  },
+  {
+   "text": "La garantía provisional aparece sin marcar pero con texto (máximo 3 %)",
+   "cite": "PCAP p.14–15"
+  },
+  {
+   "text": "La tabla de penalizaciones aparece como «<Tabla Penalizaciones>» sin rellenar",
+   "cite": "PCAP p.23"
+  },
+  {
+   "text": "El plazo para comunicar subcontratos (20 días) no coincide con el de documentación (15 días naturales antes de formalizar)",
+   "cite": "PCAP p.97 · PCAP p.99"
+  },
+  {
+   "text": "Lugar de ejecución: oficinas de la adjudicataria frente a trabajo en EJIE según condiciones",
+   "cite": "PCAP p.21 · PCAP p.58.4"
+  },
+  {
+   "text": "Las prórrogas se describen como obligatorias sin aclarar a quién obligan",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "El CPV de la cabecera del PCAP incluye 72224000-1, que el anuncio no recoge",
+   "cite": "PCAP p.1"
+  }
+ ]
+}

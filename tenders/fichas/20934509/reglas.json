@@ -1,0 +1,300 @@
+{
+ "schema": 1,
+ "id": "20934509",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento de la red de comunicaciones municipal (fibra, cableado, racks y wifi) en Pozuelo de Alarcón",
+ "buyer": "Ayuntamiento de Pozuelo de Alarcón",
+ "buyer_key": "Junta de Gobierno Local del Ayuntamiento de Pozuelo de Alarcón",
+ "province": "Madrid",
+ "cpv": "32500000",
+ "ref": "2026/PA/041",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=BYvu01MvyRO5HQrHoP3G5A%3D%3D",
+ "deadline": "2026-12-21",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": null,
+ "opening_days": null,
+ "opening_cite": "PCAP p.16",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Mantenimiento integral de la infraestructura de comunicaciones (todo el contrato, sin lotes)",
+   "budget": 180000,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.55",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: el contrato se adjudica como una unidad.",
+ "lots_rule_cite": "PCAP p.52–53",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 270.000 € sin IVA en el mejor de los tres últimos ejercicios",
+   "question": "¿Cuál fue tu facturación sin IVA en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.57–58",
+   "proof": "El pliego no indica el documento; conviene preguntar (habitualmente cuentas anuales)"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 50820,
+   "label": "Solvencia técnica",
+   "rule": "Suministros de similar naturaleza en los últimos 3 años por al menos 50.820 € (IVA incluido)",
+   "question": "¿Cuánto has facturado en suministros o mantenimiento de redes de comunicaciones en los últimos 3 años (con IVA)?",
+   "unit": "€",
+   "cite": "PCAP p.58",
+   "proof": "Certificados de buena ejecución de los clientes o declaración con documentos"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificado ENS nivel medio",
+   "rule": "Certificación de conformidad con el Esquema Nacional de Seguridad, nivel medio, vigente todo el contrato (exigible al adjudicatario)",
+   "question": "¿Tienes certificación de conformidad con el Esquema Nacional de Seguridad en nivel medio?",
+   "cite": "PCAP p.59 · PPT p.26",
+   "proof": "Certificado ENS y declaración de aplicabilidad"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Póliza de 300.000 € por siniestro y año",
+   "question": "¿Tienes un seguro de responsabilidad civil de 300.000 € por siniestro y año, o puedes contratarlo antes de adjudicar?",
+   "cite": "PCAP p.63",
+   "proof": "Póliza y recibo"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price_prev",
+   "kind": "price",
+   "name": "Precio del mantenimiento preventivo",
+   "pts": 27,
+   "formula": "proportional",
+   "how": "27 × OB/OE: la oferta más baja recibe 27 puntos y el resto, proporcionalmente. Precio máximo de 60.000 € sin IVA para 3 años.",
+   "cite": "PCAP p.59"
+  },
+  {
+   "id": "price_corr",
+   "kind": "price",
+   "name": "Baja en precios unitarios (correctivo y evolutivo)",
+   "pts": 54,
+   "formula": "proportional",
+   "how": "Baja única sobre los precios unitarios. 54 × OB/OE, con OB la oferta más económica al aplicar la baja a 120.000 € sin IVA.",
+   "cite": "PCAP p.60"
+  },
+  {
+   "id": "inventory",
+   "kind": "choice",
+   "name": "Inventario de la fibra óptica",
+   "pts": 8,
+   "question": "¿Ofreces un inventario georreferenciado del despliegue actual de fibra?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 8
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.60 · PPT p.24–25"
+  },
+  {
+   "id": "response",
+   "kind": "choice",
+   "name": "Reducción de tiempos de respuesta y resolución",
+   "pts": 5,
+   "question": "¿Qué reducción de tiempos de respuesta y resolución ofreces frente al PPT?",
+   "options": [
+    {
+     "label": "Sin reducción",
+     "pts": 0
+    },
+    {
+     "label": "Reducción de al menos 20 %",
+     "pts": 3
+    },
+    {
+     "label": "Reducción de al menos 30 %",
+     "pts": 4
+    },
+    {
+     "label": "Reducción de al menos 40 %",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.60"
+  },
+  {
+   "id": "preventive_plus",
+   "kind": "choice",
+   "name": "Mantenimiento preventivo reforzado",
+   "pts": 6,
+   "question": "¿Cuántas de estas mejoras ofreces? (2 puntos cada una: fibra semestral, Ethernet semestral en sedes no críticas, wifi trimestral en sedes críticas)",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "Una",
+     "pts": 2
+    },
+    {
+     "label": "Dos",
+     "pts": 4
+    },
+    {
+     "label": "Las tres",
+     "pts": 6
+    }
+   ],
+   "cite": "PCAP p.60–61"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.61",
+  "note": "El pliego no fija el umbral: remite al artículo 85 del RGLCAP. No calcular hasta confirmarlo con el órgano de contratación."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de dedicación. Depende del número de CPD, dependencias y tramos de vía pública."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.9–10 · PCAP p.57",
+  "note": "El Anexo I fija la definitiva en 5 % del preventivo más 6.000 € fijos del correctivo; ver known_issues."
+ },
+ "risk_flags": [
+  {
+   "id": "criteria_breach",
+   "label": "Incumplir lo ofrecido en los criterios: penalidad del 5 % del precio",
+   "cite": "PCAP p.63",
+   "weight": 3
+  },
+  {
+   "id": "security_cert",
+   "label": "Certificado ENS nivel medio que hay que mantener todo el contrato; su incumplimiento puede resolver el contrato",
+   "cite": "PCAP p.59 · PCAP p.65",
+   "weight": 3
+  },
+  {
+   "id": "penalties_delay",
+   "label": "Penalidades por demora: 0,60 € por cada 1.000 € al día",
+   "cite": "PCAP p.33–34",
+   "weight": 2
+  },
+  {
+   "id": "breach_notice",
+   "label": "Notificación de brechas de datos: 3 días según el PCAP y 24 horas según el PPT",
+   "cite": "PCAP p.26 · PPT p.26",
+   "weight": 1
+  },
+  {
+   "id": "payment_retention",
+   "label": "Retención del pago por deudas laborales o con la Seguridad Social",
+   "cite": "PCAP p.48",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito del tercero; ambas empresas responden solidariamente en la solvencia económica",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.7–8 · PCAP p.14 · PCAP p.15 · PCAP p.63"
+ },
+ "specific_checks": [
+  {
+   "text": "Antes de presentar la oferta, confirma que tendrás el certificado ENS de nivel medio: el pliego lo pide para adjudicar y mantener",
+   "cite": "PCAP p.59"
+  },
+  {
+   "text": "Si subcontratas, indícalo en la oferta con la parte, el importe y el perfil del subcontratista",
+   "cite": "PCAP p.15 · PCAP p.64"
+  },
+  {
+   "text": "Si hay contacto habitual con menores, todo el personal debe aportar certificado de delitos sexuales (el pliego no aclara si aplica)",
+   "cite": "PCAP p.47"
+  },
+  {
+   "text": "Para ver el inventario de la red, pídelo por la sede electrónica con el acuerdo de confidencialidad firmado",
+   "cite": "PPT p.28 · ANX p.1–3"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -14,
+   "task": "Pide el inventario de la red por la sede electrónica con el acuerdo de confidencialidad firmado",
+   "cite": "PPT p.28 · ANX p.1–3",
+   "help": ""
+  },
+  {
+   "when": -8,
+   "task": "Prepara la declaración responsable (Anexo III) y el DEUC (sobre 1)",
+   "cite": "PCAP p.13–14 · PCAP p.74–76",
+   "help": ""
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo IV con el precio del preventivo, la baja única y las mejoras (sobre 2)",
+   "cite": "PCAP p.77–78",
+   "help": ""
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El valor estimado (330.000 €) no cuadra con la suma que describe el pliego (180.000 € + 120.000 € de prórrogas + 18.000 € de modificación = 318.000 €)",
+   "cite": "PCAP p.55–56"
+  },
+  {
+   "text": "La garantía definitiva figura como 5 % del importe de adjudicación en el PCAP y como 5 % del preventivo más 6.000 € fijos en el Anexo I",
+   "cite": "PCAP p.9 · PCAP p.57"
+  },
+  {
+   "text": "El crédito reparte 9 meses en 2027 y 3 meses en 2030 (inicio implícito en abril de 2027), mientras que el Anexo I fija el contrato del 1/1/2027 al 31/12/2029",
+   "cite": "PCAP p.56–57"
+  },
+  {
+   "text": "El plazo para notificar brechas de datos es de 3 días en el PCAP y de 24 horas en el PPT",
+   "cite": "PCAP p.26 · PPT p.26"
+  },
+  {
+   "text": "La baja anormal no tiene porcentaje: el pliego remite al artículo 85 del RGLCAP sin cifra",
+   "cite": "PCAP p.61"
+  },
+  {
+   "text": "La solvencia técnica se expresa con IVA (50.820 €) y la económica sin IVA (270.000 €)",
+   "cite": "PCAP p.57–58"
+  },
+  {
+   "text": "La cláusula de subrogación remite a un apartado 31 del Anexo I que no existe",
+   "cite": "PCAP p.47"
+  },
+  {
+   "text": "El PPT incluye un firewall Fortinet en sus anexos y esquema de seguridad, pero no lo incluye en el alcance del servicio",
+   "cite": "PPT p.22 · PPT p.29–30 · PPT p.3–4"
+  }
+ ]
+}

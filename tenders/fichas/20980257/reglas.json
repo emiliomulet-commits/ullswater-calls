@@ -1,0 +1,305 @@
+{
+ "schema": 1,
+ "id": "20980257",
+ "reviewed": "2026-11-29",
+ "title": "Evaluación de proyectos de ayudas de SPRI (Euskadi): 2 lotes",
+ "buyer": "SPRI-Agencia Vasca de Desarrollo Empresarial",
+ "buyer_key": "SPRI-Agencia Vasca de Desarrollo Empresarial",
+ "province": "Bizkaia",
+ "cpv": "79419000",
+ "ref": "2026031",
+ "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso765652/es_doc/index.html",
+ "deadline": "2027-01-12",
+ "deadline_time": "10:00",
+ "questions_until": "2027-01-06",
+ "questions_cite": "PCAP p.17",
+ "opening_days": null,
+ "opening_cite": "PCAP p.26",
+ "platform": "Sistema de licitación electrónica de Euskadi (Kontratazioa Euskadi)",
+ "envelopes": 3,
+ "judgement_pts": 49,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Tecnologías Digitales: Inteligencia Artificial, Ciberseguridad Industrial y Renove Smart Industry",
+   "budget": 220000,
+   "months": 12
+  },
+  {
+   "n": 2,
+   "label": "Promoción Industrial: Dibertsifika",
+   "budget": 87500,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.5–6",
+ "max_lots_award": 2,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin límite de lotes por empresa. El equipo de cada lote debe ser distinto: una misma persona no puede estar en los dos.",
+ "lots_rule_cite": "PCAP p.11 · PPT p.6",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Facturación anual en el mejor de los tres últimos ejercicios de al menos el importe anual del lote: 220.000 € (lote 1) o 87.500 € (lote 2). Si optas a los dos, la cifra es la suma: 307.500 €.",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.12",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Trabajos de igual o similar naturaleza ejecutados en los tres últimos años, con importe anual acumulado en el año de mayor ejecución de al menos el 70 % de la anualidad media del lote: 154.000 € (lote 1) o 61.250 € (lote 2).",
+   "question": "¿Cuánto facturaste en trabajos de evaluación de proyectos de ayudas o similares en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.12 · PCAP p.25",
+   "proof": "Relación de servicios con importes, fechas y destinatario, y certificados del órgano o del cliente"
+  },
+  {
+   "id": "expertise",
+   "kind": "yesno",
+   "label": "Experiencia del equipo",
+   "rule": "Cada persona del equipo tiene al menos 3 años de experiencia en evaluación de expedientes y experiencia en las materias del lote (referencia orientativa: bases de los programas de 2026).",
+   "question": "¿Cada persona de tu equipo tiene al menos 3 años evaluando expedientes de ayudas y experiencia en las materias del lote?",
+   "cite": "PPT p.7",
+   "proof": "Currículum y certificados de experiencia"
+  },
+  {
+   "id": "team_size",
+   "kind": "yesno",
+   "label": "Tamaño del equipo",
+   "rule": "Lote 1: mínimo 2 personas. Lote 2: mínimo 1 persona, que además asume la coordinación y el enlace con SPRI. Ninguna persona puede repetirse entre los dos lotes.",
+   "question": "¿Puedes poner al menos 2 personas en el lote 1 y 1 en el lote 2, sin repetir a nadie?",
+   "cite": "PPT p.6–7",
+   "proof": "Compromiso de adscripción de medios (Anexo II.2)"
+  },
+  {
+   "id": "registry",
+   "kind": "yesno",
+   "label": "Registro de licitadores de Euskadi",
+   "rule": "Alta en el Registro de Licitadores de Euskadi o en el sistema de habilitación temporal, con certificado digital admitido.",
+   "question": "¿Estás dado de alta en el Registro de Licitadores de Euskadi o puedes darte de alta temporal?",
+   "cite": "PCAP p.22–23",
+   "proof": "Certificado de alta en el Registro"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Responsabilidad civil por riesgos profesionales de 220.000 € (lote 1) y 87.500 € (lote 2), contratado antes de la formalización. Si ganas los dos, 307.500 €.",
+   "question": "¿Tienes o puedes contratar antes de firmar un seguro de responsabilidad civil profesional de 220.000 € para el lote 1 y de 87.500 € para el lote 2?",
+   "cite": "PCAP p.8",
+   "proof": "Póliza y justificante de pago"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (precio por unidad)",
+   "pts": 47,
+   "formula": "max_pow4",
+   "how": "Puntos según la baja sobre el precio máximo por unidad (130 € lote 1; 250 € lote 2). Oferta al precio máximo: 0 puntos. Mayor baja: 47 puntos. Fórmula: 47 − 47 × ((%Bmax − %Bi) / %Bmax)^4.",
+   "cite": "PCAP p.15",
+   "note": "La fórmula se calcula frente a la mayor baja de las ofertas (%Bmax), con potencia 4, no frente a una media. Verificar en el motor."
+  },
+  {
+   "id": "training",
+   "kind": "choice",
+   "name": "Formación gratuita al personal de SPRI",
+   "pts": 4,
+   "question": "¿Cuántas sesiones de formación gratuita de 3 horas ofreces durante los 12 meses del contrato?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "1 sesión de 3 horas",
+     "pts": 2
+    },
+    {
+     "label": "2 sesiones de 3 horas",
+     "pts": 4
+    }
+   ],
+   "cite": "PCAP p.15–16 · PCAP p.67"
+  },
+  {
+   "id": "team_eval",
+   "kind": "judgement",
+   "name": "Equipo de trabajo (formación, capacitación y experiencia)",
+   "pts": 27,
+   "how": "Comité de SPRI con escala Excelente (100 %), Buena (75 %), Media (50 %), Básica (25 %) o no aporta (0 %). Subcriterios: formación 5, capacitación en ámbitos del servicio 8, experiencia en proyectos similares 14. Mínimo 50 % en cada subcriterio o exclusión.",
+   "cite": "PCAP p.12–13",
+   "note": "Juicio de valor: el motor no puntúa; se explica en el informe."
+  },
+  {
+   "id": "method",
+   "kind": "judgement",
+   "name": "Metodología y programa de trabajo",
+   "pts": 22,
+   "how": "Idoneidad de la metodología 10, planificación 8 y plan de contingencia 4. Mínimo 50 % en cada subcriterio o exclusión.",
+   "cite": "PCAP p.13–14",
+   "note": "Juicio de valor: el motor no puntúa; se explica en el informe."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 35,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.15",
+  "note": "Con 1 oferta: más de 35 unidades porcentuales bajo el presupuesto. Con 2: más de 30 unidades porcentuales frente a la otra. Con 3 o más: más de 20 unidades porcentuales bajo la media, con reglas de exclusión de ofertas extremas; una baja de más de 35 % es siempre desproporcionada. El caso de 2 ofertas no está cubierto por el tipo below_mean_pp."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas por proyecto. Precio por unidad: 130 € (lote 1) y 250 € (lote 2). Volumen estimado del primer año, no vinculante: 1.690 y 350 proyectos (PPT p.6)."
+ },
+ "guarantee": {
+  "definitive_pct": null,
+  "definitive_eur": {
+   "1": 11000,
+   "2": 3000
+  },
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.7",
+  "note": "El pliego fija importes, no porcentajes. Lote 2: 3.000 € frente al 5 % (4.375 €). Sin garantía provisional ni complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "volume",
+   "label": "Sin volumen mínimo: el precio se paga por unidad evaluada y SPRI no está obligada a demandar un número concreto",
+   "cite": "PCAP p.6",
+   "weight": 3
+  },
+  {
+   "id": "quality_penalty",
+   "label": "Penalidad de hasta el 30 % del importe por unidad si fallan los criterios de calidad",
+   "cite": "PCAP p.9 · PPT p.6",
+   "weight": 3
+  },
+  {
+   "id": "essential",
+   "label": "Incumplir obligaciones esenciales o compromisos ofertados cuesta del 1 % al 10 % y puede llevar a resolver",
+   "cite": "PCAP p.35–36",
+   "weight": 2
+  },
+  {
+   "id": "ip",
+   "label": "Los trabajos son propiedad de SPRI y los derechos de explotación se ceden en exclusiva, para todo el mundo y por el plazo máximo legal",
+   "cite": "PCAP p.35–36",
+   "weight": 2
+  },
+  {
+   "id": "team_changes",
+   "label": "Cambiar a una persona del equipo exige comunicarlo con 15 días hábiles de antelación y esperar autorización de 7 días hábiles",
+   "cite": "PCAP p.31",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite completar la solvencia con medios de otra empresa, con DEUC propio y de cada tercero. El pliego no dice si una misma empresa puede prestar solvencia a dos licitadores.",
+  "ute": true,
+  "subcontracting": {
+   "allowed": true,
+   "text": "Se puede subcontratar la evaluación y valoración de proyectos. No se pueden subcontratar el rol de responsable del proyecto ni la coordinación, supervisión, homogeneización y seguimiento de la evaluación. El pliego no fija porcentaje máximo.",
+   "cite": "PCAP p.9–10"
+  },
+  "cite": "PCAP p.24 · PCAP p.9–10 · PCAP p.12"
+ },
+ "specific_checks": [
+  {
+   "text": "El responsable del proyecto y la coordinación de la evaluación deben ser tuyos: no se pueden subcontratar",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "Independencia: nadie del equipo puede evaluar un proyecto en cuyo desarrollo haya participado o con el que tenga relación directa o indirecta; avisar a SPRI en 5 días hábiles si surge conflicto",
+   "cite": "PPT p.7"
+  },
+  {
+   "text": "El sobre C no puede contener datos de precio ni de formación, y tiene un máximo de 20 caras por lote",
+   "cite": "PCAP p.16"
+  },
+  {
+   "text": "Si un documento va en un sobre distinto al indicado y compromete el secreto de la oferta, la oferta se rechaza",
+   "cite": "PCAP p.26"
+  },
+  {
+   "text": "Una oferta que supere el precio máximo por unidad (130 € lote 1; 250 € lote 2) se rechaza",
+   "cite": "PCAP p.26 · PCAP p.6"
+  },
+  {
+   "text": "Si el mejor clasificado no presenta la documentación en 10 días hábiles, se le exige el 3 % del presupuesto base sin IVA y se pasa al siguiente",
+   "cite": "PCAP p.28–29"
+  },
+  {
+   "text": "La documentación se presenta en euskera o castellano; el trato con SPRI es normalmente en euskera",
+   "cite": "PCAP p.22 · PCAP p.33"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -15,
+   "task": "Alta en el Registro de Licitadores de Euskadi o habilitación temporal, y certificado digital admitido",
+   "cite": "PCAP p.22–23",
+   "help": ""
+  },
+  {
+   "when": -8,
+   "task": "Sobre A: DEUC (xml de la plataforma), declaración de no prohibición (Anexo IV.2) y compromiso de adscripción de medios (Anexo II.2)",
+   "cite": "PCAP p.23–24 · PCAP p.59 · PCAP p.69",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Sobre B: un Anexo III.1 por lote (precio por unidad) y Anexo III.2 (formación)",
+   "cite": "PCAP p.16 · PCAP p.65–67",
+   "help": "Precio máximo por lote como referencia"
+  },
+  {
+   "when": -4,
+   "task": "Sobre C: memoria de equipo y metodología por lote, máximo 20 caras, sin datos de precio",
+   "cite": "PCAP p.16",
+   "help": "Lo que te falta según este diagnóstico"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La garantía definitiva del lote 2 (3.000 €) no coincide con el 5 % del lote (4.375 €)",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "El anuncio figura en PLACSP, pero las ofertas se presentan en el sistema de licitación electrónica de Euskadi",
+   "cite": "PCAP p.22–23"
+  },
+  {
+   "text": "Los pliegos no fijan la fecha de presentación; la fecha de cierre (12-01-2027, 10:00) procede del anuncio y conviene confirmarla",
+   "cite": "PCAP p.17"
+  },
+  {
+   "text": "El PPT está en euskera; el PCAP en castellano. Conviene confirmar la versión oficial del PPT",
+   "cite": "PPT p.1"
+  },
+  {
+   "text": "El lote 2 puede ejecutarse con una sola persona que asume tres roles; conviene confirmar que cumple todas las funciones",
+   "cite": "PPT p.6–7"
+  },
+  {
+   "text": "La base de la penalidad por calidad difiere: el PCAP habla de «elemento unitario» y el PPT de «proyecto»",
+   "cite": "PCAP p.9 · PPT p.6"
+  }
+ ]
+}

@@ -1,0 +1,405 @@
+{
+ "schema": 1,
+ "id": "20943870",
+ "reviewed": "2026-11-29",
+ "title": "Plataforma web y técnicos para gestionar la coordinación de empresas externas en FGC",
+ "buyer": "Ferrocarrils de la Generalitat de Catalunya (FGC)",
+ "buyer_key": "Ferrocarrils de la Generalitat de Catalunya",
+ "province": "Cataluña",
+ "cpv": "72212211",
+ "ref": "CONTR/2026/663",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/c521f1d3-36b8-4290-a621-f76d50b3f5de/300940681",
+ "deadline": "2026-12-03",
+ "deadline_time": "12:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.11",
+ "opening_days": null,
+ "opening_cite": "PCAP p.6 · PCAP p.20",
+ "platform": "Sobre Digital (herramienta de FGC)",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio CAE completo (sin lotes)",
+   "budget": 83900,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.2 · PCAP p.4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: una única adjudicación. Un mismo licitador solo puede ganar una vez.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.5,
+   "label": "Solvencia económica (facturación)",
+   "rule": "Facturación del mejor de los 3 últimos ejercicios cerrados de al menos 41.950 € (valor anual del contrato)",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.43",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "equity",
+   "kind": "yesno",
+   "label": "Patrimonio neto",
+   "rule": "Patrimonio neto superior a 2/3 del capital social",
+   "question": "¿Tu patrimonio neto según las cuentas anuales es superior a 2/3 de tu capital social?",
+   "cite": "PCAP p.43",
+   "proof": "Cuentas anuales depositadas"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.35,
+   "label": "Solvencia técnica (servicios similares)",
+   "rule": "Servicios de naturaleza igual o similar en los últimos 3 años que sumen, en el año de mayor ejecución, al menos el 70 % de la anualidad media (29.365 €)",
+   "question": "¿Cuánto facturaste en servicios similares en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.42",
+   "proof": "Certificados de buena ejecución o declaración responsable"
+  },
+  {
+   "id": "similar_count",
+   "kind": "number_min",
+   "min": 1,
+   "label": "Al menos un servicio similar",
+   "rule": "Haber ejecutado al menos 1 servicio de características similares en los últimos 3 años",
+   "question": "¿Cuántos servicios similares (gestión CAE o coordinación de actividades empresariales) has ejecutado en los últimos 3 años?",
+   "unit": "",
+   "cite": "PCAP p.42",
+   "proof": "Certificados de buena ejecución"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo técnico",
+   "rule": "Dos técnicos de PRL para la plataforma (uno superior y otro superior o intermedio; el validador con 2 años en la plataforma) y un técnico superior de PRL (Seguridad en el Trabajo) con 2 años en reuniones y visitas CAE",
+   "question": "¿Tienes dos técnicos de prevención para la plataforma y un técnico superior de PRL para reuniones y visitas, con la experiencia que pide el pliego?",
+   "cite": "PCAP p.42–43 · PPT p.5",
+   "proof": "Títulos, contratos y declaración de experiencia"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Responsabilidad civil de al menos 50.000 € durante toda la vigencia",
+   "question": "¿Tienes un seguro de responsabilidad civil de al menos 50.000 € que cubra todo el contrato?",
+   "cite": "PCAP p.6",
+   "proof": "Póliza y recibo"
+  },
+  {
+   "id": "sap",
+   "kind": "yesno",
+   "label": "Integración con SAP",
+   "rule": "Conexión bidireccional con SAP por web service. Sin ella, exclusión directa",
+   "question": "¿Tu plataforma puede conectarse en los dos sentidos con SAP por web service, sin coste adicional para FGC?",
+   "cite": "PPT p.6 · PPT p.11",
+   "proof": "Documentación técnica de la integración"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price_lic",
+   "kind": "price",
+   "name": "Precio de la licencia, mantenimiento e implantación",
+   "pts": 15,
+   "formula": "linear_min",
+   "max": 15900,
+   "how": "La oferta más baja obtiene 15 puntos. El máximo es 15.900 € al año sin IVA; si lo superas quedas excluida. El resto puntúa según la diferencia con la más baja (fórmula del pliego, con denominador poco claro).",
+   "cite": "PCAP p.52"
+  },
+  {
+   "id": "price_doc",
+   "kind": "price",
+   "name": "Precio por documento validado",
+   "pts": 15,
+   "formula": "linear_min",
+   "max": 1.1,
+   "how": "La oferta más baja obtiene 15 puntos. El máximo es 1,10 € por documento sin IVA; si lo superas quedas excluida.",
+   "cite": "PCAP p.53"
+  },
+  {
+   "id": "price_hour",
+   "kind": "price",
+   "name": "Precio por hora de asistencia técnica",
+   "pts": 10,
+   "formula": "linear_min",
+   "max": 45,
+   "how": "La oferta más baja obtiene 10 puntos. El máximo es 45 € por hora sin IVA; si lo superas quedas excluida.",
+   "cite": "PCAP p.53–54"
+  },
+  {
+   "id": "val_speed",
+   "kind": "choice",
+   "name": "Rapidez de validación de documentos",
+   "pts": 20,
+   "question": "¿Cuántas horas menos que las 24 del pliego puede validar tu equipo cada documento?",
+   "options": [
+    {
+     "label": "Sin reducción (24 h)",
+     "pts": 0
+    },
+    {
+     "label": "Reducción de 6 h (validación en 18 h)",
+     "pts": 10
+    },
+    {
+     "label": "Reducción de 12 h (validación en 12 h, el máximo)",
+     "pts": 20
+    }
+   ],
+   "note": "La puntuación real es proporcional a la mejor reducción ofertada (20 × tu reducción / mayor reducción). Estas opciones son aproximaciones.",
+   "cite": "PCAP p.49"
+  },
+  {
+   "id": "alta_speed",
+   "kind": "choice",
+   "name": "Rapidez de alta de nuevos contratos",
+   "pts": 10,
+   "question": "¿Cuántas horas menos que las 24 del pliego tarda tu equipo en dar de alta un contrato?",
+   "options": [
+    {
+     "label": "Sin reducción (24 h)",
+     "pts": 0
+    },
+    {
+     "label": "Reducción de 6 h",
+     "pts": 5
+    },
+    {
+     "label": "Reducción de 12 h (el máximo)",
+     "pts": 10
+    }
+   ],
+   "note": "Proporcional a la mejor reducción ofertada. Estas opciones son aproximaciones.",
+   "cite": "PCAP p.49–50"
+  },
+  {
+   "id": "prl_meeting",
+   "kind": "choice",
+   "name": "Disponibilidad de técnico para reuniones CAE",
+   "pts": 10,
+   "question": "¿Con cuánta antelación menos que las 72 h del pliego puede estar disponible un técnico para una reunión CAE?",
+   "options": [
+    {
+     "label": "Sin reducción (72 h)",
+     "pts": 0
+    },
+    {
+     "label": "Reducción de 12 h (60 h)",
+     "pts": 5
+    },
+    {
+     "label": "Reducción de 24 h (48 h, el máximo)",
+     "pts": 10
+    }
+   ],
+   "note": "Proporcional a la mejor reducción ofertada. Estas opciones son aproximaciones.",
+   "cite": "PCAP p.50"
+  },
+  {
+   "id": "prl_visit",
+   "kind": "choice",
+   "name": "Disponibilidad de técnico para visitas",
+   "pts": 10,
+   "question": "¿Con cuántos días menos que los 5 del pliego puede estar disponible un técnico para una visita?",
+   "options": [
+    {
+     "label": "Sin reducción (5 días)",
+     "pts": 0
+    },
+    {
+     "label": "Reducción de 1 día (4 días)",
+     "pts": 3
+    },
+    {
+     "label": "Reducción de 2 días (3 días)",
+     "pts": 7
+    },
+    {
+     "label": "Reducción de 3 días (2 días, el máximo)",
+     "pts": 10
+    }
+   ],
+   "note": "Proporcional a la mejor reducción ofertada. Estas opciones son aproximaciones.",
+   "cite": "PCAP p.51"
+  },
+  {
+   "id": "women",
+   "kind": "choice",
+   "name": "Mujeres adscritas al equipo",
+   "pts": 5,
+   "question": "¿Qué porcentaje de las personas adscritas al contrato son mujeres?",
+   "options": [
+    {
+     "label": "0 %",
+     "pts": 0
+    },
+    {
+     "label": "50 %",
+     "pts": 2.5
+    },
+    {
+     "label": "100 %",
+     "pts": 5
+    }
+   ],
+   "note": "Proporcional al mayor porcentaje ofertado por cualquier licitador.",
+   "cite": "PCAP p.51–52"
+  },
+  {
+   "id": "indef",
+   "kind": "choice",
+   "name": "Personal adscrito con contrato indefinido",
+   "pts": 5,
+   "question": "¿Cuántas de las personas adscritas tienen contrato indefinido?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "La mitad del equipo",
+     "pts": 2.5
+    },
+    {
+     "label": "Todo el equipo",
+     "pts": 5
+    }
+   ],
+   "note": "Proporcional al mayor número de personas con contrato indefinido ofertado.",
+   "cite": "PCAP p.52"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 15,
+  "single_pct": 25,
+  "two_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.22–23",
+  "note": "Con tres o más ofertas: más de un 15 % por debajo de la media, recalculada si hay ofertas que superan la media en más de 10 puntos. Con una oferta, 25 %; con dos, 20 %. El umbral se aplica por separado a la partida fija y a la partida por unidades (PCAP p.7)."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 400,
+  "note": "200 horas anuales de asistencia técnica durante 2 años (PCAP p.4). La validación de 15.500 documentos al año no se mide en horas en el pliego."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.5 · PCAP p.25",
+  "note": "El pliego no fija garantía provisional ni complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "bolsa",
+   "label": "Partida alzada no garantizada: FGC no tiene que consumir la bolsa",
+   "cite": "PCAP p.5",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades: 20 % por validación tardía, 60 € por irregularidad",
+   "cite": "PCAP p.8 · PCAP p.25",
+   "weight": 2
+  },
+  {
+   "id": "sap",
+   "label": "Integración obligatoria con SAP sin coste; exclusión directa si no se cumple",
+   "cite": "PPT p.6 · PPT p.11",
+   "weight": 2
+  },
+  {
+   "id": "cyber",
+   "label": "Responsabilidad íntegra por sanciones de ciberseguridad",
+   "cite": "PPT p.14",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito de la empresa externa; hay que demostrar que se dispone de los recursos realmente (PCAP p.16)",
+  "ute": true,
+  "subcontracting": "Permitida salvo las tareas de la persona coordinadora responsable; sin porcentaje máximo",
+  "cite": "PCAP p.3 · PCAP p.14 · PCAP p.16"
+ },
+ "specific_checks": [
+  {
+   "text": "Sin conexión bidireccional con SAP por web service, la oferta queda excluida de forma directa",
+   "cite": "PPT p.6 · PPT p.11"
+  },
+  {
+   "text": "La persona coordinadora responsable del contrato debe ser de tu plantilla y no puede subcontratarse",
+   "cite": "PCAP p.3 · PPT p.13"
+  },
+  {
+   "text": "Ofertar por encima del máximo de cada partida (15.900 €/año, 1,10 € por documento, 45 €/hora) supone exclusión",
+   "cite": "PCAP p.7 · PCAP p.52–53"
+  },
+  {
+   "text": "Con dos o más ofertas, necesitas al menos 36 de los 60 puntos no económicos",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "No puedes presentarte a la vez en solitario y en UTE",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "La oferta solo se admite por Sobre Digital; las ofertas en papel o por correo se excluyen",
+   "cite": "PCAP p.17"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -3,
+   "task": "Da de alta tu oferta en Sobre Digital y guarda bien la clave de cada sobre",
+   "cite": "PCAP p.18–19",
+   "help": "Guía de activación (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Prepara el Sobre A: DEUC, Anexo 1A, Anexo 1C, compromiso de UTE y declaración de grupo si aplica",
+   "cite": "PCAP p.14–15 · PCAP p.40–45",
+   "help": "Checklist del sobre A (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Rellena el Anexo 2 con las ofertas económica (fija, por documento y por hora) y técnica (tiempos y personal)",
+   "cite": "PCAP p.46–47",
+   "help": "Simulador de precio y puntos (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP dice que el Sobre A se abre en acto no público y que la apertura del Sobre B «podrá ser pública». Conviene preguntar por la Plataforma",
+   "cite": "PCAP p.6 · PCAP p.20"
+  },
+  {
+   "text": "El PCAP pide un técnico superior de PRL en el equipo de asistencia; el PPT pide al menos dos técnicos superiores",
+   "cite": "PCAP p.42–43 · PPT p.5"
+  },
+  {
+   "text": "La fórmula de puntuación del precio está incompleta en el anexo (denominador no legible, «vp = 1»)",
+   "cite": "PCAP p.52–53"
+  },
+  {
+   "text": "Las fechas de cierre y de apertura remiten al anuncio, que no se incluye en los pliegos",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "El plazo de preguntas ya ha vencido con el cierre del 3 de diciembre",
+   "cite": "PCAP p.11"
+  }
+ ]
+}

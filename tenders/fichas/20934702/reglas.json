@@ -1,0 +1,319 @@
+{
+ "schema": 1,
+ "id": "20934702",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento de las máquinas de impresión y acabado Hunkeler de la Seguridad Social en Madrid",
+ "buyer": "Gerencia de Informática de la Seguridad Social",
+ "buyer_key": "Gerencia de Informática de la Seguridad Social",
+ "province": "Madrid",
+ "cpv": "50312600",
+ "ref": "2026/7032",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=BRDqAg73o74%2Bk2oCbDosIw%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-04",
+ "questions_cite": "PCAP p.10",
+ "opening_days": null,
+ "opening_cite": "PCAP p.20",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Mantenimiento de los 8 equipos Hunkeler (lote único)",
+   "budget": 31625.16,
+   "buildings": 1,
+   "months": 12
+  }
+ ],
+ "lots_cite": "ANX p.4–7",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no hay división en lotes ni límite de lotes.",
+ "lots_rule_cite": "ANX p.5–6",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica (solo si se pide)",
+   "rule": "Volumen de negocio del mejor año de los 3 últimos de al menos el valor estimado del contrato",
+   "question": "¿Cuál fue tu volumen de negocio en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "ANX p.10–11",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil",
+   "note": "No se exige ahora: el PCAP exime de acreditar solvencia (PCAP p.12). Solo aplica si el órgano la pide."
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica (solo si se pide)",
+   "rule": "Servicios de igual o similar naturaleza (CPV 503) en los 3 últimos años por al menos el 70 % de la anualidad media del contrato",
+   "question": "¿Cuánto has facturado en mantenimiento de equipos TI o industriales similares en los últimos 3 años?",
+   "unit": "€",
+   "cite": "ANX p.11–12",
+   "proof": "Certificados de buena ejecución del cliente",
+   "note": "Umbral: 70 % de 31.625,16 € = 22.137,61 €. No se exige ahora."
+  },
+  {
+   "id": "new_company",
+   "kind": "number_min",
+   "min": 5,
+   "label": "Plantilla mínima (solo empresas de nueva creación)",
+   "rule": "Plantilla media anual de al menos 5 personas, incluido directivos",
+   "question": "¿Cuántas personas tiene de plantilla media tu empresa, incluidos directivos?",
+   "unit": "personas",
+   "cite": "ANX p.12",
+   "proof": "Declaración responsable y documentación de plantilla"
+  },
+  {
+   "id": "declaration",
+   "kind": "yesno",
+   "label": "Declaración responsable",
+   "rule": "Declarar capacidad, solvencia y no estar incurso en prohibiciones de contratar",
+   "question": "¿Puedes firmar la declaración responsable de cumplir los requisitos para contratar con la Administración?",
+   "cite": "PCAP p.12 · PCAP p.17",
+   "proof": "Documento 1 firmado"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Ahorro sobre el presupuesto (precio)",
+   "pts": 85,
+   "formula": "linear_min",
+   "how": "Puntos según cuánto baja tu oferta total (precio unitario × equipos × meses) respecto al presupuesto base y a la oferta más baja. La fórmula es imagen en el pliego: confirmar con el órgano.",
+   "cite": "ANX p.15–16",
+   "note": "Fórmula lineal entre presupuesto base y oferta más baja, según el texto del pliego."
+  },
+  {
+   "id": "hw_0",
+   "kind": "choice",
+   "name": "Reparación hardware nivel 0 (2 horas menos)",
+   "pts": 4,
+   "question": "¿Puedes reparar las averías que paran todo el servicio en 2 horas menos (2 horas en lugar de 4)?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí, 2 horas menos",
+     "pts": 4
+    }
+   ],
+   "cite": "ANX p.17"
+  },
+  {
+   "id": "hw_1",
+   "kind": "choice",
+   "name": "Reparación hardware nivel 1 (3 horas menos)",
+   "pts": 2,
+   "question": "¿Puedes reparar las averías que degradan el servicio en 3 horas menos (3 horas en lugar de 6)?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí, 3 horas menos",
+     "pts": 2
+    }
+   ],
+   "cite": "ANX p.17"
+  },
+  {
+   "id": "hw_2",
+   "kind": "choice",
+   "name": "Reparación hardware nivel 2 (3 horas menos)",
+   "pts": 2,
+   "question": "¿Puedes reparar el resto de averías en 3 horas menos (3 horas en lugar de 6)?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí, 3 horas menos",
+     "pts": 2
+    }
+   ],
+   "cite": "ANX p.17"
+  },
+  {
+   "id": "sw_0",
+   "kind": "choice",
+   "name": "Primer diagnóstico software nivel 0 (4 horas menos)",
+   "pts": 4,
+   "question": "¿Puedes dar el primer diagnóstico de software de nivel 0 en 4 horas (en lugar de 8)?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí, 4 horas menos",
+     "pts": 4
+    }
+   ],
+   "cite": "ANX p.17"
+  },
+  {
+   "id": "sw_1",
+   "kind": "choice",
+   "name": "Primer diagnóstico software nivel 1 (12 horas menos)",
+   "pts": 2,
+   "question": "¿Puedes dar el primer diagnóstico de software de nivel 1 en 12 horas (en lugar de 24)?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí, 12 horas menos",
+     "pts": 2
+    }
+   ],
+   "cite": "ANX p.17"
+  },
+  {
+   "id": "sw_2",
+   "kind": "choice",
+   "name": "Primer diagnóstico software nivel 2 (36 horas menos)",
+   "pts": 1,
+   "question": "¿Puedes dar el primer diagnóstico de software de nivel 2 en 36 horas (en lugar de 72)?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí, 36 horas menos",
+     "pts": 1
+    }
+   ],
+   "cite": "ANX p.17"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "ANX p.18–19",
+  "note": "Con varias ofertas, más de 20 puntos porcentuales por debajo de la media. Con una sola, más de 25 % por debajo del presupuesto. Cada punto del criterio de tiempos baja el umbral 0,25 puntos (máximo 15 puntos: 21,25 % y 16,25 %)."
+ },
+ "effort": {
+  "kind": "presence",
+  "weeks_per_building": 52,
+  "default_hours_week": 6,
+  "note": "Estimación nuestra: el pliego no fija horas de técnico. Ajustar según las averías esperadas. Servicio 24/7 con técnicos presenciales en Madrid."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.23",
+  "note": "No se constituyen garantías. La Hoja Resumen marca «Garantía: SI», que se refiere al plazo de garantía de 3 meses (ANX p.20)."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties_times",
+   "label": "Penalidades por retrasos en respuesta y reparación; sube un 50 % si ofreces reducción de tiempos",
+   "cite": "ANX p.33–35",
+   "weight": 3
+  },
+  {
+   "id": "service_247",
+   "label": "Servicio 24/7 con técnicos presenciales en Madrid y respuesta en 2 horas",
+   "cite": "ANX p.21–22 · ANX p.30",
+   "weight": 2
+  },
+  {
+   "id": "price_weight",
+   "label": "El precio vale 85 puntos: la adjudicación se decide casi solo por precio",
+   "cite": "ANX p.14",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "No aplica: no se exige solvencia en este procedimiento.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.17–18 · ANX p.40"
+ },
+ "specific_checks": [
+  {
+   "text": "Confirma que puedes tener técnicos presenciales en Madrid las 24 horas y responder en 2 horas",
+   "cite": "ANX p.21–22 · ANX p.30"
+  },
+  {
+   "text": "Confirma acceso a repuestos originales o compatibles de Hunkeler; tras el fin de soporte del fabricante solo se exigen compatibles",
+   "cite": "ANX p.25 · ANX p.28–29"
+  },
+  {
+   "text": "Presenta una sola oferta (un único sobre) y un solo documento por empresa; no puedes estar en dos UTE",
+   "cite": "PCAP p.15–17"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -8,
+   "task": "Revisa el modelo de oferta (Documento 2): precio unitario por equipo y mes, IVA excluido",
+   "cite": "PCAP p.42–43",
+   "help": "Calculadora de precios próximamente"
+  },
+  {
+   "when": -5,
+   "task": "Envía las preguntas por la Plataforma antes del 4 de diciembre",
+   "cite": "PCAP p.10",
+   "help": "Lista de dudas sugeridas en el informe"
+  },
+  {
+   "when": -4,
+   "task": "Confirma tiempos de reparación y repuestos por nivel (Documento 3)",
+   "cite": "ANX p.30 · PCAP p.44",
+   "help": "Qué te falta según este diagnóstico"
+  },
+  {
+   "when": -3,
+   "task": "Firma la declaración responsable (Documento 1) y el compromiso de tiempos",
+   "cite": "PCAP p.40–41",
+   "help": "Modelo listo para revisar"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Solvencia: el PCAP la exime, pero la Hoja Resumen fija cifras mínimas «en caso de ser solicitada»",
+   "cite": "PCAP p.12 · ANX p.10–12"
+  },
+  {
+   "text": "Garantía: el PCAP no constituye garantía; la Hoja Resumen marca «Garantía: SI» (plazo de 3 meses)",
+   "cite": "PCAP p.23 · ANX p.20"
+  },
+  {
+   "text": "Precio: el modelo pide expresarlo solo en letra; la Hoja Resumen dice «NÚMERO»",
+   "cite": "PCAP p.42 · ANX p.14"
+  },
+  {
+   "text": "Las 2 rebobinadoras RW6 tienen 6 meses de mantenimiento; el resto, 12, aunque el contrato dura 1 año",
+   "cite": "ANX p.4 · ANX p.7–8"
+  },
+  {
+   "text": "Desempate: el pliego remite al art. 147.2 LCSP sin enumerar los criterios",
+   "cite": "ANX p.19–20 · PCAP p.22"
+  },
+  {
+   "text": "Fórmula del precio en imagen: no se puede leer en el texto",
+   "cite": "ANX p.15–16"
+  }
+ ]
+}

@@ -1,0 +1,777 @@
+{
+ "id": "20957746",
+ "ref": "2026/27743",
+ "reviewed": "2026-11-29",
+ "title": "Software y migración de datos para el Archivo Municipal de Molina de Segura",
+ "title_official": "Servicio de migración y unificación de instrumentos de descripción para el archivo físico del Archivo Municipal de Molina de Segura, incorporando condiciones especiales de ejecución de tipo social y ético.",
+ "buyer": "Junta de Gobierno del Ayuntamiento de Molina de Segura",
+ "unit": "Concejalía de Contratación (el seguimiento lo lleva la Concejalía de Archivo Municipal)",
+ "place": "Molina de Segura (Murcia)",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=r9IgzY9UIDbLIx6q1oPaMg%3D%3D",
+ "published": "2026-11-18",
+ "updated": "2026-11-25",
+ "deadline": "2026-12-03",
+ "deadline_time": "14:00",
+ "questions_until": "2026-11-21",
+ "docs": {
+  "PCAP": {
+   "label": "Pliego de cláusulas administrativas particulares (PCAP)",
+   "file": "01_Legal.pdf",
+   "pages": 109
+  },
+  "PPT": {
+   "label": "Pliego de prescripciones técnicas (PPT)",
+   "file": "02_Technical.pdf",
+   "pages": 27
+  },
+  "ANX": {
+   "label": "Acuerdo de inicio de la Junta de Gobierno (aprueba pliegos y expediente)",
+   "file": "03_Additional.pdf",
+   "pages": 2
+  },
+  "ANX2": {
+   "label": "Informe de necesidad e idoneidad del contrato",
+   "file": "07_Additional.pdf",
+   "pages": 5
+  }
+ },
+ "tags": {
+  "level": "Ayuntamiento",
+  "where": "Molina de Segura, Murcia",
+  "contract": "Servicios (con software)",
+  "sector": "Software y servicios de información (CPV 72320000)",
+  "size": "Pequeño (menos de 100.000 €)",
+  "deadline": "Cierra en 4 días",
+  "procedure": "Abierto simplificado",
+  "funds": "Sin fondos europeos",
+  "lots": "Sin lotes",
+  "award": "Solo precio"
+ },
+ "verdict": {
+  "opportunity": "media",
+  "difficulty": "alta",
+  "text": "Buena para integradores con experiencia en software de gestión de archivos y en PHP, MySQL o MariaDB, que ya tengan el ENS o estén en proceso de obtenerlo y puedan contratar un seguro de 300.000 €. El contrato es pequeño y solo puntúa el precio, pero la documentación obligatoria es exigente y un fallo ahí excluye la oferta aunque sea la más barata. El plazo para preguntar ya terminó. Se gana con un precio bien calculado y con todos los documentos técnicos completos a la primera."
+ },
+ "summary": [
+  "El Ayuntamiento de Molina de Segura quiere un programa de gestión para su Archivo Municipal, instalado en sus propios servidores, y migrar a él los instrumentos de descripción actuales (bases de datos, hojas de cálculo, textos y PDF).",
+  "Presupuesto de 24.793,39 € sin IVA (30.000 € con IVA). Contrato único, sin lotes, de 12 meses desde el Acta de Inicio.",
+  "Solo puntúa el precio (100 puntos, con fórmula). Para entrar hay que acreditar un volumen de negocios de 37.190,09 €, tres proyectos similares, el ENS (o compromiso de tenerlo), un informe de pentesting y un seguro de 300.000 €.",
+  "No se puede subcontratar. Sí se admiten UTE y la solvencia de otras entidades.",
+  "Las ofertas se presentan hasta el 3 de diciembre de 2026 a las 14:00, por la plataforma del Ayuntamiento. El plazo para preguntas terminó el 21 de noviembre."
+ ],
+ "sections": [
+  {
+   "key": "what",
+   "h": "Qué se contrata y para quién",
+   "items": [
+    [
+     "Objeto",
+     "Adquirir, implantar y poner en servicio un software de base de datos relacional On-Premise (instalado en los servidores del Ayuntamiento), migrar los datos del archivo y prestar mantenimiento, soporte técnico, formación y auditoría de seguridad.",
+     "PCAP 66 · PPT 16"
+    ],
+    [
+     "Qué hay que migrar",
+     "6 bases de datos (77.668 KB), 161 hojas de cálculo (9.771,5 KB), 41 archivos de texto (35.094,5 KB) y 30 PDF (107.578 KB). El pliego lo resume como 230,112 MB en total.",
+     "PPT 8"
+    ],
+    [
+     "Cómo debe funcionar",
+     "Plataforma web en PHP, con entrega del código fuente, sobre NGINX y MySQL o MariaDB, usada desde el navegador. Gestión por niveles según ISAD(G) y NEDA, control de depósitos y estanterías, préstamos y búsqueda sobre todos los campos.",
+     "PPT 3–7"
+    ],
+    [
+     "Quién pone la infraestructura",
+     "El Servicio de TIC crea la máquina virtual y la red. La empresa la configura por VPN. Producción: 4 vCPU, 16 GB de RAM, 250 GB SSD y Ubuntu Server LTS. Pruebas: 2 vCPU, 8 GB y 100 GB.",
+     "PPT 7–8"
+    ],
+    [
+     "Órgano y lugar",
+     "Junta de Gobierno Local. La ejecución se hace en el Archivo Municipal de Molina de Segura.",
+     "PCAP 66 · PCAP 73"
+    ],
+    [
+     "Por qué se contrata",
+     "El Ayuntamiento no tiene un software de archivo que cumpla el ENS ni personal para migrar y programar los datos. El informe de necesidad concluye que no puede hacerlo con medios propios.",
+     "ANX2 3–4"
+    ],
+    [
+     "Contrato complementario",
+     "El Anexo I marca «complementario de obras/suministro: SÍ», pero no identifica ningún contrato principal.",
+     "PCAP 68"
+    ]
+   ]
+  },
+  {
+   "key": "lots",
+   "h": "Lotes",
+   "lots": [
+    {
+     "n": 1,
+     "label": "Software, migración, soporte y seguridad (contrato único)",
+     "fee": 24793.39,
+     "months": 12
+    }
+   ],
+   "cite": "PCAP 66 · PPT 16",
+   "note": "El pliego no divide en lotes. Justifica la unidad funcional y la responsabilidad única (un solo proveedor responde de la seguridad y de la base de datos). Importe sin IVA."
+  },
+  {
+   "key": "money",
+   "h": "Cuánto vale",
+   "items": [
+    [
+     "Presupuesto base",
+     "24.793,39 € sin IVA; IVA 21 % = 5.206,61 €; total 30.000,00 € con IVA.",
+     "PCAP 70–71"
+    ],
+    [
+     "Valor estimado",
+     "24.793,39 € sin IVA, calculado por precio medio del mercado.",
+     "PCAP 70"
+    ],
+    [
+     "Desglose",
+     "80 % costes directos, 10 % costes indirectos y 10 % otros gastos eventuales.",
+     "PCAP 71"
+    ],
+    [
+     "Sistema de precio",
+     "Precio cerrado o a tanto alzado (artículo 309 LCSP).",
+     "PPT 19"
+    ],
+    [
+     "Anualidad y crédito",
+     "Año 2026: 30.000 € con IVA. Partida 38/9230/2270002. Financiado 100 % por el Ayuntamiento.",
+     "PCAP 71"
+    ],
+    [
+     "Duración",
+     "12 meses desde la firma del Acta de Inicio. La implantación no puede durar más de 2 meses.",
+     "PCAP 73 · PPT 13"
+    ],
+    [
+     "Prórrogas",
+     "El PCAP dice «No procede». El PPT dice en un punto que puede prorrogarse hasta 4 años. Ver incoherencias.",
+     "PCAP 73 · PPT 13 · PPT 20"
+    ],
+    [
+     "Revisión de precios",
+     "No procede.",
+     "PCAP 71"
+    ],
+    [
+     "Modificaciones previstas",
+     "No procede.",
+     "PCAP 82"
+    ],
+    [
+     "Subrogación de personal",
+     "No procede. El pliego no indica número de trabajadores ni coste.",
+     "PCAP 67"
+    ],
+    [
+     "Financiación",
+     "Sin cofinanciación: 100 % Ayuntamiento. Sin fondos europeos.",
+     "PCAP 71"
+    ]
+   ]
+  },
+  {
+   "key": "can",
+   "h": "¿Puedo presentarme?",
+   "items": [
+    [
+     "Clasificación",
+     "Admitida como alternativa a la solvencia: Grupo V (servicios de tecnologías de la información), Subgrupo V-2 (desarrollo y mantenimiento de programas de ordenador), Categoría 1.",
+     "PCAP 75 · PPT 22"
+    ],
+    [
+     "Solvencia económica",
+     "Volumen anual de negocios de al menos 1,5 veces el valor estimado: 37.190,09 €, en el año de mayor volumen de los tres últimos cerrados. Se acredita con cuentas anuales depositadas en el Registro Mercantil.",
+     "PCAP 75 · PPT 22"
+    ],
+    [
+     "Solvencia técnica",
+     "Relación de al menos 3 proyectos o contratos similares ejecutados en los últimos 3 años: software de gestión de archivos, migración de bases documentales o descripción según ISAD(G), NEDA, EAD o EAC-CPF. No fija importe mínimo.",
+     "PCAP 75–76 · PPT 22–23"
+    ],
+    [
+     "Compromiso de medios",
+     "Sí. Hay que comprometerse a adscribir los medios necesarios. El pliego no dice cuáles y no pide nombres ni cualificación del personal.",
+     "PCAP 76"
+    ],
+    [
+     "Habilitación empresarial",
+     "No procede.",
+     "PCAP 76"
+    ],
+    [
+     "Certificado ENS",
+     "Hay que tener la Certificación de Conformidad con el Esquema Nacional de Seguridad (RD 311/2022) o, si no se tiene, un compromiso y una declaración responsable de estar en proceso de adecuación o auditoría.",
+     "PPT 5 · PCAP 80"
+    ],
+    [
+     "Seguro",
+     "Responsabilidad civil general y profesional con cobertura de riesgos tecnológicos y protección de datos: 300.000 € por siniestro. Debe cubrir errores profesionales, pérdida de datos e incidencias de ciberseguridad.",
+     "PCAP 77–78"
+    ],
+    [
+     "UTE e integración",
+     "Se admiten. Puedes usar la solvencia de otra entidad si la pones a disposición durante todo el contrato. La clasificación no se puede completar con medios de otros.",
+     "PCAP 15–16 · PCAP 27–28"
+    ],
+    [
+     "Subcontratación",
+     "No permitida.",
+     "PCAP 82 · PPT 26"
+    ],
+    [
+     "Cesión",
+     "No permitida: las cualidades técnicas del adjudicatario fueron razón determinante de la adjudicación.",
+     "PCAP 82"
+    ]
+   ]
+  },
+  {
+   "key": "win",
+   "h": "Cómo se gana",
+   "criteria": [
+    {
+     "name": "Oferta económica (precio)",
+     "pts": 100,
+     "kind": "fórmula",
+     "how": "Puntos = importe de la oferta más barata × 100 / importe de la oferta que se valora. La oferta más barata obtiene 100. Es el único criterio."
+    }
+   ],
+   "cite": "PCAP 78 · PPT 14",
+   "items": [
+    [
+     "Juicio de valor",
+     "Ninguno. El pliego fija un único criterio, el precio. (El informe de necesidad menciona criterios técnicos: ver incoherencias.)",
+     "PCAP 78 · ANX2 3"
+    ],
+    [
+     "Baja anormal",
+     "El pliego remite al artículo 85 del RGLCAP sin copiar los umbrales. Si tu oferta se considera anormal, tendrás que justificarla en 3 días (Anexo I) o en 5 días hábiles (cláusula 20).",
+     "PCAP 79 · PCAP 20"
+    ],
+    [
+     "Garantía complementaria",
+     "Si tu oferta se presume anormal: 5 % adicional del precio final sin IVA.",
+     "PCAP 77"
+    ],
+    [
+     "Desempate",
+     "Por orden: más porcentaje de trabajadores con discapacidad o en exclusión; menos contratos temporales; más mujeres en plantilla; y sorteo. Se acredita con contratos y cotizaciones.",
+     "PCAP 42–43"
+    ]
+   ],
+   "insight": "Con un único criterio de precio, la diferencia la marca la oferta económica. Pero si no entregas a la primera la documentación obligatoria (ENS o compromiso, pentesting, seguro, solvencia), la oferta queda fuera aunque sea la más barata."
+  },
+  {
+   "key": "when",
+   "h": "Qué entregar y cuándo",
+   "items": [
+    [
+     "Plazo",
+     "Hasta las 14:00 del 3 de diciembre de 2026. El plazo son 15 días naturales desde la publicación en el perfil. Si el último día es festivo o fin de semana, se amplía al siguiente día hábil.",
+     "PCAP 70 · PCAP 78"
+    ],
+    [
+     "Cómo se presenta",
+     "Solo por medios electrónicos, en la plataforma de licitación del Ayuntamiento (Vortal), accesible desde su perfil de contratante. La oferta cuenta si termina de enviarse dentro de plazo.",
+     "PCAP 24–25 · PCAP 84–85"
+    ],
+    [
+     "Preguntas",
+     "El plazo terminó el 21 de noviembre de 2026 (12 días antes del cierre). Ya no se admiten preguntas.",
+     "PCAP 84 · PCAP 19"
+    ],
+    [
+     "Sobre único",
+     "Declaración responsable, oferta económica y documentación técnica: programa de trabajo, memoria técnica de la solución, ENS (o compromiso) y certificados de solvencia técnica.",
+     "PCAP 78 · PCAP 80 · PPT 12"
+    ],
+    [
+     "Garantías",
+     "Provisional: no (acuerdo de inicio). Definitiva: 5 % del precio final sin IVA, con posibilidad de retención en el precio. Complementaria: 5 % si la oferta es anormal.",
+     "ANX 2 · PCAP 77"
+    ],
+    [
+     "Antes de adjudicar",
+     "Pólizas de seguro. Tras la notificación, en 5 días naturales: designación del equipo, plan de trabajo definitivo y acuerdo de confidencialidad.",
+     "PCAP 78 · PPT 12 · PCAP 74"
+    ],
+    [
+     "Apertura",
+     "Acto público de la mesa de contratación para leer las ofertas. El pliego no fija la fecha.",
+     "PCAP 31–32"
+    ],
+    [
+     "Visita",
+     "El pliego no prevé visita previa.",
+     ""
+    ],
+    [
+     "Recurso",
+     "El pliego no prevé recurso especial en materia de contratación (no es contrato armonizado). Cabe recurso según la Ley 39/2015 y ante la jurisdicción contencioso-administrativa.",
+     "PCAP 65 · PPT 18"
+    ]
+   ]
+  },
+  {
+   "key": "risk",
+   "h": "Riesgos y letra pequeña",
+   "groups": [
+    {
+     "h": "Cobro",
+     "items": [
+      [
+       "Pago en tres tramos",
+       "16 % tras aprobar el plan de trabajo (en 15 días desde el Acta de Inicio). 34 % tras implantación, migración, formación y pentesting, con Acta de Recepción. 50 % restante en cuotas mensuales vencidas, cada una tras el informe de conformidad.",
+       "PCAP 72 · PPT 19–20"
+      ],
+      [
+       "Plazo de pago",
+       "30 días desde la aprobación de la conformidad. Si se retrasa, intereses de demora según la ley de morosidad.",
+       "PCAP 44"
+      ],
+      [
+       "Liquidación",
+       "La liquidación se notifica y se paga en 30 días desde la recepción o la conformidad.",
+       "PCAP 62–63"
+      ]
+     ]
+    },
+    {
+     "h": "Ejecución y penalidades",
+     "items": [
+      [
+       "Cumplimiento defectuoso",
+       "Penalidad del 10 % del importe de adjudicación sin IVA.",
+       "PCAP 82–83"
+      ],
+      [
+       "Medios, criterios y obligaciones sociales",
+       "Del 5 % al 10 % del importe según la gravedad, decidido por los servicios técnicos en expediente contradictorio.",
+       "PCAP 83"
+      ],
+      [
+       "Demora",
+       "Penalidades según el artículo 193 LCSP. Cada vez que las penalidades por demora alcancen un 5 % del precio, el Ayuntamiento puede resolver o seguir con nuevas penalidades.",
+       "PCAP 82 · PCAP 58"
+      ],
+      [
+       "Tiempos de incidencias",
+       "Respuesta en 30 minutos (críticas y altas), 60 minutos (medias) y 24 horas (bajas). Resolución objetivo en 4 horas, 4 horas, 24 horas y 4 días. El pliego no fija una penalidad concreta por estos tiempos.",
+       "PPT 9–10"
+      ],
+      [
+       "Salarios",
+       "Si el retraso en nóminas supera 2 meses, el Ayuntamiento puede resolver el contrato o pagar los salarios con cargo al precio.",
+       "PCAP 81 · PCAP 49"
+      ]
+     ]
+    },
+    {
+     "h": "Obligaciones y seguridad",
+     "items": [
+      [
+       "Ubicación de servidores",
+       "Antes de firmar hay que declarar dónde están los servidores y desde dónde se presta el servicio, y avisar de cualquier cambio.",
+       "PCAP 50 · PCAP 108"
+      ],
+      [
+       "Pentesting",
+       "Informe de test de intrusión sin riesgos altos ni críticos antes de la recepción y del paso a producción, y al final de cada fase 1, 2 y 3.",
+       "PPT 5 · PPT 11 · PPT 13"
+      ],
+      [
+       "Condiciones sociales y éticas",
+       "Declarar los beneficios y tributar sin usar domicilios en paraísos fiscales de la OCDE; no usar sesgos algorítmicos; pagar nóminas al día. Son obligaciones esenciales: su incumplimiento permite resolver el contrato.",
+       "PCAP 80–81"
+      ],
+      [
+       "Confidencialidad",
+       "5 años desde que se conoce la información.",
+       "PCAP 84"
+      ],
+      [
+       "Protección de datos",
+       "El adjudicatario trata los datos solo para ejecutar el contrato. Prohibido usarlos para otros fines o cederlos a terceros.",
+       "PCAP 85"
+      ],
+      [
+       "Propiedad de los trabajos",
+       "Los trabajos son del Ayuntamiento, que puede reproducirlos. El adjudicatario no puede usarlos sin autorización.",
+       "PCAP 63"
+      ],
+      [
+       "Código fuente y formato",
+       "Entrega del código fuente en PHP en todo momento. Base de datos relacional abierta, sin estructuras cerradas.",
+       "PPT 5–6"
+      ],
+      [
+       "Garantía",
+       "No hay plazo de garantía: la correcta ejecución se comprueba en el momento.",
+       "PCAP 84"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "errors",
+   "h": "Incoherencias en los pliegos",
+   "items": [
+    [
+     "Prórroga",
+     "El PCAP dice «Prórroga: NO». El PPT dice en un punto que el contrato puede prorrogarse hasta 4 años, pero en otro apartado repite «Prórroga: NO».",
+     "PCAP 73 · PPT 13 · PPT 20"
+    ],
+    [
+     "Criterios",
+     "El informe de necesidad habla de criterios con juicio de valor (calidad del plan de migración y del plan de implantación) y de ampliación del plazo de garantía. El PCAP y el PPT fijan un único criterio de precio y no hay plazo de garantía.",
+     "ANX2 3 · PCAP 78 · PPT 14 · PCAP 84"
+    ],
+    [
+     "Sobres",
+     "La cláusula 24 describe dos sobres para los criterios con juicio de valor, pero el Anexo I fija un único sobre. Con el criterio único solo hay un sobre.",
+     "PCAP 24–25 · PCAP 78"
+    ],
+    [
+     "Justificación de anormalidad",
+     "El Anexo I da 3 días para justificar una oferta anormal. Las cláusulas 20 y 25 dan hasta 5 días hábiles.",
+     "PCAP 79 · PCAP 20 · PCAP 31–33"
+    ],
+    [
+     "Seguro",
+     "El Anexo I dice que la póliza se entrega «previa a la adjudicación» y la cláusula 35 y el mismo apartado piden acreditarla antes de firmar el contrato.",
+     "PCAP 78 · PCAP 35"
+    ],
+    [
+     "Referencia del expediente",
+     "El PCAP y el acuerdo de inicio usan 2026/27743. El PPT y el informe de necesidad usan 2026/24195 (previo de necesidades).",
+     "PCAP 1 · ANX 1 · PPT 1 · ANX2 1"
+    ],
+    [
+     "Penalidades por condiciones especiales",
+     "El apartado 28.b.3 dice que no procede penalidad por incumplir las condiciones especiales, pero el 28.e prevé del 5 % al 10 % por obligaciones sociales, y los apartados 22 y 29 las califican de obligación esencial.",
+     "PCAP 83 · PCAP 81 · PCAP 84"
+    ],
+    [
+     "Solvencia económica",
+     "El PCAP pide 1,5 veces el valor estimado, pero añade «o, en su defecto, una cifra equivalente al presupuesto base o a su 1,5x». No queda claro si la cifra es 37.190,09 € (sin IVA) o 45.000 € (con IVA).",
+     "PCAP 75 · PPT 22"
+    ],
+    [
+     "Volumen de datos",
+     "El PPT dice 230,112 MB, pero las cifras de cada tipo suman 230.112 KB, es decir, unos 230 MB.",
+     "PPT 8"
+    ],
+    [
+     "Contrato complementario",
+     "El Anexo I marca «complementario de obras/suministro: SÍ» sin identificar el contrato principal. El objeto es software y servicios.",
+     "PCAP 68 · PPT 17"
+    ],
+    [
+     "Pentesting",
+     "El PPT pide ausencia de hallazgos «críticos» en un punto y de riesgo «alto o crítico» en otro.",
+     "PPT 11 · PPT 13"
+    ]
+   ],
+   "advice": "El plazo para preguntar ya terminó. Cumple la opción más exigente en cada contradicción: presenta la póliza de 300.000 € antes de firmar, justifica una oferta anormal en 3 días y deja constancia de cómo interpretas la prórroga y la solvencia en tu oferta."
+  }
+ ],
+ "headline": "Molina de Segura busca software de archivo y migración de datos",
+ "headline_em": "software de archivo",
+ "lede": "El Ayuntamiento de Molina de Segura contrata un programa de gestión para su archivo, instalado en sus servidores, y la migración de sus fondos. Solo puntúa el precio y la oferta cierra el 3 de diciembre.",
+ "crumbs": "Licitaciones › España › Ayuntamientos › Murcia",
+ "max_lots_per_bidder": 1,
+ "ti": {
+  "score": 90,
+  "cats": [
+   "sw",
+   "data",
+   "dev",
+   "ops",
+   "sec",
+   "net"
+  ],
+  "why": "Todo el contrato es software on-premise, migración de datos, seguridad y soporte. Solo queda fuera el hardware, que pone el Ayuntamiento.",
+  "share": "Todo el contrato (100 %). El Ayuntamiento aporta servidores virtuales, red y VPN.",
+  "buys": [
+   [
+    "Software de gestión archivística On-Premise",
+    "Plataforma web en PHP con código fuente entregado, gestión multinivel ISAD(G)/NEDA, control topográfico, préstamos, búsqueda sobre todos los campos, mínimo 6 usuarios y exportación a XML (EAD, EAC-CPF), CSV, JSON, Excel y PDF.",
+    "PPT 3–7"
+   ],
+   [
+    "Migración y depuración de datos",
+    "Trasvase de 6 bases de datos, 161 hojas de cálculo, 41 textos y 30 PDF, con limpieza de duplicidades, normalización de autoridades y enlace jerárquico entre niveles. Proceso ETL con certificado de integridad.",
+    "PPT 8–9 · PPT 12"
+   ],
+   [
+    "Seguridad",
+    "Cifrado HTTPS, autenticación con Directorio Activo o LDAP, contraseñas con hash unidireccional, registro inalterable de actividad (Audit Log) y compatibilidad con las copias de seguridad municipales.",
+    "PPT 4–5"
+   ],
+   [
+    "Entorno y despliegue",
+    "Máquina virtual del Ayuntamiento configurada por VPN. Stack NGINX, PHP y MySQL o MariaDB, en Ubuntu Server LTS. Compatible con VMware, Hyper-V o Proxmox. Producción: 4 vCPU, 16 GB RAM, 250 GB SSD. Pruebas: 2 vCPU, 8 GB, 100 GB.",
+    "PPT 7–8"
+   ],
+   [
+    "Auditoría de seguridad",
+    "Pentesting o análisis de vulnerabilidades del código PHP, NGINX y bases de datos al final de las fases 1, 2 y 3 y antes de la recepción.",
+    "PPT 5 · PPT 13"
+   ],
+   [
+    "Mantenimiento y soporte",
+    "Correctivo, evolutivo y normativo. Teléfono de 8:00 a 15:00 de lunes a viernes, y portal de tickets 24x7 opcional. Respuesta en 30 minutos para críticas y altas.",
+    "PPT 9–10"
+   ],
+   [
+    "Formación",
+    "Mínimo 6 horas, presencial o remota, para el personal del Archivo.",
+    "PPT 3"
+   ]
+  ],
+  "amounts": [
+   {
+    "label": "Primer pago (16 %)",
+    "eur": 3966.94,
+    "estimate": false,
+    "text": "Primer tramo del precio tras aprobar el plan de trabajo. Cálculo: 16 % de 24.793,39 € sin IVA.",
+    "cite": "PPT 14"
+   },
+   {
+    "label": "Segundo pago (34 %)",
+    "eur": 8429.75,
+    "estimate": false,
+    "text": "Tras implantación, migración, formación y pentesting. Cálculo: 34 % de 24.793,39 € sin IVA.",
+    "cite": "PPT 14"
+   },
+   {
+    "label": "Pagos recurrentes de mantenimiento (50 %)",
+    "eur": 12396.7,
+    "estimate": false,
+    "text": "Cuotas mensuales del periodo de mantenimiento. Cálculo: 50 % de 24.793,39 € sin IVA.",
+    "cite": "PPT 14"
+   },
+   {
+    "label": "Servidores y red",
+    "eur": 0,
+    "estimate": false,
+    "text": "Los pone el Ayuntamiento; no entran en el precio del contrato.",
+    "cite": "PPT 7–8"
+   }
+  ],
+  "brands_named": [
+   "NGINX",
+   "PHP",
+   "MySQL / MariaDB (o similar)",
+   "PostgreSQL (solo en el PCAP, «o equivalente»)",
+   "Linux Ubuntu Server LTS",
+   "VMware / Hyper-V / Proxmox",
+   "Microsoft Edge",
+   "Directorio Activo (LDAP)"
+  ],
+  "brands_fit": [
+   "Canonical (Ubuntu Server LTS)",
+   "Microsoft (Hyper-V, Edge, Directorio Activo)",
+   "Veeam (copias de seguridad)",
+   "Acronis (copias de seguridad)",
+   "Elastic (motor de búsqueda a texto completo, si el software lo usa)",
+   "OpenText (gestión documental)",
+   "Foxit (exportación a PDF)"
+  ],
+  "reqs": [
+   [
+    "Solvencia económica",
+    "Volumen de negocios de al menos 37.190,09 € en el mejor de los 3 últimos años, con cuentas depositadas.",
+    "PCAP 75"
+   ],
+   [
+    "Solvencia técnica",
+    "Relación de al menos 3 proyectos similares en los últimos 3 años.",
+    "PCAP 75–76 · PPT 22–23"
+   ],
+   [
+    "Clasificación",
+    "Grupo V, Subgrupo V-2, Categoría 1, como alternativa a la solvencia.",
+    "PCAP 75"
+   ],
+   [
+    "ENS",
+    "Certificación de conformidad con el ENS (RD 311/2022) o compromiso de estar en proceso de adecuación o auditoría.",
+    "PPT 5 · PCAP 80"
+   ],
+   [
+    "Pentesting",
+    "Informe sin hallazgos de riesgo alto o crítico antes de la recepción y del paso a producción.",
+    "PPT 5 · PPT 13"
+   ],
+   [
+    "Seguro",
+    "Responsabilidad civil general y profesional con riesgos tecnológicos: 300.000 € por siniestro.",
+    "PCAP 77–78"
+   ],
+   [
+    "Certificaciones no exigidas",
+    "El pliego no pide ISO 27001 ni ISO 20000, ni partner de fabricante.",
+    "PCAP 76 · PPT 12"
+   ],
+   [
+    "Subcontratación y UTE",
+    "No se puede subcontratar. Sí se admiten UTE con compromiso de constitución.",
+    "PCAP 82 · PCAP 27–28"
+   ],
+   [
+    "Plazos",
+    "Implantación en 2 meses desde el Acta de Inicio. Plan definitivo en 5 días naturales desde la notificación.",
+    "PPT 10 · PCAP 74"
+   ],
+   [
+    "Garantías y SLA",
+    "No hay plazo de garantía. Tiempos de respuesta y resolución en PPT 9–10.",
+    "PCAP 84 · PPT 9–10"
+   ]
+  ],
+  "win": "La adjudicación depende solo del precio (100 puntos). La ventaja técnica no suma puntos, pero sin ENS o compromiso, pentesting o seguro la oferta queda excluida. Gana quien combine un precio afinado con la documentación técnica completa.",
+  "partners": "Encaja un integrador con experiencia en gestión de archivos o documental, con PHP, MySQL o MariaDB y capacidad de migración de datos. El mayorista puede aportar licencias de sistema operativo y virtualización, copias de seguridad, apoyo de preventa en seguridad y un laboratorio de pentesting, y ayudar con la póliza de 300.000 € o con la vía de UTE.",
+  "share_pct": 100,
+  "score_ai": 90,
+  "signal": 3,
+  "score_note": ""
+ },
+ "faq": [
+  {
+   "q": "¿Qué se compra exactamente?",
+   "a": "Un software de gestión de archivo que se instala en los servidores del Ayuntamiento, la migración de los instrumentos de descripción actuales y el mantenimiento, soporte, formación y auditoría de seguridad asociados.",
+   "cite": "PCAP 66 · PPT 3"
+  },
+  {
+   "q": "¿Cuánto vale el contrato?",
+   "a": "El presupuesto base es de 24.793,39 € sin IVA, más 5.206,61 € de IVA (21 %), total 30.000,00 €. El valor estimado es 24.793,39 € sin IVA.",
+   "cite": "PCAP 70–71"
+  },
+  {
+   "q": "¿Hay lotes? ¿Puedo presentarme a una parte?",
+   "a": "No. Es un contrato único. El pliego justifica que el software y los datos no pueden separarse y que debe haber un solo responsable.",
+   "cite": "PCAP 66 · PPT 16"
+  },
+  {
+   "q": "¿Qué solvencia piden y cómo se acredita?",
+   "a": "Volumen anual de negocios de al menos 37.190,09 € en el mejor de los 3 últimos años, acreditado con cuentas depositadas. Y una relación de al menos 3 proyectos similares de los últimos 3 años. También vale la clasificación V-2, categoría 1.",
+   "cite": "PCAP 75–76 · PPT 22–23"
+  },
+  {
+   "q": "¿Hace falta el ENS y un pentesting?",
+   "a": "Hay que tener la certificación de conformidad con el ENS o un compromiso y declaración de estar en proceso de adecuación. El informe de pentesting sin riesgos altos ni críticos es necesario antes de la recepción.",
+   "cite": "PPT 5 · PPT 13 · PCAP 80"
+  },
+  {
+   "q": "¿Cómo se gana el contrato?",
+   "a": "Solo con el precio: 100 puntos con la fórmula de la oferta más barata entre la tuya, por 100. No hay juicio de valor. Si la oferta se presume anormal, hay que justificarla.",
+   "cite": "PCAP 78 · PPT 14 · PCAP 79"
+  },
+  {
+   "q": "¿Cuándo se cierra y puedo preguntar?",
+   "a": "Se cierra el 3 de diciembre de 2026 a las 14:00. El plazo de preguntas terminó el 21 de noviembre de 2026.",
+   "cite": "PCAP 70 · PCAP 84"
+  },
+  {
+   "q": "¿Qué garantías y seguros hay que aportar?",
+   "a": "Garantía provisional: no. Definitiva: 5 % del precio final sin IVA. Complementaria: 5 % si la oferta es anormal. Seguro de responsabilidad civil de 300.000 € por siniestro, con riesgos tecnológicos y protección de datos.",
+   "cite": "ANX 2 · PCAP 77–78"
+  },
+  {
+   "q": "¿Se puede subcontratar o ir en UTE?",
+   "a": "No se puede subcontratar. Sí se admiten UTE, con compromiso de constituirla si resultas adjudicatario, y se puede usar la solvencia de otra entidad si se pone a disposición durante todo el contrato.",
+   "cite": "PCAP 82 · PCAP 27–28 · PCAP 15–16"
+  },
+  {
+   "q": "¿Qué penalidades hay?",
+   "a": "Cumplimiento defectuoso: 10 % del importe adjudicado sin IVA. Incumplir medios, criterios u obligaciones sociales o laborales: del 5 % al 10 %. Por demora, según el artículo 193 LCSP.",
+   "cite": "PCAP 82–83"
+  },
+  {
+   "q": "¿Qué contradicciones tienen los pliegos?",
+   "a": "La prórroga (el PCAP dice que no hay; el PPT habla de hasta 4 años), los criterios (el informe de necesidad menciona juicio de valor, el PCAP no), el plazo para justificar una oferta anormal (3 días o 5 días hábiles) y la fecha de la póliza de seguro.",
+   "cite": "PCAP 73 · PPT 13 · ANX2 3 · PCAP 79 · PCAP 78"
+  }
+ ],
+ "files": [
+  {
+   "name": "Pliego de cláusulas administrativas particulares (PCAP)",
+   "file": "01_Legal.pdf",
+   "type": "PDF",
+   "pages": 109,
+   "bytes": 609877
+  },
+  {
+   "name": "Pliego de prescripciones técnicas (PPT)",
+   "file": "02_Technical.pdf",
+   "type": "PDF",
+   "pages": 27,
+   "bytes": 222634
+  },
+  {
+   "name": "Acuerdo de inicio de la Junta de Gobierno (aprueba pliegos y expediente)",
+   "file": "03_Additional.pdf",
+   "type": "PDF",
+   "pages": 2,
+   "bytes": 150540
+  },
+  {
+   "name": "ANEXO VIII.doc",
+   "file": "04_Additional.bin",
+   "type": "XML",
+   "pages": null,
+   "bytes": 21504
+  },
+  {
+   "name": "ANEXO XI.doc",
+   "file": "05_Additional.bin",
+   "type": "XML",
+   "pages": null,
+   "bytes": 21504
+  },
+  {
+   "name": "ANEXO XIII.doc",
+   "file": "06_Additional.bin",
+   "type": "XML",
+   "pages": null,
+   "bytes": 21504
+  },
+  {
+   "name": "Informe de necesidad e idoneidad del contrato",
+   "file": "07_Additional.pdf",
+   "type": "PDF",
+   "pages": 5,
+   "bytes": 111349
+  },
+  {
+   "name": "ANEXO II.doc",
+   "file": "08_Additional.bin",
+   "type": "XML",
+   "pages": null,
+   "bytes": 34816
+  },
+  {
+   "name": "ANEXO X.doc",
+   "file": "09_Additional.bin",
+   "type": "XML",
+   "pages": null,
+   "bytes": 21504
+  },
+  {
+   "name": "2026-b895b68f-9293-4ed4-b754-30edad160fb4",
+   "file": "10_GeneralDocument.html",
+   "type": "HTML",
+   "pages": null,
+   "bytes": 244
+  }
+ ]
+}

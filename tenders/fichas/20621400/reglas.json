@@ -1,0 +1,266 @@
+{
+ "schema": 1,
+ "id": "20621400",
+ "reviewed": "2026-11-29",
+ "title": "Consultoría forense y laboratorio de evidencias digitales para la UCO (Guardia Civil)",
+ "buyer": "Guardia Civil (Jefatura de Asuntos Económicos)",
+ "buyer_key": "Jefatura de Asuntos Económicos de la Guardia Civil",
+ "province": "Madrid",
+ "cpv": "50324100",
+ "ref": "I/0055/A/26/2",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Ip3B%2BKmy%2FDKcCF8sV%2BqtYA%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "23:59",
+ "questions_until": "2026-11-27",
+ "questions_cite": "PCAP p.12",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.33",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Consultoría, laboratorio y formación (lote único)",
+   "budget": 165200,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.3–4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: solo se puede presentar una oferta y ganar el único lote.",
+ "lots_rule_cite": "PCAP p.3–4",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.75,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos ejercicios de al menos 123.900 €",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos ejercicios cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.4",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.35,
+   "label": "Solvencia técnica",
+   "rule": "Servicios similares (mismos 3 primeros dígitos del CPV, 503) en los 3 últimos años, con importe anual de al menos 57.820 € en el año de mayor ejecución",
+   "question": "¿Cuánto facturaste en tu mejor año de los últimos 3 en servicios de mantenimiento o soporte de sistemas informáticos (similares al CPV 503)?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Certificados de clientes públicos o declaración con documentos de clientes privados"
+  },
+  {
+   "id": "company_certs",
+   "kind": "yesno",
+   "label": "Certificaciones de empresa (PPT)",
+   "rule": "ENS (alta), ISO 9001 o equivalente, ISO 27001 o equivalente y UNE 71504 o equivalente. El cuadro no lo recoge; confirmar si se exige.",
+   "question": "¿Tu empresa tiene la certificación ENS, ISO 9001, ISO 27001 y UNE 71504 (o equivalentes)?",
+   "cite": "PPT p.5 · PCAP p.5",
+   "proof": "Certificados vigentes"
+  },
+  {
+   "id": "staff_certs",
+   "kind": "yesno",
+   "label": "Personal certificado en herramientas forenses (PPT)",
+   "rule": "Personal acreditado en Magnet, Cellebrite, Oxygen Forensic y XAMN/XRY para impartir la formación",
+   "question": "¿Tienes personal con certificación oficial de Magnet, Cellebrite, Oxygen Forensic y XAMN/XRY?",
+   "cite": "PPT p.5",
+   "proof": "Certificados del fabricante de cada persona"
+  }
+ ],
+ "classification": {
+  "group": "V",
+  "subgroup": 3,
+  "category": 1,
+  "cite": "PCAP p.5",
+  "note": "Alternativa a la solvencia económica y técnica"
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 90,
+   "formula": "proportional",
+   "how": "Puntuación proporcional: Pmin (oferta más barata) × 90 / Pn (oferta que se puntúa). El cuadro también menciona la baja sobre el importe máximo; confirmar.",
+   "cite": "PCAP p.7"
+  },
+  {
+   "id": "lab_24_7",
+   "kind": "choice",
+   "name": "Horario ampliado del laboratorio (24/7)",
+   "pts": 5,
+   "question": "¿Puede tu laboratorio atender peticiones 24 horas al día, 7 días a la semana?",
+   "options": [
+    {
+     "label": "No (horario base de 9 a 18, de lunes a viernes)",
+     "pts": 0
+    },
+    {
+     "label": "Sí, 24/7",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.7 · PCAP p.15"
+  },
+  {
+   "id": "lab_time",
+   "kind": "choice",
+   "name": "Reducción del plazo de ejecución del laboratorio",
+   "pts": 5,
+   "question": "¿En cuánto tiempo puede tu laboratorio cerrar un servicio de desbloqueo, adquisición o procesado?",
+   "options": [
+    {
+     "label": "48 horas (el plazo actual, sin mejora)",
+     "pts": 0
+    },
+    {
+     "label": "36 horas",
+     "pts": 2.5
+    },
+    {
+     "label": "24 horas",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.7 · PCAP p.15"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.8 · PCAP p.33",
+  "note": "El cuadro no fija el umbral; remite al artículo 85 del Reglamento de contratos y al 149 LCSP. El valor de 10 puntos es orientativo y hay que confirmarlo con el órgano. Sin oferta única, no hay umbral de oferta única."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de dedicación. Hay que estimarlas con las jornadas (16 en 24 meses), las 80 desbloqueos y las 120 adquisiciones y procesados (PPT p.3–4)."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.5 · PCAP p.27",
+  "note": "Sin garantía provisional ni complementaria"
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades por horas y días de retraso (0,04, 0,02, 0,01 por hora o día) con máximo del 10 % por penalidad y 50 % en total",
+   "cite": "PCAP p.8–9",
+   "weight": 2
+  },
+  {
+   "id": "resolution",
+   "label": "Resolución si los entregables llegan con más de 1 mes de retraso o si hay 4 o más excesos de 48 horas en 12 meses",
+   "cite": "PCAP p.11",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Pago semestral contra factura conformada; el último semestre de un año con diciembre se paga el año siguiente",
+   "cite": "PCAP p.8",
+   "weight": 2
+  },
+  {
+   "id": "credit",
+   "label": "Adjudicación y formalización condicionadas a crédito en cada ejercicio",
+   "cite": "PCAP p.4",
+   "weight": 1
+  },
+  {
+   "id": "plan_conciliacion",
+   "label": "Plan de conciliación obligatorio, con penalidades y, en algunos casos, resolución",
+   "cite": "PCAP p.10",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite integrar la solvencia de otras empresas; la responsabilidad es solidaria. Una empresa no puede completar la solvencia de dos licitadores (confirmar en la práctica).",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.10 · PCAP p.11 · PCAP p.25–26"
+ },
+ "specific_checks": [
+  {
+   "text": "No puedes citar a la Guardia Civil ni a sus unidades como cliente en tu web o en tus comunicaciones comerciales",
+   "cite": "PCAP p.12 · PPT p.5"
+  },
+  {
+   "text": "Si subcontratas o vas en UTE, hay que declararlo en el Anexo III y cumplir los plazos de pago a subcontratistas",
+   "cite": "PCAP p.16–18 · PCAP p.8"
+  },
+  {
+   "text": "El plazo garantizado de preguntas ya pasó el 27 de noviembre; cualquier duda sobre certificaciones o datos personales llega sin respuesta garantizada",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "Las certificaciones del PPT pueden ser requisito de admisión o de ejecución; el cuadro dice que no hay habilitaciones",
+   "cite": "PPT p.5 · PCAP p.5"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -9,
+   "task": "Revisa y firma la declaración responsable tipo DEUC importando el XML de la Plataforma (sobre 1)",
+   "cite": "PCAP p.6 · PCAP p.30 · ANX p.1",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -6,
+   "task": "Rellena el Anexo II con el precio sin IVA y las respuestas de horario 24/7 y de plazo de 36 o 24 horas (sobre 2)",
+   "cite": "PCAP p.14–15 · PCAP p.30",
+   "help": "Precio y mejoras recomendados (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Firma el Anexo III con declaraciones de UTE, subcontratación, igualdad y discapacidad (sobre 1)",
+   "cite": "PCAP p.16–18",
+   "help": "Checklist de declaraciones (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Reúne certificados de servicios CPV 503 de los últimos 3 años y los certificados ENS, ISO y UNE del PPT",
+   "cite": "PCAP p.5 · PPT p.5",
+   "help": "Lo que te falta según este diagnóstico"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PPT exige certificaciones de empresa y de personal (ENS, ISO 9001, ISO 27001, UNE 71504, Magnet, Cellebrite, Oxygen, XAMN/XRY). El cuadro dice que no hay habilitaciones ni adscripción de medios. Según la cláusula 30, prevalece el cuadro.",
+   "cite": "PPT p.5 · PCAP p.5 · PCAP p.13"
+  },
+  {
+   "text": "La fórmula del precio aparece escrita como Pmin/Pn × 90, pero el texto menciona la baja sobre el importe máximo.",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "El sobre 2 pide el Anexo 2-B (juicio de valor), pero el modelo económico es el Anexo II.",
+   "cite": "PCAP p.6 · PCAP p.14 · PCAP p.30"
+  },
+  {
+   "text": "La tabla de anualidades empieza en 2028 y el contrato empieza el 23 de julio de 2027.",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "No se fija el umbral de baja anormal; el cuadro remite al artículo 85 del Reglamento de contratos.",
+   "cite": "PCAP p.8 · PCAP p.33"
+  },
+  {
+   "text": "El cuadro dice que no se prevé tratamiento de datos personales, pero el servicio trata evidencias digitales que suelen contenerlos.",
+   "cite": "PCAP p.12 · PCAP p.38–39"
+  }
+ ]
+}

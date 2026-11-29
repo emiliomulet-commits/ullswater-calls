@@ -1,0 +1,223 @@
+{
+ "schema": 1,
+ "id": "20151342",
+ "reviewed": "2026-11-29",
+ "title": "Licencias Microsoft 365 para la Asamblea de Madrid",
+ "buyer": "Asamblea de Madrid",
+ "buyer_key": "Mesa de la Asamblea de Madrid",
+ "province": "Madrid",
+ "cpv": "48000000",
+ "ref": "CPASU/2026/02",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=C%2FtbVzD2SpUkJPJS%2BPS9vg%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "14:00",
+ "questions_until": "2026-11-30",
+ "questions_cite": "ANX p.1 · PCAP p.18",
+ "opening_days": null,
+ "opening_cite": "PCAP p.21–22",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suscripciones Microsoft 365 y servicios del fabricante (lote único)",
+   "budget": 745700,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.2–4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: el contrato no se divide y solo se presenta una proposición por licitador.",
+ "lots_rule_cite": "PCAP p.2 · PCAP p.17",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 447420,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 447.420 € en el mejor de los tres últimos ejercicios",
+   "question": "¿Cuál fue tu facturación en tu mejor año entre los tres últimos ejercicios?",
+   "unit": "€",
+   "cite": "PCAP p.12",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 208796,
+   "label": "Solvencia técnica",
+   "rule": "Suministros de igual o similar naturaleza por al menos 208.796 € acumulados en el año de mayor ejecución de los tres últimos años",
+   "question": "¿Cuánto facturaste en suministros de licencias o servicios similares en el año de mayor ejecución de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.12",
+   "proof": "Certificados de los clientes públicos o declaración con documentos de los privados"
+  },
+  {
+   "id": "csp",
+   "kind": "yesno",
+   "label": "Partner CSP Directo",
+   "rule": "Ser partner CSP Directo de Microsoft para Microsoft 365, y mantenerlo durante todo el contrato. Excluyente.",
+   "question": "¿Tu empresa es partner CSP Directo de Microsoft para Microsoft 365?",
+   "cite": "PCAP p.18–19 · PPT p.2",
+   "proof": "Acreditación del estado de partner en el Partner Center de Microsoft"
+  },
+  {
+   "id": "support",
+   "kind": "yesno",
+   "label": "Soporte de Microsoft",
+   "rule": "Plan de soporte técnico ASfP o PSfP, primer nivel de soporte en la nube y capacidad de facturación y aprovisionamiento",
+   "question": "¿Tienes un plan de soporte ASfP o PSfP de Microsoft y capacidad para dar el primer nivel de soporte y facturar a clientes?",
+   "cite": "PPT p.2",
+   "proof": "Contrato de soporte del fabricante y descripción del servicio de primer nivel"
+  },
+  {
+   "id": "disability",
+   "kind": "yesno",
+   "label": "Igualdad y discapacidad",
+   "rule": "Si tienes 50 o más trabajadores: 2 % de empleados con discapacidad y plan de igualdad inscrito",
+   "question": "Si tu empresa tiene 50 o más trabajadores, ¿cumples el 2 % de empleados con discapacidad y tienes el plan de igualdad inscrito?",
+   "cite": "PCAP p.13 · PCAP p.47",
+   "proof": "Declaración responsable y registro del plan de igualdad"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Precio (descuento sobre PVP)",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "100 puntos a la oferta más barata; el resto, en proporción: 100 × precio más bajo ÷ tu precio. El precio es la suma según la tabla de valoración del anexo.",
+   "cite": "PCAP p.9 · PCAP p.41"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.19–20",
+  "note": "Con 3 o más ofertas: más de 10 puntos porcentuales por debajo de la media; una baja de más de 25 puntos es siempre desproporcionada. Con 2 ofertas: más de 20 puntos por debajo de la otra (no modelado). Con 1 oferta: más de 25 puntos por debajo del presupuesto."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de dedicación. Es un suministro de licencias; el esfuerzo es de gestión y administración del tenant."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.24",
+  "note": "5 % del presupuesto sin IVA: 37.285 €. No hay garantía complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "csp_only",
+   "label": "Solo partner CSP Directo: sin él, exclusión; sin subcontratación; obligación esencial durante todo el contrato",
+   "cite": "PCAP p.18–19 · PCAP p.25–26",
+   "weight": 3
+  },
+  {
+   "id": "price_tariff",
+   "label": "Precio ligado a la tarifa de Microsoft: subidas solo con conformidad expresa y aviso de 30 días; bajadas que hay que comunicar en 10 días hábiles",
+   "cite": "PCAP p.7–8",
+   "weight": 2
+  },
+  {
+   "id": "no_minimum",
+   "label": "Sin compra mínima: el número de suscripciones lo decide la Asamblea y puede ser bajo",
+   "cite": "PCAP p.5–6 · PPT p.3",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 10 % del precio, con tope total del 50 %",
+   "cite": "PCAP p.33",
+   "weight": 2
+  },
+  {
+   "id": "data",
+   "label": "Protección de datos como obligación esencial: avisar incidencias en 6 horas y brechas en 72 horas",
+   "cite": "PCAP p.26 · PCAP p.30",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no regula la integración de solvencia de otras empresas.",
+  "ute": true,
+  "subcontracting": false,
+  "cite": "PCAP p.11 · PCAP p.25–26"
+ },
+ "specific_checks": [
+  {
+   "text": "Acreditar en el sobre 2 que eres partner CSP Directo; si no, te excluyen",
+   "cite": "PCAP p.18–19 · PPT p.2"
+  },
+  {
+   "text": "No mencionar criterios automáticos (precio) en el sobre 1; si lo haces, te excluyen",
+   "cite": "PCAP p.18"
+  },
+  {
+   "text": "Dar el precio unitario de todas las suscripciones de la tabla; si falta alguno, te excluyen",
+   "cite": "PCAP p.20 · PCAP p.40–41"
+  },
+  {
+   "text": "Explicar en la documentación técnica cómo cumples cada requisito del PPT; si no, exclusión automática",
+   "cite": "PCAP p.18 · PPT p.3"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -9,
+   "task": "Envía las preguntas sobre el pliego por la Plataforma (límite 30 de noviembre)",
+   "cite": "ANX p.1 · PCAP p.18",
+   "help": "Lista de dudas frecuentes (próximamente)"
+  },
+  {
+   "when": -10,
+   "task": "Prepara el sobre 1: declaración responsable, consentimiento, información sobre datos y declaración de riesgos laborales",
+   "cite": "PCAP p.18 · ANX2 p.1",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Prepara el sobre 2: proposición económica con precio por suscripción, con y sin permanencia, y documentación técnica",
+   "cite": "PCAP p.18–19 · PCAP p.40–41",
+   "help": "Simulador de descuento sobre PVP (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Sube la oferta a la Plataforma y comprueba el justificante; si sale «huella electrónica», sigue el procedimiento del pliego",
+   "cite": "PCAP p.15–16 · ANX p.1",
+   "help": "Guía de envío (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP dice que el anuncio se envió el 28 de julio de 2026; la diligencia dice que se envió el 20 de noviembre de 2026",
+   "cite": "PCAP p.14 · ANX p.1"
+  },
+  {
+   "text": "Con envío el 20 de noviembre, 15 días naturales llevan al sábado 5 de diciembre; la diligencia traslada al primer día hábil (lunes 7), pero fija el 9 de diciembre",
+   "cite": "PCAP p.14 · ANX p.1"
+  },
+  {
+   "text": "«Octavo día» para preguntas: contado desde el 20 de noviembre sería el 28; la diligencia fija el 30 de noviembre",
+   "cite": "PCAP p.18 · ANX p.1"
+  },
+  {
+   "text": "El umbral de solvencia económica (447.420 €) coincide con 1,5 veces la media anual del valor estimado y con el 60 % del presupuesto base; el pliego no aclara cuál es la base",
+   "cite": "PCAP p.8 · PCAP p.12"
+  },
+  {
+   "text": "La tabla de estimación suma 745.691,47 €, frente a 745.700 € del presupuesto base (8,53 € de diferencia)",
+   "cite": "PCAP p.4–5"
+  }
+ ]
+}

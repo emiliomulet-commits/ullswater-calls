@@ -1,0 +1,326 @@
+{
+ "schema": 1,
+ "id": "20967593",
+ "reviewed": "2026-11-29",
+ "title": "Suministro de equipos TI para Mutua Montañesa: puestos de trabajo y 4 lotes accesorios",
+ "buyer": "Mutua Montañesa",
+ "buyer_key": "Mutua Montañesa (Mutua Colaboradora con la Seguridad Social nº 7)",
+ "province": "Cantabria",
+ "cpv": "30230000",
+ "ref": "MM/2026/199",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=9LyGoWYwgJvE6P%2FuLemXRw%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "12:00",
+ "questions_until": "2026-12-03",
+ "questions_cite": "PCAP p.7",
+ "opening_days": 1,
+ "opening_cite": "PCAP p.35",
+ "platform": "Portal de Licitación Electrónica de Mutua Montañesa (PLEMM)",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Puestos de trabajo SFF (PC + cámara web, mínimo 78 conjuntos)",
+   "budget": 86240.0
+  },
+  {
+   "n": 2,
+   "label": "Adaptadores de corriente USB-C 65 W (10 uds.)",
+   "budget": 360.0
+  },
+  {
+   "n": 3,
+   "label": "Kits de teclado y ratón inalámbricos (40 uds.)",
+   "budget": 2200.0
+  },
+  {
+   "n": 4,
+   "label": "Impresora térmica de tickets (1 ud.)",
+   "budget": 100.0
+  },
+  {
+   "n": 5,
+   "label": "Monitores de firma (20 uds.)",
+   "budget": 9600.0
+  }
+ ],
+ "lots_cite": "PCAP p.31–33",
+ "max_lots_award": 5,
+ "max_lots_per_team": 5,
+ "lots_rule": "El pliego no fija límite de lotes por licitador ni por ganador (PCAP p.3, Anexo I apartado 1).",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor año de los 3 últimos de al menos 1,5 veces el valor del lote",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los tres últimos cerrados, en la actividad de este contrato?",
+   "unit": "€",
+   "cite": "PCAP p.33",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Suministros similares en los 3 últimos años: en el año de mayor ejecución, al menos el 70 % del lote",
+   "question": "¿Cuánto facturaste en suministros de equipos informáticos similares en el año de mayor ejecución de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.34",
+   "proof": "Certificados de buena ejecución"
+  },
+  {
+   "id": "insurance",
+   "kind": "number_min",
+   "min": 100000,
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Responsabilidad civil de al menos 100.000 € por siniestro",
+   "question": "¿Qué importe de responsabilidad civil por siniestro tiene tu póliza?",
+   "unit": "€",
+   "cite": "PCAP p.40",
+   "proof": "Certificado del asegurador"
+  },
+  {
+   "id": "new_oem",
+   "kind": "yesno",
+   "label": "Equipos nuevos de fabricante oficial",
+   "rule": "Equipos nuevos, sin uso previo, de fabricante con representación oficial en la UE y modelo en catálogo activo",
+   "question": "¿Puedes suministrar equipos nuevos de fabricante con representación oficial en la UE y modelo en catálogo activo?",
+   "cite": "PPT p.2",
+   "proof": "Ficha técnica y enlace a la web oficial del fabricante"
+  },
+  {
+   "id": "lot2_compat",
+   "kind": "yesno",
+   "label": "Compatibilidad de adaptadores",
+   "rule": "Adaptador original del fabricante del portátil o declaración de compatibilidad del fabricante",
+   "question": "¿Tienes el adaptador original o una declaración del fabricante de compatibilidad con el HP ProBook 440 G9?",
+   "cite": "PPT p.4",
+   "proof": "Declaración del fabricante"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "units",
+   "kind": "choice",
+   "name": "Lote 1 · Número de conjuntos ofertados",
+   "pts": 85,
+   "question": "¿Cuántos conjuntos PC más cámara web ofreces por los 86.240 €?",
+   "options": [
+    {
+     "label": "78 conjuntos (el mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "El máximo ofertado por las empresas admitidas",
+     "pts": 85
+    }
+   ],
+   "note": "El pliego da 0 puntos a 78 conjuntos, pero su fórmula (85 × nº / nº máximo) da puntos a 78 si el máximo es mayor. Para puntos intermedios la hoja no calcula la proporción; hay que confirmarlo con el órgano de contratación.",
+   "cite": "PCAP p.36"
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Lote 1 · Garantía del PC SFF",
+   "pts": 10,
+   "question": "¿Qué garantía ofreces para los PC, con piezas, mano de obra y atención in situ?",
+   "options": [
+    {
+     "label": "3 años con recogida en cliente (mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "4 años in situ",
+     "pts": 5
+    },
+    {
+     "label": "5 años o más in situ",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.36–37"
+  },
+  {
+   "id": "delivery",
+   "kind": "choice",
+   "name": "Lote 1 · Plazo de entrega",
+   "pts": 5,
+   "question": "¿En cuántos días naturales entregas todos los conjuntos desde la formalización?",
+   "options": [
+    {
+     "label": "45 días (máximo)",
+     "pts": 0
+    },
+    {
+     "label": "40 días",
+     "pts": 1
+    },
+    {
+     "label": "35 días",
+     "pts": 2
+    },
+    {
+     "label": "30 días",
+     "pts": 3
+    },
+    {
+     "label": "25 días",
+     "pts": 4
+    },
+    {
+     "label": "20 días o menos",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.37"
+  },
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (lotes 2 a 5)",
+   "pts": 0,
+   "formula": "linear_min",
+   "how": "Solo en los lotes 2 a 5: 100 × (oferta más baja / oferta valorada); en el lote 5, 90 puntos de precio. En el lote 1 no hay precio (presupuesto cerrado). Esta hoja modela el lote 1, por eso el precio figura con 0 puntos.",
+   "note": "Para que la hoja cuadre con 100 puntos, el precio de los lotes 2 a 5 no suma aquí. Si se analiza un lote de esos, hay que usar 100 puntos de precio (90 en el lote 5) en lugar de esta hoja.",
+   "cite": "PCAP p.37–39"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 15,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.36",
+  "note": "Lote 1: umbral por exceso de conjuntos (más de un 20 % sobre la media; con menos de 3 ofertas, más de 112 conjuntos; con una sola oferta, un 15 % superior). No es una baja de precio: el kind de la hoja es el más cercano. Lotes 2 a 5: más de un 25 % por debajo del presupuesto máximo. Se tramita con el procedimiento contradictorio del art. 149 LCSP."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 15,
+  "note": "Estimación nuestra: tabla de cumplimiento, fichas técnicas, oferta por lote y documentación (máximo 100 páginas). El pliego no fija horas."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.40",
+  "note": "Garantía complementaria: no procede. Provisional: no procede."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidad por demora: 2,30769 € por cada 1.000 € y día de retraso",
+   "cite": "PCAP p.18",
+   "weight": 3
+  },
+  {
+   "id": "warranty_repl",
+   "label": "Garantía de 3 años con sustitución del equipo si falla 3 veces en 12 meses",
+   "cite": "PPT p.3",
+   "weight": 2
+  },
+  {
+   "id": "test_units",
+   "label": "Préstamo de una unidad por producto para prueba; si no cumple, se excluye",
+   "cite": "PPT p.6",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite basarse en la solvencia de otra entidad si demuestras que dispondrás de sus medios",
+  "ute": true,
+  "subcontracting": "Con autorización previa; el pliego no fija porcentaje máximo",
+  "cite": "PCAP p.8 · PCAP p.40"
+ },
+ "specific_checks": [
+  {
+   "text": "Declara la ubicación de los servidores y los servicios asociados en el Anexo VI",
+   "cite": "PCAP p.25 · PCAP p.53"
+  },
+  {
+   "text": "Todos los conjuntos deben ser del mismo modelo, marca y configuración; el número ofertado es un entero y no puede ser inferior a 78",
+   "cite": "PCAP p.36"
+  },
+  {
+   "text": "La garantía debe ser del fabricante y verificable por número de serie en su web oficial, con documento aparte",
+   "cite": "PCAP p.37"
+  },
+  {
+   "text": "Oferta económica por lote: Excel y Word firmado en PDF, uno por cada lote presentado",
+   "cite": "PCAP p.37"
+  },
+  {
+   "text": "Tabla de cumplimiento y fichas técnicas en 100 páginas A4 como máximo, más un 10 % en A3",
+   "cite": "PPT p.6"
+  },
+  {
+   "text": "El plazo de entrega ofertado es obligatorio; incumplirlo da lugar a penalidades",
+   "cite": "PCAP p.37"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -6,
+   "task": "Pregunta antes del 3 de diciembre por la fórmula del lote 1 y por el sobre único",
+   "cite": "PCAP p.7 · PCAP p.35",
+   "help": "Plantilla de preguntas (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Prepara la tabla de cumplimiento por lote, con marca, modelo y referencia P/N",
+   "cite": "PPT p.6",
+   "help": "Plantilla de tabla de cumplimiento (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Rellena la oferta económica por lote (Excel y Word firmado en PDF)",
+   "cite": "PCAP p.37 · ANX 10",
+   "help": "Rebaja recomendada por lote (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Firma el DEUC y reúne las declaraciones de vigencia y de seguro",
+   "cite": "PCAP p.34 · ANX 8 · PCAP p.51",
+   "help": "Borrador del DEUC (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El lote 1 no tiene criterio de precio: se puntúa por conjuntos, garantía y plazo. Los lotes 2 a 5 sí puntúan precio, y esta hoja no los modela.",
+   "cite": "PCAP p.36–39"
+  },
+  {
+   "text": "La fórmula del lote 1 da puntos al mínimo de 78 conjuntos, pero el texto dice que obtiene 0 puntos.",
+   "cite": "PCAP p.36"
+  },
+  {
+   "text": "El Anexo I habla de sobre único, pero la cláusula 13 describe sobre A (DEUC) y documentación separada.",
+   "cite": "PCAP p.35 · PCAP p.7–9"
+  },
+  {
+   "text": "La casilla de recurso especial aparece sin marcar. Por importe (98.500 €) no llega a 100.000 €.",
+   "cite": "PCAP p.33"
+  },
+  {
+   "text": "La cláusula 27 del Anexo I tiene campos sin rellenar (condiciones especiales de ejecución).",
+   "cite": "PCAP p.47–48"
+  },
+  {
+   "text": "El PPT indica el expediente «MM-2026-000xxx», distinto de MM/2026/199.",
+   "cite": "PPT p.2 · PCAP p.1"
+  },
+  {
+   "text": "El lote 1 aparece codificado como 30213300-8 en el Anexo I y como 30230000 en el anuncio.",
+   "cite": "PCAP p.31"
+  }
+ ]
+}

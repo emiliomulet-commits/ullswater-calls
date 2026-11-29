@@ -1,0 +1,324 @@
+{
+ "schema": 1,
+ "id": "21008210",
+ "reviewed": "2026-11-29",
+ "title": "Software y servicios digitales VTMIS para el Centro de Control de Tráfico Marítimo de Las Palmas",
+ "buyer": "Autoridad Portuaria de Las Palmas",
+ "buyer_key": "Consejo de Administración de la Autoridad Portuaria de Las Palmas",
+ "province": "Las Palmas",
+ "cpv": "72262000",
+ "ref": "I-2026/41",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=9LoWoweZXc7%2Fa9DgO%2BoYKQ%3D%3D",
+ "deadline": "2027-01-12",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": null,
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 62,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Todo el contrato: los cinco módulos y la Oficina Técnica",
+   "budget": 553572.53,
+   "months": 15
+  }
+ ],
+ "lots_cite": "PCAP p.1 · PCAP p.60",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único e indivisible. Cada licitador presenta una sola oferta.",
+ "lots_rule_cite": "PCAP p.1 · PCAP p.18",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.2,
+   "label": "Solvencia económica (cifra de negocios)",
+   "rule": "Facturación anual en el mejor de los tres últimos años de al menos 664.287,04 €",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.62",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil (PCAP p.64)"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil profesional (alternativa)",
+   "rule": "Seguro por riesgos profesionales de al menos 553.572,53 €, en lugar de la facturación",
+   "question": "¿Tienes un seguro de responsabilidad civil profesional de al menos 553.572,53 €, en lugar de acreditar la facturación?",
+   "cite": "PCAP p.62",
+   "proof": "Certificado del asegurador y compromiso de renovación (PCAP p.64)"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.2,
+   "label": "Solvencia técnica (servicios similares)",
+   "rule": "Servicios de igual o similar naturaleza por un importe anual acumulado de al menos 110.714,51 € en el año de mayor ejecución de los tres últimos",
+   "question": "¿Cuánto facturaste en servicios de tecnología o software similares en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.62",
+   "proof": "Certificados de buena ejecución (PCAP p.64)"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo (7 perfiles)",
+   "rule": "Siete perfiles con la titulación y experiencia del pliego: jefe de proyecto, analista funcional, arquitecto de sistemas, especialista GIS/AIS, especialista DRMS/DST, técnico de integración y técnico de validación",
+   "question": "¿Puedes poner en el proyecto a las siete personas del pliego, con su titulación y su experiencia mínima?",
+   "cite": "PPT p.35–38",
+   "proof": "CV y titulaciones (no se puntúan)"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificación ENS",
+   "rule": "Acreditar la certificación en el Esquema Nacional de Seguridad (el pliego no concreta el nivel)",
+   "question": "¿Tienes certificación en el Esquema Nacional de Seguridad?",
+   "cite": "PCAP p.61",
+   "proof": "Certificado ENS (el pliego no concreta cuál)"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 30,
+   "formula": "linear_min",
+   "min_pts": 15,
+   "how": "La mejor oferta obtiene 30 puntos; una oferta igual al presupuesto obtiene 15. Puntos = 30 − 15 × (1 − baja propia / mayor baja).",
+   "cite": "PCAP p.78",
+   "note": "Si la mayor baja supera el 10 %, el pliego usa un exponente m = mayor baja / 10 sobre el término (1 − BO / Mayor_BO). Conviene confirmar la fórmula con la calculadora antes de usarla."
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 5,
+   "question": "¿Cuántos meses adicionales de garantía ofreces?",
+   "options": [
+    {
+     "label": "0 meses",
+     "pts": 0
+    },
+    {
+     "label": "6 meses",
+     "pts": 2.5
+    },
+    {
+     "label": "12 meses",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.79"
+  },
+  {
+   "id": "incidents",
+   "kind": "choice",
+   "name": "Atención de incidencias críticas fuera del horario general",
+   "pts": 3,
+   "question": "¿Ofreces atender incidencias críticas 24 horas al día, todos los días, con primera respuesta en 60 minutos y restablecimiento en 8 horas?",
+   "options": [
+    {
+     "label": "No se oferta",
+     "pts": 0
+    },
+    {
+     "label": "Sí se oferta",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.79–80"
+  },
+  {
+   "id": "judg_memoria",
+   "kind": "judgement",
+   "name": "Memoria técnica de la proposición",
+   "pts": 45,
+   "how": "Siete subcriterios (gestión 5, arquitectura 9, GIS y AIS 7, MCP 6, CANREP/eMSW 4, DRMS y DST 10, validaciones y formación 4). Escala 0–10 por subcriterio. Umbral: valoración técnica total de 31 o más.",
+   "cite": "PCAP p.74"
+  },
+  {
+   "id": "judg_plan",
+   "kind": "judgement",
+   "name": "Plan de implantación y equipo de trabajo",
+   "pts": 12,
+   "how": "Cronograma 8 (incluye hasta 2 por reducir un mes el plazo de desarrollo, con mínimo de 5 meses) y equipo 4.",
+   "cite": "PCAP p.70 · PCAP p.74"
+  },
+  {
+   "id": "judg_indep",
+   "kind": "judgement",
+   "name": "Independencia tecnológica y transferibilidad",
+   "pts": 5,
+   "how": "Capacidad de la APLP para operar y mantener la solución con medios propios o de terceros, con inventario de capas A, B y C.",
+   "cite": "PCAP p.71"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 4,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.22–23",
+  "note": "Con varios criterios, el pliego compara la baja con la baja de referencia (BR) si hay cinco o más ofertas, o con la baja media (BM) si hay menos. Es anormal la oferta que supera esa referencia en más de 4 puntos. El 50 % de aceptación es un supuesto nuestro."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de dedicación por perfil; el licitador las propone en su memoria. No calculable con los datos del pliego."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.3 · PCAP p.16",
+  "note": "Garantía definitiva: 5 % del precio ofertado (5 × (100 − BO) × PBL / 10.000). No hay garantía provisional. El pliego no prevé garantía complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "escrow",
+   "label": "Código en depósito notarial (escrow) y licencia de los componentes propios; SBOM obligatorio",
+   "cite": "PPT p.49–52",
+   "weight": 3
+  },
+  {
+   "id": "payments",
+   "label": "Pago por hitos (5 / 35 / 35 / 25 %) solo tras aceptación formal",
+   "cite": "PPT p.55–57",
+   "weight": 3
+  },
+  {
+   "id": "interfaces",
+   "label": "Dependencia de la Plataforma Port Control, interfaces por definir y histórico AIS sin licencia incluida",
+   "cite": "PPT p.22–24",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades: 0,60 € por cada 1.000 € de demora diaria; 3 % y 6 % por condiciones especiales",
+   "cite": "PCAP p.41–42",
+   "weight": 2
+  },
+  {
+   "id": "ens",
+   "label": "Certificación ENS y análisis SAST/SCA sin vulnerabilidades críticas",
+   "cite": "PCAP p.61 · PPT p.63–64",
+   "weight": 2
+  },
+  {
+   "id": "deadline",
+   "label": "Plazo esencial: ejecución antes del 31/08/2028",
+   "cite": "PCAP p.5 · PPT p.41",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a la capacidad de otras entidades, con un DEUC aparte por cada una. El pliego no detalla el régimen de integración.",
+  "ute": true,
+  "ute_note": "UTE admitida: cada empresa presenta DEUC y compromiso; la escritura se exige tras la adjudicación.",
+  "subcontracting": true,
+  "cite": "ANX2 p.5 · PCAP p.19 · PCAP p.30 · PCAP p.47 · PCAP p.66"
+ },
+ "specific_checks": [
+  {
+   "text": "Si tu empresa es beneficiaria o afiliada de la subvención 101232995 (NELSON) y lo sigue siendo en la fecha de cierre, no puedes participar ni ser adjudicataria",
+   "cite": "PCAP p.10–11"
+  },
+  {
+   "text": "Debes declarar por escrito que no eres beneficiaria de los mismos fondos que financian el contrato",
+   "cite": "PCAP p.67"
+  },
+  {
+   "text": "Si participaste en la elaboración de las especificaciones técnicas de forma que pueda dar ventaja, no puedes concurrir",
+   "cite": "PCAP p.61"
+  },
+  {
+   "text": "Si tu oferta no cumple los requisitos de los grupos 1 a 3 del anexo II del PPTP (NGSI, OpenAPI v3, disponibilidad 99,5 %, SSO, TLS 1.2 y similares), queda excluida",
+   "cite": "PPT p.62–64"
+  },
+  {
+   "text": "Solo puedes presentar una oferta. No puedes figurar en más de una UTE",
+   "cite": "PCAP p.18"
+  },
+  {
+   "text": "Si tu oferta técnica queda por debajo de 31 puntos, no se tiene en cuenta; si no hay ninguna suficiente, el procedimiento se declara desierto",
+   "cite": "PCAP p.75"
+  },
+  {
+   "text": "Si incluyes cifras de precio en el sobre 2, la oferta se inadmite",
+   "cite": "PCAP p.68"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -25,
+   "task": "Confirma que tu empresa no es beneficiaria ni afiliada del proyecto NELSON, ni de otras subvenciones que financien el contrato",
+   "cite": "PCAP p.10–11 · PCAP p.67",
+   "help": "Lista de comprobación (próximamente)"
+  },
+  {
+   "when": -20,
+   "task": "Date de alta en la Plataforma de Contratación y en la sede de la APLP, y ten el certificado electrónico listo",
+   "cite": "PCAP p.15–16",
+   "help": "Guía de alta (próximamente)"
+  },
+  {
+   "when": -10,
+   "task": "Prepara y firma el sobre 1: DEUC en XML, Anexo IV con declaraciones, compromiso de UTE y declaración de grupo empresarial",
+   "cite": "PCAP p.66–67 · ANX2 p.1–26",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Prepara el sobre 2 (juicio de valor): memoria de hasta 50 páginas más resumen de 3, plan de implantación de 20 páginas e independencia tecnológica de 8, sin cifras de precio",
+   "cite": "PCAP p.68–71",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -5,
+   "task": "Prepara el sobre 3 (criterios automáticos): Anexo 11 con precio, ampliación de garantía y atención fuera de horario, y estudio económico",
+   "cite": "PCAP p.76–81",
+   "help": "Rebaja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Modificaciones: el cuadro dice que se contemplan y el anexo 18 dice que no",
+   "cite": "PCAP p.5 · PCAP p.87"
+  },
+  {
+   "text": "Garantía definitiva: el cuadro dice que se devuelve al año de la recepción; la cláusula 28 la mantiene hasta el fin del plazo de garantía",
+   "cite": "PCAP p.3 · PCAP p.29"
+  },
+  {
+   "text": "Umbral de recurso: 432.000 € en las cláusulas 9 y 10.2; 443.000 € en la 10.3 (reclamación)",
+   "cite": "PCAP p.12 · PCAP p.13"
+  },
+  {
+   "text": "Régimen: el cuadro dice no sujeto a regulación armonizada, pero cita la Directiva 2014/25/UE",
+   "cite": "PCAP p.1 · PCAP p.2"
+  },
+  {
+   "text": "Hora de cierre: el anuncio dice 14:00; el pliego indica que en Canarias es una hora menos",
+   "cite": "ANUNCIO · PCAP p.18"
+  },
+  {
+   "text": "Certificación ENS: exigida por el PCAP, pero el PPT pide categorizar y cumplir el nivel; no queda claro qué certificado formal",
+   "cite": "PCAP p.61 · PPT p.4"
+  },
+  {
+   "text": "El pliego no indica plazo de preguntas ni fecha de apertura",
+   "cite": "—"
+  }
+ ]
+}

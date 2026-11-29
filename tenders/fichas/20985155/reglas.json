@@ -1,0 +1,370 @@
+{
+ "schema": 1,
+ "id": "20985155",
+ "reviewed": "2026-11-29",
+ "title": "Software en la nube para colecciones del Museo Picasso y archivos municipales",
+ "buyer": "Institut Municipal Barcelona Innovació i Tecnologia (BIT)",
+ "buyer_key": "Institut Municipal Barcelona Innovació i Tecnologia",
+ "province": "Barcelona",
+ "cpv": "72222300",
+ "ref": "002_26000122",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/f1393c40-794d-4cc0-be53-51a5f9ae9ed8/300950198",
+ "deadline": "2027-01-11",
+ "deadline_time": "13:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.21 · PPT p.104",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.35",
+ "platform": "Portal de contratación electrónica del Ayuntamiento de Barcelona",
+ "envelopes": 3,
+ "judgement_pts": 49,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Todo el contrato: Museo Picasso, DSMA, SEDAC y DIRCOM",
+   "budget": 1351829.52,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.3–4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Contrato único: no hay lotes que elegir",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 737000,
+   "label": "Solvencia económica",
+   "rule": "Facturación anual del mejor de los 3 últimos años de al menos 737.000 € sin IVA",
+   "question": "¿Cuál fue tu facturación sin IVA en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.16",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 344000,
+   "label": "Solvencia técnica",
+   "rule": "Al menos 344.000 € sin IVA en el año de mayor ejecución de los últimos 3, en servicios de igual naturaleza (CPV 722)",
+   "question": "¿Cuánto facturaste en tu mejor año de los últimos 3 en servicios TI similares (CPV 722)?",
+   "unit": "€",
+   "cite": "PCAP p.16 · PCAP p.36–37",
+   "proof": "Relación de servicios y certificados de buena ejecución"
+  },
+  {
+   "id": "lead_years",
+   "kind": "number_min",
+   "min": 5,
+   "label": "Responsable de proyecto",
+   "rule": "5 años como responsable de proyectos TIC y de negocio, con implantaciones de gestión de datos patrimoniales",
+   "question": "¿Cuántos años lleva tu responsable de proyecto dirigiendo proyectos TIC?",
+   "unit": "años",
+   "cite": "PPT p.72",
+   "proof": "Currículum y certificados de proyectos"
+  },
+  {
+   "id": "analyst_years",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Consultores funcionales",
+   "rule": "3 años como analista de datos o documentalista, con implantaciones de gestión de datos patrimoniales",
+   "question": "¿Cuántos años de experiencia tienen tus consultores funcionales en implantación de herramientas de gestión documental o patrimonial?",
+   "unit": "años",
+   "cite": "PPT p.72",
+   "proof": "Currículum y certificados"
+  },
+  {
+   "id": "etl_years",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Especialista ETL",
+   "rule": "3 años desarrollando procesos de migración de datos",
+   "question": "¿Cuántos años tiene tu especialista en migración de datos (ETL)?",
+   "unit": "años",
+   "cite": "PPT p.72",
+   "proof": "Currículum y certificados"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Esquema Nacional de Seguridad (nivel medio)",
+   "rule": "Certificación o informe de cumplimiento del ENS, nivel medio",
+   "question": "¿Tienes certificación ENS de nivel medio o un informe de cumplimiento que lo acredite?",
+   "cite": "PCAP p.37 · PPT p.78",
+   "proof": "Certificado de entidad acreditada o informe de auditoría"
+  },
+  {
+   "id": "team_dedication",
+   "kind": "yesno",
+   "label": "Equipo a dedicación completa",
+   "rule": "Responsable de proyecto, 2 consultores (1 a dedicación completa) y especialista ETL a dedicación completa en la fase de configuración",
+   "question": "¿Puedes adscribir al contrato un responsable de proyecto, consultores y un especialista ETL a dedicación completa durante la implantación?",
+   "cite": "PPT p.72–73",
+   "proof": "Compromiso de adscripción de medios"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 35,
+   "formula": "linear_min",
+   "how": "La oferta más baja admisible recibe 35 puntos; el resto, en proporción: (presupuesto neto menos oferta) dividido entre (presupuesto neto menos la oferta más baja), por 35",
+   "cite": "PCAP p.31–32"
+  },
+  {
+   "id": "bolsa_horas",
+   "kind": "choice",
+   "name": "Bolsa de horas para servicios bajo demanda",
+   "pts": 6,
+   "question": "¿Cuántas horas adicionales, sin coste para el Ayuntamiento, puedes ofrecer?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0,
+     "hours": 0
+    },
+    {
+     "label": "400 horas",
+     "pts": 2,
+     "hours": 400
+    },
+    {
+     "label": "800 horas",
+     "pts": 4,
+     "hours": 800
+    },
+    {
+     "label": "1.200 horas",
+     "pts": 6,
+     "hours": 1200
+    }
+   ],
+   "cite": "PCAP p.32–33"
+  },
+  {
+   "id": "almacenamiento",
+   "kind": "choice",
+   "name": "Espacio de almacenamiento extra",
+   "pts": 7,
+   "question": "¿Cuántos TB extra de almacenamiento puedes ofrecer sin coste?",
+   "options": [
+    {
+     "label": "0 TB",
+     "pts": 0,
+     "tb": 0
+    },
+    {
+     "label": "5 TB",
+     "pts": 1,
+     "tb": 5
+    },
+    {
+     "label": "10 TB",
+     "pts": 2,
+     "tb": 10
+    },
+    {
+     "label": "15 TB",
+     "pts": 3,
+     "tb": 15
+    },
+    {
+     "label": "20 TB",
+     "pts": 4,
+     "tb": 20
+    },
+    {
+     "label": "25 TB",
+     "pts": 5,
+     "tb": 25
+    },
+    {
+     "label": "30 TB",
+     "pts": 6,
+     "tb": 30
+    },
+    {
+     "label": "35 TB",
+     "pts": 7,
+     "tb": 35
+    }
+   ],
+   "cite": "PCAP p.33"
+  },
+  {
+   "id": "especialistas",
+   "kind": "choice",
+   "name": "Especialistas con experiencia documental en el equipo",
+   "pts": 3,
+   "question": "¿Cuántas personas del equipo de implantación tienen experiencia demostrada en descripción multinivel, estándares archivísticos u OAI-PMH?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "1 persona",
+     "pts": 1
+    },
+    {
+     "label": "2 personas",
+     "pts": 2
+    },
+    {
+     "label": "3 personas o más",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.33"
+  },
+  {
+   "id": "juicio_valor",
+   "kind": "judgement",
+   "name": "Criterios de juicio de valor (sobre B)",
+   "pts": 49,
+   "how": "Se reparten 49 puntos: enfoque funcional y técnico 28 (matriz funcional 10, técnica 6, caso Picasso 6, caso DIRCOM 6), planteamiento 3, plan de proyecto 6, formación 3, comunicación 3, soporte 3 y riesgos 3. Cada subcriterio se califica alto (100 %), medio-alto (70 %), medio (40 %) o bajo (10 %)",
+   "cite": "PCAP p.23–31"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.34",
+  "note": "Diferencial de 10 puntos porcentuales sobre la media de rebajas. Con más de 10 ofertas se descartan extremos. Con una sola oferta, más del 20 % bajo el presupuesto neto."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 7680,
+  "note": "Horas de los servicios de configuración, oficina técnica y soporte según PCAP p.11. El alojamiento y las licencias se pagan como precio cerrado y no entran en horas."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.38"
+ },
+ "risk_flags": [
+  {
+   "id": "milestones",
+   "label": "Pagos por 12 hitos validados por el Comité de Dirección antes de cada factura",
+   "cite": "PPT p.51–52",
+   "weight": 2
+  },
+  {
+   "id": "penalties_sla",
+   "label": "Descuentos por niveles de servicio y penalidades de hasta el 10 % del presupuesto",
+   "cite": "PCAP p.55 · PPT p.65–66",
+   "weight": 3
+  },
+  {
+   "id": "demo",
+   "label": "Entorno web de demostración obligatorio durante la valoración técnica",
+   "cite": "PCAP p.20 · PCAP p.28",
+   "weight": 2
+  },
+  {
+   "id": "critical",
+   "label": "Requisitos críticos: incumplir uno excluye la oferta",
+   "cite": "PPT p.25",
+   "weight": 3
+  },
+  {
+   "id": "catalan",
+   "label": "Documentación y entregables en catalán",
+   "cite": "PPT p.68",
+   "weight": 1
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía de 12 meses sin coste",
+   "cite": "PPT p.77",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite usar la solvencia de otra empresa con su propio DEUC y compromiso de medios",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.17–18 · PCAP p.23 · PCAP p.52–53"
+ },
+ "specific_checks": [
+  {
+   "text": "El equipo adscrito es obligación esencial; cambiar personas sin aviso ni perfil equivalente puede ser penalizado o causa de resolución",
+   "cite": "PCAP p.16 · PCAP p.48 · PPT p.73"
+  },
+  {
+   "text": "Debes tener un entorno web de demostración accesible desde el cierre hasta el fin de la valoración técnica; si no funciona, esas funciones no puntúan",
+   "cite": "PCAP p.20 · PCAP p.28"
+  },
+  {
+   "text": "No pueden presentarse empresas que hayan participado en las especificaciones o asesorado la preparación",
+   "cite": "PCAP p.17"
+  },
+  {
+   "text": "Declaración de no tener relaciones financieras con paraísos fiscales y de cumplir la normativa de igualdad y prevención de riesgos",
+   "cite": "PCAP p.16 · PCAP p.61"
+  },
+  {
+   "text": "Hay que declarar dónde están los servidores y desde dónde se presta el servicio, y en la oferta indicar subcontratistas de servidores",
+   "cite": "PCAP p.48 · PPT p.47"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -20,
+   "task": "Envía tus preguntas por el portal cuanto antes; el pliego no fija fecha límite y no conviene esperar al final",
+   "cite": "PCAP p.21 · PPT p.104",
+   "help": "Lista de dudas (próximamente)"
+  },
+  {
+   "when": -21,
+   "task": "Prepara el sobre A: DEUC, declaraciones responsables y, si procede, compromiso de UTE",
+   "cite": "PCAP p.17–19 · PCAP p.60–63",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -14,
+   "task": "Prepara el sobre B: propuesta técnica de máximo 50 páginas y entorno de demostración web",
+   "cite": "PCAP p.19–20 · PPT p.75",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -7,
+   "task": "Prepara el sobre C: oferta económica con desglose de costes (Anexo 3B) y mejoras (Anexo 3A)",
+   "cite": "PCAP p.64–67",
+   "help": "Rebaja recomendada y simulador de la fórmula de precio"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP fija tres sobres (A, B y C) y el PPT habla de dos (B y C)",
+   "cite": "PCAP p.17 · PPT p.74"
+  },
+  {
+   "text": "El horario de soporte aparece como 8–18 h (Help Desk), 8–17 h (soporte) y 10–20 h (soporte a usuarios)",
+   "cite": "PPT p.14 · PPT p.56 · PPT p.76"
+  },
+  {
+   "text": "El desglose de costes usa 642.455,60 € de suministros y 315.692,10 € de salarios brutos, y no cuadra con la tabla de personal (539.123,20 €) ni con el servicio de licencias (812.706,33 €)",
+   "cite": "PCAP p.12–13"
+  },
+  {
+   "text": "La cotización a la Seguridad Social aparece como 35 % en un apartado y 34 % en el desglose",
+   "cite": "PCAP p.10 · PCAP p.13"
+  },
+  {
+   "text": "El PCAP no fija fecha límite para preguntas; el PPT dice que se responden las consultas recibidas en los 3 días hábiles previos al cierre",
+   "cite": "PCAP p.21 · PPT p.104"
+  }
+ ]
+}

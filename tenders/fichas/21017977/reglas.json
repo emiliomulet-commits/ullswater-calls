@@ -1,0 +1,228 @@
+{
+ "schema": 1,
+ "id": "21017977",
+ "reviewed": "2026-11-29",
+ "title": "Dispositivos y software para analizar memorias USB en el puerto de Tenerife",
+ "buyer": "Autoridad Portuaria de Santa Cruz de Tenerife",
+ "buyer_key": "Presidencia de la Autoridad Portuaria de Santa Cruz de Tenerife",
+ "province": "Santa Cruz de Tenerife",
+ "cpv": "30200000",
+ "ref": "C2026-00062",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=%2BaH2og7ZSpKkU02jNGj1Fw%3D%3D",
+ "deadline": "2026-12-30",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": null,
+ "opening_days": 20,
+ "opening_cite": "PCAP p.38",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Solución completa: 20 dispositivos, plataforma de gestión, licencias y soporte de 5 años",
+   "budget": 99400,
+   "months": 60
+  }
+ ],
+ "lots_cite": "PCAP p.1–2 · ANX4 p.5–6",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: un único contrato. La Autoridad Portuaria justifica que la solución no puede dividirse.",
+ "lots_rule_cite": "PCAP p.1–2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 149100,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 149.100 € en el mejor de los tres últimos ejercicios",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.5 · ANX4 p.11–12",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 13916,
+   "label": "Solvencia técnica",
+   "rule": "Al menos un suministro similar (hardware y software de ciberseguridad) de 13.916 € sin impuestos en los tres últimos años. El PCAP lo fija en el año de mayor ejecución (ver known_issues)",
+   "question": "¿Cuál es el importe de tu mejor suministro similar de los últimos tres años, sin impuestos?",
+   "unit": "€",
+   "cite": "PCAP p.5 · ANX4 p.12",
+   "proof": "Certificados del cliente o declaración del empresario con importe, fecha y destinatario"
+  },
+  {
+   "id": "certs",
+   "kind": "yesno",
+   "label": "Certificaciones del producto",
+   "rule": "Cada dispositivo debe estar en el catálogo CPSTIC, con evaluación LINCE favorable, cualificado para ENS categoría ALTA y aprobado STIC para información clasificada hasta SECRETO",
+   "question": "¿El equipo que ofreces figura ya en el catálogo CPSTIC del CCN con evaluación LINCE, cualificación para ENS ALTA y aprobación STIC hasta SECRETO?",
+   "cite": "PPT p.26–28",
+   "proof": "Documentación oficial y comprobación en los registros del CCN"
+  },
+  {
+   "id": "tempest",
+   "kind": "yesno",
+   "label": "Certificación TEMPEST",
+   "rule": "Certificación o documentación oficial SDIP-27/2 Level A, apto para Zone 0",
+   "question": "¿El equipo tiene certificación TEMPEST SDIP-27/2 Level A?",
+   "cite": "PPT p.28",
+   "proof": "Documentación oficial verificable"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (precio)",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "Puntuación = 100 × (oferta más baja ÷ tu oferta), sin IGIC, con dos decimales. La oferta más baja admitida recibe 100 puntos.",
+   "cite": "PCAP p.72–73 · ANX4 p.14"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_budget_pct",
+  "pct": 40,
+  "budget": 99400,
+  "threshold": 59640,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.72 · PCAP p.39 · ANX4 p.13",
+  "note": "Umbral fijo: más de un 40 % por debajo del presupuesto sin IGIC (99.400 €), es decir, por debajo de 59.640 €. El kind más cercano del esquema es below_budget_pct. El accept_rate es un supuesto nuestro."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 100,
+  "note": "Estimación nuestra del esfuerzo para preparar la oferta (certificaciones, documentación y precio). No sale de los pliegos."
+ },
+ "guarantee": {
+  "provisional_pct": 0,
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.4 · PCAP p.46–47",
+  "note": "No se exige garantía provisional ni complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "certs",
+   "label": "Certificaciones CCN muy estrictas: sin ellas no hay conformidad ni puesta en servicio",
+   "cite": "PPT p.26–28 · PPT p.48",
+   "weight": 4
+  },
+  {
+   "id": "license5y",
+   "label": "Licencias, actualizaciones y soporte de 5 años sin coste extra con precio cerrado",
+   "cite": "PPT p.22 · PPT p.41 · PCAP p.3",
+   "weight": 3
+  },
+  {
+   "id": "payment",
+   "label": "Un único pago tras la conformidad; si se demora más de 4 meses se puede suspender, y más de 6 meses resolver",
+   "cite": "PCAP p.50–51",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades diarias de 0,60 € por cada 1.000 € (unos 59,64 € al día)",
+   "cite": "PCAP p.52–53",
+   "weight": 1
+  },
+  {
+   "id": "personal_data",
+   "label": "Datos personales anunciados en la memoria sin anexo en el PCAP recibido",
+   "cite": "ANX4 p.15 · PCAP p.61–63",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a la solvencia de otra entidad con compromiso escrito y demostrando que la tendrá durante toda la ejecución",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.19–20 · PCAP p.22–23 · PCAP p.7 · ANX4 p.15"
+ },
+ "specific_checks": [
+  {
+   "text": "Comprueba en el catálogo CPSTIC del CCN que el modelo y la versión que ofreces están amparados por la inclusión, la evaluación LINCE, la cualificación ENS ALTA y la aprobación STIC hasta SECRETO",
+   "cite": "PPT p.26–28"
+  },
+  {
+   "text": "Los 20 dispositivos deben ser de la misma marca, modelo, versión y configuración",
+   "cite": "PPT p.14 · PPT p.29"
+  },
+  {
+   "text": "La plataforma debe instalarse on premise, en un servidor virtual de la Autoridad Portuaria, sin depender de la nube",
+   "cite": "PPT p.18 · ANX4 p.4"
+  },
+  {
+   "text": "Si subcontratas o vas en UTE, indícalo en la oferta aunque el cuadro del PCAP diga que no se exige",
+   "cite": "PCAP p.57 · PCAP p.7"
+  },
+  {
+   "text": "Confirma si el contrato es susceptible de recurso especial por su importe",
+   "cite": "PCAP p.12"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -20,
+   "task": "Pide al fabricante la documentación oficial de CPSTIC, LINCE, ENS ALTA, STIC para SECRETO y TEMPEST del modelo que ofreces",
+   "cite": "PPT p.26–28",
+   "help": "Lista de comprobaciones (próximamente)"
+  },
+  {
+   "when": -12,
+   "task": "Prepara el DEUC (sobre 1), las declaraciones de no participación en el pliego técnico y, si aplica, el compromiso de UTE",
+   "cite": "PCAP p.27–29 · ANX3 p.1",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Rellena la proposición económica del Anexo 3 con el precio sin IGIC y el IGIC aparte (sobre 2)",
+   "cite": "PCAP p.34 · PCAP p.70",
+   "help": "Precio de referencia (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Ten a mano la garantía definitiva (5 %) y la documentación para el requerimiento de 10 días hábiles",
+   "cite": "PCAP p.41–42 · PCAP p.46",
+   "help": "Lista de documentos (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Solvencia técnica: el PCAP pide 13.916 € en el año de mayor ejecución; la memoria pide un único suministro de al menos 13.916 € en los tres últimos años",
+   "cite": "PCAP p.5 · ANX4 p.12"
+  },
+  {
+   "text": "Subcontratación: el cuadro del PCAP dice que no se exige indicar la parte subcontratada, pero la cláusula 38 obliga a indicarla en la oferta",
+   "cite": "PCAP p.7 · PCAP p.57"
+  },
+  {
+   "text": "Inicio de los 5 años: el PCAP no lo fija; la memoria y el PPT lo cuentan desde la puesta en servicio; el PCAP cuenta el plazo de ejecución desde la formalización",
+   "cite": "PCAP p.15 · ANX4 p.6 · PPT p.50"
+  },
+  {
+   "text": "Ningún pliego fija el plazo de entrega ni de implantación",
+   "cite": "PCAP p.51 · PPT p.29–32"
+  },
+  {
+   "text": "La memoria dice que se incorpora un anexo de datos personales al PCAP, pero no aparece en el PCAP recibido",
+   "cite": "ANX4 p.15 · PCAP p.61–64"
+  },
+  {
+   "text": "El recurso especial remite al límite del art. 44.1.a) LCSP sin indicar la cifra; con 99.400 € conviene confirmarlo",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "El plazo de presentación es de 30 días naturales desde la publicación del anuncio; la fecha de cierre (30/12/2026 23:59) viene de los datos del anuncio y conviene comprobarla en la Plataforma",
+   "cite": "PCAP p.4"
+  }
+ ]
+}
