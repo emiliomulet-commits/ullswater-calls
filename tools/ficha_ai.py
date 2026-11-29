@@ -174,6 +174,37 @@ Tu ficha se publica junto a otras escritas por nuestro mejor analista. Debe esta
 8. LENGUAJE: español de España, frases cortas, de tú en la ficha y de usted en el correo; explica las siglas la primera vez (UTE, PEM, LCSP, DEUC). Titular periodístico con verbo y cifra.
 9. JSON: un único objeto válido y COMPLETO, sin comentarios, sin comas finales, comillas dobles, números sin separador de miles (7255862.55). Termina siempre de cerrar todas las llaves.
 """
+
+RICH_FORMS = {  # one Opus ficha per «forma», to show what a top-quality «obras» block looks like (29-11 tests)
+    "20934363": "FORMA 1 por oficio o partida (Elche: presupuesto por capítulos completo)",
+    "20957958": "FORMA 2 por producto o material (Manzanares)",
+    "21008166": "FORMA 4 tipo de obra, sostenibilidad y fondos UE (Gran Canaria, NextGenerationEU)",
+    "20980211": "FORMA 5 tecnología dentro de la obra (puerto de Benalmádena)",
+}
+RICH_FORMS_PROMPT = """
+
+=== LAS CINCO FORMAS DE LA SECCIÓN «obras»: reglas de calidad (OBLIGATORIAS) ===
+FORMA 1, por oficio o partida (trades):
+ - Copia los capítulos con su importe EXACTO de PEM tal como lo da el resumen de presupuesto o los totales de capítulo. Ordena de mayor a menor.
+ - La suma de los "eur" no puede pasar del PEM. Si solo encuentras algunos capítulos, añade una fila «Resto de capítulos (…)» con PEM menos lo encontrado, estimate=true, y di en text qué incluye.
+ - Nunca inventes un porcentaje sin importe: pct = eur / PEM x 100 con 2 decimales. Si no hay importe, eur=null y pct=null, estimate=true y explícalo.
+FORMA 2, por producto o material (materials):
+ - qty es cantidad + unidad copiada de las mediciones («1.250 m²», «6 ud», «49,335 m²»). Si no hay número, qty = «» (nunca solo la unidad).
+ - spec: el requisito técnico literal más útil para el fabricante (clase, resistencia, eficiencia, RF, norma). brands: marcas literales del proyecto, con «o equivalente» si lo dice.
+FORMA 3, por capacidad de la empresa (capacity):
+ - classification: grupo, subgrupo y categoría exactos y en text qué significa con la horquilla anual de la categoría. classification_required según el pliego (y según el valor estimado: más de 500.000 € en obras = obligatoria para españolas).
+ - routes: las tres vías (solo, UTE, subcontrata) coherentes con verdict y pro.partners. subcontracting: porcentaje máximo y condiciones con cita, o «El pliego no lo limita» si de verdad no lo dice.
+FORMA 4, tipo de obra, sostenibilidad y fondos (kind):
+ - funds.source solo si los documentos citan el programa (NextGenerationEU/PRTR, FEDER…); si no, «Fondos propios» o «No consta». Si hay fondos UE, explica DNSH, publicidad e hitos.
+ - green: solo datos medibles del proyecto (calificación energética, kWp de fotovoltaica, ahorro, residuos), con cita.
+FORMA 5, tecnología dentro de la obra (tech):
+ - score según el PESO de la tecnología en el PEM: menos del 1 % → 10–20; 1–5 % → 20–35; 5–20 % → 40–60; más del 20 % → 60–80; obra casi toda tecnológica → 80–100. Sin tecnología → 0–10.
+ - items: solo instalaciones de tecnología (red y cableado, BMS/KNX, CCTV, accesos, megafonía, audiovisuales, sensores). La fotovoltaica y la climatización son energía/instalaciones, no TI, salvo su control o monitorización.
+ - text: qué puede ofrecer un integrador y a quién (a la constructora como subcontrata o en UTE), con los importes.
+MEMORIA TÉCNICA (pro.memoria.limit): copia el límite literal (páginas, letra, formato). Si el pliego no lo dice, deja «» (cadena vacía), sin frases.
+Ejemplos reales de la sección «obras» de nuestro mejor analista, una por forma (NO copies sus datos, son otras obras):
+"""
+
 OBRAS_HINT_WORDS = {  # page selection: words that make a page worth sending (lower case, no accents)
     "budget": r"resumen (general )?de(l)? presupuesto|presupuesto de ejecucion material|ejecucion material|resumen por capitulos|capitulo [0-9ivx]+|total capitulo|p\.?e\.?m\b|gastos generales|beneficio industrial",
     "capacity": r"clasificacion|grupo [a-k]\b|subgrupo|categoria [1-6]\b|solvencia|volumen anual de negocios|obras (de igual o similar|similares)|jefe de obra|subcontrat",
@@ -542,10 +573,18 @@ lots[].budget sin IVA y que cuadre con la ficha, deadline igual que en la ficha.
 
 
 def rich_block():
-    ex = json.loads((RICH_EXAMPLE / "ficha.json").read_text(encoding="utf-8"))
+    ex = json.loads((RICH_EXAMPLE / "ficha.json").read_text(encoding="utf-8")) if "20705985" not in os.environ.get("FICHA_IDS", "") else {}
     for k in ("files", "pages_selected", "reviewed", "updated"):
         ex.pop(k, None)
-    return (RICH_PROMPT + "\n=== FICHA DE CALIDAD MÁXIMA (obra de Ávila 20705985, mismo formato que debes devolver en «ficha») ===\n"
+    skip = set(re.split(r"[,\s]+", os.environ.get("FICHA_IDS", "")))  # never show the model a ficha of the tender it is writing
+    forms = ""
+    for eid, what in RICH_FORMS.items():
+        fp = ROOT / "tenders" / "fichas" / eid / "ficha.json"
+        if eid not in skip and fp.exists():
+            ob = json.loads(fp.read_text(encoding="utf-8")).get("obras")
+            if ob:
+                forms += f"\n--- {what} ---\n" + json.dumps(ob, ensure_ascii=False) + "\n"
+    return (RICH_PROMPT + (RICH_FORMS_PROMPT + forms if OBRAS else "") + "\n=== FICHA DE CALIDAD MÁXIMA (obra de Ávila 20705985, mismo formato que debes devolver en «ficha») ===\n"
             + json.dumps(ex, ensure_ascii=False, indent=1)
             + "\n\n=== SUS REGLAS (reglas.json de Ávila 20705985) ===\n" + (RICH_EXAMPLE / "reglas.json").read_text(encoding="utf-8"))
 
