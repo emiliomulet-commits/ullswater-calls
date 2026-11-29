@@ -600,6 +600,8 @@ def price(usage):
         c = usage.get("cache_read_input_tokens", 0)
         return round(((usage.get("input_tokens", 0) + usage.get("cache_creation_input_tokens", 0)) * pin + c * pc + usage.get("output_tokens", 0) * pout) / 1e6, 4)
     if FLUENCE:  # Fluence prices vary by route: FLUENCE_PRICES="in,out,cache" ($/M) for the estimate; the real spend is on the Fluence panel (Uso)
+        if usage.get("usd_reported"):
+            return round(usage["usd_reported"], 4)
         pin, pout, pc = (float(x) for x in os.environ.get("FLUENCE_PRICES", "0,0,0").split(","))
         c = usage.get("cache_read_input_tokens", 0)
         return round(((usage.get("input_tokens", 0) - c) * pin + c * pc + usage.get("output_tokens", 0) * pout) / 1e6, 4)
@@ -745,6 +747,8 @@ def call_kimi(system, messages, usage):
     usage["cache_read_input_tokens"] = usage.get("cache_read_input_tokens", 0) + (u.get("cached_tokens") or (u.get("prompt_tokens_details") or {}).get("cached_tokens") or 0)
     usage["output_tokens"] = usage.get("output_tokens", 0) + (u.get("completion_tokens") or 0)
     usage["calls"] = usage.get("calls", 0) + 1
+    if u.get("cost") is not None:  # some OpenAI-compatible routers report the charged amount
+        usage["usd_reported"] = round(usage.get("usd_reported", 0) + float(u.get("cost") or 0), 6)
     print(name, "answer:", len("".join(text)), "characters, stop =", stop, "usage =", u, "reasoning chars =", usage.get("reasoning_chars", 0), flush=True)
     return "".join(text), ("max_tokens" if stop == "length" else stop)
 
@@ -879,6 +883,7 @@ def parse(text):
         if not (isinstance(j, dict) and isinstance(j.get("ficha"), dict) and j.get("reglas")):
             raise
         print("JSON repaired (json_repair)", flush=True)
+        j["_repaired"] = True
         return j
 
 
@@ -1019,6 +1024,8 @@ def process(client, system, item):
         for rnd in range(2):
             try:
                 j = parse(out)
+                if j.pop("_repaired", False):
+                    usage["json_repaired"] = usage.get("json_repaired", 0) + 1
                 f, rules = j["ficha"], j.get("reglas")
             except Exception as e:  # noqa: BLE001
                 problems = [f"el JSON no es válido ({e}; stop={stop})"]
@@ -1028,6 +1035,14 @@ def process(client, system, item):
                 if sel:
                     f["pages_selected"] = sel  # shown in the disclaimer: which part of each long document was read
                 problems = check_ficha(f, idx)
+                if OBRAS and os.environ.get("FICHA_OBRAS") == "pro" and not problems:  # the reviewer checklist (5 ways, traps, memoria): its hard failures go back to the model
+                    try:
+                        import ficha_review
+                        rv = ficha_review.review(f)
+                        usage.setdefault("review", []).append({"score": rv["score"], "bad": rv["bad"], "warn": rv["warn"]})
+                        problems = [b for b in rv["bad"] if not b.startswith("estado")]
+                    except Exception as e:  # noqa: BLE001
+                        print(eid, "review skipped:", type(e).__name__, e, flush=True)
                 if rules and not problems:
                     d.mkdir(parents=True, exist_ok=True)
                     rules.update(id=eid, reviewed=date.today().isoformat(), official_url=f["official_url"])
@@ -1040,6 +1055,7 @@ def process(client, system, item):
             if not problems or rnd == 1:
                 break
             print(eid, "repair:", problems, flush=True)
+            usage["correction_rounds"] = usage.get("correction_rounds", 0) + 1
             msgs = msgs[:1] + [{"role": "assistant", "content": out},
                                {"role": "user", "content": "Corrige estos problemas y devuelve el JSON completo otra vez, igual de detallado:\n- " + "\n- ".join(problems)}]
             out, stop = call(client, system, msgs, usage)
@@ -1112,8 +1128,21 @@ def main():
         _, key, base, model_id, _ = oa_conf()
         try:  # the models this key can call, so a wrong name shows up in the log before any download
             req = urllib.request.Request(base + "/models", headers={"Authorization": "Bearer " + key})
-            names = [m["id"] for m in json.load(urllib.request.urlopen(req, timeout=60)).get("data", [])]
+            data = json.load(urllib.request.urlopen(req, timeout=60)).get("data", [])
+            names = [m["id"] for m in data]
             print(f"fluence: {len(names)} models; {model_id} {'listed' if model_id in names else 'NOT listed'}", flush=True)
+            entry = next((m for m in data if m.get("id") == model_id), {})
+            print("fluence model entry:", json.dumps({k: v for k, v in entry.items() if k != "description"}, ensure_ascii=False)[:600], flush=True)
+            pr = entry.get("pricing") or {}
+            if pr and not os.environ.get("FLUENCE_PRICES"):  # per-token prices (OpenRouter style) -> $ per million, so ai_usage.json shows a real estimate
+                try:
+                    pin, pout = float(pr.get("prompt") or 0) * 1e6, float(pr.get("completion") or 0) * 1e6
+                    pc = float(pr.get("input_cache_read") or pr.get("cache_read") or 0) * 1e6 or pin
+                    if pin or pout:
+                        os.environ["FLUENCE_PRICES"] = f"{pin},{pout},{pc}"
+                        print("fluence prices $/M (in,out,cache):", os.environ["FLUENCE_PRICES"], flush=True)
+                except (TypeError, ValueError):
+                    pass
             if model_id not in names:
                 near = [n for n in names if n.split("/")[0] == model_id.split("/")[0]] or sorted(names)[:40]
                 sys.exit(f"Fluence does not list {model_id} for this key. Similar ids: {', '.join(sorted(near)[:80])}")
