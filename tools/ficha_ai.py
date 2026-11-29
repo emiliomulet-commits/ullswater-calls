@@ -1107,6 +1107,67 @@ def process(client, system, item):
         return usage
 
 
+def push_progress(msg):
+    """Commit and push the fichas written so far (the queue publishes a few at a time, so a stopped job loses nothing)."""
+    try:
+        subprocess.run(["git", "add", "-A", "tenders"], cwd=ROOT, check=True)
+        if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode == 0:
+            return
+        subprocess.run(["git", "commit", "-q", "-m", msg], cwd=ROOT, check=True)
+        for _ in range(5):
+            br = os.environ.get("GITHUB_REF_NAME", "main")
+            if subprocess.run(["git", "pull", "--rebase", "-q", "origin", br], cwd=ROOT).returncode == 0 and \
+               subprocess.run(["git", "push", "-q", "origin", "HEAD:" + br], cwd=ROOT).returncode == 0:
+                if os.environ.get("GH_TOKEN"):  # a push made with the Actions token does not start other workflows: ask for the site rebuild
+                    subprocess.run(["gh", "workflow", "run", "update-tenders.yml", "--ref", br], cwd=ROOT)
+                return
+            time.sleep(20)
+    except Exception as e:  # noqa: BLE001
+        print("push skipped:", type(e).__name__, e, flush=True)
+
+
+def paced(client, system, items):
+    """The works queue: one tender at a time, a new one every FICHA_PACE_SECONDS (Fluence copes badly with bursts, 29-11),
+    stop starting new ones after FICHA_STOP_AFTER_MIN minutes (the job has 6 h) or when the month's spend or count
+    reaches FICHA_MONTH_MAX_USD / FICHA_MONTH_MAX (ledger tenders/obras/cola_gasto.json), push every FICHA_PUSH_EVERY fichas."""
+    pace = float(os.environ["FICHA_PACE_SECONDS"])
+    stop_after = float(os.environ.get("FICHA_STOP_AFTER_MIN") or 330) * 60
+    max_usd = float(os.environ.get("FICHA_MONTH_MAX_USD") or 0)
+    max_n = int(os.environ.get("FICHA_MONTH_MAX") or 0)
+    every = int(os.environ.get("FICHA_PUSH_EVERY") or 0)
+    led_p = ROOT / "tenders" / "obras" / "cola_gasto.json"
+    led = json.loads(led_p.read_text(encoding="utf-8")) if led_p.exists() else {}
+    month = date.today().strftime("%Y-%m")
+    m = led.setdefault(month, {"usd": 0.0, "fichas": 0, "ok": 0})
+    start, res = time.time(), []
+    for k, it in enumerate(items):
+        if time.time() - start > stop_after:
+            print("queue: time limit, next run continues", flush=True)
+            break
+        if (max_usd and m["usd"] >= max_usd) or (max_n and m["fichas"] >= max_n):
+            print(f"queue: monthly limit reached ({m}), stopping", flush=True)
+            break
+        t0 = time.time()
+        r = process(client, system, it)
+        res.append(r)
+        m["usd"] = round(m["usd"] + (r.get("cost_usd") or 0), 4)
+        m["fichas"] += 1
+        m["ok"] += str(r.get("status", "")).startswith("ok")
+        if not str(r.get("status", "")).startswith("ok"):  # the queue skips a tender after 2 failed attempts
+            fp = ROOT / "tenders" / "obras" / "cola_fallos.json"
+            fa = json.loads(fp.read_text(encoding="utf-8")) if fp.exists() else {}
+            fa[str(r.get("id"))] = fa.get(str(r.get("id")), 0) + 1
+            fp.write_text(json.dumps(fa, ensure_ascii=False, indent=1), encoding="utf-8")
+        led_p.write_text(json.dumps(led, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"queue: {k + 1}/{len(items)} {r.get('id')} {r.get('status')} {time.time() - t0:.0f}s · month {m}", flush=True)
+        if every and len(res) % every == 0:
+            push_progress(f"fichas: cola de obras, {len(res)} más")
+        wait = pace - (time.time() - t0)
+        if wait > 0 and k + 1 < len(items):
+            time.sleep(wait)
+    return res
+
+
 def main():
     global MAX_CHARS
     if os.environ.get("ASESOR_TEST", "") in ("1", "true", "yes"):  # free-advisor chat test: same questions, two models (tools/asesor_test.py)
@@ -1204,8 +1265,11 @@ def main():
             sys.exit("The Claude API rejects ANTHROPIC_API_KEY (401): the key in GitHub secrets is not valid")
     items = by_ids(ids) if ids else candidates(int(os.environ.get("FICHA_N", "10")))
     system = system_prompt()
-    with ThreadPoolExecutor(int(os.environ.get("FICHA_WORKERS", "3"))) as ex:
-        res = list(ex.map(lambda it: process(client, system, it), items))
+    if os.environ.get("FICHA_PACE_SECONDS"):
+        res = paced(client, system, items)
+    else:
+        with ThreadPoolExecutor(int(os.environ.get("FICHA_WORKERS", "3"))) as ex:
+            res = list(ex.map(lambda it: process(client, system, it), items))
     tot = sum(r.get("cost_usd") or 0 for r in res)
     ok = [r for r in res if str(r.get("status", "")).startswith("ok")]
     rep = {"date": date.today().isoformat(), "model": MODEL, "effort": EFFORT, "batch": BATCH, "tenders": len(res), "ok": len(ok),
