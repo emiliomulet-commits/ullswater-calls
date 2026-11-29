@@ -46,6 +46,13 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: python tenders/fetch_italy.py
 
+      - name: Fetch Portuguese tenders by level of government (Portal BASE)
+        continue-on-error: true
+        timeout-minutes: 60
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python tenders/fetch_portugal.py
+
       - name: Spanish contract awards (competition data for the free diagnosis)
         continue-on-error: true
         timeout-minutes: 60
@@ -53,7 +60,7 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: python tenders/awards_spain.py
 
-      - name: Build the site (EN + ES, Spain and Italy sections)
+      - name: Build the site (EN + ES, Spain, Italy and Portugal sections)
         run: python tenders/build_tenders.py
 
       - name: Data version marker
