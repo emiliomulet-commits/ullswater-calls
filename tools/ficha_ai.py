@@ -1076,6 +1076,9 @@ def process(client, system, item):
 
 def main():
     global MAX_CHARS
+    if os.environ.get("ASESOR_TEST", "") in ("1", "true", "yes"):  # free-advisor chat test: same questions, two models (tools/asesor_test.py)
+        import asesor_test
+        return asesor_test.main()
     client = None
     ids = [x.strip() for x in os.environ.get("FICHA_IDS", "").split(",") if x.strip()]
     if os.environ.get("FICHA_IDS_FILE"):  # a JSON list of ids; FICHA_SHARD="i/n" keeps every n-th one from i
