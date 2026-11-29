@@ -111,6 +111,55 @@ function logQuestion(req, env, ctx, b, r, t0) {
       u.input_tokens || null, u.output_tokens || null, Math.floor((Array.isArray(b.history) ? b.history.length : 0) / 2) + 1, (r && r.error) || null)
     .run().catch(e => console.log("log db: " + (e.message || e)));
   if (ctx && ctx.waitUntil) ctx.waitUntil(p);
+  sheetLog(req, env, ctx, b, r, t0);
+}
+
+// ---- Copy of every chat exchange to Ullswater's Google Sheet ("Conversaciones de los chats de la web") ----
+// Secret CHAT_LOG_URL = the Apps Script web app URL with ?k=<key> (see worker/chat-log/README.md). Without it nothing is sent.
+// Anonymous: random conversation code from the widget, no IP; emails, phone numbers and ID numbers are removed first.
+const PII = [[/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, "[email]"], [/\+?\d[\d ().-]{7,}\d/g, "[teléfono]"], [/\b\d{8}[A-HJ-NP-TV-Z]\b/gi, "[DNI]"], [/\b[XYZ]\d{7}[A-Z]\b/gi, "[NIE]"], [/\b[A-Z]{2}\d{2}(?: ?[\dA-Z]{4}){4,7}\b/g, "[IBAN]"]];
+function scrub(t, max) {
+  let x = String(t || "");
+  for (const [re, by] of PII) x = x.replace(re, m => (by === "[teléfono]" && (m.replace(/\D/g, "").length < 9 || /^\d{4}-\d{2}-\d{2}/.test(m) || /\d[.,]\d{3}/.test(m))) ? m : by);
+  return x.slice(0, max);
+}
+const TOPIC_TOOLS = [["contact_expert", "Quiere hablar con un experto"], ["get_tender_spain_ficha", "Licitaciones España"], ["search_tenders_spain", "Licitaciones España"],
+  ["search_tenders_portugal", "Licitaciones Portugal"], ["search_tenders", "Licitaciones Europa (TED / UE)"], ["get_tender", "Licitaciones Europa (TED / UE)"],
+  ["get_ayuda", "Ayudas España"], ["search_ayudas", "Ayudas España"], ["search_spain_calls", "Ayudas España"], ["search_apoios_pt", "Ayudas Portugal"],
+  ["get_call", "Convocatorias europeas"], ["search_calls", "Convocatorias europeas"], ["filter_calls", "Convocatorias europeas"], ["compare_calls", "Convocatorias europeas"],
+  ["search_events", "Eventos y jornadas"], ["get_projects", "Proyectos europeos de Ullswater"], ["search_site", "Servicios y web de Ullswater"], ["get_page", "Servicios y web de Ullswater"]];
+function pageInfo(b) {
+  const p = b.page || {}, host = String(p.host || ""), path = String(p.path || "");
+  const site = String(p.site || (/^tenders/.test(host) ? "tenders" : /^calls/.test(host) ? "calls" : host.replace(/\..*/, ""))).slice(0, 20);
+  const rules = [[/\/espana\/licitacion\/([^/]+)/, "Ficha licitación España"], [/\/portugal\/concurso\/([^/]+)/, "Licitación Portugal"], [/\/italia\/gara\/([^/]+)/, "Licitación Italia"],
+    [/\/(?:tender|licitacion|gara|concurso)\/([^/]+)/, "Licitación UE"], [/\/ayudas\/convocatoria\/([^/]+)/, "Ficha ayuda España"], [/\/apoios\/aviso\/([^/]+)/, "Aviso Portugal 2030"],
+    [/\/(?:topic|call|convocatoria|bando)\/([^/]+)/, "Convocatoria UE"]];
+  for (const [re, kind] of rules) { const m = path.match(re); if (m) { let c = m[1]; try { c = decodeURIComponent(c); } catch (e) {} return { site, kind, code: c }; } }
+  const kind = /^\/?((es|it|pt)\/?)?$/.test(path) ? "Portada" : /ayudas|apoios/.test(path) ? "Listado de ayudas" : /espana|portugal|italia|country|pais/.test(path) ? "Listado de licitaciones" : "Otra página";
+  return { site, kind, code: "" };
+}
+function topicOf(b, r, pi) {
+  const tools = new Set((r && r.tools) || []), q = String(b.q || "").toLowerCase(), found = [];
+  for (const [t, label] of TOPIC_TOOLS) if (tools.has(t) && !found.includes(label)) found.push(label);
+  if (found.length) return found.slice(0, 2).join(" · ");
+  if (/precio|presupuesto|contratar|cu[aá]nto cuesta|honorarios|quote|\bfees?\b|\bprice\b|preventivo|or[cç]amento/.test(q)) return "Servicios de Ullswater (precio / contratar)";
+  if (pi.kind.includes("icitación") || pi.site === "tenders") return "Licitaciones";
+  if (pi.kind.includes("yuda") || pi.kind.includes("Portugal 2030")) return "Ayudas";
+  if (pi.site === "calls" || pi.kind === "Convocatoria UE") return "Convocatorias europeas";
+  return "General";
+}
+function sheetLog(req, env, ctx, b, r, t0) {
+  if (!env.CHAT_LOG_URL || QA_REQS.has(req) || (b.page && b.page.site === "benchmark")) return;
+  const pi = pageInfo(b), p = b.page || {}, tools = (r && r.tools) || [];
+  const lead = tools.includes("contact_expert") || /contratar|presupuesto|reuni[oó]n|ayuda para presentar|help (me )?(to )?(apply|bid)|book a meeting|\bquote\b/i.test(String(b.q || ""));
+  const row = { ts: new Date().toISOString(), sid: String(b.sid || "").replace(/[^a-z0-9]/gi, "").slice(0, 20), turn: Math.floor((Array.isArray(b.history) ? b.history.length : 0) / 2) + 1,
+    site: pi.site, lang: String(p.lang || "").slice(0, 5), country: (req.cf && req.cf.country) || "", kind: pi.kind, page: String((p.host || "") + (p.path || "")).slice(0, 300),
+    title: String(p.title || "").slice(0, 200), code: String(pi.code).slice(0, 60), topic: topicOf(b, r, pi), q: scrub(b.q, 3000), a: scrub(r && r.answer, 40000),
+    sources: ((r && r.sources) || []).map(x => x.id || x.url || "").filter(Boolean).slice(0, 12).join(", "), engine: (r && r.engine) || "",
+    secs: Math.round((Date.now() - t0) / 100) / 10, error: (r && r.error) || "", lead: lead ? "Sí" : "" };
+  const w = fetch(env.CHAT_LOG_URL, { method: "POST", redirect: "manual", headers: { "Content-Type": "application/json" }, body: JSON.stringify(row) })
+    .catch(e => console.log("sheet log: " + (e.message || e)));
+  if (ctx && ctx.waitUntil) ctx.waitUntil(w);
 }
 
 async function llm(env, system, user, maxTokens) {
@@ -1257,7 +1306,7 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
   var T = {
     en: { name: 'Funding Assistant', open: 'Ask about funding', ai: 'You are chatting with an AI assistant.', ph: 'Your question…', send: 'Send', expert: 'Talk to an expert',
       hi: 'Hi! I can help you with EU calls, public tenders across Europe, grants in Spain, our services, news and events. What are you looking for?',
-      foot: 'AI answers can be wrong: always check the official source. Questions are stored anonymously for 12 months to improve the service; do not include personal data.',
+      foot: 'AI answers can be wrong: always check the official source. Questions and answers are stored anonymously for 12 months to improve the service; do not include personal data.',
       privacy: 'Privacy', rel: 'Related topics', fresh: 'New conversation', think: 'Thinking', busy: 'The assistant is busy. Please try again.', cut: 'The answer was interrupted. Please try again.', close: 'Close',
       q: { www: ['Which of your services fits a startup looking for EU funding?', 'How do you help with a Horizon Europe proposal?', 'Which European projects are open to new partners?'],
            calls: ['RIA calls in Cluster 4 on AI closing before April 2027', 'Calls open to SMEs on clean energy', 'EIC calls for deep-tech startups'],
@@ -1271,7 +1320,7 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
            project: ['What is this project about?', 'How can my organisation join the consortium?', 'Which other projects does Ullswater run?'] } },
     es: { name: 'Asistente de ayudas', open: 'Pregunta por ayudas', ai: 'Estás hablando con un asistente de IA.', ph: 'Tu pregunta…', send: 'Enviar', expert: 'Hablar con un experto',
       hi: '¡Hola! Te ayudo con convocatorias europeas, licitaciones públicas de toda Europa, ayudas en España, nuestros servicios, noticias y eventos. ¿Qué estás buscando?',
-      foot: 'Las respuestas de la IA pueden contener errores: comprueba siempre la fuente oficial. Las preguntas se guardan de forma anónima 12 meses para mejorar el servicio; no incluyas datos personales.',
+      foot: 'Las respuestas de la IA pueden contener errores: comprueba siempre la fuente oficial. Las preguntas y respuestas se guardan de forma anónima 12 meses para mejorar el servicio; no incluyas datos personales.',
       privacy: 'Privacidad', rel: 'Temas relacionados', fresh: 'Nueva conversación', think: 'Pensando', busy: 'El asistente está ocupado. Inténtalo de nuevo.', cut: 'La respuesta se interrumpió. Inténtalo de nuevo.', close: 'Cerrar',
       q: { www: ['Ayudas abiertas para pymes en mi comunidad', '¿Qué servicio vuestro encaja con una startup que busca fondos europeos?', '¿Qué proyectos europeos admiten nuevos socios?'],
            calls: ['Convocatorias RIA del Clúster 4 sobre IA que cierran antes de abril de 2027', 'Convocatorias abiertas a pymes sobre energía limpia', 'Convocatorias del EIC para startups deep-tech'],
@@ -1285,7 +1334,7 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
            project: ['¿De qué trata este proyecto?', '¿Cómo puede mi organización unirse al consorcio?', '¿Qué otros proyectos tiene Ullswater?'] } },
     it: { name: 'Assistente finanziamenti', open: 'Chiedi sui finanziamenti', ai: 'Stai parlando con un assistente di IA.', ph: 'La tua domanda…', send: 'Invia', expert: 'Parla con un esperto',
       hi: 'Ciao! Ti aiuto con i bandi europei, le gare pubbliche in tutta Europa, i nostri servizi, le notizie e gli eventi. Che cosa stai cercando?',
-      foot: "Le risposte dell'IA possono contenere errori: verifica sempre la fonte ufficiale. Le domande vengono conservate in forma anonima per 12 mesi per migliorare il servizio; non inserire dati personali.",
+      foot: "Le risposte dell'IA possono contenere errori: verifica sempre la fonte ufficiale. Domande e risposte vengono conservate in forma anonima per 12 mesi per migliorare il servizio; non inserire dati personali.",
       privacy: 'Privacy', rel: 'Argomenti correlati', fresh: 'Nuova conversazione', think: 'Sto pensando', busy: "L'assistente è occupato. Riprova.", cut: 'La risposta si è interrotta. Riprova.', close: 'Chiudi',
       q: { www: ['Quale vostro servizio è adatto a una startup che cerca fondi europei?', 'Come aiutate con una proposta Horizon Europe?', 'Quali progetti europei accettano nuovi partner?'],
            calls: ['Bandi RIA del Cluster 4 sull\u2019IA che chiudono prima di aprile 2027', 'Bandi aperti alle PMI sull\u2019energia pulita', 'Bandi EIC per startup deep-tech'],
@@ -1299,7 +1348,7 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
            project: ['Di cosa tratta questo progetto?', 'Come può la mia organizzazione entrare nel consorzio?', 'Quali altri progetti gestisce Ullswater?'] } },
     pt: { name: 'Assistente de financiamento', open: 'Pergunte sobre financiamento', ai: 'Está a falar com um assistente de IA.', ph: 'A sua pergunta…', send: 'Enviar', expert: 'Falar com um especialista',
       hi: 'Olá! Ajudo-o com concursos europeus, concursos públicos em toda a Europa, Interreg Espanha-Portugal, os nossos serviços, notícias e eventos. O que procura?',
-      foot: 'As respostas da IA podem conter erros: confirme sempre a fonte oficial. As perguntas são guardadas de forma anónima durante 12 meses para melhorar o serviço; não inclua dados pessoais.',
+      foot: 'As respostas da IA podem conter erros: confirme sempre a fonte oficial. As perguntas e respostas são guardadas de forma anónima durante 12 meses para melhorar o serviço; não inclua dados pessoais.',
       privacy: 'Privacidade', rel: 'Temas relacionados', fresh: 'Nova conversa', think: 'A pensar', busy: 'O assistente está ocupado. Tente novamente.', cut: 'A resposta foi interrompida. Tente novamente.', close: 'Fechar',
       q: { www: ['Que serviço vosso se adequa a uma startup que procura fundos europeus?', 'Como ajudam numa candidatura ao Horizonte Europa?', 'Como funciona o Interreg Espanha-Portugal?'],
            calls: ['Concursos RIA do Cluster 4 sobre IA que encerram antes de abril de 2027', 'Concursos abertos a PME sobre energia limpa', 'Concursos do EIC para startups deep-tech'],
@@ -1348,6 +1397,11 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
   var $ = function (id) { return document.getElementById(id); };
   var b = $('uaa-b'), p = $('uaa-p'), m = $('uaa-m'), f = $('uaa-f'), inp = $('uaa-i'), busy = 0, H = [];
   try { H = JSON.parse(sessionStorage.getItem('uaa-h') || '[]'); } catch (e) { H = []; }
+  // random code of this conversation (no personal data): groups the questions of one chat in the anonymous log
+  var SID = '';
+  function newSid() { SID = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); try { sessionStorage.setItem('uaa-s', SID); } catch (e) {} }
+  try { SID = sessionStorage.getItem('uaa-s') || ''; } catch (e) {}
+  if (!SID) newSid();
   function save() { try { sessionStorage.setItem('uaa-h', JSON.stringify(H.slice(-12))); } catch (e) {} }
   var wide = 0, big = 0, topicQ = '';
   // big: the panel grows 30% once the assistant starts answering (easier reading); back to normal size when closed
@@ -1387,7 +1441,7 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
     H.forEach(function (x) { add(x.role === 'user' ? esc(x.content) : fmt(x.content), x.role === 'user'); });
     var c = document.createElement('button'); c.type = 'button'; c.textContent = T.fresh;
     c.style.cssText = 'margin-top:8px;background:none;border:0;color:#6b7280;font-size:12px;text-decoration:underline;cursor:pointer';
-    c.onclick = function () { H = []; save(); m.innerHTML = ''; intro(); }; m.appendChild(c);
+    c.onclick = function () { H = []; save(); newSid(); m.innerHTML = ''; intro(); }; m.appendChild(c);
   } else intro();
   f.onsubmit = function (e) { e.preventDefault(); ask(); };
   // API for buttons on the page (e.g. «Pregunta a la IA sobre esta ayuda»): UAA.ask(question) opens the chat and asks it
@@ -1432,7 +1486,7 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
     var hist = H.slice(-10); H.push({ role: 'user', content: q });
     var isTopic = q === topicQ; topicQ = '';
     fetch(API + '/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ q: q, history: hist, stream: true, topic: (isTopic && !hist.length) ? 1 : undefined, page: { host: location.host, path: location.pathname, title: document.title.slice(0, 160), lang: lang, site: site } }) })
+      body: JSON.stringify({ q: q, history: hist, sid: SID, stream: true, topic: (isTopic && !hist.length) ? 1 : undefined, page: { host: location.host, path: location.pathname, title: document.title.slice(0, 160), lang: lang, site: site } }) })
       .then(function (r) {
         var ct = r.headers.get('Content-Type') || '';
         if (ct.indexOf('event-stream') < 0 || !r.body || !window.TextDecoder) return r.json().then(function (d) { if (d.error) return fail(d.error); txt = d.answer || ''; fin(d); });
