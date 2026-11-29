@@ -97,6 +97,73 @@ def ti_section(t, docs_url, pdf=False):
 </div></section>"""
 
 
+TRADE_ICON = {"electricidad": "⚡", "climatizacion": "❄", "fontaneria": "💧", "cubiertas": "⌂", "renovables": "☀", "ascensores": "⇅", "telecom": "📶",
+              "urbanizacion": "🛣", "tierras": "⛏", "estructura": "▦", "carpinteria_ext": "▢", "carpinteria_int": "▯", "acabados": "🖌", "fachadas": "▤",
+              "incendios": "🔥", "jardineria": "🌳", "hidraulica": "≈", "albanileria": "▦"}
+KIND_LABEL = {"nueva": "Obra nueva", "rehabilitacion": "Rehabilitación", "reforma": "Reforma y adecuación", "ampliacion": "Ampliación", "urbanizacion": "Urbanización",
+              "carreteras": "Carreteras y firmes", "agua": "Agua y saneamiento", "instalaciones": "Instalaciones", "mantenimiento": "Mantenimiento", "demolicion": "Demolición",
+              "eficiencia": "Eficiencia energética", "renovables": "Renovables", "accesibilidad": "Accesibilidad", "patrimonio": "Patrimonio", "vivienda": "Vivienda",
+              "educativo": "Educativo", "sanitario": "Sanitario", "deportivo": "Deportivo", "economia_circular": "Economía circular", "adaptacion_climatica": "Adaptación al clima"}
+FIT = {"sí": "hi", "si": "hi", "depende": "mid", "difícil": "lo", "dificil": "lo"}
+
+
+def obras_section(o, docs_url, pdf=False):
+    """«Para quién es esta obra»: the 5 ways to read a works tender (fichas made with FICHA_OBRAS)."""
+    if not o:
+        return ""
+    cit = lambda c: cites(c, docs_url, pdf) if c else ""  # noqa: E731
+    who = "".join(f'<span class="tc">{e(x)}</span>' for x in o.get("who") or [])
+    tr = [x for x in o.get("trades") or [] if isinstance(x, dict)]
+    mx = max([x.get("eur") or 0 for x in tr] + [1])
+    bars = "".join(
+        f'<div class="tb"><div class="tbl">{TRADE_ICON.get(x.get("key"), "•")} <b>{e(x.get("label") or "")}</b>{" <span class=est>estimación</span>" if x.get("estimate") else ""}'
+        f'<span class="tbt">{e(x.get("text") or "")} {cit(x.get("cite"))}</span></div>'
+        f'<div class="tbv"><div class="tbbar"><i style="width:{(x.get("eur") or 0) / mx * 100:.0f}%"></i></div>'
+        f'<span class="num">{num(x["eur"]) + " €" if isinstance(x.get("eur"), (int, float)) else "—"}{f" · {x["pct"]:.1f} %".replace(".", ",") if isinstance(x.get("pct"), (int, float)) else ""}</span></div></div>'
+        for x in tr)
+    mats = "".join(
+        f'<tr><td><b>{e(m.get("label") or "")}</b><br><span class="note">{e(m.get("spec") or "")}</span></td><td>{e(m.get("qty") or "")}</td>'
+        f'<td class="num">{num(m["eur"]) + " €" if isinstance(m.get("eur"), (int, float)) else "—"}</td>'
+        f'<td>{"".join(f"<span class='br n'>{e(b)}</span>" for b in m.get("brands") or []) or "<span class=note>Sin marca</span>"} {cit(m.get("cite"))}</td></tr>'
+        for m in o.get("materials") or [] if isinstance(m, dict))
+    c = o.get("capacity") or {}
+    cls = "".join(f'<div class="cls"><b>{e(str(x.get("group") or ""))}{e(str(x.get("subgroup") or ""))} · cat. {e(str(x.get("category") or ""))}</b><span>{e(x.get("text") or "")} {cit(x.get("cite"))}</span></div>'
+                  for x in c.get("classification") or [] if isinstance(x, dict))
+    cls_h = ("Clasificación obligatoria" if c.get("classification_required") else "Clasificación (alternativa a la solvencia)") if cls else "No se exige clasificación"
+    routes = "".join(f'<div class="rt {FIT.get((r.get("fit") or "").lower(), "mid")}"><b>{e({"solo": "Solo", "ute": "En UTE", "subcontrata": "Como subcontrata"}.get((r.get("route") or "").lower(), r.get("route") or ""))}</b><span class="lt {FIT.get((r.get("fit") or "").lower(), "mid")}">{e(r.get("fit") or "")}</span><p>{e(r.get("text") or "")}</p></div>'
+                     for r in c.get("routes") or [] if isinstance(r, dict))
+    k = o.get("kind") or {}
+    fu = k.get("funds") or {}
+    ktags = "".join(f'<span class="tc lt2">{e(KIND_LABEL.get(t, t))}</span>' for t in k.get("tags") or [])
+    t = o.get("tech") or {}
+    sc = int(t.get("score") or 0)
+    lv = "hi" if sc >= 50 else "mid" if sc >= 20 else "lo"
+    tech = "".join(f'<tr><td><b>{e(x.get("label") or "")}</b></td><td class="num">{num(x["eur"]) + " €" if isinstance(x.get("eur"), (int, float)) else "—"}</td>'
+                   f'<td>{"<span class=est>estimación</span> " if x.get("estimate") else ""}{e(x.get("text") or "")} {cit(x.get("cite"))}</td></tr>' for x in t.get("items") or [])
+    pem = o.get("pem")
+    return f"""<section class="ob" id="para-quien"><div class="in">
+ <div class="ti-h"><h2>Para quién es esta obra</h2></div>
+ <p class="ti-why">Cinco formas de leer la misma licitación: por oficio, por material, por capacidad de la empresa, por tipo de obra y fondos, y por la tecnología que lleva dentro.</p>
+ <div class="tcs">{who}</div>
+ <div class="obk"><h3><span class="obn">1</span>Partidas por oficio</h3>
+  <p class="note">{e(o.get("budget_source") or "")}{(" · Presupuesto de ejecución material: <b>" + num(pem) + " €</b>") if isinstance(pem, (int, float)) else ""} {cit(o.get("pem_cite"))}</p>
+  <div class="tbs">{bars or '<p class="note">Los documentos no permiten separar partidas.</p>'}</div></div>
+ <div class="obk"><h3><span class="obn">2</span>Productos y materiales</h3>
+  {f'<div class="tw"><table class="files"><thead><tr><th>Producto</th><th>Cantidad</th><th class="num">Importe</th><th>Marcas citadas</th></tr></thead><tbody>{mats}</tbody></table></div>' if mats else '<p class="note">El proyecto no detalla productos concretos.</p>'}</div>
+ <div class="obk"><h3><span class="obn">3</span>¿Puede presentarse tu empresa?</h3>
+  <p class="note"><b>{cls_h}.</b></p>{f'<div class="clss">{cls}</div>' if cls else ''}
+  <div class="rts">{routes}</div>
+  <dl>{rows(c.get("solvency") or [], docs_url, pdf)}</dl>
+  <p class="insight"><b>Subcontratación.</b> {e(c.get("subcontracting") or "El pliego no lo indica.")}</p></div>
+ <div class="obk"><h3><span class="obn">4</span>Tipo de obra, sostenibilidad y fondos</h3>
+  <div class="tcs"><span class="tc">{e(KIND_LABEL.get(k.get("main"), k.get("main") or ""))}</span>{ktags}</div>
+  <p class="insight"><b>Fondos: {e(fu.get("source") or "No consta")}.</b> {e(fu.get("text") or "")} {cit(fu.get("cite"))}</p>
+  <dl>{rows(k.get("green") or [], docs_url, pdf)}</dl>{f'<p class="note">{e(k.get("text"))}</p>' if k.get("text") else ''}</div>
+ <div class="obk"><h3><span class="obn">5</span>Tecnología dentro de la obra <span class="lt {lv}">Interés TI {sc}/100</span></h3>
+  {f'<div class="tw"><table class="files"><tbody>{tech}</tbody></table></div>' if tech else ''}<p class="note">{e(t.get("text") or "")}</p></div>
+</div></section>"""
+
+
 def faq_section(fq, docs_url, pdf=False):
     """Preguntas frecuentes de la licitación, written by the AI from the pliegos (fichas made with FICHA_TI)."""
     if not fq:
@@ -201,6 +268,7 @@ def body(f, idx, pdf=False, local=None, logo=True, pdf_url=None, today=None):
   <p class="durl">ullswaterinvestments.com · diagnóstico gratuito de licitaciones</p></div>
 </div></section>
 {ti_section(f.get("ti"), docs_url, pdf)}
+{obras_section(f.get("obras"), docs_url, pdf)}
 <!--ASK-->
 {cal}
 <main class="in">
@@ -233,11 +301,20 @@ def body(f, idx, pdf=False, local=None, logo=True, pdf_url=None, today=None):
   <p class="durl">ullswaterinvestments.com · diagnóstico gratuito de licitaciones</p></div>
 </div></section>
 <main class="in">
- <p class="disc">Resumen elaborado con IA a partir de los {len(f['docs'])} documentos principales del expediente{f" ({n_pages} páginas)" if n_pages else ""}. Revisado el {fd(f['reviewed'])}. Prevalecen siempre los pliegos y el anuncio oficial. Cada dato indica el documento y la página de donde sale: {e("; ".join(f"{k} = {v}" for k, v in ab.items()))}.</p>
+ <p class="disc">Resumen elaborado con IA a partir de los {len(f['docs'])} documentos principales del expediente{f" ({n_pages} páginas)" if n_pages else ""}. {(" De los documentos largos se han leído las páginas con datos para la ficha (" + e("; ".join(f"{k}: {v}" for k, v in f["pages_selected"].items())) + "); el resto son planos, portadas y mediciones de detalle.") if f.get("pages_selected") else ""} Revisado el {fd(f['reviewed'])}. Prevalecen siempre los pliegos y el anuncio oficial. Cada dato indica el documento y la página de donde sale: {e("; ".join(f"{k} = {v}" for k, v in ab.items()))}.</p>
 </main>"""
 
 
 CSS = """
+.ob{background:var(--soft);border-bottom:1px solid var(--line)}.ob .in{padding-top:26px;padding-bottom:22px}.ob h3{font-size:17px;margin:0 0 8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.obk{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}.obn{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;align-items:center;justify-content:center;flex:none}
+.tbs{display:grid;gap:8px}.tb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:center;border-top:1px solid var(--line);padding-top:8px}.tb:first-child{border-top:0}
+.tbl b{font-size:14.5px}.tbt{display:block;font-size:13px;color:var(--muted)}.tbv{display:flex;align-items:center;gap:10px}.tbbar{flex:1;height:10px;background:var(--chip);border-radius:9px;overflow:hidden}.tbbar i{display:block;height:100%;background:var(--gold)}
+.tbv .num{font-weight:700;font-size:13.5px;min-width:120px}
+.clss{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:8px 0}.cls{border:1px solid var(--gold);border-radius:10px;padding:10px 12px}.cls b{display:block;font-size:18px;color:var(--navy)}.cls span{font-size:13px;color:var(--muted)}
+.rts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}.rt{border-radius:10px;padding:10px 12px;border-top:4px solid var(--line);background:var(--soft)}.rt.hi{border-top-color:var(--hi)}.rt.mid{border-top-color:var(--mid)}.rt.lo{border-top-color:var(--lo)}
+.rt b{font-size:15px;margin-right:6px}.rt p{margin:6px 0 0;font-size:13.5px}.tc.lt2{background:var(--chip);color:var(--ink)}
+@media (max-width:760px){.tb{grid-template-columns:minmax(0,1fr)}.rts{grid-template-columns:minmax(0,1fr)}}
 .fqs{display:grid;gap:8px}.fq{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#fff}.fq summary{font-weight:600;cursor:pointer}.fq p{margin:8px 0 0}
 .ti{background:var(--soft);border-bottom:1px solid var(--line)}.ti .in{padding-top:26px;padding-bottom:22px}
 .ti-h{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.ti-h h2{margin:0;font-size:22px}.ti-why{margin:8px 0 10px}
@@ -331,6 +408,7 @@ main section.sec0{border-bottom:0;padding-top:34px}.sec0 h2{font-size:clamp(24px
 """
 
 PDF_CSS = """
+.ob .in{padding:10px 0}.obk{break-inside:avoid;padding:10px 12px;margin-top:8px}.ob h3{font-size:11pt}.tb{grid-template-columns:1.4fr 1fr}.rts{grid-template-columns:repeat(3,1fr)}.tbv .num{min-width:0;font-size:8.5pt}
 .diag{break-inside:avoid;border-radius:8px;margin-top:8px}.dg{padding:14px 16px;gap:14px}.diag h2{font-size:16pt;margin:8px 0}.dpts li{font-size:9pt}.dbtn{display:none}.dr1{padding:12px;box-shadow:none}.dr1 p{margin:0 0 6px;font-size:8.5pt}.dr1 .durl{display:block;color:#e9c75a;font-weight:700}
 @page{size:A4;margin:16mm 15mm 16mm 15mm;@bottom-left{content:"Ullswater Investments · ficha de licitación · www.ullswaterinvestments.com";font:7.5pt Inter,sans-serif;color:#6b7280}
  @bottom-right{content:counter(page) " / " counter(pages);font:7.5pt Inter,sans-serif;color:#6b7280}}
