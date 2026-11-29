@@ -175,7 +175,7 @@ def spain_call_html(c, x, money, fmt_date):
     if X.get("actuaciones"):
         secs.append("<h2>Qué se financia</h2>" + ul(X["actuaciones"][:8]))
     if X.get("gastos"):
-        secs.append("<h2>Gastos subvencionables</h2>" + ul([g.get("partida", "") + (f": {g['condiciones']}" if g.get("condiciones") else "") for g in X["gastos"][:8]]))
+        secs.append("<h2>Gastos subvencionables</h2>" + ul([g if isinstance(g, str) else g.get("partida", "") + (f": {g['condiciones']}" if g.get("condiciones") else "") for g in X["gastos"][:8]]))
     rows = []
     if budget: rows.append(("Presupuesto total", eur(budget)))
     if q.get("importe_maximo"): rows.append(("Ayuda máxima", eur(q["importe_maximo"])))
