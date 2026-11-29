@@ -621,8 +621,11 @@ def call_kimi(system, messages, usage):
     name, key, base, model_id, max_out = oa_conf()
     flat = [{"role": "system", "content": system}] + [
         {"role": m["role"], "content": m["content"] if isinstance(m["content"], str) else "".join(b["text"] for b in m["content"])} for m in messages]
-    body = json.dumps({"model": model_id, "messages": flat, "max_tokens": max_out,
-                       "stream": True, "stream_options": {"include_usage": True}}).encode()
+    req_body = {"model": model_id, "messages": flat, "max_tokens": max_out, "stream": True, "stream_options": {"include_usage": True}}
+    if "kimi" in model_id.lower() and os.environ.get("KIMI_THINKING", "no") != "yes":
+        req_body["thinking"] = {"type": "disabled"}  # Kimi K3 thinks by default and the thinking ate the whole answer (29-11 test: empty JSON, stop=length)
+    req_body.update(json.loads(os.environ.get("OA_EXTRA") or "{}"))
+    body = json.dumps(req_body).encode()
     for attempt in range(4):
         try:
             req = urllib.request.Request(base + "/chat/completions", data=body, headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
@@ -637,6 +640,9 @@ def call_kimi(system, messages, usage):
                         piece = (ch.get("delta") or {}).get("content")
                         if piece:
                             text.append(str(piece))
+                        rc = (ch.get("delta") or {}).get("reasoning_content") or (ch.get("delta") or {}).get("reasoning")
+                        if rc:
+                            usage["reasoning_chars"] = usage.get("reasoning_chars", 0) + len(str(rc))
                         if ch.get("finish_reason"):
                             stop = ch["finish_reason"]
                             u = ch.get("usage") or u
@@ -657,6 +663,7 @@ def call_kimi(system, messages, usage):
     usage["cache_read_input_tokens"] = usage.get("cache_read_input_tokens", 0) + (u.get("cached_tokens") or (u.get("prompt_tokens_details") or {}).get("cached_tokens") or 0)
     usage["output_tokens"] = usage.get("output_tokens", 0) + (u.get("completion_tokens") or 0)
     usage["calls"] = usage.get("calls", 0) + 1
+    print(name, "answer:", len("".join(text)), "characters, stop =", stop, "usage =", u, "reasoning chars =", usage.get("reasoning_chars", 0), flush=True)
     return "".join(text), ("max_tokens" if stop == "length" else stop)
 
 
