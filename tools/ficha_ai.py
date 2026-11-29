@@ -717,7 +717,7 @@ def main():
     ids = [x.strip() for x in os.environ.get("FICHA_IDS", "").split(",") if x.strip()]
     if os.environ.get("FICHA_IDS_FILE"):  # a JSON list of ids; FICHA_SHARD="i/n" keeps every n-th one from i
         ids = [str(x) for x in json.loads(Path(os.environ["FICHA_IDS_FILE"]).read_text(encoding="utf-8"))]
-        ids = [x for x in ids if not (FICHAS / x / "ficha.json").exists()]
+        ids = [x for x in ids if not ((FICHAS / x / "ficha.json").exists() and (FICHAS / x / "ficha.pdf").exists())]
         if os.environ.get("FICHA_SHARD"):
             i, n = map(int, os.environ["FICHA_SHARD"].split("/"))
             ids = ids[i::n]

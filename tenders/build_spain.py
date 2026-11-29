@@ -16,7 +16,7 @@ from html import escape
 from pathlib import Path
 
 FICHAS_DIR = Path(__file__).resolve().parent / "fichas"
-FICHAS = sorted(d.name for d in FICHAS_DIR.glob("*") if (d / "ficha.json").exists()) if FICHAS_DIR.exists() else []
+FICHAS = sorted(d.name for d in FICHAS_DIR.glob("*") if (d / "ficha.json").exists() and (d / "ficha.pdf").exists()) if FICHAS_DIR.exists() else []
 # temporary side-by-side tests asked by Emilio: the same tenders written by another AI model, at /es/espana/licitacion/<id>-<model>/
 COMPARE_ROOT = FICHAS_DIR.parent / "fichas_compare"
 COMPARE_SHOW = {"kimi": "Kimi (Moonshot AI)"}  # only these comparison folders become pages
