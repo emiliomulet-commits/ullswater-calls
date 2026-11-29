@@ -21,7 +21,9 @@ const EVENTS = "https://events.ullswaterinvestments.com/events.json";
 const AYUDAS_IA_RAW = "https://raw.githubusercontent.com/emiliomulet-commits/ullswater-www/main/content/ayudas_ia";
 const MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 // Every page of the Ullswater network may call this Worker (www, calls, news, events and the six project landings).
-const ORIGINS = ["https://calls.ullswaterinvestments.com", "https://tenders.ullswaterinvestments.com", "https://www.ullswaterinvestments.com", "https://ullswaterinvestments.com",
+// Preview of the tenders site (branches build there before publishing): the chat answers there too, reading the preview's own fichas.
+const TENDERS_PREVIEW = "https://ullswater-tenders-preview.emilio-mulet-b52.workers.dev";
+const ORIGINS = [TENDERS_PREVIEW, "https://calls.ullswaterinvestments.com", "https://tenders.ullswaterinvestments.com", "https://www.ullswaterinvestments.com", "https://ullswaterinvestments.com",
   "https://news.ullswaterinvestments.com", "https://events.ullswaterinvestments.com",
   ...["proactedge", "hoskit", "samba", "cognigene", "ehdsjungle", "drmbank", "benchmark"].map(s => `https://${s}.ullswaterinvestments.com`)];
 // Benchmark Compliance 2027 (benchmark.ullswaterinvestments.com): its own assistant, answering only from the site's kb.json
@@ -481,22 +483,23 @@ async function tSpain() {
   return TES.recs || [];
 }
 // Tenders we have read in full: a factsheet (ficha) per tender, written from every official document, with document + page for each fact.
-const TFI = { ids: null, at: 0, by: {} };
-async function tFichas() {
-  if (TFI.ids && Date.now() - TFI.at < 1800e3) return TFI.ids;
-  try { TFI.ids = (await getJSON(`${TENDERS}/data/es/fichas/index.json?t=${Math.floor(Date.now() / 1800e3)}`, 1800)).map(String); TFI.at = Date.now(); }
-  catch (e) { TFI.ids = TFI.ids || []; }
-  return TFI.ids;
+const TFI = {}; // per site base (production or preview): { ids, at, by }
+async function tFichas(base = TENDERS) {
+  const c = TFI[base] = TFI[base] || { ids: null, at: 0, by: {} };
+  if (c.ids && Date.now() - c.at < 600e3) return c.ids;
+  try { c.ids = (await getJSON(`${base}/data/es/fichas/index.json?t=${Math.floor(Date.now() / 600e3)}`, 600)).map(String); c.at = Date.now(); }
+  catch (e) { c.ids = c.ids || []; }
+  return c.ids;
 }
-const fichaUrl = id => `${TENDERS}/es/espana/licitacion/${id}/`;
-async function getTenderSpainFicha(a) {
-  const id = String(a.id || "").replace(/\D/g, "");
-  if (!id || !(await tFichas()).includes(id)) return { error: "We have no factsheet for this tender yet. Use search_tenders_spain and link the official notice.", factsheets_available: TFI.ids };
-  if (!TFI.by[id]) TFI.by[id] = await getJSON(`${TENDERS}/data/es/fichas/${id}.json?t=${Math.floor(Date.now() / 1800e3)}`, 1800);
-  return { how_to_cite: "Each fact ends with its source, e.g. 'ANX 13 · PPT 1–3' = Anexos al PCAP page 13 and Pliego de Prescripciones Técnicas pages 1-3 (PCAP = Pliego de Cláusulas Administrativas). Quote it as (ANX p. 13). Link documents with their 'local' URL.", ficha: TFI.by[id] };
+const fichaUrl = (id, base = TENDERS) => `${base}/es/espana/licitacion/${id}/`;
+async function getTenderSpainFicha(a, base = TENDERS) {
+  const id = String(a.id || "").replace(/\D/g, ""), ids = await tFichas(base), c = TFI[base];
+  if (!id || !ids.includes(id)) return { error: "We have no factsheet for this tender yet. Use search_tenders_spain and link the official notice.", factsheets_available: ids.length };
+  if (!c.by[id]) c.by[id] = await getJSON(`${base}/data/es/fichas/${id}.json?t=${Math.floor(Date.now() / 600e3)}`, 600);
+  return { how_to_cite: "Each fact ends with its source, e.g. 'ANX 13 · PPT 1–3' = Anexos al PCAP page 13 and Pliego de Prescripciones Técnicas pages 1-3 (PCAP = Pliego de Cláusulas Administrativas). Quote it as (ANX p. 13). Link documents with their 'local' URL.", ficha: c.by[id] };
 }
-async function searchTendersSpain(a, lang) {
-  const today = new Date().toISOString().slice(0, 10), lim = Math.min(Math.max(a.limit || 8, 1), 20), recs = await tSpain(), fis = await tFichas();
+async function searchTendersSpain(a, lang, base = TENDERS) {
+  const today = new Date().toISOString().slice(0, 10), lim = Math.min(Math.max(a.limit || 8, 1), 20), recs = await tSpain(), fis = await tFichas(base);
   const terms = tokens(a.query || ""), cpv = String(a.cpv || "").replace(/\D/g, ""), lv = a.level && a.level !== "any" ? a.level : null;
   const reg = norm(a.region || ""), place = norm(a.place || ""), nat = a.contract_type && a.contract_type !== "any" ? a.contract_type : null, hits = [];
   for (const r of recs) {
@@ -527,7 +530,7 @@ async function searchTendersSpain(a, lang) {
       value_excl_vat: r.value ? `${r.value} EUR` : undefined, concession: r.concession || undefined, lots: r.lots > 1 ? r.lots : r.lots != null ? "single lot" : undefined,
       award: r.award === "price" ? "price only" : r.award === "quality" ? "price and quality criteria" : undefined,
       eu_funds: r.funds === "ngeu" ? "Next Generation EU (PRTR)" : r.funds === "eu" ? "EU funds" : r.funds === "none" ? "none" : undefined, official_notice: r.url,
-      ullswater_factsheet: fis.includes(String(r.id)) ? fichaUrl(r.id) + " (read in full: use get_tender_spain_ficha)" : undefined })) };
+      ullswater_factsheet: fis.includes(String(r.id)) ? fichaUrl(r.id, base) + " (read in full: use get_tender_spain_ficha)" : undefined })) };
 }
 async function getTender(a, lang) {
   const id = String(a.id || "").trim(), want = tCode(a.country);
@@ -603,7 +606,7 @@ const TOOLS = [
     input_schema: { type: "object", properties: { call_id: { type: "string", description: "Optional EU call ID the user wants to apply to." }, tender_id: { type: "string", description: "Optional tender id (from search_tenders) the user wants to bid for." } } } },
 ];
 
-async function runTool(name, a, d, seen, env, lang) {
+async function runTool(name, a, d, seen, env, lang, base = TENDERS) {
   a = a || {};
   if (name === "search_calls") {
     const lim = Math.min(Math.max(a.limit || 10, 1), 25);
@@ -677,8 +680,8 @@ async function runTool(name, a, d, seen, env, lang) {
   if (name === "get_projects") return { projects: d.projects.map(p => ({ acronym: p.acronym, title: p.title, programme: p.programme, challenge: p.challenge, status: p.status,
     role: p.role, pitch: p.pitch, open_to_new_partners: p.open_to_new_partners, url: p.url })), page: `${WWW}/projects/` };
   if (name === "search_tenders") return await searchTenders(a, lang);
-  if (name === "search_tenders_spain") return await searchTendersSpain(a, lang);
-  if (name === "get_tender_spain_ficha") return await getTenderSpainFicha(a);
+  if (name === "search_tenders_spain") return await searchTendersSpain(a, lang, base);
+  if (name === "get_tender_spain_ficha") return await getTenderSpainFicha(a, base);
   if (name === "get_tender") return await getTender(a, lang);
   if (name === "contact_expert") {
     const c = a.call_id ? findCall(d, a.call_id) : null;
@@ -881,9 +884,10 @@ async function runAgent(env, b, emit) {
   const ayu = ma ? (d.ayudas.find(y => String(y.id) === ma[1] || (y.otros || []).map(String).includes(ma[1])) || { id: ma[1], titulo: "", fin: null }) : null;
   const today = new Date().toISOString().slice(0, 10);
   const ts = await tStats().catch(() => null);
-  const mf = /tenders\./.test(String(page.host || "")) ? String(page.path || "").match(/\/espana\/licitacion\/(\d+(?:-[a-z]+)?)\/?/) : null;
-  const mt = /tenders\./.test(String(page.host || "")) && !mf ? String(page.path || "").match(/\/(?:tender|licitacion)\/([^/]+)\/?/) : null;
-  const mc = /tenders\./.test(String(page.host || "")) ? String(page.path || "").match(/\/(?:country|pais)\/([a-z]{2})\/?/) : null;
+  const tHost = /tenders\.|^ullswater-tenders-preview\./.test(String(page.host || "")), tBase = `https://${page.host}` === TENDERS_PREVIEW ? TENDERS_PREVIEW : TENDERS;
+  const mf = tHost ? String(page.path || "").match(/\/espana\/licitacion\/(\d+(?:-[a-z]+)?)\/?/) : null;
+  const mt = tHost && !mf ? String(page.path || "").match(/\/(?:tender|licitacion)\/([^/]+)\/?/) : null;
+  const mc = tHost ? String(page.path || "").match(/\/(?:country|pais)\/([a-z]{2})\/?/) : null;
   const host = String(page.host || "calls.ullswaterinvestments.com").replace(/[^a-z0-9.\-]/gi, "").slice(0, 60);
   const here = `https://${host}${String(page.path || "/").slice(0, 160)}`;
   const ctx = `Today is ${today}. Data updated ${String(d.stats.updated || "").slice(0, 10)}: ${d.calls.length} open/forthcoming EU calls (${d.stats.open || "?"} open, ${d.stats.forthcoming || "?"} forthcoming), ${d.ayudas.length} Spanish grants, ${d.spain.length} Spanish R&D calls, ${d.events.length} events, ${d.kb ? d.kb.docs.length : 0} site pages${ts ? `, ${ts.total} open public tenders (${ts.eu} of the EU institutions, ${ts.ted} national tenders in TED; tenders data updated ${String(ts.updated || "").slice(0, 10)})` : ""}.\n` +
@@ -937,7 +941,7 @@ async function runAgent(env, b, emit) {
     const results = await Promise.all(calls.map(async t => {
       used.push(t.name);
       let out;
-      try { out = await runTool(t.name, t.input, d, seen, env, page.lang === "es" ? "es" : "en"); } catch (e) { out = { error: String(e.message || e) }; }
+      try { out = await runTool(t.name, t.input, d, seen, env, page.lang === "es" ? "es" : "en", tBase); } catch (e) { out = { error: String(e.message || e) }; }
       return { type: "tool_result", tool_use_id: t.id, content: JSON.stringify(out) };
     }));
     messages.push({ role: "user", content: results });
@@ -1138,7 +1142,7 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
   if (window.__uaaLoaded) return; window.__uaaLoaded = 1;
   var me = document.currentScript || document.querySelector('script[src*="widget.js"]');
   var API = me ? me.src.replace(/\/widget\.js.*$/, '') : '';
-  var site = (me && me.getAttribute('data-site')) || (/calls\./.test(location.host) ? 'calls' : /tenders\./.test(location.host) ? 'tenders' : /news\./.test(location.host) ? 'news' : /events\./.test(location.host) ? 'events' : /^www\.|^ullswater/.test(location.host) ? 'www' : 'project');
+  var site = (me && me.getAttribute('data-site')) || (/calls\./.test(location.host) ? 'calls' : /tenders\.|tenders-preview\./.test(location.host) ? 'tenders' : /news\./.test(location.host) ? 'news' : /events\./.test(location.host) ? 'events' : /^www\.|^ullswater/.test(location.host) ? 'www' : 'project');
   var lang = ((document.documentElement.lang || '').slice(0, 2) === 'es' || /^\/es(\/|$)/.test(location.pathname)) ? 'es' : 'en';
   var BOOK = 'https://outlook.office.com/bookwithme/user/e458fce3fc324c73bf552650547cf141@ullswaterinvestments.com/meetingtype/nBIRMB9DAUGZ7TZQg15B-A2?anonymous';
   var T = {
