@@ -1,0 +1,344 @@
+{
+ "schema": 1,
+ "id": "21025327",
+ "reviewed": "2026-11-29",
+ "title": "Rehabilitación energética de 416 viviendas de Añaza",
+ "buyer": "Instituto Canario de la Vivienda",
+ "buyer_key": "Instituto Canario de la Vivienda",
+ "province": "Santa Cruz de Tenerife",
+ "cpv": "45211100",
+ "ref": "OBR-PAU-MRR.P1.C2.I01-04/26",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=gY0Lb7K6%2FBYQyBAnWzHfCg%3D%3D",
+ "deadline": "2026-12-16",
+ "deadline_time": "15:00",
+ "questions_until": null,
+ "questions_cite": "El PCAP no indica el plazo de preguntas en las páginas recibidas",
+ "opening_days": null,
+ "opening_cite": "El PCAP no indica la fecha de apertura en las páginas recibidas",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": null,
+ "judgement_pts": 10,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Añaza I-14, 88 viviendas",
+   "budget": 3155858.71,
+   "months": 10
+  },
+  {
+   "n": 2,
+   "label": "Añaza I-15, 92 viviendas",
+   "budget": 2815968.75,
+   "months": 10
+  },
+  {
+   "n": 3,
+   "label": "Añaza I-12, 88 viviendas",
+   "budget": 2527364.84,
+   "months": 13
+  },
+  {
+   "n": 4,
+   "label": "Añaza I-11, 92 viviendas",
+   "budget": 1096018.5,
+   "months": 5
+  },
+  {
+   "n": 5,
+   "label": "Añaza I-5, 56 viviendas",
+   "budget": 1011604.57,
+   "months": 9
+  }
+ ],
+ "lots_cite": "PCAP p.9 · PCAP p.21–27",
+ "max_lots_award": 3,
+ "max_lots_per_team": 3,
+ "lots_rule": "Máximo 3 lotes por empresa; se adjudican del lote 1 al 5 y se eligen las ofertas más beneficiosas.",
+ "lots_rule_cite": "PCAP p.9",
+ "requirements": [
+  {
+   "id": "classification_l4",
+   "kind": "yesno",
+   "label": "Clasificación lote 4",
+   "rule": "Para el lote 4: grupo C, subgrupo 9, categoría 2 y grupo C, subgrupo 4, categoría 2",
+   "question": "¿Tienes la clasificación C-9 categoría 2 y C-4 categoría 2 para el lote 4?",
+   "cite": "PCAP p.16–17",
+   "proof": "Certificado de clasificación del ROLECE"
+  },
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos el valor estimado del lote. En el lote 3 el umbral es 2.332.952,16 € (valor estimado/anualidad media), no el presupuesto del lote.",
+   "question": "¿Cuál fue tu facturación en tu mejor año entre 2023 y 2025?",
+   "unit": "€",
+   "cite": "PCAP p.18–19",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Obras similares de los últimos 5 años por al menos el 70% del valor estimado o anualidad media del lote. En el lote 3 el umbral es 1.633.066,51 €.",
+   "question": "¿Cuánto has ejecutado en obras de rehabilitación de viviendas u otros usos, o obra nueva de edificación, entre 2021 y 2026?",
+   "unit": "€",
+   "cite": "PCAP p.19–20",
+   "proof": "Certificados de buena ejecución con importe, fechas y lugar"
+  },
+  {
+   "id": "registration",
+   "kind": "yesno",
+   "label": "Inscripción ROLECE",
+   "rule": "Inscripción en ROLECE o Registro de Contratistas de Canarias a la fecha de presentación",
+   "question": "¿Estás inscrito en el ROLECE o en el Registro de Contratistas de Canarias?",
+   "cite": "PCAP p.16",
+   "proof": "Certificado de inscripción"
+  },
+  {
+   "id": "means",
+   "kind": "yesno",
+   "label": "Medios externos",
+   "rule": "Se admite la solvencia de otras empresas (art. 75 LCSP) con el Anexo I",
+   "question": "¿Puedes aportar el Anexo I de medios externos si necesitas completar solvencia?",
+   "cite": "PCAP p.21",
+   "proof": "Anexo I y compromiso de disponibilidad"
+  }
+ ],
+ "classification": {
+  "group": "C",
+  "subgroup": "9 y 4",
+  "category": "2",
+  "required": true,
+  "cite": "PCAP p.17",
+  "note": "Solo para el lote 4; los lotes 1, 2, 3 y 5 no exigen clasificación por haber quedado desiertos (PCAP p.16)."
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 30,
+   "formula": "linear_min",
+   "how": "El PCAP solo indica 30 puntos; no detalla la fórmula en las páginas recibidas. Se aplica reparto lineal desde el presupuesto hasta la mejor oferta, a confirmar.",
+   "cite": "PCAP p.29"
+  },
+  {
+   "id": "deadline",
+   "kind": "choice",
+   "name": "Reducción del plazo de ejecución",
+   "pts": 25,
+   "question": "¿Cuántos meses puedes reducir el plazo máximo?",
+   "options": [
+    {
+     "label": "2 meses o más",
+     "pts": 25
+    },
+    {
+     "label": "1 mes",
+     "pts": 12
+    },
+    {
+     "label": "Ninguno",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.29–31"
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 20,
+   "question": "¿Cuántos años adicionales de garantía ofreces sobre el año obligatorio?",
+   "options": [
+    {
+     "label": "3 años",
+     "pts": 20
+    },
+    {
+     "label": "2 años",
+     "pts": 10
+    },
+    {
+     "label": "1 año",
+     "pts": 5
+    },
+    {
+     "label": "Ninguno",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.31"
+  },
+  {
+   "id": "quality",
+   "kind": "choice",
+   "name": "Control de calidad de la obra",
+   "pts": 15,
+   "question": "¿Qué porcentaje extra del PEM destinas a control de calidad sobre el 1% legal?",
+   "options": [
+    {
+     "label": "0,5% extra (máximo)",
+     "pts": 15
+    },
+    {
+     "label": "0,25% extra",
+     "pts": 7.5
+    },
+    {
+     "label": "Ninguno",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.31–32"
+  },
+  {
+   "id": "environment",
+   "kind": "judgement",
+   "name": "Criterio medioambiental",
+   "pts": 10,
+   "how": "El PCAP solo indica 10 puntos; no detalla el contenido en las páginas recibidas.",
+   "cite": "PCAP p.29"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.29",
+  "note": "El PCAP no detalla el umbral de baja anormal en las páginas recibidas; hay que consultar el pliego completo."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 300,
+  "note": "Estimación: estudio de costes de 5 lotes, visitas y memoria de criterios cualitativos"
+ },
+ "guarantee": {
+  "definitive_pct": null,
+  "abnormal_extra_pct": null,
+  "provisional_pct": null,
+  "cite": "El PCAP no incluye las cláusulas 14 y 44 en las páginas recibidas"
+ },
+ "risk_flags": [
+  {
+   "id": "classification",
+   "label": "Solo el lote 4 exige clasificación C-9 y C-4 categoría 2; el resto no, pero la solvencia económica es alta",
+   "cite": "PCAP p.16–19",
+   "weight": 3
+  },
+  {
+   "id": "commitments",
+   "label": "Los 70 puntos cualitativos (plazo, garantía, control de calidad y medioambiente) se convierten en obligaciones contractuales",
+   "cite": "PCAP p.29–32",
+   "weight": 3
+  },
+  {
+   "id": "no_revision",
+   "label": "Sin revisión de precios: el precio es cerrado",
+   "cite": "PCAP p.27",
+   "weight": 2
+  },
+  {
+   "id": "unknown",
+   "label": "Garantías, penalidades, pago y subcontratación no están en las páginas recibidas",
+   "cite": "PCAP p.3–4",
+   "weight": 2
+  },
+  {
+   "id": "prtr",
+   "label": "Financiación PRTR condicionada a hitos y objetivos 28 y 29; retención del 10% del crédito para variaciones",
+   "cite": "PCAP p.8 · PCAP p.25",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la solvencia de otras empresas con el Anexo I (art. 75 LCSP)",
+  "ute": true,
+  "subcontracting": null,
+  "cite": "PCAP p.18 · PCAP p.21"
+ },
+ "specific_checks": [
+  {
+   "text": "No puedes presentar oferta al mismo lote con una empresa dependiente o vinculada; se excluye la dependiente",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "Si resultas adjudicatario, debes ejecutar con los mismos medios que acreditaste; cualquier sustitución necesita autorización",
+   "cite": "PCAP p.21"
+  },
+  {
+   "text": "La oferta de plazo superior al máximo contractual se rechaza",
+   "cite": "PCAP p.29"
+  },
+  {
+   "text": "Los plazos ofertados deben expresarse en meses completos",
+   "cite": "PCAP p.29"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -15,
+   "task": "Comprueba la clasificación C-9 y C-4 categoría 2 para el lote 4 y la solvencia económica de cada lote",
+   "cite": "PCAP p.16–19",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -12,
+   "task": "Decide lotes y pide ofertas a carpintería, aerotermia, cubiertas y pinturas",
+   "cite": "ANX7 p.539",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -8,
+   "task": "Prepara la memoria del criterio medioambiental y los compromisos de plazo, garantía y control de calidad",
+   "cite": "PCAP p.29–32",
+   "help": "Guía de la memoria técnica"
+  },
+  {
+   "when": -3,
+   "task": "Revisa la documentación administrativa y las garantías (cláusulas 14 y 44 del PCAP)",
+   "cite": "PCAP p.3–4",
+   "help": "Checklist de la oferta"
+  },
+  {
+   "when": -1,
+   "task": "Presenta en la Plataforma antes de las 15:00 del 16/12/2026",
+   "cite": "PLACSP",
+   "help": "Presentación"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El ANX9 llama «Lote 1» a Añaza I-5, que en el PCAP es el lote 5",
+   "cite": "ANX9 p.34 · PCAP p.9"
+  },
+  {
+   "text": "El ANX13 llama «Lote 4» a Añaza I-12, que en el PCAP es el lote 3",
+   "cite": "ANX13 p.419 · PCAP p.9"
+  },
+  {
+   "text": "El ANX12 da 20 meses para Añaza I-15, pero el PCAP fija 10 meses para el lote 2",
+   "cite": "ANX12 p.548 · PCAP p.27"
+  },
+  {
+   "text": "El ANX7 mezcla «Lote 3», 92 viviendas, 5 meses y PEM 877.265 €; el PCAP asigna el lote 3 a 88 viviendas I-12, 13 meses y PEM 2.071.610,53 €",
+   "cite": "ANX7 p.472 · PCAP p.21–27"
+  },
+  {
+   "text": "El PCAP excluye la clasificación para los lotes 1,2,3 y 5, pero la tabla de la p.17 sigue indicando grupos y categorías para esos lotes",
+   "cite": "PCAP p.16–17"
+  },
+  {
+   "text": "El PCAP no incluye las cláusulas 14 (garantía provisional), 15 (contenido de proposiciones), 33 (pagos), 34 (penalidades) y 35 (subcontratación) en las páginas recibidas",
+   "cite": "PCAP p.3–4"
+  }
+ ]
+}

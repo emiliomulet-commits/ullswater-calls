@@ -1,0 +1,355 @@
+{
+ "schema": 1,
+ "id": "21008166",
+ "reviewed": "2026-11-29",
+ "title": "Rehabilitación energética de 295 viviendas protegidas en Gran Canaria",
+ "buyer": "Instituto Canario de la Vivienda",
+ "buyer_key": "Instituto Canario de la Vivienda",
+ "province": "Las Palmas",
+ "cpv": "45211100",
+ "ref": "OBR-PAU-MRR.P1.C2.I01-01/26",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=oDk4NDkYVvYeC9GJQOEBkQ%3D%3D",
+ "deadline": "2026-12-14",
+ "deadline_time": "15:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.4",
+ "opening_days": null,
+ "opening_cite": "",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "96 viviendas Ciudad del Campo (Las Palmas de Gran Canaria)",
+   "budget": 2552182.08,
+   "works": 2091952.53,
+   "buildings": null,
+   "months": 7
+  },
+  {
+   "n": 2,
+   "label": "84 viviendas San Fernando (San Bartolomé de Tirajana)",
+   "budget": 2485697.52,
+   "works": 2037456.98,
+   "buildings": null,
+   "months": 7
+  },
+  {
+   "n": 3,
+   "label": "73 viviendas Residencial Las Rosas (Santa Lucía de Tirajana)",
+   "budget": 1978481.35,
+   "works": 1621706.03,
+   "buildings": null,
+   "months": 10
+  },
+  {
+   "n": 4,
+   "label": "42 viviendas Mogán (Mogán)",
+   "budget": 1895140.25,
+   "works": 1553393.65,
+   "buildings": null,
+   "months": 10
+  }
+ ],
+ "lots_cite": "PCAP p.9 · PCAP p.25–26",
+ "max_lots_award": 3,
+ "max_lots_per_team": 4,
+ "lots_rule": "Puedes ofertar a los 4 lotes pero solo ganar 3. Se adjudican en orden del lote 1 al 4; con 3 lotes ganados no se opta a más, salvo que un lote quedara desierto teniendo ofertas admisibles.",
+ "lots_rule_cite": "PCAP p.9",
+ "requirements": [
+  {
+   "id": "registro",
+   "kind": "yesno",
+   "label": "Inscripción en registro oficial",
+   "rule": "Estar inscrito al cierre en el ROLECE o en el Registro de Contratistas de Canarias",
+   "question": "¿Estás inscrito en el ROLECE o en el Registro de Contratistas de Canarias?",
+   "cite": "PCAP p.16",
+   "proof": "Certificado de inscripción"
+  },
+  {
+   "id": "clasificacion",
+   "kind": "yesno",
+   "label": "Clasificación de contratista (lotes 1 y 2)",
+   "rule": "Obligatoria en los lotes 1 y 2 (grupo C y, en el lote 1, también J-1, categoría 3 según la tabla del pliego, de lectura dudosa). No se exige en los lotes 3 y 4",
+   "question": "¿Tienes la clasificación de contratista de obras exigida (grupo C, categoría 3; en el lote 1 también J-1)?",
+   "cite": "PCAP p.16–18",
+   "proof": "Certificado de clasificación o ROLECE"
+  },
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos el valor estimado del lote",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos ejercicios?",
+   "unit": "€",
+   "cite": "PCAP p.18–19",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "En el año de mayor ejecución de los últimos 5, obras de rehabilitación de viviendas (o de edificación nueva) por al menos el 70 % del valor estimado del lote",
+   "question": "¿Cuánto has ejecutado en tu mejor año de los últimos 5 en obras de rehabilitación de viviendas o edificación?",
+   "unit": "€",
+   "cite": "PCAP p.20",
+   "proof": "Certificados de buena ejecución con importe, fechas y lugar"
+  },
+  {
+   "id": "medios",
+   "kind": "yesno",
+   "label": "Medios adscritos",
+   "rule": "Debes ejecutar con los mismos medios con los que acreditas la solvencia; solo se cambian por causas imprevisibles y con autorización",
+   "question": "¿Puedes comprometerte a ejecutar la obra con los medios que usas para acreditar la solvencia?",
+   "cite": "PCAP p.21",
+   "proof": "Compromiso del Anexo I y declaración de medios"
+  }
+ ],
+ "classification": {
+  "required": true,
+  "lots_exempt": [
+   3,
+   4
+  ],
+  "cite": "PCAP p.16–18",
+  "note": "La tabla de grupos y subgrupos del pliego sale con las columnas mezcladas; conviene confirmarla con el órgano."
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 30,
+   "formula": "logarithmic",
+   "how": "La oferta más baja recibe 30 puntos. El resto, 30 × (1 + log10(mejor oferta / tu oferta)): una oferta un 10 % más cara pierde solo unos 1,2 puntos",
+   "cite": "PCAP p.34"
+  },
+  {
+   "id": "plazo",
+   "kind": "choice",
+   "name": "Reducción del plazo de ejecución",
+   "pts": 25,
+   "question": "¿Cuántos meses puedes reducir el plazo máximo de la obra (7 meses en lotes 1 y 2, 10 en lotes 3 y 4)?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "1 mes menos",
+     "pts": 12
+    },
+    {
+     "label": "2 meses o más menos",
+     "pts": 25
+    }
+   ],
+   "cite": "PCAP p.29–30"
+  },
+  {
+   "id": "garantia",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 20,
+   "question": "¿Cuántos años extra de garantía puedes ofrecer sobre el año mínimo obligatorio?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "1 año más",
+     "pts": 5
+    },
+    {
+     "label": "2 años más",
+     "pts": 10
+    },
+    {
+     "label": "3 años más",
+     "pts": 20
+    }
+   ],
+   "cite": "PCAP p.30–31"
+  },
+  {
+   "id": "calidad",
+   "kind": "choice",
+   "name": "Control de calidad de la obra",
+   "pts": 15,
+   "question": "¿Cuánto control de calidad extra puedes pagar sobre el 1 % legal del presupuesto de ejecución material?",
+   "options": [
+    {
+     "label": "Nada extra",
+     "pts": 0
+    },
+    {
+     "label": "+0,25 % del PEM (puntuación estimada)",
+     "pts": 7.5
+    },
+    {
+     "label": "+0,5 % del PEM (el máximo)",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.31–32",
+   "note": "La fórmula es 15 × O / mo. Si «mejor oferta posible» es el tope del 0,5 % del PEM, el reparto sería el indicado; el pliego no lo aclara."
+  },
+  {
+   "id": "medioambiente",
+   "kind": "choice",
+   "name": "Criterio medioambiental",
+   "pts": 10,
+   "question": "¿Estás inscrito en el Registro de huella de carbono, compensación y proyectos de absorción de CO2?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí (2 puntos)",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.32 · PCAP p.34",
+   "note": "Hasta 10 puntos en total. Solo constan los 2 puntos de la huella de carbono y la declaración responsable de materiales con Ecolabel; el reparto de los otros 8 puntos está en una página no leída."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "",
+  "note": "El pliego no indica en las páginas leídas el umbral de baja anormal. El valor de 10 puntos es un supuesto orientativo nuestro y debe confirmarse con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "Obras de 7 a 10 meses con equipo propio (al menos un jefe de obra y un encargado a tiempo completo según los costes indirectos del proyecto de Las Rosas)"
+ },
+ "guarantee": {
+  "definitive_pct": null,
+  "abnormal_extra_pct": null,
+  "cite": "",
+  "note": "El pliego no indica en las páginas leídas la garantía definitiva ni la provisional."
+ },
+ "risk_flags": [
+  {
+   "id": "no_revision",
+   "label": "El precio no se revisa durante la obra",
+   "cite": "PCAP p.27",
+   "weight": 3
+  },
+  {
+   "id": "plazos",
+   "label": "Plazos de 7 a 10 meses con hitos del plan europeo fijados en 2026 y mora automática si no se avisa 45 días hábiles antes",
+   "cite": "PCAP p.8 · PCAP p.27",
+   "weight": 3
+  },
+  {
+   "id": "pagos2027",
+   "label": "Casi todo el crédito está en 2027: solo 606.344,18 € en 2026",
+   "cite": "PCAP p.22–25",
+   "weight": 2
+  },
+  {
+   "id": "viviendas",
+   "label": "Obra en viviendas habitadas: hay que pedir acceso a los propietarios",
+   "cite": "ANX9 p.22",
+   "weight": 2
+  },
+  {
+   "id": "calidad",
+   "label": "Ensayos de control de calidad por cuenta del contratista (hasta el 1 %, o 1,5 % si lo ofertas)",
+   "cite": "PCAP p.31",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a medios de otras empresas si se demuestra que se dispondrá de ellos durante toda la obra (Anexo I)",
+  "ute": true,
+  "subcontracting": null,
+  "cite": "PCAP p.21 · PCAP p.15 · PCAP p.18"
+ },
+ "specific_checks": [
+  {
+   "text": "En los lotes 1 y 2 hace falta clasificación; en los lotes 3 y 4 no",
+   "cite": "PCAP p.16–18"
+  },
+  {
+   "text": "Una empresa dependiente o vinculada a otra no puede ofertar al mismo lote: se la excluye de ese lote",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "Un plazo de ejecución ofertado superior al máximo del lote se rechaza",
+   "cite": "PCAP p.29"
+  },
+  {
+   "text": "Hay que presentar la declaración responsable de empleo de materiales con Ecolabel en el archivo electrónico número 2 si quieres puntuar en ese apartado",
+   "cite": "PCAP p.34"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Comprueba tu inscripción en ROLECE o en el Registro de Contratistas de Canarias y tu clasificación (lotes 1 y 2)",
+   "cite": "PCAP p.16",
+   "help": "Revisión de requisitos"
+  },
+  {
+   "when": -7,
+   "task": "Reúne las cuentas anuales y los certificados de buena ejecución de obras de rehabilitación",
+   "cite": "PCAP p.19–20",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -5,
+   "task": "Decide cuántos meses reduces el plazo y cuántos años extra de garantía ofreces para cada lote",
+   "cite": "PCAP p.29–31",
+   "help": "Simulación de puntos por lote"
+  },
+  {
+   "when": -3,
+   "task": "Calcula el control de calidad extra y la oferta económica de cada lote sin IGIC",
+   "cite": "PCAP p.31–34",
+   "help": "Rebaja recomendada por lote"
+  },
+  {
+   "when": -2,
+   "task": "Prepara la declaración responsable de materiales con Ecolabel y la acreditación de la huella de carbono",
+   "cite": "PCAP p.32–34",
+   "help": "Criterio medioambiental"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La tabla de clasificación de los lotes sale con las columnas mezcladas y no coincide con el informe técnico de San Fernando (C2, C6 e instalaciones mecánicas)",
+   "cite": "PCAP p.17 · ANX10 p.663"
+  },
+  {
+   "text": "Para los lotes 3 y 4 el pliego excluye la clasificación pero incluye una tabla de categorías y una frase sobre contratos de hasta 500.000 €",
+   "cite": "PCAP p.16–18"
+  },
+  {
+   "text": "El plazo de ejecución remite a las penalidades de la cláusula 33, pero el índice las sitúa en la 34",
+   "cite": "PCAP p.4 · PCAP p.27"
+  },
+  {
+   "text": "En el control de calidad, «mejor oferta posible» puede ser la mejor presentada o el tope del 0,5 % del PEM",
+   "cite": "PCAP p.32"
+  },
+  {
+   "text": "El reparto de 8 de los 10 puntos medioambientales no consta en las páginas leídas",
+   "cite": "PCAP p.32–34"
+  }
+ ]
+}

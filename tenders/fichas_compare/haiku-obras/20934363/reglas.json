@@ -1,0 +1,382 @@
+{
+ "schema": 1,
+ "id": "20934363",
+ "reviewed": "2026-11-29",
+ "title": "Obra de 45 viviendas protegidas con garaje en Elche (PIMESA)",
+ "buyer": "PIMESA (Promociones e Iniciativas Municipales de Elche, S.A.)",
+ "buyer_key": "Consejo de Administración de Promociones e Iniciativas Municipales de Elche, S.A. (PIMESA)",
+ "province": "Alicante",
+ "cpv": "45211340",
+ "ref": "2026/A/029",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=ljzbm94khg%2B9Hd5zqvq9cg%3D%3D",
+ "deadline": "2026-12-14",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-02",
+ "questions_cite": "PCAP p.24",
+ "opening_days": null,
+ "opening_cite": "El pliego no fija fecha de apertura",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 25,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Obra completa: 45 viviendas, local, sótano de 44 aparcamientos y urbanización interior",
+   "budget": 4833509.83,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.6–7",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No se divide en lotes: una sola obra.",
+ "lots_rule_cite": "PCAP p.6",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación de contratista de obras",
+   "rule": "Grupo C, subgrupos 2, 6, 7 y 9, categoría 5 (requisito indispensable)",
+   "question": "¿Tu empresa tiene clasificación de obras en el grupo C, subgrupos 2, 6, 7 y 9, categoría 5?",
+   "cite": "PCAP p.9",
+   "proof": "Certificado del Registro de Licitadores y declaración de que no ha cambiado"
+  },
+  {
+   "id": "rolecsp",
+   "kind": "yesno",
+   "label": "Inscripción en el registro de licitadores",
+   "rule": "Estar inscrito en el ROLECSP del Estado o de la Comunidad Valenciana",
+   "question": "¿Estás inscrito en el Registro Oficial de Licitadores y Empresas Clasificadas?",
+   "cite": "PCAP p.9–10",
+   "proof": "Certificado del registro"
+  },
+  {
+   "id": "rc",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Límite de al menos 3.000.000 €, con sublímite de 400.000 € por víctima",
+   "question": "¿Tienes un seguro de responsabilidad civil de al menos 3.000.000 € con sublímite de 400.000 € por víctima?",
+   "cite": "PCAP p.10",
+   "proof": "Póliza o certificado de la aseguradora"
+  },
+  {
+   "id": "sub_rc",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil de subcontratistas",
+   "rule": "Exigir a cada subcontratista RC de al menos 600.000 €",
+   "question": "¿Exiges a tus subcontratistas un seguro de responsabilidad civil de al menos 600.000 €?",
+   "cite": "PCAP p.10",
+   "proof": "Declaración responsable del adjudicatario"
+  }
+ ],
+ "classification": {
+  "group": "C",
+  "subgroups": [
+   2,
+   6,
+   7,
+   9
+  ],
+  "category": 5,
+  "required": true,
+  "cite": "PCAP p.9"
+ },
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 60,
+   "formula": "mean_k",
+   "k_pct": null,
+   "at_mean_pts": 55,
+   "single_k_pct": null,
+   "how": "0 puntos si la oferta iguala el presupuesto. 55 puntos si la baja iguala la media de bajas (sin las 2 ofertas extremas si hay 5 o más). Hasta 60 puntos para la baja más alta. Entre medias, en proporción.",
+   "note": "Motor de dos tramos lineales: 0 a 55 hasta la media y 55 a 60 hasta la baja máxima. Confirmar con PIMESA si hay dudas.",
+   "cite": "PCAP p.18–19"
+  },
+  {
+   "id": "warranty_ext",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 6,
+   "question": "¿Cuántos meses de garantía quieres ofrecer por encima de los 12 mínimos?",
+   "options": [
+    {
+     "label": "Sin ampliación",
+     "pts": 0
+    },
+    {
+     "label": "Ampliación de 12 meses",
+     "pts": 3
+    },
+    {
+     "label": "Ampliación de 24 meses (el máximo)",
+     "pts": 6
+    }
+   ],
+   "how": "6 puntos al mayor plazo ofertado; el resto, en proporción. Los puntos reales dependen del mayor plazo ofertado por todos.",
+   "note": "El pliego fija un máximo de 36 meses, pero no aclara si es total o de ampliación. Las opciones son aproximadas hasta aclararlo.",
+   "cite": "PCAP p.16 · PCAP p.19 · ANX4 p.1"
+  },
+  {
+   "id": "vigilance",
+   "kind": "choice",
+   "name": "Vigilancia 24 horas en garantía",
+   "pts": 2,
+   "question": "¿Cuántos meses extra de vigilancia 24 horas ofreces?",
+   "options": [
+    {
+     "label": "Sin ampliación",
+     "pts": 0
+    },
+    {
+     "label": "Ampliación intermedia",
+     "pts": 1
+    },
+    {
+     "label": "Ampliación máxima (9 meses)",
+     "pts": 2
+    }
+   ],
+   "how": "2 puntos al mayor plazo ofertado (máximo 9 meses); el resto, en proporción.",
+   "note": "Misma ambigüedad total/ampliación que la garantía. Opciones aproximadas.",
+   "cite": "PCAP p.16 · PCAP p.19 · ANX4 p.1"
+  },
+  {
+   "id": "postventa_acabados",
+   "kind": "choice",
+   "name": "Postventa de acabados",
+   "pts": 4,
+   "question": "¿Cuántos meses extra de postventa de acabados ofreces?",
+   "options": [
+    {
+     "label": "Sin ampliación",
+     "pts": 0
+    },
+    {
+     "label": "Ampliación de 12 meses",
+     "pts": 2
+    },
+    {
+     "label": "Ampliación máxima (hasta 36 meses)",
+     "pts": 4
+    }
+   ],
+   "how": "4 puntos al mayor plazo ofertado; el resto, en proporción.",
+   "note": "Límite de 36 meses con la misma ambigüedad total/ampliación.",
+   "cite": "PCAP p.16 · PCAP p.19–20 · ANX4 p.1"
+  },
+  {
+   "id": "postventa_inst",
+   "kind": "choice",
+   "name": "Postventa de instalaciones",
+   "pts": 3,
+   "question": "¿Cuántos meses extra de postventa de instalaciones ofreces?",
+   "options": [
+    {
+     "label": "Sin ampliación",
+     "pts": 0
+    },
+    {
+     "label": "Ampliación intermedia",
+     "pts": 1.5
+    },
+    {
+     "label": "Ampliación máxima del pliego",
+     "pts": 3
+    }
+   ],
+   "how": "3 puntos al mayor plazo ofertado (límite de 60 meses); el resto, en proporción.",
+   "note": "Misma ambigüedad total/ampliación (límite de 60 meses). Opciones aproximadas.",
+   "cite": "PCAP p.16 · PCAP p.20 · ANX4 p.1"
+  },
+  {
+   "id": "memo",
+   "kind": "judgement",
+   "name": "Informe-memoria del proyecto",
+   "pts": 10,
+   "how": "Proyecto global (1), organigrama (2), sistemas constructivos (3), instalaciones (2) y estudio de mediciones (2). Baremo de excelente a no presenta.",
+   "cite": "PCAP p.13 · PCAP p.17"
+  },
+  {
+   "id": "programa",
+   "kind": "judgement",
+   "name": "Programa de ejecución",
+   "pts": 6,
+   "how": "Calendario, puntos críticos, maquinaria, personal y capacidad de reprogramación. Baremo de excelente a no presenta.",
+   "cite": "PCAP p.13 · PCAP p.17"
+  },
+  {
+   "id": "ss_medidas",
+   "kind": "judgement",
+   "name": "Medidas de seguridad complementarias",
+   "pts": 4,
+   "how": "Medidas auxiliares colectivas con detalle gráfico. Baremo de excelente a no presenta.",
+   "cite": "PCAP p.14 · PCAP p.17"
+  },
+  {
+   "id": "residuos",
+   "kind": "judgement",
+   "name": "Gestión de residuos",
+   "pts": 3,
+   "how": "Ajuste al 70 %, certificados ambientales, registros, vertederos y compromisos con gestores. Baremo de excelente a no presenta.",
+   "cite": "PCAP p.14 · PCAP p.17"
+  },
+  {
+   "id": "protocolo",
+   "kind": "judgement",
+   "name": "Protocolo de actuación en garantía",
+   "pts": 2,
+   "how": "Recursos humanos, logística de asistencia, plan de mantenimiento y nuevas tecnologías. Baremo de excelente a no presenta.",
+   "cite": "PCAP p.15 · PCAP p.17"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.20–21",
+  "note": "El pliego no fija un umbral numérico: remite al artículo 85 del Reglamento general de la Ley de Contratos. Usamos 10 puntos sobre la media solo como referencia orientativa; confirmar con PIMESA. Si hay una sola oferta, el pliego no da regla."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de dedicación. Depende del programa de obra de 24 meses."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.22 · PCAP p.37",
+  "note": "Garantía provisional: no se exige (PCAP p.31). El pliego no prevé garantía complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Cobro lento: 30 días para verificar y 30 días para pagar, con aprobación del Consejo de Administración",
+   "cite": "PCAP p.22–23",
+   "weight": 3
+  },
+  {
+   "id": "ground",
+   "label": "Terreno: sin reclamación por geotecnia, incluidos suelos duros o rocosos en la excavación",
+   "cite": "PCAP p.8",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora (0,60 € por cada 1.000 € al día) y resolución al 5 %",
+   "cite": "PCAP p.43",
+   "weight": 2
+  },
+  {
+   "id": "funding",
+   "label": "Financiación de 2028–2029 con recursos propios de PIMESA, recuperada con ayudas autonómicas y venta de viviendas",
+   "cite": "PCAP p.8",
+   "weight": 2
+  },
+  {
+   "id": "waste",
+   "label": "Condición especial: 70 % de residuos a reutilización o reciclaje; si no se cumple, penalidades o resolución",
+   "cite": "PCAP p.5 · PCAP p.21",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Permitida con el compromiso del anexo 3, según el artículo 75 LCSP.",
+  "ute": true,
+  "ute_note": "Clasificaciones acumulables si todas las empresas son de obras (art. 69 LCSP).",
+  "subcontracting": "Permitida. Hay que identificar a los subcontratistas a requerimiento y acreditar su aptitud.",
+  "cite": "PCAP p.9 · PCAP p.12 · ANX3 p.1 · PCAP p.22"
+ },
+ "specific_checks": [
+  {
+   "text": "No incluir la oferta económica en los archivos A ni B: si lo haces, quedas excluido",
+   "cite": "PCAP p.15"
+  },
+  {
+   "text": "Seguridad y salud sin baja: ofertar como mínimo 69.944,55 €",
+   "cite": "PCAP p.7 · ANX4 p.1"
+  },
+  {
+   "text": "Entregar la relación de precios unitarios y el presupuesto detallado por capítulos; si falta, la oferta se rechaza",
+   "cite": "PCAP p.15"
+  },
+  {
+   "text": "Aportar la garantía definitiva del 5 % antes de la adjudicación; sin ella no hay certificaciones ni pagos",
+   "cite": "PCAP p.22 · PCAP p.37"
+  },
+  {
+   "text": "Presentar el plan de gestión de residuos antes del acta de replanteo",
+   "cite": "PCAP p.21"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Enviar preguntas por la Plataforma (último día: 2 de diciembre)",
+   "cite": "PCAP p.24",
+   "help": ""
+  },
+  {
+   "when": -7,
+   "task": "Preparar el archivo A: DEUC, declaración múltiple, certificado de clasificación y compromiso de UTE o de integración",
+   "cite": "PCAP p.12 · ANX3 p.1",
+   "help": ""
+  },
+  {
+   "when": -4,
+   "task": "Preparar el archivo B (juicio de valor): memoria, programa, seguridad, residuos y protocolo de garantía",
+   "cite": "PCAP p.13–14",
+   "help": ""
+  },
+  {
+   "when": -1,
+   "task": "Preparar el archivo C: precios unitarios, presupuesto por capítulos y anexo 4 con la baja y los plazos. Enviar la huella y la oferta completa en 24 horas",
+   "cite": "PCAP p.11–12 · PCAP p.15–16 · ANX4 p.1",
+   "help": ""
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "IVA: el presupuesto calcula un 10 %, pero el pliego dice que la operación es inversión del sujeto pasivo (PIMESA paga el IVA)",
+   "cite": "PCAP p.7–8"
+  },
+  {
+   "text": "Límites de garantía, vigilancia y postventa: el texto habla de plazo total (36, 9 y 60 meses), pero el anexo 4 habla de ampliación sobre 12, 3, 12 y 36 meses",
+   "cite": "PCAP p.16 · PCAP p.19–20 · ANX4 p.1"
+  },
+  {
+   "text": "Regulación armonizada: el cuadro dice que no, pero la cláusula 11 habla de publicar en el DOUE por ser armonizado",
+   "cite": "PCAP p.4 · PCAP p.29"
+  },
+  {
+   "text": "Recurso especial: el cuadro lo marca para obras de más de 3 M€; el artículo 44 LCSP fija el umbral de obras en 2 M€. Confirmar",
+   "cite": "PCAP p.24"
+  },
+  {
+   "text": "Clasificación: no se aclara si hay que tener los subgrupos 2, 6, 7 y 9 todos o basta con alguno",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "Revisión de precios: la fórmula 811 se propone «en su caso» sin marcar si aplica",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "Documentos no incluidos: el proyecto y el PPTP (equipo mínimo, relaciones valoradas, vigilancia 24 horas) no están en los archivos revisados",
+   "cite": "PCAP p.4–5 · PCAP p.9 · PCAP p.14"
+  },
+  {
+   "text": "Órgano de contratación: el cuadro marca el Consejo de Administración, pero delega en la Gerencia la mayoría de decisiones",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "Fecha de publicación no consta en los documentos; el plazo del 14 de diciembre procede del anuncio en la Plataforma",
+   "cite": "PCAP p.24"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+=== GUÍA DE CALIDAD (OBLIGATORIA): cómo escribe nuestro mejor analista ===
+Tu ficha se publica junto a otras escritas por nuestro mejor analista. Debe estar a su altura. Abajo tienes una ficha suya COMPLETA de otra obra
+(Ávila, licitación 20705985) con las claves «obras», «pro» y «faq»: úsala como patrón de estructura, extensión, tono y detalle. NO copies sus datos: todo lo de tu ficha sale de los documentos de TU licitación.
+
+1. EXTENSIÓN MÍNIMA (si los documentos lo permiten):
+   - sections: what 5–8 filas; money 6–10; can 5–8; win una fila por criterio con sus puntos y cómo se reparten; when 5–8; risk 3–5 grupos con 2–4 filas cada uno; errors todas las contradicciones que veas.
+   - pro.traps 7–10 (al menos 2 «rojo» y 1 «verde»); pro.envelopes todos los sobres con TODOS sus documentos; pro.memoria un objeto por cada criterio de juicio de valor, con 4–8 apartados; pro.exec.plan 6–7 hitos con fechas reales entre hoy y el cierre; partners 2–4 perfiles y el correo completo.
+   - obras.trades 6–10 capítulos con importes y % si el presupuesto los da; obras.materials 6–10 productos con cantidades; faq 8–10.
+2. CADA FRASE DICE ALGO CONCRETO: cifra, plazo, porcentaje, página. Prohibido el relleno («es importante revisar el pliego», «conviene estudiar bien la oferta»). Mal: «Hay penalidades por retraso». Bien: «0,60 € por cada 1.000 € de precio y día de retraso; a partir del 5 % del precio, el Ayuntamiento puede resolver el contrato (PCAP 24)».
+3. CITAS: cada fila, trampa, documento del sobre, criterio, apartado y FAQ lleva su cita «CÓDIGO página» copiada de las marcas «--- [CÓDIGO p.N] ---». Si no encuentras la página, no inventes el dato.
+4. VEREDICTO Y RESUMEN EJECUTIVO: verdict.text empieza por PARA QUIÉN es (tipo de empresa, clasificación, tamaño) y sigue con dónde se gana (puntos) y el riesgo principal, 4–6 frases. pro.exec.why da razones decisivas con números. go = «depende» si la respuesta cambia según la empresa.
+5. «Dónde se decide»: explica qué criterios conseguirá casi todo el mundo (por ejemplo plazos o garantías con puntos máximos fáciles) y cuáles marcan la diferencia, con los puntos de cada uno.
+6. TRAMPAS: cada una con el hecho del pliego + por qué cuesta dinero o excluye + qué hacer, en 1–2 frases. Busca en anexos y cláusulas finales: precio cerrado, sin revisión de precios, errores del proyecto a cargo del contratista, marcas sin «o equivalente», adelantar datos de un sobre en otro, plazos y garantías ofrecidos que luego son obligatorios, mano de obra publicada, visita, tramitación anticipada.
+7. COHERENCIA (compruébalo antes de responder): los puntos de reglas.criteria suman 100 y coinciden con sections.win y con el gráfico; judgement_pts = suma de los criterios de juicio de valor; importes con y sin IVA cuadran; la fecha de cierre es la misma en ficha, reglas y plan; ninguna fecha del plan es posterior al cierre; las rutas de capacity coinciden con verdict y partners.
+8. LENGUAJE: español de España, frases cortas, de tú en la ficha y de usted en el correo; explica las siglas la primera vez (UTE, PEM, LCSP, DEUC). Titular periodístico con verbo y cifra.
+9. JSON: un único objeto válido y COMPLETO, sin comentarios, sin comas finales, comillas dobles, números sin separador de miles (7255862.55). Termina siempre de cerrar todas las llaves.

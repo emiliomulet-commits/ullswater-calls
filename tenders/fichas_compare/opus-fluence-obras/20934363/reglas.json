@@ -1,0 +1,397 @@
+{
+ "schema": 1,
+ "id": "20934363",
+ "reviewed": "2026-11-29",
+ "title": "Construcción de 45 viviendas protegidas con local y garaje en San Antón (Elche)",
+ "buyer": "PIMESA (Ayuntamiento de Elche)",
+ "buyer_key": "Consejo de Administración de Promociones e Iniciativas Municipales de Elche, S.A. (PIMESA)",
+ "province": "Alicante",
+ "cpv": "45211340",
+ "ref": "2026/A/029",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=ljzbm94khg%2B9Hd5zqvq9cg%3D%3D",
+ "deadline": "2026-12-14",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-02",
+ "questions_cite": "PCAP p.24",
+ "opening_days": null,
+ "opening_cite": "",
+ "opening_note": "Las páginas del pliego recibidas no indican el plazo de apertura.",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 25,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Obra completa: edificio de 45 viviendas protegidas, local, sótano de 44 plazas y urbanización interior",
+   "budget": 4833509.83,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.6–7",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se licita la obra completa.",
+ "lots_rule_cite": "PCAP p.6",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación obligatoria",
+   "rule": "Grupo C (edificaciones), subgrupos 2, 6, 7 y 9, categoría 5. Sustituye a la solvencia económica y técnica",
+   "question": "¿Tu empresa (o la UTE sumando las de todas) está clasificada en el grupo C, subgrupos 2, 6, 7 y 9, con categoría 5?",
+   "cite": "PCAP p.9–10",
+   "proof": "Certificado del registro de licitadores del Estado (ROLECE) o de la Comunidad Valenciana y declaración de que los datos no han cambiado"
+  },
+  {
+   "id": "habilitation",
+   "kind": "yesno",
+   "label": "Objeto social",
+   "rule": "La construcción de edificios debe entrar en el objeto social de tu empresa; en UTE o subcontratación, cada empresa debe estar habilitada para lo que haga",
+   "question": "¿La construcción de edificios está incluida en el objeto social de tu empresa?",
+   "cite": "PCAP p.10",
+   "proof": "Escrituras y estatutos inscritos en el Registro Mercantil"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguros",
+   "rule": "Responsabilidad civil de 3.000.000 € (400.000 € por víctima) y todo riesgo construcción por el valor del contrato hasta el fin de la garantía, con PIMESA como beneficiaria",
+   "question": "¿Puedes contratar una responsabilidad civil de 3.000.000 € y un todo riesgo construcción por el valor del contrato?",
+   "cite": "PCAP p.10–11",
+   "proof": "Certificados de la aseguradora o pólizas y recibos (solo el mejor licitador)"
+  },
+  {
+   "id": "iae",
+   "kind": "yesno",
+   "label": "Alta en el IAE",
+   "rule": "Alta en el impuesto de actividades económicas en el epígrafe de la obra",
+   "question": "¿Estás dado de alta en el IAE en un epígrafe de construcción de edificios?",
+   "cite": "PCAP p.36",
+   "proof": "Alta o certificado de situación censal y último recibo (solo el mejor licitador)"
+  }
+ ],
+ "classification": {
+  "group": "C",
+  "subgroups": [
+   "2",
+   "6",
+   "7",
+   "9"
+  ],
+  "category": "5",
+  "required": true,
+  "cite": "PCAP p.9",
+  "note": "El pliego no aclara si la categoría 5 se exige en cada subgrupo o solo en el conjunto; conviene preguntarlo."
+ },
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 60,
+   "formula": "mean_split",
+   "mean_pts": 55,
+   "max_pts": 60,
+   "trim_extremes_min_offers": 5,
+   "how": "0 puntos al presupuesto base; lineal hasta 55 puntos en la baja media; por encima de la media, lineal de 55 a 60 puntos hasta la baja máxima. Con 5 o más ofertas, la media se calcula sin la más barata ni la más cara",
+   "cite": "PCAP p.18–19",
+   "note": "Fórmula de dos tramos: si el motor no admite «mean_split», usar baja media con 55 puntos y 5 puntos extra para la baja máxima."
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Plazo de garantía",
+   "pts": 6,
+   "question": "¿Qué plazo total de garantía (con mantenimiento de las instalaciones) puedes ofrecer?",
+   "options": [
+    {
+     "label": "12 meses (el mínimo)",
+     "pts": 2
+    },
+    {
+     "label": "24 meses",
+     "pts": 4
+    },
+    {
+     "label": "36 meses (el máximo)",
+     "pts": 6
+    }
+   ],
+   "how": "6 × (tu plazo / mayor plazo ofertado), con tope de 36 meses",
+   "cite": "PCAP p.19",
+   "note": "Puntos calculados suponiendo que otro licitador oferta 36 meses y que la fórmula usa el plazo total; si usa solo la ampliación, el mínimo daría 0 puntos."
+  },
+  {
+   "id": "surveillance",
+   "kind": "choice",
+   "name": "Vigilancia 24 horas tras la entrega",
+   "pts": 2,
+   "question": "¿Cuántos meses de vigilancia 24 horas puedes asumir tras la entrega?",
+   "options": [
+    {
+     "label": "3 meses (el mínimo)",
+     "pts": 0.67
+    },
+    {
+     "label": "6 meses",
+     "pts": 1.33
+    },
+    {
+     "label": "9 meses (el máximo)",
+     "pts": 2
+    }
+   ],
+   "how": "2 × (tu plazo / mayor plazo ofertado), con tope de 9 meses",
+   "cite": "PCAP p.19",
+   "note": "Mismo supuesto: otro licitador oferta el máximo y se usa el plazo total."
+  },
+  {
+   "id": "aftersales_finish",
+   "kind": "choice",
+   "name": "Posventa de acabados",
+   "pts": 4,
+   "question": "¿Cuántos meses de posventa de acabados puedes ofrecer en total?",
+   "options": [
+    {
+     "label": "12 meses (el mínimo)",
+     "pts": 1.33
+    },
+    {
+     "label": "24 meses",
+     "pts": 2.67
+    },
+    {
+     "label": "36 meses (el máximo)",
+     "pts": 4
+    }
+   ],
+   "how": "4 × (tu plazo / mayor plazo ofertado), con tope de 36 meses",
+   "cite": "PCAP p.19–20",
+   "note": "Mismo supuesto que en la garantía."
+  },
+  {
+   "id": "aftersales_install",
+   "kind": "choice",
+   "name": "Posventa de instalaciones",
+   "pts": 3,
+   "question": "¿Cuántos meses de posventa de instalaciones puedes ofrecer en total?",
+   "options": [
+    {
+     "label": "36 meses (el mínimo)",
+     "pts": 1.8
+    },
+    {
+     "label": "48 meses",
+     "pts": 2.4
+    },
+    {
+     "label": "60 meses (el máximo)",
+     "pts": 3
+    }
+   ],
+   "how": "3 × (tu plazo / mayor plazo ofertado), con tope de 60 meses",
+   "cite": "PCAP p.20",
+   "note": "Mismo supuesto que en la garantía."
+  },
+  {
+   "id": "memoria",
+   "kind": "judgement",
+   "name": "Informe-memoria del proyecto",
+   "pts": 10,
+   "how": "Descripción general (1), organigrama (2), sistemas constructivos y mejoras (3), instalaciones (2) y estudio comparativo de mediciones valorado (2). Escala: excelente 100 %, muy bueno 80 %, bueno 60 %, suficiente 50 %, insuficiente 30 %, muy deficiente 0 %",
+   "cite": "PCAP p.13 · PCAP p.16–17"
+  },
+  {
+   "id": "programme",
+   "kind": "judgement",
+   "name": "Programa de ejecución de la obra",
+   "pts": 6,
+   "how": "Calendario, puntos críticos, maquinaria propia y alquilada, número de trabajadores y capacidad de reprogramar; diagrama de 2 caras A3 y 3 folios",
+   "cite": "PCAP p.13 · PCAP p.17"
+  },
+  {
+   "id": "safety",
+   "kind": "judgement",
+   "name": "Medidas de seguridad complementarias",
+   "pts": 4,
+   "how": "Medidas colectivas extra con planos de implantación, a tu cargo; máximo 5 folios",
+   "cite": "PCAP p.14 · PCAP p.17"
+  },
+  {
+   "id": "waste",
+   "kind": "judgement",
+   "name": "Gestión de residuos",
+   "pts": 3,
+   "how": "Cumplimiento del 70 % de reciclaje, certificados ISO, registros ambientales, plantas y gestores; máximo 5 folios",
+   "cite": "PCAP p.14 · PCAP p.17"
+  },
+  {
+   "id": "warranty_plan",
+   "kind": "judgement",
+   "name": "Actuaciones durante la garantía",
+   "pts": 2,
+   "how": "Personal, tiempos de asistencia, oficina, repuestos, plan de mantenimiento y nuevas tecnologías; máximo 5 folios",
+   "cite": "PCAP p.14 · PCAP p.17"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.20–21",
+  "note": "El pliego remite al artículo 85 del RGLCAP: con 3 o más ofertas, más de 10 puntos porcentuales por debajo de la media; con una sola, más de un 25 % por debajo del presupuesto; con dos, más de un 20 % por debajo de la otra. Si hay empresas del mismo grupo, solo cuenta la más barata."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 160,
+  "note": "Estimación nuestra para preparar la oferta: estudio de mediciones del proyecto, memoria técnica, programa de obra y presupuesto con precios unitarios."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.22 · PCAP p.37",
+  "note": "Las páginas disponibles no prevén garantía complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Cada certificación la aprueba el Consejo de PIMESA (30 días) y se paga en 30 días más: más de 2 meses desde el fin de mes",
+   "cite": "PCAP p.22–23",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Retraso: 0,60 € al día por cada 1.000 € del precio; resolución al llegar a cada 5 %",
+   "cite": "PCAP p.43",
+   "weight": 2
+  },
+  {
+   "id": "terrain",
+   "label": "Obra cerrada en precios: sin reclamación por terreno duro o rocoso ni por errores de precios",
+   "cite": "PCAP p.8",
+   "weight": 2
+  },
+  {
+   "id": "postdelivery",
+   "label": "Vigilancia 24 horas y mantenimiento preventivo de instalaciones a tu cargo durante la garantía",
+   "cite": "PCAP p.9 · PCAP p.23",
+   "weight": 2
+  },
+  {
+   "id": "price_review",
+   "label": "No queda claro si habrá revisión de precios en una obra de 24 meses",
+   "cite": "PCAP p.8",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con el compromiso del Anexo 3; cada empresa aporta su DEUC",
+  "ute": true,
+  "ute_note": "Se suman las clasificaciones si todas las empresas están clasificadas como contratistas de obras",
+  "subcontracting": true,
+  "subcontracting_note": "Se admite; hay que indicar en la oferta la parte, el importe y el perfil del subcontratista. Las páginas disponibles no fijan un porcentaje máximo",
+  "cite": "PCAP p.9 · PCAP p.12 · PCAP p.22 · PCAP p.44 · ANX3 p.1"
+ },
+ "specific_checks": [
+  {
+   "text": "Sin certificado de clasificación en el grupo C, subgrupos 2, 6, 7 y 9, categoría 5, no puedes ser adjudicatario",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "Si en los sobres A o B aparece algo que permita deducir el precio o las ampliaciones, te excluyen",
+   "cite": "PCAP p.15"
+  },
+  {
+   "text": "Si falta la relación de precios unitarios o el presupuesto detallado en el sobre C, rechazan la oferta",
+   "cite": "PCAP p.15 · ANX4 p.1"
+  },
+  {
+   "text": "No se admite baja en seguridad y salud: mínimo 69.944,55 €",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "No puedes presentarte solo y en UTE a la vez, ni en dos UTE",
+   "cite": "PCAP p.31"
+  },
+  {
+   "text": "Lo que supere el límite de folios de la memoria no se valora",
+   "cite": "PCAP p.13–14"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -15,
+   "task": "Descarga el proyecto completo y el fichero bc3 (Anexo 1 del pliego técnico) y empieza el estudio de mediciones",
+   "cite": "PCAP p.5 · PCAP p.13",
+   "help": "Lista de capítulos del resumen"
+  },
+  {
+   "when": -12,
+   "task": "Envía tus preguntas por la Plataforma (categoría de clasificación, meses del Anexo 4, revisión de precios)",
+   "cite": "PCAP p.24",
+   "help": "Incoherencias detectadas"
+  },
+  {
+   "when": -8,
+   "task": "Redacta el informe-memoria, el programa de obra, las medidas de seguridad, el plan de residuos y el protocolo de garantía (sobre B)",
+   "cite": "PCAP p.12–14",
+   "help": "Estructura y límites de folios"
+  },
+  {
+   "when": -5,
+   "task": "Prepara el DEUC, el Anexo 2, el certificado de clasificación y, si aplica, el compromiso de UTE del Anexo 3 (sobre A)",
+   "cite": "PCAP p.12",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Cierra precios unitarios, presupuesto detallado, resumen por capítulos y Anexo 4 con la baja y los meses de ampliación (sobre C)",
+   "cite": "PCAP p.15–16 · ANX4 p.1",
+   "help": "Baja recomendada"
+  },
+  {
+   "when": -1,
+   "task": "Firma electrónicamente y presenta en horario de soporte de la Plataforma",
+   "cite": "PCAP p.11 · PCAP p.24",
+   "help": ""
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El cuadro resumen dice que no está sujeto a regulación armonizada, pero la cláusula 11 dice que sí y que se publicará en el Diario Oficial de la UE",
+   "cite": "PCAP p.4 · PCAP p.29"
+  },
+  {
+   "text": "El cuadro marca a la vez el recurso especial ante el Tribunal Central y el recurso ordinario ante el Ayuntamiento",
+   "cite": "PCAP p.24"
+  },
+  {
+   "text": "El Anexo 1 dice que el DEUC se presenta en papel, pero la licitación es solo electrónica",
+   "cite": "PCAP p.53 · PCAP p.11"
+  },
+  {
+   "text": "El plazo de pago se cuenta desde la aprobación de la certificación en un párrafo y desde la emisión de la factura en otro",
+   "cite": "PCAP p.23"
+  },
+  {
+   "text": "El cuadro resumen excluye un capítulo de control de calidad de 43.650,00 €, pero el Anexo 4 dice que el proyecto no lo tiene",
+   "cite": "PCAP p.6–7 · PCAP p.60"
+  },
+  {
+   "text": "El Anexo 4 pide meses de ampliación, pero la fórmula usa el plazo ofertado con topes de plazo total",
+   "cite": "PCAP p.19–20 · ANX4 p.1"
+  },
+  {
+   "text": "No se aclara si la categoría 5 se exige en cada subgrupo de clasificación",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "La revisión de precios con la fórmula 811 se menciona «en su caso», sin confirmarla",
+   "cite": "PCAP p.8"
+  }
+ ]
+}
