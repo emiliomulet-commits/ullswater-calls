@@ -1,0 +1,286 @@
+{
+ "schema": 1,
+ "id": "20957123",
+ "reviewed": "2026-11-29",
+ "title": "Red LAN y WiFi del Ocean Live Park para la salida de The Ocean Race en Alicante",
+ "buyer": "SPTD (Sociedad de Proyectos para la Transformación Digital)",
+ "buyer_key": "Sociedad de Proyectos para la Transformación Digital, S.A.U.",
+ "province": "Alicante",
+ "cpv": "72710000",
+ "ref": "CMAYOR/2026/SPTD0/0047",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=z6a5nZ13rZBxseVhcqrkhw%3D%3D",
+ "deadline": "2026-12-03",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.56–57",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.21",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Red completa del Ocean Live Park",
+   "budget": 39024.74,
+   "months": null
+  }
+ ],
+ "lots_cite": "PCAP p.52 · PPT p.5",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No se divide en lotes: un único contrato para un solo adjudicatario.",
+ "lots_rule_cite": "PCAP p.52",
+ "requirements": [
+  {
+   "id": "temp_network_exp",
+   "kind": "yesno",
+   "label": "Experiencia en redes temporales",
+   "rule": "Experiencia en diseño, instalación y explotación de redes LAN y WiFi temporales en eventos, recintos feriales o espacios públicos",
+   "question": "¿Tu empresa ha diseñado, instalado y explotado alguna red LAN y WiFi temporal en eventos, recintos feriales o espacios públicos?",
+   "cite": "PCAP p.64–65 · PPT p.5",
+   "proof": "Relación de trabajos con fecha, lugar y descripción (Anexo III, apartado 2.5)"
+  },
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 58500,
+   "unit": "€",
+   "label": "Volumen de negocios anual",
+   "rule": "Volumen anual de negocios de al menos 58.500 € en el mejor de los tres últimos ejercicios",
+   "question": "¿Cuál fue tu volumen de negocios anual en el mejor de los tres últimos ejercicios?",
+   "cite": "PCAP p.64 · PCAP p.90",
+   "proof": "Declaración en el Anexo III (apartado 2.3)"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Servicios similares",
+   "rule": "Servicios de igual o similar naturaleza por importe acumulado de al menos 39.024,74 € en los últimos tres años (el anexo de declaración pide el año de mayor ejecución: ver known_issues)",
+   "question": "¿Cuánto has facturado en servicios de redes de datos o similares en los últimos tres años?",
+   "unit": "€",
+   "cite": "PCAP p.64 · PCAP p.90–91",
+   "proof": "Declaración con fechas, importes y destinatario (Anexo III, apartado 2.4)"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Responsable técnico (ingeniería de telecomunicación, informática o equivalente, con experiencia en redes para eventos), técnico de redes y técnico de sistemas, presentes en montaje, pruebas y apertura",
+   "question": "¿Puedes adscribir un responsable técnico, un técnico de redes y un técnico de sistemas para el montaje y los días del evento del 8 al 17 de enero de 2027?",
+   "cite": "PCAP p.66–67 · PPT p.11–12",
+   "proof": "Compromiso de adscripción de medios (Anexo III, apartado 2.7)"
+  },
+  {
+   "id": "firewall",
+   "kind": "yesno",
+   "label": "Cortafuegos CPSTIC",
+   "rule": "Dos cortafuegos redundantes de nueva generación incluidos en el catálogo CPSTIC del CCN, con al menos 12 Gbps",
+   "question": "¿Puedes ofrecer dos cortafuegos de nueva generación en el catálogo CPSTIC del CCN, redundantes y con 12 Gbps?",
+   "cite": "PCAP p.67 · PPT p.7",
+   "proof": "Documentación técnica del fabricante y número en el catálogo CPSTIC"
+  },
+  {
+   "id": "rolece",
+   "kind": "yesno",
+   "label": "Inscripción en el ROLECE",
+   "rule": "Inscrito en el ROLECE en la fecha límite de presentación, o solicitud de inscripción presentada antes",
+   "question": "¿Tu empresa está inscrita en el Registro Oficial de Licitadores y Empresas Clasificadas (ROLECE)?",
+   "cite": "PCAP p.7",
+   "proof": "Certificado de inscripción en el ROLECE"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 80,
+   "formula": "quadratic",
+   "pmax": 80,
+   "budget_ref": 39024.74,
+   "how": "Pe = 80 × [1 − ((OF − OFB)² / (LIC − OFB)²)], con LIC = 39.024,74 € sin IVA. La más baja: 80 puntos. Sin baja: 0 puntos. Las ofertas que superen el presupuesto quedan excluidas.",
+   "note": "Fórmula cuadrática según PCAP. El motor debe implementar esta forma, no la lineal.",
+   "cite": "PCAP p.68–72"
+  },
+  {
+   "id": "jornadas",
+   "kind": "choice",
+   "name": "Jornadas adicionales de soporte",
+   "pts": 10,
+   "question": "¿Cuántas jornadas completas adicionales de soporte ofreces sin coste?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "1 jornada adicional",
+     "pts": 5
+    },
+    {
+     "label": "2 jornadas adicionales o más (máximo)",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.70 · PCAP p.72–73 · PCAP p.96"
+  },
+  {
+   "id": "satellite",
+   "kind": "choice",
+   "name": "Respaldo por satélite de órbita baja",
+   "pts": 10,
+   "question": "¿Te comprometes a implantar un sistema de respaldo por satélite de órbita baja (tipo Starlink) con al menos 2 TB, sin coste y operativo hasta el 17 de enero de 2027?",
+   "options": [
+    {
+     "label": "No se oferta",
+     "pts": 0
+    },
+    {
+     "label": "Sí, en las condiciones del pliego",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.71–73"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "two_bids_pp": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.74–75",
+  "note": "Con 3 o más ofertas: más de 10 puntos porcentuales por debajo de la media. Con 2: más de 20 por debajo de la otra. Con una sola: más de 25 % por debajo del presupuesto. Una baja de más de 25 puntos se considera desproporcionada con 3 ofertas."
+ },
+ "effort": {
+  "kind": "presence",
+  "weeks": 6,
+  "hours_week": 40,
+  "note": "Supuesto nuestro (el pliego no fija horas): montaje y pruebas hasta el 24 de diciembre, 10 jornadas de soporte del 8 al 17 de enero y desmontaje del 18 al 24 de enero. Ajustar con el equipo."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.76 · PCAP p.19",
+  "note": "No hay garantía provisional ni definitiva: valor estimado inferior a 60.000 €."
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Pago único al final, tras la documentación de fin de montaje y de evento",
+   "cite": "PCAP p.81–82 · PPT p.15",
+   "weight": 3
+  },
+  {
+   "id": "timing",
+   "label": "Diseño en 7 días naturales y red lista el 24 de diciembre de 2026, con adjudicación que puede tardar hasta 2 meses",
+   "cite": "PPT p.6 · PPT p.14 · PCAP p.26–27",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por actas de no conformidad (2 %, 5 %, 10 % o más) y por ciberincidentes ENS (5 %–15 % de la facturación)",
+   "cite": "PPT p.15–16 · PCAP p.81",
+   "weight": 2
+  },
+  {
+   "id": "own_equipment",
+   "label": "Equipos en régimen de servicio que pone y retira el adjudicatario, sin compensación",
+   "cite": "PCAP p.48 · PCAP p.50",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a la solvencia de otra entidad con responsabilidad solidaria. En experiencia técnica, solo si esa entidad presta el servicio.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.8 · PCAP p.66 · PCAP p.76"
+ },
+ "specific_checks": [
+  {
+   "text": "Certificado de titularidad de cuenta firmado digitalmente y alta de la cuenta en la Base de Datos de Terceros de la Generalitat (trámite PROPER)",
+   "cite": "PCAP p.54"
+  },
+  {
+   "text": "Indicar marca y modelo de los cortafuegos CPSTIC y aportar su documentación técnica si ganas",
+   "cite": "PCAP p.67"
+  },
+  {
+   "text": "Declarar si has participado o asesorado en la preparación del contrato (Anexo III, apartado 2.8)",
+   "cite": "PCAP p.91–92"
+  },
+  {
+   "text": "Póliza de responsabilidad civil que cubra montaje, evento y desmontaje, antes de la formalización",
+   "cite": "PPT p.16"
+  },
+  {
+   "text": "Designar el punto de contacto de seguridad (POC) en 15 días desde la formalización",
+   "cite": "PCAP p.83 · PCAP p.106"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -3,
+   "task": "Pide la póliza de responsabilidad civil y el certificado de inscripción en el ROLECE",
+   "cite": "PCAP p.7 · PPT p.16",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -2,
+   "task": "Prepara el Anexo III: declaraciones, experiencia, cifras y desglose de precios",
+   "cite": "PCAP p.89–96",
+   "help": "Borrador del Anexo III (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Revisa el desglose, las jornadas y el satélite, y firma el Anexo III para el sobre único",
+   "cite": "PCAP p.55–56 · PCAP p.95–96",
+   "help": "Rebaja recomendada y simulador de la fórmula (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La fecha de la prueba general aparece como [PENDIENTE: fecha]",
+   "cite": "PPT p.11 · PPT p.14"
+  },
+  {
+   "text": "El criterio de satélite remite a características de los pliegos que el PPT no contiene",
+   "cite": "PCAP p.71–73 · PPT p.8–12"
+  },
+  {
+   "text": "El apartado de criterios marca «mejoras como criterio: no», pero los dos criterios de calidad son mejoras",
+   "cite": "PCAP p.74 · PCAP p.69–72"
+  },
+  {
+   "text": "Solvencia técnica: importe acumulado de 3 años en el apartado L y año de mayor ejecución en el anexo de declaración",
+   "cite": "PCAP p.64 · PCAP p.90"
+  },
+  {
+   "text": "Solvencia exenta de acreditación documental, pero con cifras declaradas. El umbral de 58.500 € no se explica",
+   "cite": "PCAP p.64 · PCAP p.90"
+  },
+  {
+   "text": "El PCAP dice que no quedará ningún equipo de SPTD, pero el PPT habla de equipamiento de SPTD que se integra y devuelve",
+   "cite": "PCAP p.48 · PPT p.5 · PPT p.12 · PPT p.14"
+  },
+  {
+   "text": "Datos personales marcados como sí, pero el texto indica que no hay tratamiento general por cuenta de SPTD",
+   "cite": "PCAP p.50–51 · PPT p.10"
+  },
+  {
+   "text": "CPV del anuncio (51300000) distinto del principal del PCAP (72710000)",
+   "cite": "ANUNCIO · PCAP p.50"
+  },
+  {
+   "text": "Técnico evaluador que también redacta el PPT",
+   "cite": "PCAP p.55 · PCAP p.74"
+  }
+ ]
+}

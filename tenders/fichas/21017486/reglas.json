@@ -1,0 +1,191 @@
+{
+ "schema": 1,
+ "id": "21017486",
+ "reviewed": "2026-11-29",
+ "title": "Software de venta de entradas conectado a los tornos de la piscina cubierta de Lora del Río",
+ "buyer": "Ayuntamiento de Lora del Río",
+ "buyer_key": "Alcaldía del Ayuntamiento de Lora del Río",
+ "province": "Sevilla",
+ "cpv": "72212421",
+ "ref": "10813/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=WU7rckN3sQMl5NjlNci%2BtA%3D%3D",
+ "deadline": "2026-12-15",
+ "deadline_time": "23:58",
+ "questions_until": "2026-12-09",
+ "questions_cite": "PCAP p.11 · PCAP p.30",
+ "opening_days": null,
+ "opening_cite": "",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio completo: venta online, gestión de entradas e integración con los tornos",
+   "budget": 4500.0,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.26",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Hay un único lote, sin división; no se fija límite de lotes por licitador.",
+ "lots_rule_cite": "PCAP p.26",
+ "requirements": [
+  {
+   "id": "tax_ss",
+   "kind": "yesno",
+   "label": "Al corriente con Hacienda y Seguridad Social",
+   "rule": "Estar al día con Hacienda y la Seguridad Social, y aportar certificado positivo antes de adjudicar",
+   "question": "¿Estás al corriente con Hacienda y con la Seguridad Social?",
+   "cite": "PCAP p.8",
+   "proof": "Certificados positivos de Hacienda y de la Seguridad Social"
+  },
+  {
+   "id": "qrd_compat",
+   "kind": "yesno",
+   "label": "Integración con los tornos existentes",
+   "rule": "Tu solución debe funcionar con los controladores QRD_Board ya instalados, sin cambiarlos ni tocar su firmware",
+   "question": "¿Tu software se conecta a los controladores QRD_Board actuales sin cambiarlos ni tocar su firmware?",
+   "cite": "PPT p.2",
+   "proof": "Documentación técnica y prueba de integración en el torno"
+  },
+  {
+   "id": "labour",
+   "kind": "yesno",
+   "label": "Convenio y nóminas",
+   "rule": "Cumplir el convenio sectorial, reflejar en cada contrato la categoría y el salario, y pagar en fecha. Contratos aportados en un mes",
+   "question": "¿Pagas el convenio sectorial y las nóminas en fecha a las personas que dedicarás al servicio?",
+   "cite": "PCAP p.8–9",
+   "proof": "Contratos laborales y recibos de salario"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (precio más bajo)",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "Puntos = 100 × (oferta más baja ÷ tu oferta). Las ofertas por encima de 4.500 € sin IVA quedan excluidas",
+   "cite": "PCAP p.27"
+  }
+ ],
+ "abnormal": {
+  "kind": "single_pct",
+  "single_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.27",
+  "note": "El umbral es una baja superior al 20 % sobre el precio del pliego técnico (4.500 €), es decir, menos de 3.600 €. No se calcula sobre la media de ofertas."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de dedicación ni equipo; el diagnóstico no estima esfuerzo"
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.10 · PCAP p.28",
+  "note": "No se exige garantía provisional, definitiva ni complementaria"
+ },
+ "risk_flags": [
+  {
+   "id": "qrd_docs",
+   "label": "La documentación técnica de la API QRD_Board no viene en los pliegos: sin ella no puedes diseñar la integración",
+   "cite": "PPT p.2 · PPT p.13",
+   "weight": 3
+  },
+  {
+   "id": "acceptance",
+   "label": "Pruebas de aceptación en el torno real; la puesta en producción depende de la conformidad del Ayuntamiento",
+   "cite": "PPT p.5–6",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades: 2 % del precio por incumplimiento y 2.000 € si no estás al corriente con Hacienda o la Seguridad Social",
+   "cite": "PCAP p.8–9 · PCAP p.21",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": false,
+  "integration_note": "No procede: el pliego no exige solvencia",
+  "ute": true,
+  "ute_note": "Se admite UTE con compromiso firmado antes de la adjudicación",
+  "subcontracting": true,
+  "cite": "PCAP p.12 · PCAP p.29"
+ },
+ "specific_checks": [
+  {
+   "text": "Tienes la documentación de la API de QRD_Board o la has pedido por la Plataforma antes del 9 de diciembre",
+   "cite": "PPT p.2 · PCAP p.11"
+  },
+  {
+   "text": "No cambies firmware ni configuración de los tornos: la oferta no puede depender de sustituir controladores",
+   "cite": "PPT p.1–2 · PPT p.9"
+  },
+  {
+   "text": "Si subcontratas, indicas en la oferta la parte, el importe y el subcontratista o su perfil",
+   "cite": "PCAP p.19 · PCAP p.29"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -8,
+   "task": "Pide por la Plataforma las aclaraciones sobre la API y el tipo de precio (plazo: 9 de diciembre)",
+   "cite": "PCAP p.11 · PCAP p.30",
+   "help": "Plantilla de preguntas (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Prepara la declaración responsable (Anexo II) y la proposición económica (Anexo I)",
+   "cite": "PCAP p.31–35",
+   "help": "Rebaja recomendada según tu coste"
+  },
+  {
+   "when": -3,
+   "task": "Reúne los certificados de Hacienda y Seguridad Social y los contratos del personal",
+   "cite": "PCAP p.8",
+   "help": "Lista de documentos (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP llama al procedimiento «abierto simplificado sumario» en la portada y «abierto supersimplificado» en el cuadro de criterios y en el Anexo I",
+   "cite": "PCAP p.1 · PCAP p.27 · PCAP p.31"
+  },
+  {
+   "text": "El texto habla de pluralidad de criterios y de mejor relación calidad-precio, pero solo puntúa el precio (100 %)",
+   "cite": "PCAP p.10 · PCAP p.27"
+  },
+  {
+   "text": "La prórroga se describe como prórrogas anuales (máximo dos) en el cuadro y el PPT, y como un periodo adicional de dos años en el Anexo; el máximo de 3 años coincide",
+   "cite": "PCAP p.4 · PCAP p.29 · PPT p.7"
+  },
+  {
+   "text": "El presupuesto se fija por precios globales y como importe anual de 4.500 €, pero la cláusula 25 habla de precio unitario por servicios prestados y de presupuesto máximo",
+   "cite": "PCAP p.16 · PCAP p.26 · PPT p.7"
+  },
+  {
+   "text": "El plazo de presentación es de 10 días hábiles desde la publicación; el anuncio indica el 15/12/2026 a las 23:58 y el pliego no indica la fecha de publicación",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "El inicio del contrato es el 1/1/2027 en el cuadro resumen, pero el PPT lo cuenta desde la formalización",
+   "cite": "PCAP p.2 · PPT p.7"
+  },
+  {
+   "text": "La documentación de integración QRD_Board se menciona como disponible para todos los licitadores, pero no se incluye ni se explica cómo obtenerla",
+   "cite": "PPT p.2"
+  },
+  {
+   "text": "La partida presupuestaria (08.341.2279905) queda supeditada al informe de Intervención, que no se aporta",
+   "cite": "PCAP p.2"
+  }
+ ]
+}

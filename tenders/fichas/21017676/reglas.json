@@ -1,0 +1,184 @@
+{
+ "schema": 1,
+ "id": "21017676",
+ "reviewed": "2026-11-29",
+ "title": "Conexión de fibra para tres pedanías de Albacete",
+ "buyer": "Ayuntamiento de Albacete",
+ "buyer_key": "Junta de Gobierno del Ayuntamiento de Albacete",
+ "province": "Albacete",
+ "cpv": "50300000",
+ "ref": "107/2025",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=ULs1pUhrglh4zIRvjBVCSw%3D%3D",
+ "deadline": "2026-12-14",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "PCAP p.14 · PCAP p.51",
+ "opening_days": null,
+ "opening_cite": "PCAP p.20",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Santa Ana, Campillo de las Doblas y Cerrolobo (3 conexiones)",
+   "budget": 1490.4,
+   "buildings": 3,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.42–43",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único. Cada empresa puede ganar el único lote.",
+ "lots_rule_cite": "PCAP p.42–43",
+ "requirements": [
+  {
+   "id": "rolece",
+   "kind": "yesno",
+   "label": "Inscripción en el Registro de Licitadores",
+   "rule": "Estar inscrito en el Registro Oficial de Licitadores (o en el autonómico) a la fecha final de presentación, o tener presentada la solicitud antes con acuse de recibo",
+   "question": "¿Estás inscrito en el Registro Oficial de Licitadores y Empresas Clasificadas o tienes presentada la solicitud de inscripción antes del cierre?",
+   "cite": "PCAP p.11 · PCAP p.51",
+   "proof": "Certificado de inscripción o acuse de recibo de la solicitud"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (precio)",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "Pi = 100 × Om / Oi: la oferta más baja puntúa 100 y el resto en proporción inversa",
+   "cite": "PCAP p.47–48",
+   "note": "El pliego dice también «0 puntos al que no realice ninguna baja», lo que contradice la fórmula. Se aplica la fórmula y se avisa en known_issues."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "two_bidders_pp": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.48–49",
+  "note": "Una oferta: más de 25 unidades porcentuales bajo presupuesto. Dos: más de 20 bajo la otra. Tres o más: más de 10 bajo la media. Conviene confirmar el cálculo con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de trabajo previstas"
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.46 · PCAP p.21"
+ },
+ "risk_flags": [
+  {
+   "id": "reach",
+   "label": "Llegar a pedanías sin fibra: tender última milla o acceso mayorista",
+   "cite": "PPT p.1",
+   "weight": 3
+  },
+  {
+   "id": "move",
+   "label": "Si cambia el alcalde pedáneo, hay que mover la fibra y cotizar baja y alta",
+   "cite": "PPT p.1",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora (0,60 € por cada 1.000 €) y por cumplimiento defectuoso",
+   "cite": "PCAP p.31 · PCAP p.55",
+   "weight": 2
+  },
+  {
+   "id": "no_sub",
+   "label": "Subcontratación prohibida: todo el servicio con medios propios o en UTE",
+   "cite": "PCAP p.54",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": false,
+  "integration_note": "No procede: el pliego no exige solvencia",
+  "ute": true,
+  "ute_note": "Se admiten UTE",
+  "subcontracting": false,
+  "cite": "PCAP p.10 · PCAP p.54"
+ },
+ "specific_checks": [
+  {
+   "text": "El servicio debe empezar dentro de los 15 días naturales siguientes a la firma",
+   "cite": "PCAP p.43–44 · PPT p.2"
+  },
+  {
+   "text": "Cada conexión debe ser de 300 Mbps simétricos con al menos una IP pública fija y router con al menos un SSID",
+   "cite": "PPT p.1–2"
+  },
+  {
+   "text": "Atención técnica en menos de 4 horas laborables y resolución de incidencias en máximo 48 horas",
+   "cite": "PPT p.2"
+  },
+  {
+   "text": "La oferta se hace por precio unitario mensual (20,70 € por conexión). Si supera 1.803,38 € IVA incluido queda fuera",
+   "cite": "PCAP p.45 · PCAP p.71"
+  },
+  {
+   "text": "Mantener los precios unitarios aunque cambie el número real de servicios, hasta el importe total del contrato",
+   "cite": "PCAP p.48"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -14,
+   "task": "Comprueba o solicita tu inscripción en el Registro de Licitadores y guarda el acuse",
+   "cite": "PCAP p.11",
+   "help": "Requisito previo para presentar oferta"
+  },
+  {
+   "when": -10,
+   "task": "Pide por la Plataforma las aclaraciones que necesites antes del plazo de preguntas",
+   "cite": "PCAP p.14 · PCAP p.51",
+   "help": "Confirma la fecha límite exacta en la Plataforma"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo I (declaración responsable) y el Anexo IV con el precio unitario por conexión",
+   "cite": "PCAP p.58–59 · PCAP p.70–71",
+   "help": "Oferta a 20,70 € por conexión como base de cálculo"
+  },
+  {
+   "when": -1,
+   "task": "Sube el archivo electrónico completo a la Plataforma. Si falla, usa la huella y tienes 24 horas",
+   "cite": "PCAP p.13 · PCAP p.50",
+   "help": "Presenta con margen antes de las 23:59"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El pliego habla de servicio (PCAP) y de suministro y servicio (PPT). El cuadro lo tramita como suministro",
+   "cite": "PCAP p.42–43 · PPT p.1"
+  },
+  {
+   "text": "La cláusula de puntuación dice 0 puntos a quien no baje, pero la fórmula da 100 × Om / Oi",
+   "cite": "PCAP p.47–48"
+  },
+  {
+   "text": "Plazo de preguntas: cláusula 15 (12 días antes y respuesta 6 días antes) frente al cuadro (7 días hábiles antes y respuesta 3 días hábiles antes)",
+   "cite": "PCAP p.14 · PCAP p.51"
+  },
+  {
+   "text": "El cuadro dice que el seguro de responsabilidad civil no es exigible, pero el Anexo VII incluye un modelo de certificado",
+   "cite": "PCAP p.54 · PCAP p.76"
+  },
+  {
+   "text": "El PPT está fechado el 23/06/2025 y el PCAP el 12/11/2026",
+   "cite": "PPT p.1 · PCAP p.1"
+  }
+ ]
+}

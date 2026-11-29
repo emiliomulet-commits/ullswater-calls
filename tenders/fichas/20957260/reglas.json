@@ -1,0 +1,245 @@
+{
+ "schema": 1,
+ "id": "20957260",
+ "reviewed": "2026-11-29",
+ "title": "Licencias de Google, mapas y horas de apoyo para Madrid Destino",
+ "buyer": "Madrid Destino Cultura, Turismo y Negocio, S.A.",
+ "buyer_key": "Madrid Destino Cultura Turismo y Negocio, S.A.",
+ "province": "Madrid",
+ "cpv": "48000000",
+ "ref": "SP26-00442",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=M890BdyDosNrSd8H4b2soA%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "PPT p.14",
+ "opening_days": null,
+ "opening_cite": "PCAP p.19 · PCAP p.53",
+ "platform": "Plataforma de Licitación Electrónica de Madrid Destino",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Todo el contrato: licencias Google, consumo en la nube y bolsa de horas",
+   "budget": 14280,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.47",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: un único contrato.",
+ "lots_rule_cite": "PCAP p.47",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 14280,
+   "label": "Solvencia económica",
+   "rule": "Cifra de negocios de al menos 14.280 € en el mejor año de 2023, 2024 y 2025",
+   "question": "¿Cuál fue tu cifra de negocios (facturación total) en tu mejor año entre 2023 y 2025?",
+   "unit": "€",
+   "cite": "PCAP p.54",
+   "proof": "Declaración firmada por el representante legal"
+  },
+  {
+   "id": "similar",
+   "kind": "yesno",
+   "label": "Solvencia técnica",
+   "rule": "Relación de servicios de igual o similar naturaleza de los últimos 3 años, con certificados de importe, fecha y destinatario. El importe mínimo aparece cortado en el pliego",
+   "question": "¿Tienes servicios similares de los últimos 3 años con certificados de importe, fecha y destinatario?",
+   "cite": "PCAP p.54–55",
+   "proof": "Relación de servicios y certificados"
+  },
+  {
+   "id": "partner",
+   "kind": "yesno",
+   "label": "Acreditación de partner Google",
+   "rule": "Google Cloud Partner o Google Maps Platform Partner, vigente durante todo el contrato",
+   "question": "¿Tienes la acreditación de Google Cloud Partner o de Google Maps Platform Partner vigente?",
+   "cite": "PCAP p.55 · PPT p.7",
+   "proof": "Certificado vigente o consulta en el directorio oficial de Google"
+  },
+  {
+   "id": "profile",
+   "kind": "yesno",
+   "label": "Perfil técnico con experiencia",
+   "rule": "Al menos un perfil con 5 años de experiencia en administración, soporte o gestión de servicios Google, incluido Google Maps Platform",
+   "question": "¿Tienes una persona con al menos 5 años gestionando productos Google, en especial Google Maps?",
+   "cite": "PCAP p.55 · PPT p.6",
+   "proof": "Currículum y declaración responsable"
+  },
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación (alternativa a la solvencia)",
+   "rule": "Clasificación Grupo V, Subgrupo 5, Categoría 1, con declaración de vigencia. Puede sustituir a la solvencia",
+   "question": "¿Tienes clasificación de contratistas Grupo V, Subgrupo 5, Categoría 1?",
+   "cite": "PCAP p.54",
+   "proof": "Certificado de clasificación"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "discount",
+   "kind": "price",
+   "name": "Descuento sobre tarifas oficiales de Google",
+   "pts": 85,
+   "formula": "proportional",
+   "how": "Puntos = 85 × (Di / Dmax). El mayor descuento gana 85 puntos. Descuento 0 %: 0 puntos. Si todas las ofertas son 0 %, todas 0 puntos.",
+   "cite": "PCAP p.56–57"
+  },
+  {
+   "id": "hour",
+   "kind": "price",
+   "name": "Precio por hora de la bolsa de horas",
+   "pts": 15,
+   "formula": "linear_min",
+   "how": "15 puntos a la oferta más barata; 0 puntos a la que iguale 60 €. Ofertas por encima de 60 € excluidas.",
+   "cite": "PCAP p.57–58",
+   "note": "El pliego no muestra la fórmula completa; se toma la regla del texto (15 puntos para la menor, 0 para 60 €)."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 15,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.58",
+  "note": "El pliego dice que la baja anormal solo aplica al precio por hora, pero la fórmula describe el descuento. El plazo de justificación es de 5 días hábiles en p.58 y 3 días en p.19–20. Confirmar con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 40,
+  "note": "Horas de la bolsa según el cuadro de cálculo del pliego (40 horas en 24 meses). El consumo no está garantizado."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 1,
+  "cite": "PCAP p.55",
+  "note": "Complementaria potestativa: 1 % del precio sin IVA si la oferta es anormal."
+ },
+ "risk_flags": [
+  {
+   "id": "no_min",
+   "label": "Sin consumo mínimo: el gasto depende de lo que pida Madrid Destino",
+   "cite": "PCAP p.49–50",
+   "weight": 2
+  },
+  {
+   "id": "tariffs",
+   "label": "El descuento se aplica sobre tarifas públicas de Google que pueden cambiar",
+   "cite": "PCAP p.56–57 · PPT p.6",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora de 100 € por día hábil y tope del 10 % / 50 %",
+   "cite": "PCAP p.59–60",
+   "weight": 2
+  },
+  {
+   "id": "security",
+   "label": "Requisitos de seguridad, MFA e incidentes en 48 horas; ubicación de servidores declarada antes de formalizar",
+   "cite": "PPT p.18–28 · PCAP p.30",
+   "weight": 2
+  },
+  {
+   "id": "ai",
+   "label": "Uso de Gemini: autorización previa y evaluación de impacto",
+   "cite": "PPT p.26–27",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite integrar solvencia con medios de otras entidades, con compromiso firmado por ambas",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.9–10 · PCAP p.16 · PCAP p.59"
+ },
+ "specific_checks": [
+  {
+   "text": "Debes mantener la acreditación de Google Cloud Partner o Google Maps Platform Partner durante todo el contrato",
+   "cite": "PCAP p.55 · PPT p.7"
+  },
+  {
+   "text": "No puedes activar servicios que generen coste sin autorización previa y trazable",
+   "cite": "PPT p.7"
+  },
+  {
+   "text": "Las cuentas y datos son de Madrid Destino, que debe conservar una cuenta administrativa propia",
+   "cite": "PPT p.7 · PPT p.21"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -8,
+   "task": "Reúne la cifra de negocios de 2023 a 2025 y la relación de servicios con certificados",
+   "cite": "PCAP p.54–55",
+   "help": "Lista de documentos (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Prepara el Anexo II (declaración responsable) y el Anexo III (descuento y precio por hora) en la plataforma",
+   "cite": "PCAP p.56",
+   "help": "Rebaja recomendada (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Confirma la acreditación de partner de Google y el perfil de 5 años",
+   "cite": "PCAP p.55",
+   "help": "Lo que te falta según este diagnóstico (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El importe mínimo de solvencia técnica aparece cortado en el pliego («25.00»)",
+   "cite": "PCAP p.54–55"
+  },
+  {
+   "text": "La penalidad por incumplir condiciones especiales aparece cortada («se impondrá una penalización de 3»)",
+   "cite": "PCAP p.60"
+  },
+  {
+   "text": "El plazo para justificar la baja anormal es de 3 días hábiles en un punto y de 5 días hábiles en otro",
+   "cite": "PCAP p.19–20 · PCAP p.58"
+  },
+  {
+   "text": "El pliego dice que habrá acto público de apertura y, en otro punto, que la oferta económica se valora sin acto público",
+   "cite": "PCAP p.19 · PCAP p.53"
+  },
+  {
+   "text": "Se dice «único criterio precio» pero se puntúan 85 y 15 puntos de precio",
+   "cite": "PCAP p.53 · PCAP p.56"
+  },
+  {
+   "text": "La fórmula del precio por hora aparece incompleta",
+   "cite": "PCAP p.57–58"
+  },
+  {
+   "text": "El pliego permite subcontratar, pero la penalidad por subcontratación figura como «no procede»",
+   "cite": "PCAP p.59–60 · PCAP p.39"
+  },
+  {
+   "text": "El valor estimado aparece en blanco en el pliego; el cálculo de 35.700 € sale de las anualidades",
+   "cite": "PCAP p.47 · ANX p.8"
+  },
+  {
+   "text": "Las anualidades se fijan en 2027–2031, aunque el pliego dice que se ajustarán a la fecha de formalización",
+   "cite": "PCAP p.52 · ANX p.7"
+  },
+  {
+   "text": "El anuncio de PLACSP figura con CPV 72260000, pero el pliego pone 48000000-8 como principal",
+   "cite": "PCAP p.46 · PPT p.29"
+  },
+  {
+   "text": "El pliego no indica fecha límite para preguntas",
+   "cite": "PPT p.14"
+  }
+ ]
+}

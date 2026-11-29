@@ -1,0 +1,414 @@
+{
+ "schema": 1,
+ "id": "21008357",
+ "reviewed": "2026-11-29",
+ "title": "Software de gestión, inspección y cobro de ingresos para el Ayuntamiento de Tías",
+ "buyer": "Ayuntamiento de Tías",
+ "buyer_key": "Ayuntamiento de Tías",
+ "province": "Las Palmas",
+ "cpv": "48000000",
+ "ref": "No consta en los pliegos",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Nk159ry41AjN3k3tjedSGw%3D%3D",
+ "deadline": "2026-12-28",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-16",
+ "questions_cite": "PCAP p.9",
+ "opening_days": null,
+ "opening_cite": "PCAP p.21 (la fecha la fija el anuncio, no los pliegos)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 35,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suministro, implantación y mantenimiento de la aplicación (sin lotes)",
+   "budget": 635000,
+   "months": 48
+  }
+ ],
+ "lots_cite": "PCAP p.1",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes; se presenta una única oferta por la aplicación completa.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 758000,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 758.000 € en el mejor año de los tres últimos disponibles",
+   "question": "¿Cuál fue tu volumen anual de negocios en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "insurance",
+   "kind": "number_min",
+   "min": 758000,
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Cobertura de al menos 758.000 € por riesgos profesionales, vigente hasta el cierre y con compromiso de renovación",
+   "question": "¿Qué cobertura tiene tu seguro de responsabilidad civil profesional?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Certificado del asegurador y compromiso vinculante de renovación"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 530600,
+   "label": "Solvencia técnica",
+   "rule": "Servicios de igual naturaleza (CPV 480) en los últimos 3 años, con importe anual acumulado de al menos 530.600 € en el año de mayor ejecución",
+   "question": "¿Cuánto facturaste en tu mejor año en servicios de software o sistemas de información similares?",
+   "unit": "€",
+   "cite": "PCAP p.5–6",
+   "proof": "Relación de servicios, declaración responsable y certificados de los clientes"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificado ENS categoría media",
+   "rule": "Certificado de conformidad con el Esquema Nacional de Seguridad, categoría MEDIA, de la plataforma",
+   "question": "¿Tienes certificado ENS de categoría media vigente para la plataforma?",
+   "cite": "PCAP p.6 · PPT p.51",
+   "proof": "Certificado de entidad acreditada por el CCN"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Director de proyecto, responsable de implantación, responsable del servicio y responsable de seguridad, con grado universitario o superior",
+   "question": "¿Tienes estos cuatro perfiles con titulación universitaria y experiencia en gestión tributaria y en la nube?",
+   "cite": "PPT p.66",
+   "proof": "Currículos y compromisos de adscripción"
+  },
+  {
+   "id": "cpd",
+   "kind": "yesno",
+   "label": "CPD con certificación TIER III",
+   "rule": "Obligatorio TIER III; TIER IV se valora",
+   "question": "¿El centro de datos que alojaría la plataforma tiene certificación TIER III vigente?",
+   "cite": "PPT p.45",
+   "proof": "Certificación oficial del CPD"
+  },
+  {
+   "id": "sara",
+   "kind": "yesno",
+   "label": "Punto de Presencia en la red SARA",
+   "rule": "La empresa adjudicataria debe ser Punto de Presencia en la red SARA",
+   "question": "¿Tu solución es Punto de Presencia en la red SARA?",
+   "cite": "PPT p.45",
+   "proof": "Reconocimiento conforme a la Resolución de 4 de julio de 2017"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "pd",
+   "label": "Director de proyecto",
+   "short": "dirección de proyecto"
+  },
+  {
+   "id": "ip",
+   "label": "Responsable de implantación",
+   "short": "implantación"
+  },
+  {
+   "id": "rs",
+   "label": "Responsable del servicio",
+   "short": "servicio"
+  },
+  {
+   "id": "rseg",
+   "label": "Responsable de seguridad",
+   "short": "seguridad"
+  }
+ ],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 40,
+   "formula": "proportional",
+   "how": "Puntos = 40 × (mejor oferta ÷ tu oferta). La oferta más baja obtiene los 40 puntos.",
+   "cite": "PCAP p.13"
+  },
+  {
+   "id": "memoria_func",
+   "kind": "judgement",
+   "name": "Memoria: funcionalidades de gestión (10 bloques de 2 puntos)",
+   "pts": 20,
+   "how": "Por bloque: 0 si no describe lo exigido; 1 si lo describe en detalle; 2 si además cuida la sencillez y usabilidad y añade funciones extra",
+   "cite": "PCAP p.9–11"
+  },
+  {
+   "id": "memoria_int",
+   "kind": "judgement",
+   "name": "Memoria: integraciones (2 bloques de 2,5 puntos)",
+   "pts": 5,
+   "how": "Por bloque: 0 o 2,5 según el detalle de la integración",
+   "cite": "PCAP p.10–11"
+  },
+  {
+   "id": "memoria_impl",
+   "kind": "judgement",
+   "name": "Memoria: metodología de implantación",
+   "pts": 5,
+   "how": "0; 2,5 si es genérica; 5 si es concreta para la situación de Tías",
+   "cite": "PCAP p.11–12"
+  },
+  {
+   "id": "memoria_mig",
+   "kind": "judgement",
+   "name": "Memoria: migración del sistema",
+   "pts": 5,
+   "how": "0; 2,5 si es genérica; 5 si es concreta para la situación de Tías",
+   "cite": "PCAP p.11–12"
+  },
+  {
+   "id": "asistente",
+   "kind": "choice",
+   "name": "Asistente virtual en la subsede",
+   "pts": 3,
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 3
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.14"
+  },
+  {
+   "id": "accesibilidad",
+   "kind": "choice",
+   "name": "Accesibilidad AA (UNE-EN 301549:2022)",
+   "pts": 3,
+   "options": [
+    {
+     "label": "Sí, con certificado",
+     "pts": 3
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.14"
+  },
+  {
+   "id": "ens_alto",
+   "kind": "choice",
+   "name": "ENS nivel alto",
+   "pts": 4,
+   "options": [
+    {
+     "label": "Sí, con certificado ALTO",
+     "pts": 4
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.14"
+  },
+  {
+   "id": "tier4",
+   "kind": "choice",
+   "name": "CPD con clasificación TIER IV",
+   "pts": 4,
+   "options": [
+    {
+     "label": "Sí, con certificación vigente",
+     "pts": 4
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.14"
+  },
+  {
+   "id": "video",
+   "kind": "choice",
+   "name": "Atención al usuario por videoconferencia",
+   "pts": 2,
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 2
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.14"
+  },
+  {
+   "id": "horas",
+   "kind": "choice",
+   "name": "Bolsa de horas adicionales",
+   "pts": 4,
+   "options": [
+    {
+     "label": "100 horas anuales o más (adicionales a las 100 mínimas)",
+     "pts": 4
+    },
+    {
+     "label": "Entre 50 y 99 horas",
+     "pts": 2
+    },
+    {
+     "label": "Menos de 50 horas",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.14"
+  },
+  {
+   "id": "editran",
+   "kind": "choice",
+   "name": "EDITRAN sin coste adicional",
+   "pts": 5,
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 5
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.14–15"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.22",
+  "note": "Con dos ofertas el pliego usa 20 unidades sobre la otra oferta; el diagnóstico no lo calcula. Una baja de más de 25 unidades siempre se considera desproporcionada."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 120,
+  "note": "Estimación nuestra, no está en los pliegos: memoria de hasta 60 páginas, DEUC, solvencias y certificados"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.26"
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Pago a 30 días desde la aprobación; suspensión si se debe más de 4 meses y resolución si más de 6",
+   "cite": "PCAP p.33–34",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidad de 0,60 € por cada 1.000 € del precio y día de retraso; faltas muy graves pueden llevar a resolver",
+   "cite": "PCAP p.34–36",
+   "weight": 3
+  },
+  {
+   "id": "sla",
+   "label": "Disponibilidad del 99,9 %; por debajo del 70 % durante 3 meses es falta grave",
+   "cite": "PCAP p.35–36 · PPT p.59",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a medios de otras empresas, con compromiso escrito y disponibilidad durante toda la ejecución",
+  "ute": true,
+  "subcontracting": false,
+  "cite": "PCAP p.6 · PCAP p.17 · PCAP p.34"
+ },
+ "specific_checks": [
+  {
+   "text": "Los cuatro perfiles deben estar en tu plantilla o tener compromiso de adscripción; cambiarlos sin justificar puede afectar al contrato",
+   "cite": "PCAP p.32"
+  },
+  {
+   "text": "La memoria tiene un máximo de 60 páginas en Arial 11 y debe seguir el guion: si no, la oferta queda excluida",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "No puedes superar el presupuesto base con IGIC de 679.450 €",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "Si participaste en la preparación del contrato, puedes ser excluido salvo que demuestres que no falseas la competencia",
+   "cite": "PCAP p.21"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -21,
+   "task": "Redacta la memoria técnica (sobre 2) siguiendo el guion y dentro de 60 páginas",
+   "cite": "PCAP p.12 · PCAP p.18–19",
+   "help": "Lo que falta según este diagnóstico"
+  },
+  {
+   "when": -10,
+   "task": "Rellena el Anexo I con el precio sin IGIC y los criterios automáticos (sobre 3)",
+   "cite": "PCAP p.19 · PCAP p.47",
+   "help": "Calculadora de baja y bolsa de horas"
+  },
+  {
+   "when": -7,
+   "task": "Reúne el DEUC, el seguro de responsabilidad civil de 758.000 € y las cuentas anuales (sobre 1)",
+   "cite": "PCAP p.17–18 · PCAP p.5",
+   "help": "Checklist de solvencia"
+  },
+  {
+   "when": -3,
+   "task": "Prepara los certificados ENS, TIER y de accesibilidad que quieras acreditar",
+   "cite": "PCAP p.13–14 · PPT p.45",
+   "help": "Lista de certificados"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Los pliegos se contradicen sobre la subcontratación: se prohíbe la ejecución parcial, pero se pide indicar subcontratistas de servidores y servicios asociados",
+   "cite": "PCAP p.34 · PCAP p.32–33"
+  },
+  {
+   "text": "Las cláusulas de protección de datos designan a la AEPD como responsable del tratamiento, en lugar del Ayuntamiento",
+   "cite": "PCAP p.37 · PPT p.66"
+  },
+  {
+   "text": "El contrato se califica de suministro, pero incluye servicios profesionales, soporte y centro de datos",
+   "cite": "PCAP p.2 · PCAP p.1"
+  },
+  {
+   "text": "El plazo de cierre y la fecha de apertura no aparecen en los pliegos; el cierre procede de los datos del anuncio en la Plataforma",
+   "cite": "PCAP p.21"
+  },
+  {
+   "text": "La solvencia de 758.000 € coincide con el valor estimado, que incluye la prórroga y el modificado",
+   "cite": "PCAP p.5 · PCAP p.7–8"
+  },
+  {
+   "text": "El diagnóstico no calcula la baja anormal con dos ofertas, que el pliego fija en 20 unidades sobre la otra oferta",
+   "cite": "PCAP p.22"
+  },
+  {
+   "text": "La cláusula 19.1 remite a la cláusula 19 para las bajas anormales, cuando debería remitir a la 18.7",
+   "cite": "PCAP p.22"
+  }
+ ]
+}

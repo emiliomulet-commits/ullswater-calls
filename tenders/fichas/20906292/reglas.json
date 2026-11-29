@@ -1,0 +1,215 @@
+{
+ "schema": 1,
+ "id": "20906292",
+ "reviewed": "2026-11-29",
+ "title": "Ampliación y mantenimiento de Sage 200 para 12 empresas municipales de Ceuta",
+ "buyer": "Ciudad Autónoma de Ceuta",
+ "buyer_key": "Órgano de Contratación de la Ciudad Autónoma de Ceuta",
+ "province": "Ceuta",
+ "cpv": "48443000",
+ "ref": "93/26-28823/26",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Uvij8PEgYpS9Hd5zqvq9cg%3D%3D",
+ "deadline": "2026-12-14",
+ "deadline_time": "19:00",
+ "questions_until": "2026-12-02",
+ "questions_cite": "PCAP p.13",
+ "opening_days": null,
+ "opening_cite": "PCAP p.16",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio único para las 12 empresas municipales (no se divide)",
+   "budget": 238805.97,
+   "works": null,
+   "buildings": null,
+   "months": 48
+  }
+ ],
+ "lots_cite": "PCAP p.3 · PCAP p.8",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay división en lotes: se adjudica un único contrato.",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 41791.04,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 41.791,04 € en el mejor de los 3 últimos ejercicios",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año de los 3 últimos?",
+   "unit": "€",
+   "cite": "PCAP p.7",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 41791.04,
+   "label": "Solvencia técnica",
+   "rule": "Servicios similares por al menos 41.791,04 € en el año de mayor ejecución de los últimos 3 años",
+   "question": "¿Cuánto facturaste en servicios similares (software de contabilidad y mantenimiento) en tu año de mayor ejecución de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.7–8",
+   "proof": "Relación de servicios y certificados de buena ejecución de los clientes"
+  },
+  {
+   "id": "data_protection",
+   "kind": "yesno",
+   "label": "Protección de datos",
+   "rule": "Acreditar el cumplimiento del RGPD y la LOPDGDD (registro de actividades, seguridad, subcontratación, delegado si aplica)",
+   "question": "¿Puedes acreditar que cumples el RGPD y la LOPDGDD, con registro de actividades y medidas de seguridad?",
+   "cite": "PCAP p.30–31",
+   "proof": "Certificados oficiales o declaraciones responsables y comunicaciones a la AEPD"
+  }
+ ],
+ "classification": {
+  "group": "V",
+  "subgroup": "V-5",
+  "category": 2,
+  "optional": true,
+  "note": "Opcional: si la tienes, sustituye a la solvencia económica y técnica",
+  "cite": "PCAP p.6–7"
+ },
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (único criterio)",
+   "pts": 100,
+   "formula": "linear_min",
+   "k_pct": null,
+   "single_k_pct": null,
+   "how": "Puntúa la oferta respecto a la mejor (Mo). El pliego no permite leer con seguridad la fórmula ni la cifra de ponderación P; se asumen 100 puntos por ser el único criterio.",
+   "cite": "PCAP p.11",
+   "note": "Fórmula ilegible en el texto del pliego; confirmar con el órgano."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.16–17",
+  "note": "El pliego no fija el umbral: remite al artículo 85 del RGLCAP. Hasta confirmarlo, el diagnóstico no calcula el riesgo de baja anormal. El 50 % de aceptación es un supuesto nuestro."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de trabajo; el diagnóstico no calcula el esfuerzo hasta tener la plantilla de horas."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 3,
+  "cite": "PCAP p.20",
+  "note": "El pliego fija la complementaria en el 3 %. La LCSP suele fijar el 5 % en este caso; conviene confirmarlo."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades por retraso (0,60 € por cada 1.000 € al día) y del 10 % por cumplimiento defectuoso",
+   "cite": "PCAP p.29",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Pago contra factura en 30 días desde la conformidad; retrasos largos permiten suspender o resolver",
+   "cite": "PCAP p.27–29",
+   "weight": 2
+  },
+  {
+   "id": "payroll",
+   "label": "Nóminas al día como condición esencial: un impago de más de 2 meses causa resolución",
+   "cite": "PCAP p.25",
+   "weight": 3
+  },
+  {
+   "id": "data_servers",
+   "label": "Declarar servidores y lugares de prestación antes de firmar; obligación esencial",
+   "cite": "PCAP p.22 · PCAP p.24",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite. Otras empresas pueden aportar su solvencia si disponen de esos medios durante toda la ejecución.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.8 · PCAP p.13–14 · PCAP p.31"
+ },
+ "specific_checks": [
+  {
+   "text": "Mantener al corriente el pago de nóminas del personal del contrato; más de 2 meses de retraso causa resolución",
+   "cite": "PCAP p.25"
+  },
+  {
+   "text": "Declarar antes de firmar dónde estarán los servidores y desde dónde se prestará el servicio",
+   "cite": "PCAP p.22"
+  },
+  {
+   "text": "Indicar en la oferta si subcontratas el tratamiento de datos o los servidores (obligación esencial)",
+   "cite": "PCAP p.14"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Enviar preguntas por la Plataforma (último día: 2 de diciembre)",
+   "cite": "PCAP p.13",
+   "help": "Preguntas sobre la fórmula, la baja anormal y la garantía complementaria"
+  },
+  {
+   "when": -7,
+   "task": "Reunir la solvencia: cuentas depositadas y relación de servicios con certificados",
+   "cite": "PCAP p.7–8",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -5,
+   "task": "Preparar el archivo 1: hoja-resumen, DEUC, declaraciones y declaración de servidores y subcontratación",
+   "cite": "PCAP p.13–14",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Rellenar el Anexo I con el precio sin IPSI, el IPSI y el total de 4 años (archivo 2)",
+   "cite": "PCAP p.37–38",
+   "help": "Rebaja recomendada según tu margen"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La fórmula del precio sale ilegible y el valor de la ponderación P no aparece en cifras",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "La ficha del anuncio indica CPV 72000000, pero el pliego fija 48443000-5 y 72267000-4",
+   "cite": "PCAP p.3 · PPT p.4"
+  },
+  {
+   "text": "El acuerdo del Consejo de Gobierno compromete 4 anualidades (2027–2030), pero solo aprueba incluir 3 ejercicios (2027–2029) en los estados de gastos",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "Garantía complementaria del 3 % en el pliego; la LCSP suele fijar el 5 %",
+   "cite": "PCAP p.20"
+  },
+  {
+   "text": "La cláusula 21.7 menciona la subrogación de trabajadores, pero no hay cláusula de subrogación ni número de trabajadores",
+   "cite": "PCAP p.24"
+  },
+  {
+   "text": "El plazo de cierre (14/12/2026 a las 19:00) procede de los datos del anuncio, no de los pliegos; los pliegos no fijan fecha de apertura",
+   "cite": "PPT p.4 · PCAP p.16"
+  },
+  {
+   "text": "El pliego no fija el umbral de baja anormal; remite al artículo 85 del RGLCAP",
+   "cite": "PCAP p.16–17"
+  }
+ ]
+}

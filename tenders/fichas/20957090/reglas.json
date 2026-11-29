@@ -1,0 +1,364 @@
+{
+ "schema": 1,
+ "id": "20957090",
+ "reviewed": "2026-11-29",
+ "title": "Un CRM en la nube para gestionar las inversiones de SETT",
+ "buyer": "SETT",
+ "buyer_key": "Dirección General de la Sociedad Española para la Transformación Tecnológica, E.P.E.",
+ "province": "Estatal (España)",
+ "cpv": "72263000",
+ "ref": "2026-15-SEGUIMIENTO-CRM",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=TOtMIgzpmdTE6P%2FuLemXRw%3D%3D",
+ "deadline": "2026-12-21",
+ "deadline_time": "12:00",
+ "questions_until": "2026-12-11",
+ "questions_cite": "PCAP p.60",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.26",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 25,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio completo (lote único indivisible)",
+   "budget": 175000,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.54",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no aplica límite de lotes.",
+ "lots_rule_cite": "PCAP p.54",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 131250,
+   "label": "Solvencia económica",
+   "rule": "Facturación anual del mejor año de los 3 últimos de al menos 131.250 €",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año de los 3 últimos disponibles?",
+   "unit": "€",
+   "cite": "PCAP p.61–62",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 61250,
+   "label": "Solvencia técnica",
+   "rule": "Servicios de CRM en la nube (implantación, mantenimiento y soporte) en 3 años por al menos 61.250 €",
+   "question": "¿Cuánto has facturado en servicios de CRM en la nube en los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.62–63",
+   "proof": "Relación de servicios y certificados de buena ejecución firmados por el representante legal"
+  },
+  {
+   "id": "certificates",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Certificados de buena ejecución",
+   "rule": "Al menos 3 certificados de buena ejecución de contratos de los últimos 3 años",
+   "question": "¿Cuántos certificados de buena ejecución de CRM en la nube tienes de los últimos 3 años?",
+   "unit": "",
+   "cite": "PCAP p.63",
+   "proof": "Certificados firmados por el representante legal del cliente"
+  },
+  {
+   "id": "iso27001",
+   "kind": "yesno",
+   "label": "Certificación ISO/IEC 27001",
+   "rule": "ISO/IEC 27001 o equivalente, vigente durante todo el contrato",
+   "question": "¿Tienes certificación ISO/IEC 27001 vigente (o equivalente)?",
+   "cite": "PCAP p.64 · PPT p.25",
+   "proof": "Certificado vigente"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Coordinador con 5 años (60 meses) y técnicos con 3 años (36 meses) en CRM en la nube",
+   "question": "¿Tienes un coordinador con 5 años de experiencia y técnicos con 3 años en implantación de CRM en la nube?",
+   "cite": "PCAP p.64 · PPT p.25–26",
+   "proof": "Currículos y certificados de proyectos"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "coord",
+   "label": "Coordinador del servicio",
+   "short": "coordinación"
+  },
+  {
+   "id": "tec",
+   "label": "Personal técnico de soporte",
+   "short": "soporte técnico"
+  }
+ ],
+ "roles_question": "El pliego pide perfiles mínimos de experiencia, no cifras por técnico para puntuar.",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 51,
+   "formula": "linear_min",
+   "cp": 2,
+   "how": "La oferta más baja obtiene 51 puntos. Las demás pierden según (oferta − más baja) ÷ presupuesto × 1/2.",
+   "cite": "PCAP p.67"
+  },
+  {
+   "id": "memoria",
+   "kind": "judgement",
+   "name": "Memoria técnica",
+   "pts": 25,
+   "how": "Memoria de 20 páginas máximo, en 7 apartados (6, 4,5, 4, 3, 2,5, 3 y 2 puntos). Lo que va a partir de la página 21 no se valora.",
+   "cite": "PCAP p.65–66"
+  },
+  {
+   "id": "users",
+   "kind": "choice",
+   "name": "Usuarios adicionales sin coste",
+   "pts": 8,
+   "question": "¿Cuántos usuarios adicionales sin coste puedes ofrecer sobre los 25 mínimos?",
+   "options": [
+    {
+     "label": "25 usuarios (mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "30 usuarios",
+     "pts": 3
+    },
+    {
+     "label": "35 usuarios",
+     "pts": 6
+    },
+    {
+     "label": "40 usuarios",
+     "pts": 8
+    }
+   ],
+   "cite": "PCAP p.67"
+  },
+  {
+   "id": "params",
+   "kind": "choice",
+   "name": "Horas de parametrización sin coste",
+   "pts": 8,
+   "question": "¿Cuántas horas de parametrización sin coste puedes ofrecer sobre las 300 estimadas?",
+   "options": [
+    {
+     "label": "300 horas (mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "325 horas",
+     "pts": 2
+    },
+    {
+     "label": "350 horas",
+     "pts": 4
+    },
+    {
+     "label": "375 horas",
+     "pts": 6
+    },
+    {
+     "label": "400 horas",
+     "pts": 8
+    }
+   ],
+   "cite": "PCAP p.67–68"
+  },
+  {
+   "id": "training",
+   "kind": "choice",
+   "name": "Horas adicionales de formación sin coste",
+   "pts": 3,
+   "question": "¿Cuántas horas de formación extra sin coste puedes ofrecer?",
+   "options": [
+    {
+     "label": "Sin horas extra",
+     "pts": 0
+    },
+    {
+     "label": "5 horas",
+     "pts": 1
+    },
+    {
+     "label": "6 horas",
+     "pts": 2
+    },
+    {
+     "label": "7 horas",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.68",
+   "note": "El pliego no aclara si 5, 6 y 7 son horas extra o totales. Se toma como horas extra. La opción «Sin horas extra» es nuestra."
+  },
+  {
+   "id": "ens",
+   "kind": "choice",
+   "name": "Certificado ENS (categoría Media o superior)",
+   "pts": 5,
+   "question": "¿Tienes certificación ENS de categoría Media o superior, vigente al cierre, que cubra el servicio SaaS?",
+   "options": [
+    {
+     "label": "Sí, ENS Media o superior",
+     "pts": 5
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.68 · PPT p.14–15"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.67–69",
+  "note": "El pliego habla de un 20 % por debajo de la media (no de puntos porcentuales) y de un 25 % sobre el presupuesto si hay una sola oferta. Confirmar con SETT."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 300,
+  "note": "El pliego solo fija la bolsa mínima de 300 horas de parametrización (PPT p.22). El resto de la implantación no se cuantifica."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.61",
+  "note": "No hay garantía complementaria (cuadro, apartado 17.3)."
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Pago del 25 % tras la implantación y el 75 % en 24 cuotas",
+   "cite": "PCAP p.57 · PCAP p.71",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades mensuales de hasta el 10 % de la facturación, con tope del 10 % al mes",
+   "cite": "PCAP p.69–71",
+   "weight": 3
+  },
+  {
+   "id": "sla",
+   "label": "Disponibilidad superior al 99,9 % y tiempos de respuesta exigentes",
+   "cite": "PCAP p.70 · PPT p.31",
+   "weight": 2
+  },
+  {
+   "id": "staff",
+   "label": "Cambios de perfiles con autorización previa y penalidades",
+   "cite": "PCAP p.64 · PPT p.26",
+   "weight": 2
+  },
+  {
+   "id": "ai",
+   "label": "No usar datos de SETT para entrenar IA (obligación esencial)",
+   "cite": "PCAP p.72 · PCAP p.77",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite el recurso a medios de otras entidades (art. 75 LCSP). El pliego no precisa qué partes debe ejecutar directamente el licitador.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.14 · PCAP p.44 · PCAP p.64 · PCAP p.68"
+ },
+ "specific_checks": [
+  {
+   "text": "El equipo del compromiso de adscripción es el que de verdad dedicarás. Cambiarlo sin autorización previa de SETT puede dar penalidades o resolución.",
+   "cite": "PCAP p.64 · PPT p.26"
+  },
+  {
+   "text": "La certificación ENS debe cubrir de forma explícita el servicio SaaS y los centros de datos donde se aloja.",
+   "cite": "PPT p.14–15"
+  },
+  {
+   "text": "Los datos de SETT solo pueden estar en centros de datos del EEE/UE, y no pueden usarse para entrenar IA.",
+   "cite": "PCAP p.77–78 · PPT p.15"
+  },
+  {
+   "text": "Si has participado en preparar el pliego o asesorado a SETT, podrías ser excluido por falsear la competencia.",
+   "cite": "PCAP p.15"
+  },
+  {
+   "text": "Las pruebas no se hacen con datos reales. Si fuera necesario, hay que anonimizarlos antes de salir de producción.",
+   "cite": "PPT p.16–17"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Último día para preguntar por la Plataforma (11 de diciembre)",
+   "cite": "PCAP p.60",
+   "help": "Plantilla de preguntas (próximamente)"
+  },
+  {
+   "when": -8,
+   "task": "Revisa el DEUC, el Anexo I.B, el Anexo IV y el Anexo V si vas en UTE (sobre 1)",
+   "cite": "PCAP p.21–24 · ANX p.1–24 · ANX6 · ANX5",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Redacta la memoria técnica de 20 páginas con los 7 apartados (sobre 2)",
+   "cite": "PCAP p.65–66",
+   "help": "Índice de la memoria según el pliego (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo III con el precio y las mejoras, y adjunta el ENS si lo tienes (sobre 3)",
+   "cite": "PCAP p.24 · ANX3 1–3",
+   "help": "Simulador de puntos por mejora (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Prepara el Anexo II con la relación de documentos y las partes confidenciales (sobre 2)",
+   "cite": "ANX4 1",
+   "help": ""
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Plazo de preguntas: la cláusula 11 dice 12 días antes y respuesta 6 días antes; el cuadro dice 10 días naturales y 4 días naturales.",
+   "cite": "PCAP p.16–17 · PCAP p.60"
+  },
+  {
+   "text": "Titulación del coordinador: el cuadro pide titulación universitaria; el PPT admite Ingeniería Técnica, Diplomatura o Grado.",
+   "cite": "PCAP p.64 · PPT p.25–26"
+  },
+  {
+   "text": "Criterio de formación: el texto habla de 7 horas extra (11 en total) pero puntúa 5, 6 y 7 horas.",
+   "cite": "PCAP p.68 · ANX3 p.3"
+  },
+  {
+   "text": "Localización de datos: el pliego de protección de datos fija el EEE; el PPT fija la UE.",
+   "cite": "PCAP p.78 · PPT p.15"
+  },
+  {
+   "text": "Garantías: el cuadro dice que se constituyen mediante aval; la cláusula 16 admite cualquiera de las formas legales.",
+   "cite": "PCAP p.61 · PCAP p.29"
+  },
+  {
+   "text": "CPV: el pliego indica el 72263000-6 como principal; el anuncio de la Plataforma indica el 72268000.",
+   "cite": "PCAP p.55 · Anuncio"
+  },
+  {
+   "text": "El Anexo I.B remite al apartado 8 c) del PPT, que no existe (el apartado 8 solo tiene a) y b)).",
+   "cite": "ANX6 p.4 · PPT p.25"
+  }
+ ]
+}

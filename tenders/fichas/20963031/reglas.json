@@ -1,0 +1,341 @@
+{
+ "schema": 1,
+ "id": "20963031",
+ "reviewed": "2026-11-29",
+ "title": "Plataforma de gestión policial en la nube para la Policía Local de Montgat",
+ "buyer": "Ayuntamiento de Montgat",
+ "buyer_key": "Ajuntament de Montgat",
+ "province": "Barcelona",
+ "cpv": "48000000",
+ "ref": "1431-5695/2026",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/3c81479d-ba3a-45dd-bda6-e8e2e1504547/300944786",
+ "deadline": "2026-12-04",
+ "deadline_time": "10:00",
+ "questions_until": "2026-11-29",
+ "questions_cite": "PCAP p.25",
+ "opening_days": null,
+ "opening_cite": "PCAP p.31–32 (el pliego no fija fecha de apertura)",
+ "platform": "Plataforma de Serveis de Contractació Pública de la Generalitat (Sobre Digital)",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Plataforma SaaS completa: licencias, alojamiento, migración, formación y mantenimiento (4 años)",
+   "budget": 46200,
+   "months": 48
+  }
+ ],
+ "lots_cite": "PCAP p.4–5",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: un único contrato que se adjudica a una sola empresa.",
+ "lots_rule_cite": "PCAP p.4",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 17325,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor de los 3 últimos años cerrados de al menos 1,5 veces la media anual del contrato (46.200 € entre 4 años). Cálculo: 17.325 €",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año entre 2023 y 2025?",
+   "unit": "€",
+   "cite": "PCAP p.7",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 8085,
+   "label": "Solvencia técnica",
+   "rule": "Servicios de la misma naturaleza (mismos 3 primeros dígitos del CPV) en los últimos 3 años, con importe acumulado en el año de mayor ejecución de al menos el 70 % de la media anual (11.550 €). Cálculo: 8.085 €",
+   "question": "¿Cuánto facturaste en servicios de software de gestión o similares en el año de mayor ejecución de los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.7–8 · PCAP p.21",
+   "proof": "Relación de servicios y certificados de buena ejecución"
+  },
+  {
+   "id": "apps",
+   "kind": "yesno",
+   "label": "Apps nativas en tiendas",
+   "rule": "Aplicaciones nativas publicadas y operativas en Google Play y Apple App Store a la fecha de cierre, sin betas",
+   "question": "¿Tu plataforma tiene aplicaciones nativas publicadas en Google Play y Apple App Store ya a la fecha de cierre?",
+   "cite": "PPT p.7",
+   "proof": "Enlaces oficiales a las apps publicadas"
+  },
+  {
+   "id": "eu_hosting",
+   "kind": "yesno",
+   "label": "Alojamiento en la UE",
+   "rule": "Infraestructura dentro de la Unión Europea, con cumplimiento de la normativa de protección de datos y del ENS",
+   "question": "¿Tu plataforma se aloja en centros de datos dentro de la Unión Europea?",
+   "cite": "PPT p.1",
+   "proof": "Declaración del centro de datos y documentación del ENS"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil profesional",
+   "rule": "Cobertura mínima de 300.000 € durante todo el contrato",
+   "question": "¿Tienes un seguro de responsabilidad civil profesional de al menos 300.000 € que cubra todo el contrato?",
+   "cite": "PCAP p.8",
+   "proof": "Póliza y recibo"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 70,
+   "formula": "mean_k",
+   "k_pct": 10,
+   "single_k_pct": 25,
+   "how": "Fórmula P = 70 × (presupuesto − oferta) / (presupuesto − 0,9 × media). Máximo de 70 puntos si ofreces un 10 % por debajo de la media o menos; 0 si ofreces el presupuesto",
+   "cite": "PCAP p.8–9"
+  },
+  {
+   "id": "soporte24",
+   "kind": "choice",
+   "name": "Soporte técnico 24x7 para incidencias críticas",
+   "pts": 8,
+   "question": "¿Ofreces soporte 24x7 para incidencias críticas sin coste para el Ayuntamiento?",
+   "options": [
+    {
+     "label": "No lo ofrezco",
+     "pts": 0
+    },
+    {
+     "label": "Sí, sin coste",
+     "pts": 8
+    }
+   ],
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "dgt",
+   "kind": "choice",
+   "name": "Integración con la DGT",
+   "pts": 5,
+   "question": "¿Ofreces la integración con la DGT sin coste para el Ayuntamiento?",
+   "options": [
+    {
+     "label": "No la ofrezco",
+     "pts": 0
+    },
+    {
+     "label": "Sí, sin coste",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "lpr",
+   "kind": "choice",
+   "name": "Lectura automática de matrículas (LPR/ANPR)",
+   "pts": 5,
+   "question": "¿Ofreces la integración con lectura automática de matrículas sin coste para el Ayuntamiento?",
+   "options": [
+    {
+     "label": "No la ofrezco",
+     "pts": 0
+    },
+    {
+     "label": "Sí, sin coste",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "test_env",
+   "kind": "choice",
+   "name": "Entorno de pruebas independiente",
+   "pts": 5,
+   "question": "¿Ofreces un entorno de pruebas independiente de producción durante todo el contrato?",
+   "options": [
+    {
+     "label": "No lo ofrezco",
+     "pts": 0
+    },
+    {
+     "label": "Sí, durante todo el contrato",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "training20",
+   "kind": "choice",
+   "name": "20 horas adicionales de formación",
+   "pts": 7,
+   "question": "¿Ofreces 20 horas extra de formación sin coste durante el primer año tras la implantación?",
+   "options": [
+    {
+     "label": "No las ofrezco",
+     "pts": 0
+    },
+    {
+     "label": "Sí, sin coste",
+     "pts": 7
+    }
+   ],
+   "cite": "PCAP p.9"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.33–34",
+  "note": "El pliego habla de un 10 % por debajo de la media (relativo, no de puntos). Con 2 ofertas: 20 % por debajo de la otra y puntuación del resto un 20 % superior a la más baja. Con 1 oferta: 25 % por debajo del presupuesto y más del 90 % de la puntuación del resto."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 50,
+  "note": "Mínimo de 50 horas de formación presencial o telemática el primer año (PPT p.5), sin contar la implantación"
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.35 · PCAP p.10",
+  "note": "No se exige garantía provisional ni definitiva"
+ },
+ "risk_flags": [
+  {
+   "id": "migration",
+   "label": "Migración de datos policiales: pérdida o alteración por negligencia es incumplimiento muy grave",
+   "cite": "PCAP p.12 · PPT p.6–7",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora (0,60 € por cada 1.000 €) e incumplimientos de hasta el 10 %",
+   "cite": "PCAP p.39–40 · PCAP p.42",
+   "weight": 2
+  },
+  {
+   "id": "sla",
+   "label": "Interrupción del servicio de más de 24 horas es incumplimiento muy grave; correcciones en 72 horas",
+   "cite": "PCAP p.12 · PPT p.35",
+   "weight": 2
+  },
+  {
+   "id": "data_security",
+   "label": "Confidencialidad, RGPD y ENS son obligaciones esenciales que pueden llevar a resolver el contrato",
+   "cite": "PCAP p.48 · PPT p.38–39",
+   "weight": 3
+  },
+  {
+   "id": "demo",
+   "label": "Demostración presencial que puede acabar en exclusión si no se acreditan las funciones",
+   "cite": "PPT p.35–36",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Implantación cobrada solo al final, tras validación; el primer cobro puede tardar",
+   "cite": "PCAP p.13 · PPT p.34",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito de disponer de los medios durante todo el contrato",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.19–22 · PCAP p.11"
+ },
+ "specific_checks": [
+  {
+   "text": "La plataforma debe estar alojada dentro de la UE y tener apps nativas publicadas en Google Play y App Store a la fecha de cierre; si falta alguna, se incumple una prescripción técnica esencial",
+   "cite": "PPT p.1 · PPT p.7"
+  },
+  {
+   "text": "Si no acreditas las funciones en la demostración, el Ayuntamiento puede excluir la oferta",
+   "cite": "PPT p.36"
+  },
+  {
+   "text": "Cada empresa solo puede presentar una oferta y no puede estar en dos UTE a la vez",
+   "cite": "PCAP p.26"
+  },
+  {
+   "text": "Declara cualquier conflicto de interés en el momento de presentar la oferta",
+   "cite": "PCAP p.52"
+  },
+  {
+   "text": "Guarda la clave de cifrado del Sobre Digital: sin ella no se puede abrir la oferta y la herramienta no la recuerda",
+   "cite": "PCAP p.23"
+  },
+  {
+   "text": "El seguro de responsabilidad civil profesional de al menos 300.000 € debe estar vigente todo el contrato",
+   "cite": "PCAP p.8"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -5,
+   "task": "Haz las preguntas que necesites antes del 29 de noviembre en la pestaña de preguntas y respuestas de la Plataforma",
+   "cite": "PCAP p.25–26",
+   "help": "Lista de dudas del pliego (ver errores)"
+  },
+  {
+   "when": -3,
+   "task": "Firma la declaración responsable con solvencia, seguro y datos de notificación (sobre único)",
+   "cite": "PCAP p.26–27",
+   "help": "Modelo en el anexo del PCAP"
+  },
+  {
+   "when": -2,
+   "task": "Rellena el modelo de oferta con el precio sin IVA y las mejoras sin coste que ofreces",
+   "cite": "PCAP p.64–65",
+   "help": "Calcula tu oferta frente a la fórmula de precio"
+  },
+  {
+   "when": -1,
+   "task": "Sube la documentación de requisitos y mejoras, guarda la clave de cifrado y presenta la oferta en Sobre Digital",
+   "cite": "PCAP p.22–25",
+   "help": "Comprueba el límite de 25 MB por archivo"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El CPV no coincide: el PCAP cita 72268000-1 y 72267100-0; el PPT cita 48000000-8, 50324100-3 y 72267000-4",
+   "cite": "PCAP p.5 · PPT p.1–2"
+  },
+  {
+   "text": "El plazo de garantía es de 3 meses en el PCAP, pero el PPT dice que dura toda la vida del contrato",
+   "cite": "PCAP p.11 · PPT p.34"
+  },
+  {
+   "text": "El PPT pide planes de formación, evolutivo y de ejecución y dice que se valorará la evolución del programa, pero el cuadro de criterios no contempla juicio de valor",
+   "cite": "PCAP p.8 · PPT p.32"
+  },
+  {
+   "text": "La fórmula de precio usa como referencia 55.902 € con IVA, pero el modelo de oferta pide el precio sin IVA",
+   "cite": "PCAP p.8–9 · PCAP p.64"
+  },
+  {
+   "text": "El PCAP exige solvencia mínima, pero dice que no hay que acreditarla en esta fase, solo declararla",
+   "cite": "PCAP p.7 · PCAP p.20"
+  },
+  {
+   "text": "El PCAP menciona el recurso especial, pero el importe (46.200 €) está por debajo del umbral del artículo 44 de la LCSP para servicios y suministros",
+   "cite": "PCAP p.59"
+  },
+  {
+   "text": "La cláusula vigésima de condiciones especiales habla de entregar material en una biblioteca en 45 días; parece una plantilla de otro contrato",
+   "cite": "PCAP p.38"
+  },
+  {
+   "text": "Nota interna del PPT sobre productos DRAG y Gestiona que no debería estar en un pliego publicado",
+   "cite": "PPT p.20"
+  }
+ ]
+}

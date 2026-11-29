@@ -1,0 +1,179 @@
+{
+ "schema": 1,
+ "id": "20983045",
+ "reviewed": "2026-11-29",
+ "title": "Licencias SAP y su mantenimiento durante 1 año para una mutua de Ceuta",
+ "buyer": "Mutua de Andalucía y de Ceuta (CESMA)",
+ "buyer_key": "Dirección Gerencia de la Mutua de Andalucía y Ceuta",
+ "province": "Ceuta",
+ "cpv": "48000000",
+ "ref": "CG-2026/5101/0210",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=9GRrT5dPLS43vLk2DU2Ddg%3D%3D",
+ "deadline": "2026-12-07",
+ "deadline_time": "23:59",
+ "questions_until": "2026-11-25",
+ "questions_cite": "PCAP p.25",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.33",
+ "platform": "Portal de Licitación Electrónica de Mutua CESMA",
+ "envelopes": 3,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Licencias SAP y mantenimiento durante 1 año (contrato único)",
+   "budget": 12700,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: un único contrato que se adjudica a un solo licitador.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "sap_cert",
+   "kind": "yesno",
+   "label": "Certificado SAP",
+   "rule": "Acreditar con certificado expedido por SAP la capacidad para prestar el suministro",
+   "question": "¿Tienes un certificado de SAP que acredita que puedes suministrar y mantener estas licencias?",
+   "cite": "PPT p.1",
+   "proof": "Certificado expedido por SAP"
+  },
+  {
+   "id": "rolece",
+   "kind": "yesno",
+   "label": "Inscripción en el ROLECE",
+   "rule": "Estar inscrito en el Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público, exigible para presentar oferta según el pliego",
+   "question": "¿Estás inscrito en el ROLECE (Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público)?",
+   "cite": "PCAP p.4 · PCAP p.5",
+   "proof": "Certificado de inscripción en el ROLECE"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "La oferta más baja recibe 100 puntos. Las demás, en proporción: 100 × oferta más baja ÷ tu oferta.",
+   "cite": "PCAP p.4",
+   "note": "El texto de la fórmula menciona el presupuesto del apartado 8.1, que incluye el IPSI. Conviene confirmar la base de cálculo."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 12.5,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.6",
+  "note": "Umbrales según número de ofertas: 1 oferta, más de 25 % bajo presupuesto; 2 ofertas, más de 20 puntos bajo la otra; 3 ofertas, más de 15 puntos bajo la media; 4 o más, más de 12,5 puntos bajo la media. La regla usa 12,5 puntos; con 3 licitadores el umbral es 15."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 60,
+  "note": "Estimación nuestra: el pliego no indica horas de trabajo. Ajustar con el equipo."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.26–27",
+  "note": "Tope legal: el pliego no fija la cuantía concreta de la definitiva ni de la complementaria. La provisional no procede salvo motivos excepcionales."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades graduales: del 1 % al 4 % del presupuesto, con tope del 10 % por penalidad y del 50 % en total",
+   "cite": "PCAP p.44",
+   "weight": 2
+  },
+  {
+   "id": "security",
+   "label": "Equipos del personal con EDR ENS alto, gestor tipo Intune y actualizaciones; si fallan, bloqueo del personal o fin del servicio",
+   "cite": "PCAP p.22",
+   "weight": 3
+  },
+  {
+   "id": "fiscal",
+   "label": "Condición especial de transparencia fiscal; incumplirla es causa de resolución",
+   "cite": "PCAP p.3",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": false,
+  "integration_note": "No hay solvencia que completar: el cuadro dice «no procede».",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.19 · ANX3 p.1–3"
+ },
+ "specific_checks": [
+  {
+   "text": "Confirma la fecha de publicación y el plazo real: el anuncio dice 7 de diciembre a las 23:59, pero el pliego habla de 10 días hábiles desde la publicación",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "El plazo para preguntas terminó el 25 de noviembre de 2026; sin respuesta formal, presenta con la interpretación más prudente",
+   "cite": "PCAP p.25"
+  },
+  {
+   "text": "Los equipos de tu personal deben cumplir EDR ENS alto, gestor tipo Intune y actualizaciones al nivel de la Seguridad Social",
+   "cite": "PCAP p.22"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -6,
+   "task": "Reúne el certificado de SAP y el justificante de inscripción en el ROLECE",
+   "cite": "PPT p.1 · PCAP p.4",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -4,
+   "task": "Prepara el Anexo I (oferta económica) con el precio sin IVA y el Anexo II (declaración responsable)",
+   "cite": "ANX p.1 · ANX2 p.1–3",
+   "help": "Rebaja recomendada según tu estructura de costes"
+  },
+  {
+   "when": -2,
+   "task": "Revisa el Anexo IX (conflicto de intereses) y, si procede, el Anexo X (subcontratación), y sube la oferta",
+   "cite": "ANX4 p.1–2 · ANX3 p.1",
+   "help": "Borrador de declaraciones (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Plazo: el anuncio fija el cierre el 7 de diciembre a las 23:59, pero el pliego dice 10 días hábiles desde la publicación y no da la fecha de publicación",
+   "cite": "PCAP p.5 · anuncio"
+  },
+  {
+   "text": "El plazo para preguntas venció el 25 de noviembre de 2026 (12 días antes del cierre)",
+   "cite": "PCAP p.25"
+  },
+  {
+   "text": "Solvencia: el cuadro dice «no procede», pero el pliego técnico exige un certificado de SAP y el Anexo II menciona una solvencia técnica",
+   "cite": "PCAP p.4 · PPT p.1 · ANX2 p.2"
+  },
+  {
+   "text": "ROLECE: el cuadro dice que puede sustituir la solvencia, pero el texto dice que la inscripción es exigible para presentar oferta",
+   "cite": "PCAP p.4 · PCAP p.23"
+  },
+  {
+   "text": "Sobres: el apartado 18.1 habla de sobre único, la cláusula 20 de tres sobres (A, B, C) más un sobre D",
+   "cite": "PCAP p.5 · PCAP p.28"
+  },
+  {
+   "text": "Impuestos: el anuncio dice «sin IVA» y el pliego aplica el IPSI del 0,5 %; la fórmula de precio cita el presupuesto que incluye el IPSI",
+   "cite": "anuncio · PCAP p.2 · PCAP p.4"
+  },
+  {
+   "text": "La cláusula de crédito habla del ejercicio de 2018",
+   "cite": "PCAP p.16"
+  }
+ ]
+}

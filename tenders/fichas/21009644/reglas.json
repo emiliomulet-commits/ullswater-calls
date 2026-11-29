@@ -1,0 +1,231 @@
+{
+ "schema": 1,
+ "id": "21009644",
+ "reviewed": "2026-11-29",
+ "title": "Reparación de radios Park Air y Becker Avionics de Aena",
+ "buyer": "AENA S.M.E., S.A.",
+ "buyer_key": "AENA S.M.E., S.A.",
+ "province": "Madrid",
+ "cpv": "50333000",
+ "ref": "DSA-458/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=hLS0JqVGN7vECtSnloz%2BZQ%3D%3D",
+ "deadline": "2026-12-04",
+ "deadline_time": "12:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.46",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.57",
+ "platform": "ELICITA (Aena)",
+ "envelopes": 3,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Reparación y sustitución de equipos Park Air y Becker Avionics (lote único)",
+   "budget": 50000,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único; no aplica límite de lotes.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "equity",
+   "kind": "number_min",
+   "min": 5000,
+   "label": "Solvencia económica (patrimonio neto)",
+   "rule": "Patrimonio neto del último ejercicio de al menos 5.000 €, o seguro de responsabilidad civil de 100.000 € (basta una de las dos)",
+   "question": "¿Cuál es tu patrimonio neto del último ejercicio cerrado y depositado, en euros?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "rc",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil profesional",
+   "rule": "Seguro de responsabilidad civil por riesgos profesionales de al menos 100.000 €",
+   "question": "¿Tienes un seguro de responsabilidad civil profesional de al menos 100.000 €?",
+   "cite": "PCAP p.6",
+   "proof": "Póliza y certificado de la aseguradora"
+  },
+  {
+   "id": "technical",
+   "kind": "number_min",
+   "min": 17500,
+   "label": "Solvencia técnica",
+   "rule": "Servicios similares en los últimos 5 años, con un importe anual de al menos 17.500 € en el año de mayor ejecución",
+   "question": "¿Cuál fue tu mayor importe facturado en un año por reparaciones de equipos de navegación aérea o suministros similares en los últimos 5 años, en euros?",
+   "unit": "€",
+   "cite": "PCAP p.7",
+   "proof": "Certificados de ejecución de los clientes"
+  },
+  {
+   "id": "iso",
+   "kind": "yesno",
+   "label": "Certificados de calidad y medioambiente",
+   "rule": "ISO 9001 y ISO 14001, o equivalentes emitidos por entidad acreditada",
+   "question": "¿Tienes certificados ISO 9001 y ISO 14001, o equivalentes?",
+   "cite": "PCAP p.7",
+   "proof": "Certificados vigentes de entidad acreditada"
+  },
+  {
+   "id": "stoa",
+   "kind": "yesno",
+   "label": "Servicio técnico oficial del fabricante",
+   "rule": "Certificado del fabricante de cada marca (Park Air y Becker Avionics) que te autorice como servicio técnico oficial para este expediente",
+   "question": "¿Tienes por escrito del fabricante de Park Air y del de Becker Avionics la autorización como servicio técnico oficial para este expediente?",
+   "cite": "PCAP p.8",
+   "proof": "Certificado original del fabricante con número y título del expediente y fecha"
+  }
+ ],
+ "classification": {
+  "required": false,
+  "admitted": true,
+  "groups": "Grupo P, subgrupo 01, categoría 1; Grupo V, subgrupo 03, categoría 1",
+  "cite": "PCAP p.6–7",
+  "note": "Se admite como alternativa a la solvencia técnica y económica."
+ },
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (baja sobre precios unitarios)",
+   "pts": 100,
+   "formula": "linear_min",
+   "how": "Solo puntúa el precio. Gana la oferta de precio más bajo. El pliego no publica la fórmula de puntos; la regla es una aproximación.",
+   "cite": "PCAP p.5 · PCAP p.68"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 30,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.21–22",
+  "note": "El pliego usa un umbral del 30 % sobre la media corregida (que descarta las ofertas que superen en un 10 % la media), no puntos porcentuales. Aproximación; conviene confirmarlo."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 120,
+  "note": "Estimación nuestra (el pliego no fija horas): diagnosis, presupuestos, albaranes, informes y fichero de seguimiento."
+ },
+ "guarantee": {
+  "provisional_eur": 1500,
+  "provisional_pct": 3,
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.5–6 · PCAP p.22",
+  "note": "La garantía complementaria no está marcada en el cuadro; ver known_issues."
+ },
+ "risk_flags": [
+  {
+   "id": "no_volume",
+   "label": "Importe máximo sin compra mínima garantizada",
+   "cite": "PPT p.4–5",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades hasta el 50 % en el PCAP y tope del 20 % en el PPT",
+   "cite": "PCAP p.36 · PPT p.13",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Pago a 30 días desde la prestación y certificación solo de lo reparado y comprobado",
+   "cite": "PCAP p.74 · PPT p.5",
+   "weight": 2
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía de 2 años en sustituciones y devolución obligatoria de equipos no reparados",
+   "cite": "PPT p.11–13",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite integrar con medios externos con compromiso firmado; la otra empresa no puede estar incursa en prohibición de contratar.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.6–8 · PCAP p.28 · PCAP p.40"
+ },
+ "specific_checks": [
+  {
+   "text": "El certificado del fabricante debe incluir el número y título de este expediente, y la fecha del documento. Uno por cada marca.",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "Hay que presentar la declaración responsable de cumplimiento del PPT y de la oferta (Anexo XXIV), o te excluyen",
+   "cite": "PCAP p.8 · PCAP p.199"
+  },
+  {
+   "text": "Las ofertas deben indicar el porcentaje de baja en el Anexo II y en el fichero OE, sin incluirlo en otro sobre",
+   "cite": "PCAP p.57 · PCAP p.141"
+  },
+  {
+   "text": "Si subcontratas, avisa con 20 días naturales de antelación y presenta la notificación de subcontratación",
+   "cite": "PCAP p.28 · PCAP p.156"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Pide al fabricante de Park Air y al de Becker Avionics el certificado de servicio técnico oficial para este expediente",
+   "cite": "PCAP p.8",
+   "help": "Es el requisito que más tarda"
+  },
+  {
+   "when": -4,
+   "task": "Reúne los ISO 9001 y 14001 y la póliza de responsabilidad civil profesional",
+   "cite": "PCAP p.6–7",
+   "help": "Checklist de solvencia (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Prepara el DEUC, la declaración de confidencialidad (Anexo XXI) y la declaración responsable (Anexo XXIV) para el sobre DA",
+   "cite": "PCAP p.53–55 · PCAP p.164 · PCAP p.199",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Prepara la garantía provisional de 1.500 € y el sobre DA",
+   "cite": "PCAP p.5 · PCAP p.53",
+   "help": "Modelo de garantía (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Rellena el Anexo II con el porcentaje de baja y guárdalo en PDF para el sobre OE",
+   "cite": "PCAP p.141 · PCAP p.57",
+   "help": "Simulador de baja (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP permite penalidades hasta el 50 % del precio; el PPT fija un tope del 20 % del presupuesto total",
+   "cite": "PCAP p.36 · PPT p.13"
+  },
+  {
+   "text": "El PCAP dice que la documentación técnica no procede, pero pide los certificados del fabricante en el archivo DT",
+   "cite": "PCAP p.9 · PCAP p.8"
+  },
+  {
+   "text": "El PPT dice que el importe límite no es objeto de baja; el PCAP aplica la baja a los precios unitarios",
+   "cite": "PPT p.4 · PCAP p.5"
+  },
+  {
+   "text": "La garantía complementaria no está marcada en el cuadro de características",
+   "cite": "PCAP p.5–6"
+  },
+  {
+   "text": "Ni los pliegos ni la memoria recogen la fecha y hora de cierre; la usada procede del anuncio en la plataforma",
+   "cite": "PCAP p.45"
+  }
+ ]
+}

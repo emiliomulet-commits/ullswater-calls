@@ -1,0 +1,262 @@
+{
+ "schema": 1,
+ "id": "20971986",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento de NEMI para la UAB y la EIMCC",
+ "buyer": "Universitat Autònoma de Barcelona (UAB)",
+ "buyer_key": "Universitat Autònoma de Barcelona",
+ "province": "Barcelona",
+ "cpv": "72200000",
+ "ref": "CONTR-56/2026",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/73c1ecc7-9f74-4622-bf9b-cb33694fe62c/300945426",
+ "deadline": "2026-12-09",
+ "deadline_time": "13:00",
+ "questions_until": "2026-11-27",
+ "questions_cite": "PCAP p.16",
+ "opening_days": null,
+ "opening_cite": "PCAP p.20 (el pliego no fija plazo de apertura)",
+ "platform": "Sobre Digital (Plataforma de Serveis de Contractació Pública de la Generalitat)",
+ "envelopes": 3,
+ "judgement_pts": 49,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Contrato UAB (Universitat Autònoma de Barcelona)",
+   "budget": 49000,
+   "months": 24
+  },
+  {
+   "n": 2,
+   "label": "Contrato EIMCC (Escola d'Idiomes Moderns Casa Convalescència)",
+   "budget": 49000,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.2–3 · PCAP p.39",
+ "max_lots_award": 2,
+ "max_lots_per_team": null,
+ "lots_rule": "Dos contratos independientes, uno por entidad. El pliego no fija límite de contratos por empresa (la referencia al apartado A.4 no existe). Solo se admite una proposición por empresa, y el modelo de oferta pide un precio conjunto.",
+ "lots_rule_cite": "PCAP p.14 · PCAP p.17 · PCAP p.42",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 118580,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos ejercicios de al menos 118.580 € (1 vez el presupuesto base, con IVA según el pliego)",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los últimos tres ejercicios cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.4",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil (o libros y declaración si no hay obligación)"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 59290,
+   "label": "Solvencia técnica",
+   "rule": "Trabajos de igual o similar naturaleza (CPV 722) por al menos 59.290 € en el año de mayor ejecución de los últimos 3",
+   "question": "¿Cuánto has facturado en servicios de programación y mantenimiento de software en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.4",
+   "proof": "Certificados del cliente con importe, fecha y destinatario"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo y medios",
+   "rule": "Equipo con responsable de servicio, responsable técnico o arquitecto, analista funcional, desarrolladores, perfil de pruebas y soporte especializado en Oracle, integraciones, despliegue y seguridad",
+   "question": "¿Puedes comprometer un equipo con todos los perfiles del pliego técnico, con la titulación o experiencia que pide, y mantenerlo durante el contrato?",
+   "cite": "PCAP p.5 · PPT p.14–18",
+   "proof": "Currículums, relación de servicios y certificaciones de cada persona"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Adecuación al ENS y accesibilidad",
+   "rule": "El servicio debe adecuarse al Esquema Nacional de Seguridad y cumplir la norma UNE-EN 301 549 (WCAG 2.1 A y AA). No se pide certificado",
+   "question": "¿Tu forma de trabajar cumple el Esquema Nacional de Seguridad y la norma de accesibilidad UNE-EN 301 549?",
+   "cite": "PPT p.10–11 · PCAP p.29",
+   "proof": "Declaración de adecuación y procedimientos internos"
+  },
+  {
+   "id": "tech_capacity",
+   "kind": "yesno",
+   "label": "Capacidad técnica especializada",
+   "rule": "Capacidad, propia o acreditada, en administración de Oracle, integraciones con sistemas externos, despliegue e integración continua y seguridad de aplicaciones",
+   "question": "¿Tienes capacidad propia, o un compromiso de terceros por escrito, en Oracle, integraciones, despliegue y seguridad de aplicaciones?",
+   "cite": "PPT p.17–18",
+   "proof": "Compromisos escritos de terceros si los hay"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price_maint",
+   "kind": "price",
+   "name": "Oferta económica del mantenimiento",
+   "pts": 35,
+   "formula": "linear_min",
+   "how": "La oferta más baja recibe 35 puntos y las demás, según la fórmula del pliego (VP = 3; IL = 76.000 €). La fórmula no se lee con claridad en el texto del pliego.",
+   "cite": "PCAP p.6"
+  },
+  {
+   "id": "price_hour",
+   "kind": "price",
+   "name": "Precio por hora (bolsa de horas)",
+   "pts": 12,
+   "formula": "linear_min",
+   "how": "El precio por hora más bajo por perfil recibe 12 puntos; el precio base es de 60 €/h. Resto según la misma fórmula.",
+   "cite": "PCAP p.6"
+  },
+  {
+   "id": "incidents",
+   "kind": "choice",
+   "name": "Reducción del tiempo de resolución de incidencias",
+   "pts": 4,
+   "question": "¿Cuánto puedes reducir el tiempo de resolución en cada prioridad (muy alta, alta y media)?",
+   "options": [
+    {
+     "label": "Sin reducción",
+     "pts": 0
+    },
+    {
+     "label": "Solo muy alta: 30 min menos",
+     "pts": 1
+    },
+    {
+     "label": "Muy alta: 1 hora menos",
+     "pts": 2
+    },
+    {
+     "label": "Muy alta: 1 hora menos y alta: 4 horas menos",
+     "pts": 3
+    },
+    {
+     "label": "Muy alta: 1 hora menos, alta: 4 horas menos y media: 8 horas menos",
+     "pts": 4
+    }
+   ],
+   "note": "Otras combinaciones de reducciones suman según la tabla del pliego. Las opciones aquí son aproximaciones de la tabla; conviene confirmarlas con la UAB.",
+   "cite": "PCAP p.6 · PCAP p.42"
+  },
+  {
+   "id": "memoria",
+   "kind": "judgement",
+   "name": "Memoria técnica del proyecto",
+   "pts": 29,
+   "how": "Metodología del mantenimiento y evolutivos (hasta 20), soporte (hasta 5), plan de calidad (hasta 2) e incidencias y procedimientos (hasta 2). Máximo 60 páginas.",
+   "cite": "PCAP p.5–6"
+  },
+  {
+   "id": "experiencia",
+   "kind": "judgement",
+   "name": "Experiencia del equipo",
+   "pts": 20,
+   "how": "Hasta 9 por apps de gestión de idiomas (4,5 por persona); hasta 5 por experiencia en el entorno del pliego (2,5 por persona); hasta 2 cada una por integraciones de gestión académica, económica e identidad de los últimos 4 años (1 por persona).",
+   "cite": "PCAP p.5–6"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.7 · PCAP p.22",
+  "note": "El pliego habla de un 20 % por debajo de la media, no de puntos porcentuales. Conviene confirmar con la UAB cómo se aplica."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de dedicación del equipo; estimar con el equipo ofertado."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.3 · PCAP p.26"
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 10 % por incumplimiento y 50 % en total",
+   "cite": "PCAP p.36",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Pago del evolutivo al 50 % a los 6 meses y 50 % tras el informe de funcionamiento, sin plazo fijado para el informe",
+   "cite": "PCAP p.4",
+   "weight": 2
+  },
+  {
+   "id": "ethics",
+   "label": "Cláusulas éticas y de derechos humanos con penalidades económicas",
+   "cite": "PCAP p.31–32",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito, salvo para títulos o experiencia profesional si la otra entidad no presta el servicio",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.12–13 · PCAP p.37–38"
+ },
+ "specific_checks": [
+  {
+   "text": "Solo se admite una proposición por empresa, y no se puede firmar a la vez una individual y otra en UTE",
+   "cite": "PCAP p.17"
+  },
+  {
+   "text": "El modelo de oferta pide un precio conjunto para las dos entidades; confirmar con la UAB antes de presentar",
+   "cite": "PCAP p.42 · PCAP p.39"
+  },
+  {
+   "text": "El equipo ofertado debe mantenerse durante el contrato; solo se cambia con autorización de la UAB",
+   "cite": "PPT p.14"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -8,
+   "task": "Revisa y firma el DEUC y la documentación administrativa (sobre A)",
+   "cite": "PCAP p.7 · PCAP p.16–17",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -6,
+   "task": "Redacta la memoria técnica de máximo 60 páginas en Arial 12, en catalán (sobre B)",
+   "cite": "PCAP p.5–6 · PCAP p.7",
+   "help": "Guía de la memoria (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Prepara el anexo 1 con el precio de 2027 y 2028, el precio por hora y la reducción de incidencias (sobre C)",
+   "cite": "PCAP p.42",
+   "help": "Simulador de precio (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El apartado A.2 dice que no hay lotes, pero la cláusula 35 y el presupuesto hablan de dos contratos independientes",
+   "cite": "PCAP p.2 · PCAP p.39"
+  },
+  {
+   "text": "El presupuesto aparece como 98.000 € sin IVA (C.2) y como base con IVA (3.2); la solvencia usa 118.580 €",
+   "cite": "PCAP p.2 · PCAP p.4 · PCAP p.10"
+  },
+  {
+   "text": "El modelo de oferta exige un precio conjunto para las dos entidades",
+   "cite": "PCAP p.42"
+  },
+  {
+   "text": "El apartado K suma 49 puntos de juicio de valor, pero la tabla indica 45",
+   "cite": "PCAP p.5–6"
+  },
+  {
+   "text": "La hora de cierre figura como 13:00 en los datos del anuncio y el pliego tiene una plantilla sin rellenar",
+   "cite": "PCAP p.17"
+  }
+ ]
+}

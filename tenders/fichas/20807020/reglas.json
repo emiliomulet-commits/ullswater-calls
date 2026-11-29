@@ -1,0 +1,254 @@
+{
+ "schema": 1,
+ "id": "20807020",
+ "reviewed": "2026-11-29",
+ "title": "Renovación del cortafuegos perimetral del Ayuntamiento de Paterna",
+ "buyer": "Ayuntamiento de Paterna",
+ "buyer_key": "Junta de Gobierno del Ayuntamiento de Paterna",
+ "province": "Valencia",
+ "cpv": "48730000",
+ "ref": "172/2026/148",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=0YzRPVpj9%2FEIYE3ZiZ%2BxmQ%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "14:00",
+ "questions_until": "2026-12-03",
+ "questions_cite": "PCAP p.41 · PCAP p.8",
+ "opening_days": null,
+ "opening_cite": "PCAP p.13",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Firewall, licencias de 5 años, cables, transceptores, migración, garantía y bolsa de horas (sin lotes)",
+   "budget": 87920.64,
+   "months": 60
+  }
+ ],
+ "lots_cite": "PCAP p.33–36",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: una única oferta por el total.",
+ "lots_rule_cite": "PCAP p.33",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor de los 3 últimos ejercicios de al menos 1,5 veces el valor estimado (131.880,96 €)",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos ejercicios cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.37–38",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil (o resumen del modelo 390 si eres autónomo sin inscripción)"
+  },
+  {
+   "id": "activity",
+   "kind": "yesno",
+   "label": "Actividad",
+   "rule": "Tu actividad u objeto social debe coincidir con el objeto del contrato",
+   "question": "¿Tu actividad o objeto social incluye la venta, instalación y configuración de cortafuegos?",
+   "cite": "PCAP p.37",
+   "proof": "Estatutos o escritura de constitución"
+  },
+  {
+   "id": "partner",
+   "kind": "yesno",
+   "label": "Partner del fabricante",
+   "rule": "Partner oficial del fabricante con certificación",
+   "question": "¿Eres partner oficial con certificación del fabricante del cortafuegos ofertado?",
+   "cite": "PCAP p.38",
+   "proof": "Certificado de partner del fabricante"
+  },
+  {
+   "id": "engineer",
+   "kind": "yesno",
+   "label": "Ingeniero certificado",
+   "rule": "Al menos un ingeniero con certificación de especialista del fabricante en la solución propuesta",
+   "question": "¿Tienes al menos un ingeniero con certificación de especialista del fabricante en la solución que ofreces?",
+   "cite": "PCAP p.38",
+   "proof": "Certificado del ingeniero"
+  },
+  {
+   "id": "implant",
+   "kind": "number_min",
+   "min": 4,
+   "label": "Implantaciones de clúster",
+   "rule": "Más de 3 implantaciones de clúster de cortafuegos en empresas u organismos públicos",
+   "question": "¿Cuántas implantaciones de clúster de cortafuegos has hecho en empresas u organismos públicos?",
+   "unit": "implantaciones",
+   "cite": "PCAP p.38",
+   "proof": "Certificados o referencias de clientes"
+  },
+  {
+   "id": "cpstic",
+   "kind": "yesno",
+   "label": "Catálogo CPSTIC",
+   "rule": "El firewall ofertado debe figurar en el Catálogo de Productos de Seguridad TIC (CPSTIC)",
+   "question": "¿El modelo que ofreces figura en el Catálogo CPSTIC del Centro Criptológico Nacional?",
+   "cite": "PCAP p.38",
+   "proof": "Ficha del catálogo CPSTIC"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Precio del suministro (5 años)",
+   "pts": 85,
+   "formula": "linear_min",
+   "how": "El precio no puede superar 87.920,64 € sin IVA. La mayor baja recibe 85 puntos y el resto se reparte de forma proporcional con una regla de tres inversa.",
+   "note": "Puntuación proporcional inversa a la oferta de 5 años.",
+   "cite": "PCAP p.39"
+  },
+  {
+   "id": "price_hour",
+   "kind": "price",
+   "name": "Precio por hora de asistencia técnica",
+   "pts": 15,
+   "formula": "linear_min",
+   "ceiling": 103.34,
+   "how": "Precio por hora sin IVA, con máximo de 103,34 €. La mayor baja recibe 15 puntos y el resto se reparte de forma proporcional con una regla de tres inversa.",
+   "note": "Puntuación proporcional inversa al precio por hora.",
+   "cite": "PCAP p.39"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.40",
+  "note": "El pliego pide justificar las bajas anormales, pero no fija el umbral numérico. No calculamos la baja anormal hasta que el órgano lo concrete."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 100,
+  "note": "Bolsa de horas: máximo 20 h/año × 5 años según el Anexo I (PCAP p.35–36). El PPT habla de al menos 15 h/año (PPT p.2). El pliego no indica las horas de instalación."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.38"
+ },
+ "risk_flags": [
+  {
+   "id": "single_payment",
+   "label": "Pago único del licenciamiento (77.586,64 € sin IVA) tras recepción y verificación",
+   "cite": "PCAP p.36",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades según la Ley 9/2017 sin importes fijados; incumplir criterios ofertados es causa de resolución",
+   "cite": "PCAP p.41",
+   "weight": 2
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía integral de 5 años in situ y sustitución de equipos descatalogados",
+   "cite": "PCAP p.41 · PPT p.3",
+   "weight": 2
+  },
+  {
+   "id": "vendor_lock",
+   "label": "Solo un fabricante cumple el modelo exigido: dependencia de un proveedor",
+   "cite": "PCAP p.33 · PCAP p.38",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "La solvencia económica puede integrarse con otra entidad. La experiencia técnica solo si la otra entidad hace trabajos de instalación en un contrato de suministro, que es el caso.",
+  "ute": true,
+  "subcontracting": "Permitida salvo configuración, migración, pruebas y bolsa de horas",
+  "cite": "PCAP p.6–7 · PCAP p.12 · PCAP p.40"
+ },
+ "specific_checks": [
+  {
+   "text": "Sin partner oficial certificado, un ingeniero con certificación de especialista y más de 3 implantaciones de clúster en organismos públicos no cumples la solvencia técnica",
+   "cite": "PCAP p.38"
+  },
+  {
+   "text": "El firewall ofertado debe estar en el Catálogo CPSTIC; si no, no puedes presentar el modelo",
+   "cite": "PCAP p.38"
+  },
+  {
+   "text": "Antes de formalizar hay que declarar dónde están los servidores que tratan datos del Ayuntamiento",
+   "cite": "PCAP p.42"
+  },
+  {
+   "text": "Tienes que tener el certificado de reciclado del material retirado, que es condición especial de ejecución",
+   "cite": "PCAP p.40 · PPT p.3"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Revisa tu condición de partner, el certificado del ingeniero y el modelo en el catálogo CPSTIC",
+   "cite": "PCAP p.38",
+   "help": "Requisitos de solvencia técnica (este diagnóstico)"
+  },
+  {
+   "when": -7,
+   "task": "Reúne las cuentas anuales depositadas de los 3 últimos ejercicios y las referencias de implantaciones",
+   "cite": "PCAP p.37–38",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -5,
+   "task": "Prepara el sobre de criterios cifrados: oferta del Anexo II (precio de 5 años y precio por hora) y plan de migración",
+   "cite": "PCAP p.38–39 · PCAP p.43",
+   "help": "Calculadora de oferta (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Firma la declaración responsable (Anexo III), la declaración de ubicación de servidores y el certificado de reciclado",
+   "cite": "PCAP p.38–39 · PCAP p.42 · PCAP p.40",
+   "help": "Borrador de declaración (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El expediente es 172/2026/148 en el Anexo III, pero las facturas citan «Expt. 229/2026/29»",
+   "cite": "PCAP p.44 · PCAP p.36–37"
+  },
+  {
+   "text": "La bolsa de horas es de al menos 15 h/año en el PPT y de un máximo de 20 h/año en el Anexo I, que calcula el presupuesto con 20",
+   "cite": "PPT p.2 · PCAP p.35–36"
+  },
+  {
+   "text": "El Anexo I fija 2 sobres; la cláusula 24 describe 3",
+   "cite": "PCAP p.38 · PCAP p.12"
+  },
+  {
+   "text": "El plan de migración se pide en el sobre de criterios cifrados, pero no puntúa",
+   "cite": "PCAP p.38–39"
+  },
+  {
+   "text": "La cláusula 10 remite a un apartado del Anexo I que no menciona prórroga",
+   "cite": "PCAP p.4 · PCAP p.37"
+  },
+  {
+   "text": "La cláusula 41 remite al apartado 5 del Anexo I para el 10 % de incremento de unidades, y el apartado 5 no lo recoge",
+   "cite": "PCAP p.28–29 · PCAP p.35–36"
+  },
+  {
+   "text": "El pliego pide justificar las bajas anormales, pero el Anexo I no fija el umbral numérico",
+   "cite": "PCAP p.9 · PCAP p.40"
+  },
+  {
+   "text": "El pliego no indica la fecha de cierre; la fecha de 9 de diciembre de 2026 a las 14:00 viene de los datos del anuncio",
+   "cite": "PCAP p.8 · PCAP p.37"
+  },
+  {
+   "text": "Para cobrar se pide un «informe de cumplimiento de C.E.E.», sin definir su contenido",
+   "cite": "PCAP p.40 · PCAP p.36"
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+{
+ "schema": 1,
+ "id": "20957159",
+ "reviewed": "2026-11-29",
+ "title": "Renovación de licencias y soporte del ERP Microsoft Dynamics AX de una mutua",
+ "buyer": "umivale Activa, Mutua Colaboradora con la Seguridad Social número 3",
+ "buyer_key": "umivale Activa, Mutua Colaboradora con la Seguridad Social número 3",
+ "province": "Valencia",
+ "cpv": "48000000",
+ "ref": "SUM-26-0366-PA",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=ddw4eBk2TOzI8aL3PRS10Q%3D%3D",
+ "deadline": "2026-12-04",
+ "deadline_time": "14:00",
+ "questions_until": "2026-11-28",
+ "questions_cite": "PCAP p.9",
+ "opening_days": 10,
+ "opening_cite": "PCAP p.26",
+ "platform": "Portal de licitación de umivale Activa (Plataforma de Contratación del Sector Público)",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Licencias y soporte de Microsoft Dynamics AX 2012 R3 (todo el contrato)",
+   "budget": 162000,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.3",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Contrato sin lotes: se adjudica una única oferta por el conjunto.",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "partner",
+   "kind": "yesno",
+   "label": "Partner Microsoft",
+   "rule": "Certificado en vigor como Partner de Soluciones Microsoft",
+   "question": "¿Tienes certificado en vigor como Partner de Soluciones Microsoft?",
+   "cite": "PCAP p.7",
+   "proof": "Certificado del fabricante en vigor"
+  },
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 288000,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios en el mejor de los últimos 3 años de al menos 288.000 €",
+   "question": "¿Cuál fue tu volumen anual de negocios en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Cuentas anuales depositadas o modelo oficial de la AEAT"
+  },
+  {
+   "id": "supplies",
+   "kind": "yesno",
+   "label": "Suministros similares",
+   "rule": "Relación de suministros de igual o similar naturaleza en los últimos 3 años, con importe, fecha y destinatario (el pliego no fija importe mínimo)",
+   "question": "¿Puedes acreditar suministros de software similares en los últimos 3 años, con importe, fecha y cliente?",
+   "cite": "PCAP p.6",
+   "proof": "Declaración responsable con importes, fechas y destinatarios"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "linear_min",
+   "how": "La oferta más baja obtiene 100 puntos y el resto se puntúa según una fórmula proporcional. El texto del pliego no reproduce la fórmula (va en imagen).",
+   "cite": "PCAP p.7–8",
+   "note": "Supuesta lineal respecto a la oferta más baja hasta confirmar la fórmula exacta de la imagen del pliego."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 15,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.8",
+  "note": "Con dos licitadores el umbral es del 30 % sobre la otra oferta; con tres o más, del 15 % sobre la media aritmética. Con una sola oferta no hay presunción de anormalidad. El motor usa el umbral de tres o más."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 10,
+  "note": "Estimación nuestra: gestión de la renovación con el fabricante y activación. El pliego no indica horas."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.5",
+  "note": "No se exige garantía provisional ni definitiva."
+ },
+ "risk_flags": [
+  {
+   "id": "penalty_10",
+   "label": "Penalidad del 10 % de la factura del mes del incumplimiento",
+   "cite": "PCAP p.7",
+   "weight": 2
+  },
+  {
+   "id": "single_payment",
+   "label": "Pago único anual solo tras acreditar la activación y la documentación del fabricante",
+   "cite": "PPT p.5",
+   "weight": 2
+  },
+  {
+   "id": "partner_cert",
+   "label": "Certificado de Partner Microsoft exigido al presentar la oferta y al formalizar",
+   "cite": "PCAP p.7 · PCAP p.25",
+   "weight": 3
+  },
+  {
+   "id": "no_subcontract",
+   "label": "Prestación principal no subcontratable: debes ejecutarla tú",
+   "cite": "PCAP p.5",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite basarse en la solvencia de otras entidades con compromiso escrito de disponer de esos medios durante todo el contrato",
+  "ute": true,
+  "subcontracting": false,
+  "cite": "PCAP p.21–22 · PCAP p.5"
+ },
+ "specific_checks": [
+  {
+   "text": "Tu certificado de Partner de Soluciones Microsoft debe estar en vigor al presentar la oferta y seguir vigente al formalizar el contrato",
+   "cite": "PCAP p.25 · PCAP p.7"
+  },
+  {
+   "text": "Tu volumen anual de negocios debe alcanzar 288.000 € en el mejor de los últimos 3 años",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "Solo puedes presentar una oferta y no puedes figurar en más de una unión temporal",
+   "cite": "PCAP p.23"
+  },
+  {
+   "text": "La oferta económica va sin IVA, con dos decimales, nunca por encima del presupuesto y nunca en 0 €",
+   "cite": "PCAP p.7 · PCAP p.25"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -5,
+   "task": "Revisa el certificado de Partner Microsoft y la solvencia de 288.000 € (sobre A)",
+   "cite": "PCAP p.6–7 · PCAP p.9",
+   "help": "Lista de comprobación (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Prepara la declaración responsable (Anexo I) y el certificado de la cuenta bancaria (sobre A)",
+   "cite": "PCAP p.9 · PCAP p.24",
+   "help": "Borrador del Anexo I (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Prepara la oferta económica sin IVA, con dos decimales, en el Anexo II o en el Portal (sobre C)",
+   "cite": "PCAP p.25",
+   "help": "Calculadora de oferta (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Prueba la aplicación PLYCA-Empresas (Java 1.7.0) y el tamaño de los ficheros (máximo 8 MB)",
+   "cite": "PCAP p.10",
+   "help": "Guía de envío (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Prepara la huella electrónica como plan de contingencia y el envío por correo",
+   "cite": "PCAP p.10–11",
+   "help": "Guía de contingencia (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Fechas de inicio distintas: el PPT da del 30/12/2026 al 29/12/2027 y el PCAP indica inicio el 01/01/2027",
+   "cite": "PPT p.4 · PCAP p.5"
+  },
+  {
+   "text": "Facturación: el PPT prevé un pago único anual y el PCAP habla de facturas mensuales y de penalidades sobre la factura del mes",
+   "cite": "PPT p.5 · PCAP p.19 · PCAP p.7"
+  },
+  {
+   "text": "Sobres: el PCAP describe A y C, pero menciona un Sobre B de juicio de valor sin criterios de ese tipo",
+   "cite": "PCAP p.9 · PCAP p.23"
+  },
+  {
+   "text": "La fórmula de puntuación del precio está solo en imagen y no aparece en el texto",
+   "cite": "PCAP p.7–8"
+  },
+  {
+   "text": "El seguro de responsabilidad civil se exige «cuando proceda», sin importe fijado",
+   "cite": "PCAP p.29"
+  },
+  {
+   "text": "Los anexos I y II no se han recibido; no podemos comprobar su contenido",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "El plazo de preguntas (28 de noviembre) ya ha terminado a fecha de hoy (29 de noviembre)",
+   "cite": "PCAP p.9"
+  }
+ ]
+}

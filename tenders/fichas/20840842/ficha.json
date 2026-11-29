@@ -1,0 +1,814 @@
+{
+ "id": "20840842",
+ "ref": "EJIE-2026-133",
+ "reviewed": "2026-11-29",
+ "title": "Migración de las aplicaciones de NB29 a WebLogic 14, sin el framework Geremua",
+ "title_official": "Servicio de migración a WEBLOGIC 14 y eliminación de la dependencia del framework Geremua en las aplicaciones del back office de NB29.",
+ "buyer": "EJIE, S.A. (Sociedad Informática del Gobierno Vasco)",
+ "unit": "El pliego no indica la unidad gestora. El servicio lo usa el Departamento de Industria, Transición Energética y Sostenibilidad.",
+ "place": "Vitoria-Gasteiz (País Vasco)",
+ "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso755050/es_doc/index.html",
+ "published": "2026-11-04",
+ "deadline": "2026-12-04",
+ "deadline_time": "10:00",
+ "questions_until": "2026-11-22",
+ "docs": {
+  "PCAP": {
+   "label": "Pliego de cláusulas administrativas particulares (PCAP), con sus anexos",
+   "file": "01_Legal.pdf",
+   "pages": 165
+  },
+  "PPT": {
+   "label": "Pliego de prescripciones técnicas (PPT, también llamado PCT)",
+   "file": "02_Technical.pdf",
+   "pages": 32
+  }
+ },
+ "tags": {
+  "level": "Empresa pública autonómica (EJIE)",
+  "where": "Vitoria-Gasteiz, País Vasco",
+  "contract": "Servicios",
+  "sector": "Consultoría y programación de software (CPV 72266000)",
+  "size": "Grande (más de 1 M€)",
+  "deadline": "Cierra en 5 días",
+  "procedure": "Abierto (sujeto a regulación armonizada)",
+  "funds": "Sin cofinanciación europea marcada",
+  "lots": "1 lote (sin lotes)",
+  "award": "Calidad-precio (49 % juicio de valor)"
+ },
+ "verdict": {
+  "opportunity": "media",
+  "difficulty": "alta",
+  "text": "Oportunidad para integradores o consultoras con experiencia real en Java/J2EE, Geremua o tramitación electrónica, y con certificado ENS de categoría MEDIA ya obtenido. La solvencia técnica exige 200.000 € en migraciones y 300.000 € en Geremua o tramitación, y el certificado ENS debe estar listo antes de adjudicar. Se gana en el documento técnico (49 puntos, con un mínimo de 24,5) y en un precio bien calculado. Para una pyme sin referencias en migraciones WebLogic el reto es grande, y con 5 días para presentar no es viable empezar de cero."
+ },
+ "summary": [
+  "EJIE, la empresa pública de informática del Gobierno Vasco, busca un equipo que migre las aplicaciones de back office de NB29 (Departamento de Industria) a WebLogic 14 y elimine la dependencia del framework Geremua.",
+  "Es un único contrato de 1.043.336 € sin IVA (1.262.436,56 € con IVA), con 21 meses estimados y precio cerrado «llave en mano». No se divide en lotes.",
+  "Puntúa el precio (46 puntos, de forma proporcional), un compromiso de paridad (5) y 49 puntos de juicio de valor: plan de trabajo (9), propuesta de solución (31) y equipo (9). Hay que llegar a 24,5 puntos técnicos para seguir.",
+  "Piden certificado ENS (Esquema Nacional de Seguridad) de categoría MEDIA antes de la adjudicación y una solvencia técnica de 200.000 € en migraciones, más 300.000 € en Geremua o tramitación telemática.",
+  "Las ofertas se presentan por KontratazioA hasta el 4 de diciembre de 2026 a las 10:00, en tres archivos. El plazo de consultas venció el 22 de noviembre."
+ ],
+ "sections": [
+  {
+   "key": "what",
+   "h": "Qué se contrata y para quién",
+   "items": [
+    [
+     "Objeto",
+     "Migrar a WebLogic 14 las aplicaciones activas del back office de NB29, eliminando la dependencia del framework Geremua, en desarrollo, pruebas y producción. Incluye análisis, construcción, pruebas, despliegue y documentación.",
+     "PCAP 12 · PPT 6–7"
+    ],
+    [
+     "Alcance",
+     "17 secciones (de Alta Tensión a Registro de agentes) y 13 aplicaciones comunes con capa de presentación Geremua. Quedan fuera Baja Tensión y la migración integral de los módulos del núcleo, aunque sí entran sus adaptaciones.",
+     "PPT 6 · PPT 14–18"
+    ],
+    [
+     "Forma de ejecución",
+     "Migración progresiva por secciones, en el orden que fije EJIE. Durante el proceso convivirán funciones ya migradas con componentes que siguen en WebLogic 11.",
+     "PPT 6–8"
+    ],
+    [
+     "Para quién",
+     "Departamento de Industria, Transición Energética y Sostenibilidad del Gobierno Vasco, dentro del Plan de modernización de sus sistemas.",
+     "PCAP 11"
+    ],
+    [
+     "Por qué se contrata",
+     "Las plataformas actuales (WebLogic 11, Java SE 6 y Geremua) están fuera de soporte. Esto impide aplicar parches de seguridad y limita la evolución del sistema.",
+     "PCAP 11 · PPT 12"
+    ],
+    [
+     "Lugar",
+     "Trabajo en remoto desde las dependencias del adjudicatario. Las reuniones presenciales se harán donde indique EJIE, preferentemente en sus instalaciones de Vitoria-Gasteiz.",
+     "PCAP 21–22"
+    ],
+    [
+     "Metodología",
+     "ARINbide-Adaptativo (variante de Scrum con prácticas de XP) y PROBAMET para pruebas, con el modelo SQA de EJIE. El nivel de cumplimiento se concreta al inicio del proyecto.",
+     "PPT 20–21"
+    ]
+   ]
+  },
+  {
+   "key": "lots",
+   "h": "Lotes",
+   "lots": [
+    {
+     "n": 1,
+     "label": "Servicio completo de migración (sin lotes)",
+     "fee": 1043336.0,
+     "months": 21
+    }
+   ],
+   "cite": "PCAP 12 · PCAP 17",
+   "note": "No hay lotes. El pliego lo justifica: una estrategia única de migración y una responsabilidad técnica unificada evitan repetir la curva de aprendizaje entre adjudicatarios. Las 21 meses son estimados desde la formalización. El plazo máximo de fin es el 31/12/2028."
+  },
+  {
+   "key": "money",
+   "h": "Cuánto vale",
+   "items": [
+    [
+     "Presupuesto base",
+     "1.043.336,00 € sin IVA. Con IVA, 1.262.436,56 €. El pliego no escribe el tipo de IVA, pero la diferencia de 219.100,56 € equivale al 21 %.",
+     "PCAP 17"
+    ],
+    [
+     "Valor estimado",
+     "1.252.003,20 €, que suma 208.667,20 € de modificaciones previstas (20 %) al presupuesto.",
+     "PCAP 19"
+    ],
+    [
+     "Sistema de precio",
+     "Precio total cerrado «llave en mano». Las ofertas que superen el presupuesto sin IVA se rechazan. Las horas por perfil (23.000 h) son orientativas y no vinculantes.",
+     "PCAP 17–18 · PCAP 20"
+    ],
+    [
+     "Duración",
+     "21 meses estimados desde la formalización, con fecha fin máxima el 31/12/2028.",
+     "PCAP 12–13"
+    ],
+    [
+     "Prórrogas",
+     "No hay.",
+     "PCAP 13"
+    ],
+    [
+     "Revisión de precios",
+     "No.",
+     "PCAP 20"
+    ],
+    [
+     "Modificaciones previstas",
+     "Hasta el 20 % del precio inicial (208.667,20 €) solo para soporte, corrección y estabilización tras la puesta en producción, con informe técnico de EJIE.",
+     "PCAP 19 · PCAP 22–23"
+    ],
+    [
+     "Subrogación de personal",
+     "No se contempla.",
+     "PCAP 17 · PCAP 61"
+    ],
+    [
+     "Facturación",
+     "10 % a la aceptación del análisis y diseño (2027). 30 % a la implantación del 30 % de secciones (2027). 30 % al 70 % (2028). 30 % a la aceptación definitiva (2028).",
+     "PCAP 21"
+    ],
+    [
+     "Financiación",
+     "Encargo 27/004 con partida presupuestaria de 2026 del propio EJIE. No hay cofinanciación FEDER marcada.",
+     "PCAP 19"
+    ]
+   ]
+  },
+  {
+   "key": "can",
+   "h": "¿Puedo presentarme?",
+   "items": [
+    [
+     "Clasificación",
+     "No se exige.",
+     "PCAP 42"
+    ],
+    [
+     "Solvencia económica",
+     "Las casillas de volumen de negocios y de seguro de riesgos profesionales aparecen sin marcar. El pliego no fija cifra económica.",
+     "PCAP 32–33"
+    ],
+    [
+     "Solvencia técnica",
+     "Entre 2022 y 2026: servicios de migración, modernización o transformación de aplicaciones por al menos 200.000 € sin IVA. Además, 300.000 € en sistemas con Geremua, UDA, Spring o similar, y 300.000 € en tramitación telemática; en ambos casos cada servicio debe sumar al menos 100.000 €.",
+     "PCAP 32–33"
+    ],
+    [
+     "Cómo se acredita",
+     "Certificados de buena ejecución. Si el cliente es EJIE, basta una declaración responsable con documentos que la respalden. Solo los presenta la empresa que quede mejor puntuada.",
+     "PCAP 33–34"
+    ],
+    [
+     "Equipo mínimo",
+     "Jefe de proyecto (100 % titulado; 4 años en los últimos 5 en gestión de proyectos J2EE y tramitación). Arquitecto de solución (100 % titulado; 3 años en arquitectura de migraciones Java/JEE). Analista funcional/QA, analista programador y programador (70 % del equipo cada perfil; 3 años en J2EE, tramitación y Geremua/UDA/Spring).",
+     "PCAP 34–35"
+    ],
+    [
+     "Experiencia sin doble cómputo",
+     "Si una persona trabajó en varios proyectos a la vez, ese periodo cuenta una sola vez.",
+     "PCAP 35"
+    ],
+    [
+     "Certificación ENS",
+     "Certificado de Conformidad con el ENS de categoría MEDIA, de organismo independiente, en vigor y con alcance que identifique a la organización y a los sistemas del servicio. Se aporta antes de la adjudicación. Si estás en proceso de certificación puedes presentar oferta, pero sin el certificado queda excluida.",
+     "PCAP 29–30 · PCAP 42"
+    ],
+    [
+     "Empresas que intervienen",
+     "El certificado ENS debe cubrir también a subcontratistas, empresas de UTE, empresas del grupo y terceros que participen en los trabajos.",
+     "PCAP 29 · PCAP 38"
+    ],
+    [
+     "Seguros",
+     "El pliego no exige seguros específicos («No aplica»).",
+     "PCAP 19 · PCAP 60"
+    ],
+    [
+     "UTE e integración de solvencia",
+     "Se admiten. Puedes usar medios de otra empresa (vinculada o tercera) si presenta su DEUC y pone esos medios a disposición del contrato. Una UTE debe constituirse formalmente solo si gana.",
+     "PCAP 66 · PCAP 70–72"
+    ],
+    [
+     "Empresas de nueva creación",
+     "Las que tengan menos de 5 años pueden acreditar la solvencia por otros medios previstos en el pliego.",
+     "PCAP 64"
+    ],
+    [
+     "Plan de igualdad",
+     "Si la empresa tiene más de 50 personas trabajadoras, debe tener plan de igualdad inscrito y declararlo en la licitación.",
+     "PCAP 38 · PCAP 70"
+    ],
+    [
+     "Incompatibilidades",
+     "No pueden presentarse las empresas que hayan participado en la preparación del contrato o asesorado a EJIE, salvo que justifiquen que no falsean la competencia.",
+     "PCAP 65 · PCAP 68"
+    ],
+    [
+     "Idiomas",
+     "Las aplicaciones, páginas, mensajes y manuales de usuario deben estar en euskera y castellano.",
+     "PPT 22 · PPT 27"
+    ]
+   ]
+  },
+  {
+   "key": "win",
+   "h": "Cómo se gana",
+   "criteria": [
+    {
+     "name": "Oferta económica",
+     "pts": 46,
+     "kind": "fórmula",
+     "how": "Puntos = 46 × precio más bajo de todas las ofertas ÷ tu precio. Máximo 46 para la oferta más barata."
+    },
+    {
+     "name": "Compromiso de paridad",
+     "pts": 5,
+     "kind": "fórmula",
+     "how": "5 puntos si te comprometes a que al menos el 40 % de la plantilla que ejecuta el contrato sean mujeres, o un 15 % por encima de la media de la EPA para tu sector. 0 si no."
+    },
+    {
+     "name": "Plan de trabajo",
+     "pts": 9,
+     "kind": "juicio de valor",
+     "how": "Escalones de 0 %, 25 %, 50 %, 75 % o 100 % de los 9 puntos, según calidad, coherencia y adaptación a la migración progresiva por secciones."
+    },
+    {
+     "name": "Propuesta de solución de alto nivel",
+     "pts": 31,
+     "kind": "juicio de valor",
+     "how": "Escala de 11 niveles, de 0 % a 100 % de los 31 puntos (Deficiente, No aporta valor, Muy baja, Reducida, Básica, Media, Buena, Notable, Interesante, Excelente, Superior). Valora riesgos propios, estrategia de migración y de pruebas."
+    },
+    {
+     "name": "Equipo de trabajo (anonimizado)",
+     "pts": 9,
+     "kind": "juicio de valor",
+     "how": "0 %, 25 %, 60 % o 100 % de los 9 puntos según el detalle de perfiles, funciones y horas por fase."
+    }
+   ],
+   "cite": "PCAP 43–51",
+   "items": [
+    [
+     "Juicio de valor",
+     "Umbral mínimo de 24,5 puntos sobre 49. Por debajo, la oferta queda fuera. Máximo 50 páginas en Arial 11, con el índice exigido. No puede incluir datos del sobre de fórmulas.",
+     "PCAP 26 · PCAP 51 · PCAP 54"
+    ],
+    [
+     "Puntuación cero",
+     "Si la oferta no se ajusta al pliego técnico, puntúa cero y queda excluida.",
+     "PCAP 53"
+    ],
+    [
+     "Baja anormal",
+     "Con tres o más ofertas: más de 20 puntos por debajo de la media aritmética. Con dos ofertas: más de 20 puntos por debajo de la otra. Con una sola: más de 25 % por debajo del presupuesto.",
+     "PCAP 52 · PCAP 55"
+    ],
+    [
+     "Desempate",
+     "Por orden: medidas de igualdad en el trabajo (número de medidas), sello de igualdad y porcentaje de plantilla con discapacidad. Esta información se aporta solo si hay empate.",
+     "PCAP 79"
+    ],
+    [
+     "Formato del Anexo I",
+     "Máximo dos decimales, sin decimales ocultos y sin celdas vacías. Cualquier fallo supone exclusión.",
+     "PCAP 32"
+    ]
+   ],
+   "insight": "El precio pesa 46 puntos, pero los 49 de juicio de valor deciden si pasas el umbral y cuánto te distingues. Un plan de trabajo y una estrategia de migración concretos, con riesgos propios y pruebas de equivalencia funcional, valen más que una rebaja aislada. Una baja muy agresiva puede disparar la anormalidad."
+  },
+  {
+   "key": "when",
+   "h": "Qué entregar y cuándo",
+   "items": [
+    [
+     "Plazo",
+     "Hasta el 4 de diciembre de 2026 a las 10:00, solo por KontratazioA (licitación electrónica de Gobierno Vasco).",
+     "Anuncio · PCAP 31"
+    ],
+    [
+     "Preguntas",
+     "Las consultas se envían por correo a ContratacionEJIE@ejie.eus, con asunto «Consulta sobre el expediente EJIE-2026-133». Deben llegar 12 días antes del cierre (hasta el 22 de noviembre) para tener respuesta garantizada. Ese plazo ya ha vencido.",
+     "PCAP 2"
+    ],
+    [
+     "Archivo 1: capacidad y solvencia",
+     "DEUC (sin apartados A a D si declaras el cumplimiento global), anexos del pliego (I a VII, X, XIX, XX, XXII) y compromiso de UTE si lo hay.",
+     "PCAP 25 · PCAP 47–48"
+    ],
+    [
+     "Archivo 2: fórmulas",
+     "Anexo I con el precio sin IVA, máximo dos decimales y el compromiso de paridad.",
+     "PCAP 27 · PCAP 50"
+    ],
+    [
+     "Archivo 3: juicio de valor",
+     "Plan de trabajo, propuesta de solución y equipo, en máximo 50 páginas, con el índice exigido. Sin datos económicos.",
+     "PCAP 26 · PCAP 51"
+    ],
+    [
+     "Mantener la oferta",
+     "Tres meses.",
+     "PCAP 68"
+    ],
+    [
+     "Adjudicación",
+     "Plazo de dos meses (ampliable 15 días hábiles si hay ofertas anormales).",
+     "PCAP 68–69"
+    ],
+    [
+     "Documentación previa",
+     "La empresa propuesta tiene 10 días hábiles para presentar la documentación. Si no lo hace, paga el 3 % del presupuesto sin IVA.",
+     "PCAP 80"
+    ],
+    [
+     "Formalización",
+     "En 15 días hábiles desde la notificación de la adjudicación.",
+     "PCAP 80"
+    ],
+    [
+     "Garantías",
+     "Provisional: casilla sin marcar (el pliego deja el importe en blanco; el tope sería 3 %). Definitiva: 5 % del precio final sin IVA.",
+     "PCAP 14–15"
+    ],
+    [
+     "Apertura",
+     "Por fases: primero el archivo de juicio de valor, luego el de fórmulas, que no es público. El pliego no fija fecha.",
+     "PCAP 75–76"
+    ],
+    [
+     "Visita",
+     "El pliego no lo indica.",
+     ""
+    ],
+    [
+     "Regulación armonizada y recurso",
+     "Sí es procedimiento sujeto a regulación armonizada. Cabe recurso especial en materia de contratación (art. 44 LCSP), al superar 100.000 € de valor estimado, en 15 días hábiles.",
+     "PCAP 2 · PCAP 77.1"
+    ],
+    [
+     "Garantía del servicio",
+     "1 año desde la aceptación completa del trabajo.",
+     "PCAP 22"
+    ]
+   ]
+  },
+  {
+   "key": "risk",
+   "h": "Riesgos y letra pequeña",
+   "groups": [
+    {
+     "h": "Cobro",
+     "items": [
+      [
+       "Pagos por hitos",
+       "Cuatro facturas de 10 %, 30 %, 30 % y 30 %, vinculadas a aceptaciones de EJIE. El último cobro llega en 2028.",
+       "PCAP 21"
+      ],
+      [
+       "Facturas sujetas a validación",
+       "Cada factura pasa por la validación del responsable de EJIE antes del pago.",
+       "PCAP 24 · PCAP 27"
+      ],
+      [
+       "Sin ajuste de precio",
+       "No hay revisión de precios ni derecho a cobrar más por retrasos, cambios o estabilización (salvo la modificación del 20 %).",
+       "PCAP 20 · PCAP 23"
+      ]
+     ]
+    },
+    {
+     "h": "Penalidades",
+     "items": [
+      [
+       "Tope general",
+       "La suma de penalidades no supera el 10 % del precio.",
+       "PCAP 23"
+      ],
+      [
+       "Hitos de entrega",
+       "Análisis y diseño (14/06/2027): 1 % por semana, máximo 3 %. Entrega del 30 % (04/10/2027): 2 % por semana, máximo 10 %. Entregas del 70 % (03/04/2028) y del 100 % (02/10/2028): 2 % y luego 0,29 % por día, máximo 10 %.",
+       "PCAP 24"
+      ],
+      [
+       "Demora general",
+       "0,60 € por cada 1.000 € del precio sin IVA, por día. Cada múltiplo del 5 % permite resolver el contrato.",
+       "PCAP 94–95"
+      ],
+      [
+       "Incidencias de seguridad",
+       "Leve (≤16 puntos): 1 % de la factura mensual. Grave (17 a 31): 3 %. Muy grave (≥32): 5 %.",
+       "PCAP 25–27"
+      ],
+      [
+       "Subcontratación indebida",
+       "Penalidad del 50 % del importe del subcontrato, o resolución si se incumple la obligación principal.",
+       "PCAP 94"
+      ],
+      [
+       "Retirada de la oferta",
+       "3 % del presupuesto sin IVA.",
+       "PCAP 94"
+      ]
+     ]
+    },
+    {
+     "h": "Obligaciones y ejecución",
+     "items": [
+      [
+       "Estabilización sin coste",
+       "Hay que corregir sin coste las incidencias imputables a la migración, incluidas las de componentes compartidos y las de cambios de AMS que te corresponda incorporar.",
+       "PPT 8–10"
+      ],
+      [
+       "Equipo fijo",
+       "Los perfiles ofertados deben mantenerse. Cualquier cambio requiere aprobación previa de EJIE, con 15 días naturales de antelación; los dos primeros semanas del sustituto no son facturables.",
+       "PCAP 81–83 · PCAP 66–67"
+      ],
+      [
+       "Convenio colectivo",
+       "Hay que pagar el salario del convenio aplicable. Su incumplimiento grave y doloso lleva penalidades y resolución.",
+       "PCAP 53 · PCAP 67"
+      ],
+      [
+       "Seguridad",
+       "Equipos de administradores con MFA (FIDO2 o app homologada), EDR y EPP, y VPN o SSE-ZTNA compatible con EJIE. Notificar incidentes el mismo día.",
+       "PCAP 87–88 · PCAP 24–27"
+      ],
+      [
+       "Plan de contingencia",
+       "Obligatorio dentro de la oferta, con respuesta ante instalaciones, tecnología, brechas de seguridad, bajas y vacaciones.",
+       "PCAP 88–89"
+      ],
+      [
+       "Privacidad",
+       "Privacidad desde el diseño, con medidas esenciales (entornos seguros, anonimizar datos, software actualizado, auditoría de código, HTTPS). Su incumplimiento lleva penalidades.",
+       "PPT 18–19"
+      ],
+      [
+       "Inteligencia artificial",
+       "Si se usa IA generativa en el servicio, hay que avisar con un mes de antelación y tener autorización escrita.",
+       "PCAP 110 · PCAP 28"
+      ],
+      [
+       "Propiedad intelectual",
+       "El código, los diseños y la documentación son de EJIE. Hay que entregar fuentes, análisis funcional, diseño técnico y manuales.",
+       "PCAP 55–56 · PCAP 91–94"
+      ],
+      [
+       "Responsabilidad",
+       "Indemnización del 100 % del daño causado y el 50 % adicional, reclamable hasta 15 años después.",
+       "PCAP 91"
+      ],
+      [
+       "Subcontratación",
+       "Se admite sin porcentaje máximo. No hay tareas críticas excluidas. Hay que avisar 15 días naturales antes de formalizar y el pliego exige que la subcontrata cumpla la misma solvencia.",
+       "PCAP 16 · PCAP 98–100"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "errors",
+   "h": "Incoherencias en los pliegos",
+   "items": [
+    [
+     "Plazo de consultas",
+     "El PCAP dice que las consultas SARA se admiten hasta 23 días naturales tras la publicación del anuncio y, a la vez, exige 12 días antes del cierre. No queda claro cuál aplica. La fecha de publicación no figura en los datos recibidos.",
+     "PCAP 2 · Anuncio"
+    ],
+    [
+     "Versión de WebLogic",
+     "El pliego habla de WebLogic 14.1.2 y JDK 21, pero en otro punto dice solo «WebLogic 14». Además aclara que las diferencias de versión no dan derecho a modificar el contrato.",
+     "PPT 13 · PPT 26 · PPT 7"
+    ],
+    [
+     "Tope de penalidades",
+     "El tope general es del 10 % del precio, pero las penalidades por demora y las de seguridad no indican un límite propio.",
+     "PCAP 23 · PCAP 95 · PCAP 25–27"
+    ],
+    [
+     "Tabla de penalizaciones",
+     "En el PCAP la tabla aparece como «<Tabla Penalizaciones>» sin rellenar.",
+     "PCAP 24"
+    ],
+    [
+     "Lotes",
+     "Hay opción de lotes con una plantilla «<Lote 1: objeto 1>» sin rellenar, pero la casilla marcada es «No». Se entiende que no hay lotes.",
+     "PCAP 12"
+    ],
+    [
+     "Garantía provisional",
+     "La casilla está sin marcar y los campos de importe están en blanco.",
+     "PCAP 15"
+    ],
+    [
+     "Solvencia económica",
+     "Las casillas de solvencia económica están sin marcar, pero el DEUC se rellena con «cumplimiento global». Confirma con EJIE qué se pide.",
+     "PCAP 32–33 · PCAP 69"
+    ]
+   ],
+   "advice": "El plazo de consultas ya venció y EJIE no atenderá dudas fuera de plazo. Prepara la oferta con la lectura más prudente, incluye el coste de estabilización y la gestión de cambios de AMS en el precio, y deja clara la estrategia de migración en el archivo técnico."
+  }
+ ],
+ "headline": "EJIE busca quien migre a WebLogic 14 el back office de NB29",
+ "headline_em": "quien migre a WebLogic 14",
+ "lede": "EJIE contrata por 1.043.336 € sin IVA la migración de las aplicaciones de back office de NB29 a WebLogic 14, quitando el framework Geremua. Un único lote, 21 meses y solvencia técnica de 200.000 € en migraciones. La presentación cierra el 4 de diciembre de 2026 a las 10:00.",
+ "crumbs": "Licitaciones › España › Empresas públicas autonómicas › País Vasco",
+ "max_lots_per_bidder": 1,
+ "ti": {
+  "score": 95,
+  "cats": [
+   "dev",
+   "sw",
+   "ops",
+   "sec"
+  ],
+  "why": "Es un contrato de migración y desarrollo de software, así que la tecnología es el objeto mismo. No compra hardware ni licencias de forma explícita.",
+  "share": "Todo el contrato (1.043.336 € sin IVA): servicio de software en su totalidad.",
+  "buys": [
+   [
+    "Migración de aplicaciones",
+    "Migrar 17 secciones y 13 aplicaciones comunes del back office de NB29 desde Geremua, Struts 1, JDK 1.6 y WebLogic 11 a WebLogic 14 sobre JDK 21. La capa de presentación pasa a SPA con Vue 3, Pinia, Vue Router 4, Vite y Bootstrap 5, con servicios REST en Spring MVC.",
+    "PPT 6–7 · PPT 12–13"
+   ],
+   [
+    "Entornos",
+    "WebLogic 14 en desarrollo, pruebas y producción. Sobre Red Hat Enterprise Linux, Oracle 19 como base de datos y Apache 2 como servidor web.",
+    "PPT 26"
+   ],
+   [
+    "Integraciones corporativas",
+    "XLNetS para autenticación y autorización, OKTA (OAuth2), Dokusi (gestión documental), pasarela de pagos, NORA (direcciones), PLATEA, infraestructura de integración, CONTROL-M, JasperReports o FOP, SMS Latinia y GIS basado en ArcGIS.",
+    "PPT 24–26"
+   ],
+   [
+    "Herramientas de ciclo de vida",
+    "Migración de Subversion, Mantis y AntHillPro hacia GitLab, Tanzu Build Service y Kubernetes. Hay que usar las herramientas homologadas por EJIE.",
+    "PPT 23–24"
+   ],
+   [
+    "Seguridad técnica",
+    "ENS categoría MEDIA. Administradores con MFA (FIDO2 o app homologada), equipos con EDR y EPP, y acceso compatible con la VPN o SSE-ZTNA de EJIE. Acceso a Office 365 con usuarios invitados.",
+    "PCAP 29 · PCAP 87–88"
+   ],
+   [
+    "Privacidad",
+    "Privacidad desde el diseño y requisitos RQ-PRI-001 a 007: entornos seguros, datos anonimizados, software actualizado, calidad de código y HTTPS.",
+    "PPT 18–19"
+   ],
+   [
+    "Rendimiento",
+    "Pruebas de carga, estrés y escalabilidad, con consumo de memoria y CPU. La solución migrada no puede degradarse frente a la actual.",
+    "PPT 8 · PPT 22–23"
+   ],
+   [
+    "Soporte y mantenimiento",
+    "Garantía de 1 año. Transferencia de conocimiento a AMS, con código, scripts, configuraciones y documentación técnica.",
+    "PCAP 22 · PPT 30–31"
+   ]
+  ],
+  "amounts": [
+   {
+    "label": "Jefe de proyecto (800 h a 64,65 €/h)",
+    "eur": 51720.0,
+    "estimate": false,
+    "text": "Importe máximo sin IVA del perfil según el pliego. Orientativo.",
+    "cite": "PCAP 18"
+   },
+   {
+    "label": "Arquitecto de solución (200 h a 58,18 €/h)",
+    "eur": 11636.0,
+    "estimate": false,
+    "text": "Importe máximo sin IVA del perfil según el pliego. Orientativo.",
+    "cite": "PCAP 18"
+   },
+   {
+    "label": "Analista funcional/QA (5.000 h a 58,18 €/h)",
+    "eur": 290900.0,
+    "estimate": false,
+    "text": "Importe máximo sin IVA del perfil según el pliego. Orientativo.",
+    "cite": "PCAP 18"
+   },
+   {
+    "label": "Analista programador (5.000 h a 47,84 €/h)",
+    "eur": 239200.0,
+    "estimate": false,
+    "text": "Importe máximo sin IVA del perfil según el pliego. Orientativo.",
+    "cite": "PCAP 18"
+   },
+   {
+    "label": "Programador (12.000 h a 37,49 €/h)",
+    "eur": 449880.0,
+    "estimate": false,
+    "text": "Importe máximo sin IVA del perfil según el pliego. Orientativo.",
+    "cite": "PCAP 18"
+   },
+   {
+    "label": "Modificaciones previstas (20 %)",
+    "eur": 208667.2,
+    "estimate": false,
+    "text": "Bolsa para soporte y estabilización tras puesta en producción. No está incluida en el presupuesto base.",
+    "cite": "PCAP 19 · PCAP 22–23"
+   }
+  ],
+  "brands_named": [
+   "Oracle WebLogic Server 14 (14.1.2)",
+   "Oracle WebLogic 11",
+   "JDK 21",
+   "JDK 1.6",
+   "Geremua",
+   "UDA",
+   "Spring MVC",
+   "Struts 1",
+   "Vue 3",
+   "Pinia",
+   "Vue Router 4",
+   "Vite",
+   "Bootstrap 5",
+   "Vue I18n",
+   "Oracle 19",
+   "Red Hat Enterprise Linux",
+   "Apache Web Server 2",
+   "XLNetS",
+   "OKTA",
+   "Dokusi",
+   "PLATEA",
+   "NORA",
+   "CONTROL-M",
+   "JasperReports",
+   "FOP",
+   "PowerBI",
+   "ArcGIS 10.2",
+   "Latinia",
+   "GitLab",
+   "Tanzu Build Service",
+   "Kubernetes",
+   "Subversion",
+   "Mantis",
+   "AntHillPro",
+   "Sciforma",
+   "FIDO2",
+   "EDR",
+   "EPP",
+   "Office 365",
+   "VPN y SSE-ZTNA"
+  ],
+  "brands_fit": [
+   "Oracle (WebLogic 14, JDK 21, Oracle 19, exigidos por el pliego)",
+   "Red Hat (Enterprise Linux exigido)",
+   "Microsoft (Office 365 para accesos de administradores con MFA)",
+   "Trellix o Kaspersky (EDR y EPP exigidos a los equipos de administradores)",
+   "CyberArk (control de accesos privilegiados de administradores, no exigido)",
+   "Check Point o WatchGuard (VPN compatible con la de EJIE, si la tecnología coincide)",
+   "Elastic (monitorización, no exigido)"
+  ],
+  "reqs": [
+   [
+    "Solvencia técnica",
+    "200.000 € sin IVA en migración, modernización o transformación de aplicaciones entre 2022 y 2026.",
+    "PCAP 33"
+   ],
+   [
+    "Geremua, UDA o Spring",
+    "300.000 € sin IVA, con mínimo 100.000 € por servicio.",
+    "PCAP 33"
+   ],
+   [
+    "Tramitación telemática",
+    "300.000 € sin IVA, con mínimo 100.000 € por servicio.",
+    "PCAP 33"
+   ],
+   [
+    "Perfiles técnicos",
+    "Jefe de proyecto y arquitecto con titulación en Informática o Telecomunicaciones. Analistas y programadores con 3 años en J2EE, tramitación y Geremua/UDA/Spring.",
+    "PCAP 34–35"
+   ],
+   [
+    "Certificado ENS",
+    "Certificado de Conformidad con el ENS categoría MEDIA de organismo independiente, de la empresa y de cada entidad que participe. Sin él, exclusión.",
+    "PCAP 29–30 · PCAP 42"
+   ],
+   [
+    "Licencias",
+    "Tabla completa de productos con fabricante, SKU, métrica, versión, edición, tipo de licencia y fechas, en PDF firmado. Precios en el archivo de fórmulas.",
+    "PCAP 41"
+   ],
+   [
+    "Plazos de entrega",
+    "Análisis y diseño: 14/06/2027. 30 % en producción: 04/10/2027. 70 %: 03/04/2028. 100 %: 02/10/2028.",
+    "PCAP 24"
+   ],
+   [
+    "Garantía y niveles de servicio",
+    "Garantía de 1 año. Niveles de servicio con penalidades. Respuesta presencial en un plazo de 4 horas según el pliego técnico en ejecución de mantenimiento.",
+    "PCAP 22 · PCAP 94 · PPT 10"
+   ],
+   [
+    "Subcontratación y UTE",
+    "Se permiten ambas. Hay que indicar la parte a subcontratar en el DEUC y en el Anexo X.",
+    "PCAP 16 · PCAP 70–71"
+   ]
+  ],
+  "win": "La parte tecnológica puntúa en los 31 puntos de la propuesta de solución y en los 9 del plan de trabajo. Gana quien demuestre una estrategia de migración por secciones realista, con pruebas de equivalencia funcional y riesgos propios bien identificados.",
+  "partners": "Encaja un integrador con equipo Java/J2EE, experiencia en Geremua o tramitación electrónica y certificado ENS ya obtenido. Un mayorista puede aportar preventa de Oracle WebLogic, Red Hat y Microsoft, apoyo en el ENS y un socio para UTE cuando falte experiencia o perfiles.",
+  "share_pct": 100,
+  "score_ai": 95,
+  "signal": 3,
+  "score_note": ""
+ },
+ "faq": [
+  {
+   "q": "¿Qué se compra exactamente?",
+   "a": "La migración a WebLogic 14 de las aplicaciones activas del back office de NB29, eliminando el framework Geremua, en desarrollo, pruebas y producción. Son 17 secciones y 13 aplicaciones comunes con capa de presentación; Baja Tensión queda fuera.",
+   "cite": "PCAP 12 · PPT 6–7"
+  },
+  {
+   "q": "¿Cuánto vale y cómo se reparte?",
+   "a": "El presupuesto es de 1.043.336 € sin IVA (1.262.436,56 € con IVA). El valor estimado es de 1.252.003,20 €, incluidas las modificaciones previstas del 20 %. No hay lotes.",
+   "cite": "PCAP 17–19"
+  },
+  {
+   "q": "¿Puedo presentarme a un solo lote?",
+   "a": "No hay lotes. La contratación se hace como una única unidad funcional y técnica.",
+   "cite": "PCAP 12"
+  },
+  {
+   "q": "¿Qué solvencia técnica piden y cómo se acredita?",
+   "a": "200.000 € sin IVA en migraciones o modernización de aplicaciones entre 2022 y 2026, y 300.000 € en sistemas con Geremua, UDA, Spring o tramitación telemática, con mínimo 100.000 € por servicio. Se acredita con certificados de buena ejecución.",
+   "cite": "PCAP 32–34"
+  },
+  {
+   "q": "¿Se puede subcontratar o ir en UTE?",
+   "a": "Sí a ambas. No hay tareas críticas excluidas ni porcentaje máximo. Las subcontratas deben tener también el certificado ENS, y la UTE debe presentar el compromiso de constitución en el Anexo XVIII.",
+   "cite": "PCAP 16 · PCAP 29 · PCAP 70–71 · PCAP 98"
+  },
+  {
+   "q": "¿Dónde se ganan los puntos?",
+   "a": "El precio vale 46 y el compromiso de paridad 5. Los 49 de juicio de valor se reparten entre plan de trabajo (9), propuesta de solución (31) y equipo (9), con un mínimo de 24,5 puntos para seguir.",
+   "cite": "PCAP 43–51"
+  },
+  {
+   "q": "¿Cómo se puntúa la oferta económica y qué es la baja anormal?",
+   "a": "El precio se puntúa con 46 × precio más bajo ÷ tu precio. Es anormal si, con tres o más ofertas, queda más de 20 puntos por debajo de la media; con una sola oferta, más de un 25 % bajo el presupuesto.",
+   "cite": "PCAP 51–52"
+  },
+  {
+   "q": "¿Qué certificados de seguridad hacen falta?",
+   "a": "Certificado de Conformidad con el ENS de categoría MEDIA, de organismo independiente y en vigor, con alcance que cubra los sistemas del servicio. Debe presentarse antes de la adjudicación; si no se aporta, la oferta queda excluida.",
+   "cite": "PCAP 29–30 · PCAP 42"
+  },
+  {
+   "q": "¿Qué pasa si la entrega se retrasa?",
+   "a": "En el análisis y diseño, 1 % por semana (máximo 3 %). En la entrega del 30 %, 2 % por semana (máximo 10 %). En las entregas del 70 % y del 100 %, 2 % y luego 0,29 % por día (máximo 10 %). Las penalidades totales no superan el 10 %.",
+   "cite": "PCAP 23–24"
+  },
+  {
+   "q": "¿Qué plazos quedan y hay dudas abiertas?",
+   "a": "Las ofertas se presentan hasta el 4 de diciembre de 2026 a las 10:00. El plazo de consultas venció el 22 de noviembre. El pliego se contradice sobre el plazo de consultas SARA y deja sin rellenar la tabla de penalidades.",
+   "cite": "PCAP 2 · PCAP 24 · Anuncio"
+  }
+ ],
+ "updated": "2026-11-26",
+ "files": [
+  {
+   "name": "Pliego de cláusulas administrativas particulares (PCAP), con sus anexos",
+   "file": "01_Legal.pdf",
+   "type": "PDF",
+   "pages": 165,
+   "bytes": 2280506
+  },
+  {
+   "name": "Pliego de prescripciones técnicas (PPT, también llamado PCT)",
+   "file": "02_Technical.pdf",
+   "type": "PDF",
+   "pages": 32,
+   "bytes": 701442
+  }
+ ]
+}

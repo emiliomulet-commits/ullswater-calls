@@ -1,0 +1,207 @@
+{
+ "schema": 1,
+ "id": "20958323",
+ "reviewed": "2026-11-29",
+ "title": "Nube de Microsoft del Ministerio de Economía: un año de uso",
+ "buyer": "Subsecretaría de Economía, Comercio y Empresa",
+ "buyer_key": "Subsecretaría de Economía, Comercio y Empresa (Ministerio de Economía, Comercio y Empresa)",
+ "province": "Madrid",
+ "cpv": "48600000",
+ "ref": "202600000232",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=U1XwNe0jLxsXhk1FZxEyvw%3D%3D",
+ "deadline": "2026-12-08",
+ "deadline_time": "10:00",
+ "questions_until": "2026-12-01",
+ "questions_cite": "PCAP p.9 · PCAP p.23",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.26",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suministro completo de nube de Microsoft (o equivalentes), con soporte",
+   "budget": 139755,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.4 · PCAP p.6",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: contrato único.",
+ "lots_rule_cite": "PCAP p.4",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos 139.755 €",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los tres últimos cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.7",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Servicios de informática o nube (CPV 486, 488, 489, 722, 723, 724 o 725) por al menos 97.828,50 € en el año de mayor ejecución de los 3 últimos",
+   "question": "¿Cuánto facturaste en servicios de informática o nube en tu año de mayor ejecución de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.8",
+   "proof": "Al menos 3 certificados con importe, fecha y destinatario"
+  },
+  {
+   "id": "partner_certs",
+   "kind": "yesno",
+   "label": "Certificaciones Microsoft",
+   "rule": "Microsoft Solutions Partner en Infrastructure (Azure), Data & AI (Azure), Digital & App Innovation (Azure) y Security, o certificación similar. Lo exige al adjudicatario y a subcontratistas",
+   "question": "¿Tu empresa tiene las 4 certificaciones Microsoft Solutions Partner (Infraestructura, Datos e IA, Digital y apps, Seguridad) o equivalentes?",
+   "cite": "PCAP p.8–9",
+   "proof": "Certificados del fabricante"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificación ENS del proveedor de nube",
+   "rule": "El proveedor de nube pública debe tener certificación ENS de categoría ALTA o equivalente",
+   "question": "¿El proveedor de nube que usarías tiene certificación ENS de categoría ALTA (o equivalente)?",
+   "cite": "PCAP p.12",
+   "proof": "Certificado ENS del proveedor"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "linear_min",
+   "how": "La oferta más baja obtiene 100 puntos; las demás, en proporción lineal según la fórmula del PCAP (ver known_issues)",
+   "cite": "PCAP p.10"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 25,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.10 · PCAP p.27",
+  "note": "Con un único licitador, el umbral es 25 unidades porcentuales por debajo del PBL con IVA (169.103,55 €). Con varios, el pliego habla de exceder en un 25 % la media de puntuaciones; conviene confirmar si es en puntos o en porcentaje con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 30,
+  "note": "Estimación nuestra: preparar la ficha de productos, la oferta y las declaraciones. No hay presencia en obra."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.7 · PCAP p.30"
+ },
+ "risk_flags": [
+  {
+   "id": "payments",
+   "label": "Cobro en dos pagos semestrales; el segundo solo tras la recepción final",
+   "cite": "PCAP p.16–17",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora (0,60 € por 1.000 € al día) y por infracciones graves o muy graves",
+   "cite": "PCAP p.12–13",
+   "weight": 2
+  },
+  {
+   "id": "essential",
+   "label": "Tres penalidades muy graves en 6 meses pueden resolver el contrato",
+   "cite": "PCAP p.14",
+   "weight": 2
+  },
+  {
+   "id": "portability",
+   "label": "Equivalencias de productos que hay que justificar y migrar sin coste ni pérdida de servicio",
+   "cite": "PCAP p.11 · PPT p.9",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite apoyarse en otra empresa con compromiso escrito que cubra toda la duración del contrato",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.8 · PCAP p.22 · PCAP p.35"
+ },
+ "specific_checks": [
+  {
+   "text": "Si ofreces productos distintos de la tabla 1 del PPT, debes identificarlos en la ficha con fabricante, SKU, modalidad y cantidad, y justificar su equivalencia en la oferta",
+   "cite": "PPT p.9"
+  },
+  {
+   "text": "No se puede sustituir un producto ni formular una nueva solución después de presentar la oferta",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "No puedes presentar más de una oferta, ni individualmente ni en UTE",
+   "cite": "PCAP p.23"
+  },
+  {
+   "text": "Si tu empresa pertenece a un grupo empresarial, solo cuenta la oferta más baja a efectos de baja anormal",
+   "cite": "PCAP p.10"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -8,
+   "task": "Revisa la tabla 1 del PPT (19 líneas) y confirma si ofreces los productos de referencia o equivalentes",
+   "cite": "PPT p.4–6 · PPT p.9",
+   "help": "Checklist de productos (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Prepara la oferta económica (Anexo 3) y las declaraciones de los Anexos 1 y 2 (sobre único)",
+   "cite": "PCAP p.47–51",
+   "help": "Plantilla de precio (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Reúne las certificaciones Microsoft Solutions Partner, el certificado ENS del proveedor y los 3 certificados de servicios similares",
+   "cite": "PCAP p.8–9 · PCAP p.12",
+   "help": "Lista de documentos (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Plazo de preguntas: la cláusula 5 general fija 12 días antes del cierre y el cuadro resumen fija 7 días. Se toma el de 7 días (1 de diciembre) porque la cláusula permite que el cuadro lo cambie; confirmar en la Plataforma",
+   "cite": "PCAP p.23 · PCAP p.9"
+  },
+  {
+   "text": "La fórmula de puntuación del precio aparece con signos ilegibles en el PDF; confirmar cómo se calcula",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "Baja anormal con varios licitadores: el pliego dice «exceder en un 25 %» la media de puntuaciones sin aclarar si son puntos o porcentaje",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "El anuncio de la Plataforma indica solo el CPV 48600000 y el pliego enumera siete códigos",
+   "cite": "PCAP p.4–5"
+  },
+  {
+   "text": "Modelo de IA: el pliego habla de «LLM ChatGPT» y el PPT presupuesta GPT-5.1 en Azure OpenAI, con modelo equivalente si caduca",
+   "cite": "PCAP p.3 · PPT p.6"
+  },
+  {
+   "text": "La cláusula general permite modificaciones de hasta un 20 %, pero el cuadro resumen dice que no hay modificaciones previstas; se toma el cuadro resumen",
+   "cite": "PCAP p.37 · PCAP p.14"
+  }
+ ]
+}

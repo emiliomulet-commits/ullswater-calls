@@ -1,0 +1,271 @@
+{
+ "schema": 1,
+ "id": "20943670",
+ "reviewed": "2026-11-29",
+ "title": "Asistencia técnica para el modelo de concertación territorial del SOC catalán",
+ "buyer": "Servei Públic d'Ocupació de Catalunya (SOC)",
+ "buyer_key": "Servei Públic d'Ocupació de Catalunya",
+ "province": "Cataluña",
+ "cpv": "71356200",
+ "ref": "SOC-2027-8",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/b0d4c539-6587-47e2-9e3b-3b31bf32adc8/300941639",
+ "deadline": "2026-12-16",
+ "deadline_time": "14:00",
+ "questions_until": "2026-12-04",
+ "questions_cite": "PCAP p.30",
+ "opening_days": null,
+ "opening_cite": "PCAP p.35",
+ "platform": "Plataforma de Serveis de Contractació Pública de la Generalitat",
+ "envelopes": 3,
+ "judgement_pts": 50,
+ "judgement_min_pts": 25,
+ "judgement_min_cite": "PCAP p.18",
+ "lots": [
+  {
+   "n": 1,
+   "label": "Asistencia técnica completa (todos los subproyectos)",
+   "budget": 500605.12,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: un único contrato.",
+ "lots_rule_cite": "PCAP p.4",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor año entre 2023 y 2025 de al menos 500.605,12 €",
+   "question": "¿Cuál fue tu facturación en tu mejor año entre 2023 y 2025?",
+   "unit": "€",
+   "cite": "PCAP p.8",
+   "proof": "Cuentas anuales o consulta RELIC"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Servicios similares en 2023–2025: importe anual acumulado en el año de mayor ejecución de al menos 350.423,58 €",
+   "question": "¿Cuánto facturaste en tu mejor año entre 2023 y 2025 en consultoría de políticas de empleo, concertación territorial o desarrollo local?",
+   "unit": "€",
+   "cite": "PCAP p.9",
+   "proof": "Certificados de buena ejecución con contenido, importe, fecha y destinatario"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Un jefe de proyecto (5 años dirigiendo proyectos, 90 % de jornada), 4 consultores expertos sénior (3 años, inglés B1) y 2 júnior (2 años, inglés B1), todos con titulación universitaria en ciencias sociales, jurídicas o ingeniería",
+   "question": "¿Tienes un jefe de proyecto con 5 años de experiencia en políticas de empleo o concertación, cuatro consultores sénior con 3 años y dos júnior con 2 años, todos con titulación y con inglés B1 (salvo el jefe)?",
+   "cite": "PCAP p.9–10 · PCAP p.62–63",
+   "proof": "Titulaciones, currículums firmados y certificados de experiencia"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "pm",
+   "label": "Jefe de proyecto",
+   "short": "jefe de proyecto"
+  },
+  {
+   "id": "senior",
+   "label": "Consultor experto sénior (4)",
+   "short": "consultor sénior"
+  },
+  {
+   "id": "junior",
+   "label": "Consultor experto júnior (2)",
+   "short": "consultor júnior"
+  }
+ ],
+ "roles_question": "¿Cuántos años completos de experiencia por encima del mínimo tiene de media tu equipo?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 34,
+   "formula": "linear_min",
+   "k_pct": null,
+   "how": "Puntúa más la oferta más baja. Cada punto de diferencia con la mejor oferta resta en proporción al presupuesto sin IVA. La mejor oferta obtiene 34 puntos.",
+   "cite": "PCAP p.11"
+  },
+  {
+   "id": "experience",
+   "kind": "choice",
+   "name": "Experiencia adicional del equipo",
+   "pts": 16,
+   "question": "¿Cuántos años completos por encima del mínimo tiene de media tu equipo (jefe y consultores)?",
+   "options": [
+    {
+     "label": "Ninguna experiencia por encima del mínimo",
+     "pts": 0
+    },
+    {
+     "label": "Poca: 1–2 años de media por encima",
+     "pts": 6
+    },
+    {
+     "label": "Media: 3–4 años de media por encima",
+     "pts": 11
+    },
+    {
+     "label": "Alta: 5 años o más de media por encima",
+     "pts": 16
+    }
+   ],
+   "cite": "PCAP p.11–13",
+   "note": "Aproximación. La fórmula real suma 1 punto por año extra por persona (máx. 2 por consultor y 4 por jefe) y reparte en proporción a la mejor valoración."
+  },
+  {
+   "id": "j_method",
+   "kind": "judgement",
+   "name": "Metodología de trabajo",
+   "pts": 21,
+   "how": "Hasta 14 la adecuación metodológica (10–14 excelente, 7–9 óptima, 1–6 notable); hasta 4 la organización del equipo; hasta 3 el cronograma flexible.",
+   "cite": "PCAP p.14–16"
+  },
+  {
+   "id": "j_control",
+   "kind": "judgement",
+   "name": "Sistema de control de calidad",
+   "pts": 13,
+   "how": "Cuadro de mando hasta 5; informes de seguimiento hasta 5; pruebas antes de cada entrega hasta 3. Mínimo del 50 % por subcriterio.",
+   "cite": "PCAP p.16–17"
+  },
+  {
+   "id": "j_project",
+   "kind": "judgement",
+   "name": "Proyecto técnico",
+   "pts": 16,
+   "how": "Control de calidad específico hasta 5; inventario hasta 4; trazabilidad de documentos hasta 4; benchmarking hasta 3.",
+   "cite": "PCAP p.17–18"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 35,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.18–19",
+  "note": "Con una sola oferta: más de un 35 % por debajo del presupuesto. Con dos o más, el criterio es un 20 % por debajo de la media (o de la otra oferta). Conviene confirmar si el presupuesto de referencia es con o sin IVA."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 11683,
+  "note": "Horas totales estimadas por el SOC: 1.530 del jefe, 6.768 de los sénior y 3.385 de los júnior (PPT 11–12)."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.19",
+  "note": "No se exige garantía provisional. El pliego no prevé garantía complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "credit",
+   "label": "Adjudicación condicionada a crédito en 2027 y fondos estatales sin publicar",
+   "cite": "PCAP p.5",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades del 1 % por incumplimiento y de hasta el 10 % por condiciones laborales",
+   "cite": "PCAP p.43–44",
+   "weight": 2
+  },
+  {
+   "id": "team",
+   "label": "Equipo esencial: cualquier cambio no autorizado es incumplimiento",
+   "cite": "PCAP p.20",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Pagos del 70 % y del 20 % en varios meses",
+   "cite": "PCAP p.5–6",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso de adscripción; para títulos y experiencia del equipo, solo si la otra empresa va a prestar el servicio. Responden solidariamente.",
+  "ute": true,
+  "subcontracting": false,
+  "cite": "PCAP p.10–11 · PCAP p.21"
+ },
+ "specific_checks": [
+  {
+   "text": "El equipo que propones es el que realmente trabajará; cambiarlo sin autorización del responsable del contrato es incumplimiento esencial",
+   "cite": "PCAP p.10 · PCAP p.20"
+  },
+  {
+   "text": "No puedes subcontratar ninguna parte de la prestación",
+   "cite": "PCAP p.21 · PPT p.2"
+  },
+  {
+   "text": "En el sobre A solo declaras el equipo, sin años de experiencia: los años que puntúan van en el sobre C",
+   "cite": "PCAP p.10 · PCAP p.61"
+  },
+  {
+   "text": "No incluyas precio ni datos del sobre C en el sobre B: provoca la exclusión",
+   "cite": "PCAP p.33"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Último día para enviar preguntas por la Plataforma",
+   "cite": "PCAP p.30",
+   "help": "Preguntas hasta el 4 de diciembre"
+  },
+  {
+   "when": -10,
+   "task": "Prepara el sobre A: DEUC en XML, Anexo 3 bis, titulaciones y declaración del equipo sin años",
+   "cite": "PCAP p.31–32 · PCAP p.61–64",
+   "help": "Lista de documentos del sobre A"
+  },
+  {
+   "when": -7,
+   "task": "Prepara el sobre B: metodología, control de calidad y proyecto técnico (Anexo 4), con un mínimo de 25 puntos",
+   "cite": "PCAP p.13–18 · PCAP p.65",
+   "help": "Guía de metodología por criterio"
+  },
+  {
+   "when": -5,
+   "task": "Prepara el sobre C: precio (Anexo 5) y currículums con años de experiencia",
+   "cite": "PCAP p.66–67",
+   "help": "Simulador de precio y experiencia"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La cláusula 29.h obliga a subrogarse según el anexo 8, pero el anexo 8 dice que no hay subrogación",
+   "cite": "PCAP p.47 · PCAP p.71"
+  },
+  {
+   "text": "La numeración a.2.1 a a.2.3 de la tabla no coincide con el texto de la experiencia del equipo",
+   "cite": "PCAP p.12–13"
+  },
+  {
+   "text": "No queda claro si el presupuesto para la baja anormal es con o sin IVA",
+   "cite": "PCAP p.18"
+  },
+  {
+   "text": "La cláusula 36 describe condiciones de revisión de precios, pero el apartado Q dice «No»",
+   "cite": "PCAP p.21 · PCAP p.54"
+  },
+  {
+   "text": "La fórmula del precio aparece deformada en el PDF",
+   "cite": "PCAP p.11"
+  }
+ ]
+}

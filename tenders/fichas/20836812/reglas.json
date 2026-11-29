@@ -1,0 +1,203 @@
+{
+ "schema": 1,
+ "id": "20836812",
+ "reviewed": "2026-11-29",
+ "title": "Suministro de 50 portátiles y mantenimiento de 3 años para el Senado",
+ "buyer": "Mesa del Senado",
+ "buyer_key": "Mesa del Senado",
+ "province": "Madrid",
+ "cpv": "30213100",
+ "ref": "El pliego no lo indica",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=F6UMTJPCNsJxseVhcqrkhw%3D%3D",
+ "deadline": "2026-12-11",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.9",
+ "opening_days": null,
+ "opening_cite": "PCAP p.17",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suministro de 50 portátiles con cargador y bolsa, maquetados, y mantenimiento de 3 años",
+   "budget": 50000,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.5 · PCAP p.8",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único.",
+ "lots_rule_cite": "PCAP p.5",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 75.000 € (una vez y media el valor estimado) en cualquiera de los 3 últimos años concluidos",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año entre 2023 y 2025?",
+   "unit": "€",
+   "cite": "PCAP p.19",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Suministros del mismo tipo (CPV 302) por al menos 35.000 € en un año de 2023 a 2025",
+   "question": "¿Cuánto facturaste en tu mejor año entre 2023 y 2025 en suministros de ordenadores o equipos informáticos similares?",
+   "unit": "€",
+   "cite": "PCAP p.19",
+   "proof": "Anexo VII y certificados de los clientes"
+  },
+  {
+   "id": "specs",
+   "kind": "yesno",
+   "label": "Especificaciones mínimas",
+   "rule": "El portátil cumple todos los requisitos mínimos del pliego técnico (procesador, RAM, SSD, pantalla, puertos, seguridad, Windows 11 Pro y certificaciones)",
+   "question": "¿El modelo que ofreces cumple todos los requisitos mínimos del pliego técnico, incluidas las certificaciones EPEAT o TCO?",
+   "cite": "PPT p.3–5",
+   "proof": "Anexo técnico cumplimentado y documentación del fabricante"
+  },
+  {
+   "id": "warranty",
+   "kind": "yesno",
+   "label": "Garantía y soporte",
+   "rule": "Garantía del fabricante de 3 años con respuesta en 3 días laborables y repuestos durante 5 años",
+   "question": "¿El fabricante da garantía de 3 años con respuesta en 3 días laborables y repuestos durante 5 años?",
+   "cite": "PPT p.6",
+   "proof": "Condiciones de garantía del fabricante"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "Puntuación = oferta más baja × 100 / tu oferta. La oferta más baja obtiene 100 puntos.",
+   "cite": "PCAP p.16–17"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.17",
+  "note": "El pliego remite a los artículos 149 de la Ley de Contratos y 85–86 del Reglamento, pero no fija un umbral numérico. Pendiente de confirmar con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 12,
+  "note": "Estimación nuestra para preparar la oferta y la documentación; no sale del pliego."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.22"
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Pago único tras la entrega completa y la recepción conforme",
+   "cite": "PCAP p.26",
+   "weight": 3
+  },
+  {
+   "id": "maquette",
+   "label": "Maqueta previa: dependes del Senado para entregar los equipos maquetados a tiempo",
+   "cite": "PCAP p.23 · PPT p.5",
+   "weight": 2
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía y mantenimiento de 3 años con respuesta NBD sin coste",
+   "cite": "PCAP p.7 · PPT p.6",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por retraso o incumplimiento sin importes fijados (arts. 192–193)",
+   "cite": "PCAP p.24",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a la solvencia de otras empresas (art. 75) con su compromiso de disponer de esos medios durante la ejecución",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.12 · PCAP p.13 · PCAP p.20–21 · PCAP p.26"
+ },
+ "specific_checks": [
+  {
+   "text": "Los equipos deben ser nuevos, no reacondicionados ni prototipos, y con cargador oficial del fabricante",
+   "cite": "PPT p.2"
+  },
+  {
+   "text": "La oferta por encima de 50.000 € sin IVA queda excluida",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "Declarar en el Anexo V el uso de IA; si lo usas, cumplir las obligaciones de la cláusula 2.ª",
+   "cite": "PCAP p.14 · PCAP p.34"
+  },
+  {
+   "text": "Entregar dos equipos de maqueta con Windows 11 Professional en 2 semanas",
+   "cite": "PCAP p.23 · PPT p.5"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -8,
+   "task": "Prepara el sobre A: DEUC, Anexo I, Anexo II, Anexo III y, si procede, compromiso de UTE",
+   "cite": "PCAP p.12–13 · PCAP p.29–32",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -6,
+   "task": "Reúne las cuentas anuales y el Anexo VII con los suministros de 2023 a 2025 y sus certificados",
+   "cite": "PCAP p.19 · PCAP p.36",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -4,
+   "task": "Prepara el sobre B: propuesta técnica con el anexo del PPT, Anexo V, Anexo IV y Anexo VI con el precio",
+   "cite": "PCAP p.14–15 · PCAP p.34–35",
+   "help": "Rebaja recomendada por lote"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El pliego general fija un máximo de un mes para entregar los dispositivos; el técnico fija 2 semanas para la maqueta y 2 semanas para los 50 portátiles",
+   "cite": "PCAP p.7 · PCAP p.27 · PPT p.5"
+  },
+  {
+   "text": "El plazo de 2 semanas cuenta desde la entrada en vigor en el pliego general y desde la firma del contrato en el técnico",
+   "cite": "PCAP p.27 · PPT p.5"
+  },
+  {
+   "text": "No está claro si la facturación de solvencia técnica (35.000 €) se acredita en un año o acumulada entre años",
+   "cite": "PCAP p.19"
+  },
+  {
+   "text": "No hay umbral numérico de baja anormal; solo remisión a la normativa",
+   "cite": "PCAP p.17"
+  },
+  {
+   "text": "El pliego no fija fecha límite para preguntas",
+   "cite": "PCAP p.9"
+  }
+ ]
+}

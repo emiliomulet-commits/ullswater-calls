@@ -1,0 +1,305 @@
+{
+ "schema": 1,
+ "id": "21009201",
+ "reviewed": "2026-11-29",
+ "title": "Explotación de la red AIS de Puertos del Estado durante 2 años",
+ "buyer": "Puertos del Estado",
+ "buyer_key": "Presidencia del Organismo Público Puertos del Estado",
+ "province": "Madrid",
+ "cpv": "72000000",
+ "ref": "E/071/26",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=t7BV0A9ui067JOCXkOhcDg%3D%3D",
+ "deadline": "2027-01-12",
+ "deadline_time": "12:00",
+ "questions_until": "2027-01-05",
+ "questions_cite": "PCAP p.4",
+ "opening_days": null,
+ "opening_cite": "PCAP p.8",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 60,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio completo de la red AIS",
+   "budget": 628900,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PPT p.39 · ANX2 p.1",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Cada empresa solo puede presentar una proposición.",
+ "lots_rule_cite": "PCAP p.7",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 900000,
+   "unit": "€",
+   "label": "Solvencia económica",
+   "rule": "Volumen de negocios anual de al menos 900.000 € en el mejor de los 3 últimos años",
+   "question": "¿Cuál fue tu volumen de negocios anual en tu mejor año de los últimos 3?",
+   "cite": "PPT p.30 · ANX2 p.2",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "ais_years",
+   "kind": "number_min",
+   "min": 3,
+   "unit": "años",
+   "label": "Experiencia en sistemas AIS",
+   "rule": "3 años ejecutando contratos de sistemas AIS, redes y desarrollo, con proyectos de integración, GIS y monitorización o reparación",
+   "question": "¿Cuántos años lleva tu empresa ejecutando contratos de sistemas AIS o de posicionamiento marítimo?",
+   "cite": "PPT p.31",
+   "proof": "Relación de proyectos previos con importe, fechas y destinatario"
+  },
+  {
+   "id": "iso",
+   "kind": "yesno",
+   "label": "Certificados ISO 9000 y 14000",
+   "rule": "ISO 9000 e ISO 14000 emitidos por entidad acreditada por ENAC, al presentar la oferta",
+   "question": "¿Tienes certificados ISO 9000 e ISO 14000 emitidos por una entidad acreditada por ENAC?",
+   "cite": "PPT p.31",
+   "proof": "Certificados vigentes"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Responsable MECES 2 con 5 años en AIS, técnico MECES 1 con 4 años en AIS y equipo con 2 años en AIS equivalente a dos técnicos a tiempo completo",
+   "question": "¿Tienes un responsable con 5 años en AIS, un técnico con 4 años en AIS y un equipo con 2 años en AIS que sume la dedicación de dos técnicos a tiempo completo?",
+   "cite": "PPT p.32–33",
+   "proof": "Currículos y títulos de cada miembro"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "resp",
+   "label": "Responsable del contrato (MECES 2, 5 años en AIS)",
+   "short": "responsable"
+  },
+  {
+   "id": "sup",
+   "label": "Técnico de supervisión (MECES 1, 4 años en AIS)",
+   "short": "supervisión"
+  }
+ ],
+ "roles_question": "¿Cuántos años de experiencia en AIS tiene cada perfil clave?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Importe total ofertado",
+   "pts": 32,
+   "formula": "linear_min",
+   "how": "Puntos = 25 + 55 × (tu baja / baja de la oferta más barata no temeraria). Baja = 100 × (1 − oferta / 628.900)",
+   "cite": "PPT p.37–38",
+   "note": "Fórmula lineal sobre la baja más económica no temeraria"
+  },
+  {
+   "id": "unit_travel",
+   "kind": "choice",
+   "name": "Precios unitarios de desplazamientos",
+   "pts": 4,
+   "question": "¿Qué posición tienen tus precios unitarios de transporte, dieta, jornada y hora frente a la media del mercado?",
+   "options": [
+    {
+     "label": "Los más bajos de los presentados",
+     "pts": 4
+    },
+    {
+     "label": "En la media",
+     "pts": 2
+    },
+    {
+     "label": "Por encima de la media",
+     "pts": 0
+    }
+   ],
+   "cite": "PPT p.38",
+   "note": "El pliego interpola linealmente entre el menor (100) y la media (50) en cuatro conceptos; aquí se simplifica en tres tramos"
+  },
+  {
+   "id": "unit_equip",
+   "kind": "choice",
+   "name": "Precios unitarios de equipos de la bolsa",
+   "pts": 4,
+   "question": "¿Qué posición tienen tus precios de estación base, controlador y router frente a la media?",
+   "options": [
+    {
+     "label": "Los más bajos de los presentados",
+     "pts": 4
+    },
+    {
+     "label": "En la media",
+     "pts": 2
+    },
+    {
+     "label": "Por encima de la media",
+     "pts": 0
+    }
+   ],
+   "cite": "PPT p.38–39",
+   "note": "Interpolación lineal en tres conceptos; simplificada en tres tramos"
+  },
+  {
+   "id": "memoria",
+   "kind": "judgement",
+   "name": "Memoria técnica",
+   "pts": 12,
+   "how": "Hasta 20 de 100 puntos técnicos: claridad, enfoque global y medidas para minimizar el impacto de las nuevas funciones",
+   "cite": "PPT p.36"
+  },
+  {
+   "id": "pgp",
+   "kind": "judgement",
+   "name": "Plan de gestión del proyecto",
+   "pts": 12,
+   "how": "Hasta 20 de 100 puntos técnicos: detalle, herramienta fácil de usar y agilidad de la relación",
+   "cite": "PPT p.37"
+  },
+  {
+   "id": "mant",
+   "kind": "judgement",
+   "name": "Plan de mantenimiento",
+   "pts": 12,
+   "how": "Hasta 20 de 100 puntos técnicos: detalle y adaptación al horario y a las condiciones del servicio",
+   "cite": "PPT p.37"
+  },
+  {
+   "id": "equipo",
+   "kind": "judgement",
+   "name": "Mejora del equipo humano",
+   "pts": 12,
+   "how": "Hasta 20 de 100 puntos técnicos: mejoras sobre el mínimo, en número o en calidad",
+   "cite": "PPT p.37"
+  },
+  {
+   "id": "transicion",
+   "kind": "judgement",
+   "name": "Plan de transición y retorno",
+   "pts": 10.8,
+   "how": "Hasta 18 de 100 puntos técnicos: detalle para mantener continuidad y calidad",
+   "cite": "PPT p.37"
+  },
+  {
+   "id": "otras",
+   "kind": "judgement",
+   "name": "Otras mejoras",
+   "pts": 1.2,
+   "how": "Hasta 2 de 100 puntos técnicos",
+   "cite": "PPT p.37"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 4,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.11–13",
+  "note": "Con 5 o más ofertas se compara con la Baja de Referencia; con menos de 5, con la baja media. Conviene confirmar el método con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de dedicación; no es posible estimar el esfuerzo con esta hoja."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "ANX2 p.2 · PCAP p.17–18"
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades por retrasos y por incumplir tiempos de incidencias",
+   "cite": "PPT p.40–41",
+   "weight": 2
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía de 2 años y reparaciones con garantía de 6 meses",
+   "cite": "PPT p.42",
+   "weight": 1
+  },
+  {
+   "id": "acceptance",
+   "label": "Las nuevas funciones solo se pagan con documento de conformidad firmado",
+   "cite": "PPT p.25",
+   "weight": 1
+  },
+  {
+   "id": "critical",
+   "label": "Asistencia a la explotación no subcontratable",
+   "cite": "PPT p.33 · ANX2 p.4",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no regula la integración de solvencia",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.5 · PCAP p.18 · PPT p.33"
+ },
+ "specific_checks": [
+  {
+   "text": "No puedes presentar más de una proposición, ni individualmente ni en UTE",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "Las ISO 9000 y 14000 deben estar vigentes al presentar la oferta",
+   "cite": "PPT p.31"
+  },
+  {
+   "text": "La asistencia a la explotación no se puede subcontratar",
+   "cite": "PPT p.33"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -34,
+   "task": "Solicita plaza en la jornada informativa antes del 9 de diciembre de 2026 a las 14:00",
+   "cite": "ANX4 p.1",
+   "help": "Formulario de solicitud incluido en los anexos"
+  },
+  {
+   "when": -10,
+   "task": "Prepara el sobre 1: declaración responsable y DEUC firmados digitalmente",
+   "cite": "PCAP p.4–5 · ANX6 p.1–3",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Prepara el sobre 2: memoria técnica, plan de gestión, mantenimiento, equipo y transición (máximo 180 páginas)",
+   "cite": "PCAP p.6 · PPT p.34–36",
+   "help": "Lo que falta según el diagnóstico"
+  },
+  {
+   "when": -3,
+   "task": "Prepara el sobre 3: Anexo 1 con precios y precios unitarios",
+   "cite": "PCAP p.7 · ANX5 p.1–2",
+   "help": "Rebaja recomendada por bloque"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El texto dice 6 receptores de Puertos del Estado y la lista tiene 7",
+   "cite": "PPT p.46–47"
+  },
+  {
+   "text": "El PPT fija solicitar la jornada en 10 días naturales tras la publicación; la nota fija el 9 de diciembre de 2026",
+   "cite": "PPT p.30 · ANX4 p.1"
+  },
+  {
+   "text": "Plazo de garantía: 1 año en el PCAP y 2 años en el PPT y el cuadro",
+   "cite": "PCAP p.21 · PPT p.42"
+  },
+  {
+   "text": "No queda claro si el coste de las líneas de comunicación va en el precio o en la bolsa",
+   "cite": "PPT p.10–12"
+  }
+ ]
+}

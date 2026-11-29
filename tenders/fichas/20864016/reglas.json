@@ -1,0 +1,394 @@
+{
+ "schema": 1,
+ "id": "20864016",
+ "reviewed": "2026-11-29",
+ "title": "Videovigilancia con lectura de matrículas en 25 municipios de Ciudad Real",
+ "buyer": "Diputación Provincial de Ciudad Real",
+ "buyer_key": "Presidencia de la Diputación Provincial de Ciudad Real",
+ "province": "Ciudad Real",
+ "cpv": "32323500",
+ "ref": "DPCR2026/73994",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=YP1D5oh6JVWGCFcHcNGIlQ%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "El pliego no fija plazo para preguntas",
+ "opening_days": null,
+ "opening_cite": "PCAP p.16–17 (la fecha se notifica por el perfil del contratante)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 40,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Sistema completo en los 25 municipios (contrato único)",
+   "budget": 743800,
+   "months": 6,
+   "buildings": 25
+  }
+ ],
+ "lots_cite": "PCAP p.4 · PPT p.97",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Contrato único sin lotes: una sola adjudicación y no cabe ejecución parcial.",
+ "lots_rule_cite": "PCAP p.4 · PPT p.10",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 743.800 € en el mejor de los 3 últimos ejercicios",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año entre los tres últimos ejercicios disponibles?",
+   "unit": "€",
+   "cite": "PCAP p.36",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "projects",
+   "kind": "yesno",
+   "label": "Solvencia técnica",
+   "rule": "Relación de proyectos similares (videovigilancia IP, VMS, LPR, comunicaciones seguras, monitorización) con certificados de buena ejecución. No hay importe mínimo en el pliego.",
+   "question": "¿Tienes proyectos de videovigilancia o comunicaciones seguras ejecutados, con certificado de buena ejecución?",
+   "cite": "PCAP p.38–39",
+   "proof": "Certificados de buena ejecución y relación de proyectos"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificación ENS",
+   "rule": "Conformidad ENS categoría MEDIA o superior (propia o de quien aloje u opere la infraestructura)",
+   "question": "¿Tienes certificación de conformidad ENS en categoría MEDIA o superior, propia o de una empresa que opere tu infraestructura?",
+   "cite": "PCAP p.39 · ANX3 p.1",
+   "proof": "Certificado ENS vigente y declaración de aplicabilidad"
+  },
+  {
+   "id": "installer",
+   "kind": "yesno",
+   "label": "Instalador de telecomunicaciones",
+   "rule": "Inscripción en el Registro de Empresas Instaladoras de Telecomunicación, tipo C (CCTV) y tipo D (radioenlaces)",
+   "question": "¿Estás inscrito en el Registro de Empresas Instaladoras de Telecomunicación en tipo C y tipo D?",
+   "cite": "PCAP p.39 · ANX3 p.1",
+   "proof": "Certificado de inscripción en el registro"
+  },
+  {
+   "id": "itil",
+   "kind": "yesno",
+   "label": "Gestión de servicios",
+   "rule": "ISO 20000 o ITIL, o procedimientos documentados de gestión de incidencias, cambios y escalado",
+   "question": "¿Tienes certificación ISO 20000 o ITIL, o procedimientos documentados de gestión de incidencias?",
+   "cite": "PCAP p.39–40",
+   "proof": "Certificado o manual de procedimientos"
+  },
+  {
+   "id": "dataprot",
+   "kind": "yesno",
+   "label": "Protección de datos",
+   "rule": "Procedimientos de tratamiento seguro, confidencialidad, control de accesos técnicos y modelo de encargado del tratamiento",
+   "question": "¿Tienes procedimientos documentados de protección de datos y modelo de contrato de encargado?",
+   "cite": "PCAP p.40",
+   "proof": "Procedimientos y modelo de encargado"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 36,
+   "formula": "proportional",
+   "how": "Puntos = 36 × (oferta más baja ÷ tu oferta)",
+   "cite": "PCAP p.19"
+  },
+  {
+   "id": "resil",
+   "kind": "choice",
+   "name": "Resiliencia del servidor VMS",
+   "pts": 6,
+   "question": "¿Qué mejoras acreditadas con ficha oficial tiene el servidor VMS (almacenamiento separado, fuente redundante, discos empresariales, mejoras del SAI, EUCC)?",
+   "options": [
+    {
+     "label": "Ninguna mejora acreditada",
+     "pts": 0
+    },
+    {
+     "label": "Dos o tres mejoras (≈ 2 puntos)",
+     "pts": 2
+    },
+    {
+     "label": "Cuatro o cinco mejoras (≈ 4 puntos)",
+     "pts": 4
+    },
+    {
+     "label": "Todas las mejoras (6 puntos)",
+     "pts": 6
+    }
+   ],
+   "note": "Simplificado a tramos de 2 puntos. El pliego puntúa cada mejora por separado.",
+   "cite": "PCAP p.19–21"
+  },
+  {
+   "id": "lpr",
+   "kind": "choice",
+   "name": "Calidad técnica de las cámaras LPR/ANPR",
+   "pts": 6,
+   "question": "¿Qué mejoras acreditadas tienen tus cámaras LPR (sensor, WDR, IR a 50 m, lectura a 100 km/h, EUCC)?",
+   "options": [
+    {
+     "label": "Ninguna mejora acreditada",
+     "pts": 0
+    },
+    {
+     "label": "Dos mejoras (≈ 2 puntos)",
+     "pts": 2
+    },
+    {
+     "label": "Cuatro mejoras (≈ 4 puntos)",
+     "pts": 4
+    },
+    {
+     "label": "Todas las mejoras (6 puntos)",
+     "pts": 6
+    }
+   ],
+   "note": "Simplificado a tramos de 2 puntos. Solo puntúa lo que acredite la ficha oficial del fabricante.",
+   "cite": "PCAP p.21–22"
+  },
+  {
+   "id": "spectrum",
+   "kind": "choice",
+   "name": "Robustez y control del entorno radio",
+   "pts": 8,
+   "question": "¿Qué margen radio, capacidad útil y control del espectro garantiza tu diseño?",
+   "options": [
+    {
+     "label": "Ninguna mejora sobre el mínimo",
+     "pts": 0
+    },
+    {
+     "label": "Margen de 25 dB o capacidad de 70 Mbps (≈ 2 puntos)",
+     "pts": 2
+    },
+    {
+     "label": "Margen de 30 dB, capacidad de 100 Mbps y banda con mitigación avanzada (≈ 4–6 puntos)",
+     "pts": 6
+    },
+    {
+     "label": "Banda semilicenciada o licenciada con menor interferencia y máximos de capacidad y margen (8 puntos)",
+     "pts": 8
+    }
+   ],
+   "note": "Los tramos de control del espectro no se acumulan con otros tramos del mismo bloque (PCAP 23).",
+   "cite": "PCAP p.22–24"
+  },
+  {
+   "id": "retention",
+   "kind": "choice",
+   "name": "Capacidad del servidor con 30 días de retención",
+   "pts": 4,
+   "question": "¿Cuántas cámaras puede gestionar tu servidor con 30 días de retención sin ampliar el hardware?",
+   "options": [
+    {
+     "label": "Menos de 9 cámaras",
+     "pts": 0
+    },
+    {
+     "label": "9 cámaras o más",
+     "pts": 1
+    },
+    {
+     "label": "12 cámaras o más",
+     "pts": 3
+    },
+    {
+     "label": "15 cámaras o más",
+     "pts": 4
+    }
+   ],
+   "note": "Exige cálculo justificado (resolución, FPS, códec, bitrate y CPU/RAM). Ver known_issues sobre el número de cámaras.",
+   "cite": "PCAP p.24–25"
+  },
+  {
+   "id": "jv_a",
+   "kind": "judgement",
+   "name": "Calidad global de la solución técnica",
+   "pts": 11,
+   "how": "Claridad de la arquitectura (3), adecuación a municipios rurales (3) e integración con terceros (5)",
+   "cite": "PCAP p.25–26"
+  },
+  {
+   "id": "jv_b",
+   "kind": "judgement",
+   "name": "Diseño del sistema municipal tipo",
+   "pts": 9,
+   "how": "Diseño funcional (3), comunicaciones (3), esquemas (2) y justificación (1)",
+   "cite": "PCAP p.26–29"
+  },
+  {
+   "id": "jv_c",
+   "kind": "judgement",
+   "name": "Modelo de implantación y despliegue",
+   "pts": 10,
+   "how": "Metodología por fases (4), replanteos y permisos (4) y riesgos (2)",
+   "cite": "PCAP p.29–30"
+  },
+  {
+   "id": "jv_d",
+   "kind": "judgement",
+   "name": "Garantía técnica, monitorización y evidencias",
+   "pts": 10,
+   "how": "Incidencias (1), revisiones semestrales (2), limpieza semestral (1), forense (2) y monitorización (4)",
+   "cite": "PCAP p.30–35"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.17–18",
+  "note": "Con tres o más ofertas: 10 puntos por debajo de la media. Con dos: 20 puntos por debajo de la otra oferta (no lo recoge el motor). Con una sola: 25 puntos por debajo del presupuesto. El umbral del 75 % de la puntuación no está claro (ver known_issues)."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de dedicación. La oferta debe incluir cronograma y equipo (PPT p.95)."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.8–9",
+  "note": "Garantía definitiva 5 %. Garantía complementaria adicional 5 % por caso especial (art. 107.2 LCSP). No hay garantía provisional en los pliegos."
+ },
+ "risk_flags": [
+  {
+   "id": "milestones",
+   "label": "Pago por hitos: 70 % al suministrar y 30 % al instalar, con acta municipal",
+   "cite": "PCAP p.6–7",
+   "weight": 2
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía técnica de 4 años sin pago propio, con penalidades no fijadas",
+   "cite": "PCAP p.5–6 · PPT p.88",
+   "weight": 3
+  },
+  {
+   "id": "radio",
+   "label": "Radioenlaces dimensionados sin sobrecoste, con disponibilidad de 99,9 %",
+   "cite": "PPT p.30–33 · PPT p.37",
+   "weight": 3
+  },
+  {
+   "id": "licenses",
+   "label": "Licencias perpetuas por cámara y matriz de licencias sin costes futuros",
+   "cite": "PPT p.46–48",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de plazo y SLA sin cuantía",
+   "cite": "PCAP p.5 · PPT p.88",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite integrar solvencia técnica con empresas especializadas, identificándolas en la oferta. Una empresa no puede completar la solvencia de dos licitadores. El adjudicatario principal responde de todo.",
+  "ute": true,
+  "subcontracting": "Admitida con toma de razón sin reparo. El adjudicatario sigue siendo el único responsable.",
+  "cite": "PCAP p.10 · PCAP p.36 · PCAP p.44 · PPT p.98"
+ },
+ "specific_checks": [
+  {
+   "text": "Antes de firmar tienes que declarar dónde estarán los servidores y desde dónde se prestarán los servicios; es obligación esencial",
+   "cite": "PCAP p.46"
+  },
+  {
+   "text": "No puedes poner precios ni importes en el Sobre B; si lo haces, quedas fuera de la licitación",
+   "cite": "PCAP p.13–14 · PPT p.94"
+  },
+  {
+   "text": "Cada cámara necesita su licencia VMS perpetua y completa; sin ella la oferta no es válida",
+   "cite": "PPT p.47"
+  },
+  {
+   "text": "El sistema no puede usarse para regulación de tráfico, multas ni vigilancia disciplinaria en el alcance inicial",
+   "cite": "PPT p.4 · PPT p.108"
+  },
+  {
+   "text": "Las certificaciones (ENS, ISO 20000, registro de instaladores) deben estar vigentes a la fecha de cierre",
+   "cite": "PCAP p.40"
+  },
+  {
+   "text": "Si alguna prestación es de seguridad privada, hay que identificar a la empresa habilitada en la oferta",
+   "cite": "PCAP p.11 · PCAP p.40"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Confirma ENS MEDIA, inscripción tipos C y D, ISO 20000 o ITIL, y que las certificaciones están vigentes",
+   "cite": "PCAP p.39–40 · ANX3 p.1",
+   "help": "Lista de comprobación de solvencia (próximamente)"
+  },
+  {
+   "when": -8,
+   "task": "Prepara el Sobre A: declaración responsable (Anexo I) y DEUC electrónico (Anexo I-A)",
+   "cite": "PCAP p.13 · ANX3 · ANX4",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Calcula el enlace (link budget, fade margin) y la capacidad por municipio; prepara las memorias de dimensionamiento",
+   "cite": "PPT p.30–33 · PPT p.92–93",
+   "help": "Calculadora de enlaces (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Redacta el Sobre B sin precios: máximo 80 páginas, Arial 11, interlineado 1,15, con fichas técnicas independientes",
+   "cite": "PCAP p.13–14 · PPT p.96",
+   "help": "Índice de referencias técnicas"
+  },
+  {
+   "when": -1,
+   "task": "Sobre C: proposición económica (modelo ANX2) con IVA como partida aparte y documentación de criterios automáticos",
+   "cite": "PCAP p.14–15 · ANX2 p.1",
+   "help": "Rebaja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Número de cámaras por municipio: el PPT pide un servidor para 8 cámaras con 30 días de retención, pero el listado prevé 3 LPR más 1 de control (4). Conviene preguntar, porque afecta a la puntuación de capacidad.",
+   "cite": "PPT p.41 · PPT p.85"
+  },
+  {
+   "text": "Referencias cruzadas erróneas: la 14ª cita la cláusula 8ª para la clasificación, pero la 9.2 dice que no se exige; la 16ª cita la 13ª para la documentación.",
+   "cite": "PCAP p.10 · PCAP p.36 · PCAP p.40"
+  },
+  {
+   "text": "El modelo de oferta económica se llama Anexo I en la cláusula 11.4, pero el Anexo I es la declaración responsable.",
+   "cite": "PCAP p.14 · PCAP p.46–47"
+  },
+  {
+   "text": "Umbral del 75 % en la baja anormal: no queda claro si se aplica a los 60 puntos automáticos o a los 40 de juicio de valor.",
+   "cite": "PCAP p.18"
+  },
+  {
+   "text": "Naturaleza del contrato: mixto con mayoría de suministro (PCAP) frente a prestación tecnológica integral (PPT).",
+   "cite": "PCAP p.3 · PPT p.97"
+  },
+  {
+   "text": "Penalidades de plazo y SLA sin cuantía en el pliego.",
+   "cite": "PCAP p.5 · PPT p.88"
+  },
+  {
+   "text": "Baja anormal con dos ofertas: el pliego fija 20 puntos sobre la otra oferta, pero el motor solo aplica la media.",
+   "cite": "PCAP p.17"
+  }
+ ]
+}

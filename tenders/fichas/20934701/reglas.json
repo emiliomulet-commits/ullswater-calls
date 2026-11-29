@@ -1,0 +1,228 @@
+{
+ "schema": 1,
+ "id": "20934701",
+ "reviewed": "2026-11-29",
+ "title": "Cámaras solares de videovigilancia en Cartagena",
+ "buyer": "Ayuntamiento de Cartagena",
+ "buyer_key": "Junta de Gobierno Local del Ayuntamiento de Cartagena",
+ "province": "Murcia",
+ "cpv": "32323500",
+ "ref": "SU2026/39",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=tzTkdFWPTZx9Zh%2FyRJgM8w%3D%3D",
+ "deadline": "2026-12-10",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "El pliego no lo indica",
+ "opening_days": null,
+ "opening_cite": "PCAP p.11",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suministro completo, sin lotes",
+   "budget": 91635.38,
+   "months": 6
+  }
+ ],
+ "lots_cite": "PPT p.11 · PCAP p.3",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Un único lote: no aplica límite de lotes.",
+ "lots_rule_cite": "PPT p.11",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "yesno",
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios en el mejor de los 3 últimos ejercicios igual o superior al exigido (el pliego no fija la cifra)",
+   "question": "¿Tu volumen anual de negocios en tu mejor año de los últimos 3 llega a la cifra exigida en el anuncio?",
+   "cite": "PCAP p.7 · PCAP p.12",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil",
+   "note": "El pliego no indica la cifra mínima: confirmar antes de decidir."
+  },
+  {
+   "id": "similar",
+   "kind": "yesno",
+   "label": "Solvencia técnica",
+   "rule": "Relación de suministros similares de los últimos 3 años, con importe, fecha y destinatario (el pliego no fija cifra mínima)",
+   "question": "¿Has suministrado cámaras o sistemas de videovigilancia en los últimos 3 años, a clientes públicos o privados, con importe, fecha y destinatario?",
+   "cite": "PCAP p.7 · PCAP p.12",
+   "proof": "Relación de suministros y certificados de buena ejecución",
+   "note": "El pliego no fija cifra: confirmar con el órgano."
+  },
+  {
+   "id": "equivalence",
+   "kind": "yesno",
+   "label": "Equivalencia técnica de cada equipo",
+   "rule": "Cada equipo ofertado debe tener ficha técnica del fabricante que acredite que cumple lo exigido; si no es equivalente, la oferta se excluye",
+   "question": "¿Cada equipo que ofreces (cámara, kit solar, caja, router, grabador, discos y licencias) tiene ficha técnica del fabricante que cumple lo que pide el pliego?",
+   "cite": "PCAP p.9 · PPT p.5–8",
+   "proof": "Fichas técnicas del fabricante"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Descuento único sobre precios unitarios",
+   "pts": 90,
+   "formula": "proportional",
+   "zero_at_budget": true,
+   "how": "Importe = (100 − % de descuento) × presupuesto sin IVA. La oferta más baja recibe 90 puntos; las demás, en proporción inversa (Pi = 90 × Om / Oi). Una oferta igual al presupuesto recibe 0 puntos.",
+   "cite": "PCAP p.8–9",
+   "note": "Antes de puntuar se calcula la temeridad (PCAP p.8)."
+  },
+  {
+   "id": "vehicle",
+   "kind": "choice",
+   "name": "Distintivo ambiental del vehículo",
+   "pts": 10,
+   "question": "¿Qué distintivo tiene el vehículo que usará el responsable de la ejecución?",
+   "options": [
+    {
+     "label": "Cero emisiones (eléctrico o híbrido enchufable con más de 40 km)",
+     "pts": 10
+    },
+    {
+     "label": "ECO (híbrido, gas natural o GLP)",
+     "pts": 6
+    },
+    {
+     "label": "C (gasolina Euro 6 o diésel Euro 6 con emisiones reducidas)",
+     "pts": 2
+    },
+    {
+     "label": "Sin documentación acreditativa",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.9–10 · ANX p.1"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.8",
+  "note": "El pliego no fija el umbral numérico: remite al art. 85 del RD 1098/2001. Confirmar con el órgano antes de calcular."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 40,
+  "note": "Estimación nuestra: reunir las fichas técnicas de cada equipo, el Anexo I y la documentación. El pliego no indica esfuerzo."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "provisional": false,
+  "cite": "PCAP p.12",
+  "note": "Sin garantía provisional (art. 106 LCSP). No hay garantía complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties_daily",
+   "label": "Penalidad por demora de 0,60 € por cada 1.000 € al día (unos 55 € diarios sobre 91.635 €)",
+   "cite": "PCAP p.17",
+   "weight": 2
+  },
+  {
+   "id": "technical_equivalence",
+   "label": "Si un equipo no es equivalente, la oferta queda excluida sin valorarse",
+   "cite": "PCAP p.9",
+   "weight": 3
+  },
+  {
+   "id": "payment",
+   "label": "Cobro mensual solo con conformidad del responsable y albarán firmado; factura por FACe",
+   "cite": "PCAP p.14–15 · PPT p.11–12",
+   "weight": 2
+  },
+  {
+   "id": "recycling",
+   "label": "Reciclaje de embalajes: penalidad del 5 % de la última certificación; resolución si llegan al 50 % del precio",
+   "cite": "PCAP p.14",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "El DEUC prevé recurrir a medios de otras entidades; el pliego no fija reglas especiales.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.7 · PCAP p.12 · PCAP p.18–19"
+ },
+ "specific_checks": [
+  {
+   "text": "Cada equipo debe tener ficha técnica del fabricante que acredite equivalencia con el modelo exigido; si no, queda excluido",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "Compatibilidad con HikCentral Professional y Milestone, y router compatible con la VPN municipal",
+   "cite": "PPT p.5–6"
+  },
+  {
+   "text": "Declarar en la oferta si los servidores o servicios asociados se subcontratan y dónde se ubican",
+   "cite": "PCAP p.20"
+  },
+  {
+   "text": "Aportar pegatina de la DGT y permiso de circulación a nombre de la empresa (o contrato de renting) si se elige distintivo",
+   "cite": "ANX p.1"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Reúne las fichas técnicas del fabricante de cada equipo y compáralas con el modelo exigido (sobre 2)",
+   "cite": "PCAP p.9 · PPT p.5–8",
+   "help": ""
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo I con el % de descuento y el vehículo, y reúne la pegatina DGT y el permiso de circulación (sobre 2)",
+   "cite": "PCAP p.8 · ANX p.1",
+   "help": ""
+  },
+  {
+   "when": -3,
+   "task": "Prepara el DEUC y la declaración de solvencia: volumen de negocios y relación de suministros de los últimos 3 años (sobre 1)",
+   "cite": "PCAP p.7 · PCAP p.12",
+   "help": ""
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "No se indica la cifra mínima de solvencia económica ni técnica, aunque el pliego remite al importe del anuncio",
+   "cite": "PCAP p.7 · PCAP p.12"
+  },
+  {
+   "text": "El PPT remite a un cuadro de precios (apartado 14) que no aparece, y no se indican las cantidades de cada equipo",
+   "cite": "PPT p.7 · PPT p.14"
+  },
+  {
+   "text": "El órgano de contratación aparece como Junta de Gobierno Local y como Concejal Delegado",
+   "cite": "PCAP p.1 · PCAP p.2"
+  },
+  {
+   "text": "El umbral de temeridad remite al RD 1098/2001 y no tiene porcentaje",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "El plazo de 15 días naturales desde la publicación no cuadra con el cierre del 10/12/2026 si el anuncio se publicó en noviembre; confirmar la fecha de publicación",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "El pliego habla de servicios prestados cuando el contrato es un suministro",
+   "cite": "PCAP p.11 · PCAP p.2"
+  },
+  {
+   "text": "WDR de 120 dB en el texto del PPT frente a 140 dB en la ficha del fabricante",
+   "cite": "PPT p.5 · PPT p.18"
+  }
+ ]
+}

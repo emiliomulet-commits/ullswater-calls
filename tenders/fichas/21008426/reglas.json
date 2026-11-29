@@ -1,0 +1,269 @@
+{
+ "schema": 1,
+ "id": "21008426",
+ "reviewed": "2026-11-29",
+ "title": "Cinemómetros de tramo y radares pedagógicos en El Poble Nou de Benitatxell",
+ "buyer": "Ayuntamiento de Benitachell / El Poble Nou de Benitatxell",
+ "buyer_key": "Alcaldía del Ayuntamiento del Poble Nou de Benitatxell",
+ "province": "Alicante",
+ "cpv": "39932000",
+ "ref": "No consta en los documentos",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=a1ONY3o%2F%2FrzLIx6q1oPaMg%3D%3D",
+ "deadline": "2026-12-11",
+ "deadline_time": "23:59",
+ "questions_until": "2026-11-29",
+ "questions_cite": "PCAP p.10–11",
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suministro e instalación llave en mano de 2 cinemómetros de tramo y 4 radares pedagógicos solares",
+   "budget": 119252,
+   "months": 3
+  }
+ ],
+ "lots_cite": "PCAP p.5–6",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay división en lotes. Una sola oferta por empresa.",
+ "lots_rule_cite": "PCAP p.5 · PCAP p.10",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 125000,
+   "unit": "€",
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 125.000 € en el mejor de los últimos 3 ejercicios",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año de los últimos tres?",
+   "cite": "PCAP p.9",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "yesno",
+   "label": "Solvencia técnica",
+   "rule": "Relación de suministros de igual o similar naturaleza en los últimos 5 años, con importe, fecha y destinatario (el pliego no fija cifra mínima)",
+   "question": "¿Tienes suministros de cinemómetros o radares de control de tráfico en los últimos 5 años, con certificado del cliente?",
+   "cite": "PCAP p.9",
+   "proof": "Relación de suministros y certificados de buena ejecución (del órgano competente si el cliente es público)"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificación ENS",
+   "rule": "La adjudicataria debe tener como mínimo la certificación ENS de nivel medio",
+   "question": "¿Tu empresa tiene la certificación ENS de nivel medio?",
+   "cite": "PCAP p.9",
+   "proof": "Certificado ENS vigente"
+  },
+  {
+   "id": "rolece",
+   "kind": "yesno",
+   "label": "Inscripción en ROLECE",
+   "rule": "Inscripción en el Registro Oficial de Licitadores a la fecha de cierre, o solicitud anterior con acuse",
+   "question": "¿Estás inscrito en ROLECE o tienes presentada la solicitud con acuse de recibo?",
+   "cite": "PCAP p.9–10",
+   "proof": "Certificado de inscripción o acuse de recibo de la solicitud"
+  },
+  {
+   "id": "metrology",
+   "kind": "yesno",
+   "label": "Homologación metrológica",
+   "rule": "Cinemómetros con Aprobación de Modelo o Certificación de Examen de Tipo, y verificación oficial",
+   "question": "¿Los cinemómetros que ofreces tienen aprobación de modelo (o examen de tipo) y verificación oficial?",
+   "cite": "PPT p.6",
+   "proof": "Certificados de aprobación de modelo y de verificación del fabricante"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 85,
+   "formula": "exponential_10_20",
+   "formula_text": "Pi = 85 × (1 − 10^(−Bi × 20)), con Bi = 1 − oferta / valor estimado",
+   "how": "0 puntos si ofreces el presupuesto; la fórmula da casi todo el máximo con bajas del 10 %. Nota: el pliego define Bi en porcentaje; usamos la proporción",
+   "cite": "PCAP p.14",
+   "note": "Fórmula no estándar; revisar con el órgano (ver known_issues)"
+  },
+  {
+   "id": "mejora1",
+   "kind": "choice",
+   "name": "Mejora 1: integrar datos en la plataforma municipal",
+   "pts": 5,
+   "question": "¿Asumes la mejora 1 (integrar los datos de los radares pedagógicos en el sistema de big data por CSV o similar)?",
+   "options": [
+    {
+     "label": "No asumes la mejora",
+     "pts": 0
+    },
+    {
+     "label": "Sí asumes la mejora",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.14 · PCAP p.39"
+  },
+  {
+   "id": "mejora2",
+   "kind": "choice",
+   "name": "Mejora 2: detectar contradirecciones con cámaras ya instaladas",
+   "pts": 10,
+   "question": "¿Asumes la mejora 2 (sanciones automatizadas por contradirección con cámaras ya instaladas)?",
+   "options": [
+    {
+     "label": "No asumes la mejora",
+     "pts": 0
+    },
+    {
+     "label": "Sí asumes la mejora",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.14 · PCAP p.39"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "base": "budget",
+  "pp": 25,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.15",
+  "note": "El pliego mide 25 puntos porcentuales sobre el presupuesto base, no sobre la media. Confirmar con el órgano; el motor debe usar el presupuesto como base."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 40,
+  "note": "Estimación nuestra de preparación de la oferta; el pliego no fija horas"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.17–18",
+  "note": "Garantía definitiva del 5 % del precio sin IVA. La complementaria no está regulada en el pliego."
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Pago contra factura conformada y acta de recepción; 30 días desde la conformidad",
+   "cite": "PCAP p.22 · PCAP p.24",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Demora: 0,60 € por cada 1.000 € diarios; resolución al acumular el 5 % del precio",
+   "cite": "PCAP p.30",
+   "weight": 3
+  },
+  {
+   "id": "integration",
+   "label": "Integración con plataforma de sanciones en uso: pruebas de extremo a extremo y acta previa a la recepción",
+   "cite": "PPT p.11–12",
+   "weight": 3
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía técnica de 3 años con verificaciones metrológicas tras reparación a cargo del adjudicatario",
+   "cite": "PCAP p.19 · PPT p.16",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no regula la integración de la solvencia de terceros",
+  "ute": true,
+  "ute_note": "Las UTE acumulan la solvencia de sus integrantes",
+  "subcontracting": true,
+  "cite": "PCAP p.8 · PCAP p.27"
+ },
+ "specific_checks": [
+  {
+   "text": "La certificación ENS de nivel medio debe estar vigente al adjudicar",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "Declarar dónde están los servidores y desde dónde se prestan los servicios, antes de firmar",
+   "cite": "PCAP p.23–24"
+  },
+  {
+   "text": "Los cinemómetros deben tener aprobación de modelo y verificación oficial",
+   "cite": "PPT p.6"
+  },
+  {
+   "text": "Solo una oferta por empresa, sin estar en otra UTE",
+   "cite": "PCAP p.10"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Enviar las preguntas por la Plataforma (último día: 29 de noviembre)",
+   "cite": "PCAP p.10–11",
+   "help": "Preguntas tipo sobre CPV, fórmula y baja anormal"
+  },
+  {
+   "when": -10,
+   "task": "Comprobar la inscripción en ROLECE o presentar la solicitud con acuse",
+   "cite": "PCAP p.9–10",
+   "help": "Guía de ROLECE (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Reunir la relación de suministros similares de los últimos 5 años, con importe, fecha y destinatario",
+   "cite": "PCAP p.9",
+   "help": "Plantilla de relación de suministros (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Preparar la oferta económica y marcar las mejoras 1 y 2 (sí o no)",
+   "cite": "PCAP p.13 · PCAP p.39",
+   "help": "Simulador de la fórmula del precio"
+  },
+  {
+   "when": -3,
+   "task": "Subir el archivo único a la Plataforma y guardar el justificante con sello de tiempo",
+   "cite": "PCAP p.11–13",
+   "help": "Lista de comprobación de presentación"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El CPV del anuncio (34932000) no coincide con el del pliego (39932000-9 y otros)",
+   "cite": "PCAP p.5 · datos del anuncio"
+  },
+  {
+   "text": "La fórmula del precio define Bi en porcentaje, pero la fórmula necesita una proporción",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "La baja anormal se mide sobre el presupuesto base, no sobre la media de ofertas",
+   "cite": "PCAP p.15"
+  },
+  {
+   "text": "La mejora 2 tiene el texto incompleto (contradirección y lote para enviar a SUMA)",
+   "cite": "PCAP p.14 · PCAP p.39"
+  },
+  {
+   "text": "El plazo de 15 días naturales depende de una fecha de publicación que no aparece en los documentos",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "El PPT fija la garantía técnica en el periodo de garantía, sin duración; el PCAP fija 3 años",
+   "cite": "PCAP p.19 · PPT p.16"
+  },
+  {
+   "text": "La solvencia económica (125.000 €) es mayor que el presupuesto del contrato (119.252 €)",
+   "cite": "PCAP p.9 · PCAP p.6"
+  }
+ ]
+}
