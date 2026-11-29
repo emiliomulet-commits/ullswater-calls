@@ -830,6 +830,8 @@ def parse(text):
         except ImportError:
             raise
         j = json_repair.loads(t[a:b + 1])
+        if isinstance(j, dict) and isinstance(j.get("ficha"), dict) and "reglas" not in j and isinstance(j["ficha"].get("reglas"), dict):
+            j["reglas"] = j["ficha"].pop("reglas")  # a brace missing before «reglas» puts it inside the ficha (DeepSeek 29-11)
         if not (isinstance(j, dict) and isinstance(j.get("ficha"), dict) and j.get("reglas")):
             raise
         print("JSON repaired (json_repair)", flush=True)
