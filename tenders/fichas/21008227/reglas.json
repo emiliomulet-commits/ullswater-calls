@@ -1,0 +1,253 @@
+{
+ "schema": 1,
+ "id": "21008227",
+ "reviewed": "2026-11-29",
+ "title": "Actualización del sistema de control BMS del edificio Marie Curie de la UMH",
+ "buyer": "Universidad Miguel Hernández de Elche",
+ "buyer_key": "Rectorado de la Universidad Miguel Hernández de Elche",
+ "province": "Alicante",
+ "cpv": "72000000",
+ "ref": "2026_052",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=wstPCtoK2nmGCFcHcNGIlQ%3D%3D",
+ "deadline": "2026-12-10",
+ "deadline_time": "13:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.6",
+ "opening_days": null,
+ "opening_cite": "El pliego no fija plazo de apertura (PCAP p.20)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio completo: migración e integración del BMS del edificio Marie Curie (S07)",
+   "budget": 78387.0,
+   "buildings": 1,
+   "months": 6
+  }
+ ],
+ "lots_cite": "PCAP p.1–3",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: se adjudica un único contrato.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 90000,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 90.000 € sin IVA en el mejor de los 3 últimos años",
+   "question": "¿Cuál fue tu volumen anual de negocios (sin IVA) en el mejor de los 3 últimos años?",
+   "unit": "€",
+   "cite": "PCAP p.6–7",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 90000,
+   "label": "Solvencia técnica (servicios BMS)",
+   "rule": "Servicios de actualización, implantación o integración de sistemas BMS en 3 años, con importe anual acumulado de al menos 90.000 € sin IVA en el año de mayor ejecución",
+   "question": "¿Cuánto has facturado en sistemas de control de edificios (BMS) en tu año de mayor ejecución de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.7",
+   "proof": "Certificados con importe, fechas y destinatario"
+  },
+  {
+   "id": "ecoxpert",
+   "kind": "yesno",
+   "label": "Certificación EcoXpert del fabricante",
+   "rule": "Certificación oficial EcoXpert – Building Management System emitida por el fabricante (Schneider Electric EcoStruxure)",
+   "question": "¿Tienes la certificación oficial EcoXpert – BMS de Schneider Electric EcoStruxure?",
+   "cite": "PCAP p.7",
+   "proof": "Certificado oficial del fabricante"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificación ENS de productos",
+   "rule": "Productos de seguridad certificados por el Organismo de Certificación ENS; si no existe, certificados de funcionalidad de seguridad más idóneos",
+   "question": "¿Puedes aportar la certificación ENS de los productos que propones, o certificados de funcionalidad de seguridad equivalentes?",
+   "cite": "PCAP p.13 · PCAP p.25–26",
+   "proof": "Referencia y certificado ENS"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 90,
+   "formula": "proportional",
+   "how": "Puntos = 90 × (presupuesto − oferta) / presupuesto: 0,9 puntos por cada 1 % de baja; sin baja, 0 puntos",
+   "cite": "PCAP p.8"
+  },
+  {
+   "id": "guarantee",
+   "kind": "choice",
+   "name": "Garantía adicional",
+   "pts": 10,
+   "question": "¿Cuántos años de garantía ofreces para toda la instalación?",
+   "options": [
+    {
+     "label": "1 año (mínimo, sin ampliación)",
+     "pts": 0
+    },
+    {
+     "label": "2 años",
+     "pts": 3.33
+    },
+    {
+     "label": "3 años",
+     "pts": 6.67
+    },
+    {
+     "label": "4 años",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.8 · PPT p.7"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.9",
+  "note": "Interpretamos «20 unidades» como 20 puntos porcentuales sobre la baja media de las ofertas admitidas. El pliego no fija umbral si solo hay una oferta. Plazo de justificación: 5 días hábiles (PCAP p.21)."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de trabajo; el precio es a tanto alzado."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "provisional": false,
+  "cite": "PCAP p.9"
+ },
+ "risk_flags": [
+  {
+   "id": "cert_lock",
+   "label": "Certificación EcoXpert del fabricante y sistema exclusivo de Schneider EcoStruxure",
+   "cite": "PCAP p.7 · PPT p.4–6",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidad por retraso de 0,60 € por cada 1.000 € y día (unos 47 € diarios)",
+   "cite": "PCAP p.38",
+   "weight": 2
+  },
+  {
+   "id": "tech_migration",
+   "label": "Migración desde Honeywell con cambio de climatización de 4 a 2 tubos",
+   "cite": "PPT p.4",
+   "weight": 2
+  },
+  {
+   "id": "single_payment",
+   "label": "Pago único al final, sin abonos a cuenta",
+   "cite": "PCAP p.11–12",
+   "weight": 2
+  },
+  {
+   "id": "modification",
+   "label": "Modificaciones de hasta el 20 % del precio por elementos ocultos averiados",
+   "cite": "PCAP p.3 · PCAP p.11",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito de la otra entidad que dispondrás de sus medios durante todo el contrato; la entidad no puede estar incursa en prohibición de contratar",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.23–24 · PCAP p.11 · PCAP p.29–30"
+ },
+ "specific_checks": [
+  {
+   "text": "Debes indicar en la oferta la parte que subcontratas, y el subcontratista debe acreditar su aptitud",
+   "cite": "PCAP p.11 · PCAP p.29–30"
+  },
+  {
+   "text": "Inscripción en ROLECE en la fecha final de presentación, o acuse de la solicitud previa",
+   "cite": "PCAP p.5 · PCAP p.19"
+  },
+  {
+   "text": "Si tienes 50 o más trabajadores, el plan de igualdad debe estar inscrito en el registro laboral",
+   "cite": "PCAP p.26"
+  },
+  {
+   "text": "Solo una oferta por empresa; quien vaya en UTE no puede presentarse también en solitario",
+   "cite": "PCAP p.17"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -9,
+   "task": "Revisa tu certificación EcoXpert y la certificación ENS de los productos que propones",
+   "cite": "PCAP p.7 · PCAP p.13",
+   "help": "Lista de comprobación (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Reúne los certificados de servicios BMS de los últimos 3 años, con importe, fechas y destinatario",
+   "cite": "PCAP p.7",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el modelo de oferta: precio sin IVA, IVA y años de garantía (1 a 4)",
+   "cite": "PCAP p.44",
+   "help": "Calculadora de baja (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Firma la declaración responsable, la DACI, el DEUC y el justificante de ROLECE para el sobre único",
+   "cite": "PCAP p.13 · PCAP p.45–53 · ANX p.1–23",
+   "help": "Borrador de declaraciones (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El anuncio fija el cierre a las 13:00 y el PCAP dice «hasta las 14:00 horas»",
+   "cite": "Anuncio PLACSP · PCAP p.5"
+  },
+  {
+   "text": "El órgano de contratación figura como Rectorado (anuncio), Gerencia (PCAP 4) y Rector (cláusula 5.1)",
+   "cite": "Anuncio PLACSP · PCAP p.4 · PCAP p.16"
+  },
+  {
+   "text": "Las cláusulas 13 y 15 describen dos sobres y juicio de valor, pero el cuadro fija sobre único y sin juicio de valor",
+   "cite": "PCAP p.13 · PCAP p.18–21"
+  },
+  {
+   "text": "El PPT admite «o equivalente» en controladores y termostatos, pero la solvencia exige la certificación EcoXpert del fabricante Schneider",
+   "cite": "PPT p.5–6 · PCAP p.7"
+  },
+  {
+   "text": "La cláusula 16 remite al Anexo III para el compromiso de otra entidad, pero el Anexo III es la declaración de confidencialidad",
+   "cite": "PCAP p.24 · PCAP p.52"
+  },
+  {
+   "text": "El Anejo II (memoria y capturas del BMS actual) es solo imágenes y no se puede leer en el documento",
+   "cite": "PPT p.10–17"
+  },
+  {
+   "text": "La garantía definitiva del 5 % se calcula sobre el importe de adjudicación (cuadro) o sobre el precio ofertado o presupuesto (cláusula 7.2.1)",
+   "cite": "PCAP p.9 · PCAP p.25"
+  },
+  {
+   "text": "El pliego no fija fecha límite para preguntas ni plazo de respuesta",
+   "cite": "PCAP p.6"
+  }
+ ]
+}

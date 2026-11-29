@@ -1,0 +1,357 @@
+{
+ "schema": 1,
+ "id": "20982958",
+ "reviewed": "2026-11-29",
+ "title": "Control de colonias de gatos en Requena: software y servicios veterinarios en dos lotes",
+ "buyer": "Ayuntamiento de Requena",
+ "buyer_key": "Junta de Gobierno Local del Ayuntamiento de Requena",
+ "province": "Valencia",
+ "cpv": "85200000",
+ "ref": "2834134Y",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=J9IIRIiRqBWsNfRW6APEDw%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "14:00",
+ "questions_until": "2026-12-03",
+ "questions_cite": "PCAP p.27",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.35",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Gestión digital: plataforma, censo, formación de cuidadores, carnés y soporte",
+   "budget": 12650.0,
+   "months": 24
+  },
+  {
+   "n": 2,
+   "label": "Servicios veterinarios y operativos del método CER",
+   "budget": 33287.6,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.5",
+ "max_lots_award": null,
+ "max_lots_per_team": 2,
+ "lots_rule": "No hay límite de lotes a ganar. Cada empresa solo puede presentar una oferta por lote y no puede ir en más de una UTE.",
+ "lots_rule_cite": "PCAP p.27",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos el precio del lote (sin IVA)",
+   "question": "¿Cuál fue tu facturación en tu mejor año entre los tres últimos ejercicios?",
+   "unit": "€",
+   "cite": "PCAP p.25–26",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil",
+   "note": "El pliego dice «precio de licitación del presente contrato»: no aclara si es el total (45.937,60 €) o cada lote. Aquí se aplica por lote."
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia técnica",
+   "rule": "Contratos similares de los últimos 3 años por al menos el precio del lote",
+   "question": "¿Cuánto has facturado en contratos similares en los últimos tres años?",
+   "unit": "€",
+   "cite": "PCAP p.26",
+   "proof": "Relación de contratos con importes, fechas y destino, y certificados",
+   "note": "El pliego no define «similar». Mismo problema de total o lote que en la solvencia económica."
+  },
+  {
+   "id": "rolece",
+   "kind": "yesno",
+   "label": "Inscripción en el Registro de Licitadores",
+   "rule": "Estar inscrito en el Registro Oficial de Licitadores y Empresas Clasificadas (ROLECE)",
+   "question": "¿Estás inscrito en el Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público?",
+   "cite": "PCAP p.25",
+   "proof": "Certificado de inscripción en el ROLECE",
+   "note": "El pliego lo presenta como obligatorio y, a la vez, como opción en el Anexo I."
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificado ENS de categoría MEDIA",
+   "rule": "Certificado del Esquema Nacional de Seguridad, categoría MEDIA, emitido por certificadora acreditada por ENAC, antes de la reunión de la mesa",
+   "question": "¿Tienes el certificado ENS de categoría MEDIA emitido por una certificadora acreditada por ENAC?",
+   "cite": "PCAP p.36",
+   "proof": "Certificado ENS en vigor",
+   "note": "Se pide al propuesto como adjudicatario. El pliego no dice si vale para los dos lotes."
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "l1_price",
+   "lot": 1,
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 60,
+   "formula": "linear_min",
+   "ref": "budget",
+   "budget": 12650.0,
+   "how": "0 puntos si ofreces el presupuesto (12.650 € sin IVA); 60 puntos para la oferta más baja; reparto lineal entre ambos",
+   "cite": "PCAP p.29 · PPT p.11"
+  },
+  {
+   "id": "l1_jornadas",
+   "lot": 1,
+   "kind": "choice",
+   "name": "Jornadas formativas adicionales",
+   "pts": 15,
+   "question": "¿Cuántas jornadas presenciales adicionales al año ofreces para cuidadores?",
+   "options": [
+    {
+     "label": "Ninguna adicional",
+     "pts": 0
+    },
+    {
+     "label": "1 al año",
+     "pts": 5
+    },
+    {
+     "label": "2 al año",
+     "pts": 10
+    },
+    {
+     "label": "3 o más al año",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.29",
+   "note": "El pliego habla de jornadas al año y de jornadas en los dos años."
+  },
+  {
+   "id": "l1_lectores",
+   "lot": 1,
+   "kind": "choice",
+   "name": "Lectores de microchip sin coste",
+   "pts": 7.5,
+   "question": "¿Cuántos lectores de microchip sin coste entregarías al Servicio de Medioambiente?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "1 lector",
+     "pts": 5
+    },
+    {
+     "label": "2 o más",
+     "pts": 7.5
+    }
+   ],
+   "cite": "PCAP p.29"
+  },
+  {
+   "id": "l1_jaulas",
+   "lot": 1,
+   "kind": "choice",
+   "name": "Jaulas y transportines sin coste",
+   "pts": 7.5,
+   "question": "¿Cuántas jaulas o transportines homologados sin coste entregarías?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "De 2 a 4",
+     "pts": 4
+    },
+    {
+     "label": "5 o más",
+     "pts": 7.5
+    }
+   ],
+   "cite": "PCAP p.29"
+  },
+  {
+   "id": "l1_incid",
+   "lot": 1,
+   "kind": "choice",
+   "name": "Resolución de incidencias en la app",
+   "pts": 10,
+   "question": "¿En cuántas horas laborables resuelves un bloqueo crítico de la aplicación?",
+   "options": [
+    {
+     "label": "4 horas o menos",
+     "pts": 10
+    },
+    {
+     "label": "Entre 4 y 8 horas",
+     "pts": 5
+    },
+    {
+     "label": "Más de 8 horas",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.30"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.32–33",
+  "note": "Con una oferta: más de 25 % de baja. Con tres o más, 10 puntos sobre la media. Con dos ofertas el pliego usa 20 puntos frente a la otra; el motor no lo modela, conviene confirmarlo."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de trabajo. Depende del número de colonias censadas (PPT p.3) y de los indicadores semestrales (PPT p.8)."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.26",
+  "note": "Sin garantía provisional. No se prevé garantía complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Pago mensual con 30 días tras la conformidad; suspensión si se retrasa más de 4 meses",
+   "cite": "PCAP p.7–8",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades del 0,25 % al 10 %; resolución si suman más del 15 %",
+   "cite": "PCAP p.22–24",
+   "weight": 3
+  },
+  {
+   "id": "liability",
+   "label": "Responsable de daños a terceros, sanciones y costes por impagos de la empresa",
+   "cite": "PCAP p.10–11",
+   "weight": 2
+  },
+  {
+   "id": "lot2_billing",
+   "label": "Lote 2: facturación mensual con fichas clínicas validadas por el técnico",
+   "cite": "PPT p.10",
+   "weight": 1
+  },
+  {
+   "id": "ens",
+   "label": "Certificado ENS de categoría MEDIA antes de la mesa de contratación",
+   "cite": "PCAP p.36",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito de la otra entidad y pruebas de que dispones de esos medios",
+  "ute": true,
+  "subcontracting": true,
+  "subcontracting_note": "Se permite con comunicación previa, justificación de aptitud y certificado de no estar incurso en prohibición",
+  "cite": "PCAP p.17 · PCAP p.27–28"
+ },
+ "specific_checks": [
+  {
+   "text": "Solo puedes presentar una oferta por lote, y no puedes figurar en más de una UTE; si incumples, se rechazan todas tus ofertas",
+   "cite": "PCAP p.27"
+  },
+  {
+   "text": "Certificado ENS de categoría MEDIA emitido por certificadora acreditada por ENAC, antes de la mesa de contratación",
+   "cite": "PCAP p.36"
+  },
+  {
+   "text": "Cumplir el RGPD es obligación contractual esencial; el incumplimiento puede dar lugar a resolución",
+   "cite": "PCAP p.19"
+  },
+  {
+   "text": "Cumplir el convenio colectivo y pagar salarios es condición especial de ejecución",
+   "cite": "PCAP p.19 · PCAP p.21"
+  },
+  {
+   "text": "Si presentas oferta al Lote 2 (no calculado en esta hoja): centro veterinario inscrito o autorizado, transportista y gestor de cadáveres disponibles desde el inicio",
+   "cite": "PPT p.5"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -8,
+   "task": "Revisa la declaración responsable (Anexo I) o el DEUC, y confirma tu inscripción en el ROLECE",
+   "cite": "ANX p.1 · PCAP p.25",
+   "help": ""
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo II del lote o lotes a los que te presentes, con precios y compromisos",
+   "cite": "ANX2 p.1 · ANX3 p.1",
+   "help": "Modelos de oferta"
+  },
+  {
+   "when": -4,
+   "task": "Reúne cuentas anuales, relación de contratos similares de 3 años y certificados",
+   "cite": "PCAP p.25–26",
+   "help": ""
+  },
+  {
+   "when": -3,
+   "task": "Pide el certificado ENS de categoría MEDIA si aún no lo tienes (se exige antes de la mesa)",
+   "cite": "PCAP p.36",
+   "help": ""
+  },
+  {
+   "when": -2,
+   "task": "Envía por la Plataforma las dudas sobre valor estimado, bolsa de esterilizaciones y solvencia por lote",
+   "cite": "PCAP p.27",
+   "help": "Plazo máximo de preguntas: 3 de diciembre"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El diagnóstico calcula solo el Lote 1 (100 puntos). El Lote 2 tiene su propio baremo de 100 puntos (60 precio por felino, 30 bolsa de esterilizaciones, 10 atención extraordinaria) y se revisa aparte; los criterios de ambos lotes no se suman.",
+   "cite": "PCAP p.29–31"
+  },
+  {
+   "text": "El valor estimado es 84.025,20 € sin IVA en el PCAP y el PPT, pero el anuncio de la Plataforma indica 91.875,20 €",
+   "cite": "PCAP p.5 · PPT p.9"
+  },
+  {
+   "text": "La bolsa de esterilizaciones da 30 puntos en el PCAP, pero el cuerpo del PPT da 0/5/10/15 (máximo 15) y su resumen dice 30",
+   "cite": "PCAP p.30 · PPT p.12–13"
+  },
+  {
+   "text": "El tercer criterio del Lote 2 se llama «atención veterinaria extraordinaria» en el PCAP y el cuerpo del PPT, y «tiempo máximo de respuesta en recogida» en el resumen del PPT",
+   "cite": "PCAP p.31 · PPT p.13"
+  },
+  {
+   "text": "La solvencia debe alcanzar «el precio de licitación del contrato»: no se aclara si es el total o cada lote",
+   "cite": "PCAP p.25–26"
+  },
+  {
+   "text": "La inscripción en el ROLECE es obligatoria según el PCAP, pero el Anexo I la trata como sí o no",
+   "cite": "PCAP p.25 · ANX p.1"
+  },
+  {
+   "text": "La delegación de competencias en la Junta de Gobierno se refiere a contratos de más de 60.000 € sin IVA; este contrato son 45.937,60 €",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "El precio no cambia durante todo el servicio según el PCAP, pero el PPT dice que los precios unitarios son fijos solo los dos primeros años",
+   "cite": "PCAP p.8–9 · PPT p.10"
+  },
+  {
+   "text": "El PCAP habla de «sobre único» y de «un sobre por lote»; se aplica un sobre electrónico por lote",
+   "cite": "PCAP p.27–28"
+  },
+  {
+   "text": "El anuncio indica CPV 85200000; el PCAP lista 85210000, 85200000, 72268000 y 72263000",
+   "cite": "PCAP p.3–4"
+  }
+ ]
+}

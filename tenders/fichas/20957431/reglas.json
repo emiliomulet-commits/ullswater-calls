@@ -1,0 +1,271 @@
+{
+ "schema": 1,
+ "id": "20957431",
+ "reviewed": "2026-11-29",
+ "title": "Suministro de switches y equipos de red para la Universidad de Alicante",
+ "buyer": "Universidad de Alicante",
+ "buyer_key": "Rectorado de la Universidad de Alicante",
+ "province": "Alicante",
+ "cpv": "32420000",
+ "ref": "SU0152026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=FDj%2B7bk5SHR4zIRvjBVCSw%3D%3D",
+ "deadline": "2026-12-04",
+ "deadline_time": "23:59",
+ "questions_until": "2026-11-28",
+ "questions_cite": "PCAP p.9",
+ "opening_days": null,
+ "opening_cite": "PCAP p.13–14",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suministro completo: 27 switches, 2 switch/router, 80 ópticas y 3 años de soporte",
+   "budget": 182559.76,
+   "months": 6
+  }
+ ],
+ "lots_cite": "PCAP p.1 · PCAP p.25",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no se puede ganar parte del suministro.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.21,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos 220.897,31 € (cifra del pliego, con IVA)",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.29",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil",
+   "note": "El pliego usa la cifra con IVA: 182.559,76 × 1,21 = 220.897,31 €."
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.847,
+   "label": "Solvencia técnica",
+   "rule": "Suministros similares en 3 años por al menos 154.628,12 € en el año de mayor ejecución",
+   "question": "¿Cuánto facturaste en suministros de equipos de red similares en tu año de mayor volumen de los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.29–30",
+   "proof": "Certificados de buena ejecución de clientes públicos o declaración con documentos (clientes privados)",
+   "note": "El pliego fija el 70 % de 220.897,31 € (154.628,12 €). Equivale a 0,847 × el presupuesto sin IVA."
+  },
+  {
+   "id": "partner",
+   "kind": "yesno",
+   "label": "Acuerdo de partner",
+   "rule": "Acuerdo de partner de la máxima certificación con el fabricante de los equipos ofertados (condición indispensable)",
+   "question": "¿Tienes un acuerdo de partner de la máxima certificación con el fabricante de los equipos que ofreces?",
+   "cite": "PCAP p.16 · PPT p.2",
+   "proof": "Acuerdo de partner firmado por el fabricante"
+  },
+  {
+   "id": "support",
+   "kind": "yesno",
+   "label": "Soporte oficial del fabricante",
+   "rule": "Declaración de que contratarás el soporte oficial del fabricante, con prueba en 20 días naturales desde el suministro",
+   "question": "¿Puedes contratar el soporte oficial del fabricante de los equipos durante 3 años?",
+   "cite": "PCAP p.16 · PPT p.4",
+   "proof": "Contrato de soporte oficial del fabricante"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificación ENS",
+   "rule": "Productos de seguridad certificados por el Esquema Nacional de Seguridad o pruebas equivalentes",
+   "question": "¿Los productos de seguridad que ofreces están certificados según el Esquema Nacional de Seguridad o el catálogo CPSTIC?",
+   "cite": "PCAP p.17 · PPT p.6–7",
+   "proof": "Referencia documental de la certificación"
+  },
+  {
+   "id": "iae",
+   "kind": "yesno",
+   "label": "Alta en el IAE",
+   "rule": "Alta en el Impuesto de Actividades Económicas, si ejerces actividades sujetas",
+   "question": "¿Estás dado de alta en el Impuesto de Actividades Económicas?",
+   "cite": "PCAP p.16–17",
+   "proof": "Alta o último recibo del IAE"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 90,
+   "formula": "proportional",
+   "how": "90 × oferta más baja / tu oferta. La oferta más barata saca 90 puntos.",
+   "cite": "PCAP p.33",
+   "note": "El anexo dice que la oferta igual al presupuesto vale 0 puntos, algo que no cuadra con la fórmula. Ver known_issues."
+  },
+  {
+   "id": "support",
+   "kind": "choice",
+   "name": "Ampliación de soporte y licencias",
+   "pts": 10,
+   "question": "¿Cuántos años adicionales de soporte y licencias ofreces sobre los 3 mínimos?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "1 año adicional",
+     "pts": 5
+    },
+    {
+     "label": "2 años adicionales",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.33 · PCAP p.32"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.33",
+  "note": "Con dos o más ofertas: la baja debe superar en al menos 20 unidades porcentuales la media de las bajas. Con una sola oferta: más de 25 % por debajo del presupuesto."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 40,
+  "note": "Estimación nuestra (no del pliego): preparación de la oferta, certificados y ficha técnica. Ajustar según el caso."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.3 · PCAP p.39",
+  "note": "La garantía complementaria no aparece exigida en el cuadro."
+ },
+ "risk_flags": [
+  {
+   "id": "partner",
+   "label": "Acuerdo de partner de máxima certificación obligatorio",
+   "cite": "PCAP p.16 · PPT p.2",
+   "weight": 3
+  },
+  {
+   "id": "ens",
+   "label": "Certificación ENS de los productos de seguridad",
+   "cite": "PCAP p.17 · PPT p.6–7",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades del 2 % por cumplimiento defectuoso e incumplimiento de condiciones especiales",
+   "cite": "PCAP p.36",
+   "weight": 2
+  },
+  {
+   "id": "support",
+   "label": "Soporte oficial del fabricante y respuesta en menos de 8 horas",
+   "cite": "PCAP p.16 · PPT p.4",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite completar la solvencia con medios de otra empresa, con compromiso firmado. El Anexo V pregunta si una misma empresa puede completar la solvencia de más de un licitador, pero la casilla no está marcada.",
+  "ute": true,
+  "subcontracting": null,
+  "cite": "PCAP p.11 · PCAP p.15 · PCAP p.40"
+ },
+ "specific_checks": [
+  {
+   "text": "Tienes acuerdo de partner de la máxima certificación con el fabricante de los equipos que ofreces",
+   "cite": "PCAP p.16 · PPT p.2"
+  },
+  {
+   "text": "Todos los switches y ópticas son del mismo fabricante, nuevos y no descatalogados",
+   "cite": "PPT p.2–4"
+  },
+  {
+   "text": "Los equipos pueden usar EXOS y VOSS y gestionarse con XMC",
+   "cite": "PPT p.2–4"
+  },
+  {
+   "text": "Presentarás la prueba de soporte oficial del fabricante en 20 días naturales desde el suministro",
+   "cite": "PCAP p.16 · PPT p.4"
+  },
+  {
+   "text": "Tienes certificación ENS de los productos de seguridad o pruebas equivalentes",
+   "cite": "PCAP p.17"
+  },
+  {
+   "text": "Si tienes 50 o más trabajadores, tienes el Plan de Igualdad inscrito en el registro laboral",
+   "cite": "PCAP p.17–18"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -4,
+   "task": "Confirma el acuerdo de partner y la certificación ENS de cada producto ofertado",
+   "cite": "PCAP p.16–17 · PPT p.2–4",
+   "help": "Lista de comprobación (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Sobre 1: DEUC, Anexo IV de grupo empresarial, Anexo XX, declaración de igualdad (Anexo XXVI) y, si aplica, compromiso de UTE",
+   "cite": "PCAP p.11–12 · PCAP p.27 · PCAP p.46",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Sobre 3: Anexo VIII con precio sin IVA y años de soporte extra, más ficha técnica que pruebe el PPT",
+   "cite": "PCAP p.13 · PCAP p.32 · PCAP p.46",
+   "help": "Rebaja recomendada y plantilla de ficha técnica (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP habla de tres sobres, pero el Anexo XXVII y el criterio de precio solo recogen dos (Sobre 1 y Sobre 3)",
+   "cite": "PCAP p.12 · PCAP p.46"
+  },
+  {
+   "text": "La solvencia económica y la técnica se calculan con el importe con IVA (220.897,31 €), no con el presupuesto sin IVA (182.559,76 €)",
+   "cite": "PCAP p.25 · PCAP p.29"
+  },
+  {
+   "text": "La fórmula del precio es proporcional, pero el anexo dice que la oferta igual al presupuesto vale 0 puntos",
+   "cite": "PCAP p.33"
+  },
+  {
+   "text": "Los textos de los Anexos I (lotes y sublotes), XI (juicio de valor) y XVI (modificaciones) no aparecen en el documento",
+   "cite": "PCAP p.1 · PCAP p.2 · PCAP p.4"
+  },
+  {
+   "text": "El cuadro remite a un Anexo VII para la subcontratación, pero ese anexo trata de la cesión del contrato",
+   "cite": "PCAP p.2 · PCAP p.20 · PCAP p.31"
+  },
+  {
+   "text": "El seguro de responsabilidad civil remite a un apartado del cuadro (X) que trata de protección de datos y no fija importe",
+   "cite": "PCAP p.1 · PCAP p.17"
+  },
+  {
+   "text": "Varias casillas del cuadro no se distinguen: lotes y sublotes, prórroga, revisión de precios, modificaciones, garantía provisional («SI» sin importe), régimen armonizado y recurso",
+   "cite": "PCAP p.1 · PCAP p.2 · PCAP p.3"
+  },
+  {
+   "text": "Los criterios de desempate del Anexo XII están en blanco; se aplica el artículo 147.2 LCSP",
+   "cite": "PCAP p.33 · PCAP p.15"
+  },
+  {
+   "text": "La fecha de cierre (4 de diciembre de 2026, 23:59) procede del anuncio de la Plataforma; los pliegos no la indican",
+   "cite": "PCAP p.9 · anuncio PLACSP"
+  }
+ ]
+}

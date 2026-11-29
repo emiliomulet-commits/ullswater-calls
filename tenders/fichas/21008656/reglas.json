@@ -1,0 +1,206 @@
+{
+ "schema": 1,
+ "id": "21008656",
+ "reviewed": "2026-11-29",
+ "title": "Licencia SonarQube y soporte técnico para Ineco (Madrid)",
+ "buyer": "Ineco",
+ "buyer_key": "Ineco-Comité de Dirección",
+ "province": "Madrid",
+ "cpv": "48000000",
+ "ref": "20261103-00394",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Zxd0xGlpzxtWhbmkna2nXQ%3D%3D",
+ "deadline": "2026-12-11",
+ "deadline_time": "12:00",
+ "questions_until": "2026-12-09",
+ "questions_cite": "PCAP p.5 · ANUNCIO (cálculo: dos días hábiles antes del cierre)",
+ "opening_days": null,
+ "opening_cite": "El pliego no fija fecha de apertura (PCAP p.14–15)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Licencia SonarQube Enterprise Edition 10M LOCs y soporte técnico (12 meses)",
+   "budget": 67100,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PPT p.9",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No es posible dividir en lotes: un único contrato.",
+ "lots_rule_cite": "PPT p.9",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos uno de los 3 últimos ejercicios de 100.650 € sin IVA",
+   "question": "¿Cuál fue tu volumen de negocios sin IVA en tu mejor año de los 3 últimos?",
+   "unit": "€",
+   "cite": "PPT p.11",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil (PCAP p.10 · PPT p.11)"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia técnica",
+   "rule": "Al menos 3 certificados de buena ejecución de suministros similares desde octubre de 2023 que sumen al menos 67.100 € sin IVA",
+   "question": "¿Cuánto has suministrado sin IVA de licencias SonarQube u otras similares desde octubre de 2023?",
+   "unit": "€",
+   "cite": "PPT p.11–12 · ANX3 p.1",
+   "proof": "Certificados de buena ejecución firmados por los clientes"
+  },
+  {
+   "id": "vendor_auth",
+   "kind": "yesno",
+   "label": "Autorización del fabricante",
+   "rule": "Certificado o carta del fabricante que te acredite como distribuidor, revendedor o partner autorizado, con antigüedad máxima de 2 meses",
+   "question": "¿Tienes una autorización de SonarSource para vender estas licencias, con un certificado de menos de 2 meses?",
+   "cite": "PPT p.14",
+   "proof": "Certificado o carta de autorización del fabricante"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Responsabilidad civil general de 300.000 € por siniestro y anualidad",
+   "question": "¿Tienes una póliza de responsabilidad civil general de al menos 300.000 € por siniestro y año?",
+   "cite": "PPT p.17",
+   "proof": "Póliza o certificado del seguro"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (precio)",
+   "pts": 100,
+   "formula": "linear_min",
+   "floor_pct": 30,
+   "how": "Puntuación = 30 + 70 × (baja de tu oferta ÷ baja de la oferta más económica). Sin rebaja: 30 puntos. La mayor rebaja: 100 puntos. Reparto lineal.",
+   "note": "El pliego no define con detalle la «baja». Interpretamos la baja como porcentaje de rebaja sobre el presupuesto de 67.100 €.",
+   "cite": "PCAP p.13 · PPT p.16"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 30,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.13–14",
+  "note": "Con tres o más ofertas: más de 10 puntos por debajo de la media de bajas (se excluye la oferta más cara si supera la media en más de 10 puntos). Con dos ofertas: más de 25 puntos sobre la baja de la otra. Con una sola: más de 30 puntos sobre el presupuesto. En cualquier caso, es desproporcionada una baja superior a 30 puntos. El motor de cálculo no tiene el caso de dos ofertas: revisar a mano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 8,
+  "note": "Estimación nuestra: el pliego no fija horas. Incluye los trámites de documentación y la gestión de la licencia. Servicio remoto."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PPT p.15",
+  "note": "Provisional: no se exige (PPT p.14). El pliego no menciona garantía complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades del 10 % (incumplimiento, criterios, datos, subcontratación) y del 5 % (ejecución defectuosa y retraso)",
+   "cite": "PPT p.18–20 · PCAP p.38",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Pago único tras la entrega e instalación, con hasta 60 días desde la validación de la factura",
+   "cite": "PCAP p.26–27",
+   "weight": 2
+  },
+  {
+   "id": "vendor_auth",
+   "label": "Sin autorización del fabricante no se puede ofertar ni ejecutar el contrato",
+   "cite": "PPT p.14",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se permite integrar solvencia con responsabilidad solidaria, declarada en el Anexo DR General.",
+  "ute": true,
+  "subcontracting": false,
+  "cite": "PPT p.13–14 · PPT p.21 · PCAP p.10"
+ },
+ "specific_checks": [
+  {
+   "text": "La autorización del fabricante debe tener menos de 2 meses en el momento de presentar la oferta",
+   "cite": "PPT p.14"
+  },
+  {
+   "text": "No se puede subcontratar: el servicio y el soporte los prestas tú",
+   "cite": "PPT p.21"
+  },
+  {
+   "text": "Pregunta por la Plataforma el importe del seguro (300.000 € o precio estimado) y la definición de «baja» en la fórmula",
+   "cite": "PPT p.11 · PPT p.17 · PCAP p.13"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Pide al fabricante la carta de autorización de distribuidor o partner (máximo 2 meses de antigüedad)",
+   "cite": "PPT p.14",
+   "help": "Carta del fabricante"
+  },
+  {
+   "when": -8,
+   "task": "Reúne al menos 3 certificados de buena ejecución que sumen 67.100 € sin IVA y rellena el anexo de trabajos realizados (sobre 1)",
+   "cite": "PPT p.11–12 · ANX3 p.1",
+   "help": "Certificados firmados por clientes"
+  },
+  {
+   "when": -5,
+   "task": "Firma el Anexo DR General y el Anexo de capacidad de obrar o el DEUC, y adjunta los certificados tributarios (sobre 1)",
+   "cite": "ANX2 p.1–7 · ANX p.1 · PCAP p.9",
+   "help": "Declaración responsable"
+  },
+  {
+   "when": -3,
+   "task": "Rellena la oferta económica en Excel y en PDF por pestaña, y fírmala (sobre 2)",
+   "cite": "PCAP p.13",
+   "help": "Rebaja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El anuncio indica «Ineco-Comité de Dirección» como órgano; el Clausulado dice que Ineco es una sociedad no administrativa con contratos privados",
+   "cite": "ANUNCIO · PCAP p.4–5"
+  },
+  {
+   "text": "El Clausulado describe sobres de memoria anónima y de criterios con fórmulas, pero el Cuadro no tiene juicio de valor ni valoración técnica",
+   "cite": "PCAP p.12–15 · PPT p.15–16"
+  },
+  {
+   "text": "Beneficio industrial: 5,88 % en el texto frente a 5,66 % en la tabla de costes (3.798,11 €)",
+   "cite": "PPT p.7–8"
+  },
+  {
+   "text": "El seguro de responsabilidad civil es de 300.000 € por siniestro, pero otro apartado pide un seguro igual o superior al precio estimado (67.100 € o 201.300 €)",
+   "cite": "PPT p.11 · PPT p.17"
+  },
+  {
+   "text": "La fórmula de precio da 30 puntos a una oferta sin rebaja y no define con claridad la «baja»",
+   "cite": "PCAP p.13"
+  },
+  {
+   "text": "El pliego no indica la fecha de publicación del anuncio ni la de apertura de sobres; la fecha de preguntas es un cálculo nuestro",
+   "cite": "PCAP p.5 · ANUNCIO"
+  }
+ ]
+}

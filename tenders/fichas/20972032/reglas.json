@@ -1,0 +1,342 @@
+{
+ "schema": 1,
+ "id": "20972032",
+ "reviewed": "2026-11-29",
+ "title": "Atención telefónica y ayuda con trámites online en Castelló d'Empúries",
+ "buyer": "Ayuntamiento de Castelló d'Empúries",
+ "buyer_key": "Ajuntament de Castelló d'Empúries",
+ "province": "Girona",
+ "cpv": "72253000",
+ "ref": "2026/2665",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/35047406-e1a4-44ed-acbe-3fce64dd42a1/300945250",
+ "deadline": "2026-12-07",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "El pliego no lo indica",
+ "opening_days": null,
+ "opening_cite": "El pliego no lo indica",
+ "platform": "Plataforma de Contratación del Sector Público (el enlace del anuncio apunta a contractaciopublica.cat)",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio único: asistencia telemática y externalización de la centralita",
+   "budget": 58640.72,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.1 · PCAP p.4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: el contrato es único y cada empresa presenta una sola oferta.",
+ "lots_rule_cite": "PCAP p.4",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.75,
+   "label": "Solvencia económica (volumen de negocios)",
+   "rule": "Volumen anual de negocios del mejor de los tres últimos ejercicios de al menos 43.980,54 € (0,75 × presupuesto bienal)",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.9",
+   "proof": "Cuentas anuales (el pliego no concreta el documento)"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Solvencia económica (seguro, alternativa)",
+   "rule": "Seguro de indemnización por riesgos profesionales de al menos 150.000 €, vigente durante todo el contrato. Basta con una de las dos opciones de solvencia económica",
+   "question": "¿Tienes un seguro de indemnización por riesgos profesionales de al menos 150.000 € que cubra todo el contrato?",
+   "cite": "PCAP p.9",
+   "proof": "Póliza del seguro en vigor"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.25,
+   "label": "Solvencia técnica",
+   "rule": "Al menos un servicio similar (atención telefónica, telemática o contact center) en los últimos tres años, de importe anual de al menos 14.660,18 € (0,25 × presupuesto bienal)",
+   "question": "¿Cuál es el importe anual de tu mayor servicio de atención telefónica, telemática o contact center de los últimos tres años?",
+   "unit": "€",
+   "cite": "PCAP p.9–10",
+   "proof": "Certificados de buena ejecución de los clientes"
+  },
+  {
+   "id": "project_lead",
+   "kind": "yesno",
+   "label": "Dirección de proyecto",
+   "rule": "Una persona responsable de la dirección del proyecto",
+   "question": "¿Tienes una persona con dedicación a la dirección del proyecto de atención?",
+   "cite": "PCAP p.10 · PPT p.4",
+   "proof": "Currículum y contrato o compromiso de la persona"
+  },
+  {
+   "id": "agents",
+   "kind": "number_min",
+   "min": 2.5,
+   "label": "Personal gestor especialista",
+   "rule": "Como mínimo 2,5 personas gestoras especialistas a dedicación completa equivalente, con formación y experiencia en administración electrónica",
+   "question": "¿Cuántas personas gestoras especialistas (a jornada completa equivalente) tendrías para este servicio?",
+   "unit": "personas",
+   "cite": "PCAP p.10 · PPT p.4",
+   "proof": "Contratos, nóminas o compromisos de dedicación"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 75,
+   "formula": "linear_min",
+   "how": "La oferta anual más barata obtiene 75 puntos. Las demás: 75 × (1 − (su oferta − la más barata) ÷ importe de licitación). Cada 1 % de diferencia resta 0,75 puntos. Ofertas por encima de 29.320,36 € anuales sin IVA, excluidas",
+   "note": "IL = importe de licitación. El pliego no aclara si es anual o bienal; usamos el anual (29.320,36 €) porque las ofertas son anuales",
+   "cite": "PCAP p.13–14"
+  },
+  {
+   "id": "languages",
+   "kind": "choice",
+   "name": "Atención en otros idiomas",
+   "pts": 5,
+   "question": "¿Atiendes directamente en francés o inglés?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "Francés",
+     "pts": 3
+    },
+    {
+     "label": "Inglés",
+     "pts": 2
+    },
+    {
+     "label": "Francés e inglés",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.13–14",
+   "note": "Los pliegos no aclaran si el inglés y el francés son obligatorios (ver known_issues)"
+  },
+  {
+   "id": "channels",
+   "kind": "choice",
+   "name": "Canales adicionales de atención",
+   "pts": 5,
+   "question": "¿Cuántos canales ofreces además del obligatorio?",
+   "options": [
+    {
+     "label": "Solo el canal obligatorio",
+     "pts": 0
+    },
+    {
+     "label": "Un canal adicional",
+     "pts": 2.5
+    },
+    {
+     "label": "Dos canales adicionales",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.14"
+  },
+  {
+   "id": "wait",
+   "kind": "choice",
+   "name": "Tiempo medio de espera inferior a 1 minuto",
+   "pts": 5,
+   "question": "¿Puedes garantizar un tiempo medio mensual de espera inferior a 1 minuto?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.14"
+  },
+  {
+   "id": "hearing",
+   "kind": "choice",
+   "name": "Atención para personas con discapacidad auditiva",
+   "pts": 5,
+   "question": "¿Ofreces atención accesible para personas con discapacidad auditiva?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.14"
+  },
+  {
+   "id": "first_response",
+   "kind": "choice",
+   "name": "Primera respuesta a solicitudes diferidas",
+   "pts": 5,
+   "question": "¿En cuántas horas das la primera respuesta a una solicitud diferida?",
+   "options": [
+    {
+     "label": "4 horas",
+     "pts": 5
+    },
+    {
+     "label": "8 horas",
+     "pts": 2.5
+    },
+    {
+     "label": "12 horas",
+     "pts": 1
+    }
+   ],
+   "cite": "PCAP p.14",
+   "note": "Las solicitudes fuera de 9:00–20:00 se cuentan desde las 9:00 del día siguiente"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "two_pp": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.14–15",
+  "note": "Con 1 oferta: más de 25 unidades porcentuales por debajo del presupuesto. Con 2: más de 20 unidades porcentuales por debajo de la otra oferta. Con 3: más de 10 unidades por debajo de la media. Con 4 o más: más de 10 unidades por debajo de la media. En cualquier caso, una baja de más de 25 unidades es desproporcionada"
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "2,5 personas gestoras a dedicación completa equivalente (PPT p.4). El pliego no fija las horas de una jornada completa: revisar manualmente"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.16–17",
+  "note": "No hay garantía provisional. El pliego no prevé garantía complementaria"
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades por calidad y por no desviar llamadas, con tope del 50 % y resolución si superan el 20 %",
+   "cite": "PCAP p.25–27",
+   "weight": 3
+  },
+  {
+   "id": "payment",
+   "label": "Pago mensual a 30 días desde la aprobación de la factura",
+   "cite": "PCAP p.27",
+   "weight": 2
+  },
+  {
+   "id": "labour",
+   "label": "Cesión ilegal de trabajadores y posible subrogación por convenio colectivo",
+   "cite": "PCAP p.19–21 · PCAP p.25",
+   "weight": 2
+  },
+  {
+   "id": "sla",
+   "label": "Calidad: satisfacción superior a 4 sobre 5, espera media no superior a 2 minutos y no más de 3 incumplimientos al mes",
+   "cite": "PCAP p.21 · PPT p.5–7",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no lo indica",
+  "ute": null,
+  "subcontracting": {
+   "max_pct": 50,
+   "note": "Hasta el 50 % del importe. No se puede subcontratar la totalidad ni las prestaciones principales, ni la dirección del proyecto ni la interlocución"
+  },
+  "cite": "PCAP p.24"
+ },
+ "specific_checks": [
+  {
+   "text": "El personal depende solo de tu empresa: el Ayuntamiento no puede darle órdenes directas ni fichar a nadie",
+   "cite": "PCAP p.20"
+  },
+  {
+   "text": "Línea telefónica propia y diferenciada, grabación de todas las llamadas y número identificativo por atención",
+   "cite": "PPT p.3"
+  },
+  {
+   "text": "Cumplir el Esquema Nacional de Seguridad y el RGPD como encargado del tratamiento de datos",
+   "cite": "PCAP p.22–23 · PPT p.7"
+  },
+  {
+   "text": "No perder llamadas en picos ni fuera de horario, y desviar las llamadas de trámites sin demora al servicio telemático",
+   "cite": "PPT p.4 · PPT p.3"
+  },
+  {
+   "text": "El mantenimiento programado se hace fuera de 8:00–20:00, pactado con el departamento de TIC",
+   "cite": "PPT p.5"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Comprueba la solvencia económica (cifra de negocio o seguro) y el servicio similar de los últimos tres años",
+   "cite": "PCAP p.9–10",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo II con la oferta económica anual y los criterios automáticos (sobre B)",
+   "cite": "PCAP p.11 · PCAP p.33–34",
+   "help": "Rebaja recomendada (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Firma el Anexo I con la declaración responsable (sobre A)",
+   "cite": "PCAP p.11 · PCAP p.31–32",
+   "help": "Borrador de declaración (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Sube la oferta a la Plataforma. Si usas el envío en dos fases, manda la huella y la oferta completa en 24 horas",
+   "cite": "PCAP p.10–11",
+   "help": "Checklist de presentación (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El sobre A debe contener la documentación administrativa, pero la mesa analiza primero una memoria técnica (judicio de valor) de ese sobre, cuando no hay criterios de juicio de valor",
+   "cite": "PCAP p.11 · PCAP p.16"
+  },
+  {
+   "text": "El pliego habla de la Plataforma de Contratación del Sector Público; el enlace del anuncio apunta a contractaciopublica.cat",
+   "cite": "PCAP p.10 · ANUNCIO"
+  },
+  {
+   "text": "El pliego exige como mínimo catalán, castellano, inglés o francés (PCAP), pero el PPT solo exige catalán y castellano; el criterio puntúa inglés y francés. No está claro si son obligatorios",
+   "cite": "PCAP p.23 · PPT p.4 · PCAP p.13"
+  },
+  {
+   "text": "En la tabla de penalidades del PPT, una calidad con 0 incumplimientos aparece como «molt greu». Parece un error de transcripción",
+   "cite": "PPT p.6"
+  },
+  {
+   "text": "La fórmula de precio usa el importe de licitación (IL) sin precisar si es anual o bienal",
+   "cite": "PCAP p.13–14"
+  },
+  {
+   "text": "El pliego no fija la fecha de cierre; la fecha del 7 de diciembre a las 14:00 viene de los datos del anuncio",
+   "cite": "PCAP p.11 · ANUNCIO"
+  }
+ ]
+}

@@ -1,0 +1,348 @@
+{
+ "schema": 1,
+ "id": "20743354",
+ "reviewed": "2026-11-29",
+ "title": "Software de gestión del mantenimiento para la Diputación de Badajoz",
+ "buyer": "Diputación Provincial de Badajoz",
+ "buyer_key": "Presidencia de la Diputación de Badajoz",
+ "province": "Badajoz",
+ "cpv": "72267000",
+ "ref": "540/26",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=k77CoXca28O8ebB%2FXTwy0A%3D%3D",
+ "deadline": "2026-12-21",
+ "deadline_time": "14:00",
+ "questions_until": "2026-12-09",
+ "questions_cite": "PCAP p.5",
+ "opening_days": null,
+ "opening_cite": "PCAP p.15",
+ "platform": "Plataforma de Licitación Electrónica de la Diputación de Badajoz",
+ "envelopes": 3,
+ "judgement_pts": 35,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Implantación, mantenimiento y soporte del sistema (lote único)",
+   "budget": 210000,
+   "months": 30
+  }
+ ],
+ "lots_cite": "PCAP p.1 · PCAP p.6",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Único lote. Una sola oferta electrónica para todo el contrato.",
+ "lots_rule_cite": "PCAP p.6",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 120000,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años cerrados de al menos 120.000 €",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.17",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil (o declaración responsable)"
+  },
+  {
+   "id": "technical",
+   "kind": "number_min",
+   "min": 56000,
+   "label": "Solvencia técnica",
+   "rule": "Servicios similares en los 3 últimos años: importe anual acumulado del año de mayor ejecución de al menos 56.000 €",
+   "question": "¿Cuánto facturaste en tu mejor año de servicios similares (software o mantenimiento) en los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.17–18",
+   "proof": "Relación de servicios y certificados de buena ejecución"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 30,
+   "formula": "linear_min",
+   "k_pct": 50,
+   "how": "La oferta que más baja obtiene 30 puntos. Cada punto de baja que le falte resta 0,6 puntos. Fórmula: 30 × (1 – (baja máxima – baja propia) / 50).",
+   "cite": "PCAP p.11",
+   "note": "El pliego dice que la oferta igual al presupuesto obtiene 0 puntos, pero la fórmula no lo cumple. Preguntar."
+  },
+  {
+   "id": "portability",
+   "kind": "choice",
+   "name": "Portabilidad y reversibilidad",
+   "pts": 15,
+   "question": "¿Entregas sin coste, al final del contrato, base de datos, configuraciones, informes, documentación y exportación en formatos abiertos?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 15
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.11–12 · PCAP p.28"
+  },
+  {
+   "id": "cert_iso20000",
+   "kind": "choice",
+   "name": "Certificado ISO 20000",
+   "pts": 3,
+   "question": "¿Tienes la norma ISO 20000 vigente?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 3
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "cert_iso27001",
+   "kind": "choice",
+   "name": "Certificado ISO 27001",
+   "pts": 1,
+   "question": "¿Tienes la norma ISO 27001 vigente?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 1
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "cert_iso45001",
+   "kind": "choice",
+   "name": "Certificado ISO 45001",
+   "pts": 1,
+   "question": "¿Tienes la norma ISO 45001 vigente?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 1
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "ens",
+   "kind": "choice",
+   "name": "Certificación ENS (Esquema Nacional de Seguridad)",
+   "pts": 5,
+   "question": "¿Qué certificación ENS tienes para la solución ofertada?",
+   "options": [
+    {
+     "label": "Categoría media",
+     "pts": 5
+    },
+    {
+     "label": "Categoría básica",
+     "pts": 3
+    },
+    {
+     "label": "En proceso",
+     "pts": 1
+    },
+    {
+     "label": "Ninguna",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "hours",
+   "kind": "choice",
+   "name": "Horas de formación práctica adicional en Badajoz",
+   "pts": 10,
+   "question": "¿Cuántas horas de formación práctica adicional ofreces, impartidas en Badajoz después de la implantación?",
+   "options": [
+    {
+     "label": "Sin horas adicionales",
+     "pts": 0
+    },
+    {
+     "label": "La mitad de las horas del licitador que más ofrece",
+     "pts": 5
+    },
+    {
+     "label": "Las horas máximas ofrecidas por cualquier licitador",
+     "pts": 10
+    }
+   ],
+   "note": "El pliego puntúa de forma proporcional: 10 × horas propias / horas de la oferta máxima. Las opciones son una aproximación.",
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "technical",
+   "kind": "judgement",
+   "name": "Calidad técnica de la oferta (memoria)",
+   "pts": 25,
+   "how": "Memoria de máximo 25 páginas. Se valora el servicio con medios, el plan de implantación (máximo 6 meses), el plan de formación, las funciones de IA aplicadas al mantenimiento y la integración BIM avanzada. Penalización de hasta el 30 % si no cumple el formato. El pliego no fija umbrales por nivel.",
+   "cite": "PCAP p.13–14"
+  },
+  {
+   "id": "demo",
+   "kind": "judgement",
+   "name": "Demostración práctica del GMAO",
+   "pts": 10,
+   "how": "Demostración de unas 2 horas en la Diputación. Excelente 10; bueno 8; aceptable 6; deficiente 4; muy deficiente 2; insuficiente 0.",
+   "cite": "PCAP p.13"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 30,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.16",
+  "note": "El pliego dice «más de un 20 %» de la media. Lo tratamos como 20 puntos; confirmar con el órgano. Con una sola oferta, más de un 30 % sobre el presupuesto."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 6550,
+  "note": "Horas estimadas por el pliego: 1.970 h de implantación y 4.580 h de mantenimiento. Orientativo y no vinculante.",
+  "cite": "PCAP p.3"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.17 · PCAP p.1",
+  "note": "El pliego no prevé garantía complementaria por baja anormal."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora (0,60 € por cada 1.000 € al día) y límite del 10 % por penalidad",
+   "cite": "PCAP p.21–22",
+   "weight": 3
+  },
+  {
+   "id": "scope",
+   "label": "Alcance funcional muy amplio de obligado cumplimiento y demostración de 2 horas",
+   "cite": "PPT p.7 · PCAP p.13",
+   "weight": 3
+  },
+  {
+   "id": "payments",
+   "label": "Cobro de la implantación en dos hitos y facturación del soporte con periodicidad dudosa",
+   "cite": "PCAP p.21–22 · PPT p.43",
+   "weight": 2
+  },
+  {
+   "id": "availability",
+   "label": "Reducción del pago si baja la disponibilidad, con coeficiente sin cifrar",
+   "cite": "PPT p.12",
+   "weight": 2
+  },
+  {
+   "id": "cloud_ai",
+   "label": "Nube privada incluida, restricciones de datos y de inteligencia artificial, ENS",
+   "cite": "PPT p.35–36 · PPT p.39–41",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso firmado por ambas entidades. El pliego no fija límite de uso de medios externos.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.18 · PCAP p.5 · PCAP p.20"
+ },
+ "specific_checks": [
+  {
+   "text": "La oferta PDF y el Excel deben tener el mismo precio. Si no coinciden en el precio, la oferta se rechaza",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "La memoria técnica no puede superar 25 páginas (Open Sans 10, márgenes 2,5). Si no, se penaliza hasta el 30 % de ese apartado",
+   "cite": "PCAP p.7 · PCAP p.13"
+  },
+  {
+   "text": "La memoria no debe mencionar la formación adicional in situ, la portabilidad ni las certificaciones (criterios automáticos)",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "Los certificados ISO y ENS deben estar dentro del sobre 3; si no, el criterio no se valora y no se puede subsanar",
+   "cite": "PCAP p.7–8"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Envía tus preguntas por la Plataforma (último día: 9 de diciembre)",
+   "cite": "PCAP p.5",
+   "help": "Preguntas sobre la fórmula del precio y la infraestructura"
+  },
+  {
+   "when": -8,
+   "task": "Da de alta a la empresa en la Plataforma y prueba los equipos y navegadores",
+   "cite": "PCAP p.9",
+   "help": "Recomendado con suficientes días de antelación"
+  },
+  {
+   "when": -6,
+   "task": "Prepara el DEUC y la declaración responsable (sobre 1)",
+   "cite": "PCAP p.6–7",
+   "help": "Si hay UTE, una declaración por empresa y compromiso de constitución"
+  },
+  {
+   "when": -5,
+   "task": "Reúne los certificados ISO 20000, 27001, 45001 y ENS dentro del sobre 3",
+   "cite": "PCAP p.7–8",
+   "help": "Sin certificado no se puntúa"
+  },
+  {
+   "when": -3,
+   "task": "Redacta la memoria técnica, máximo 25 páginas (sobre 2)",
+   "cite": "PCAP p.7 · PCAP p.13",
+   "help": "Sin datos de precio ni criterios automáticos"
+  },
+  {
+   "when": -1,
+   "task": "Rellena el PDF y el Excel del sobre 3 con el mismo precio, IVA y horas de formación",
+   "cite": "PCAP p.8",
+   "help": "Si hay fallo técnico, usa la huella electrónica"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La regla a) de la oferta económica dice 0 puntos para la oferta igual al presupuesto, pero la fórmula no lo cumple",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "La cabecera dice que no procede modificar el contrato, pero la cláusula 29 permite modificaciones en los casos del artículo 205 de la LCSP",
+   "cite": "PCAP p.1 · PCAP p.25"
+  },
+  {
+   "text": "El PCAP dice facturas semestrales de mantenimiento y el PPT dice trimestrales",
+   "cite": "PCAP p.22 · PPT p.43"
+  },
+  {
+   "text": "El PCAP excluye la cuantía de infraestructura del mantenimiento y el PPT obliga al adjudicatario a aportar servidores y hardware en nube privada. No está claro si va incluida en los 140.000 €",
+   "cite": "PCAP p.3 · PPT p.35"
+  },
+  {
+   "text": "La cabecera del PCAP indica www.dip-badajoz.es como acceso y el cuerpo indica http://licitacion.dip-badajoz.es",
+   "cite": "PCAP p.1 · PCAP p.9"
+  }
+ ]
+}

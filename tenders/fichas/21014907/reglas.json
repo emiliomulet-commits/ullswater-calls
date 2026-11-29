@@ -1,0 +1,184 @@
+{
+ "schema": 1,
+ "id": "21014907",
+ "reviewed": "2026-11-29",
+ "title": "Renovar licencias de software del Ararteko",
+ "buyer": "Ararteko (Defensoría del Pueblo del País Vasco)",
+ "buyer_key": "ARARTEKO Defensoría del Pueblo del País Vasco-Ararteko",
+ "province": "Álava",
+ "cpv": "48000000",
+ "ref": "15/2026/PA",
+ "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso767184/es_doc/index.html",
+ "deadline": "2026-12-14",
+ "deadline_time": "15:00",
+ "questions_until": "2026-12-10",
+ "questions_cite": "PCAP p.13",
+ "opening_days": null,
+ "opening_cite": "PCAP p.26",
+ "platform": "Contratación Pública en Euskadi (PCAP) · PLACSP (anuncio)",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suscripción y renovación de las 6 licencias (sin lotes)",
+   "budget": 43884.3,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único; se adjudica a un solo licitador.",
+ "lots_rule_cite": "PCAP p.4",
+ "requirements": [
+  {
+   "id": "register",
+   "kind": "yesno",
+   "label": "Inscripción en registro de licitadores",
+   "rule": "Estar inscrito en un registro oficial de licitadores, o haber pedido la inscripción antes del cierre",
+   "question": "¿Tu empresa está inscrita en un registro oficial de licitadores (o has pedido la inscripción antes del cierre)?",
+   "cite": "PCAP p.20",
+   "proof": "Certificado de inscripción o justificante de la solicitud"
+  },
+  {
+   "id": "declarations",
+   "kind": "yesno",
+   "label": "Declaración responsable",
+   "rule": "Firmar la declaración responsable del sobre A y, si ganas, presentar la documentación en 7 días hábiles",
+   "question": "¿Puedes firmar la declaración responsable y presentar la documentación de adjudicación en 7 días hábiles?",
+   "cite": "PCAP p.23–24 · PCAP p.29",
+   "proof": "Declaración responsable firmada y certificados de obligaciones tributarias y de Seguridad Social"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "linear_min",
+   "how": "100 puntos a la oferta más barata; 0 a la que iguale el presupuesto base (43.884,30 € sin IVA). Lineal.",
+   "cite": "PCAP p.12"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": null,
+  "cite": "PCAP p.12 · PCAP p.27",
+  "note": "El pliego no fija umbral (22.3). El motor no marca baja anormal automática."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 12,
+  "note": "Estimación nuestra: preparar los precios unitarios de 6 productos, la declaración responsable y el sobre único."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.6",
+  "note": "No se exige garantía provisional ni definitiva según 8.1 y 8.2. Ver known_issues."
+ },
+ "risk_flags": [
+  {
+   "id": "unit_price_cap",
+   "label": "Pago por unidades usadas hasta el tope de 43.884,30 €: el importe no está garantizado",
+   "cite": "PCAP p.4 · PCAP p.17",
+   "weight": 2
+  },
+  {
+   "id": "brand_lock",
+   "label": "Veeam, VMware, Pandora FMS y ESET se piden por nombre, sin «o equivalente»",
+   "cite": "PCAP p.5–6 · PPT p.1",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de 30 € por primera respuesta tardía y por licencias no disponibles",
+   "cite": "PCAP p.8–9 · PPT p.2",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": false,
+  "integration_note": "No hay solvencia que completar.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.9 · PCAP p.20 · PCAP p.24"
+ },
+ "specific_checks": [
+  {
+   "text": "Cada precio unitario ofertado debe ser igual o inferior al máximo de la tabla (Veeam 410 €, VMware 3.350 €, Pandora 10,66 €, ESET 30 €, TeamViewer 1.812,10 €, Power PDF 26 €). Si superas uno, la oferta se rechaza",
+   "cite": "PCAP p.5 · PCAP p.25"
+  },
+  {
+   "text": "Hay que ofertar precio para los 6 productos; si falta uno, la oferta queda fuera",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "Una oferta igual o superior al presupuesto base (43.884,30 €) se rechaza",
+   "cite": "PCAP p.5 · PCAP p.25"
+  },
+  {
+   "text": "Indicar denominación comercial completa, referencia y modalidad de suscripción de cada producto",
+   "cite": "PPT p.1"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -6,
+   "task": "Revisa los precios máximos y prepara los precios unitarios de cada producto (modelo III.1)",
+   "cite": "PCAP p.5 · PCAP p.71",
+   "help": "Precios máximos por producto (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Última fecha para preguntas por escrito sobre el pliego (garantía definitiva, plataforma, unidades)",
+   "cite": "PCAP p.13",
+   "help": "Borrador de preguntas (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Última fecha para descargar la documentación del expediente",
+   "cite": "PCAP p.13",
+   "help": "Checklist de documentos (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Firma la declaración responsable y sube el sobre A (documentación y oferta económica)",
+   "cite": "PCAP p.23–24",
+   "help": "Modelos II.1 y III.1 (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La garantía definitiva no corresponde según 8.2, pero la 18.5 pide constituirla al adjudicatario",
+   "cite": "PCAP p.6 · PCAP p.27"
+  },
+  {
+   "text": "La 5.6 no admite aumentar unidades un 10 % sin expediente; la 16 admite aumentar licencias hasta el 20 %",
+   "cite": "PCAP p.6 · PCAP p.9–10"
+  },
+  {
+   "text": "La 15.2 y la 17 hablan de sobres «B», pero la 24.1 fija un único sobre «A» en este caso",
+   "cite": "PCAP p.12 · PCAP p.25–27"
+  },
+  {
+   "text": "El PCAP fija la plataforma en Euskadi (12.2.1); el anuncio la indica en PLACSP",
+   "cite": "PCAP p.21 · Anuncio"
+  },
+  {
+   "text": "El plazo de cierre no aparece en los pliegos aportados; viene de los datos del anuncio",
+   "cite": "Anuncio"
+  },
+  {
+   "text": "Baja anormal: el pliego no fija umbral (22.3), aunque la 18.3 remite a ese artículo",
+   "cite": "PCAP p.12 · PCAP p.27"
+  }
+ ]
+}

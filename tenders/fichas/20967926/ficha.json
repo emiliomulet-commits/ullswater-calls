@@ -1,0 +1,658 @@
+{
+ "id": "20967926",
+ "ref": "2026/SSV/001153",
+ "reviewed": "2026-11-29",
+ "title": "Servicio para comprobar que una cuenta bancaria pertenece a quien la declara, mediante API",
+ "title_official": "Servicio de consultas de titulares de cuentas bancarias a través de API's (Ref. 30/26)",
+ "buyer": "Ayuntamiento de Sevilla",
+ "unit": "Servicio de Tecnologías de la Información (Dirección General de Transformación Digital)",
+ "place": "Sevilla (Andalucía)",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=qxXgVIv22Vt70UvEyYJSGw%3D%3D",
+ "published": "2026-11-20",
+ "updated": "2026-11-20",
+ "deadline": "2026-12-04",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "docs": {
+  "PCAP": {
+   "label": "Pliego de cláusulas administrativas (PCAP)",
+   "file": "01_Legal.pdf",
+   "pages": 48
+  },
+  "PPT": {
+   "label": "Pliego de prescripciones técnicas (PPT)",
+   "file": "02_Technical.pdf",
+   "pages": 5
+  },
+  "ANX": {
+   "label": "Anexos al PCAP (Anexo I, II y III)",
+   "file": "03_Additional.pdf",
+   "pages": 21
+  }
+ },
+ "tags": {
+  "level": "Ayuntamiento",
+  "where": "Sevilla, Andalucía",
+  "contract": "Servicios",
+  "sector": "Servicios de bases de datos (CPV 72321000)",
+  "size": "Pequeño (menos de 100.000 €)",
+  "deadline": "Cierra en 5 días",
+  "procedure": "Abierto simplificado abreviado",
+  "funds": "Presupuesto municipal",
+  "lots": "1 lote (no se divide)",
+  "award": "Precio (100 % con fórmula)"
+ },
+ "verdict": {
+  "opportunity": "media",
+  "difficulty": "alta",
+  "text": "Buena oportunidad para entidades con acceso a Payguard o equivalente e Iberpay, o para bancos que verifiquen sus propias cuentas. El precio es lo único que puntúa (100 % fórmula, sin juicio de valor) y el trámite es ligero: no piden solvencia ni clasificación. La dificultad está en la entrada: sin esas habilitaciones no puedes ser adjudicatario. Se gana con un precio por consulta muy afinado, sin caer en la baja anormal."
+ },
+ "summary": [
+  "El Ayuntamiento de Sevilla contrata durante 4 años un servicio de verificación de cuentas bancarias por API, con 1 año de prórroga opcional.",
+  "El presupuesto es de 40.000,00 € sin IVA (48.400,00 € con IVA) y el valor estimado es de 50.000 €. No se divide en lotes.",
+  "Se paga por consulta: los precios máximos son 0,10 € (cuentas de tu propio banco) y 0,40 € (cuentas de otras entidades), sin IVA. Cada criterio puntúa 50 puntos.",
+  "Hay que estar dado de alta en Payguard o equivalente. Para verificar cuentas de otras entidades, hay que participar en Iberpay.",
+  "Las ofertas se presentan en la Plataforma de Contratación del Sector Público hasta el 4 de diciembre de 2026 a las 23:59, en un único sobre electrónico."
+ ],
+ "sections": [
+  {
+   "key": "what",
+   "h": "Qué se contrata y para quién",
+   "items": [
+    [
+     "Objeto",
+     "Servicio para comprobar, mediante una API (conexión informática), que una cuenta bancaria (IBAN) pertenece al NIF o CIF indicado. Puede hacerse consulta a consulta o en masa.",
+     "ANX 1 · PPT 1"
+    ],
+    [
+     "Para qué",
+     "Reducir errores en transferencias y el fraude por cambios de cuenta en pagos a proveedores, ayudas, nóminas y devoluciones. El pliego dice que la verificación de beneficiario de los bancos no es fiable ni operativa para el volumen municipal.",
+     "PPT 1–3"
+    ],
+    [
+     "Órgano",
+     "Dirección General de Transformación Digital del Ayuntamiento de Sevilla.",
+     "ANX 1"
+    ],
+    [
+     "Unidad tramitadora",
+     "Servicio de Tecnologías de la Información.",
+     "ANX 2 · ANX 5"
+    ],
+    [
+     "Lugar",
+     "Sevilla (NUTS ES618).",
+     "ANX 1"
+    ],
+    [
+     "Lotes",
+     "No se divide. El pliego lo justifica por ser un servicio único, homogéneo e indivisible.",
+     "ANX 1"
+    ],
+    [
+     "Dos tipos de consulta",
+     "Cuentas de la propia entidad (si el adjudicatario es un banco) y cuentas de otras entidades. Cada tipo tiene su precio.",
+     "PPT 3–4 · ANX 10–11"
+    ],
+    [
+     "Soporte exigido",
+     "Documentación técnica para integrar sistemas, entornos de pruebas y soporte al menos de lunes a viernes de 9:00 a 14:00 (por teléfono, correo o ticketing).",
+     "PPT 5"
+    ]
+   ]
+  },
+  {
+   "key": "lots",
+   "h": "Lotes",
+   "lots": [
+    {
+     "n": 1,
+     "label": "Servicio completo de verificación de cuentas (IBAN) por API",
+     "fee": 40000,
+     "months": 48
+    }
+   ],
+   "cite": "ANX 1–3",
+   "note": "Es un único lote. El presupuesto de 40.000 € sin IVA cubre 4 años. La prórroga de 1 año se suma solo al valor estimado (50.000 €)."
+  },
+  {
+   "key": "money",
+   "h": "Cuánto vale",
+   "items": [
+    [
+     "Presupuesto base",
+     "40.000,00 € sin IVA; 8.400,00 € de IVA; 48.400,00 € con IVA.",
+     "ANX 2–3"
+    ],
+    [
+     "Valor estimado",
+     "50.000,00 €, sin IVA. Incluye la prórroga de 1 año.",
+     "ANX 2 · PPT 5"
+    ],
+    [
+     "Sistema de precio",
+     "Precio unitario por consulta, sin IVA. Máximos: 0,10 € (cuentas de la propia entidad) y 0,40 € (otras entidades). Se estima 25.000 consultas al año a 0,40 €.",
+     "ANX 10–11 · ANX 21 · PPT 4"
+    ],
+    [
+     "Duración",
+     "4 años desde el 1 de enero de 2027.",
+     "ANX 3"
+    ],
+    [
+     "Prórroga",
+     "Sí, de 1 año, en las mismas condiciones.",
+     "ANX 3 · PPT 5"
+    ],
+    [
+     "Revisión de precios",
+     "No.",
+     "ANX 3"
+    ],
+    [
+     "Modificaciones previstas",
+     "No proceden.",
+     "ANX 13"
+    ],
+    [
+     "Subrogación de personal",
+     "No procede.",
+     "ANX 13"
+    ],
+    [
+     "Financiación",
+     "Partida 01101/92017/21600, anualidades 2027 a 2030 (12.100 € con IVA cada una). El pago depende de que haya consignación.",
+     "ANX 3"
+    ],
+    [
+     "Forma de pago",
+     "Una factura a principios de diciembre de cada año, con las consultas pendientes de facturar, separando las de la propia entidad y las de otras entidades.",
+     "ANX 3"
+    ],
+    [
+     "Presupuesto como límite",
+     "El presupuesto es el máximo de gasto. Si la baja es mayor, aumentan las consultas, pero solo se factura lo realmente hecho.",
+     "ANX 2 · ANX 21"
+    ]
+   ]
+  },
+  {
+   "key": "can",
+   "h": "¿Puedo presentarme?",
+   "items": [
+    [
+     "Clasificación",
+     "No se exige.",
+     "PCAP 6 · PCAP 10.4 c)"
+    ],
+    [
+     "Solvencia económica",
+     "No se exige. En este procedimiento abreviado se exime de acreditarla.",
+     "PCAP 29 b)"
+    ],
+    [
+     "Solvencia técnica",
+     "No se exige. Se exime igual que la económica.",
+     "PCAP 29 b)"
+    ],
+    [
+     "Habilitación obligatoria",
+     "Estar dado de alta en la base de datos Payguard o equivalente (sistema antifraude). Debe mantenerse durante todo el contrato.",
+     "ANX 6 · PPT 4"
+    ],
+    [
+     "Acceso a Iberpay",
+     "Para verificar cuentas de otras entidades hay que participar en Iberpay. Si eres banco, puedes verificar tus propias cuentas con tus mecanismos internos.",
+     "PPT 4"
+    ],
+    [
+     "Registro de licitadores",
+     "Inscripción en el ROLECE o en el registro andaluz, o solicitud presentada antes del cierre.",
+     "ANX 5–6"
+    ],
+    [
+     "Declaración responsable",
+     "Sustituye al DEUC. Incluye representación, autorizaciones, grupo de empresas y, si eres extranjera, sumisión a la jurisdicción española.",
+     "ANX 5 · ANX 16–19 · PCAP 29 c)"
+    ],
+    [
+     "Medios personales",
+     "No se exige compromiso de medios.",
+     "ANX 6"
+    ],
+    [
+     "Seguro",
+     "No se exige.",
+     "ANX 4"
+    ],
+    [
+     "UTE",
+     "Se admiten. Cada empresa de la UTE presenta su declaración responsable y el compromiso de constitución.",
+     "ANX 5 · PCAP 13"
+    ],
+    [
+     "Empresas vinculadas",
+     "Hay que declarar si alguna empresa vinculada se presenta a la misma licitación.",
+     "ANX 19"
+    ]
+   ]
+  },
+  {
+   "key": "win",
+   "h": "Cómo se gana",
+   "criteria": [
+    {
+     "name": "Oferta económica: consultas de cuentas de la propia entidad",
+     "pts": 50,
+     "kind": "fórmula",
+     "how": "0 puntos si ofreces el precio máximo (0,10 €). Máximo para la oferta un 15 % por debajo de la media de ofertas (o la más baja, si hay alguna aún más baja). Reparto lineal y proporcional."
+    },
+    {
+     "name": "Oferta económica: consultas de cuentas de otras entidades",
+     "pts": 50,
+     "kind": "fórmula",
+     "how": "0 puntos si ofreces el precio máximo (0,40 €). Máximo para la oferta un 15 % por debajo de la media de ofertas (o la más baja, si hay alguna aún más baja). Reparto lineal y proporcional."
+    }
+   ],
+   "cite": "ANX 9–12",
+   "items": [
+    [
+     "Juicio de valor",
+     "Ninguno. Los 100 puntos se dan con fórmula.",
+     "ANX 9–12"
+    ],
+    [
+     "Baja anormal",
+     "Se considera inicialmente anormal la oferta que esté más de 15 puntos porcentuales por debajo de la media. Si solo hay una oferta, la anormalidad es más de un 20 % por debajo del presupuesto.",
+     "ANX 8–9"
+    ],
+    [
+     "Desempate",
+     "Por orden: trabajadores con discapacidad, menor temporalidad, más mujeres en plantilla, más trabajadores en exclusión social, más puntos en el criterio de mayor peso, medidas de igualdad LGTBI y sorteo.",
+     "PCAP 17–18"
+    ],
+    [
+     "Mesa de contratación",
+     "No se constituye. Las funciones las realiza un órgano unipersonal en la Plataforma.",
+     "ANX 13 · PCAP 30 d)"
+    ]
+   ],
+   "insight": "Los dos criterios valen igual (50 + 50) y los dos son solo precio. La diferencia se decide por céntimos en cada tipo de consulta y por no caer en la baja anormal. Si el precio máximo ya es el 0,40 €, el margen de bajada está en lo que cada empresa pueda sostener."
+  },
+  {
+   "key": "when",
+   "h": "Qué entregar y cuándo",
+   "items": [
+    [
+     "Plazo",
+     "Hasta el 4 de diciembre de 2026 a las 23:59, en la Plataforma de Contratación del Sector Público. Son 10 días hábiles desde la publicación.",
+     "ANX 4 · PCAP 10"
+    ],
+    [
+     "Preguntas",
+     "En la pestaña «Preguntas y respuestas» de la Plataforma. Para tener respuesta garantizada, la pregunta debía llegar 12 días naturales antes del cierre: el 22 de noviembre de 2026. Esa fecha ya ha pasado.",
+     "ANX 4 · PCAP 9 b)"
+    ],
+    [
+     "Sobre único",
+     "Un solo sobre electrónico con la declaración responsable (Anexo II) y la oferta económica (Anexo III). Si hubiera lotes, habría un sobre por lote.",
+     "ANX 5"
+    ],
+    [
+     "Anexo II",
+     "Declaración responsable del firmante, autorizaciones de consulta de datos tributarios y de la Seguridad Social, correo para notificaciones y declaración de grupo empresarial.",
+     "ANX 16–19"
+    ],
+    [
+     "Anexo III",
+     "Oferta económica: coste unitario por consulta propia y por consulta de otras entidades, sin IVA, con máximo de dos decimales.",
+     "ANX 20–21 · ANX 10"
+    ],
+    [
+     "Garantía provisional",
+     "No.",
+     "ANX 3 · PCAP 29 b)"
+    ],
+    [
+     "Garantía definitiva",
+     "No procede.",
+     "ANX 4 · PCAP 30 g)"
+    ],
+    [
+     "Apertura",
+     "En un plazo máximo de 20 días desde el cierre, en el Servicio de Tecnologías de la Información (calle Arenal, 6). No es pública.",
+     "ANX 12 · PCAP 30 e)"
+    ],
+    [
+     "Visita previa",
+     "El pliego no prevé visita.",
+     "—"
+    ],
+    [
+     "Recurso especial",
+     "No es susceptible de recurso especial. Cabe recurso de reposición o contencioso-administrativo.",
+     "ANX 2 · PCAP 33"
+    ],
+    [
+     "Formalización",
+     "Mediante la firma de aceptación de la adjudicación por el contratista.",
+     "PCAP 30 h)"
+    ]
+   ]
+  },
+  {
+   "key": "risk",
+   "h": "Riesgos y letra pequeña",
+   "groups": [
+    {
+     "h": "Cobro",
+     "items": [
+      [
+       "Una factura al año",
+       "Se cobra una vez al año, a principios de diciembre, por las consultas hechas. El plazo de pago es el de la Ley de morosidad.",
+       "ANX 3 · PCAP 22–23"
+      ],
+      [
+       "Saldo limitado",
+       "El número de consultas depende del saldo del contrato. Cuando se agota, el servicio se para.",
+       "PPT 3 · ANX 2"
+      ],
+      [
+       "Consultas sin límite",
+       "El pliego dice que no hay límite de consultas, pero el importe máximo sí las limita. Hay que controlar el consumo.",
+       "PPT 4"
+      ]
+     ]
+    },
+    {
+     "h": "Ejecución y penalidades",
+     "items": [
+      [
+       "Salarios impagados",
+       "Por impago de salarios de menos del 5 % del precio: 20 %, 40 %, 60 % y luego el 100 % del salario adeudado, con infracción grave a partir del cuarto mes. Si llega al 5 %, se resuelve el contrato.",
+       "ANX 7"
+      ],
+      [
+       "Convenio y nóminas",
+       "Penalidad de 500 € por cada trabajador con salario por debajo del convenio. Falta de documentación: 0,2 % del precio por día de retraso.",
+       "ANX 7"
+      ],
+      [
+       "Demora",
+       "Penalidad diaria de 0,60 € por cada 1.000 € del precio del contrato, sin IVA.",
+       "PCAP 24"
+      ],
+      [
+       "Protección de datos",
+       "Es obligación esencial: si se incumple, se puede resolver el contrato. Hay que declarar dónde están los servidores antes de la adjudicación.",
+       "ANX 14 · PCAP 30"
+      ],
+      [
+       "Subcontratación",
+       "Penalidades de hasta el 50 % del importe del subcontrato si se incumplen las reglas. Relación de subcontratistas: 100 € al día hasta el día 10 y 200 € después.",
+       "PCAP 34–36"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "errors",
+   "h": "Incoherencias en los pliegos",
+   "items": [
+    [
+     "Sobres",
+     "El PCAP describe tres sobres, con juicio de valor. El Anexo I fija un sobre único, sin juicio de valor, propio de un procedimiento abreviado.",
+     "PCAP 9.2 · ANX 5"
+    ],
+    [
+     "Subcontratación",
+     "El Anexo I dice que no hay que indicar la parte subcontratada en la oferta. Pero el propio Anexo y el PCAP obligan a indicar los subcontratistas de los servidores o servicios asociados.",
+     "ANX 13 · ANX 14 · PCAP 44"
+    ],
+    [
+     "Finalidad de los datos",
+     "El Anexo I describe como finalidad del tratamiento «herramientas de colaboración digital» (correo, identidades y trabajo colaborativo). No describe la verificación de cuentas bancarias. Parece un texto de otro expediente.",
+     "ANX 14"
+    ],
+    [
+     "Precio unitario y presupuesto",
+     "La fórmula usa el presupuesto base (40.000 €) como referencia, pero las ofertas son precios unitarios (0,10 € y 0,40 €). El pliego no explica cómo se convierte el presupuesto en precio por consulta en cada criterio.",
+     "ANX 10–12 · PPT 4"
+    ],
+    [
+     "Lugar de apertura",
+     "El Anexo I indica la calle Arenal 6-8 como unidad tramitadora y la calle Arenal 6 para la apertura. El PCAP cita la calle Carrión Mejías para la Secretaría de la Mesa, que aquí no se constituye.",
+     "ANX 5 · ANX 12 · PCAP 11"
+    ]
+   ],
+   "advice": "Pregunta por la Plataforma cuanto antes, aunque la fecha de respuesta garantizada ya haya pasado. Pide aclaración sobre cómo se calcula la puntuación con precios unitarios, sobre el sobre único y sobre la finalidad de la cesión de datos."
+  }
+ ],
+ "headline": "Sevilla busca quien verifique cuentas bancarias por API",
+ "headline_em": "quien verifique cuentas bancarias",
+ "lede": "El Ayuntamiento de Sevilla contrata 4 años de verificación de cuentas bancarias por API, con 40.000 € sin IVA. Un solo lote y todo el reparto por precio: gana quien ofrezca el precio por consulta más afinado.",
+ "crumbs": "Licitaciones › España › Ayuntamientos › Andalucía",
+ "max_lots_per_bidder": 1,
+ "ti": {
+  "score": 85,
+  "cats": [
+   "data",
+   "sec",
+   "ops",
+   "dev"
+  ],
+  "why": "Todo el contrato es un servicio de datos por API con control antifraude. No compra equipos ni licencias, pero la tecnología es el objeto del contrato.",
+  "share": "Todo el contrato (100 %)",
+  "buys": [
+   [
+    "API de verificación de titularidad",
+    "Acceso a una API REST o SOAP para verificar IBAN frente al NIF o CIF, de forma individual y masiva, sin necesidad de un servicio intermedio tipo Editran.",
+    "PPT 4"
+   ],
+   [
+    "Capacidad y tiempo de respuesta",
+    "Procesar hasta 1.000 verificaciones por hora. Respuesta en tiempo real o, si es asíncrona, en menos de 1 minuto.",
+    "PPT 4"
+   ],
+   [
+    "Seguridad de acceso",
+    "Autenticación con OAuth 2 más firmas digitales. Límites de consumo configurables y seguimiento periódico del presupuesto.",
+    "PPT 4"
+   ],
+   [
+    "Antifraude",
+    "Alta en Payguard o equivalente, y acceso al sistema Iberpay para verificar cuentas de otras entidades.",
+    "ANX 6 · PPT 4"
+   ],
+   [
+    "Integración y pruebas",
+    "Documentación técnica para integrar sistemas municipales, entornos de pruebas y soporte técnico de lunes a viernes de 9:00 a 14:00.",
+    "PPT 5"
+   ],
+   [
+    "Datos",
+    "Declarar la ubicación de los servidores y de los servicios asociados. Cualquier cambio debe comunicarse durante el contrato.",
+    "ANX 14"
+   ]
+  ],
+  "amounts": [
+   {
+    "label": "Servicio de verificación de cuentas, 4 años",
+    "eur": 40000,
+    "estimate": false,
+    "text": "Presupuesto sin IVA de todo el servicio. Incluye integración, pruebas y soporte.",
+    "cite": "ANX 2 · PPT 5"
+   },
+   {
+    "label": "Prórroga de 1 año",
+    "eur": 10000,
+    "estimate": false,
+    "text": "Diferencia entre el valor estimado (50.000 €) y el presupuesto (40.000 €).",
+    "cite": "ANX 2 · PPT 5"
+   },
+   {
+    "label": "Integración, pruebas y soporte",
+    "eur": null,
+    "estimate": true,
+    "text": "El pliego no lo desglosa. Va incluido en el precio por consulta.",
+    "cite": ""
+   }
+  ],
+  "brands_named": [
+   "Payguard (o equivalente)",
+   "Iberpay",
+   "OAuth 2",
+   "API REST o SOAP",
+   "Editran (no necesario)"
+  ],
+  "brands_fit": [
+   "Cloudflare (protección y gestión de API, si el proveedor la usa)",
+   "Check Point o WatchGuard (protección perimetral del entorno del proveedor)"
+  ],
+  "reqs": [
+   [
+    "Habilitación",
+    "Alta en Payguard o equivalente antes de la adjudicación y durante todo el contrato.",
+    "ANX 6"
+   ],
+   [
+    "Acceso a Iberpay",
+    "Necesario para verificar cuentas de otras entidades bancarias.",
+    "PPT 4"
+   ],
+   [
+    "Solvencia",
+    "El pliego no exige solvencia económica ni técnica en este procedimiento.",
+    "PCAP 29 b)"
+   ],
+   [
+    "Registro",
+    "Inscripción en el ROLECE o en el registro andaluz, o solicitud presentada antes del cierre.",
+    "ANX 5–6"
+   ],
+   [
+    "UTE",
+    "Se admiten UTE. Cada empresa presenta declaración responsable.",
+    "ANX 5"
+   ],
+   [
+    "Subcontratación",
+    "Confusa en el pliego: el Anexo I dice que no hay que indicarla, pero los servidores y servicios asociados sí deben indicarse.",
+    "ANX 13–14 · PCAP 44"
+   ],
+   [
+    "Plazos",
+    "Servicio de 4 años desde el 1 de enero de 2027. Soporte de lunes a viernes, de 9:00 a 14:00.",
+    "ANX 3 · PPT 5"
+   ],
+   [
+    "Garantía",
+    "No hay garantía definitiva ni provisional.",
+    "ANX 3–4"
+   ]
+  ],
+  "win": "La parte técnica se gana cumpliendo los requisitos (Payguard, Iberpay, API y tiempos de respuesta). Los 100 puntos son precio: 50 por consultas de la propia entidad y 50 por consultas de otras entidades.",
+  "partners": "Encaja un integrador o un banco con acceso a Iberpay y a Payguard o equivalente. Un mayorista puede aportar preventa, integración y acceso a sistemas antifraude, pero no puede sustituir la habilitación del adjudicatario. La oferta se decide por céntimos.",
+  "share_pct": 100,
+  "score_ai": 85,
+  "signal": 3,
+  "score_note": ""
+ },
+ "faq": [
+  {
+   "q": "¿Qué se compra exactamente?",
+   "a": "Un servicio de API para comprobar que un IBAN pertenece al NIF o CIF indicado, en tiempo real y de forma individual o masiva. No se compran equipos ni licencias.",
+   "cite": "ANX 1 · PPT 1–2"
+  },
+  {
+   "q": "¿Cuánto vale el contrato?",
+   "a": "40.000,00 € sin IVA (48.400,00 € con IVA) para 4 años. El valor estimado, con la prórroga de 1 año, es de 50.000 €.",
+   "cite": "ANX 2–3 · PPT 5"
+  },
+  {
+   "q": "¿Qué precios puedo ofertar?",
+   "a": "Como máximo 0,10 € por consulta de cuentas de tu propio banco y 0,40 € por consulta de otras entidades, sin IVA, con dos decimales como máximo.",
+   "cite": "ANX 10–11 · ANX 21"
+  },
+  {
+   "q": "¿Hace falta solvencia o clasificación?",
+   "a": "No. En este procedimiento abreviado se exime de acreditar solvencia económica y técnica, y la clasificación no se exige.",
+   "cite": "PCAP 29 b) · PCAP 6"
+  },
+  {
+   "q": "¿Qué habilitación técnica o antifraude se exige?",
+   "a": "Estar dado de alta en Payguard o equivalente. Para verificar cuentas de otras entidades hay que participar en Iberpay.",
+   "cite": "ANX 6 · PPT 4"
+  },
+  {
+   "q": "¿Cómo se ganan los puntos?",
+   "a": "Con dos criterios de 50 puntos cada uno, ambos con fórmula de precio. No hay juicio de valor. Se puntúa más el precio más bajo sin caer en la baja anormal (más de 15 puntos por debajo de la media).",
+   "cite": "ANX 8–12"
+  },
+  {
+   "q": "¿Cuándo y cómo se presenta la oferta?",
+   "a": "Hasta el 4 de diciembre de 2026 a las 23:59, solo por la Plataforma de Contratación del Sector Público, en un sobre electrónico único con el Anexo II y el Anexo III.",
+   "cite": "ANX 4–5 · ANX 16–21"
+  },
+  {
+   "q": "¿Hay garantías que depositar?",
+   "a": "No. El pliego no exige garantía provisional ni definitiva en este procedimiento.",
+   "cite": "ANX 3–4 · PCAP 30 g)"
+  },
+  {
+   "q": "¿Se puede ir en UTE o subcontratar?",
+   "a": "Sí se admiten UTE, con declaración de cada empresa. La subcontratación es confusa: el Anexo I dice que no hay que indicarla, pero obliga a indicar los subcontratistas de servidores y servicios asociados.",
+   "cite": "ANX 5 · ANX 13–14 · PCAP 44"
+  },
+  {
+   "q": "¿Qué penalidades hay?",
+   "a": "Por impago de salarios, del 20 % al 100 % del salario adeudado, y por cada trabajador con salario inferior al convenio, 500 €. Por no presentar documentos, el 0,2 % del precio por día de retraso.",
+   "cite": "ANX 7"
+  }
+ ],
+ "files": [
+  {
+   "name": "Pliego de cláusulas administrativas (PCAP)",
+   "file": "01_Legal.pdf",
+   "type": "PDF",
+   "pages": 48,
+   "bytes": 461869
+  },
+  {
+   "name": "Pliego de prescripciones técnicas (PPT)",
+   "file": "02_Technical.pdf",
+   "type": "PDF",
+   "pages": 5,
+   "bytes": 116152
+  },
+  {
+   "name": "Anexos al PCAP (Anexo I, II y III)",
+   "file": "03_Additional.pdf",
+   "type": "PDF",
+   "pages": 21,
+   "bytes": 291632
+  },
+  {
+   "name": "2026-e056dafb-4a43-4bac-afc0-145b1512a9e4",
+   "file": "04_GeneralDocument.html",
+   "type": "HTML",
+   "pages": null,
+   "bytes": 244
+  },
+  {
+   "name": "2026-738dfd9a-b487-4a11-9f5c-404b0930b8df",
+   "file": "05_GeneralDocument.html",
+   "type": "HTML",
+   "pages": null,
+   "bytes": 244
+  },
+  {
+   "name": "2026-2324d917-d60f-428b-bc42-45b7070559aa",
+   "file": "06_GeneralDocument.html",
+   "type": "HTML",
+   "pages": null,
+   "bytes": 244
+  }
+ ]
+}

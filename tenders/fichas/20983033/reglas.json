@@ -1,0 +1,210 @@
+{
+ "schema": 1,
+ "id": "20983033",
+ "reviewed": "2026-11-29",
+ "title": "Barra de la Fiesta de Nochevieja 2026 en Cuevas Bajas",
+ "buyer": "Ayuntamiento de Cuevas Bajas",
+ "buyer_key": "Ayuntamiento de Cuevas Bajas",
+ "province": "Málaga",
+ "cpv": "55410000",
+ "ref": null,
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=UKXfe8y4mjRt5r0ngvMetA%3D%3D",
+ "deadline": "2027-01-01",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "PCAP p.6",
+ "opening_days": null,
+ "opening_cite": "PCAP p.8",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Barra del recinto de la piscina durante la Nochevieja 2026",
+   "budget": 150.0,
+   "works": null,
+   "buildings": 1,
+   "months": null
+  }
+ ],
+ "lots_cite": "PCAP p.2 · PPT p.1",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Solo hay un lote: una empresa solo puede ganar esa barra.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "exp_hosteleria",
+   "kind": "yesno",
+   "label": "Experiencia en hostelería",
+   "rule": "Relación de servicios de hostelería de los últimos 3 años, con importe, fechas y destinatario",
+   "question": "¿Tu empresa tiene servicios de hostelería de los últimos 3 años que puedas acreditar con importe, fechas y cliente?",
+   "cite": "PCAP p.4–5",
+   "proof": "Relación de servicios con importe, fechas y destinatario"
+  },
+  {
+   "id": "insurance",
+   "kind": "number_min",
+   "min": 151000,
+   "unit": "€",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Seguro que cubra los daños de la prestación, por importe igual o superior a 151.000 €, antes de firmar",
+   "question": "¿De cuántos euros es tu seguro de responsabilidad civil?",
+   "cite": "PCAP p.9",
+   "proof": "Justificante de la aseguradora"
+  },
+  {
+   "id": "iae",
+   "kind": "yesno",
+   "label": "Alta en el IAE",
+   "rule": "Alta en el epígrafe del IAE correspondiente al objeto del contrato",
+   "question": "¿Tienes el alta en el IAE en el epígrafe de hostelería?",
+   "cite": "PCAP p.9",
+   "proof": "Alta en el IAE"
+  },
+  {
+   "id": "tax",
+   "kind": "yesno",
+   "label": "Al corriente de pagos",
+   "rule": "Certificados de la AEAT y de la Seguridad Social al corriente, y sin deudas ejecutivas con el Ayuntamiento",
+   "question": "¿Estás al corriente con Hacienda, la Seguridad Social y el Ayuntamiento?",
+   "cite": "PCAP p.9",
+   "proof": "Certificados de Hacienda y Seguridad Social"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Mayor importe ofertado (canon)",
+   "pts": 100,
+   "formula": "linear_min",
+   "k_pct": null,
+   "single_k_pct": null,
+   "how": "La mejor oferta recibe 100 puntos. Las demás bajan un 25 % en orden decreciente (el pliego no aclara si son 25 puntos). Ofertar 150 € da 0 puntos.",
+   "cite": "PCAP p.7",
+   "note": "El pliego no aclara el reparto exacto de los puntos: ver known_issues."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": null,
+  "cite": "PCAP p.2 · PCAP p.6",
+  "note": "El pliego no prevé baja anormal ni temeraria. Solo rechaza ofertas por debajo de 150 €."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 13,
+  "note": "13 horas de servicio (16:00–22:00 y 24:00–7:00). Montaje y desmontaje no tienen plazo en el pliego."
+ },
+ "guarantee": {
+  "definitive_pct": null,
+  "definitive_eur": 50,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.3",
+  "note": "Fianza fija de 50 €. No hay garantía provisional."
+ },
+ "risk_flags": [
+  {
+   "id": "insurance",
+   "label": "Seguro de responsabilidad civil de 151.000 € antes de firmar, muy alto para un canon de 150 €",
+   "cite": "PCAP p.9",
+   "weight": 2
+  },
+  {
+   "id": "prepay",
+   "label": "Pago del canon antes de firmar el contrato",
+   "cite": "PCAP p.2",
+   "weight": 1
+  },
+  {
+   "id": "penalties",
+   "label": "Multas de hasta 50, 150 y 300 € y penalidad del 3 % por no firmar a tiempo",
+   "cite": "PCAP p.10 · PCAP p.12–13",
+   "weight": 1
+  },
+  {
+   "id": "date",
+   "label": "Fecha de cierre que no cuadra con la fiesta ni con el plazo del pliego",
+   "cite": "PPT p.1 · PCAP p.5",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no lo indica.",
+  "ute": true,
+  "subcontracting": false,
+  "cite": "PCAP p.4 · PCAP p.13"
+ },
+ "specific_checks": [
+  {
+   "text": "Confirmar en la Plataforma la fecha de cierre, porque el anuncio dice 1 de enero de 2027 y el pliego dice 15 días desde la publicación",
+   "cite": "PPT p.1 · PCAP p.5"
+  },
+  {
+   "text": "Tener el seguro de responsabilidad civil de 151.000 € antes de firmar el contrato",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "Respetar el aforo de 200 personas y no dejar entrar a menores de 16 años",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "No ceder ni subcontratar la explotación sin autorización",
+   "cite": "PCAP p.13–14"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Confirmar con el Ayuntamiento la fecha de cierre, el IVA del canon, el CPV y la exigencia del seguro de 151.000 €",
+   "cite": "PPT p.1 · PCAP p.2 · PCAP p.9",
+   "help": "Preguntas a la Plataforma"
+  },
+  {
+   "when": -7,
+   "task": "Conseguir el seguro de responsabilidad civil de 151.000 € y el alta en el IAE",
+   "cite": "PCAP p.9",
+   "help": "Pedir presupuesto a la aseguradora"
+  },
+  {
+   "when": -3,
+   "task": "Preparar la declaración responsable (Anexo I) y la oferta económica (Anexo II) en el mismo sobre",
+   "cite": "PCAP p.6 · PCAP p.21–22",
+   "help": "Modelos del pliego"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El anuncio fija el cierre a las 23:59 del 1 de enero de 2027, pero la fiesta es el 31 de diciembre de 2026 y el pliego fija 15 días desde la publicación",
+   "cite": "PPT p.1 · PCAP p.5 · PCAP p.22"
+  },
+  {
+   "text": "El canon de 150 € se presenta como IVA incluido en el pliego y como sin IVA en el anuncio",
+   "cite": "PCAP p.2 · PPT p.1"
+  },
+  {
+   "text": "El CPV es 55410000 en el pliego y 55400000 en el anuncio",
+   "cite": "PCAP p.1 · PPT p.1"
+  },
+  {
+   "text": "El criterio de precio dice «un 25 % menos» sin aclarar si son puntos o un porcentaje del valor de la oferta",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "La cláusula de cesión menciona la posibilidad de ceder, pero después dice «No se autoriza»",
+   "cite": "PCAP p.13"
+  },
+  {
+   "text": "No hay pliego técnico: el documento PPT solo tiene datos del anuncio y un plano",
+   "cite": "PPT p.1"
+  }
+ ]
+}

@@ -1,0 +1,272 @@
+{
+ "schema": 1,
+ "id": "20967521",
+ "reviewed": "2026-11-29",
+ "title": "Almacenamiento y backup de la Entidad Valenciana de Vivienda y Suelo",
+ "buyer": "Entidad Valenciana de Vivienda y Suelo (EVHA)",
+ "buyer_key": "Entidad Valenciana de Vivienda y Suelo (EVHA)",
+ "province": "Valencia",
+ "cpv": "50312000",
+ "ref": "CMAYOR/2026/EVHA0/0016",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=NUsTIJtqmyBq1DdmE7eaXg%3D%3D",
+ "deadline": "2026-12-07",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.13 · ANX2 p.4",
+ "questions_note": "Con cierre el 7 de diciembre, el último día para preguntar con respuesta garantizada era el 25 de noviembre de 2026. Ese plazo ya ha pasado.",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.17",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 15,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Solución completa de almacenamiento, mantenimiento, backup, soporte e implantación (36 meses)",
+   "budget": 97100.0,
+   "months": 36
+  }
+ ],
+ "lots_cite": "ANX2 p.2–5",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Contrato único, sin lotes.",
+ "lots_rule_cite": "ANX2 p.2",
+ "requirements": [
+  {
+   "id": "insurance",
+   "kind": "number_min",
+   "min": 97100,
+   "label": "Seguro de riesgos profesionales",
+   "rule": "Seguro vigente hasta el fin del plazo de ofertas por al menos 97.100 €, con compromiso de renovación durante el contrato",
+   "question": "¿Qué importe asegura tu seguro de riesgos profesionales?",
+   "unit": "€",
+   "cite": "ANX2 p.7",
+   "proof": "Certificado del asegurador y compromiso de renovación"
+  },
+  {
+   "id": "technical_volume",
+   "kind": "number_min",
+   "min": 22656.67,
+   "label": "Experiencia en servicios similares",
+   "rule": "En el año de mayor ejecución de los últimos 3, trabajos similares por al menos 22.656,67 € (70 % de la anualidad)",
+   "question": "¿Cuánto facturaste en tu mejor año de los últimos 3 en servicios similares de almacenamiento, backup o mantenimiento informático?",
+   "unit": "€",
+   "cite": "ANX2 p.7",
+   "proof": "Relación de trabajos con importe, fecha y destinatario, y certificados de buena ejecución"
+  },
+  {
+   "id": "technical_certs",
+   "kind": "yesno",
+   "label": "Técnicos certificados por el fabricante",
+   "rule": "Alternativa a la experiencia: al menos 2 técnicos por cada certificación en vigor de implementación (Deployment) y de Data Protection, Storage y Server",
+   "question": "¿Tienes al menos 2 técnicos con certificación vigente del fabricante en implementación, protección de datos, almacenamiento y servidores?",
+   "cite": "ANX2 p.7–8",
+   "proof": "Certificados de los técnicos emitidos por el fabricante"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 55,
+   "formula": "log_pm",
+   "how": "Pi = 55 × [1 + log base 55 de (mo / Oi)]. La oferta más barata obtiene 55 puntos. Una oferta un 20 % más cara obtiene unos 52,5.",
+   "note": "Fórmula literal del Anexo I. El motor debe aplicarla tal cual, con el mismo redondeo para todas las ofertas.",
+   "cite": "ANX2 p.9"
+  },
+  {
+   "id": "plan",
+   "kind": "judgement",
+   "name": "Plan de implantación, migración y transición (memoria técnica)",
+   "pts": 15,
+   "how": "Alta 15; media 11; básica 7; insuficiente 0. Umbral de 7,5 para seguir: la valoración básica no basta.",
+   "cite": "ANX2 p.9–11"
+  },
+  {
+   "id": "expansion",
+   "kind": "choice",
+   "name": "Ampliación de la cabina (discos SSD de 1,92 TB)",
+   "pts": 20,
+   "question": "¿Cuántos discos SSD de 1,92 TB adicionales ofreces?",
+   "options": [
+    {
+     "label": "11 discos",
+     "pts": 5
+    },
+    {
+     "label": "12 discos",
+     "pts": 10
+    },
+    {
+     "label": "Más de 12 discos",
+     "pts": 20
+    }
+   ],
+   "note": "El pliego no indica los puntos de 10 discos o menos, ni el precio de los discos adicionales.",
+   "cite": "ANX2 p.9 · ANX p.1"
+  },
+  {
+   "id": "hour_price",
+   "kind": "choice",
+   "name": "Reducción del precio por hora de soporte reactivo",
+   "pts": 10,
+   "question": "¿Cuánto rebajas la hora de soporte reactivo (precio máximo 65 €/h)?",
+   "options": [
+    {
+     "label": "Sin reducción",
+     "pts": 0
+    },
+    {
+     "label": "Reducción de 1 a 4 €/h",
+     "pts": 5
+    },
+    {
+     "label": "Reducción superior a 4 €/h",
+     "pts": 10
+    }
+   ],
+   "cite": "ANX2 p.9 · ANX2 p.5"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "ANX2 p.11 · PCAP p.20",
+  "note": "El pliego remite al artículo 85 del Reglamento General de la LCAP sin escribir el porcentaje. El valor de 10 puntos porcentuales por debajo de la media es nuestra lectura; confirmar con el órgano. Sin porcentaje para oferta única."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de dedicación. Estímalas con tu equipo: implantación, migración, soporte y memoria técnica."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.18 · ANX2 p.12",
+  "note": "Garantía definitiva del 5 % sobre el precio sin IVA. Garantía complementaria no marcada en el Anexo I."
+ },
+ "risk_flags": [
+  {
+   "id": "ens_penalties",
+   "label": "Penalidades del 5 %, 10 % o 15 % de la facturación del periodo por ciberincidentes atribuibles a ti",
+   "cite": "ANX2 p.15",
+   "weight": 3
+  },
+  {
+   "id": "ens_resolution",
+   "label": "Dos ciberincidentes muy altos (o uno muy alto y dos altos), o no localizar el POC en 24 horas, pueden resolver el contrato",
+   "cite": "PCAP p.32",
+   "weight": 3
+  },
+  {
+   "id": "upfront_maint",
+   "label": "Mantenimiento de servidores y Data Domain facturado en una sola factura al activar la cobertura de 36 meses",
+   "cite": "ANX2 p.16",
+   "weight": 2
+  },
+  {
+   "id": "late_penalty",
+   "label": "Demora: 0,60 € por cada 1.000 € y día (0,06 %)",
+   "cite": "PCAP p.24",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a la solvencia de otra entidad con compromiso escrito. El Anexo I dice que no hay responsabilidad conjunta.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.6–7 · ANX2 p.8 · ANX2 p.12"
+ },
+ "specific_checks": [
+  {
+   "text": "Si el ENS se aplica, hay que designar un POC en 15 días desde la formalización y de inmediato si lo cambias",
+   "cite": "ANX2 p.17–18"
+  },
+  {
+   "text": "Si subcontratas, indícalo en la oferta y declara al subcontratista, también el de servidores",
+   "cite": "ANX2 p.12 · PCAP p.33–34"
+  },
+  {
+   "text": "Los ciberincidentes atribuibles a ti dan penalidades y pueden resolver el contrato",
+   "cite": "ANX2 p.15 · PCAP p.32"
+  },
+  {
+   "text": "Condición ambiental: documentos electrónicos y papel reciclado o ecológico si se imprime",
+   "cite": "ANX2 p.17"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Sobre 1: Anexo II, seguro de riesgos profesionales y documentación de solvencia",
+   "cite": "ANX p.1 · ANX2 p.7",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -5,
+   "task": "Sobre 1: memoria técnica del plan de implantación, migración y transición (8 apartados)",
+   "cite": "ANX2 p.10",
+   "help": "Estructura obligatoria del Anexo I"
+  },
+  {
+   "when": -3,
+   "task": "Sobre 2: Anexo II.Bis con oferta económica, discos adicionales y precio por hora",
+   "cite": "ANX p.1 · ANX2 p.9",
+   "help": "Rebaja recomendada por partida"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Las anualidades con IVA suman 113.820,62 €, no 117.491 €",
+   "cite": "ANX2 p.5"
+  },
+  {
+   "text": "La tabla de presupuesto dice «base imponible» pero el total de 117.491 € incluye IVA",
+   "cite": "ANX2 p.4–5"
+  },
+  {
+   "text": "Penalidad por pagos a subcontratistas: 10 % del subcontrato en el Anexo I frente a 5 % del precio en el PCAP",
+   "cite": "ANX2 p.14 · PCAP p.34–35"
+  },
+  {
+   "text": "Garantía definitiva: el Anexo I cita la exención de contratos menores de 60.000 €, que no aplica con 97.100 €",
+   "cite": "ANX2 p.12 · PCAP p.18"
+  },
+  {
+   "text": "El Anexo I dice que no hay datos personales, pero incluye obligaciones ENS, declaración de servidores y encargo de tratamiento",
+   "cite": "ANX2 p.1 · ANX p.1 · PCAP p.26"
+  },
+  {
+   "text": "Puntos de ampliación de discos: no hay puntos para 10 o menos, y los discos adicionales no tienen precio en el presupuesto",
+   "cite": "ANX2 p.9 · ANX2 p.4"
+  },
+  {
+   "text": "Solvencia técnica: «alguno de los siguientes» no aclara si se pueden sumar las dos vías",
+   "cite": "ANX2 p.7–8"
+  },
+  {
+   "text": "Baja anormal: el Anexo I remite al artículo 85 RGLCAP sin porcentaje escrito",
+   "cite": "ANX2 p.11"
+  },
+  {
+   "text": "El modelo de criterios automáticos citado no está en los documentos",
+   "cite": "ANX2 p.10"
+  },
+  {
+   "text": "El PPT solo tiene texto en su última página; no se pueden comprobar los requisitos técnicos",
+   "cite": "PPT p.1–13"
+  },
+  {
+   "text": "La hora de cierre solo aparece en los datos del anuncio del PPT, no en los pliegos",
+   "cite": "PPT p.13 · ANX2 p.3"
+  }
+ ]
+}

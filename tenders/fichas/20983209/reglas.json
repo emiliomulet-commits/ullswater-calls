@@ -1,0 +1,219 @@
+{
+ "schema": 1,
+ "id": "20983209",
+ "reviewed": "2026-11-29",
+ "title": "Alarma y vigilancia del Parador de Zamora durante su cierre por obras",
+ "buyer": "Paradores de Turismo de España",
+ "buyer_key": "Paradores de Turismo de España, S.M.E., S.A.",
+ "province": "Zamora",
+ "cpv": "35120000",
+ "ref": "El pliego no lo indica",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=BxdL0Pqz4TmHCIsjvJ3rhQ%3D%3D",
+ "deadline": "2026-12-10",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.1",
+ "opening_days": null,
+ "opening_cite": "PCAP p.10 (sin plazo fijado)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Sistema de alarma, montaje, mantenimiento y atención de alarmas del Parador, con detectores extra",
+   "budget": 3660,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.7–8",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: hay que concurrir a la totalidad del servicio.",
+ "lots_rule_cite": "PCAP p.10",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 4000,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor de los 3 últimos ejercicios de al menos 4.000 € al año",
+   "question": "¿Cuál fue tu volumen anual de negocios en tu mejor año de los 3 últimos?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Declaración responsable y cuentas anuales"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 2,
+   "label": "Solvencia técnica",
+   "rule": "Al menos 2 servicios similares de 1.400 € o más cada uno en los 3 últimos años naturales y el ejercicio en curso",
+   "question": "¿Cuántos servicios similares de al menos 1.400 € cada uno has realizado en los últimos 3 años y el año en curso?",
+   "unit": "",
+   "cite": "PCAP p.5",
+   "proof": "Certificados del cliente o declaración responsable"
+  },
+  {
+   "id": "visit",
+   "kind": "yesno",
+   "label": "Visita obligatoria",
+   "rule": "Visita al Parador y certificado firmado y sellado (Anexo VII)",
+   "question": "¿Has visitado el Parador de Zamora y tienes el certificado firmado y sellado?",
+   "cite": "PCAP p.3 · PPT p.2",
+   "proof": "Certificado de visita (Anexo VII)"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Póliza con cobertura mínima de 300.000 € por siniestro, presentable en 10 días hábiles tras la adjudicación",
+   "question": "¿Tienes una póliza de responsabilidad civil con cobertura mínima de 300.000 € por siniestro?",
+   "cite": "PCAP p.12 · PCAP p.15",
+   "proof": "Póliza y recibo"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "linear_min",
+   "denominator": 3660,
+   "how": "La oferta más baja obtiene 100 puntos. Las demás: (1 − (tu precio − precio más bajo) ÷ 3.660 €) × 100. Cada 36,60 € de diferencia resta 1 punto.",
+   "cite": "PCAP p.8–9",
+   "note": "Se asume que la base de la fórmula es el presupuesto anual sin IVA (3.660 €). El pliego no lo aclara con IVA o sin IVA."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.8–11",
+  "note": "El pliego no regula ofertas anormalmente bajas. El diagnóstico no calcula alerta de baja anormal; conviene preguntar."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de dedicación. El coste es el alquiler mensual: 265 € por sistema y 10 € por detector extra."
+ },
+ "guarantee": {
+  "definitive_pct": null,
+  "abnormal_extra_pct": null,
+  "cite": "El pliego no lo indica"
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Pago a 60 días de factura, sin cesión de cobro",
+   "cite": "PCAP p.20",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidad del 1 % diario por retraso (36,60 € al día) y hasta el 50 % del precio anual",
+   "cite": "PCAP p.16",
+   "weight": 3
+  },
+  {
+   "id": "closure",
+   "label": "Si el Parador cierra o suspende, el servicio se para sin indemnización",
+   "cite": "PCAP p.19",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no regula la integración de solvencia de terceros",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.6 · PCAP p.16–17"
+ },
+ "specific_checks": [
+  {
+   "text": "Visita obligatoria al Parador con certificado firmado y sellado (Anexo VII). Sin él no se admite la oferta",
+   "cite": "PCAP p.3 · PPT p.2"
+  },
+  {
+   "text": "Plano del Parador con la propuesta de distribución de fotodetectores y equipos",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "Precio mensual por encima de 265 € (sistema) o 10 € (detector) elimina la oferta",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "Declarar que se tiene clientela ajena a Paradores",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "Concurrir a la totalidad del servicio; no se admiten trabajos parciales",
+   "cite": "PCAP p.10 · PPT p.2"
+  },
+  {
+   "text": "Estar al corriente con Hacienda y Seguridad Social, también para la prórroga",
+   "cite": "PCAP p.12"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -14,
+   "task": "Pide la visita al Parador y consigue el certificado firmado y sellado (Anexo VII)",
+   "cite": "PCAP p.3",
+   "help": ""
+  },
+  {
+   "when": -7,
+   "task": "Prepara el plano con la distribución de detectores y equipos",
+   "cite": "PCAP p.5",
+   "help": ""
+  },
+  {
+   "when": -5,
+   "task": "Rellena la oferta económica (Anexo IV) con el precio mensual por sistema y por detector",
+   "cite": "PCAP p.7–8",
+   "help": "Precio máximo: 265 € y 10 € al mes"
+  },
+  {
+   "when": -3,
+   "task": "Reúne la declaración responsable, la solvencia (2 servicios de 1.400 € o más), la declaración de discapacidad y el seguro de 300.000 €",
+   "cite": "PCAP p.4–5 · PCAP p.12",
+   "help": ""
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Un único sobre con la oferta económica frente a una valoración en fases (juicio de valor y luego fórmula)",
+   "cite": "PCAP p.3 · PCAP p.10"
+  },
+  {
+   "text": "Solo puntúa el precio, pero la adjudicación habla de «mejor relación calidad-precio»",
+   "cite": "PCAP p.8 · PCAP p.10–11"
+  },
+  {
+   "text": "Plazo de ejecución de 60 días frente a un contrato de un año con prórroga de 6 meses",
+   "cite": "PCAP p.15 · PPT p.2 · PCAP p.12"
+  },
+  {
+   "text": "La fórmula no aclara si el precio estimado anual es 3.660 € (sin IVA) o 4.428,60 € (con IVA)",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "Límite de modificaciones imprevistas: 50 % en unas cláusulas y 30 % en otras",
+   "cite": "PCAP p.18–19"
+  },
+  {
+   "text": "Los anexos I a VII no se incluyen en los documentos recibidos",
+   "cite": "PCAP p.3–7 · PCAP p.12"
+  },
+  {
+   "text": "El pliego no regula baja anormal ni temeraria",
+   "cite": "PCAP p.8–11"
+  }
+ ]
+}

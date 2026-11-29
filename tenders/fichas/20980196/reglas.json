@@ -1,0 +1,308 @@
+{
+ "schema": 1,
+ "id": "20980196",
+ "reviewed": "2026-11-29",
+ "title": "Proyecto de climatización del CPD de la Guardia Civil en Madrid",
+ "buyer": "Guardia Civil (Jefatura de Asuntos Económicos)",
+ "buyer_key": "Jefatura de Asuntos Económicos de la Guardia Civil",
+ "province": "Madrid",
+ "cpv": "71300000",
+ "ref": "C/0084/A/26/6",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=CLh9T16kdPqAAM7L03kM8A%3D%3D",
+ "deadline": "2026-12-21",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-09",
+ "questions_cite": "PCAP p.16",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.39",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Redacción del proyecto de ejecución del CPD del edificio IV",
+   "budget": 150474.32,
+   "months": 4
+  }
+ ],
+ "lots_cite": "PCAP p.2–4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no se puede dividir el objeto del contrato.",
+ "lots_rule_cite": "PCAP p.4",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor año de los 3 últimos de al menos 1,5 veces el presupuesto (225.711,48 €)",
+   "question": "¿Cuál fue tu volumen anual de negocios en el mejor de los tres últimos años?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Servicios de redacción de proyectos de los últimos 3 años que sumen al menos el 70 % del presupuesto (105.332,02 €) en el año de mayor ejecución",
+   "question": "¿Cuánto facturaste en redacción de proyectos en tu año de mayor ejecución de los tres últimos (sin IVA)?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Certificados de buena ejecución, o contrato y facturas si el cliente es privado"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil (solo personas físicas)",
+   "rule": "Seguro de responsabilidad civil profesional de al menos 150.474,32 €, con compromiso de mantenerlo",
+   "question": "Si eres persona física: ¿tienes un seguro de responsabilidad civil profesional de al menos 150.474,32 €?",
+   "cite": "PCAP p.5",
+   "proof": "Certificado del asegurador y compromiso de renovación"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Redactor responsable titulado",
+   "rule": "Un redactor con titulación de ingeniero industrial o ingeniero técnico industrial, colegiado en España",
+   "question": "¿Tienes un ingeniero industrial o ingeniero técnico industrial colegiado en España que firme el proyecto?",
+   "cite": "PCAP p.6–7 · PPT p.13",
+   "proof": "Copia cotejada del título y certificado de colegiación"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Precio",
+   "pts": 35,
+   "formula": "proportional",
+   "how": "Proporcional a la baja respecto al presupuesto, con tope en la mayor baja no anormal. Lo que supere 35 se recorta a 35.",
+   "cite": "PCAP p.8–10",
+   "note": "El umbral de saciedad (tope) se fija con la mayor baja no anormal, que solo se conoce al abrir las ofertas. La fórmula del PDF está incompleta: confirmar con el órgano."
+  },
+  {
+   "id": "experience",
+   "kind": "choice",
+   "name": "Experiencia en proyectos de refrigeración de precisión en CPD",
+   "pts": 50,
+   "question": "¿Cuántos proyectos de reforma o instalación de refrigeración de precisión en CPD has redactado en los últimos 10 años, por encima de tu solvencia?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "1 proyecto de más de 100.000 €",
+     "pts": 5
+    },
+    {
+     "label": "2 proyectos de más de 100.000 €",
+     "pts": 10
+    },
+    {
+     "label": "4 proyectos de más de 100.000 €",
+     "pts": 20
+    },
+    {
+     "label": "10 proyectos de más de 100.000 €",
+     "pts": 50
+    }
+   ],
+   "cite": "PCAP p.10–11",
+   "note": "Cada contrato hasta 50.000 € suma 1 punto (máx. 5 contratos); de 50.000 a 100.000 €, 2 puntos (máx. 5); más de 100.000 €, 5 puntos (sin límite, hasta 50). Elige la opción más cercana a tu cartera."
+  },
+  {
+   "id": "reduction",
+   "kind": "choice",
+   "name": "Reducción del plazo de redacción",
+   "pts": 10,
+   "question": "¿Cuántos días naturales menos que los 120 del pliego puedes comprometer?",
+   "options": [
+    {
+     "label": "Ninguna (120 días)",
+     "pts": 0
+    },
+    {
+     "label": "6 días menos",
+     "pts": 2.5
+    },
+    {
+     "label": "12 días menos",
+     "pts": 5
+    },
+    {
+     "label": "18 días menos",
+     "pts": 7.5
+    },
+    {
+     "label": "24 días menos o más",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.11–13",
+   "note": "Proporcional: 10 × días / 24, con tope en 10 puntos. El pliego fija tope de reducción en 24 días."
+  },
+  {
+   "id": "environment",
+   "kind": "choice",
+   "name": "Gestión ambiental",
+   "pts": 5,
+   "question": "¿Te comprometes a condiciones ambientales concretas y verificables para la obra (emisiones, agua, renovables, residuos), con indicadores?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 5
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.12–13",
+   "note": "El pliego pide una memoria descriptiva con declaración responsable. Su valoración no está detallada más allá del sí o no."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.13 · PCAP p.40",
+  "note": "El pliego remite al art. 85 RGLCAP sin cifras. Las 10 unidades porcentuales son un supuesto que hay que confirmar con el órgano de contratación."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de dedicación. Plazo de 4 meses (120 días naturales)."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.7",
+  "note": "Sin garantía provisional (PCAP p.7) y sin garantía complementaria (PCAP p.7)."
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Pago único tras la supervisión de la Oficina del Ministerio del Interior",
+   "cite": "PCAP p.14 · PPT p.8",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de 500 € por día de retraso y 350 € por reunión no atendida, con límite del 50 %",
+   "cite": "PCAP p.14",
+   "weight": 2
+  },
+  {
+   "id": "team",
+   "label": "Cambio de equipo sin permiso: posible resolución y reposición en 72 horas",
+   "cite": "PCAP p.15 · PPT p.13",
+   "weight": 2
+  },
+  {
+   "id": "costs",
+   "label": "Gestiones ante Industria, tasas y desplazamientos a cargo del adjudicatario",
+   "cite": "PPT p.7 · PPT p.15",
+   "weight": 2
+  },
+  {
+   "id": "reparos",
+   "label": "Readaptar el proyecto a reparos y normas nuevas sin subir el precio",
+   "cite": "PPT p.8 · PPT p.16",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite prestar solvencia de otra empresa, que debe presentar su propia declaración. La responsabilidad es solidaria.",
+  "ute": true,
+  "subcontracting": "Permitida conforme al art. 215 LCSP; el pliego no fija porcentaje",
+  "cite": "PCAP p.15 · PCAP p.31–32 · PCAP p.43–44"
+ },
+ "specific_checks": [
+  {
+   "text": "La firma del proyecto debe corresponder a un ingeniero industrial o técnico industrial colegiado; sin título cotejado no se valora",
+   "cite": "PCAP p.6–7 · PPT p.13"
+  },
+  {
+   "text": "Si el total con IVA tiene más de dos decimales, la oferta queda excluida",
+   "cite": "PCAP p.13"
+  },
+  {
+   "text": "Hay que declarar si la empresa pertenece a un grupo que también presenta oferta",
+   "cite": "PCAP p.8 · PCAP p.50"
+  },
+  {
+   "text": "Los documentos de experiencia con penalidades, otra moneda o en otro idioma no se puntúan; tampoco los que tengan errores",
+   "cite": "PCAP p.10–11"
+  },
+  {
+   "text": "Si hay inconsistencias entre la tabla de experiencia y los certificados, el criterio vale cero",
+   "cite": "PCAP p.11"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Envía las preguntas por la Plataforma antes del 9 de diciembre (sobres, memoria ambiental, tope del precio, superficie, BIM)",
+   "cite": "PCAP p.16",
+   "help": "Preguntas tipo (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Prepara el sobre 1: DEUC importado desde el XML, declaraciones, adscripción de medios y correo de notificaciones",
+   "cite": "PCAP p.8 · PCAP p.22–24 · ANX p.1–2",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Prepara el sobre 2: Anexo II, experiencia con certificados, memoria de plazo y memoria ambiental",
+   "cite": "PCAP p.8 · PCAP p.19–21",
+   "help": "Lo que te falta según este diagnóstico"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La referencia del DEUC (C/00/4A/26/6) no coincide con la del pliego (C/0084/A/26/6)",
+   "cite": "ANX p.2 · PCAP p.1"
+  },
+  {
+   "text": "El cuadro fija dos sobres sin juicio de valor, pero el criterio ambiental pide una memoria descriptiva que se valora",
+   "cite": "PCAP p.8 · PCAP p.13"
+  },
+  {
+   "text": "El tope del precio no se conoce hasta abrir las ofertas y la fórmula del PDF está incompleta",
+   "cite": "PCAP p.9–10"
+  },
+  {
+   "text": "El pliego técnico indica unos 240 m² para el CPD; el programa de necesidades, unos 450 m²",
+   "cite": "PPT p.4 · PPT p.19"
+  },
+  {
+   "text": "El programa indica conservar tres unidades VERTIV (p.22) y cuatro en la tabla final (p.26)",
+   "cite": "PPT p.22 · PPT p.26"
+  },
+  {
+   "text": "Se exige BIM nivel 350 en obra nueva o rehabilitación integral; el encargo es una reforma y el pliego no lo aclara",
+   "cite": "PPT p.17"
+  },
+  {
+   "text": "El requisito de seguro se describe solo para personas físicas; el pliego no aclara el caso de las jurídicas",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "El pliego general cita los anexos 2-A y 2-B; el cuadro solo contempla un Anexo II",
+   "cite": "PCAP p.30 · PCAP p.19"
+  }
+ ]
+}

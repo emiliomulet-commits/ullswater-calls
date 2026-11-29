@@ -1,0 +1,315 @@
+{
+ "schema": 1,
+ "id": "21017878",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento de 8 sirenas de aviso por riesgo químico en Puertollano",
+ "buyer": "Ayuntamiento de Puertollano",
+ "buyer_key": "Alcaldía del Ayuntamiento de Puertollano",
+ "province": "Ciudad Real",
+ "cpv": "50300000",
+ "ref": "5003/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=nAuXKbxXqc99PLkba5eRog%3D%3D",
+ "deadline": "2026-12-14",
+ "deadline_time": "23:00",
+ "questions_until": null,
+ "questions_cite": "",
+ "opening_days": null,
+ "opening_cite": "PCAP p.12",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Mantenimiento de las 8 sirenas y del centro de control (sin lotes)",
+   "budget": 61983.47,
+   "months": 48
+  }
+ ],
+ "lots_cite": "PCAP p.3",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Un único lote: no hay límite por lotes.",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 43388.43,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos el 70 % del valor estimado (43.388,43 €)",
+   "question": "¿Cuál fue tu facturación anual (sin IVA) en tu mejor año de los 3 últimos cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.5–6",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 10847.11,
+   "label": "Solvencia técnica",
+   "rule": "Servicios similares de los últimos 3 años: al menos 10.847,11 € en el año de mayor ejecución (70 % de la anualidad media)",
+   "question": "¿Cuánto has facturado en servicios de mantenimiento similares en el año de mayor ejecución de los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Relación de servicios con importe, fecha y destinatario"
+  },
+  {
+   "id": "iso9001",
+   "kind": "yesno",
+   "label": "ISO 9001",
+   "rule": "Certificado ISO 9001 en vigor",
+   "question": "¿Tienes certificado ISO 9001 en vigor?",
+   "cite": "PCAP p.6 · PPT p.3",
+   "proof": "Certificado en vigor"
+  },
+  {
+   "id": "iso14001",
+   "kind": "yesno",
+   "label": "ISO 14001",
+   "rule": "Certificado ISO 14001 en vigor",
+   "question": "¿Tienes certificado ISO 14001 en vigor?",
+   "cite": "PCAP p.6 · PPT p.3",
+   "proof": "Certificado en vigor"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Al menos 600.000 €, que cubra daños materiales y personales",
+   "question": "¿Tienes un seguro de responsabilidad civil de al menos 600.000 € que cubra daños materiales y personales?",
+   "cite": "PCAP p.4 · PCAP p.15",
+   "proof": "Póliza y recibo en vigor"
+  },
+  {
+   "id": "rolece",
+   "kind": "yesno",
+   "label": "Inscripción en el ROLECE",
+   "rule": "Inscrito en el Registro Oficial de Licitadores en la fecha final de presentación (o solicitud previa con acuse)",
+   "question": "¿Estás inscrito en el ROLECE?",
+   "cite": "PCAP p.5",
+   "proof": "Certificado de inscripción o acuse de la solicitud"
+  }
+ ],
+ "classification": {
+  "code": "V-3-C",
+  "required": false,
+  "alternative_to": "solvencia",
+  "cite": "PCAP p.5 · PPT p.3"
+ },
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 70,
+   "formula": "power_1_6",
+   "k_pct": null,
+   "how": "0 puntos al presupuesto; máximo a la oferta más baja. P = 70 × [(A − B) / (A − C)]^(1/6)",
+   "note": "Fórmula de exponente 1/6 (PCAP p.16). A = presupuesto, B = oferta, C = la más baja. El motor debe aplicarla exactamente en esta forma.",
+   "cite": "PCAP p.16"
+  },
+  {
+   "id": "visits",
+   "kind": "choice",
+   "name": "Visitas anuales de mantenimiento",
+   "pts": 5,
+   "question": "¿Cuántas visitas de mantenimiento al año ofreces?",
+   "options": [
+    {
+     "label": "1 visita al año (mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "2 visitas al año",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.16"
+  },
+  {
+   "id": "response",
+   "kind": "choice",
+   "name": "Tiempos de respuesta",
+   "pts": 5,
+   "question": "¿Qué tiempos de respuesta puede cumplir tu equipo?",
+   "options": [
+    {
+     "label": "Base: 2 h muy urgentes, 8 h urgentes, 24 h no urgentes",
+     "pts": 0
+    },
+    {
+     "label": "Mejora: 1,30 h muy urgentes, 7 h urgentes, 20 h no urgentes",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.16–17"
+  },
+  {
+   "id": "stock",
+   "kind": "choice",
+   "name": "Stock adicional de piezas",
+   "pts": 4,
+   "question": "¿Ofreces una unidad más de cada artículo de la lista de stock?",
+   "options": [
+    {
+     "label": "Stock mínimo del pliego",
+     "pts": 0
+    },
+    {
+     "label": "Una unidad más de cada artículo de la lista",
+     "pts": 4
+    }
+   ],
+   "cite": "PCAP p.17 · PCAP p.34"
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Garantía de las piezas",
+   "pts": 8,
+   "question": "¿Qué garantía de piezas ofreces?",
+   "options": [
+    {
+     "label": "4 años (mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "5 años",
+     "pts": 8
+    }
+   ],
+   "cite": "PCAP p.17 · PCAP p.34"
+  },
+  {
+   "id": "course",
+   "kind": "choice",
+   "name": "Curso de formación para el personal",
+   "pts": 8,
+   "question": "¿Ofreces un curso de formación de 2 horas sobre el sistema?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí: curso de 2 horas en Puertollano y Toledo",
+     "pts": 8
+    }
+   ],
+   "cite": "PCAP p.17–18 · PCAP p.34"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.13 · PCAP p.17–18",
+  "note": "El pliego no fija el porcentaje: remite al artículo 85 RGLCAP. El 10 es una referencia nuestra que hay que confirmar con el órgano de contratación."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas. Depende del plan de mantenimiento y de las visitas que se ofrezcan."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.4",
+  "note": "El pliego no menciona una garantía complementaria por oferta anormal."
+ },
+ "risk_flags": [
+  {
+   "id": "fixed_price",
+   "label": "Precio cerrado sin revisión y con piezas a tarifa fija",
+   "cite": "PCAP p.3 · PPT p.16–17",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 10 % por incumplir plazos de avería e informes",
+   "cite": "PCAP p.21–22",
+   "weight": 3
+  },
+  {
+   "id": "stock_cost",
+   "label": "Stock y repuestos originales a cargo del adjudicatario durante 4 años",
+   "cite": "PPT p.8 · PCAP p.4",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no indica si se admite integrar la solvencia de otra empresa.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.8 · PCAP p.20–21 · PCAP p.35"
+ },
+ "specific_checks": [
+  {
+   "text": "Tienes que ofrecer todo el objeto del contrato: una oferta parcial se desecha",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "Ofertar por encima de 61.983,47 € sin IVA supone la exclusión",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "Los repuestos deben ser originales y el stock debe estar disponible los 365 días",
+   "cite": "PPT p.8"
+  },
+  {
+   "text": "Sin inscripción en el ROLECE en la fecha final no se admite la oferta",
+   "cite": "PCAP p.5"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Reúne la póliza de responsabilidad civil de 600.000 € y los certificados ISO 9001 e ISO 14001",
+   "cite": "PCAP p.4 · PCAP p.6",
+   "help": ""
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo I (declaración responsable) y el Anexo II (precio, visitas, tiempos, stock, garantía y curso)",
+   "cite": "PCAP p.31–34",
+   "help": ""
+  },
+  {
+   "when": -3,
+   "task": "Confirma tu inscripción en el ROLECE y sube la oferta por la Plataforma con margen (la huella digital obliga a enviar la oferta completa en 24 horas)",
+   "cite": "PCAP p.5 · PCAP p.9–10",
+   "help": ""
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP 9.1 dice que no habrá acto público de apertura; el 9.2 prevé apertura pública de la oferta económica",
+   "cite": "PCAP p.11–12"
+  },
+  {
+   "text": "El CPV principal del anuncio es 50300000; los pliegos citan primero 35121700-5",
+   "cite": "ANUNCIO · PCAP p.2"
+  },
+  {
+   "text": "La hora de cierre (23:00) viene del anuncio; los pliegos no indican hora",
+   "cite": "ANUNCIO · PCAP p.9"
+  },
+  {
+   "text": "15.495,87 € × 4 años da 61.983,48 €, frente a los 61.983,47 € del presupuesto (redondeo)",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "El PCAP no fija el porcentaje de baja anormal; remite al artículo 85 RGLCAP",
+   "cite": "PCAP p.13 · PCAP p.17–18"
+  },
+  {
+   "text": "Los pliegos no indican plazo ni cauce para hacer preguntas",
+   "cite": "PCAP p.9"
+  }
+ ]
+}

@@ -1,0 +1,595 @@
+{
+ "schema": 1,
+ "id": "20934909",
+ "reviewed": "2026-11-29",
+ "title": "Asistencia técnica para gestionar proyectos del Programa CyL Digital",
+ "buyer": "Consejería de Movilidad, Transformación Digital e Inteligencia Artificial",
+ "buyer_key": "Consejería de Movilidad, Transformación Digital e Inteligencia Artificial de la Junta de Castilla y León",
+ "province": "Valladolid",
+ "cpv": "72611000-6",
+ "ref": "A2027/000059",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=1tDcYdnoRnidkQsA7ROvsg%3D%3D",
+ "deadline": "2026-12-16",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.14",
+ "opening_days": null,
+ "opening_cite": "PCAP p.22",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Lote único: asistencia técnica completa (24 meses)",
+   "budget": 157687.9,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.1",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no hay lotes.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 177398.9,
+   "label": "Solvencia económica",
+   "rule": "Volumen de negocios del mejor año de los 3 últimos de al menos 177.398,90 € (150 % del valor anualizado, según el texto del pliego; ver known_issues)",
+   "question": "¿Cuál fue tu facturación total en tu mejor año entre 2023 y 2025?",
+   "unit": "€",
+   "cite": "PCAP p.3–4",
+   "proof": "Declaración responsable y cuentas anuales depositadas"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 82786.15,
+   "label": "Solvencia técnica",
+   "rule": "Servicios similares (CPV 726) en los 3 últimos años, con al menos 82.786,15 € en el año de mayor ejecución (70 % de 118.265,93 €; ver known_issues)",
+   "question": "¿Cuánto has facturado en servicios de igual o similar naturaleza en tu año de mayor ejecución de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.3–4",
+   "proof": "Relación de servicios con importe, fecha y destinatario, y certificados de buena ejecución"
+  },
+  {
+   "id": "jp_years",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Experiencia del jefe de proyecto en administraciones",
+   "rule": "Al menos 3 años como jefe de proyecto en iniciativas TIC de administraciones públicas",
+   "question": "¿Cuántos años completos has sido jefe de proyecto en iniciativas TIC de administraciones públicas?",
+   "unit": "años",
+   "cite": "PCAP p.51 · PCAP p.55",
+   "proof": "Certificado modelo 1 del Anexo 8"
+  },
+  {
+   "id": "jp_eu",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Experiencia en proyectos europeos FEDER/FSE",
+   "rule": "Al menos 3 años de experiencia en gestión de proyectos TIC de cooperación internacional con FEDER o FSE",
+   "question": "¿Cuántos años completos has gestionado proyectos TIC europeos con financiación FEDER o FSE?",
+   "unit": "años",
+   "cite": "PCAP p.51 · PCAP p.56",
+   "proof": "Certificado modelo 2 del Anexo 8"
+  },
+  {
+   "id": "jp_profile",
+   "kind": "yesno",
+   "label": "Perfil completo del jefe de proyecto",
+   "rule": "Titulación en informática o telecomunicaciones, inglés B2, 1 año en Open edX y Moodle, 1 año en PowerBI y 1 año en COOPERA/CoFFEE",
+   "question": "¿Tu jefe de proyecto tiene titulación en informática o telecomunicaciones, inglés B2 y, al menos, 1 año en cada una de estas: Open edX/Moodle, PowerBI y COOPERA/CoFFEE?",
+   "cite": "PCAP p.51 · PPT p.14–15",
+   "proof": "Título oficial, certificado de inglés y certificados modelo 3 del Anexo 8"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "jp",
+   "label": "Consultor TIC jefe de proyecto (100 %)",
+   "short": "jefe de proyecto"
+  }
+ ],
+ "roles_question": "¿Cuántos años completos has sido jefe de proyecto en iniciativas TIC de administraciones públicas?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 25,
+   "formula": "linear_min",
+   "how": "Proporcional: la oferta más baja recibe 25 puntos y la que coincide con el presupuesto (157.687,90 € sin IVA) recibe 0.",
+   "cite": "PCAP p.47"
+  },
+  {
+   "id": "exp_jp",
+   "kind": "choice",
+   "name": "Experiencia como jefe de proyecto en administraciones",
+   "pts": 9,
+   "question": "¿Cuántos años completos has sido jefe de proyecto en administraciones públicas?",
+   "options": [
+    {
+     "label": "3 años o menos",
+     "pts": 0
+    },
+    {
+     "label": "Más de 3 y hasta 5 años",
+     "pts": 3
+    },
+    {
+     "label": "Más de 5 y hasta 7 años",
+     "pts": 6
+    },
+    {
+     "label": "Más de 7 años",
+     "pts": 9
+    }
+   ],
+   "cite": "PCAP p.48"
+  },
+  {
+   "id": "exp_eu",
+   "kind": "choice",
+   "name": "Experiencia en proyectos europeos FEDER/FSE",
+   "pts": 9,
+   "question": "¿Cuántos años completos has gestionado proyectos europeos FEDER/FSE?",
+   "options": [
+    {
+     "label": "3 años o menos",
+     "pts": 0
+    },
+    {
+     "label": "Más de 3 y hasta 4 años",
+     "pts": 3
+    },
+    {
+     "label": "Más de 4 y hasta 5 años",
+     "pts": 6
+    },
+    {
+     "label": "Más de 5 años",
+     "pts": 9
+    }
+   ],
+   "cite": "PCAP p.48"
+  },
+  {
+   "id": "exp_socios",
+   "kind": "choice",
+   "name": "Socios del mayor consorcio europeo gestionado como beneficiario principal",
+   "pts": 3,
+   "question": "¿Cuántos socios tenía el proyecto europeo con más socios que has gestionado como beneficiario principal?",
+   "options": [
+    {
+     "label": "Menos de 3 socios",
+     "pts": 0
+    },
+    {
+     "label": "3 socios",
+     "pts": 1
+    },
+    {
+     "label": "4 socios",
+     "pts": 2
+    },
+    {
+     "label": "5 o más socios",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.48"
+  },
+  {
+   "id": "exp_importe",
+   "kind": "choice",
+   "name": "Importe total de proyectos europeos gestionados",
+   "pts": 2,
+   "question": "¿Cuál es el importe total de todos los proyectos europeos que has gestionado?",
+   "options": [
+    {
+     "label": "Menos de 200.000 €",
+     "pts": 1
+    },
+    {
+     "label": "Entre 200.000 € y 1 M€",
+     "pts": 1.5
+    },
+    {
+     "label": "Más de 1 M€",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.48"
+  },
+  {
+   "id": "lang_en",
+   "kind": "choice",
+   "name": "Inglés",
+   "pts": 9,
+   "question": "¿Qué nivel oficial de inglés acreditas?",
+   "options": [
+    {
+     "label": "Nivel C1–C2",
+     "pts": 9
+    },
+    {
+     "label": "Nivel B1–B2",
+     "pts": 0
+    },
+    {
+     "label": "Nivel A1–A2 o sin acreditar",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.48"
+  },
+  {
+   "id": "lang_fr",
+   "kind": "choice",
+   "name": "Francés",
+   "pts": 7,
+   "question": "¿Qué nivel oficial de francés acreditas?",
+   "options": [
+    {
+     "label": "Nivel C1–C2",
+     "pts": 7
+    },
+    {
+     "label": "Nivel B1–B2",
+     "pts": 5
+    },
+    {
+     "label": "Nivel A1–A2",
+     "pts": 3
+    },
+    {
+     "label": "No acreditado",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.48"
+  },
+  {
+   "id": "lang_pt",
+   "kind": "choice",
+   "name": "Portugués",
+   "pts": 3,
+   "question": "¿Qué nivel oficial de portugués acreditas?",
+   "options": [
+    {
+     "label": "Nivel C1–C2",
+     "pts": 3
+    },
+    {
+     "label": "Nivel B1–B2",
+     "pts": 2
+    },
+    {
+     "label": "Nivel A1–A2",
+     "pts": 1
+    },
+    {
+     "label": "No acreditado",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.48"
+  },
+  {
+   "id": "lang_de",
+   "kind": "choice",
+   "name": "Alemán",
+   "pts": 3,
+   "question": "¿Qué nivel oficial de alemán acreditas?",
+   "options": [
+    {
+     "label": "Nivel C1–C2",
+     "pts": 3
+    },
+    {
+     "label": "Nivel B1–B2",
+     "pts": 2
+    },
+    {
+     "label": "Nivel A1–A2",
+     "pts": 1
+    },
+    {
+     "label": "No acreditado",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.48"
+  },
+  {
+   "id": "tool_openedx",
+   "kind": "choice",
+   "name": "Administración de Open edX",
+   "pts": 8,
+   "question": "¿Cuántos años completos has administrado plataformas Open edX?",
+   "options": [
+    {
+     "label": "1 año o menos",
+     "pts": 0
+    },
+    {
+     "label": "Más de 1 y hasta 3 años",
+     "pts": 2
+    },
+    {
+     "label": "Más de 3 y hasta 5 años",
+     "pts": 4
+    },
+    {
+     "label": "Más de 5 años",
+     "pts": 8
+    }
+   ],
+   "cite": "PCAP p.49"
+  },
+  {
+   "id": "tool_moodle",
+   "kind": "choice",
+   "name": "Administración de Moodle",
+   "pts": 3,
+   "question": "¿Cuántos años completos has administrado plataformas Moodle?",
+   "options": [
+    {
+     "label": "1 año o menos",
+     "pts": 0
+    },
+    {
+     "label": "Más de 1 y hasta 3 años",
+     "pts": 1
+    },
+    {
+     "label": "Más de 3 y hasta 5 años",
+     "pts": 2
+    },
+    {
+     "label": "Más de 5 años",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.49"
+  },
+  {
+   "id": "tool_drupal",
+   "kind": "choice",
+   "name": "Gestión de Drupal",
+   "pts": 5,
+   "question": "¿Cuántos años completos has gestionado plataformas Drupal?",
+   "options": [
+    {
+     "label": "1 año o menos",
+     "pts": 0
+    },
+    {
+     "label": "Más de 1 y hasta 3 años",
+     "pts": 1
+    },
+    {
+     "label": "Más de 3 y hasta 5 años",
+     "pts": 3
+    },
+    {
+     "label": "Más de 5 años",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.49"
+  },
+  {
+   "id": "tool_xibo",
+   "kind": "choice",
+   "name": "Gestión de Xibo",
+   "pts": 5,
+   "question": "¿Cuántos años completos has gestionado sistemas Xibo?",
+   "options": [
+    {
+     "label": "1 año o menos",
+     "pts": 0
+    },
+    {
+     "label": "Más de 1 y hasta 3 años",
+     "pts": 1
+    },
+    {
+     "label": "Más de 3 y hasta 5 años",
+     "pts": 3
+    },
+    {
+     "label": "Más de 5 años",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.49"
+  },
+  {
+   "id": "tool_coopera",
+   "kind": "choice",
+   "name": "Herramientas COOPERA/CoFFEE",
+   "pts": 4,
+   "question": "¿Cuántos años completos has usado las herramientas COOPERA/CoFFEE?",
+   "options": [
+    {
+     "label": "1 año o menos",
+     "pts": 0
+    },
+    {
+     "label": "Más de 1 y hasta 3 años",
+     "pts": 1
+    },
+    {
+     "label": "Más de 3 y hasta 5 años",
+     "pts": 2
+    },
+    {
+     "label": "Más de 5 años",
+     "pts": 4
+    }
+   ],
+   "cite": "PCAP p.49"
+  },
+  {
+   "id": "sla",
+   "kind": "choice",
+   "name": "Tiempo de asistencia in situ ante incidencias críticas",
+   "pts": 5,
+   "question": "¿En cuántas horas puede estar tu jefe de proyecto en la sede de la Consejería ante una incidencia crítica?",
+   "options": [
+    {
+     "label": "3 horas (mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "2 horas",
+     "pts": 2.5
+    },
+    {
+     "label": "1 hora (máxima puntuación)",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.49–50 · PPT p.19–20",
+   "note": "La fórmula exacta está en una imagen del pliego. Los valores intermedios son una interpolación nuestra."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.50",
+  "note": "El pliego dice «más de un 20 %» por debajo de la media. Lo modelamos como 20 puntos; conviene confirmar con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 3520,
+  "note": "Estimación: 8 h al día en días laborables durante 24 meses (PCAP p.51). Incluye las jornadas presenciales del PPT p.15."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.5 · PCAP p.17"
+ },
+ "risk_flags": [
+  {
+   "id": "key_person",
+   "label": "Un único jefe de proyecto a tiempo completo: si cambia sin autorización puede resolverse el contrato",
+   "cite": "PCAP p.51 · PCAP p.6",
+   "weight": 3
+  },
+  {
+   "id": "sla_penalties",
+   "label": "Penalidades: 100 € por cada incumplimiento del SLA y 400–800 € al mes por la condición ambiental",
+   "cite": "PCAP p.39 · PCAP p.3",
+   "weight": 2
+  },
+  {
+   "id": "data",
+   "label": "Encargado de datos personales: notificar brechas en 24 horas y declarar la ubicación de los servidores",
+   "cite": "PPT p.29 · PCAP p.32",
+   "weight": 2
+  },
+  {
+   "id": "ens",
+   "label": "Cumplir el Esquema Nacional de Seguridad de categoría básica",
+   "cite": "PPT p.20–22",
+   "weight": 2
+  },
+  {
+   "id": "payments",
+   "label": "Cobro mensual contra certificación con conformidad previa de la Administración",
+   "cite": "PCAP p.5 · PCAP p.29",
+   "weight": 1
+  },
+  {
+   "id": "travel",
+   "label": "Presencia física (18 jornadas al año en Espacios CyL Digital) con gastos a cargo de la empresa",
+   "cite": "PPT p.15",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite usar la solvencia de otra entidad si la tienes durante todo el contrato. Para títulos y experiencia profesional, solo si esa entidad va a prestar el servicio.",
+  "ute": true,
+  "subcontracting": false,
+  "cite": "PCAP p.13–14 · PCAP p.5–6"
+ },
+ "specific_checks": [
+  {
+   "text": "El jefe de proyecto debe ser el que de verdad dedicarás al 100 %; cambiarlo sin autorización previa puede resolver el contrato",
+   "cite": "PCAP p.51 · PCAP p.6"
+  },
+  {
+   "text": "No puedes subcontratar. El Anexo 6 admite acreditar la disponibilidad con alta en Seguridad Social o con un contrato de colaboración; pregunta si ese contrato cuenta como subcontratación",
+   "cite": "PCAP p.5–6 · PCAP p.52"
+  },
+  {
+   "text": "Los certificados de experiencia deben seguir los modelos 1 a 3 del Anexo 8; lo que no se acredite no se valora",
+   "cite": "PCAP p.50 · PCAP p.55–57"
+  },
+  {
+   "text": "Antes de formalizar, declara dónde están los servidores y desde dónde se prestará el servicio",
+   "cite": "PCAP p.32"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Pide el dossier técnico firmando el compromiso de confidencialidad (Anexo I)",
+   "cite": "PPT p.8 · PPT p.35",
+   "help": "Dossier técnico (próximamente)"
+  },
+  {
+   "when": -8,
+   "task": "Prepara el DEUC y el Anexo 4 con las declaraciones (sobre 1)",
+   "cite": "PCAP p.40–46",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -6,
+   "task": "Reúne el perfil del jefe de proyecto: título, inglés B2 y certificados de los modelos 1 a 3 (Anexo 8)",
+   "cite": "PCAP p.51–57",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -4,
+   "task": "Rellena el Anexo 1 con la oferta y los datos de los criterios (sobre 2)",
+   "cite": "PCAP p.37–38 · PCAP p.47–50",
+   "help": "Rebaja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Solvencia económica: el pliego dice «150 %» del valor anualizado pero escribe 118.265,93 €, que es el 100 %. Con el 150 %, la cifra sería 177.398,90 €. El diagnóstico usa la cifra más alta.",
+   "cite": "PCAP p.3–4"
+  },
+  {
+   "text": "Solvencia técnica: el pliego pone 55.190,77 € como 70 % del valor anualizado, pero el 70 % de 118.265,93 € son 82.786,15 €. El diagnóstico usa la cifra más alta.",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "Baja anormal: el pliego dice «un 20 %» por debajo de la media, sin aclarar si son puntos porcentuales. Conviene preguntar.",
+   "cite": "PCAP p.50"
+  },
+  {
+   "text": "La anualidad 2028 del PPT (78.843,95 € sin IVA) coincide con la prórroga del valor estimado. Conviene preguntar si la prórroga está en el presupuesto.",
+   "cite": "PPT p.1 · PCAP p.2"
+  },
+  {
+   "text": "El seguro de responsabilidad civil se remite al PPT, pero el PPT no fija cuantía ni tipo.",
+   "cite": "PCAP p.31 · PPT p.1–35"
+  },
+  {
+   "text": "La fórmula de la calidad de servicio (SLA) está en una imagen y no se sabe qué unidad de horas aplica (hábiles o naturales).",
+   "cite": "PCAP p.50 · PPT p.17–18"
+  }
+ ]
+}

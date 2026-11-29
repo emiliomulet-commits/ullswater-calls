@@ -1,0 +1,303 @@
+{
+ "schema": 1,
+ "id": "21017571",
+ "reviewed": "2026-11-29",
+ "title": "Control de accesos y mantenimiento de seguridad en 3 edificios del ICE",
+ "buyer": "Instituto para la Competitividad Empresarial de Castilla y León",
+ "buyer_key": "Instituto para la Competitividad Empresarial de la Junta de Castilla y León",
+ "province": "Valladolid",
+ "cpv": "79711000",
+ "ref": "A2027/000194",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=ZJth%2BPCB9osaF6cS8TCh%2FA%3D%3D",
+ "deadline": "2026-12-14",
+ "deadline_time": "18:00",
+ "questions_until": null,
+ "questions_cite": null,
+ "opening_days": null,
+ "opening_cite": "PCAP p.37",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Edificio de Usos Comunes, Parque Tecnológico de León",
+   "budget": 61196.41,
+   "buildings": 1,
+   "months": 36
+  },
+  {
+   "n": 2,
+   "label": "Nave de archivos, Laguna de Duero",
+   "budget": 10682.93,
+   "buildings": 1,
+   "months": 36
+  },
+  {
+   "n": 3,
+   "label": "Vivero de Empresas, Valladolid",
+   "budget": 33741.16,
+   "buildings": 1,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.2",
+ "max_lots_award": 3,
+ "max_lots_per_team": null,
+ "lots_rule": "Cada lote constituye un contrato. El cuadro fija un máximo de 3 lotes, pero la cláusula 1.1 dice que no hay límite. Confirmar con el órgano.",
+ "lots_rule_cite": "PCAP p.1 · PCAP p.15",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "min_by_lot",
+   "factor": 1.0,
+   "values": {
+    "1": 31654.55,
+    "2": 5558.49,
+    "3": 17358.12
+   },
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor año de los últimos 3 de al menos el importe del lote (si vas a varios lotes, suma)",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.6–8 · PCAP p.31",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil",
+   "note": "Importes copiados del pliego. Equivalen al valor estimado del lote (incluidas prórrogas) × 12 / 60 meses × 1,5."
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "min_by_lot",
+   "factor": 1.0,
+   "values": {
+    "1": 14772.12,
+    "2": 2593.96,
+    "3": 8100.46
+   },
+   "label": "Solvencia técnica",
+   "rule": "Servicios similares de los últimos 3 años, con importe anual acumulado del año de mayor ejecución de al menos el 70 % de la anualidad media del lote",
+   "question": "¿Cuánto has facturado en servicios de arquitectura o seguridad similares en el año de mayor ejecución de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.6–8 · PCAP p.31",
+   "proof": "Relación de servicios con importe, fecha y destinatario, y certificados",
+   "note": "Importes copiados del pliego (70 % de la anualidad media)."
+  },
+  {
+   "id": "authorization",
+   "kind": "yesno",
+   "label": "Habilitación de seguridad privada",
+   "rule": "Inscripción en el Registro Nacional de Seguridad Privada con las actividades de vigilancia, instalación y mantenimiento, y explotación de CRA",
+   "question": "¿Estás inscrito en el Registro Nacional de Seguridad Privada con esas actividades?",
+   "cite": "PCAP p.15–16 · PCAP p.30",
+   "proof": "Certificado de inscripción y autorizaciones vigentes"
+  },
+  {
+   "id": "cra",
+   "kind": "yesno",
+   "label": "Central receptora de alarmas",
+   "rule": "CRA homologada y registrada en el Ministerio del Interior (o acreditar el tercero que la explota)",
+   "question": "¿Tienes una central receptora de alarmas homologada y registrada en el Ministerio del Interior?",
+   "cite": "PCAP p.30 · PPT p.2",
+   "proof": "Registro de la central y certificado de homologación"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Explotación 600.000 € por siniestro; patronal 600.000 € (sublímite 300.000 € por víctima); profesional 300.000 € por siniestro y año",
+   "question": "¿Tienes una póliza de responsabilidad civil con esas coberturas mínimas?",
+   "cite": "PCAP p.49–50",
+   "proof": "Póliza y recibo de la prima"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 85,
+   "formula": "linear_min",
+   "how": "Por lote. La oferta más baja que no sea anormal obtiene 85 puntos; 0 puntos si iguala el presupuesto del lote. La fórmula es una imagen en el pliego y se confirma en la revisión.",
+   "cite": "PCAP p.35"
+  },
+  {
+   "id": "dotacion",
+   "kind": "price",
+   "name": "Dotación anual para equipos y materiales",
+   "pts": 10,
+   "formula": "proportional",
+   "max_by_lot": {
+    "1": 1000,
+    "2": 100,
+    "3": 600
+   },
+   "how": "Importe anual sin IVA que te comprometes a gastar en equipos. 0 si no la incluyes. Máximo valorable por lote: 1.000 € (lote 1), 100 € (lote 2), 600 € (lote 3). Fórmula en imagen; la regla proporcional es una aproximación.",
+   "cite": "PCAP p.35–36",
+   "note": "El engine debe tratar este criterio como proporcional al máximo del lote hasta que se confirme la fórmula exacta."
+  },
+  {
+   "id": "distintivo",
+   "kind": "choice",
+   "name": "Distintivo Óptima Castilla y León",
+   "pts": 5,
+   "question": "¿Tienes el certificado en vigor del distintivo Óptima Castilla y León?",
+   "options": [
+    {
+     "label": "Sí, con certificado en vigor",
+     "pts": 5
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.36"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.22 · PCAP p.37",
+  "note": "El pliego no fija el umbral numérico: remite al art. 149 LCSP y al art. 85 RGLCAP. Confirmar con el órgano antes de usar esta regla."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours_year": {
+   "1": 312,
+   "2": 104,
+   "3": 312
+  },
+  "note": "Horas anuales estimadas del PPT: lotes 1 y 3, 256 h de vigilante + 56 h de técnico; lote 2, 48 h de vigilante + 56 h de técnico."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.10 · PCAP p.42–43"
+ },
+ "risk_flags": [
+  {
+   "id": "stability",
+   "label": "Estabilidad laboral: al menos el 30 % de los trabajadores con contrato indefinido, obligación esencial",
+   "cite": "PCAP p.5 · PCAP p.58",
+   "weight": 2
+  },
+  {
+   "id": "data",
+   "label": "Encargado de datos personales: aviso de violaciones en 24 horas, obligación esencial",
+   "cite": "PCAP p.36–37 · PCAP p.53",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora (0,60 € por cada 1.000 € y día) y por incumplimientos graves",
+   "cite": "PCAP p.46–47",
+   "weight": 2
+  },
+  {
+   "id": "materials",
+   "label": "Dotación de equipos a cargo de la empresa y tres ofertas de suministradores para compras",
+   "cite": "PPT p.9",
+   "weight": 2
+  },
+  {
+   "id": "response",
+   "label": "Respuesta de Acuda en 30 minutos y averías críticas en 4 horas",
+   "cite": "PPT p.5–6",
+   "weight": 2
+  },
+  {
+   "id": "insurance",
+   "label": "Mantenimiento del seguro de responsabilidad civil durante todo el contrato",
+   "cite": "PCAP p.50",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la solvencia de otras empresas (art. 75 LCSP), con un DEUC por cada una.",
+  "ute": true,
+  "subcontracting": {
+   "max_pct": 60,
+   "critical_tasks_no": true
+  },
+  "cite": "PCAP p.11 · PCAP p.29 · PCAP p.34 · PCAP p.59"
+ },
+ "specific_checks": [
+  {
+   "text": "Tener la central receptora de alarmas homologada y registrada en el Ministerio del Interior; si la explota un tercero, acreditar su autorización",
+   "cite": "PCAP p.30"
+  },
+  {
+   "text": "Las tareas críticas no se pueden subcontratar: conexión a CRA, custodia de llaves, ACUDA, control de accesos del lote 1 y dirección del servicio",
+   "cite": "PCAP p.59"
+  },
+  {
+   "text": "Acreditar al menos el 30 % de trabajadores con contrato indefinido, con RNT y RLC en cada factura",
+   "cite": "PCAP p.58 · PCAP p.31"
+  },
+  {
+   "text": "Declarar dónde se ubican los servidores y desde dónde se prestan los servicios asociados",
+   "cite": "PCAP p.27"
+  },
+  {
+   "text": "Sustituir los interfonos del lote 1 por videoporteros y montar el sistema del lote 3 en los dos primeros meses",
+   "cite": "PPT p.10–11"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Revisa y firma el DEUC y la declaración responsable del Anexo I (sobre 1)",
+   "cite": "PCAP p.33–34 · PCAP p.49–52",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo III de cada lote con la base imponible, la dotación y el distintivo (sobre 2)",
+   "cite": "PCAP p.54–56",
+   "help": "Rebaja recomendada por lote (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Reúne el certificado del Registro de Seguridad Privada y el certificado del distintivo Óptima CyL si lo tienes (sobre 1 y sobre 2)",
+   "cite": "PCAP p.30 · PCAP p.36",
+   "help": "Lista de documentos según este diagnóstico"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El cuadro fija un máximo de 3 lotes por licitador y 3 adjudicables, pero la cláusula 1.1 dice que no hay límites",
+   "cite": "PCAP p.1 · PCAP p.15"
+  },
+  {
+   "text": "La duración aparece como 36 meses (cuadro, facturación con 1.080 días y anualidades) y como 24 meses en la cláusula de pago",
+   "cite": "PCAP p.5 · PCAP p.10 · PCAP p.31"
+  },
+  {
+   "text": "El cuadro dice que no hay compromiso de adscripción de medios, pero la cláusula 2.2.c obliga a adscribirlos",
+   "cite": "PCAP p.6–8 · PCAP p.32"
+  },
+  {
+   "text": "El PPT describe las prórrogas como «DOS (2) años» y luego como periodos anuales",
+   "cite": "PPT p.2 · PCAP p.5"
+  },
+  {
+   "text": "En la ficha de cámaras del Anexo 1 la revisión remota aparece como trimestral y como mensual",
+   "cite": "PPT p.13"
+  },
+  {
+   "text": "El pliego no fija el umbral de baja anormal: remite a la LCSP y al RGLCAP",
+   "cite": "PCAP p.22 · PCAP p.37"
+  },
+  {
+   "text": "La fecha límite (14 de diciembre de 2026 a las 18:00) viene del anuncio de la Plataforma, no de los pliegos",
+   "cite": "PCAP p.18"
+  }
+ ]
+}
