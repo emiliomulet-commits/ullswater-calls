@@ -216,7 +216,7 @@ def verdict_card(m, cls="span2"):
         word = {"alta": "Interesante", "media": "Depende", "baja": "Difícil"}.get(f["verdict"]["opportunity"], "Depende")
     txt = (f'<b>{e(ex["for_whom"])}</b> {e(ex.get("why") or "")}' if ex.get("for_whom") else e(f["verdict"]["text"]))
     return (f'<div class="card {cls} vdc"><h3>Veredicto <span>{"informe ejecutivo" if ex else "nuestra lectura"}</span></h3>'
-            f'<div class="vd">{gauge(f["verdict"]["opportunity"])}<div class="t"><span class="go {lv}">{e(word)}</span><p>{txt}</p></div></div></div>')
+            f'<div class="vd">{gauge(f["verdict"]["opportunity"], 130)}<div class="t"><span class="go {lv}">{e(word)}</span><small>Oportunidad {e(f["verdict"]["opportunity"])} · dificultad {e(f["verdict"]["difficulty"])}</small></div></div><p class="vdt">{txt}</p></div>')
 
 
 def points_card(m, cls="span2", size=150):
@@ -569,8 +569,8 @@ COMP = """
 .pill.r{background:var(--rb);color:var(--r);border-color:#f7c9c3}.pill.y{background:var(--yb);color:var(--y);border-color:#f0dc9f}.pill.g{background:var(--gb);color:var(--g);border-color:#bfe5d0}.pill.n{background:var(--navy);color:#fff;border-color:var(--navy)}
 .kp{display:flex;align-items:center;gap:12px}.kp b{display:block;font-size:26px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.1}.kp small{display:block;font-size:12.5px;color:var(--mut);margin-top:3px}
 .ring{flex:none}.big{font-size:28px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
-.vd{display:flex;gap:16px;align-items:center}.vd .gauge{flex:none}.vd p{margin:8px 0 0;font-size:14px;line-height:1.55;color:#3a4357}.vd p b{color:var(--navy)}
-.go{display:inline-block;font-size:13px;font-weight:800;padding:4px 12px;border-radius:8px}.go.hi{background:var(--gb);color:var(--g)}.go.mid{background:var(--yb);color:var(--y)}.go.lo{background:var(--rb);color:var(--r)}
+.vd{display:flex;gap:16px;align-items:center}.vd .gauge{flex:none}.vd small{display:block;margin-top:8px;font-size:12.5px;color:var(--mut)}.vdt{margin:10px 0 0;font-size:14px;line-height:1.55;color:#3a4357}.vdt b{color:var(--navy)}
+.go{display:inline-block;font-size:17px;font-weight:800;padding:4px 12px;border-radius:8px}.go.hi{background:var(--gb);color:var(--g)}.go.mid{background:var(--yb);color:var(--y)}.go.lo{background:var(--rb);color:var(--r)}
 .pts{display:flex;gap:16px;align-items:center}.pts .donut{flex:none}.pts ul{list-style:none;margin:0;padding:0;font-size:13px;flex:1;min-width:0}
 .pts li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line)}.pts li i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:-1px}
 .ins{background:#f7f4ec;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:9px 12px;font-size:13.5px;line-height:1.5;margin:10px 0 0}
@@ -649,7 +649,7 @@ WEB = """
  .fb .advh{cursor:pointer}.fb .chev{display:block;transition:transform .2s}.fb .adv .advb{display:none;overflow:auto}.fb .adv.open .advb{display:block}.fb .adv.open .chev{transform:rotate(180deg)}}
 @media(max-width:700px){.fb .fb-head{padding:14px 14px 8px}.fb .fb-grid{padding:4px 12px 84px}.fb h1{font-size:23px}.fb .hrow{display:block}.fb .btns{margin-top:12px;flex-wrap:wrap}.fb .btns .btn{flex:1;text-align:center;padding:10px}
  .fb .cards{grid-template-columns:1fr 1fr;gap:10px}.fb .span2,.fb .span4{grid-column:span 2}.fb .card{padding:14px}.fb .kp{flex-direction:column;align-items:flex-start;gap:6px}.fb .kp b{font-size:20px}.fb .kpi .ring{width:58px;height:58px}
- .fb .vd{flex-direction:column;align-items:flex-start}.fb .pts{flex-direction:column}.fb .risk,.fb .envs,.fb .memg,.fb .stats{grid-template-columns:1fr}.fb .row{grid-template-columns:1fr;gap:2px}
+.fb .pts{flex-direction:column}.fb .risk,.fb .envs,.fb .memg,.fb .stats{grid-template-columns:1fr}.fb .row{grid-template-columns:1fr;gap:2px}
  .fb .tl{grid-template-columns:1fr!important;gap:0}.fb .tp:after{top:14px;left:6px;width:3px;height:100%}.fb .tp{text-align:left;display:grid;grid-template-columns:20px 70px 1fr;gap:8px;padding:5px 0}.fb .tp:before{margin:2px 0 0}.fb .tp b{margin:0}
  .fb .bar{grid-template-columns:1fr 70px 44px}.fb .lede{font-size:14.5px}}
 """
@@ -668,7 +668,7 @@ html{%TOK%;font-family:Inter,sans-serif;color:var(--ink);font-size:9pt;line-heig
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3mm}.span2{grid-column:span 2}.span4{grid-column:span 4}
 .card{border-radius:10px;padding:3.2mm 3.6mm;box-shadow:none;break-inside:avoid}.card.flow{break-inside:auto}.card h3{font-size:7.5pt;margin-bottom:2mm}.card h3 span{font-size:7pt}
 .kp{gap:2.4mm}.kp b{font-size:13pt;white-space:nowrap}.kp small{font-size:7pt}.ring{width:15mm;height:15mm}.tp:after{top:4px;height:2px}.tp span{font-size:6.6pt}.big{font-size:17pt}.sm{font-size:7.8pt}.pill{font-size:7pt;padding:1mm 2.4mm}
-.vd{gap:3mm}.vd .gauge{width:30mm;height:17.4mm}.vd p{font-size:8pt}.go{font-size:8pt}.pts{gap:3mm}.pts .donut{width:27mm;height:27mm}.pts ul{font-size:7.8pt}.pts li{padding:.6mm 0}
+.vd{gap:3mm}.vd .gauge{width:26mm;height:15mm}.vdt{font-size:8pt}.vd small{font-size:7pt}.go{font-size:10pt}.pts{gap:3mm}.pts .donut{width:27mm;height:27mm}.pts ul{font-size:7.8pt}.pts li{padding:.6mm 0}
 .ins{font-size:8pt;padding:2mm 3mm}
 .chap{display:flex;gap:4mm;align-items:center;margin:0 0 4mm;padding-bottom:3mm;border-bottom:2px solid var(--navy)}.chap span{flex:none;width:9mm;height:9mm;border-radius:3mm;background:var(--navy);color:var(--gold2);font-weight:800;font-size:12pt;display:flex;align-items:center;justify-content:center}
 .chap div{flex:1}.chap h2{margin:0;font-size:15pt;color:var(--navy);letter-spacing:-.01em}.chap p{margin:1mm 0 0;color:var(--mut);font-size:8.5pt}

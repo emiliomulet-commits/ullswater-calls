@@ -56,11 +56,13 @@ def publish_assets(site):
         shutil.copytree(src, dst)
 
 
-def check(i):
+def check(i, fichas_dir=None):
     """Automatic consistency check of the rule sheet (check.js). False = do not publish the diagnosis."""
     import subprocess
     try:
-        r = subprocess.run(["node", str(HERE / "check.js"), i], capture_output=True, text=True, timeout=120)
+        import os
+        env = dict(os.environ, FICHAS_DIR=str(fichas_dir)) if fichas_dir else None
+        r = subprocess.run(["node", str(HERE / "check.js"), i], capture_output=True, text=True, timeout=120, env=env)
     except (OSError, subprocess.TimeoutExpired) as e:
         print(f"  diagnóstico {i}: no se pudo comprobar ({e}); se publica igualmente")
         return True
@@ -70,7 +72,7 @@ def check(i):
 
 def build(write, page, ctx, fichas_dir, i, ficha, ficha_url):
     """Writes the page; returns False (and writes nothing) when the rule sheet fails the automatic check."""
-    if not check(i):
+    if not check(i, fichas_dir):
         return False
     rules = json.loads((Path(fichas_dir) / i / "reglas.json").read_text(encoding="utf-8"))
     comp = competition(rules)
