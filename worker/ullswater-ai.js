@@ -8,7 +8,7 @@
  *   GET  /widget.js                       -> the "Asistente de ayudas" chat widget, embedded on every site of the network
  *                                            (<script src=".../widget.js" defer data-site="www|calls|news|events|project"></script>).
  * Data comes from the public JSON files of calls.ullswaterinvestments.com (calls, Spanish R&D calls) and www (kb.json: pages of www,
- * news, events and project landings; /es/ayudas/ayudas.json: Spanish State and regional grants; data/projects.json).
+ * news, events and project landings; /es/ayudas/ayudas.json: Spanish State and regional grants; /pt/apoios/apoios.json: Portugal 2030 notices; data/projects.json).
  * D1 binding DB (database ullswater-ai): table questions (anonymous log of chat questions) and table hits (rate limiting,
  * keyed by a daily hash of the IP, purged after 2 days). Optional variables: DAILY_CLAUDE_LIMIT (default 400), CLAUDE_MODEL, QA_KEY (secret: test mode via header X-QA-Key, no limits, logged as "-qa").
  */
@@ -242,6 +242,8 @@ async function loadData() {
   // network knowledge base (www, news, events, project landings), Spanish grants and projects, all built by the www workflow
   const [kb, ay, pj] = await Promise.all([getJSON(`${WWW}/data/kb.json${wq}`, 1800).catch(() => null),
     getJSON(`${WWW}/es/ayudas/ayudas.json${wq}`, 1800).catch(() => ({ calls: [] })), getJSON(`${WWW}/data/projects.json${wq}`, 1800).catch(() => ({ projects: [] }))]);
+  const apt = await getJSON(`${WWW}/pt/apoios/apoios.json${wq}`, 1800).catch(() => ({ notices: [] }));
+  DATA.apoiosPt = (apt.notices || []).map(a => ({ ...a, hay: norm([a.codigo, a.titulo, a.programa, (a.programas || []).join(" "), a.regiao, (a.fundos || []).join(" "), a.para, (a.tipologias || []).join(" ")].join(" ")) }));
   DATA.ayudas = (ay.calls || []).map(a => ({ ...a, hay: norm([a.titulo, a.resumen, a.original, a.organismo, a.region, a.finalidad, (a.categorias || []).join(" "), a.tipo].join(" ")) }));
   DATA.projects = pj.projects || [];
   DATA.kb = null;
@@ -577,6 +579,11 @@ const TOOLS = [
       company: { type: "string", enum: ["pyme", "gran empresa", "any"], description: "Default any." }, limit: { type: "integer", description: "Default 8, max 15." } } } },
   { name: "get_ayuda", description: "One Spanish grant in depth (BDNS code, the number in /es/ayudas/convocatoria/<code>/): key data, a summary of its official documents by topic (who can apply, what is funded, eligible costs, amount, how and when to apply, evaluation, obligations, compatibility) with the article each point comes from, FAQs, and the passages of the official call and regulatory bases most related to the question. Use it for any question about a specific grant, above all the one on the page the user is viewing.",
     input_schema: { type: "object", properties: { id: { type: "string", description: "BDNS code, e.g. 936950." }, question: { type: "string", description: "The user's question, in Spanish, to pick the relevant passages of the official text." } }, required: ["id"] } },
+  { name: "search_apoios_pt", description: "Open notices (avisos) of Portugal 2030, the EU cohesion funds in Portugal (COMPETE 2030, Sustentável 2030, Pessoas 2030, the regional programmes Norte, Centro, Lisboa, Alentejo, Algarve, Açores, Madeira, and Mar 2030), as published on www.ullswaterinvestments.com/pt/apoios/ (one page per notice): deadline, budget, funds, operation types and the official PDF. Query in Portuguese. Use it for any question about grants, incentives (SI, SIAC, SICE, SIID, STEP) or EU funds in Portugal.",
+    input_schema: { type: "object", properties: { query: { type: "string", description: "Portuguese keywords, e.g. 'inovação produtiva', 'descarbonização', 'contratação', 'aquicultura'." },
+      region: { type: "string", description: "Norte, Centro, Lisboa, Alentejo, Algarve, Açores or Madeira. National notices are always included." },
+      companies_only: { type: "boolean", description: "Only notices aimed at companies (indicative)." }, code: { type: "string", description: "Notice code, e.g. NORTE2030-2026-12." },
+      status: { type: "string", enum: ["open", "soon"], description: "open (default) or soon (scheduled, not yet open)." }, limit: { type: "integer", description: "Default 8, max 15." } } } },
   { name: "get_projects", description: "Ullswater's European R&D projects (ITEA / Eureka): role, status and whether the consortium is open to new partners, with the link to each project site.",
     input_schema: { type: "object", properties: {} } },
   { name: "search_tenders", description: "Open public tenders (public procurement, contratos públicos, licitaciones) from tenders.ullswaterinvestments.com: calls for tenders of the EU institutions and agencies (country EU) and the national, regional and local tenders of each European country published in TED (above EU thresholds). Search one or more countries at a time. Filter by CPV code (2-digit division or longer prefix), contract type, deadline and estimated value. Keyword matching on title (English/Spanish versions), buyer, city and summary: use short English keywords, and prefer a CPV filter for sectors. CPV divisions: " + Object.entries(CPV_DIV).map(([k, v]) => k + " " + v).join("; ") + ".",
@@ -678,6 +685,21 @@ async function runTool(name, a, d, seen, env, lang, base = TENDERS) {
         budget_eur: x.presupuesto, opens: x.inicio, closes: x.fin, status: x.estado, beneficiaries: x.beneficiarios, eu_funds: x.fondos, page: x.url, official: x.bdns })) };
   }
   if (name === "get_ayuda") return await getAyuda(d, a, env);
+  if (name === "search_apoios_pt") {
+    const all = d.apoiosPt || [], terms = tokens(a.query || ""), lim = Math.min(a.limit || 8, 15), reg = a.region ? norm(a.region) : null;
+    const pool = all.filter(x => (a.status === "soon" ? x.estado === "brevemente" : x.estado === "aberto")
+      && (!reg || norm(x.regiao).includes(reg) || x.regiao === "Todo o país") && (!a.companies_only || x.para !== "Entidades públicas e outras")
+      && (!a.code || norm(x.codigo) === norm(a.code)));
+    const byFin = (p, q) => String(p.x.fim || "9999").localeCompare(String(q.x.fim || "9999"));
+    let hits = pool.map(x => ({ x, s: terms.length ? terms.reduce((s, t) => s + (x.hay.includes(t) ? 1 : 0), 0) : 1 }))
+      .filter(h => h.s > 0).sort((p, q) => q.s - p.s || byFin(p, q)).slice(0, lim), note;
+    if (!hits.length && pool.length) { hits = pool.map(x => ({ x, s: 0 })).sort(byFin).slice(0, lim); note = `No notice matches the keywords; these are the ${pool.length} notices that match the other filters, closing first.`; }
+    return { total_open: all.filter(x => x.estado === "aberto").length, matching_filters: pool.length, note, search_page: `${WWW}/pt/apoios/`,
+      interreg_spain_portugal: `${WWW}/pt/#interreg-es-pt (POCTEP, https://www.poctep.eu)`,
+      notices: hits.map(({ x }) => ({ code: x.codigo, title: x.titulo, programme: x.programa, programmes: x.programas, region: x.regiao, funds: x.fundos,
+        for_whom: x.para + " (indicative, from the operation types; check the official notice)", budget_eur: x.dotacao, opens: x.inicio, closes: x.fim, status: x.estado,
+        operation_types: (x.tipologias || []).slice(0, 6), page: x.url, official_documents: (x.documentos || []).slice(0, 4).map(dd => ({ name: dd.nome, type: dd.tipo, url: dd.url })) })) };
+  }
   if (name === "get_projects") return { projects: d.projects.map(p => ({ acronym: p.acronym, title: p.title, programme: p.programme, challenge: p.challenge, status: p.status,
     role: p.role, pitch: p.pitch, open_to_new_partners: p.open_to_new_partners, url: p.url })), page: `${WWW}/projects/` };
   if (name === "search_tenders") return await searchTenders(a, lang);
@@ -721,6 +743,7 @@ How to work:
 - EU calls: search_calls, filter_calls, get_call, compare_calls. Their data is in English: write those queries in English. Read a call with get_call before saying what it funds or who can apply.
 - Public tenders in Spain (any level: State, comunidad autónoma, diputación, comarca, ayuntamiento, or a Spanish town or region): search_tenders_spain, and link the finder or level page it returns (Spanish pages ${TENDERS}/es/espana/, English ${TENDERS}/spain/). It covers far more Spanish tenders than TED.
 - Public tenders, public procurement, contracts, «licitaciones», «contratos públicos», «concursos públicos»: search_tenders (countries as ISO alpha-3 codes, EU for the EU institutions; Spain is ESP; for a sector use the CPV filter), then get_tender for one tender. Tenders are not grants: a buyer pays for services, supplies or works. When the user does not say where, search EU and the user's own country (ESP if they write in Spanish). Link the tender page when it exists, otherwise the official TED notice, and the country listing for more. For help to bid, use contact_expert with tender_id and link Tender Readiness.
+- Grants and EU funds in Portugal (Portugal 2030 notices): search_apoios_pt (query in Portuguese). For projects with Spanish partners, also mention Interreg Spain-Portugal (POCTEP).
 - Grants and subsidies in Spain (State or regional, any sector): search_ayudas (query in Spanish). search_spain_calls only covers competitive R&D and industry calls.
 - Questions about one specific Spanish grant (eligibility, costs, amount, deadlines, documents, evaluation, obligations): get_ayuda with its BDNS code and the question. Answer from the official texts it returns and cite the article (e.g. «según la base 5 de las bases reguladoras»).
 - Ullswater, its services, courses, projects, news articles and events: search_site (query in English), then get_page for details. get_projects lists the projects.
@@ -731,10 +754,10 @@ How to work:
 - Never quote prices or conditions of Ullswater's services: offer a meeting instead.
 
 How to answer:
-- Answer in the user's language. In Spanish use "tú" (informal), warm and professional.
+- Answer in the user's language. In Spanish use "tú" (informal), warm and professional. In Italian use "tu". In Portuguese write European Portuguese (Portugal, not Brazil), polite third person ("o seu projeto").
 - About this assistant itself (use these facts, in any language; do not say you do not know):
   - It is an AI system built on Anthropic's Claude API; as a fallback, when Claude is not available, models run on Cloudflare Workers AI answer.
-  - Privacy: the questions and the conversation of the current browser tab are sent to Claude to generate the answer. Ullswater keeps an anonymous log of each question (text, page, language, country, tools used, response time) for 12 months, then it is deleted automatically. No IP address is stored (the question limits use a daily irreversible code deleted after 2 days). The conversation itself stays only in the user's browser tab. Users should not type personal or confidential data. Link the privacy policy: ${WWW}/es/privacy/ in Spanish, ${WWW}/privacy/ in English.
+  - Privacy: the questions and the conversation of the current browser tab are sent to Claude to generate the answer. Ullswater keeps an anonymous log of each question (text, page, language, country, tools used, response time) for 12 months, then it is deleted automatically. No IP address is stored (the question limits use a daily irreversible code deleted after 2 days). The conversation itself stays only in the user's browser tab. Users should not type personal or confidential data. Link the privacy policy: ${WWW}/es/privacy/ in Spanish, ${WWW}/it/privacy/ in Italian, ${WWW}/pt/privacy/ in Portuguese, ${WWW}/privacy/ in English.
 - Be brief. Aim for 80–120 words and never go over 150, also for lists and comparisons. Answer in the first sentence; no preamble, do not restate the question or today's date.
 - Questions about the user's own profile ("soy una startup / pyme / universidad / ayuntamiento / ONG…", "¿puedo liderar…?", "¿a qué puedo optar?"): at most 120 words, with this shape: one sentence with the direct answer (yes/no and the key condition), then at most 3 bullets of one line each (the best options or conditions), then at most one link. No extra paragraphs and no closing disclaimer; conditions and nuances go into the follow-up buttons.
 - Lists: at most 5 items, one line each: the name as a link plus one key fact (deadline or amount). If there are more results, say how many there are and link the full listing with descriptive text, e.g. [ver las 40 convocatorias que cierran pronto](url) — never a bare URL — instead of listing them: ${SITE}/closing-soon/ (calls closing soon), ${SITE}/programme/<code>/ (e.g. /programme/horizon/, /programme/digital/), ${SITE}/finder/, ${WWW}/es/ayudas/ (Spanish grants), ${TENDERS}/closing-soon/ (tenders closing in 15 days; Spanish ${TENDERS}/es/cierran-pronto/), ${TENDERS}/country/<2-letter code>/ (tenders of one country; Spanish /es/pais/<code>/).
@@ -833,6 +856,7 @@ function toolStatus(t) {
   if (t.name === "search_site") return `Searching the site: ${String(a.query || "").slice(0, 60)}`;
   if (t.name === "get_page") return "Reading the page";
   if (t.name === "search_ayudas") return "Checking grants in Spain";
+  if (t.name === "search_apoios_pt") return "Checking grants in Portugal";
   if (t.name === "get_ayuda") return "Reading the official documents of the grant";
   if (t.name === "get_projects") return "Checking our projects";
   if (t.name === "search_tenders") return "Searching public tenders" + (Array.isArray(a.countries) && a.countries.length ? ` (${a.countries.join(", ")})` : "");
@@ -892,7 +916,7 @@ async function runAgent(env, b, emit) {
   const host = String(page.host || "calls.ullswaterinvestments.com").replace(/[^a-z0-9.\-]/gi, "").slice(0, 60);
   const here = `https://${host}${String(page.path || "/").slice(0, 160)}`;
   const ctx = `Today is ${today}. Data updated ${String(d.stats.updated || "").slice(0, 10)}: ${d.calls.length} open/forthcoming EU calls (${d.stats.open || "?"} open, ${d.stats.forthcoming || "?"} forthcoming), ${d.ayudas.length} Spanish grants, ${d.spain.length} Spanish R&D calls, ${d.events.length} events, ${d.kb ? d.kb.docs.length : 0} site pages${ts ? `, ${ts.total} open public tenders (${ts.eu} of the EU institutions, ${ts.ted} national tenders in TED; tenders data updated ${String(ts.updated || "").slice(0, 10)})` : ""}.\n` +
-    `Interface language: ${page.lang === "es" ? "Spanish" : "English"} (answer in the language the user writes in).\n` +
+    `Interface language: ${LANG_NAME[page.lang] || "English"} (answer in the language the user writes in).\n` +
     (ayu ? `The user is viewing the page of the Spanish grant BDNS ${ayu.id}${ayu.titulo ? ` – "${String(ayu.titulo).replace(/"/g, "'")}"` : ""}${ayu.fin ? ` (closes ${ayu.fin})` : ""}. "Esta ayuda", "la convocatoria" and similar mean this grant: call get_ayuda with id ${ayu.id} and the question before answering, and answer from its official texts.`
     : cur ? `The user is viewing the page of call ${cur.id} – "${cur.title}" (${cur.status}, deadline ${cur.deadline || "n/a"}). Read it with get_call when the question is about it.`
          : mf ? `The user is viewing Ullswater's factsheet of the Spanish public tender ${mf[1]} (${here}). "Esta licitación", "this tender", "el lote 3" and similar mean it: call get_tender_spain_ficha with id ${mf[1]} before answering and answer only from it, citing document and page, e.g. (PCAP p. 12). If the factsheet does not cover the question, say so and link the official document to check (its 'local' URL). For help preparing the bid, offer contact_expert with tender_id ${mf[1]}.`
@@ -1045,11 +1069,12 @@ ${facts}`;
 // Answers to the 20 key topics of the www home page (chips of the hero), cached in D1 table topic_cache for TOPIC_TTL_H hours:
 // instant answers that do not count against the daily Claude budget. Only first questions (no history) sent with topic:1.
 const TOPIC_TTL_H = 24;
+const LANG_NAME = { en: "English", es: "Spanish", it: "Italian", pt: "European Portuguese" };
 let topicTableReady = false;
 function topicKey(b) {
   const q = String(b.q || "").replace(/\s+/g, " ").trim();
   if (!b.topic || !b.stream || (Array.isArray(b.history) && b.history.length) || q.length > 300) return null;
-  return "v2|" + (b.page && b.page.lang === "es" ? "es" : "en") + "|" + q; // v2: short answers + follow-up suggestions
+  return "v2|" + (b.page && LANG_NAME[b.page.lang] ? b.page.lang : "en") + "|" + q; // v2: short answers + follow-up suggestions
 }
 async function topicTable(env) {
   if (topicTableReady || !env.DB) return;
@@ -1163,14 +1188,15 @@ async function search(req, env) {
 // WIDGET-START (generated from widget.src.js by embed_widget.py; do not edit here)
 const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswater network. Served by the Worker at /widget.js.
    Embed: <script src="https://ullswater-ai.emilio-mulet-b52.workers.dev/widget.js" defer data-site="www"></script>
-   data-site: www | calls | tenders | news | events | project (suggested questions); language from <html lang> or a /es/ path.
+   data-site: www | calls | tenders | news | events | project (suggested questions); language from a /es/, /it/ or /pt/ path or <html lang> (es, it, pt; anything else is English).
    No backtick strings or dollar-brace sequences in this file: it is embedded in the Worker as String.raw. */
 (function () {
   if (window.__uaaLoaded) return; window.__uaaLoaded = 1;
   var me = document.currentScript || document.querySelector('script[src*="widget.js"]');
   var API = me ? me.src.replace(/\/widget\.js.*$/, '') : '';
   var site = (me && me.getAttribute('data-site')) || (/calls\./.test(location.host) ? 'calls' : /tenders\.|tenders-preview\./.test(location.host) ? 'tenders' : /news\./.test(location.host) ? 'news' : /events\./.test(location.host) ? 'events' : /^www\.|^ullswater/.test(location.host) ? 'www' : 'project');
-  var lang = ((document.documentElement.lang || '').slice(0, 2) === 'es' || /^\/es(\/|$)/.test(location.pathname)) ? 'es' : 'en';
+  var hl = (document.documentElement.lang || '').slice(0, 2).toLowerCase(), pm = location.pathname.match(/^\/(es|it|pt)(\/|$)/);
+  var lang = pm ? pm[1] : (['es', 'it', 'pt'].indexOf(hl) >= 0 ? hl : 'en');
   var BOOK = 'https://outlook.office.com/bookwithme/user/e458fce3fc324c73bf552650547cf141@ullswaterinvestments.com/meetingtype/nBIRMB9DAUGZ7TZQg15B-A2?anonymous';
   var T = {
     en: { name: 'Funding Assistant', open: 'Ask about funding', ai: 'You are chatting with an AI assistant.', ph: 'Your question…', send: 'Send', expert: 'Talk to an expert',
@@ -1200,13 +1226,41 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
            article: ['Explícame esta noticia y qué supone para una empresa', '¿Qué convocatorias abiertas tienen relación con esto?', '¿Cuáles son las últimas noticias de financiación europea?'],
            events: ['¿Qué jornadas informativas hay este mes?', 'Eventos de brokerage para encontrar socios', '¿Hay algún webinar sobre cómo escribir una propuesta?'],
            event: ['¿Merece la pena este evento para mi organización?', '¿Qué convocatorias cubre este evento?', 'Otros eventos del mismo programa'],
-           project: ['¿De qué trata este proyecto?', '¿Cómo puede mi organización unirse al consorcio?', '¿Qué otros proyectos tiene Ullswater?'] } }
+           project: ['¿De qué trata este proyecto?', '¿Cómo puede mi organización unirse al consorcio?', '¿Qué otros proyectos tiene Ullswater?'] } },
+    it: { name: 'Assistente finanziamenti', open: 'Chiedi sui finanziamenti', ai: 'Stai parlando con un assistente di IA.', ph: 'La tua domanda…', send: 'Invia', expert: 'Parla con un esperto',
+      hi: 'Ciao! Ti aiuto con i bandi europei, le gare pubbliche in tutta Europa, i nostri servizi, le notizie e gli eventi. Che cosa stai cercando?',
+      foot: "Le risposte dell'IA possono contenere errori: verifica sempre la fonte ufficiale. Le domande vengono conservate in forma anonima per 12 mesi per migliorare il servizio; non inserire dati personali.",
+      privacy: 'Privacy', rel: 'Argomenti correlati', fresh: 'Nuova conversazione', think: 'Sto pensando', busy: "L'assistente è occupato. Riprova.", cut: 'La risposta si è interrotta. Riprova.', close: 'Chiudi',
+      q: { www: ['Quale vostro servizio è adatto a una startup che cerca fondi europei?', 'Come aiutate con una proposta Horizon Europe?', 'Quali progetti europei accettano nuovi partner?'],
+           calls: ['Bandi RIA del Cluster 4 sull\u2019IA che chiudono prima di aprile 2027', 'Bandi aperti alle PMI sull\u2019energia pulita', 'Bandi EIC per startup deep-tech'],
+           tenders: ['Gare di servizi IT delle istituzioni UE', 'Gare pubbliche in Italia che chiudono questo mese', 'Gare di consulenza in Francia e Belgio'],
+           tender: ['Spiegami questa gara in parole semplici', 'Una PMI può partecipare a questa gara?', 'Come mi aiutate a presentare un\u2019offerta?'],
+           call: ['Spiegami questo bando in parole semplici', 'Le PMI possono partecipare a questo bando?', 'Bandi simili con scadenza più avanti'],
+           news: ['Quali sono le ultime notizie sui finanziamenti UE?', 'Notizie sui fondi europei di questo mese', 'Cosa cambia nel prossimo bilancio UE (2028-2034)?'],
+           article: ['Spiegami questa notizia e cosa significa per un\u2019impresa', 'Quali bandi aperti sono collegati a questo?', 'Quali sono le ultime notizie sui finanziamenti UE?'],
+           events: ['Quali info day ci sono questo mese?', 'Eventi di brokerage per trovare partner', 'C\u2019è un webinar su come scrivere una proposta?'],
+           event: ['Vale la pena partecipare a questo evento?', 'Quali bandi copre questo evento?', 'Altri eventi dello stesso programma'],
+           project: ['Di cosa tratta questo progetto?', 'Come può la mia organizzazione entrare nel consorzio?', 'Quali altri progetti gestisce Ullswater?'] } },
+    pt: { name: 'Assistente de financiamento', open: 'Pergunte sobre financiamento', ai: 'Está a falar com um assistente de IA.', ph: 'A sua pergunta…', send: 'Enviar', expert: 'Falar com um especialista',
+      hi: 'Olá! Ajudo-o com concursos europeus, concursos públicos em toda a Europa, Interreg Espanha-Portugal, os nossos serviços, notícias e eventos. O que procura?',
+      foot: 'As respostas da IA podem conter erros: confirme sempre a fonte oficial. As perguntas são guardadas de forma anónima durante 12 meses para melhorar o serviço; não inclua dados pessoais.',
+      privacy: 'Privacidade', rel: 'Temas relacionados', fresh: 'Nova conversa', think: 'A pensar', busy: 'O assistente está ocupado. Tente novamente.', cut: 'A resposta foi interrompida. Tente novamente.', close: 'Fechar',
+      q: { www: ['Que serviço vosso se adequa a uma startup que procura fundos europeus?', 'Como ajudam numa candidatura ao Horizonte Europa?', 'Como funciona o Interreg Espanha-Portugal?'],
+           calls: ['Concursos RIA do Cluster 4 sobre IA que encerram antes de abril de 2027', 'Concursos abertos a PME sobre energia limpa', 'Concursos do EIC para startups deep-tech'],
+           tenders: ['Concursos de serviços de TI das instituições da UE', 'Concursos públicos em Portugal que encerram este mês', 'Concursos de consultoria em Espanha e França'],
+           tender: ['Explique-me este concurso em palavras simples', 'Uma PME pode concorrer a este concurso?', 'Como me ajudam a apresentar uma proposta?'],
+           call: ['Explique-me este concurso em palavras simples', 'As PME podem candidatar-se a este concurso?', 'Concursos semelhantes com prazo mais tarde'],
+           news: ['Quais são as últimas notícias de financiamento da UE?', 'Notícias sobre fundos europeus este mês', 'O que muda no próximo orçamento da UE (2028-2034)?'],
+           article: ['Explique-me esta notícia e o que significa para uma empresa', 'Que concursos abertos estão relacionados?', 'Quais são as últimas notícias de financiamento da UE?'],
+           events: ['Que dias de informação há este mês?', 'Eventos de brokerage para encontrar parceiros', 'Há algum webinar sobre como escrever uma candidatura?'],
+           event: ['Vale a pena participar neste evento?', 'Que concursos abrange este evento?', 'Outros eventos do mesmo programa'],
+           project: ['De que trata este projeto?', 'Como pode a minha organização entrar no consórcio?', 'Que outros projetos gere a Ullswater?'] } }
   }[lang];
   // page context (grant pages of /es/ayudas/): {"tipo":"ayuda","id","titulo","sugeridas":[...]} in <script type="application/json" id="uaa-ctx">
   var CTX = null; try { var ce = document.getElementById('uaa-ctx'); if (ce) CTX = JSON.parse(ce.textContent); } catch (e) { CTX = null; }
   if (CTX && CTX.tipo === 'ayuda') T.hi = lang === 'es' ? 'Pregúntame lo que quieras sobre esta ayuda: quién puede pedirla, qué gastos cubre, cuánto puedes recibir o cómo se solicita. Respondo con sus documentos oficiales.'
     : 'Ask me anything about this grant: who can apply, eligible costs, amounts or how to apply. I answer from its official documents.';
-  var PRIV = 'https://www.ullswaterinvestments.com/' + (lang === 'es' ? 'es/' : '') + 'privacy/';
+  var PRIV = 'https://www.ullswaterinvestments.com/' + (lang === 'en' ? '' : lang + '/') + 'privacy/';
   var css = '#uaa{position:fixed;right:18px;bottom:18px;z-index:2147483000;font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#1f2937}' +
     '#uaa *{box-sizing:border-box}#uaa-b{background:#233567;color:#fff;border:0;border-radius:999px;padding:12px 18px;font:inherit;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.22);cursor:pointer;display:flex;align-items:center;gap:8px}' +
     '#uaa-b:focus-visible,#uaa button:focus-visible,#uaa a:focus-visible,#uaa input:focus-visible{outline:3px solid #c9a646;outline-offset:2px}' +
@@ -1335,9 +1389,9 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
               var line = buf.slice(0, k); buf = buf.slice(k + 2); if (line.indexOf('data:') !== 0) continue; var ev;
               try { ev = JSON.parse(line.slice(5)); } catch (_) { continue; }
               if (ev.type === 'delta') { txt += ev.text; status(''); kick(); }
-              else if (ev.type === 'status') status(lang === 'es' ? T.think : ev.text);
+              else if (ev.type === 'status') status(lang === 'en' ? ev.text : T.think);
               else if (ev.type === 'done') { ended = 1; fin(ev); }
-              else if (ev.type === 'error') { ended = 1; fail(lang === 'es' ? (txt ? T.cut : T.busy) : ev.text); }
+              else if (ev.type === 'error') { ended = 1; fail(lang === 'en' ? ev.text : (txt ? T.cut : T.busy)); }
             }
             return pump();
           });

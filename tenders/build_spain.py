@@ -383,6 +383,74 @@ LVL_H1_ES = {"nacional": "estatales (Administración General del Estado)", "auto
              "diputacion": "de diputaciones, cabildos y consells insulars", "comarca": "de consejos comarcales, comarcas y mancomunidades",
              "ayuntamiento": "de ayuntamientos", "otros": "de otros organismos públicos"}
 
+TI_HUB = "/es/espana/tecnologia/"
+BOOK = "https://outlook.office.com/bookwithme/user/e458fce3fc324c73bf552650547cf141@ullswaterinvestments.com/meetingtype/nBIRMB9DAUGZ7TZQg15B-A2?anonymous"
+
+
+def ti_count():
+    """IT tenders we have read in full (fichas with the «Servicios TI, IA y digitales» section)."""
+    n = 0
+    for i in FICHAS:
+        try:
+            if isinstance(json.loads((FICHAS_DIR / i / "ficha.json").read_text(encoding="utf-8")).get("ti"), dict):
+                n += 1
+        except (OSError, ValueError):
+            pass
+    return n
+
+
+def ti_promo(n, cta=True):
+    """Paid «Licitaciones TI» service (Spanish only). In trial: open to everyone, no payment yet."""
+    if not n:
+        return ""
+    feats = [("search", "Búsqueda especial de tecnología", f"Cada día separamos las licitaciones de servicios tecnológicos y las que incluyen productos informáticos. Ya hay <b>{n} analizadas a fondo</b>."),
+             ("chat", "Consultoría gratuita", "Un consultor de Ullswater resuelve tus dudas sobre cualquier licitación, sin coste añadido."),
+             ("check", "Diagnóstico «¿puedes ganar?»", "Revisamos requisitos, reparto de puntos y precio, y te decimos tus opciones reales."),
+             ("doc", "Ayuda para preparar la oferta", "Te acompañamos con la documentación, la propuesta técnica y la oferta económica.")]
+    ico = {"search": '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+           "chat": '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+           "check": '<path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/>',
+           "doc": '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>'}
+    li = "".join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{ico[k]}</svg><div><b>{h}</b><span>{x}</span></div></li>' for k, h, x in feats)
+    tags = "".join(f"<span>{x}</span>" for x in ("Software", "Ordenadores y equipos", "Redes y comunicaciones", "Ciberseguridad", "Nube", "Inteligencia artificial", "Mantenimiento informático"))
+    btns = ((f'<a class="tip-b1" href="{TI_HUB}">Ver las licitaciones de tecnología →</a>' if cta else "")
+            + f'<a class="tip-b2" href="{BOOK}" target="_blank" rel="noopener">Reserva una reunión</a>')
+    return (f'<section class="tip" id="servicio-ti" aria-labelledby="tip-h"><div class="wrap"><div class="tip-in">'
+            f'<div class="tip-l"><p class="tip-k"><span>Nuevo servicio</span>Licitaciones de tecnología e informática</p>'
+            f'<h2 id="tip-h">¿Tu empresa vende tecnología? Te encontramos las licitaciones públicas que son para ti</h2>'
+            f'<p class="tip-lead">Entre las más de 8.000 licitaciones abiertas en España, seleccionamos las que piden servicios tecnológicos o incluyen productos informáticos, '
+            f'las leemos enteras y te ayudamos a ganarlas.</p><div class="tip-tags">{tags}</div><ul class="tip-f">{li}</ul></div>'
+            f'<aside class="tip-p"><p class="tip-ribbon">En pruebas · acceso abierto a todos</p><p class="tip-pl">Suscripción</p>'
+            f'<p class="tip-price"><strong>90 €</strong><span>/ mes</span></p><p class="tip-pn">Incluye búsqueda especial, consultoría gratuita, diagnóstico y ayuda con la oferta.</p>'
+            f'<p class="tip-free">Mientras dure la prueba puedes usarlo <b>gratis</b>, sin registrarte.</p>{btns}</aside>'
+            f'</div></div></section>')
+
+
+TI_CSS = """.tip{background:linear-gradient(135deg,#0b1f3a 0%,#16305c 60%,#0b1f3a 100%);color:#fff;border-top:4px solid #c9a646;border-bottom:4px solid #c9a646;position:relative;overflow:hidden}
+.tip::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(201,166,70,.22),rgba(201,166,70,0) 70%)}
+.tip .wrap{padding:46px 20px;position:relative}.tip-in{display:grid;grid-template-columns:1.6fr 1fr;gap:40px;align-items:center}
+.tip-k{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#e2c46b}
+.tip-k span{background:#c9a646;color:#0b1f3a;border-radius:4px;padding:4px 9px;letter-spacing:.08em}
+.tip h2{color:#fff;font-size:34px;line-height:1.18;margin:0 0 14px}.tip-lead{font-size:18px;color:#d7deeb;margin:0 0 16px;max-width:720px}
+.tip-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}.tip-tags span{border:1px solid rgba(226,196,107,.55);color:#f3e3b0;border-radius:999px;padding:5px 12px;font-size:14px}
+.tip-f{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tip-f li{display:flex;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px 16px}
+.tip-f svg{flex:0 0 26px;width:26px;height:26px;fill:none;stroke:#e2c46b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tip-f b{display:block;color:#fff;font-size:16px;margin-bottom:3px}.tip-f span{display:block;color:#c9d2e3;font-size:14px;line-height:1.45}.tip-f span b{display:inline;color:#e2c46b;font-size:inherit}
+.tip-p{background:#fff;color:#0b1f3a;border-radius:16px;padding:26px 26px 24px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.35);border:2px solid #c9a646;position:relative}
+.tip-ribbon{display:inline-block;margin:-40px 0 12px;background:#c9a646;color:#0b1f3a;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:7px 16px;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.tip-pl{margin:0;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8a6d1f}
+.tip-price{margin:2px 0 6px;display:flex;justify-content:center;align-items:baseline;gap:6px}.tip-price strong{font-size:58px;line-height:1;color:#0b1f3a}.tip-price span{font-size:18px;color:#4b5563}
+.tip-pn{margin:0 0 12px;font-size:15px;color:#4b5563}.tip-free{margin:0 0 18px;font-size:15px;background:#fff8e1;border:1px dashed #c9a646;border-radius:10px;padding:10px 12px;color:#5b4710}
+.tip-b1,.tip-b2{display:block;border-radius:10px;padding:14px 18px;font-weight:700;font-size:17px;text-decoration:none;margin-top:10px}
+.tip-b1{background:#c9a646;color:#0b1f3a}.tip-b1:hover,.tip-b1:focus-visible{background:#0b1f3a;color:#fff}
+.tip-b2{border:2px solid #0b1f3a;color:#0b1f3a;background:#fff}.tip-b2:hover,.tip-b2:focus-visible{background:#0b1f3a;color:#fff}
+.tip-t{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#0b1f3a;color:#fff;border:2px solid #c9a646;border-radius:12px;padding:10px 16px;margin:0 0 22px;text-decoration:none;font-size:16px;box-shadow:0 6px 18px rgba(11,31,58,.18)}
+.tip-t b{background:#c9a646;color:#0b1f3a;border-radius:4px;padding:3px 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.tip-t span{flex:1;min-width:220px}.tip-t strong{color:#e2c46b}.tip-t i{font-style:normal;font-weight:700;color:#e2c46b;white-space:nowrap}.tip-t:hover,.tip-t:focus-visible{background:#16305c}
+@media(max-width:900px){.tip-ribbon{font-size:11px;padding:6px 12px}.tip-in{grid-template-columns:1fr;gap:34px}.tip h2{font-size:27px}.tip-f{grid-template-columns:1fr}.tip .wrap{padding:36px 16px}}
+"""
+
+
 CSS = """.call.es .more.fch{background:#c9a227;color:#0b1f3a;padding:5px 14px;border-radius:999px;text-decoration:none;font-weight:700}.call.es .more.fch:hover{background:#0b1f3a;color:#fff}.esp{background:#fbf8f1;border-bottom:1px solid #efe6d2}.esp .wrap{padding:44px 20px 34px}
 .esp-k{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a8862f;margin:0 0 14px;display:flex;align-items:center;gap:10px}
 .esp-new{background:var(--navy);color:#fff;border-radius:4px;padding:4px 9px;letter-spacing:.08em}
@@ -402,6 +470,7 @@ CSS = """.call.es .more.fch{background:#c9a227;color:#0b1f3a;padding:5px 14px;bo
 .filters.es7 .wrap{grid-template-columns:1fr 1fr 2fr repeat(4,1fr)}.call.es .facts{gap:6px;font-size:13px;align-items:flex-start}.call.es .facts span{white-space:nowrap;line-height:1.4;border:1px solid #dfe3ea;background:#f6f7f9;border-radius:999px;padding:3px 10px;color:#33415c}.facts .tg.eu{background:#e8eefb;color:#1d3f8f;border-color:#c7d4f3}.facts .tg.dl{background:#fdecea;color:#a1261b;border-color:#f5c6c1}.facts .tg.sz{background:#f4efe1;color:#6b5414;border-color:#e6d9b3}@media(max-width:1100px){.filters.es7 .wrap{grid-template-columns:1fr 1fr}.filters.es7 .q{grid-column:1/-1}}
 @media(max-width:900px){.esp-g{grid-template-columns:1fr;gap:26px}.esp h1,.esp h2{font-size:29px}.esp-lv{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.esp-st strong{font-size:28px}.esp-lv{grid-template-columns:1fr}.esp .btn{width:100%;text-align:center}}"""
+CSS += TI_CSS
 
 
 def fmt(n, lang):
@@ -595,7 +664,10 @@ def build(write, page, why_box_unused, ctx):
 
         lv_tiles = "".join(f'<a href="{lvl_path(k, lang)}"><strong>{fmt(st["levels"].get(k, 0), lang)}</strong><b>{lvl_label(k, lang)}</b>{LV_LEAD[k][1 if lang == "es" else 0]}</a>'
                            for k in LEVELS if st["levels"].get(k))
-        body = (f'<main>' + spain_band(lang, st, fdate, "h1", crumbs.replace('class="crumbs"', 'class="crumbs" style="margin-bottom:18px"'), ask_html)
+        teaser = ('<a class="tip-t" href="#servicio-ti"><b>Nuevo</b><span>Licitaciones de <strong>tecnología e informática</strong>: búsqueda especial, consultoría y ayuda con la oferta · '
+                  '90 €/mes, <strong>ahora gratis en pruebas</strong></span><i>Descúbrelo ↓</i></a>') if lang == "es" and ti_count() else ""
+        body = (f'<main>' + spain_band(lang, st, fdate, "h1", teaser + crumbs.replace('class="crumbs"', 'class="crumbs" style="margin-bottom:18px"'), ask_html)
+                + (ti_promo(ti_count()) if lang == "es" else "")
                 + f'<div class="wrap"><section class="sec" id="niveles"><h2>{t["levels_h"]}</h2><div class="esp-lv">{lv_tiles}</div></section></div>'
                 + finder(lang, st, ctx["CPV"], money) + f'<div class="wrap">{why()}</div></main>')
         ld = {"@context": "https://schema.org", "@type": "Dataset", "name": t["h1"], "description": t["lead"], "url": ctx["base"] + t["home"],
@@ -742,6 +814,7 @@ def build_fichas(write, page, ctx):
             ld, desc, title = None, f["summary"][0][:300] if f.get("summary") else f["title"], f'{f["title"]} | Ficha de licitación | Ullswater Investments'
         write(ficha_path(i), page("es", title, desc, ficha_path(i), body, None, ld, None if m else "noindex,follow"), (f.get("updated") or f.get("reviewed")) if m else None)
     build_hub(write, page, ctx, metas)
+    build_ti_hub(write, page, ctx, metas)
 
 
 def build_hub(write, page, ctx, metas):
@@ -766,3 +839,29 @@ def build_hub(write, page, ctx, metas):
                {"@type": "ListItem", "position": n + 1, "url": base + ficha_path(m["id"]), "name": m["headline"]} for n, m in enumerate(op + cl)]}}]
     newest = max((m["f"].get("updated") or m["reviewed"] or "") for m in metas) if metas else None
     write(FICHAS_HUB, page("es", f"Fichas de licitaciones públicas analizadas ({len(metas)}) | Ullswater Investments", lead[:155], FICHAS_HUB, body, None, ld), newest)
+
+
+def build_ti_hub(write, page, ctx, metas):
+    """/es/espana/tecnologia/: the IT tenders (V-Valley selector) we have read in full, with the paid-service banner on top."""
+    ti = [m for m in metas if isinstance(m["f"].get("ti"), dict)]
+    if not ti:
+        return
+    op = sorted((m for m in ti if not m["closed"]), key=lambda m: m["deadline"] or "")
+    cl = sorted((m for m in ti if m["closed"]), key=lambda m: m["deadline"] or "", reverse=True)
+    lead = (f"{len(op)} licitaciones públicas abiertas en España de servicios tecnológicos o con productos informáticos: software, equipos, redes, ciberseguridad, nube e inteligencia artificial. "
+            "Las hemos leído enteras: qué se contrata, cuánto vale, qué solvencia piden y cómo se reparten los puntos, con PDF y diagnóstico gratuito.")
+    body = (f'<main><style>{HUB_CSS}</style><section class="hero"><div class="wrap"><div class="crumbs"><a href="/es/">Licitaciones</a> › <a href="/es/espana/">España</a> › Tecnología</div>'
+            f'<p class="kicker">Servicio especial Ullswater</p><h1>Licitaciones públicas de tecnología e informática en España</h1><p class="lead">{escape(lead)}</p></div></section>'
+            + ti_promo(len(ti), cta=False)
+            + f'<div class="wrap"><section class="sec"><h2>Abiertas ({len(op)})</h2><div class="fh-g">{"".join(hub_card(m) for m in op)}</div></section>'
+            + (f'<section class="sec"><h2>Cerradas, como referencia ({len(cl)})</h2><div class="fh-g">{"".join(hub_card(m) for m in cl)}</div></section>' if cl else "")
+            + '<section class="about"><h2>Cómo elegimos las licitaciones de tecnología</h2><p>Revisamos cada día todas las licitaciones abiertas de la Plataforma de Contratación del Sector Público. '
+              'Nos quedamos con las que contratan servicios tecnológicos o incluyen productos informáticos, por su código de actividad, por su título y por la lectura de los pliegos. '
+              'Después leemos todos los documentos oficiales con ayuda de inteligencia artificial y añadimos a cada ficha una sección de servicios TI, IA y digitales. '
+              'Es una guía orientativa: manda siempre el pliego oficial.</p></section></div></main>')
+    base = ctx["base"]
+    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Licitaciones públicas de tecnología e informática en España", "url": base + TI_HUB, "inLanguage": "es",
+           "description": lead, "author": ORG, "publisher": ORG,
+           "mainEntity": {"@type": "ItemList", "numberOfItems": len(ti), "itemListElement": [
+               {"@type": "ListItem", "position": n + 1, "url": base + ficha_path(m["id"]), "name": m["headline"]} for n, m in enumerate(op + cl)]}}]
+    write(TI_HUB, page("es", f"Licitaciones de tecnología e informática en España ({len(op)} abiertas) | Ullswater Investments", lead[:155], TI_HUB, body, None, ld))
