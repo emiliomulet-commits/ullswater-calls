@@ -79,10 +79,11 @@ def build(write, page, ctx, fichas_dir, i, ficha, ficha_url):
     qs = ["¿Qué pasa si oferto un precio muy bajo?", "¿Cómo acredito la experiencia del equipo?", "¿Puedo ir en UTE o con otra empresa?", "¿Qué es el DEUC?"]
     ask = ctx["ask"]("es", qs, "Ej.: ¿qué cuenta como trabajo similar?") if ctx.get("ask") else ""
     head = (f'<div class="crumbs"><a href="/es/">Licitaciones</a> › <a href="/es/espana/">España</a> › <a href="{ficha_url}">Ficha</a> › Diagnóstico</div>'
-            '<div class="ud-head"><p class="ud-k">Diagnóstico gratuito</p>'
+            '<div class="ud-head ud-hero"><span class="ud-av">U</span><div><p class="ud-k"><i class="ud-on"></i>Tu asesor gratuito de esta licitación</p>'
             f'<h1>¿Puedes ganar esta licitación?</h1><p><b>{_e(rules["title"])}</b> · {_e(rules["buyer"])} · cierra el {_fd(rules["deadline"])}</p>'
-            '<p>Responde a unas preguntas sobre tu empresa (unos 5 minutos). Te decimos si cumples los requisitos, qué puntuación puedes esperar, '
-            'qué probabilidad tienes de ganar con cada rebaja y qué tienes que hacer hasta el cierre.</p></div>'
+            '<p>Te hago unas preguntas sobre tu empresa (unos 5 minutos). Te digo si cumples los requisitos, qué puntuación puedes esperar, '
+            'qué probabilidad tienes de ganar con cada rebaja y qué tienes que hacer hasta el cierre.</p>'
+            '<div class="ud-steps">' + "".join(f'<span>{_e(r.get("label"))}</span>' for r in (rules.get("requirements") or [])[:5] if isinstance(r, dict)) + '<span>Puntos</span><span>Precio</span></div></div></div>'
             '<p class="ud-ai">Este diagnóstico lo prepara un sistema automático con ayuda de inteligencia artificial. Las cuentas siguen las fórmulas del pliego; '
             'el resultado es orientativo y lo puede revisar un consultor de Ullswater.</p>')
     body = (f'<main><link rel="stylesheet" href="/assets/diagnostico.css"><div class="udw"><div class="ud-in">{head}'

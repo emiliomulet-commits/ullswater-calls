@@ -19,7 +19,7 @@ FICHAS_DIR = Path(__file__).resolve().parent / "fichas"
 FICHAS = sorted(d.name for d in FICHAS_DIR.glob("*") if (d / "ficha.json").exists() and (d / "ficha.pdf").exists()) if FICHAS_DIR.exists() else []
 # temporary side-by-side tests asked by Emilio: the same tenders written by another AI model, at /es/espana/licitacion/<id>-<model>/
 COMPARE_ROOT = FICHAS_DIR.parent / "fichas_compare"
-COMPARE_SHOW = {"kimi": "Kimi (Moonshot AI)", "haiku-obras": "Claude Haiku 5.5 (modelo barato, prueba de obras)", "opus-pro": "Claude Opus 5.5 con las 10 mejoras (prueba)", "sonnet-pro": "Claude Sonnet 5.5 con las 10 mejoras (prueba)", "kimi-pro": "Kimi K3 con las 10 mejoras (prueba)"}  # only these comparison folders become pages
+COMPARE_SHOW = {"kimi": "Kimi (Moonshot AI)", "haiku-obras": "Claude Haiku 5.5 (modelo barato, prueba de obras)", "opus-pro": "Claude Opus 5.5 con las 10 mejoras (prueba)", "sonnet-pro": "Claude Sonnet 5.5 con las 10 mejoras (prueba)", "kimi-pro": "Kimi K3 con las 10 mejoras (prueba)", "opus-b": "Claude Opus 5.5 vía Fluence (prueba del diseño B)"}  # only these comparison folders become pages
 COMPARE = sorted((d.name + "-" + m, d) for m in COMPARE_SHOW for d in (COMPARE_ROOT / m).glob("*") if (d / "ficha.json").exists())
 FICHA_LBL = {"en": "Ullswater factsheet (ES)", "es": "Ficha Ullswater"}
 EXT = {".zip": None, ".bin": ".xml"}  # PLACSP serves .odt annexes as zip and the DEUC as octet-stream
@@ -761,7 +761,7 @@ def build_fichas(write, page, ctx):
             name = src.stem + suf
             shutil.copyfile(src, out / name)
             names[x["file"]] = f"/docs/es/{i}/{name}"
-        shutil.copyfile(d / "ficha.pdf", out / f"ficha-ullswater-{i}.pdf")
+        shutil.copyfile(d / ("ficha-b.pdf" if (d / "ficha-b.pdf").exists() else "ficha.pdf"), out / f"ficha-ullswater-{i}.pdf")
         if d.parent == FICHAS_DIR:
             (out / f"ficha-ullswater-{i}.md").write_text(fichas_llms_full(ctx["base"], [i], full=True), encoding="utf-8")
         (site / "data" / "es" / "fichas").mkdir(parents=True, exist_ok=True)
@@ -799,6 +799,19 @@ def build_fichas(write, page, ctx):
                                   f'href="{D.diag_path(i)}">Hacer el diagnóstico gratuito').replace('href="#diagnostico">', f'href="{D.diag_path(i)}">', 1)
         css = ".fx-ask{background:#fbf8f1;border-bottom:1px solid #efe6d2}.fx-ask .in{padding-top:26px;padding-bottom:22px}.fx-ask h2{margin:0 0 4px;font-size:20px}.fx-ask p{margin:0 0 14px;color:#4b5563}.fx-ask .fx-pdf{margin:14px 0 0}"
         body = f'<main><style>{R.scoped_css()}{css}</style><div class="fx">{inner}</div></main>'
+        if f.get("pro"):  # design B «panel de decisión» (chosen by Emilio 29-11): dashboard + free advisor fixed on the side
+            import ficha_render_b as B
+            diag_url = D.diag_path(i) if f'href="{D.diag_path(i)}"' in inner else None
+            qb = [x["q"] for x in (f.get("faq") or []) if isinstance(x, dict) and x.get("q")][:4] or qs
+            banner = ""
+            if d.parent != FICHAS_DIR:
+                banner = (f'<div style="background:#fff4d6;border-bottom:1px solid #f0d58a;padding:12px 16px;text-align:center;font-size:15px"><b>Vista previa:</b> '
+                          f'ficha escrita por {escape(COMPARE_SHOW.get(d.parent.name, d.parent.name))}, con el diseño B (panel de decisión).'
+                          + (f' <a href="{ficha_path(d.name)}">Ver la ficha publicada</a>.' if (FICHAS_DIR / d.name).exists() else "") + '</div>')
+            inner_b = B.web(f, idx, rules_i, comp_i, local=lambda x: names.get(x["file"]) or next((y.get("uri") for y in idx["docs"] if y.get("file") == x["file"]), None) or f["official_url"],
+                            pdf_url=f"/docs/es/{i}/ficha-ullswater-{i}.pdf", diag_url=diag_url, ask_html=ctx["ask"]("es", qb, "Ej.: ¿qué experiencia piden al jefe de obra?"),
+                            crumbs=e_crumbs(f))
+            body = f'<main><style>{B.css_web()}</style>{banner}{inner_b}</main>'
         m = ficha_meta(i, f) if d.parent == FICHAS_DIR else None
         if m and m["closed"]:  # closed tenders stay published as a reference (no 404, no thin page), clearly marked
             body = body.replace('<section class="fx-ask"', f'<style>{HUB_CSS}</style><div class="fx-closed"><b>Plazo cerrado el {_fd(m["deadline"])}.</b> Esta ficha se mantiene como referencia de cómo licita {escape(m["buyer"])}. '
@@ -817,6 +830,12 @@ def build_fichas(write, page, ctx):
         write(ficha_path(i), page("es", title, desc, ficha_path(i), body, None, ld, None if m else "noindex,follow"), (f.get("updated") or f.get("reviewed")) if m else None)
     build_hub(write, page, ctx, metas)
     build_ti_hub(write, page, ctx, metas)
+
+
+def e_crumbs(f):
+    """Breadcrumbs of a ficha with the first two levels linked."""
+    c = escape(f.get("crumbs") or "Licitaciones › España")
+    return c.replace("Licitaciones › España", '<a href="/es/">Licitaciones</a> › <a href="/es/espana/">España</a>', 1)
 
 
 def build_hub(write, page, ctx, metas):

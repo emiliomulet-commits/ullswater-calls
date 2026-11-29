@@ -893,6 +893,11 @@ def process(client, system, item):
             (d / "index.json").write_text(json.dumps(idx, ensure_ascii=False, indent=1), encoding="utf-8")
             R.main(d)
             (d / "ficha.html").unlink(missing_ok=True)
+            if f.get("pro"):  # design B «panel de decisión»: page-by-page PDF (the site uses ficha-b.pdf when it exists)
+                import ficha_render_b as B
+                B.main(d)
+                for x in ("ficha-b.html", "ficha-b-pdf.html"):
+                    (d / x).unlink(missing_ok=True)
         usage.update(cost_usd=price(usage), seconds=round(time.time() - t0), status=status, problems=problems, not_read=cut)
         usage["cost_eur"] = round(usage["cost_usd"] * EUR_PER_USD, 4)
         if d.exists():
