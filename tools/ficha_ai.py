@@ -471,7 +471,7 @@ def oa_conf():
     """(name, key, base URL, model id, max output tokens) of the OpenAI-compatible provider: Fluence Inference or Kimi."""
     if FLUENCE:
         return ("fluence", os.environ.get("FLUENCE_API_KEY", "").strip(), os.environ.get("FLUENCE_BASE_URL", "https://api.fluence.cloud/v1"),
-                MODEL.split(":", 1)[1], int(os.environ.get("FLUENCE_MAX_TOKENS", "32000")))
+                MODEL.split(":", 1)[1], int(os.environ.get("FLUENCE_MAX_TOKENS", "64000")))
     return ("kimi", os.environ.get("KIMI_API_KEY", "").strip(), os.environ.get("KIMI_BASE_URL", "https://api.moonshot.ai/v1"),
             MODEL, int(os.environ.get("KIMI_MAX_TOKENS", "32000")))
 
