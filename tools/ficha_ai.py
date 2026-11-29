@@ -735,6 +735,11 @@ def call_kimi(system, messages, usage):
         except urllib.error.HTTPError as e:
             msg = e.read()[:300].decode("utf-8", "replace")
             print(name, "http", e.code, msg, flush=True)
+            if e.code == 400 and "protection_unavailable" in msg and attempt < 3:  # Fluence's security check timed out under load (29-11): wait and ask again
+                print(name, "protection_unavailable, retry", attempt + 1, flush=True)
+                usage["protection_retries"] = usage.get("protection_retries", 0) + 1
+                time.sleep(60 * (attempt + 1))
+                continue
             if e.code in (400, 401, 402, 403, 404) or attempt == 3:
                 raise RuntimeError(f"{name} {e.code}: {msg}")
             time.sleep(30 * (attempt + 1))
