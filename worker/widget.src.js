@@ -1,13 +1,14 @@
 /* "Asistente de ayudas" chat widget for the Ullswater network. Served by the Worker at /widget.js.
    Embed: <script src="https://ullswater-ai.emilio-mulet-b52.workers.dev/widget.js" defer data-site="www"></script>
-   data-site: www | calls | tenders | news | events | project (suggested questions); language from <html lang> or a /es/ path.
+   data-site: www | calls | tenders | news | events | project (suggested questions); language from a /es/, /it/ or /pt/ path or <html lang> (es, it, pt; anything else is English).
    No backtick strings or dollar-brace sequences in this file: it is embedded in the Worker as String.raw. */
 (function () {
   if (window.__uaaLoaded) return; window.__uaaLoaded = 1;
   var me = document.currentScript || document.querySelector('script[src*="widget.js"]');
   var API = me ? me.src.replace(/\/widget\.js.*$/, '') : '';
   var site = (me && me.getAttribute('data-site')) || (/calls\./.test(location.host) ? 'calls' : /tenders\.|tenders-preview\./.test(location.host) ? 'tenders' : /news\./.test(location.host) ? 'news' : /events\./.test(location.host) ? 'events' : /^www\.|^ullswater/.test(location.host) ? 'www' : 'project');
-  var lang = ((document.documentElement.lang || '').slice(0, 2) === 'es' || /^\/es(\/|$)/.test(location.pathname)) ? 'es' : 'en';
+  var hl = (document.documentElement.lang || '').slice(0, 2).toLowerCase(), pm = location.pathname.match(/^\/(es|it|pt)(\/|$)/);
+  var lang = pm ? pm[1] : (['es', 'it', 'pt'].indexOf(hl) >= 0 ? hl : 'en');
   var BOOK = 'https://outlook.office.com/bookwithme/user/e458fce3fc324c73bf552650547cf141@ullswaterinvestments.com/meetingtype/nBIRMB9DAUGZ7TZQg15B-A2?anonymous';
   var T = {
     en: { name: 'Funding Assistant', open: 'Ask about funding', ai: 'You are chatting with an AI assistant.', ph: 'Your question…', send: 'Send', expert: 'Talk to an expert',
@@ -37,13 +38,41 @@
            article: ['Explícame esta noticia y qué supone para una empresa', '¿Qué convocatorias abiertas tienen relación con esto?', '¿Cuáles son las últimas noticias de financiación europea?'],
            events: ['¿Qué jornadas informativas hay este mes?', 'Eventos de brokerage para encontrar socios', '¿Hay algún webinar sobre cómo escribir una propuesta?'],
            event: ['¿Merece la pena este evento para mi organización?', '¿Qué convocatorias cubre este evento?', 'Otros eventos del mismo programa'],
-           project: ['¿De qué trata este proyecto?', '¿Cómo puede mi organización unirse al consorcio?', '¿Qué otros proyectos tiene Ullswater?'] } }
+           project: ['¿De qué trata este proyecto?', '¿Cómo puede mi organización unirse al consorcio?', '¿Qué otros proyectos tiene Ullswater?'] } },
+    it: { name: 'Assistente finanziamenti', open: 'Chiedi sui finanziamenti', ai: 'Stai parlando con un assistente di IA.', ph: 'La tua domanda…', send: 'Invia', expert: 'Parla con un esperto',
+      hi: 'Ciao! Ti aiuto con i bandi europei, le gare pubbliche in tutta Europa, i nostri servizi, le notizie e gli eventi. Che cosa stai cercando?',
+      foot: "Le risposte dell'IA possono contenere errori: verifica sempre la fonte ufficiale. Le domande vengono conservate in forma anonima per 12 mesi per migliorare il servizio; non inserire dati personali.",
+      privacy: 'Privacy', rel: 'Argomenti correlati', fresh: 'Nuova conversazione', think: 'Sto pensando', busy: "L'assistente è occupato. Riprova.", cut: 'La risposta si è interrotta. Riprova.', close: 'Chiudi',
+      q: { www: ['Quale vostro servizio è adatto a una startup che cerca fondi europei?', 'Come aiutate con una proposta Horizon Europe?', 'Quali progetti europei accettano nuovi partner?'],
+           calls: ['Bandi RIA del Cluster 4 sull\u2019IA che chiudono prima di aprile 2027', 'Bandi aperti alle PMI sull\u2019energia pulita', 'Bandi EIC per startup deep-tech'],
+           tenders: ['Gare di servizi IT delle istituzioni UE', 'Gare pubbliche in Italia che chiudono questo mese', 'Gare di consulenza in Francia e Belgio'],
+           tender: ['Spiegami questa gara in parole semplici', 'Una PMI può partecipare a questa gara?', 'Come mi aiutate a presentare un\u2019offerta?'],
+           call: ['Spiegami questo bando in parole semplici', 'Le PMI possono partecipare a questo bando?', 'Bandi simili con scadenza più avanti'],
+           news: ['Quali sono le ultime notizie sui finanziamenti UE?', 'Notizie sui fondi europei di questo mese', 'Cosa cambia nel prossimo bilancio UE (2028-2034)?'],
+           article: ['Spiegami questa notizia e cosa significa per un\u2019impresa', 'Quali bandi aperti sono collegati a questo?', 'Quali sono le ultime notizie sui finanziamenti UE?'],
+           events: ['Quali info day ci sono questo mese?', 'Eventi di brokerage per trovare partner', 'C\u2019è un webinar su come scrivere una proposta?'],
+           event: ['Vale la pena partecipare a questo evento?', 'Quali bandi copre questo evento?', 'Altri eventi dello stesso programma'],
+           project: ['Di cosa tratta questo progetto?', 'Come può la mia organizzazione entrare nel consorzio?', 'Quali altri progetti gestisce Ullswater?'] } },
+    pt: { name: 'Assistente de financiamento', open: 'Pergunte sobre financiamento', ai: 'Está a falar com um assistente de IA.', ph: 'A sua pergunta…', send: 'Enviar', expert: 'Falar com um especialista',
+      hi: 'Olá! Ajudo-o com concursos europeus, concursos públicos em toda a Europa, Interreg Espanha-Portugal, os nossos serviços, notícias e eventos. O que procura?',
+      foot: 'As respostas da IA podem conter erros: confirme sempre a fonte oficial. As perguntas são guardadas de forma anónima durante 12 meses para melhorar o serviço; não inclua dados pessoais.',
+      privacy: 'Privacidade', rel: 'Temas relacionados', fresh: 'Nova conversa', think: 'A pensar', busy: 'O assistente está ocupado. Tente novamente.', cut: 'A resposta foi interrompida. Tente novamente.', close: 'Fechar',
+      q: { www: ['Que serviço vosso se adequa a uma startup que procura fundos europeus?', 'Como ajudam numa candidatura ao Horizonte Europa?', 'Como funciona o Interreg Espanha-Portugal?'],
+           calls: ['Concursos RIA do Cluster 4 sobre IA que encerram antes de abril de 2027', 'Concursos abertos a PME sobre energia limpa', 'Concursos do EIC para startups deep-tech'],
+           tenders: ['Concursos de serviços de TI das instituições da UE', 'Concursos públicos em Portugal que encerram este mês', 'Concursos de consultoria em Espanha e França'],
+           tender: ['Explique-me este concurso em palavras simples', 'Uma PME pode concorrer a este concurso?', 'Como me ajudam a apresentar uma proposta?'],
+           call: ['Explique-me este concurso em palavras simples', 'As PME podem candidatar-se a este concurso?', 'Concursos semelhantes com prazo mais tarde'],
+           news: ['Quais são as últimas notícias de financiamento da UE?', 'Notícias sobre fundos europeus este mês', 'O que muda no próximo orçamento da UE (2028-2034)?'],
+           article: ['Explique-me esta notícia e o que significa para uma empresa', 'Que concursos abertos estão relacionados?', 'Quais são as últimas notícias de financiamento da UE?'],
+           events: ['Que dias de informação há este mês?', 'Eventos de brokerage para encontrar parceiros', 'Há algum webinar sobre como escrever uma candidatura?'],
+           event: ['Vale a pena participar neste evento?', 'Que concursos abrange este evento?', 'Outros eventos do mesmo programa'],
+           project: ['De que trata este projeto?', 'Como pode a minha organização entrar no consórcio?', 'Que outros projetos gere a Ullswater?'] } }
   }[lang];
   // page context (grant pages of /es/ayudas/): {"tipo":"ayuda","id","titulo","sugeridas":[...]} in <script type="application/json" id="uaa-ctx">
   var CTX = null; try { var ce = document.getElementById('uaa-ctx'); if (ce) CTX = JSON.parse(ce.textContent); } catch (e) { CTX = null; }
   if (CTX && CTX.tipo === 'ayuda') T.hi = lang === 'es' ? 'Pregúntame lo que quieras sobre esta ayuda: quién puede pedirla, qué gastos cubre, cuánto puedes recibir o cómo se solicita. Respondo con sus documentos oficiales.'
     : 'Ask me anything about this grant: who can apply, eligible costs, amounts or how to apply. I answer from its official documents.';
-  var PRIV = 'https://www.ullswaterinvestments.com/' + (lang === 'es' ? 'es/' : '') + 'privacy/';
+  var PRIV = 'https://www.ullswaterinvestments.com/' + (lang === 'en' ? '' : lang + '/') + 'privacy/';
   var css = '#uaa{position:fixed;right:18px;bottom:18px;z-index:2147483000;font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#1f2937}' +
     '#uaa *{box-sizing:border-box}#uaa-b{background:#233567;color:#fff;border:0;border-radius:999px;padding:12px 18px;font:inherit;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.22);cursor:pointer;display:flex;align-items:center;gap:8px}' +
     '#uaa-b:focus-visible,#uaa button:focus-visible,#uaa a:focus-visible,#uaa input:focus-visible{outline:3px solid #c9a646;outline-offset:2px}' +
@@ -172,9 +201,9 @@
               var line = buf.slice(0, k); buf = buf.slice(k + 2); if (line.indexOf('data:') !== 0) continue; var ev;
               try { ev = JSON.parse(line.slice(5)); } catch (_) { continue; }
               if (ev.type === 'delta') { txt += ev.text; status(''); kick(); }
-              else if (ev.type === 'status') status(lang === 'es' ? T.think : ev.text);
+              else if (ev.type === 'status') status(lang === 'en' ? ev.text : T.think);
               else if (ev.type === 'done') { ended = 1; fin(ev); }
-              else if (ev.type === 'error') { ended = 1; fail(lang === 'es' ? (txt ? T.cut : T.busy) : ev.text); }
+              else if (ev.type === 'error') { ended = 1; fail(lang === 'en' ? ev.text : (txt ? T.cut : T.busy)); }
             }
             return pump();
           });
