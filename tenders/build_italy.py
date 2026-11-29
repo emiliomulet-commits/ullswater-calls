@@ -11,6 +11,7 @@ The Spain module is loaded a second time under another name and its country-spec
 share one implementation of cards, tags and finder without touching the Spanish pages.
 """
 import importlib.util
+import types
 import json
 from html import escape
 from pathlib import Path
@@ -19,10 +20,43 @@ _spec = importlib.util.spec_from_file_location("build_spain_it", Path(__file__).
 M = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(M)
 
-M.FICHAS = []
+def _fichas_module():
+    """AI fichas of Italian tenders (tools/ficha_ai_it.py → tenders/fichas_it/<id>/): the Spanish ficha pages, hub and JSON,
+    built by a third copy of build_spain.py whose paths and country words are switched to Italy (/es/italia/licitacion/<id>/)."""
+    src = (Path(__file__).resolve().parent / "build_spain.py").read_text(encoding="utf-8")
+    reps = [
+        ('parent / "fichas"\n', 'parent / "fichas_it"\n'), ('"fichas_compare"', '"fichas_compare_it"'),
+        ("/es/espana/licitacion/", "/es/italia/licitacion/"), ("/es/espana/fichas/", "/es/italia/fichas/"),
+        ('"data" / "es" / "fichas"', '"data" / "it" / "fichas"'), ("/data/es/fichas/", "/data/it/fichas/"),
+        ('"docs" / "es"', '"docs" / "it"'), ("/docs/es/", "/docs/it/"),
+        ('"Licitaciones › España"', '"Licitaciones › Italia"'), ('<a href="/es/espana/">España</a>', '<a href="/es/italia/">Italia</a>'),
+        ('"name": "España", "item": base + "/es/espana/"', '"name": "Italia", "item": base + "/es/italia/"'),
+        ("/es/espana/", "/es/italia/"), ("licitaciones públicas de España", "licitaciones públicas de Italia"),
+        ("licitaciones de España analizadas", "licitaciones de Italia analizadas"),
+        ("en la Plataforma de Contratación del Sector Público, ", "en el anuncio oficial de ANAC y en la plataforma de contratación de cada licitación, "),
+        ("'<p>Ha leído todos los documentos oficiales y te contesta citando el documento y la página.</p>'", "'<p>' + _ask_note(f) + '</p>'"),
+    ]
+    for a, b in reps:
+        assert a in src, f"build_spain.py changed, update build_italy._fichas_module: {a!r}"
+        src = src.replace(a, b)
+    mod = types.ModuleType("build_spain_fichas_it")
+    mod.__file__ = str(Path(__file__).resolve().parent / "build_spain.py")
+    mod._ask_note = lambda f: ("Ha leído el anuncio oficial (los pliegos no se pudieron descargar de la plataforma) y te contesta citando la fuente."
+                               if f.get("only_notice") else "Ha leído el anuncio oficial y los pliegos públicos, y te contesta citando el documento y la página.")
+    exec(compile(src, mod.__file__, "exec"), mod.__dict__)  # noqa: S102  (our own file)
+    return mod
+
+
+FM = _fichas_module()
+M.FICHAS = FM.FICHAS
 M.COMPARE = []
+M.ficha_path = FM.ficha_path
 M.build_fichas = lambda *a, **k: None
-M.hub_link = lambda lang: ""
+M.hub_link = lambda lang: (
+    "" if not FM.FICHAS else
+    f'<p class="esp-fh" style="margin:16px 0 0;font-size:16px"><a href="{FM.FICHAS_HUB}">'
+    + (f"<b>{len(FM.FICHAS)} Italian IT tenders read by Ullswater</b>: factsheet and PDF (Spanish) →" if lang == "en"
+       else f"<b>{len(FM.FICHAS)} licitaciones TI de Italia analizadas por Ullswater</b>: ficha y PDF en español →") + "</a></p>")
 M.LV = {  # key: (EN label, ES label, EN slug, ES slug, EN short, ES short) — keys shared with Spain so the band and finder work unchanged
     "nacional": ("National (State administration)", "Estatales (Administración del Estado)", "national", "estatales", "State", "Estatales"),
     "autonomico": ("Regions, autonomous provinces and regional health services", "Regiones, provincias autónomas y sanidad regional", "regional", "regionales", "Regional", "Regionales"),
@@ -119,7 +153,7 @@ TI = {"en": dict(tag="IT and digital", h1="IT, software and digital tenders in I
                  chip="licitaciones TI y digitales")}
 
 # The finder script: same as Spain, reading Italian data, with a «Documents» link, an IT tag and the ti= filter.
-M.JS = (M.JS.replace("/data/es/spain.json", "/data/it/italy.json")
+M.JS = (M.JS.replace("/data/es/spain.json", "/data/it/italy.json").replace("/es/espana/licitacion/", "/es/italia/licitacion/")
         .replace("https://contrataciondelsectorpublico.gob.es/", "https://pubblicitalegale.anticorruzione.it/")
         .replace("+T.portal+'</a>", "+T.portal+'</a>'+(x.docs?'<a class=\"more\" href=\"'+esc(x.docs)+'\" target=\"_blank\" rel=\"noopener\">'+T.docs+'</a>':'')+'", 1)
         .replace("if(x.award)o.push(['',G.award[x.award]]);return o}", "if(x.award)o.push(['',G.award[x.award]]);if(x.ti)o.push(['eu',T.ti]);return o}")
@@ -219,5 +253,6 @@ def build(write, page, why_box_unused, ctx):
              f'<div class="wrap"><div class="resbar"><span><strong>{M.fmt(len(rs), lang)}</strong> {t["count"]}</span></div>{cards}</div></main>')
         path, alt = f'{t["home"]}{ti["slug"]}/', f'{S["es" if lang == "en" else "en"]["home"]}{o["slug"]}/'
         write(path, page(lang, f"{ti['h1']} ({M.fmt(len(rs), lang)}) | Ullswater Investments", lead, path, b, alt))
-    print(f"Italy: {len(recs):,} open tenders, {len(written)} pages + IT page")
+    FM.build_fichas(write, page, ctx)
+    print(f"Italy: {len(recs):,} open tenders, {len(written)} pages + IT page, {len(FM.FICHAS)} AI fichas")
     return st2
