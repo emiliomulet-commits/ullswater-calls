@@ -1,0 +1,372 @@
+{
+ "schema": 1,
+ "id": "20909990",
+ "reviewed": "2026-11-29",
+ "title": "Copias de seguridad de los sistemas del Ayuntamiento de Gavà y de PRESEC y GTI",
+ "buyer": "Ajuntament de Gavà",
+ "buyer_key": "Ajuntament de Gavà",
+ "province": "Barcelona",
+ "cpv": "72910000",
+ "ref": "DC SERV 32_26 (2026/00009348T)",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/37c86b41-7578-455b-b146-abc403f879e9/300927734",
+ "deadline": "2026-12-15",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-10",
+ "questions_cite": "PCAP p.12",
+ "opening_days": 1,
+ "opening_cite": "PCAP p.35",
+ "platform": "Via Sobre Digital 2.0 de la Plataforma de Contratación de la Generalitat de Catalunya",
+ "envelopes": 3,
+ "judgement_pts": 18,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio completo de copias de seguridad (lote único, 4 años)",
+   "budget": 324800,
+   "months": 48
+  }
+ ],
+ "lots_cite": "PCAP p.4 · PCAP p.6–8",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: el pliego no lo divide en lotes. Cada empresa solo puede presentar una oferta.",
+ "lots_rule_cite": "PCAP p.4 · PCAP p.16",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 121800,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor año de los últimos 3 de al menos 121.800 € (1,5 veces la anualidad media)",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los últimos tres cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.17",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil (o declaraciones de IVA e IRPF si eres autónomo)"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 56840,
+   "label": "Solvencia técnica",
+   "rule": "Servicios iguales o similares en los últimos 3 años: en el año de más ejecución, al menos 56.840 € (70 % de la anualidad media)",
+   "question": "¿Cuánto facturaste en tu año de mayor ejecución de copias de seguridad o servicios similares en los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.16–17",
+   "proof": "Relación de servicios con importe, fecha y destinatario; certificados si el cliente es público"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo técnico",
+   "rule": "2 personas de perfil técnico con 3 años de experiencia en trabajos similares y titulación técnica o científica",
+   "question": "¿Tienes 2 técnicos con al menos 3 años de experiencia en copias de seguridad y titulación técnica o científica?",
+   "cite": "PCAP p.18",
+   "proof": "Currículum, copias de títulos y documentos que acrediten la experiencia"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificado ENS categoría media",
+   "rule": "Certificación de conformidad con el Esquema Nacional de Seguridad, categoría MITJA, exigida al requerirla y durante todo el contrato",
+   "question": "¿Tienes la certificación de conformidad con el Esquema Nacional de Seguridad (ENS) en categoría media?",
+   "cite": "PCAP p.42–43 · PCAP p.62–63",
+   "proof": "Certificado ENS vigente"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Póliza con 300.000 € por siniestro, presentada en 10 días hábiles tras el requerimiento",
+   "question": "¿Tienes (o puedes contratar) un seguro de responsabilidad civil de 300.000 € por siniestro?",
+   "cite": "PCAP p.61 · PCAP p.63",
+   "proof": "Condiciones de la póliza y recibo de pago"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (precio por TB/mes)",
+   "pts": 55,
+   "formula": "proportional",
+   "how": "55 × (oferta más baja ÷ tu oferta). Precio máximo 232 € por TB al mes sin IVA; por encima queda excluida.",
+   "cite": "PCAP p.29"
+  },
+  {
+   "id": "consola",
+   "kind": "choice",
+   "name": "Perfiles de operador en la consola",
+   "pts": 3,
+   "options": [
+    {
+     "label": "No lo ofreces",
+     "pts": 0
+    },
+    {
+     "label": "Lo ofreces",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.30"
+  },
+  {
+   "id": "tareas",
+   "kind": "choice",
+   "name": "Tareas automáticas antes y después de cada copia",
+   "pts": 3,
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "Solo antes o solo después",
+     "pts": 1.5
+    },
+    {
+     "label": "Antes y después",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.30–31"
+  },
+  {
+   "id": "cifrado",
+   "kind": "choice",
+   "name": "Cifrado de las comunicaciones del backup",
+   "pts": 5,
+   "options": [
+    {
+     "label": "No lo ofreces",
+     "pts": 0
+    },
+    {
+     "label": "Sí, sin VPN punto a punto",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.31–32"
+  },
+  {
+   "id": "raid",
+   "kind": "choice",
+   "name": "Hardware local con tolerancia a fallos",
+   "pts": 5,
+   "options": [
+    {
+     "label": "No lo ofreces",
+     "pts": 0
+    },
+    {
+     "label": "Sí (fuente redundante y discos en RAID 5 o similar)",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.32"
+  },
+  {
+   "id": "vmware",
+   "kind": "choice",
+   "name": "Servidor virtual VMware para el hardware local",
+   "pts": 3,
+   "options": [
+    {
+     "label": "No lo ofreces",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.32–33"
+  },
+  {
+   "id": "recuperacion",
+   "kind": "choice",
+   "name": "Recuperaciones fuera de horario",
+   "pts": 6,
+   "options": [
+    {
+     "label": "No lo ofreces",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 6
+    }
+   ],
+   "cite": "PCAP p.33"
+  },
+  {
+   "id": "commvault",
+   "kind": "choice",
+   "name": "Certificaciones Commvault del equipo",
+   "pts": 2,
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "Una de las dos (según el criterio 8)",
+     "pts": 1
+    },
+    {
+     "label": "Las dos",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.33–34 · PCAP p.90",
+   "note": "El pliego tiene dos textos distintos para este criterio (ver known_issues)."
+  },
+  {
+   "id": "judgement",
+   "kind": "judgement",
+   "name": "Juicio de valor: memoria técnica (solución técnica 8 + servicios 10)",
+   "pts": 18,
+   "min_pts": 9,
+   "how": "Memoria de máximo 20 páginas. Cada apartado se valora al 100 %, 80 %, 50 %, 30 % o 0 %. Hay que obtener al menos 9 puntos para seguir.",
+   "cite": "PCAP p.26–29"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 18,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.37",
+  "note": "Con tres o más ofertas: más de 18 puntos por debajo de la media. Con una sola: más de un 25 % por debajo del presupuesto. Con dos: más de 20 puntos por debajo de la otra oferta. El pliego dice «unidades porcentuales»; conviene confirmarlo con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 320,
+  "note": "Estimación nuestra, no viene en el pliego: auditoría inicial, despliegue, formación y puesta en marcha. Validar con el equipo técnico."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.44",
+  "note": "Sin garantía provisional. El pliego no prevé garantía complementaria por baja anormal."
+ },
+ "risk_flags": [
+  {
+   "id": "ens",
+   "label": "Certificado ENS categoría media obligatorio durante todo el contrato, obligación esencial",
+   "cite": "PCAP p.62–63",
+   "weight": 3
+  },
+  {
+   "id": "rto",
+   "label": "Tiempos de recuperación exigentes: 50 min para una VM de 50 GB desde cloud en hora punta, y subida de 2,5 TB en menos de 1 h tras deduplicación",
+   "cite": "PPT p.8–9",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades: falta grave por incumplir un requisito mínimo; hasta 10 %, 6 % y 3 % del precio según la gravedad",
+   "cite": "PCAP p.54–56",
+   "weight": 2
+  },
+  {
+   "id": "incumbent",
+   "label": "Compatibilidad obligatoria con el histórico de CommVault v11.36.114",
+   "cite": "PPT p.5 · PPT p.9",
+   "weight": 2
+  },
+  {
+   "id": "consumo",
+   "label": "Precio por TB: el presupuesto es máximo y el consumo real se regulariza en factura",
+   "cite": "PPT p.11 · PCAP p.7",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a la solvencia de otras empresas (art. 75 LCSP) con compromiso escrito y un DEUC propio por cada empresa.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.17 · PCAP p.24 · PCAP p.68 · PCAP p.80"
+ },
+ "specific_checks": [
+  {
+   "text": "El seguro de responsabilidad civil de 300.000 € por siniestro debe mantenerse durante todo el contrato; su falta es causa de resolución",
+   "cite": "PCAP p.61–62"
+  },
+  {
+   "text": "Los subcontratistas deben identificarse antes de empezar, y los que no coincidan con la oferta esperan 20 días",
+   "cite": "PCAP p.68"
+  },
+  {
+   "text": "Si la oferta parece anormal, la mesa pide justificación en un máximo de 5 días hábiles",
+   "cite": "PCAP p.37"
+  },
+  {
+   "text": "No puedes presentar más de una oferta, ni individual ni en UTE",
+   "cite": "PCAP p.16 · PCAP p.22"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Tramita el certificado ENS categoría media y la póliza de responsabilidad civil de 300.000 €",
+   "cite": "PCAP p.42–43 · PCAP p.61",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -7,
+   "task": "Revisa y firma el DEUC (sobre A) y las declaraciones del Anexo 1",
+   "cite": "PCAP p.23–25",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Prepara la memoria técnica de máximo 20 páginas con la estructura del pliego (sobre B)",
+   "cite": "PCAP p.27–28",
+   "help": "Esquema de la memoria según criterios"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el Anexo 5 con el precio por TB y los compromisos, y adjunta los certificados Commvault (sobre C)",
+   "cite": "PCAP p.25 · PCAP p.87–90",
+   "help": "Simulador de precio según la fórmula"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La cláusula 5 dice que el contrato no tiene prórroga, pero la cláusula 30.2 menciona la prórroga al hablar de modificaciones",
+   "cite": "PCAP p.10 · PCAP p.66"
+  },
+  {
+   "text": "El criterio 8 (certificaciones Commvault) tiene dos textos distintos: 1 punto por Cloud Platform Architect y 1 por Authorized Solution Provider, frente a una tabla con cinco certificados de 1 o 0,25 puntos",
+   "cite": "PCAP p.33–34"
+  },
+  {
+   "text": "El Anexo 5 cita el expediente DC SERV 46_25 (2025/00017152J), distinto del DC SERV 32_26 (2026/00009348T) del resto de documentos",
+   "cite": "PCAP p.87 · PCAP p.1"
+  },
+  {
+   "text": "Las tablas del valor estimado usan años distintos (2023–2026 para PRESEC y GTI, 2026–2030 para el Ayuntamiento) frente a los años 2027–2031 del presupuesto",
+   "cite": "PCAP p.8 · PCAP p.7"
+  },
+  {
+   "text": "La fecha de cierre (15/12/2026 23:59) figura en los datos del anuncio y no en los pliegos, que fijan 30 días desde el envío al DOUE. Confirmar en la Plataforma",
+   "cite": "PCAP p.22 · PPT p.12"
+  },
+  {
+   "text": "El RTO de 50 minutos desde cloud no es alcanzable con la línea de 45 Mbps: solo cabe con el enlace FTTH de 600 Mbps, que el pliego permite usar pero hoy solo usan las aulas",
+   "cite": "PPT p.8–9"
+  },
+  {
+   "text": "Los datos de identificación de la licitación (id 20909990) remiten a la Plataforma catalana, pero el metadato habla de PLACSP. Confirmar el identificador",
+   "cite": "PPT p.12"
+  },
+  {
+   "text": "Los 4 años se cuentan desde la formalización, pero el presupuesto va por años naturales de 2027 a 2031 sin fecha de inicio fijada",
+   "cite": "PCAP p.4 · PCAP p.7 · PCAP p.10"
+  }
+ ]
+}

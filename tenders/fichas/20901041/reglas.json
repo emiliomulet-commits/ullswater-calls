@@ -1,0 +1,399 @@
+{
+ "schema": 1,
+ "id": "20901041",
+ "reviewed": "2026-11-29",
+ "title": "Plataforma de protección de datos para FGC durante 3 años",
+ "buyer": "Ferrocarrils de la Generalitat de Catalunya",
+ "buyer_key": "Ferrocarrils de la Generalitat de Catalunya",
+ "province": "Cataluña",
+ "cpv": "48730000",
+ "ref": "CONTR/2025/868",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/66daf809-3ea5-447e-a58a-181fb22e49c9/300935448",
+ "deadline": "2026-12-14",
+ "deadline_time": "12:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.10",
+ "opening_days": null,
+ "opening_cite": "PCAP p.5 · PCAP p.19",
+ "platform": "Sobre Digital (herramienta de la Generalitat)",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio DSPM completo, 3 años",
+   "budget": 420000,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.2–3",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: una sola adjudicación.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 140000,
+   "label": "Solvencia económica (facturación)",
+   "rule": "Facturación del mejor de los 3 últimos ejercicios de al menos 140.000 € (valor anual del contrato, calculado como 420.000 € entre 3 años)",
+   "question": "¿Cuál fue tu facturación en tu mejor año entre 2023 y 2025?",
+   "unit": "€",
+   "cite": "PCAP p.42",
+   "proof": "Cuentas anuales presentadas en el Registro Mercantil"
+  },
+  {
+   "id": "equity",
+   "kind": "yesno",
+   "label": "Patrimonio neto",
+   "rule": "Patrimonio neto superior a 2/3 del capital social",
+   "question": "¿Tu patrimonio neto supera los dos tercios de tu capital social?",
+   "cite": "PCAP p.42",
+   "proof": "Cuentas anuales"
+  },
+  {
+   "id": "tech_amount",
+   "kind": "number_min",
+   "min": 98000,
+   "label": "Solvencia técnica (importe)",
+   "rule": "En tu año de mayor ejecución de los últimos 3 años, los servicios similares deben sumar al menos el 70 % de la anualidad media (98.000 €)",
+   "question": "¿Cuánto facturaste en servicios similares en tu mejor año entre 2023 y 2026?",
+   "unit": "€",
+   "cite": "PCAP p.41",
+   "proof": "Certificados de buena ejecución o declaración responsable"
+  },
+  {
+   "id": "tech_similar",
+   "kind": "number_min",
+   "min": 1,
+   "label": "Al menos 1 servicio similar",
+   "rule": "Haber ejecutado al menos 1 servicio similar en los últimos 3 años",
+   "question": "¿Cuántos servicios similares has ejecutado en los últimos 3 años?",
+   "unit": "",
+   "cite": "PCAP p.41",
+   "proof": "Certificados de buena ejecución"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "1 jefe de proyecto con titulación universitaria, 5 años gestionando proyectos y 1 proyecto similar; 2 técnicos especializados con 3 años y 1 proyecto similar cada uno",
+   "question": "¿Tienes un jefe de proyecto con 5 años de experiencia y dos técnicos con 3 años, todos con al menos un proyecto similar?",
+   "cite": "PCAP p.41",
+   "proof": "Currículums y certificados de ejecución"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificado ENS categoría ALTA",
+   "rule": "Certificado de la organización ENS categoría ALTA, de organismo de certificación acreditado",
+   "question": "¿Tu empresa tiene certificado ENS de categoría ALTA emitido por un organismo acreditado?",
+   "cite": "PCAP p.42",
+   "proof": "Certificado ENS vigente"
+  },
+  {
+   "id": "insurance",
+   "kind": "number_min",
+   "min": 315000,
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Póliza de al menos 315.000 € durante toda la vida del contrato",
+   "question": "¿Cuánto cubre tu seguro de responsabilidad civil?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Póliza y recibo"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "cap",
+   "label": "Jefe de proyecto (cap de proyecto)",
+   "short": "jefe de proyecto"
+  },
+  {
+   "id": "tec1",
+   "label": "Técnico especializado 1",
+   "short": "técnico 1"
+  },
+  {
+   "id": "tec2",
+   "label": "Técnico especializado 2",
+   "short": "técnico 2"
+  }
+ ],
+ "roles_question": "¿Cuántos años y proyectos similares tiene cada perfil del equipo?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 50,
+   "formula": "linear_min",
+   "max_budget": 420000,
+   "how": "Puntuación = 50 × [1 − (tu oferta − mejor oferta) / 420.000 €]. La más baja saca 50; cada 4.200 € de diferencia resta 0,5 puntos.",
+   "note": "No puede quedar por debajo del convenio colectivo.",
+   "cite": "PCAP p.51"
+  },
+  {
+   "id": "labour",
+   "kind": "choice",
+   "name": "Personal con contrato indefinido",
+   "pts": 10,
+   "question": "¿Cuántas de las 3 personas del equipo tendrán contrato indefinido (o compromiso de hacerlo antes de firmar)?",
+   "options": [
+    {
+     "label": "0 de 3",
+     "pts": 0
+    },
+    {
+     "label": "1 de 3",
+     "pts": 3.33
+    },
+    {
+     "label": "2 de 3",
+     "pts": 6.67
+    },
+    {
+     "label": "3 de 3",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.49",
+   "note": "Puntuación = 10 × CI / ST, con ST = 3 perfiles."
+  },
+  {
+   "id": "exp_pm",
+   "kind": "choice",
+   "name": "Años extra de experiencia del jefe de proyecto",
+   "pts": 15,
+   "question": "¿Cuántos años por encima de los 5 exigidos tiene tu jefe de proyecto?",
+   "options": [
+    {
+     "label": "0 años extra",
+     "pts": 0
+    },
+    {
+     "label": "2 años extra",
+     "pts": 3
+    },
+    {
+     "label": "4 años extra",
+     "pts": 6
+    },
+    {
+     "label": "6 años extra",
+     "pts": 9
+    },
+    {
+     "label": "8 años extra",
+     "pts": 12
+    },
+    {
+     "label": "10 años extra o más",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.50",
+   "note": "En el pliego es proporcional al mejor licitador, con tope de 10 años extra. Aquí se supone que el mejor presenta 10; si presenta menos, cada año vale más puntos."
+  },
+  {
+   "id": "proj_pm",
+   "kind": "choice",
+   "name": "Proyectos extra del jefe de proyecto",
+   "pts": 10,
+   "question": "¿Cuántos proyectos similares por encima del mínimo de 1 tiene tu jefe de proyecto?",
+   "options": [
+    {
+     "label": "0 extra",
+     "pts": 0
+    },
+    {
+     "label": "1 extra",
+     "pts": 2
+    },
+    {
+     "label": "2 extra",
+     "pts": 4
+    },
+    {
+     "label": "3 extra",
+     "pts": 6
+    },
+    {
+     "label": "4 extra",
+     "pts": 8
+    },
+    {
+     "label": "5 extra (máximo)",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.50",
+   "note": "Supone que el mejor presenta 5 proyectos extra, que es el tope del pliego."
+  },
+  {
+   "id": "proj_tech",
+   "kind": "choice",
+   "name": "Proyectos extra de los técnicos especializados",
+   "pts": 15,
+   "question": "Sumando los dos técnicos, ¿cuántos proyectos similares extra tienen por encima del mínimo de 1 cada uno?",
+   "options": [
+    {
+     "label": "0 extra",
+     "pts": 0
+    },
+    {
+     "label": "2 extra",
+     "pts": 3
+    },
+    {
+     "label": "4 extra",
+     "pts": 6
+    },
+    {
+     "label": "6 extra",
+     "pts": 9
+    },
+    {
+     "label": "8 extra",
+     "pts": 12
+    },
+    {
+     "label": "10 extra o más",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.50–51",
+   "note": "Dato a confirmar: el título dice 15 puntos y la fórmula pone 10 × (…). Supone que el mejor suma 10 extra."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 15,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.21–22",
+  "note": "Con 3 o más ofertas, más de un 15 % por debajo de la media (no puntos porcentuales). Con 2 ofertas, el umbral es del 20 % sobre presupuesto."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de dedicación. Sin cifra, el diagnóstico no calcula el esfuerzo."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.4 · PCAP p.24",
+  "note": "El pliego no prevé garantía complementaria por baja anormal."
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Cobro solo tras validación del responsable; sin validación la factura no es conforme",
+   "cite": "PCAP p.7 · PCAP p.11",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de 60 € por irregularidad y tope ético del 10 % por penalidad y 50 % en total; el K.2 no concreta penalidades",
+   "cite": "PCAP p.24 · PCAP p.33",
+   "weight": 2
+  },
+  {
+   "id": "ens",
+   "label": "Certificado ENS ALTA de la empresa como requisito de entrada",
+   "cite": "PCAP p.42",
+   "weight": 3
+  },
+  {
+   "id": "sla",
+   "label": "Respuesta 24x7 con 30 minutos para incidentes críticos",
+   "cite": "PPT p.12–13",
+   "weight": 2
+  },
+  {
+   "id": "liability",
+   "label": "Accidentes y daños repercutidos al adjudicatario",
+   "cite": "PCAP p.28",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito de la empresa que aporta medios y acreditando que dispone de ellos",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.13 · PCAP p.15 · PCAP p.43 · PCAP p.2–3"
+ },
+ "specific_checks": [
+  {
+   "text": "Confirmar si el certificado ENS ALTA debe ser de la empresa o basta con el producto ofertado",
+   "cite": "PCAP p.42 · PPT p.4"
+  },
+  {
+   "text": "Declarar vínculos con personal de FGC en el Anexo 1C, firmado",
+   "cite": "PCAP p.13 · PCAP p.44"
+  },
+  {
+   "text": "Mantener el seguro de 315.000 € durante todo el contrato",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "Tener el objeto social relacionado con el contrato",
+   "cite": "PCAP p.12"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Confirma tu certificado ENS ALTA y pide una copia vigente",
+   "cite": "PCAP p.42",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -7,
+   "task": "Prepara el DEUC, el Anexo 1A y el Anexo 1C, firmados digitalmente (sobre A)",
+   "cite": "PCAP p.13 · PCAP p.16",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo 2 con precio, precios unitarios y oferta técnica, siguiendo el modelo exacto (sobre B)",
+   "cite": "PCAP p.45–46",
+   "help": "Rebaja recomendada según la fórmula del precio"
+  },
+  {
+   "when": -3,
+   "task": "Guarda la clave de cada sobre: sin ella no se puede abrir la oferta",
+   "cite": "PCAP p.17–18",
+   "help": "Checklist de envío"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La referencia es CONTR/2025/868 en el PCAP y PO134/26 en el anuncio y el PPT",
+   "cite": "PCAP p.1–2 · PPT p.1"
+  },
+  {
+   "text": "El criterio de experiencia de técnicos dice 15 puntos pero su fórmula es 10 × (…)",
+   "cite": "PCAP p.51"
+  },
+  {
+   "text": "El PCAP pide certificado ENS ALTA de la empresa; el PPT pide que la solución permita cumplir ENS alto",
+   "cite": "PCAP p.42 · PPT p.4"
+  },
+  {
+   "text": "El apartado K.2 y la cláusula 13 hablan de penalidades propias, pero no las concretan",
+   "cite": "PCAP p.6 · PCAP p.32–33"
+  },
+  {
+   "text": "El valor anual del contrato no está cifrado; se deduce 140.000 € del desglose",
+   "cite": "PCAP p.3 · PCAP p.42"
+  },
+  {
+   "text": "No consta la fecha de publicación del anuncio, así que no se sabe qué plazo de preguntas aplica",
+   "cite": "PCAP p.10"
+  }
+ ]
+}

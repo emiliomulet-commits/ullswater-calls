@@ -1,0 +1,302 @@
+{
+ "schema": 1,
+ "id": "20928230",
+ "reviewed": "2026-11-29",
+ "title": "Equipos de monética y videovigilancia para autobuses de Tarragona",
+ "buyer": "EMT Tarragona",
+ "buyer_key": "Empresa Municipal de Transports Públics de Tarragona, S.A.",
+ "province": "Tarragona",
+ "cpv": "32323500",
+ "ref": "17SU/2026",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/f9476f01-a439-4f7e-99e4-c0724cab4481/300920325",
+ "deadline": "2026-12-04",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.5",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.20–21",
+ "platform": "Perfil del contratante (Plataforma de Serveis de Contractació Pública de Cataluña)",
+ "envelopes": 3,
+ "judgement_pts": 25,
+ "lots": [
+  {
+   "n": 1,
+   "label": "15 equipos de monética y SAE (10 nuevos + 5 de reposición)",
+   "budget": 97200,
+   "months": 4
+  },
+  {
+   "n": 2,
+   "label": "10 equipos de videovigilancia",
+   "budget": 36000,
+   "months": 4
+  }
+ ],
+ "lots_cite": "PCAP p.2–3",
+ "max_lots_award": 2,
+ "max_lots_per_team": 2,
+ "lots_rule": "No hay límite de lotes a ganar. Una oferta por lote; no se admiten ofertas parciales.",
+ "lots_rule_cite": "PCAP p.12–13",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos el presupuesto del lote (sin IVA)",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.9–10",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia técnica",
+   "rule": "Suministros de objeto análogo en 3 años (mínimo 2) por un total de al menos el presupuesto del lote",
+   "question": "¿Cuánto has suministrado en equipos similares en los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.10",
+   "proof": "Certificados de buena ejecución (cliente, objeto, importe y año)"
+  },
+  {
+   "id": "insurance",
+   "kind": "number_min",
+   "min": 150000,
+   "label": "Seguro de riesgos profesionales",
+   "rule": "Seguro de responsabilidad por riesgos profesionales de al menos 150.000 €",
+   "question": "¿Qué importe cubre tu seguro de responsabilidad por riesgos profesionales?",
+   "unit": "€",
+   "cite": "PCAP p.10",
+   "proof": "Póliza en vigor"
+  },
+  {
+   "id": "tech_person",
+   "kind": "yesno",
+   "label": "Persona técnica para videovigilancia (lote 2)",
+   "rule": "Una persona con FP media o superior en electricidad, electrónica, informática o mantenimiento de vehículos, o formación específica en videovigilancia embarcada. Aplica sobre todo a empresas de menos de 5 años; el pliego no lo aclara para todas",
+   "question": "¿Tienes una persona técnica con esa formación (propia o externa con compromiso escrito)?",
+   "cite": "PCAP p.11",
+   "proof": "Título o certificado de formación y compromiso de disponibilidad"
+  },
+  {
+   "id": "tech_docs",
+   "kind": "yesno",
+   "label": "Documentación técnica de los equipos",
+   "rule": "Fichas técnicas, fotos y marca y modelo de cada equipo, con un cuadro que muestre cómo cumples cada requisito técnico. Obligatorio para empresas de menos de 5 años",
+   "question": "¿Tienes fichas técnicas, fotos y un cuadro de cumplimiento de los requisitos de los equipos?",
+   "cite": "PCAP p.10–11",
+   "proof": "Fichas técnicas y cuadro de correspondencia"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price_new",
+   "kind": "price",
+   "name": "Oferta económica, 10 equipos nuevos (lote 1)",
+   "pts": 48,
+   "formula": "linear_min",
+   "how": "48 × (1 − (tu oferta − mejor oferta) ÷ 71.000 €). La mejor oferta saca 48 puntos",
+   "cite": "PCAP p.40"
+  },
+  {
+   "id": "price_repl",
+   "kind": "price",
+   "name": "Oferta económica, 5 equipos de reposición (lote 1)",
+   "pts": 17,
+   "formula": "linear_min",
+   "how": "17 × (1 − (tu oferta − mejor oferta) ÷ 26.200 €). La mejor oferta saca 17 puntos",
+   "cite": "PCAP p.40"
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Ampliación de garantía (lote 1)",
+   "pts": 10,
+   "question": "¿Cuántos años de garantía ofreces?",
+   "options": [
+    {
+     "label": "3 años (mínimo del pliego técnico)",
+     "pts": 0
+    },
+    {
+     "label": "4 años",
+     "pts": 5
+    },
+    {
+     "label": "5 años",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.40–41"
+  },
+  {
+   "id": "plan",
+   "kind": "judgement",
+   "name": "Planificación de los trabajos (memoria)",
+   "pts": 5,
+   "how": "Procedimiento de instalación (2), cronograma y recursos (2) y coordinación con EMT (1)",
+   "cite": "PCAP p.41–42"
+  },
+  {
+   "id": "team",
+   "kind": "judgement",
+   "name": "Equipo que ejecuta los trabajos (memoria)",
+   "pts": 10,
+   "how": "Reparto de funciones (4), dedicación (3) y coordinación y continuidad (3)",
+   "cite": "PCAP p.41–42"
+  },
+  {
+   "id": "maint",
+   "kind": "judgement",
+   "name": "Plan de mantenimiento posventa (memoria)",
+   "pts": 10,
+   "how": "Recepción y diagnóstico (3), intervención (4) y seguimiento y cierre (3)",
+   "cite": "PCAP p.42"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.43",
+  "note": "Con un solo licitador, el pliego exige un 25 % por debajo del presupuesto y más de un 80 % de los puntos automáticos distintos del precio. Con dos, más de un 20 % por encima de la puntuación automática más baja. Con tres o más, más de un 10 % por encima de la media de puntos automáticos. Aquí usamos la regla de media con 10 puntos; conviene confirmar la aplicación con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 120,
+  "note": "Estimación nuestra; el pliego no lo indica. Instalación de 25 equipos en autobuses, formación y prototipo."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.25",
+  "note": "No hay garantía provisional ni complementaria prevista."
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Una sola factura por lote tras instalar en autobuses; pago a 30 días desde la aprobación",
+   "cite": "PCAP p.26",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por retraso (más de 3, 10 o 20 días) y por faltas de 0,5 %, 1 % o 3 %",
+   "cite": "PCAP p.31–33",
+   "weight": 2
+  },
+  {
+   "id": "integration",
+   "label": "Integración con el software SAE de EMT a cargo del licitador, con prototipo previo",
+   "cite": "PPT p.5",
+   "weight": 3
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía mínima de 3 años y soporte sin coste, incluidas actualizaciones",
+   "cite": "PPT p.7–9",
+   "weight": 2
+  },
+  {
+   "id": "delivery",
+   "label": "Entrega e instalación en 4 meses, con flota disponible y sin fecha de inicio concreta",
+   "cite": "PCAP p.4 · PPT p.7–8",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito de la otra entidad, que debe ejecutar la parte correspondiente. Un DEUC separado por entidad.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.9 · PCAP p.11 · PCAP p.29"
+ },
+ "specific_checks": [
+  {
+   "text": "Las 5 reposiciones de monética llevan terminal, validadora y PLC; el router y la antena solo se piden para los 10 nuevos",
+   "cite": "PPT p.4"
+  },
+  {
+   "text": "El equipo debe ser compatible con el software SAE y de billetaje de EMT, y el prototipo debe probarse antes de la adjudicación",
+   "cite": "PPT p.5"
+  },
+  {
+   "text": "La oferta debe ajustarse al formato del anexo; si no, queda excluida (incluso con datos incompletos)",
+   "cite": "PCAP p.38–39"
+  },
+  {
+   "text": "Una empresa que haya participado en la preparación del pliego debe declararlo en el sobre 1",
+   "cite": "PCAP p.12"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Reúne los certificados de buena ejecución de 2 suministros similares y tus cuentas anuales",
+   "cite": "PCAP p.10",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -6,
+   "task": "Prepara fichas técnicas, fotos y el cuadro de cumplimiento de cada requisito (y el prototipo en el lote 1)",
+   "cite": "PCAP p.10–11 · PPT p.5",
+   "help": "Checklist de requisitos técnicos (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Sobre 1: DEUC por lote, declaraciones y compromisos de UTE o subcontratación (Anexo 4)",
+   "cite": "PCAP p.14–15 · PCAP p.49",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Sobre 2: memoria técnica por lote, de máximo 20 páginas a una cara, Arial 11",
+   "cite": "PCAP p.16–17 · PCAP p.41–42",
+   "help": "Guion de la memoria (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Sobre 3: Anexo 2.1 y 2.2 con precio, garantía y mejoras; presentación por la Plataforma antes de las 14:00",
+   "cite": "PCAP p.4 · PCAP p.38–39",
+   "help": "Rebaja recomendada por lote"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Los criterios de adjudicación cambian entre lotes: el lote 1 tiene 75 puntos automáticos y 25 de juicio; el lote 2, 65 automáticos y 35 de juicio. Esta hoja recoge el lote 1; el lote 2 debe revisarse aparte",
+   "cite": "PCAP p.40 · PCAP p.44"
+  },
+  {
+   "text": "El pliego técnico exige 3 años de garantía mínima, pero el Anexo 3.1 solo puntúa 4 o 5 años. No se aclara qué pasa con 3 años",
+   "cite": "PPT p.7–9 · PCAP p.40–41"
+  },
+  {
+   "text": "El plazo de 4 meses cuenta desde la formalización según el pliego administrativo; el técnico no indica desde cuándo cuenta",
+   "cite": "PCAP p.4 · PPT p.7–8"
+  },
+  {
+   "text": "El anuncio da el CPV 32323500; el pliego administrativo lista cuatro códigos",
+   "cite": "PCAP p.2"
+  },
+  {
+   "text": "Equipos de reserva en el lote 2: el Anexo 2.2 habla de un mínimo de 2 equipos, pero el Anexo 3.2 solo da puntos. No queda claro si son obligatorios",
+   "cite": "PCAP p.39 · PCAP p.44"
+  },
+  {
+   "text": "No hay fecha límite para preguntas en el pliego; las consultas van por el perfil del contratante",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "El pliego administrativo dice que el contrato es privado (art. 26.1.b LCSP) y que aplica la LCSP en preparación y adjudicación",
+   "cite": "PCAP p.6–7"
+  }
+ ]
+}

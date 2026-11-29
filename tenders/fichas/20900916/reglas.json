@@ -1,0 +1,317 @@
+{
+ "schema": 1,
+ "id": "20900916",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento de equipos informáticos de la Diputación de Barcelona",
+ "buyer": "Diputación de Barcelona",
+ "buyer_key": "Diputació de Barcelona",
+ "province": "Barcelona",
+ "cpv": "50323000",
+ "ref": "2026/0028828",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/1e9e39e1-5876-4af1-9cc5-3cb581fdfbb5/300934714",
+ "deadline": "2026-12-17",
+ "deadline_time": "14:00",
+ "questions_until": "2026-12-09",
+ "questions_cite": "PCAP p.8",
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "Plataforma de Serveis de Contractació Pública de Catalunya (Sobre Digital)",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Todo el mantenimiento (contrato único, sin lotes)",
+   "budget": 616860.22,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.4–5",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Contrato único: no hay lotes ni límite de lotes por empresa.",
+ "lots_rule_cite": "PCAP p.4",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.75,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos el 75 % del presupuesto sin IVA (462.645,17 €)",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.10",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.35,
+   "label": "Solvencia técnica",
+   "rule": "Servicios de igual o similar naturaleza en los últimos 3 años por al menos 215.901,08 €",
+   "question": "¿Cuánto has facturado en servicios de mantenimiento informático en los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.10",
+   "proof": "Certificados de buena ejecución (clientes públicos) o certificado o declaración firmada (privados)"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "1 responsable del contrato, 1 referente técnico y 6 técnicos, cada uno con 5 años de experiencia en servicios TIC",
+   "question": "¿Tienes ese equipo, con 5 años de experiencia cada uno en servicios TIC?",
+   "cite": "PCAP p.11",
+   "proof": "Títulos, currículos y nóminas o contratos"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Esquema Nacional de Seguridad",
+   "rule": "Cumplimiento del ENS en categoría BÁSICA, con certificado o declaración responsable",
+   "question": "¿Cumples el Esquema Nacional de Seguridad en categoría básica, con certificado o declaración responsable?",
+   "cite": "PCAP p.11 · PCAP p.42",
+   "proof": "Certificado ENS o Anexo 2 firmado con evidencias"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "resp",
+   "label": "Responsable del contrato",
+   "short": "responsable del contrato"
+  },
+  {
+   "id": "ref",
+   "label": "Referente técnico",
+   "short": "referente técnico"
+  },
+  {
+   "id": "tec",
+   "label": "Técnicos (6)",
+   "short": "técnicos"
+  }
+ ],
+ "roles_question": "¿Cuántos técnicos del equipo tienen certificado ITIL?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 60,
+   "formula": "linear_min",
+   "how": "Proporcional directa: máximo para la oferta más baja, 0 para quien no haga ninguna baja y reparto proporcional entre medias",
+   "cite": "PCAP p.11–12",
+   "note": "La fórmula aparece como imagen en el PDF; confirmar la exacta con el órgano"
+  },
+  {
+   "id": "hp",
+   "kind": "choice",
+   "name": "Partner o servicio oficial HP",
+   "pts": 15,
+   "question": "¿Tu empresa tiene acreditación de partner HP (cualquier categoría) o servicio oficial autorizado HP?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "quality",
+   "kind": "choice",
+   "name": "Indicadores de calidad",
+   "pts": 10,
+   "question": "¿Ofreces los 4 indicadores de calidad completos (resolución en primer nivel, reincidencia, cumplimiento de ANS y satisfacción)?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí, los 4",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.12–13",
+   "note": "Si falta uno de los 4 indicadores, 0 puntos"
+  },
+  {
+   "id": "apple",
+   "kind": "choice",
+   "name": "Servicio oficial Apple",
+   "pts": 5,
+   "question": "¿Tu empresa tiene servicio oficial autorizado Apple?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.13"
+  },
+  {
+   "id": "itil",
+   "kind": "choice",
+   "name": "Técnicos con certificado ITIL",
+   "pts": 10,
+   "question": "¿Cuántos técnicos del equipo tienen certificado ITIL?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "1 o 2 técnicos",
+     "pts": 3
+    },
+    {
+     "label": "3 o 4 técnicos",
+     "pts": 6
+    },
+    {
+     "label": "5 o 6 técnicos",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.13",
+   "note": "La opción «Ninguno» es nuestra: el pliego solo da los tramos desde 1 técnico"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.14",
+  "note": "El pliego remite al artículo 85 del RGLCAP y exige que los demás criterios sumen 30 puntos o más. El porcentaje exacto no aparece en el pliego: confirmar con el órgano antes de usar el diagnóstico."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 1440,
+  "team_size": 8,
+  "note": "Bolsa estimada de 1.440 horas en el periodo inicial de 2 años (PCAP p.4–5), más el equipo fijo de 8 personas."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.15",
+  "note": "5 % del precio final ofertado sin IVA (parte fija) más 5 % del presupuesto base de la parte variable (1.711,44 €). El pliego no menciona garantía complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades por hora de retraso en incidencias P1 y P2 (1 % del importe mensual)",
+   "cite": "PPT p.20",
+   "weight": 3
+  },
+  {
+   "id": "team",
+   "label": "Equipo de 8 personas que no puede cambiar sin aviso de 1 semana; 100 € por persona y día si incumples",
+   "cite": "PCAP p.18 · PCAP p.20",
+   "weight": 2
+  },
+  {
+   "id": "data",
+   "label": "Datos personales: encargo de tratamiento, servidores solo en la UE y aviso de brechas en 24 horas",
+   "cite": "PCAP p.30–31",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite integrar solvencia con medios de terceros, con compromiso presentado con la documentación",
+  "ute": true,
+  "ute_note": "La UTE debe estar constituida antes de formalizar el contrato",
+  "subcontracting": "Permitida con comunicación previa y porcentaje máximo; el pliego no fija un tope",
+  "cite": "PCAP p.16–17 · PCAP p.21–22"
+ },
+ "specific_checks": [
+  {
+   "text": "El equipo que propones queda adscrito al contrato y no puede cambiar sin avisar con 1 semana de antelación y con plan de traspaso",
+   "cite": "PCAP p.18"
+  },
+  {
+   "text": "El responsable del contrato, sus familiares y las sociedades en que tengan más del 10 % no pueden licitar",
+   "cite": "PCAP p.24"
+  },
+  {
+   "text": "Las horas de la bolsa solo se pagan si la Diputación las aprueba antes de ejecutarlas",
+   "cite": "PPT p.13"
+  },
+  {
+   "text": "Debes declarar dónde están los servidores y comunicar cualquier cambio: es condición esencial",
+   "cite": "PCAP p.16"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -8,
+   "task": "Envía tus preguntas por la Plataforma antes del 9 de diciembre",
+   "cite": "PCAP p.8",
+   "help": "Lista de preguntas sugeridas en la ficha"
+  },
+  {
+   "when": -5,
+   "task": "Prepara el DEUC y el Anexo 0 firmados electrónicamente (sobre A)",
+   "cite": "PCAP p.9 · PCAP p.36–39",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el Anexo 1 con el precio de la parte fija, el precio hora y las mejoras (sobre B)",
+   "cite": "PCAP p.10 · PCAP p.40–41",
+   "help": "Precio recomendado según el diagnóstico"
+  },
+  {
+   "when": -2,
+   "task": "Reúne los certificados HP, Apple e ITIL y la lista de técnicos con su experiencia",
+   "cite": "PCAP p.11–13",
+   "help": "Lo que te falta según este diagnóstico"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP indica como CPV 50322000-8 y, en la misma cláusula, 50323000-5 como código principal; el anuncio usa 50323000",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "El cuadro de costes habla de 5 técnicos y el resto del pliego de 6",
+   "cite": "PCAP p.6 · PCAP p.11 · PPT p.15"
+  },
+  {
+   "text": "El PCAP fija un precio hora único y el PPT habla de precios hora por perfil",
+   "cite": "PCAP p.4 · PPT p.13"
+  },
+  {
+   "text": "La fórmula de precio es una imagen en el PDF; el texto solo la describe",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "Redacción confusa del desempate sobre el umbral del 2 % y la suma de 2 puntos para empresas de menos de 50 trabajadores",
+   "cite": "PCAP p.13–14"
+  },
+  {
+   "text": "El umbral de baja anormal remite al artículo 85 del RGLCAP sin porcentaje propio",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "El inventario no cuadra: PC suman 1.212 (no 1.214) y docks suman 3.425 (no 3.431)",
+   "cite": "PPT p.7–9"
+  },
+  {
+   "text": "La fecha de cierre y de apertura no aparecen en los pliegos; la fecha de cierre viene del anuncio",
+   "cite": "PCAP p.9"
+  }
+ ]
+}
