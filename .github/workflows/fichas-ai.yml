@@ -11,7 +11,7 @@ on:
       min_value: { description: "Only tenders from this amount in euros (empty = small varied test)", required: false, default: "" }
       workers: { description: "Tenders processed at the same time", required: false, default: "3" }
       out: { description: "Output folder (tenders/fichas publishes; anything else is a comparison)", required: false, default: "tenders/fichas" }
-      obras: { description: "Works tenders: add «Para quién es esta obra» (5 ways) + FAQ and send only the useful pages (yes | no)", required: false, default: "no" }
+      obras: { description: "Works tenders: add «Para quién es esta obra» (5 ways) + FAQ and send only the useful pages (yes | no | pro = also executive report, traps, envelopes, technical-report guide, partners)", required: false, default: "no" }
       ti: { description: "Add the «Servicios TI, IA y digitales» section and FAQ (yes | no)", required: false, default: "no" }
       ids_file: { description: "JSON list of ids in the repo, e.g. tenders/ti/pendientes.json (instead of ids)", required: false, default: "" }
       jobs: { description: "Parallel jobs when ids_file is set (1-12)", required: false, default: "1" }

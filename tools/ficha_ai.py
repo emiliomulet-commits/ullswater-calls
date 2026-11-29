@@ -86,7 +86,7 @@ subcontratación o UTE, penalidades, dudas o contradicciones de los pliegos…),
 No repitas la misma pregunta con otras palabras. Si el pliego no lo dice, no hagas la pregunta.
 """
 
-OBRAS = os.environ.get("FICHA_OBRAS", "") in ("1", "true", "yes")  # add the «Para quién es esta obra» section: the 5 ways (oficio, material, capacidad, tipo, tecnología)
+OBRAS = os.environ.get("FICHA_OBRAS", "") in ("1", "true", "yes", "pro")  # add the «Para quién es esta obra» section: the 5 ways (oficio, material, capacidad, tipo, tecnología)
 # token saver: send only the pages that matter so the whole prompt stays under ~100k tokens (Haiku 5.5 costs 5x above 100k)
 SMART = OBRAS or os.environ.get("FICHA_SMART", "") in ("1", "true", "yes")
 SMART_CHARS = int(os.environ.get("FICHA_SMART_CHARS", "150000"))  # pliego text runs ~2.2 characters per token: ~70k tokens of documents + ~15k of instructions (29-11 test: 240k chars gave 120k-tokens prompts)
@@ -127,6 +127,30 @@ Los importes del presupuesto por capítulos son de ejecución material (PEM); di
 CLAVE EXTRA «faq» en la ficha, OBLIGATORIA: las 8 a 10 preguntas que de verdad haría una constructora, una subcontrata o un fabricante antes de presentarse a ESTA obra
 (clasificación y solvencia, importes por capítulo, plazo de ejecución, materiales exigidos, subcontratación, criterios y mejoras que puntúan, penalidades, revisión de precios, visita a la obra…),
 contestadas solo con lo que dicen los documentos. "faq": lista de {{"q", "a" (1 a 4 frases con cifras exactas), "cite"}}. Si el pliego no lo dice, no hagas la pregunta.
+"""
+PRO = os.environ.get("FICHA_PRO", "") in ("1", "true", "yes") or os.environ.get("FICHA_OBRAS", "") == "pro"  # «ficha Opus»: executive report, traps, envelopes, technical-report guide, partners (Emilio 29-11)
+PRO_PROMPT = """
+
+CLAVE EXTRA «pro» en la ficha, OBLIGATORIA en esta tanda: lo que necesita quien PREPARA la oferta y el gerente que decide. Todo con cita de página.
+"pro": {
+ "exec": INFORME EJECUTIVO para dirección (¿vamos o no vamos?): {
+   "go": «sí» | «depende» | «no» (para una empresa típica de las de «who»), "for_whom": para qué empresa es un «sí» (1 frase),
+   "why": 2–3 frases con las razones decisivas (importe, competencia esperable, dónde se ganan los puntos, riesgo),
+   "bid_cost": {"eur_min", "eur_max" (números: coste de preparar la oferta: horas de técnicos y estudio de costes, memoria técnica, garantía provisional si la hay, visitas; estimación tuya), "text": cómo lo has calculado (1 frase)},
+   "margin": {"pct_min", "pct_max" (números: margen bruto razonable sobre el precio si se gana con una baja normal para este tipo de obra; estimación), "text": de qué depende (1 frase)},
+   "top_risks": las 3 cosas que pueden hacer perder dinero o quedar excluido, frases cortas,
+   "plan": lista de 4–7 {"when": fecha «AAAA-MM-DD» calculada desde hoy y el cierre, "what": tarea (decidir, visitar la obra, preguntas, pedir avales y seguros, cerrar UTE o subcontratas, firmar y presentar)}
+ },
+ "traps": TRAMPAS Y RIESGOS OCULTOS, 4–10 {"level": «rojo» (puede excluirte o costarte mucho dinero) | «ámbar» (vigílalo) | «verde» (mejor de lo habitual), "h": título corto, "text": qué dice el pliego y por qué importa, en 1–2 frases con cifras, "cite"}:
+   penalidades altas, subrogación de personal, avales y retenciones, plazos de ejecución o de pago irreales, revisión de precios excluida, mejoras gratuitas, criterios que favorecen a quien ya conoce la obra, obligaciones caras escondidas en anexos, causas de exclusión fáciles de pisar. Ordena de rojo a verde. No repitas «errors».
+ "envelopes": CHECKLIST DE LA OFERTA, los sobres o archivos electrónicos EXACTOS que pide este pliego: lista de {"name": nombre literal del sobre (ej. «Sobre 1: documentación administrativa»), "how": formato, firma electrónica y límites de páginas (1 frase),
+   "docs": lista de {"name": documento, "text": qué poner y avisos (1 frase), "model": anexo o modelo del pliego que hay que usar (ej. «Anexo III») o «», "cite"}}. No mezcles en un sobre lo que el pliego prohíbe adelantar (precio en el sobre técnico = exclusión): dilo en "how".
+ "memoria": GUÍA DE LA MEMORIA TÉCNICA, un objeto por cada criterio de JUICIO DE VALOR (lista vacía si no hay): {"criterion": nombre, "pts": número, "limit": páginas, letra o formato máximo («» si no lo dice),
+   "outline": 4–8 apartados del índice recomendado en el orden en que el pliego los valora, "evidence": 2–5 pruebas o datos que hay que aportar (planos, cronograma, certificados, fotos, equipos), "tips": qué distingue una memoria de máxima puntuación de una normal según el pliego (1–2 frases), "cite"}.
+ "partners": SOCIOS: {"needs": lista de 1–4 {"profile": qué tipo de socio o subcontrata busca una empresa que no llega sola (ej. «Empresa con clasificación G-4 cat. 5 para UTE»), "why": qué requisito o criterio cubre, "route": «UTE» | «subcontrata» | «medios externos (art. 75 LCSP)»},
+   "email": {"subject", "body": correo breve (6–10 líneas, de usted, sin nombres propios, con huecos [Nombre] [Empresa]) para proponer a ese socio presentarse juntos a ESTA obra, con importe, plazo de cierre y qué aporta cada uno}}
+}
+Las estimaciones (coste de ofertar, margen) márcalas como tales en text; el resto, solo lo que dicen los documentos.
 """
 OBRAS_HINT_WORDS = {  # page selection: words that make a page worth sending (lower case, no accents)
     "budget": r"resumen (general )?de(l)? presupuesto|presupuesto de ejecucion material|ejecucion material|resumen por capitulos|capitulo [0-9ivx]+|total capitulo|p\.?e\.?m\b|gastos generales|beneficio industrial",
@@ -492,7 +516,7 @@ lots[].budget sin IVA y que cuadre con la ficha, deadline igual que en la ficha.
 
 === EJEMPLO: reglas.json de la licitación 20957771 ===
 {ex_r}
-""" + (TI_PROMPT if TI else "") + (OBRAS_PROMPT if OBRAS else "")
+""" + (TI_PROMPT if TI else "") + (OBRAS_PROMPT if OBRAS else "") + (PRO_PROMPT if PRO else "")
 
 
 def price(usage):
@@ -794,6 +818,15 @@ def check_ficha(f, idx):
         fq = f.get("faq")
         if not isinstance(fq, list) or len(fq) < 4 or not all(isinstance(x, dict) and x.get("q") and x.get("a") for x in fq):
             errs.append("falta faq: lista de al menos 4 objetos con q, a y cite")
+    if PRO:
+        pr = f.get("pro")
+        if not isinstance(pr, dict) or not isinstance(pr.get("exec"), dict) or not isinstance(pr.get("traps"), list) or not isinstance(pr.get("envelopes"), list):
+            errs.append("falta la clave pro (exec como objeto; traps y envelopes como listas; memoria y partners)")
+        else:
+            pr["traps"] = [x for x in pr["traps"] if isinstance(x, dict) and x.get("h")]
+            for x in pr["traps"]:
+                x["level"] = {"rojo": "rojo", "red": "rojo", "ámbar": "ámbar", "ambar": "ámbar", "amarillo": "ámbar", "verde": "verde", "green": "verde"}.get(str(x.get("level") or "").lower(), "ámbar")
+            pr["traps"].sort(key=lambda x: ["rojo", "ámbar", "verde"].index(x["level"]))
     if not errs:
         try:
             R.body(f, idx)

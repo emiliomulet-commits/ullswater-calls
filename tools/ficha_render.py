@@ -164,6 +164,139 @@ def obras_section(o, docs_url, pdf=False):
 </div></section>"""
 
 
+LEVEL = {"rojo": "lo", "ámbar": "mid", "verde": "hi"}
+GO = {"sí": ("hi", "Sí, vamos"), "si": ("hi", "Sí, vamos"), "depende": ("mid", "Depende"), "no": ("lo", "No vamos")}
+
+
+def _n(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def exec_section(pr, docs_url, pdf=False):
+    """Informe ejecutivo for the manager: go / no go, cost of bidding, expected margin, top risks, plan (fichas made with FICHA_OBRAS=pro)."""
+    x = (pr or {}).get("exec")
+    if not isinstance(x, dict):
+        return ""
+    lv, word = GO.get(str(x.get("go") or "").lower(), ("mid", x.get("go") or "Depende"))
+    bc, mg = x.get("bid_cost") or {}, x.get("margin") or {}
+    cost = f'{num(bc["eur_min"])}–{num(bc["eur_max"])} €' if _n(bc.get("eur_min")) and _n(bc.get("eur_max")) else "—"
+    marg = (f'{mg["pct_min"]:g}–{mg["pct_max"]:g} %'.replace(".", ",") if _n(mg.get("pct_min")) and _n(mg.get("pct_max")) else "—")
+    risks = "".join(f"<li>{e(r)}</li>" for r in x.get("top_risks") or [])
+    plan = ""
+    for p in x.get("plan") or []:
+        if not isinstance(p, dict):
+            continue
+        try:
+            d = date.fromisoformat(str(p.get("when"))[:10])
+            w = f"{d.day} {MON[d.month - 1][:3]}"
+        except ValueError:
+            w = str(p.get("when") or "")
+        plan += f'<li><b>{e(w)}</b> {e(p.get("what") or "")}</li>'
+    return f"""<section class="ex" id="informe-ejecutivo"><div class="in">
+ <div class="exh"><h2>Informe ejecutivo: ¿vamos o no vamos?</h2><span class="go {lv}">{e(word)}</span></div>
+ <p class="exw"><b>{e(x.get("for_whom") or "")}</b> {e(x.get("why") or "")}</p>
+ <div class="exg"><div class="exk"><span>Coste de preparar la oferta</span><b>{cost}</b><p>{e(bc.get("text") or "")}</p></div>
+  <div class="exk"><span>Margen esperable si ganas</span><b>{marg}</b><p>{e(mg.get("text") or "")}</p></div>
+  <div class="exk"><span>Los 3 riesgos que más importan</span><ol>{risks}</ol></div></div>
+ {f'<h3>Calendario de trabajo</h3><ol class="expl">{plan}</ol>' if plan else ''}
+ <p class="note">Coste de ofertar y margen son estimaciones nuestras para una empresa media del sector; el resto sale de los pliegos.</p>
+</div></section>"""
+
+
+def traps_section(pr, docs_url, pdf=False):
+    t = [x for x in (pr or {}).get("traps") or [] if isinstance(x, dict)]
+    if not t:
+        return ""
+    n_red = sum(1 for x in t if x.get("level") == "rojo")
+    items = "".join(f'<div class="tp {LEVEL.get(x.get("level"), "mid")}"><span class="tpl">{e({"rojo": "Peligro", "ámbar": "Vigila", "verde": "A favor"}.get(x.get("level"), "Vigila"))}</span>'
+                    f'<b>{e(x.get("h") or "")}</b><p>{e(x.get("text") or "")} {cites(x.get("cite"), docs_url, pdf) if x.get("cite") else ""}</p></div>' for x in t)
+    return f'<section id="trampas"><h2>Trampas y riesgos ocultos</h2><p class="sub">{n_red} en rojo: lo que puede excluirte o hacerte perder dinero, leído en la letra pequeña de los pliegos.</p><div class="tps">{items}</div></section>'
+
+
+def envelopes_section(pr, docs_url, pdf=False):
+    env = [x for x in (pr or {}).get("envelopes") or [] if isinstance(x, dict)]
+    if not env:
+        return ""
+    out = ""
+    for i, x in enumerate(env):
+        docs = "".join(f'<li><label><input type="checkbox"{" disabled" if pdf else ""}> <b>{e(d.get("name") or "")}</b>{(" <span class=mdl>" + e(d["model"]) + "</span>") if d.get("model") else ""}</label>'
+                       f'<span>{e(d.get("text") or "")} {cites(d.get("cite"), docs_url, pdf) if d.get("cite") else ""}</span></li>' for d in x.get("docs") or [] if isinstance(d, dict))
+        out += f'<div class="env"><h3><span class="obn">{i + 1}</span>{e(x.get("name") or "")}</h3><p class="note">{e(x.get("how") or "")}</p><ul class="chk">{docs}</ul></div>'
+    return f'<section id="checklist"><h2>Qué tienes que presentar, sobre a sobre</h2><p class="sub">La lista exacta de este pliego, con los anexos que hay que usar. Márcala a medida que la prepares.</p><div class="envs">{out}</div></section>'
+
+
+def memoria_section(pr, docs_url, pdf=False):
+    m = [x for x in (pr or {}).get("memoria") or [] if isinstance(x, dict)]
+    if not m:
+        return ""
+    out = "".join(
+        f'<div class="mem"><h3>{e(x.get("criterion") or "")} <span class="lt mid">{x.get("pts") if _n(x.get("pts")) else ""} puntos</span>{(" <span class=note>· " + e(x["limit"]) + "</span>") if x.get("limit") else ""}</h3>'
+        f'<div class="memg"><div><b>Índice recomendado</b><ol>{"".join(f"<li>{e(o)}</li>" for o in x.get("outline") or [])}</ol></div>'
+        f'<div><b>Qué aportar</b><ul>{"".join(f"<li>{e(o)}</li>" for o in x.get("evidence") or [])}</ul></div></div>'
+        f'<p class="insight"><b>Para sacar la máxima nota.</b> {e(x.get("tips") or "")} {cites(x.get("cite"), docs_url, pdf) if x.get("cite") else ""}</p></div>' for x in m)
+    tot = sum(x.get("pts") or 0 for x in m if _n(x.get("pts")))
+    cta = "" if pdf else '<p class="note"><b>¿Quieres el borrador?</b> Nuestro asistente te hace unas preguntas sobre tu empresa y redacta un primer borrador de la memoria siguiendo este índice. Pídelo desde el diagnóstico gratuito.</p>'
+    return f'<section id="memoria-tecnica"><h2>Cómo escribir la memoria técnica</h2><p class="sub">{tot:g} puntos dependen de lo que escribas. Este es el índice que sigue la valoración del pliego.</p>{out}{cta}</section>'
+
+
+def partners_section(pr, docs_url, pdf=False):
+    p = (pr or {}).get("partners")
+    if not isinstance(p, dict):
+        return ""
+    needs = "".join(f'<div class="rt mid"><b>{e(x.get("profile") or "")}</b><span class="lt mid">{e(x.get("route") or "")}</span><p>{e(x.get("why") or "")}</p></div>'
+                    for x in p.get("needs") or [] if isinstance(x, dict))
+    em = p.get("email") or {}
+    mail = (f'<div class="mail"><div class="mailh">Correo para proponer la alianza</div><p><b>Asunto:</b> {e(em.get("subject") or "")}</p><pre>{e(em.get("body") or "")}</pre></div>' if em.get("body") else "")
+    return f'<section id="socios"><h2>Si no llegas solo: socios y subcontratas</h2><div class="rts">{needs}</div>{mail}</section>'
+
+
+def comp_section(comp):
+    """Competition in similar tenders, from PLACSP awards (aggregates, never company names)."""
+    if not isinstance(comp, dict) or not comp.get("samples"):
+        return ""
+    offs = comp.get("n_offers") or []
+    avg = sum(offs) / len(offs) if offs else None
+    mu = comp.get("mu")
+    k = [("Licitaciones comparables", f'{comp["samples"]}'), ("Ofertas por licitación", f'{avg:.1f}'.replace(".", ",") if avg else "—"),
+         ("Rebaja media del ganador", f'{mu * 100:.1f} %'.replace(".", ",") if _n(mu) else "—")]
+    tiles = "".join(f'<div class="exk"><span>{e(a)}</span><b>{e(b)}</b></div>' for a, b in k)
+    return f'<section id="competencia"><h2>Competencia en obras parecidas</h2><div class="exg">{tiles}</div><p class="note">{e(comp.get("source") or "")}</p></section>'
+
+
+def simulator(rules, comp, pdf=False):
+    """Score simulator: your rebate, the others' rebate and your technical level -> points out of 100, with the abnormal-offer line."""
+    if pdf or not isinstance(rules, dict) or not rules.get("criteria"):
+        return ""
+    cfg = {"criteria": rules["criteria"], "abnormal": rules.get("abnormal") or {},
+           "mu": round(((comp or {}).get("mu") or 0.12) * 100, 1), "n": max(1, round(sum((comp or {}).get("n_offers") or [5]) / len((comp or {}).get("n_offers") or [5])) - 1)}
+    js = json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/")
+    return f"""<section id="simulador"><h2>Simulador de puntuación</h2><p class="sub">Mueve los controles: calculamos tus puntos con las fórmulas de este pliego y te avisamos si tu precio entra en baja anormal.</p>
+<div class="sim" data-cfg='{e(js)}'><div class="simc">
+ <label>Tu rebaja sobre el presupuesto <b class="v" data-o="b">10 %</b><input type="range" min="0" max="40" step="0.5" value="10" data-i="b"></label>
+ <label>Rebaja media de los demás <b class="v" data-o="m"></b><input type="range" min="0" max="40" step="0.5" data-i="m"></label>
+ <label>Número de competidores <b class="v" data-o="n"></b><input type="range" min="0" max="15" step="1" data-i="n"></label>
+ <label>Calidad de tu memoria técnica <b class="v" data-o="j">media</b><input type="range" min="0" max="2" step="1" value="1" data-i="j"></label>
+ <div class="simx"></div></div>
+ <div class="simr"><div class="simt"><b data-o="tot">—</b><span>de 100 puntos</span></div><div class="simw"></div><table class="files"><tbody class="simb"></tbody></table></div></div>
+<script>(function(){{var r=document.currentScript.previousElementSibling;var c=JSON.parse(r.dataset.cfg);var q=function(s){{return r.querySelector(s)}};
+q('[data-i=m]').value=c.mu;q('[data-i=n]').value=c.n;var J=[["básica",.4],["media",.65],["excelente",.85]];var x=q('.simx');
+c.criteria.forEach(function(k){{if(k.kind==="choice"){{var l=document.createElement('label');l.innerHTML=k.name+'<select data-c="'+k.id+'">'+k.options.map(function(o,i){{return '<option value="'+i+'">'+o.label+' ('+o.pts+' pts)</option>'}}).join('')+'</select>';x.appendChild(l)}}}});
+function pp(k,b,all){{var P=k.pts,best=Math.max.apply(null,all);if(k.formula==="mean_k"){{var K;if(all.length===1)K=(k.single_k_pct||20)/100;else{{var mn=all.reduce(function(s,v){{return s+v}},0)/all.length;K=1-(1-mn)*(1-(k.k_pct||0)/100)}}if(best>K)K=best;return K<=0?0:Math.min(P,b/K*P)}}
+if(k.formula==="proportional_lowest")return (1-best)/(1-b)*P;return best<=0?P:b/best*P}}
+function f1(v){{return (Math.round(v*10)/10).toLocaleString('es-ES')}}
+function go(){{var b=+q('[data-i=b]').value/100,m=+q('[data-i=m]').value/100,n=+q('[data-i=n]').value,j=J[+q('[data-i=j]').value];
+q('[data-o=b]').textContent=f1(b*100)+' %';q('[data-o=m]').textContent=f1(m*100)+' %';q('[data-o=n]').textContent=n;q('[data-o=j]').textContent=j[0];
+var all=[b];for(var i=0;i<n;i++)all.push(m);var mean=all.reduce(function(s,v){{return s+v}},0)/all.length;var ab=c.abnormal||{{}};
+var line=all.length>1?mean+(ab.pp||15)/100:(ab.single_pct||25)/100;var rows='',t=0;
+c.criteria.forEach(function(k){{var p=0,d='';if(k.kind==="price"){{p=pp(k,b,all);d='Fórmula del pliego'}}else if(k.kind==="choice"){{var s=r.querySelector('[data-c="'+k.id+'"]');var o=k.options[+s.value];p=o?o.pts:0;d=o?o.label:''}}
+else if(k.kind==="judgement"){{p=k.pts*j[1];d='Memoria '+j[0]}}else{{p=k.pts*.5;d='Estimación'}}t+=p;rows+='<tr><td>'+k.name+'<br><span class=note>'+d+'</span></td><td class=num>'+f1(p)+' / '+k.pts+'</td></tr>'}});
+q('.simb').innerHTML=rows;q('[data-o=tot]').textContent=f1(t);var w=q('.simw');
+if(b>line){{w.className='simw lo';w.textContent='Cuidado: con estos datos tu oferta estaría en baja anormal (más de '+f1((line)*100)+' %). Te pedirán justificarla y pueden excluirte.'}}
+else if(b>line-0.03){{w.className='simw mid';w.textContent='Cerca del límite de baja anormal ('+f1(line*100)+' %).'}}else{{w.className='simw hi';w.textContent='Fuera de baja anormal (límite estimado: '+f1(line*100)+' %).'}}}}
+r.addEventListener('input',go);go()}})();</script>
+<p class="note">Simulación orientativa: supone que todos los competidores ofrecen la misma rebaja media y que no hay ofertas excluidas. La probabilidad real de ganar, con la competencia histórica, está en el diagnóstico gratuito.</p></section>"""
+
+
 def faq_section(fq, docs_url, pdf=False):
     """Preguntas frecuentes de la licitación, written by the AI from the pliegos (fichas made with FICHA_TI)."""
     if not fq:
@@ -179,7 +312,7 @@ ONLY_NOTICE = ('<p class="note"><b>Ficha hecha con el anuncio oficial.</b> No he
                'así que esta ficha resume el anuncio. Lee el disciplinare y el capitolato en la plataforma antes de presentarte.</p>')
 
 
-def body(f, idx, pdf=False, local=None, logo=True, pdf_url=None, today=None):
+def body(f, idx, pdf=False, local=None, logo=True, pdf_url=None, today=None, rules=None, comp=None):
     """Design B («historia visual»): hero with the key figures, calendar, the 100 points as a bar, lots as tiles; detail below."""
     docs_url = {}
     by_file = {d.get("file"): d for d in idx["docs"]}
@@ -273,6 +406,7 @@ def body(f, idx, pdf=False, local=None, logo=True, pdf_url=None, today=None):
   <p>Resultado al momento y en PDF. Si quieres, después un consultor de Ullswater te ayuda a preparar la oferta.</p>
   <p class="durl">ullswaterinvestments.com · diagnóstico gratuito de licitaciones</p></div>
 </div></section>
+{exec_section(f.get("pro"), docs_url, pdf)}
 {ti_section(f.get("ti"), docs_url, pdf)}
 {obras_section(f.get("obras"), docs_url, pdf)}
 <!--ASK-->
@@ -281,9 +415,12 @@ def body(f, idx, pdf=False, local=None, logo=True, pdf_url=None, today=None):
  <section class="sec0"><h2>Así se ganan los {total_pts} puntos</h2><p class="sub">{e(pts_sub)} {cites(win['cite'], docs_url, pdf)}</p>
   <div class="stack">{stack}</div><div class="leg">{legend}</div>
   <p class="insight"><b>Dónde se decide.</b> {e(win.get('insight') or '')}</p></section>
+ {simulator(rules, comp, pdf)}
  <section class="sec0"><h2>{lots_h}</h2><p class="sub">{e(f.get("lots_sub") or lots_sub)}</p>
   <div class="lots" style="grid-template-columns:repeat({min(max(n_lots, 1), 5)},minmax(0,1fr))">{tiles}</div><p class="note">{e(lots.get('note') or '')} {cites(lots.get('cite'), docs_url, pdf)}</p></section>
  {f'<div class="alert">{ic("alert", 26, "#e46a4f")}<div><b>Hemos encontrado {len(err["items"])} incoherencias en los pliegos.</b> {e(first_err[0])}: {e(first_err[1])} <a href="#incoherencias">Ver todas</a></div></div>' if first_err else ''}
+ {comp_section(comp)}
+ {traps_section(f.get("pro"), docs_url, pdf)}
  <section class="verd"><h2>Nuestra lectura</h2><div class="lights"><span class="lt {lvl[v['opportunity']]}">Oportunidad {e(v['opportunity'])}</span><span class="lt {lvl[v['difficulty']]}">Dificultad {e(v['difficulty'])}</span></div><p>{e(v['text'])}</p></section>
  <section><h2>{e(secs['what']['h'])}</h2><dl>{rows(secs['what']['items'], docs_url, pdf)}</dl></section>
  <section><h2>{e(secs['can']['h'])}</h2><dl>{rows(secs['can']['items'], docs_url, pdf)}</dl></section>
@@ -295,6 +432,9 @@ def body(f, idx, pdf=False, local=None, logo=True, pdf_url=None, today=None):
  <section><h2>Documentos oficiales</h2><p class="note">{DOCS_NOTE_IT if f.get("country") == "it" else DOCS_NOTE_ES}</p>
   <div class="tw"><table class="files"><thead><tr><th>Documento</th><th>Formato</th><th class="num">Tamaño</th>{'' if pdf else '<th></th>'}</tr></thead><tbody>{files}</tbody></table></div>
   <p class="note">Anuncio, pliegos y rectificaciones en la <a href="{e(f['official_url'])}" target="_blank" rel="noopener">ficha oficial de la licitación</a>{f' y en la <a href="{e(f["platform_url"])}" target="_blank" rel="noopener">plataforma de contratación</a>' if f.get("platform_url") else ""}.</p>{ONLY_NOTICE if f.get("only_notice") else ""}</section>
+ {envelopes_section(f.get("pro"), docs_url, pdf)}
+ {memoria_section(f.get("pro"), docs_url, pdf)}
+ {partners_section(f.get("pro"), docs_url, pdf)}
  {faq_section(f.get("faq"), docs_url, pdf)}
  <!--ASK2-->
 </main>
@@ -312,6 +452,21 @@ def body(f, idx, pdf=False, local=None, logo=True, pdf_url=None, today=None):
 
 
 CSS = """
+.ex{background:#0b1f3a;color:#fff}.ex .in{padding-top:26px;padding-bottom:22px}.ex h2{margin:0;color:#fff;font-size:22px}.ex h3{color:#e9c75a;font-size:15px;margin:18px 0 8px}.exh{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.go{font-weight:800;font-size:15px;padding:6px 14px;border-radius:999px}.go.hi{background:#22b07d;color:#fff}.go.mid{background:#e9c75a;color:#0b1f3a}.go.lo{background:#e46a4f;color:#fff}
+.exw{margin:12px 0 16px;font-size:16px;line-height:1.55;color:#e5e7eb}.exw b{color:#fff}.exg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.exk{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px}.exk span{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#cbd5e1}.exk b{display:block;font-size:22px;margin:4px 0;color:#e9c75a}.exk p,.exk ol{margin:4px 0 0;font-size:13.5px;color:#e5e7eb;padding-left:18px}.exk p{padding-left:0}
+main .exk{background:var(--soft);border-color:var(--line)}main .exk span{color:var(--muted,#6b7280)}main .exk b{color:var(--navy)}
+.expl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;list-style:none;padding:0;margin:0}.expl li{background:rgba(255,255,255,.07);border-left:3px solid #e9c75a;padding:8px 10px;border-radius:6px;font-size:13.5px}.expl b{display:block;color:#e9c75a}.ex .note{color:#cbd5e1}
+.tps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tp{border:1px solid var(--line);border-left:5px solid #e9c75a;border-radius:10px;padding:10px 12px;background:var(--bg)}.tp.lo{border-left-color:#e46a4f}.tp.hi{border-left-color:#22b07d}.tp b{display:block;margin:2px 0}.tp p{margin:2px 0 0;font-size:14px}
+.tpl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#b45309}.tp.lo .tpl{color:#c2410c}.tp.hi .tpl{color:#15803d}
+.envs{display:grid;gap:12px}.env,.mem{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--bg)}.env h3,.mem h3{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:16px;margin:0 0 6px}
+.chk{list-style:none;padding:0;margin:6px 0 0}.chk li{padding:6px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px;font-size:14px}.chk label{cursor:pointer}.mdl{font-size:11.5px;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.mem{margin-top:10px}.memg{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:14px}.memg ol,.memg ul{margin:4px 0 0;padding-left:20px}
+.mail{border:1px solid var(--line);border-radius:12px;margin-top:12px;overflow:hidden}.mailh{background:var(--soft);padding:8px 14px;font-weight:700}.mail p{margin:8px 14px}.mail pre{white-space:pre-wrap;font:inherit;font-size:14px;margin:0 14px 12px}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--soft)}.simc label{display:block;font-size:14px;margin-bottom:12px}.simc input[type=range]{width:100%}.simc select{display:block;width:100%;margin-top:4px;padding:6px;border-radius:8px;border:1px solid var(--line)}.simc .v{float:right}
+.simt{display:flex;align-items:baseline;gap:8px}.simt b{font-size:44px;color:var(--navy)}.simw{padding:8px 12px;border-radius:8px;font-size:14px;margin:6px 0 10px}.simw.lo{background:#fde8e3;color:#9a3412}.simw.mid{background:#fff4d6;color:#92400e}.simw.hi{background:#e3f6ee;color:#166534}
+@media (max-width:820px){.exg,.tps,.memg,.sim,.chk li{grid-template-columns:minmax(0,1fr)}}
 .ob{background:var(--soft);border-bottom:1px solid var(--line)}.ob .in{padding-top:26px;padding-bottom:22px}.ob h3{font-size:17px;margin:0 0 8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .obk{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}.obn{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;align-items:center;justify-content:center;flex:none}
 .tbs{display:grid;gap:8px}.tb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:center;border-top:1px solid var(--line);padding-top:8px}.tb:first-child{border-top:0}
@@ -414,6 +569,8 @@ main section.sec0{border-bottom:0;padding-top:34px}.sec0 h2{font-size:clamp(24px
 """
 
 PDF_CSS = """
+.ex{break-after:page;border-radius:8px;margin-top:8px}.ex .in{padding:14px 16px}.ex h2{font-size:16pt}.exk b{font-size:14pt}.exk p,.exk ol{font-size:8.5pt}.exw{font-size:10pt}.expl li{font-size:8.5pt}
+.tp,.env,.mem,.mail{break-inside:avoid}.tp p,.chk li,.memg,.mail pre{font-size:8.6pt}.chk input{display:none}.chk li{grid-template-columns:1fr 1.5fr}
 .ob .in{padding:10px 0}.obk{break-inside:avoid;padding:10px 12px;margin-top:8px}.ob h3{font-size:11pt}.tb{grid-template-columns:1.4fr 1fr}.rts{grid-template-columns:repeat(3,1fr)}.tbv .num{min-width:0;font-size:8.5pt}
 .diag{break-inside:avoid;border-radius:8px;margin-top:8px}.dg{padding:14px 16px;gap:14px}.diag h2{font-size:16pt;margin:8px 0}.dpts li{font-size:9pt}.dbtn{display:none}.dr1{padding:12px;box-shadow:none}.dr1 p{margin:0 0 6px;font-size:8.5pt}.dr1 .durl{display:block;color:#e9c75a;font-weight:700}
 @page{size:A4;margin:16mm 15mm 16mm 15mm;@bottom-left{content:"Ullswater Investments · ficha de licitación · www.ullswaterinvestments.com";font:7.5pt Inter,sans-serif;color:#6b7280}
@@ -446,9 +603,10 @@ def main(d):
     d = Path(d)
     f = json.loads((d / "ficha.json").read_text(encoding="utf-8"))
     idx = json.loads((d / "index.json").read_text(encoding="utf-8"))
+    rules = json.loads((d / "reglas.json").read_text(encoding="utf-8")) if (d / "reglas.json").exists() else None
     head = f'<title>{e(f.get("headline") or f["title"])}</title><meta name="claude:viewport-fit-sides" content="cover">'
     fonts = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">'
-    (d / "ficha.html").write_text(f"{head}{fonts}<style>{CSS}</style>{body(f, idx)}", encoding="utf-8")
+    (d / "ficha.html").write_text(f"{head}{fonts}<style>{CSS}</style>{body(f, idx, rules=rules)}", encoding="utf-8")
     html = f'<!doctype html><html lang="es"><head><meta charset="utf-8"><style>{CSS}{PDF_CSS}</style></head><body>{body(f, idx, pdf=True)}</body></html>'
     from weasyprint import HTML
     HTML(string=html).write_pdf(d / "ficha.pdf")

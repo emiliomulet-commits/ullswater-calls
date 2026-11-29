@@ -769,7 +769,9 @@ def build_fichas(write, page, ctx):
                   documents=[dict(label=x.get("name"), local=(ctx["base"] + names[x["file"]]) if x.get("file") in names else None, official=x.get("uri"), pages=x.get("pages"))
                              for x in idx["docs"] if x.get("file")])
         (site / "data" / "es" / "fichas" / f"{i}.json").write_text(json.dumps(f2, ensure_ascii=False), encoding="utf-8")
-        inner = R.body(f, idx, local=lambda x: names.get(x["file"]) or next((y.get("uri") for y in idx["docs"] if y.get("file") == x["file"]), None) or f["official_url"], logo=False, pdf_url=f"/docs/es/{i}/ficha-ullswater-{i}.pdf")
+        rules_i = json.loads((d / "reglas.json").read_text(encoding="utf-8")) if (d / "reglas.json").exists() else None
+        comp_i = D.competition(rules_i) if rules_i and f.get("pro") else None  # «Competencia en obras parecidas» (fichas Opus)
+        inner = R.body(f, idx, rules=rules_i if f.get("pro") else None, comp=comp_i, local=lambda x: names.get(x["file"]) or next((y.get("uri") for y in idx["docs"] if y.get("file") == x["file"]), None) or f["official_url"], logo=False, pdf_url=f"/docs/es/{i}/ficha-ullswater-{i}.pdf")
         inner = inner.replace("Licitaciones › España", '<a href="/es/">Licitaciones</a> › <a href="/es/espana/">España</a>', 1)
         qs = ["¿Qué solvencia piden y cómo la acredito?", "¿Cómo se reparten los 100 puntos?", "¿Qué pasa si oferto un precio muy bajo?", "¿A cuántos lotes me puedo presentar?"]
         strip = ('<section class="fx-ask" id="pregunta"><div class="in"><h2>Pregunta al asistente sobre esta licitación</h2>'
