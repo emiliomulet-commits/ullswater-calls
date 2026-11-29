@@ -1,0 +1,254 @@
+{
+ "schema": 1,
+ "id": "20854543",
+ "reviewed": "2026-11-29",
+ "title": "Sistema de gestión de colas para el Hospital Central de la Defensa",
+ "buyer": "Ministerio de Defensa (CESTIC)",
+ "buyer_key": "Subdirección General de Contratación de Tecnologías de la Información y de las Comunicaciones (TIC)",
+ "province": "Madrid",
+ "cpv": "48180000",
+ "ref": "2026/SP03032007/00000801",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=GGYA%2FLIwO%2Bk2wEhQbcAqug%3D%3D",
+ "deadline": "2026-12-07",
+ "deadline_time": "10:00",
+ "questions_until": "2026-11-25",
+ "questions_cite": "PCAP p.20",
+ "opening_days": null,
+ "opening_cite": "PCAP p.59",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suministro llave en mano: equipos, licencias, red, instalación e integración",
+   "budget": 190000,
+   "months": 2
+  }
+ ],
+ "lots_cite": "PCAP p.53–54",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: contrato único. No se puede dividir por motivos de integración.",
+ "lots_rule_cite": "PCAP p.54",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 285000,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 285.000 € en el mejor de los tres últimos ejercicios",
+   "question": "¿Cuál fue tu volumen anual de negocios en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.60",
+   "proof": "Cuentas anuales depositadas, certificado del Registro de Licitadores, certificado de la AEAT o Modelo 200"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 133000,
+   "label": "Solvencia técnica",
+   "rule": "Suministros de la misma naturaleza (CPV 481) por al menos 133.000 € en el año de mayor ejecución de los últimos tres años",
+   "question": "¿Cuánto has facturado en suministros de software (CPV 481) en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.60",
+   "proof": "Relación de suministros (Anexo XVII) con importe, fecha y destinatario"
+  },
+  {
+   "id": "certificates",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Certificados de buena ejecución",
+   "rule": "Al menos 3 certificados de buena ejecución en la relación de suministros",
+   "question": "¿Cuántos certificados de buena ejecución de suministros similares puedes aportar?",
+   "unit": "",
+   "cite": "PCAP p.60 · PCAP p.114",
+   "proof": "Certificados emitidos por el cliente o declaración con documentos acreditativos"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificado ENS categoría media",
+   "rule": "Certificado de conformidad con el Esquema Nacional de Seguridad de categoría media, vigente durante todo el contrato",
+   "question": "¿Tienes un certificado de conformidad con el ENS de categoría media vigente?",
+   "cite": "PPT p.25",
+   "proof": "Certificado firmado por entidad de certificación"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 70,
+   "formula": "linear_min",
+   "vrv_pct": 75,
+   "pbl": 190000,
+   "how": "70 × (190.000 − oferta) / (190.000 − el menor entre 142.500 € y la oferta más baja). La oferta más baja obtiene 70 y la oferta sin rebaja, 0.",
+   "cite": "PCAP p.63"
+  },
+  {
+   "id": "cv2_1",
+   "kind": "choice",
+   "name": "Llamada al paciente desde el RIS integrada",
+   "pts": 22,
+   "question": "¿Tu solución permite que el técnico llame al paciente desde el RIS, con la llamada provocada por la integración con la cola?",
+   "options": [
+    {
+     "label": "No lo cumple",
+     "pts": 0
+    },
+    {
+     "label": "Lo cumple y lo demuestras con la matriz",
+     "pts": 22
+    }
+   ],
+   "cite": "PCAP p.64 · PPT p.9"
+  },
+  {
+   "id": "cv2_2",
+   "kind": "choice",
+   "name": "Alta manual con mensaje HL7 al HIS",
+   "pts": 8,
+   "question": "¿Tu solución permite dar de alta al paciente de forma manual y envía un mensaje HL7 al HIS con la llegada y los datos de la cita?",
+   "options": [
+    {
+     "label": "No lo cumple",
+     "pts": 0
+    },
+    {
+     "label": "Lo cumple y lo demuestras con la matriz",
+     "pts": 8
+    }
+   ],
+   "cite": "PCAP p.64 · PPT p.20"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 15,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.64",
+  "note": "Dos supuestos: (a) más de un 15 % por debajo de la media (single 25 % sobre presupuesto); (b) más de un 10 % por debajo de la media y técnica un 25 % superior a la media (single 20 % y más del 50 % técnico). Aplicamos el (a)."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 120,
+  "note": "Estimación nuestra para preparar el sobre 1 (DEUC y ENS) y el sobre 3 (oferta y matriz de trazabilidad). No es dato del pliego."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.35 · PCAP p.66–67",
+  "note": "Sin garantía provisional ni complementaria. La definitiva (5 % sobre el precio sin IVA) se retiene del precio."
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Pago único a 30 días de la entrega, previa conformidad, con retención de la garantía en el primer pago",
+   "cite": "PCAP p.71 · PCAP p.67",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora (0,60 € por cada 1.000 € al día) y por incumplimiento parcial (2 %, hasta 10 %)",
+   "cite": "PCAP p.69–70",
+   "weight": 2
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía de tres años con corrección de defectos sin coste",
+   "cite": "PCAP p.74 · PPT p.32",
+   "weight": 1
+  },
+  {
+   "id": "ens",
+   "label": "Certificado ENS de categoría media vigente durante todo el contrato, extensible a la cadena de suministro",
+   "cite": "PPT p.25",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "La solvencia económica puede integrarse. En el criterio de experiencia solo se admite integrar a otras empresas si van a hacer instalación o colocación.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.15 · PCAP p.21 · PCAP p.73"
+ },
+ "specific_checks": [
+  {
+   "text": "Solo cuenta la experiencia con CPV 481 según el texto; comprueba si tus suministros de hardware o red cuentan antes de contar con ellos",
+   "cite": "PCAP p.60 · PCAP p.3"
+  },
+  {
+   "text": "Sin certificado ENS de categoría media vigente no puedes acreditar un requisito técnico del PPT",
+   "cite": "PPT p.25"
+  },
+  {
+   "text": "Las dos mejoras técnicas solo puntúan si se acreditan con la matriz de trazabilidad y documentación; si no, cuentan como no cumplidas",
+   "cite": "PCAP p.64"
+  },
+  {
+   "text": "Una oferta por encima del presupuesto base (190.000 € sin IVA) se rechaza automáticamente",
+   "cite": "PCAP p.13 · PCAP p.63"
+  },
+  {
+   "text": "No presentes más de una oferta ni te integres en dos UTE; eso lleva a no admitir ninguna",
+   "cite": "PCAP p.20"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -6,
+   "task": "Firma el DEUC (Anexo XII) y las declaraciones del sobre 1 (grupo, discapacidad e igualdad, código ético)",
+   "cite": "PCAP p.21–24 · PCAP p.97",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Rellena el Anexo II (oferta económica sin IVA) y la matriz de trazabilidad con la documentación de las dos mejoras",
+   "cite": "PCAP p.25 · PCAP p.63–64 · PCAP p.77",
+   "help": "Calculadora de oferta por rebaja (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Reúne el certificado ENS, la relación de suministros (Anexo XVII) y al menos 3 certificados de buena ejecución",
+   "cite": "PPT p.25 · PCAP p.114",
+   "help": "Lo que te falta según este diagnóstico"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La portada del PCAP da un presupuesto base de 290.900 €, pero el anexo da 190.000 € sin IVA y 229.900 € con IVA",
+   "cite": "PCAP p.4 · PCAP p.57"
+  },
+  {
+   "text": "La cuota de IVA aparece como 39.000 € en el cuadro y 39.900 € en el desglose (cálculo correcto)",
+   "cite": "PCAP p.57–58"
+  },
+  {
+   "text": "La cláusula 19 describe tres sobres y el anexo fija dos sobres, sin juicio de valor",
+   "cite": "PCAP p.21 · PCAP p.65"
+  },
+  {
+   "text": "En la fórmula de mejoras aparece un número 9 suelto. Las dos mejoras suman 30 puntos (22 + 8)",
+   "cite": "PCAP p.64"
+  },
+  {
+   "text": "La solvencia técnica se mide solo con CPV 481; el objeto incluye también CPV 302 y 324",
+   "cite": "PCAP p.3 · PCAP p.60"
+  },
+  {
+   "text": "El presupuesto de la fórmula es 190.000 € sin IVA, pero la cláusula 9 habla de un presupuesto con IVA para el rechazo",
+   "cite": "PCAP p.13 · PCAP p.63"
+  },
+  {
+   "text": "El plazo de preguntas venció el 25 de noviembre de 2026",
+   "cite": "PCAP p.20"
+  }
+ ]
+}

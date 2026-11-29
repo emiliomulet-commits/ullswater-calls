@@ -1,0 +1,296 @@
+{
+ "schema": 1,
+ "id": "20997613",
+ "reviewed": "2026-11-29",
+ "title": "Soporte y mantenimiento de 10 licencias CA-Plex para el Ayuntamiento de Vitoria-Gasteiz",
+ "buyer": "Ayuntamiento de Vitoria-Gasteiz",
+ "buyer_key": "Ayuntamiento de Vitoria-Gasteiz",
+ "province": "Álava",
+ "cpv": "48218000",
+ "ref": "2026/CO_SSUM/0046",
+ "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso766529/es_doc/index.html",
+ "deadline": "2026-12-16",
+ "deadline_time": "14:00",
+ "deadline_cite": "ANU",
+ "questions_until": "2026-12-04",
+ "questions_cite": "PCAP p.17",
+ "opening_days": null,
+ "opening_cite": "PCAP p.18",
+ "platform": "Plataforma de Contratación Pública de Euskadi",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Soporte y mantenimiento de las 10 licencias CA-Plex 7 (sin lotes)",
+   "budget": 44628.09,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.6",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Contrato único sin lotes: prestación que no admite división.",
+ "lots_rule_cite": "PCAP p.6",
+ "requirements": [
+  {
+   "id": "distributor",
+   "kind": "yesno",
+   "label": "Distribuidor autorizado de CA-Plex",
+   "rule": "Ser distribuidor autorizado de CA-Plex",
+   "question": "¿Eres distribuidor autorizado de CA-Plex?",
+   "cite": "PPT p.2",
+   "proof": "El pliego no indica cómo se acredita"
+  },
+  {
+   "id": "broadcom",
+   "kind": "yesno",
+   "label": "Homologación de Broadcom",
+   "rule": "Estar homologada por Broadcom para dar soporte de CA-Plex",
+   "question": "¿Tu empresa está homologada por Broadcom para dar soporte de CA-Plex?",
+   "cite": "PPT p.2",
+   "proof": "El pliego no indica cómo se acredita"
+  },
+  {
+   "id": "experience",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Experiencia en el soporte de CA-Plex",
+   "rule": "Más de 2 años dando ese soporte. Como el diagnóstico exige años completos, se piden 3 o más para no quedarse en el límite",
+   "question": "¿Cuántos años lleva tu empresa dando soporte de CA-Plex?",
+   "unit": "años",
+   "cite": "PPT p.2",
+   "proof": "El pliego no indica cómo se acredita"
+  },
+  {
+   "id": "spanish",
+   "kind": "yesno",
+   "label": "Soporte en castellano",
+   "rule": "El soporte de primer nivel se ofrece en castellano",
+   "question": "¿Podéis dar el soporte de primer nivel en castellano?",
+   "cite": "PPT p.2",
+   "proof": "Compromiso en la oferta"
+  },
+  {
+   "id": "registry",
+   "kind": "yesno",
+   "label": "Inscripción en el Registro de licitadores",
+   "rule": "Inscrita en el Registro Oficial de Licitadores (estatal o de Euskadi) a la fecha final de presentación, o con la solicitud presentada antes de esa fecha",
+   "question": "¿Tu empresa está inscrita en el Registro Oficial de Licitadores (o en el de Euskadi)?",
+   "cite": "PCAP p.1 · PCAP p.22",
+   "proof": "Certificado del Registro y declaración responsable"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 75,
+   "formula": "proportional",
+   "min_max_pct": 10,
+   "how": "Puntos = 75 × (tu baja / baja máxima). La baja máxima es la mayor de las ofertas admitidas; si ninguna supera el 10 %, se usa el 10 %.",
+   "cite": "PCAP p.11"
+  },
+  {
+   "id": "exp_years",
+   "kind": "choice",
+   "name": "Mejora 2.1: experiencia por encima de 5 años",
+   "pts": 10,
+   "question": "¿Cuántos años de experiencia (de la empresa o del equipo, según aclare el órgano) puedes acreditar?",
+   "options": [
+    {
+     "label": "Hasta 5 años",
+     "pts": 0
+    },
+    {
+     "label": "6 años",
+     "pts": 2
+    },
+    {
+     "label": "7 años",
+     "pts": 4
+    },
+    {
+     "label": "8 años",
+     "pts": 6
+    },
+    {
+     "label": "9 años",
+     "pts": 8
+    },
+    {
+     "label": "10 años o más",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.11",
+   "note": "2 puntos por año que supere los 5; sin fracciones; máximo 10. El pliego no aclara si la experiencia es de la empresa o del equipo."
+  },
+  {
+   "id": "consults",
+   "kind": "choice",
+   "name": "Mejora 2.2: consultas fuera del soporte oficial",
+   "pts": 15,
+   "question": "¿Cuántas consultas fuera del soporte oficial puedes garantizar durante la ejecución?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "10 consultas",
+     "pts": 5
+    },
+    {
+     "label": "20 consultas",
+     "pts": 10
+    },
+    {
+     "label": "30 consultas o más",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.11"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.13",
+  "note": "El pliego no fija cifras: remite al artículo 85 del reglamento de contratos. Las 10 unidades porcentuales son un valor orientativo que hay que confirmar con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "Contrato de soporte: el pliego no pide presencia en las dependencias."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.7 · PCAP p.19",
+  "note": "Contradicción: el procedimiento supersimplificado dice que no se exige garantía definitiva."
+ },
+ "risk_flags": [
+  {
+   "id": "language",
+   "label": "Penalidad de 1 % del presupuesto con IVA si las comunicaciones no son bilingües (hasta 5 % o 10 %)",
+   "cite": "PCAP p.35",
+   "weight": 2
+  },
+  {
+   "id": "special",
+   "label": "Penalidad del 3 % al 10 % del precio por incumplir condiciones ambientales o de igualdad",
+   "cite": "PCAP p.36",
+   "weight": 2
+  },
+  {
+   "id": "delay",
+   "label": "Penalidad diaria de 0,60 € por cada 1.000 € por demora",
+   "cite": "PCAP p.39",
+   "weight": 1
+  },
+  {
+   "id": "annual_pay",
+   "label": "Pago anual, con facturación electrónica obligatoria",
+   "cite": "PCAP p.8 · PCAP p.40",
+   "weight": 1
+  },
+  {
+   "id": "insurance",
+   "label": "Seguro de responsabilidad civil con límite de 75.000 € y póliza en 10 días hábiles",
+   "cite": "PCAP p.34",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a medios de otras entidades con compromiso escrito (art. 75 LCSP)",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.16–17 · PCAP p.22 · PCAP p.37"
+ },
+ "specific_checks": [
+  {
+   "text": "Sin ser distribuidor autorizado de CA-Plex y estar homologado por Broadcom no puedes dar el soporte exigido",
+   "cite": "PPT p.2"
+  },
+  {
+   "text": "Una oferta por encima del presupuesto base (44.628,09 € sin IVA) no se admite",
+   "cite": "PCAP p.25"
+  },
+  {
+   "text": "Declaración responsable, oferta y, si subcontratas, Anexo XI, todo en el mismo sobre único y firmado",
+   "cite": "PCAP p.20 · PCAP p.56"
+  },
+  {
+   "text": "No puedes presentar más de una oferta ni figurar en más de una UTE",
+   "cite": "PCAP p.19"
+  },
+  {
+   "text": "Empresas que han participado en la elaboración de las especificaciones no pueden concurrir si eso da trato privilegiado",
+   "cite": "PCAP p.16"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Envía tus preguntas por el correo de consultas antes del 4 de diciembre",
+   "cite": "PCAP p.17",
+   "help": "Plantilla de preguntas (próximamente)"
+  },
+  {
+   "when": -6,
+   "task": "Revisa las respuestas del órgano de contratación (a más tardar el 10 de diciembre)",
+   "cite": "PCAP p.17",
+   "help": "Lista de respuestas pendientes (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Reúne la documentación de requisitos: DNI de quien representa, certificado del Registro de licitadores y declaración responsable",
+   "cite": "PCAP p.21–22",
+   "help": "Checklist de documentación (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Prepara y sube el sobre único: declaración responsable (Anexo I), oferta y mejoras (Anexo X) y, si subcontratas, Anexo XI",
+   "cite": "PCAP p.20 · PCAP p.55–56",
+   "help": "Calculadora de oferta (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La carátula pide garantía definitiva del 5 %, pero el procedimiento supersimplificado dice que no se requiere",
+   "cite": "PCAP p.7 · PCAP p.19"
+  },
+  {
+   "text": "La carátula habla de sobre n.º 3 y de anexo XI dentro de él, pero el apartado 9.2 pone todo en un único sobre",
+   "cite": "PCAP p.7 · PCAP p.20"
+  },
+  {
+   "text": "El pliego exime de solvencia económica y técnica, pero el pliego técnico exige distribuidor autorizado, homologación de Broadcom y más de 2 años de experiencia",
+   "cite": "PCAP p.9 · PPT p.2"
+  },
+  {
+   "text": "El pliego técnico pide soporte en castellano y el administrativo exige comunicaciones bilingües",
+   "cite": "PPT p.2 · PCAP p.35"
+  },
+  {
+   "text": "El valor estimado total aparece como 44.628,08 €, frente a 44.628,09 € de presupuesto sin IVA",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "La hora de cierre (14:00) viene del anuncio de la Plataforma, no de los pliegos",
+   "cite": "ANU · PCAP p.19"
+  },
+  {
+   "text": "El Anexo XI remite a la cláusula 9.2.2 (sobre de juicio de valor, que no aplica) en lugar de la 9.2.3.3",
+   "cite": "PCAP p.56 · PCAP p.26"
+  }
+ ]
+}

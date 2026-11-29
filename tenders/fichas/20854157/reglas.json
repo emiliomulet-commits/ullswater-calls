@@ -1,0 +1,248 @@
+{
+ "schema": 1,
+ "id": "20854157",
+ "reviewed": "2026-11-29",
+ "title": "Consumibles de impresión para 280 impresoras de la Policía Nacional (2027-2030)",
+ "buyer": "Dirección General de la Policía",
+ "buyer_key": "División Económica y Técnica (Cuerpo Nacional de Policía)",
+ "province": "Madrid",
+ "cpv": "30237310",
+ "ref": "Z27IN001/M10",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=L%2B34rPhxDsdPpzdqOdhuWg%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "09:00",
+ "questions_until": null,
+ "questions_cite": null,
+ "opening_days": 20,
+ "opening_cite": "PCAP p.36",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Consumibles y mantenimiento de las 280 impresoras (lote único)",
+   "budget": 688564.8,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.3",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se adjudica un único contrato.",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor año de los 3 últimos de al menos 1.032.847,20 € sin IVA",
+   "question": "¿Cuál fue tu facturación sin IVA en tu mejor año de los últimos tres cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.75,
+   "label": "Solvencia técnica",
+   "rule": "Suministros similares (CPV 302) en los últimos 3 años, con al menos 516.423,60 € sin IVA en el año de mayor ejecución",
+   "question": "¿Cuánto facturaste en suministros del mismo tipo (consumibles o equipos de impresión) en el año de mayor ejecución de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Relación de suministros con importes, fechas y destinatario, y certificados de buena ejecución"
+  },
+  {
+   "id": "vendor",
+   "kind": "yesno",
+   "label": "Autorización del fabricante",
+   "rule": "Autorización del fabricante para el mantenimiento del producto durante todo el contrato (obligación esencial)",
+   "question": "¿Tienes autorización del fabricante de las impresoras para dar su mantenimiento durante los 36 meses del contrato?",
+   "cite": "PCAP p.4–5",
+   "proof": "Carta o certificado de autorización del fabricante"
+  },
+  {
+   "id": "distribution",
+   "kind": "yesno",
+   "label": "Contrato de distribución",
+   "rule": "Contrato de distribución con el propietario de la tecnología ofertada",
+   "question": "¿Tienes un contrato de distribución con el fabricante de la tecnología que ofreces?",
+   "cite": "PCAP p.3",
+   "proof": "Contrato de distribución vigente"
+  },
+  {
+   "id": "coord",
+   "kind": "yesno",
+   "label": "Coordinador del servicio",
+   "rule": "Certificación oficial en un producto del contrato, 4 años en proyectos ITIL o ISTM como jefe de proyecto y título universitario de grado",
+   "question": "¿Tienes una persona con certificación oficial del producto, 4 años de experiencia en proyectos ITIL o ISTM como jefe de proyecto y título universitario de grado?",
+   "cite": "PPT p.4",
+   "proof": "Títulos, certificaciones y experiencia acreditada"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (precio)",
+   "pts": 90,
+   "formula": "proportional",
+   "how": "Puntos = 90 × precio más bajo ÷ tu precio. Techo de licitación 688.564,80 € sin IVA. Sin umbral de saciedad.",
+   "cite": "PCAP p.8"
+  },
+  {
+   "id": "response",
+   "kind": "choice",
+   "name": "Tiempo de reposición del tóner",
+   "pts": 10,
+   "question": "¿En cuántos días laborables entregas el tóner desde el aviso?",
+   "options": [
+    {
+     "label": "2 días laborables (el máximo del pliego)",
+     "pts": 0
+    },
+    {
+     "label": "1 día laborable",
+     "pts": 5
+    },
+    {
+     "label": "Menos de 1 día laborable (mismo día)",
+     "pts": 10
+    }
+   ],
+   "note": "El pliego usa una fórmula lineal entre el plazo más corto y el más largo ofrecidos. Estas opciones son una aproximación; con la oferta real, la puntuación depende de la mejor oferta.",
+   "cite": "PCAP p.8 · PPT p.3"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 15,
+  "two_bidders_pp": 30,
+  "always_pp": 30,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.9",
+  "note": "Con dos licitadores, más de 30 puntos porcentuales sobre la otra oferta. Con tres o más, más de 15 puntos sobre la media (la oferta más cara no cuenta si supera la media en más de 10). Siempre, más de 30 puntos es desproporcionada. Con una sola oferta el pliego no fija parámetro."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 30,
+  "note": "Estimación nuestra, no está en el pliego: gestión mensual del contrato y de incidencias. No hay presencia física pautada."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.5–6 · PCAP p.29–30",
+  "note": "Definitiva: 5 % del presupuesto base sin IVA (34.428,24 €). Complementaria: no prevista en el cuadro (el pliego general permitiría hasta un 5 % adicional)."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 30 % del precio (cuadro) o hasta el 10 % por penalidad y el 50 % en total (pliego general)",
+   "cite": "PCAP p.10 · PCAP p.41",
+   "weight": 2
+  },
+  {
+   "id": "vendor",
+   "label": "Autorización del fabricante durante todo el contrato; si se pierde, se puede resolver",
+   "cite": "PCAP p.4 · PCAP p.5",
+   "weight": 3
+  },
+  {
+   "id": "credit",
+   "label": "Cada anualidad de 2027 a 2030 depende de que haya crédito",
+   "cite": "PCAP p.4",
+   "weight": 2
+  },
+  {
+   "id": "compatibles",
+   "label": "Averías por consumibles compatibles: reparación y sustitución de la máquina a cargo del adjudicatario",
+   "cite": "PPT p.3",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite integrar solvencia de otra empresa, que debe presentar su propia declaración; responde de forma solidaria en la ejecución.",
+  "ute": true,
+  "subcontracting": "Procede. Hay que indicar en la oferta qué partes se subcontratan. La reparación por el proveedor de la tecnología no cuenta como subcontratación.",
+  "cite": "PCAP p.12 · PCAP p.28 · PCAP p.40"
+ },
+ "specific_checks": [
+  {
+   "text": "Mantener la autorización del fabricante durante los 36 meses; si se pierde, el contrato puede resolverse",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "Tener contrato de distribución con el propietario de la tecnología que ofreces",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "Si una empresa tiene 50 o más trabajadores, debe tener plan de igualdad inscrito; si no, prohibición de contratar",
+   "cite": "PCAP p.11 · PCAP p.46"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Consigue la autorización del fabricante y, si hace falta, el contrato de distribución",
+   "cite": "PCAP p.3–5",
+   "help": "Lo que falta según este diagnóstico"
+  },
+  {
+   "when": -8,
+   "task": "Revisa y firma el DEUC y las declaraciones del sobre 1",
+   "cite": "PCAP p.6–7",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo II con el precio sin IVA y con IVA, y el tiempo de reposición (sobre 2)",
+   "cite": "PCAP p.15",
+   "help": "Rebaja recomendada"
+  },
+  {
+   "when": -4,
+   "task": "Prepara la memoria de medidas de seguridad informática y la descripción del suministro (sobre 2)",
+   "cite": "PPT p.8 · PCAP p.15–19",
+   "help": "Plantilla (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Penalidades: el cuadro fija hasta el 30 % del precio, y el pliego general hasta el 10 % por penalidad y el 50 % en total",
+   "cite": "PCAP p.10 · PCAP p.41"
+  },
+  {
+   "text": "Garantía complementaria: el cuadro dice «No prevista» y el pliego general permite hasta un 5 % adicional",
+   "cite": "PCAP p.6 · PCAP p.30"
+  },
+  {
+   "text": "Costes indirectos (13 %) y beneficio (6 %): el texto los sitúa sobre los costes directos, pero las cifras corresponden al total sin IVA",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "Recepción: el cuadro remite al Anexo I del PPT, que es la lista de números de serie y destinos",
+   "cite": "PCAP p.12 · PPT p.9"
+  },
+  {
+   "text": "Medios personales: el apartado 14.3 remite al 7.4 (habilitaciones) en lugar del 7.3 (adscripción de medios)",
+   "cite": "PCAP p.40 · PCAP p.5"
+  },
+  {
+   "text": "Plazo: el PPT habla de 15 días hábiles desde la invitación en la Plataforma; el anuncio fija el 9 de diciembre de 2026 a las 09:00. Confirmar hora y fecha en la Plataforma",
+   "cite": "PPT p.8 · ANUNCIO"
+  },
+  {
+   "text": "La fórmula del criterio de tiempo de reposición (A.2) está mal transcrita en el pliego",
+   "cite": "PCAP p.8"
+  }
+ ]
+}

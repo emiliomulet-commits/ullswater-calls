@@ -1,0 +1,615 @@
+{
+ "schema": 1,
+ "id": "20906368",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento de los sistemas SCADA del aeropuerto de Tenerife Sur",
+ "buyer": "Aena S.M.E., S.A.",
+ "buyer_key": "Aena. Dirección del Aeropuerto de Tenerife Sur",
+ "province": "Santa Cruz de Tenerife",
+ "cpv": "50312600",
+ "ref": "TFS-91/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=PSjYkfy4T79q1DdmE7eaXg%3D%3D",
+ "deadline": "2026-12-04",
+ "deadline_time": "12:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.48",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.58",
+ "platform": "ELICITA (plataforma de Aena)",
+ "envelopes": 3,
+ "judgement_pts": 15,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Mantenimiento de SCADA, PLC y redes del aeropuerto (lote único)",
+   "budget": 83000,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.2–3 · ANX p.5–6",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no aplica límite de lotes.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "equity",
+   "kind": "number_min",
+   "min": 16600,
+   "label": "Patrimonio neto",
+   "rule": "Patrimonio neto del último ejercicio cerrado de al menos 16.600 € (20 % del valor anual medio). Alternativa: seguro de responsabilidad civil profesional de 83.000 €",
+   "question": "¿Cuál es tu patrimonio neto en el último ejercicio cerrado y depositado? (€)",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Cuentas anuales depositadas o certificado del ROLECE"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 174300,
+   "label": "Solvencia técnica",
+   "rule": "Servicios similares en los últimos 5 años con importe anual acumulado en el año de mayor ejecución de al menos el 70 % del valor estimado (174.300 €). Nota: el texto no aclara si la base es el valor estimado o el importe anual",
+   "question": "¿Cuánto facturaste en tu mejor año de los últimos 5 en mantenimiento de sistemas de control, SCADA o red de campo? (€)",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Relación de servicios y certificados de buena ejecución"
+  },
+  {
+   "id": "visit",
+   "kind": "yesno",
+   "label": "Visita obligatoria",
+   "rule": "Haber realizado la visita obligatoria al aeropuerto. Por defecto debía hacerse entre 15 y 20 días hábiles antes del cierre, plazo ya vencido",
+   "question": "¿Habéis hecho ya la visita obligatoria al aeropuerto (o tenéis fecha confirmada por la División)?",
+   "cite": "PCAP p.8",
+   "proof": "Certificado de visita"
+  },
+  {
+   "id": "aveva_si",
+   "kind": "yesno",
+   "label": "Certificación AVEVA System Integrator",
+   "rule": "Tener la certificación System Integrator Certified de AVEVA (criterio de exclusión)",
+   "question": "¿Tenéis la certificación System Integrator Certified de AVEVA vigente?",
+   "cite": "PCAP p.8",
+   "proof": "Certificado del fabricante"
+  },
+  {
+   "id": "manufacturers",
+   "kind": "yesno",
+   "label": "Certificados de fabricantes",
+   "rule": "Certificados de Beckhoff y Schneider con acuerdo de soporte técnico, y personal con conocimientos para el mantenimiento (criterio de exclusión)",
+   "question": "¿Tenéis certificados de Beckhoff y Schneider y un acuerdo de soporte técnico con ellos?",
+   "cite": "PCAP p.8–9",
+   "proof": "Certificados y acuerdo de soporte"
+  },
+  {
+   "id": "cadp",
+   "kind": "yesno",
+   "label": "Personal CADP de AVEVA",
+   "rule": "Técnicos con certificación CADP actualizada en AVEVA (Application Server, OMI, InTouch e Historian)",
+   "question": "¿Tenéis técnicos con certificación CADP de AVEVA actualizada para estos productos?",
+   "cite": "PPT p.8–9 · PPT p.37",
+   "proof": "Certificados personales"
+  }
+ ],
+ "classification": {
+  "note": "Se admite V-03-1 o P-01-1 como alternativa a los medios de solvencia. El pliego no indica cuál es obligatoria.",
+  "cite": "PCAP p.5–6"
+ },
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (sin puntos en la tabla)",
+   "pts": 0,
+   "formula": "linear_min",
+   "how": "El cuadro de puntos no asigna puntos al precio (suma 100 solo con técnicos). El precio se usa en la adjudicación. Confirmar con el órgano.",
+   "cite": "PCAP p.9–14"
+  },
+  {
+   "id": "team_jefe",
+   "kind": "choice",
+   "name": "Jefe de equipo: servicios similares",
+   "pts": 5,
+   "question": "¿Cuántos servicios similares tiene el jefe de equipo como jefe de obra de instalación?",
+   "options": [
+    {
+     "label": "Menos de 2 servicios (no alcanza el mínimo: eliminación)",
+     "pts": 0
+    },
+    {
+     "label": "De 2 a 3 servicios",
+     "pts": 2
+    },
+    {
+     "label": "Más de 3 hasta 5 servicios",
+     "pts": 3
+    },
+    {
+     "label": "Más de 5 servicios",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "team_tecnico",
+   "kind": "choice",
+   "name": "Técnico presencial: años de experiencia",
+   "pts": 10,
+   "question": "¿Cuántos años de experiencia en servicios similares tiene el técnico presencial?",
+   "options": [
+    {
+     "label": "Menos de 2 años (no alcanza el mínimo: eliminación)",
+     "pts": 0
+    },
+    {
+     "label": "De 2 a 3 años",
+     "pts": 4
+    },
+    {
+     "label": "Más de 3 a 5 años",
+     "pts": 7
+    },
+    {
+     "label": "Más de 5 años",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.9–10"
+  },
+  {
+   "id": "team_sys",
+   "kind": "choice",
+   "name": "Responsable de seguridad y salud: años",
+   "pts": 3,
+   "question": "¿Cuántos años de experiencia como responsable de seguridad y salud?",
+   "options": [
+    {
+     "label": "Menos de 2 años",
+     "pts": 0
+    },
+    {
+     "label": "De 2 a 3 años",
+     "pts": 1
+    },
+    {
+     "label": "Más de 3 años",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "team_rso",
+   "kind": "choice",
+   "name": "Responsable de seguridad operacional: años",
+   "pts": 2,
+   "question": "¿Cuántos años de experiencia como responsable de seguridad operacional?",
+   "options": [
+    {
+     "label": "Menos de 2 años",
+     "pts": 0
+    },
+    {
+     "label": "De 2 a 3 años",
+     "pts": 1
+    },
+    {
+     "label": "Más de 3 años",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "sla_informes",
+   "kind": "choice",
+   "name": "Compromiso de informes en plazo",
+   "pts": 5,
+   "question": "¿Presentáis el compromiso de informes en plazo?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "sla_presupuestos",
+   "kind": "choice",
+   "name": "Compromiso de presupuestos en plazo",
+   "pts": 5,
+   "question": "¿Presentáis el compromiso de presupuestos en plazo?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.10–11"
+  },
+  {
+   "id": "sla_h24",
+   "kind": "choice",
+   "name": "Disponibilidad H24",
+   "pts": 10,
+   "question": "¿Presentáis el compromiso de disponibilidad, atención y resolución H24?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.11"
+  },
+  {
+   "id": "sla_nocturno",
+   "kind": "choice",
+   "name": "Trabajos nocturnos incluidos en el precio",
+   "pts": 10,
+   "question": "¿Incluís en el precio los trabajos nocturnos o en horas de baja actividad?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.11"
+  },
+  {
+   "id": "ef_legal",
+   "kind": "choice",
+   "name": "Legalización tras cambios",
+   "pts": 2,
+   "question": "¿Presentáis el compromiso de tramitar la legalización tras cambios?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.11"
+  },
+  {
+   "id": "ef_ot",
+   "kind": "choice",
+   "name": "Órdenes de trabajo en menos de 24 h",
+   "pts": 2,
+   "question": "¿Os comprometéis a rellenar las órdenes de trabajo en menos de 24 horas?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.11–12"
+  },
+  {
+   "id": "ef_stock",
+   "kind": "choice",
+   "name": "Stock mínimo de materiales",
+   "pts": 4,
+   "question": "¿Os comprometéis a mantener el stock mínimo de materiales y a adjuntarlo?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 4
+    }
+   ],
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "ef_medios",
+   "kind": "choice",
+   "name": "Medios auxiliares en el aeropuerto",
+   "pts": 2,
+   "question": "¿Tenéis medios auxiliares disponibles dentro del aeropuerto para correctivos?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "ef_horario",
+   "kind": "choice",
+   "name": "Mantenimiento preventivo en horas de poca afluencia",
+   "pts": 5,
+   "question": "¿Os comprometéis a hacer el preventivo en horas de poca afluencia?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "ef_planos",
+   "kind": "choice",
+   "name": "Planos y documentación actualizados",
+   "pts": 5,
+   "question": "¿Os comprometéis a mantener actualizados los planos y la documentación?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "gar_vehiculo",
+   "kind": "choice",
+   "name": "Vehículo asociado al servicio",
+   "pts": 5,
+   "question": "¿Dispondréis de un vehículo asociado al servicio?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.13"
+  },
+  {
+   "id": "gar_h24",
+   "kind": "choice",
+   "name": "Servicio de atención H24",
+   "pts": 4,
+   "question": "¿Disponéis de un servicio de atención H24?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 4
+    }
+   ],
+   "cite": "PCAP p.13"
+  },
+  {
+   "id": "sos_vehiculos",
+   "kind": "choice",
+   "name": "Vehículos y maquinaria ECO o cero emisiones",
+   "pts": 6,
+   "question": "¿Qué porcentaje de vehículos y maquinaria será ECO o cero emisiones?",
+   "options": [
+    {
+     "label": "No hay vehículos ni maquinaria de estas características",
+     "pts": 0
+    },
+    {
+     "label": "Al menos el 50 % de vehículos ECO o cero emisiones",
+     "pts": 1
+    },
+    {
+     "label": "Todos los vehículos ECO o cero emisiones",
+     "pts": 3
+    },
+    {
+     "label": "Todos los vehículos cero emisiones y el 20 % de máquinas cero emisiones",
+     "pts": 4
+    },
+    {
+     "label": "Todos los vehículos y máquinas cero emisiones",
+     "pts": 6
+    }
+   ],
+   "cite": "PCAP p.13"
+  },
+  {
+   "id": "judge_plan",
+   "kind": "judgement",
+   "name": "Plan de mantenimiento",
+   "pts": 15,
+   "how": "Propuesta de planificación y organización según el personal y la operatividad del aeropuerto. Tramos: 0 a menos de 3; 3 a menos de 6; 6 a menos de 9; 9 a 15.",
+   "cite": "PCAP p.13–14"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 30,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.24–25",
+  "note": "El pliego habla de un 30 % por debajo de la media corregida (MCO), no de 30 puntos. La MCO excluye las ofertas más de un 10 % por encima de la media. Para oferta única no hay criterio en el pliego."
+ },
+ "effort": {
+  "kind": "presence",
+  "weeks_per_building": 52,
+  "default_hours_week": 24,
+  "note": "Tres días presenciales a la semana (24 h). El pliego también permite presencia diaria de 8 horas (40 h/semana) y guardia."
+ },
+ "guarantee": {
+  "provisional_pct": 3,
+  "provisional_eur": 2490,
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.4–5 · PCAP p.25"
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 5 % por incumplir compromisos ofertados y de 0,60 € diarios por cada 1.000 € de retraso",
+   "cite": "PCAP p.38–39",
+   "weight": 3
+  },
+  {
+   "id": "salaries",
+   "label": "Penalidad del 10 % por salarios o condiciones inferiores al convenio",
+   "cite": "PCAP p.40",
+   "weight": 3
+  },
+  {
+   "id": "subrogation",
+   "label": "Subrogación de 4 trabajadores y penalidad del 10 % si no se entrega la información",
+   "cite": "PCAP p.46 · PPT p.61–62",
+   "weight": 2
+  },
+  {
+   "id": "safety",
+   "label": "Penalidades por seguridad operacional y medio ambiente (hasta el 50 % del precio)",
+   "cite": "PCAP p.97–99 · PCAP p.106–108",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Pago a 30 días naturales con factura electrónica en FACe y retención de pagos por penalidades",
+   "cite": "PCAP p.74 · PCAP p.207",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la integración de solvencia con compromiso firmado de la entidad que cede la solvencia. No se puede completar la solvencia de dos licitadores a la vez.",
+  "ute": true,
+  "subcontracting": "Permitida hasta el 50 %. Mantenimiento de PLC y SCADA de SCADA CE y SIEB, y suministro de repuestos, no subcontratables.",
+  "cite": "PCAP p.6–8 · PCAP p.29–30"
+ },
+ "specific_checks": [
+  {
+   "text": "Visita obligatoria al aeropuerto (criterio de exclusión). Por defecto, entre 15 y 20 días hábiles antes del cierre: ya ha pasado. Pedir fecha por correo.",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "Certificado de System Integrator de AVEVA (criterio de exclusión)",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "Certificados de Beckhoff y Schneider con acuerdo de soporte técnico (criterio de exclusión)",
+   "cite": "PCAP p.8–9"
+  },
+  {
+   "text": "Trabajos críticos (PLC y SCADA de SCADA CE y SIEB, repuestos) con medios propios o de la UTE",
+   "cite": "PCAP p.7–8"
+  },
+  {
+   "text": "Mantener la plantilla y medios ofertados; un cambio sin autorización puede suponer penalidad",
+   "cite": "PPT p.21 · PPT p.36–38"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -5,
+   "task": "Pedir fecha de la visita obligatoria por correo a la División y confirmar que cabe",
+   "cite": "PCAP p.8",
+   "help": "Plazo por defecto ya vencido: consultar al órgano"
+  },
+  {
+   "when": -4,
+   "task": "Sobre DA: DEUC, declaración de confidencialidad (Anexo XXI) y garantía provisional de 2.490 € en fichero aparte",
+   "cite": "PCAP p.54–56 · PCAP p.162",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Sobre DT: plan de mantenimiento, medios humanos y materiales, certificados y compromisos de servicio, sin datos económicos",
+   "cite": "PCAP p.57 · PCAP p.9–14",
+   "help": "Checklist de puntos por criterio (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Sobre OE: Anexo II con precio del capítulo 1 y capítulos 2 y 3 sin rebaja",
+   "cite": "PCAP p.57–58 · PCAP p.137–138",
+   "help": "Simulador de rebaja (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La visita obligatoria tiene un plazo por defecto (15–20 días hábiles antes del cierre) ya vencido con el cierre del 4 de diciembre",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "Los 100 puntos son técnicos y el precio no aparece en la tabla, aunque el precio se usa en la adjudicación y en la baja anormal",
+   "cite": "PCAP p.9–14 · PCAP p.24 · PCAP p.68"
+  },
+  {
+   "text": "En el PPT el capítulo 1 con 4.500 €/mes suma 77.000 €, no 83.000 €; el ejemplo usa 5.000 €/mes",
+   "cite": "PPT p.49–50 · PCAP p.2"
+  },
+  {
+   "text": "El Cuadro indica «con impuestos» 88.810 €; el PCAP habla de IVA y la memoria de IGIC. La diferencia equivale al 7 %",
+   "cite": "PCAP p.2 · PCAP p.1 · ANX2 p.5"
+  },
+  {
+   "text": "El umbral de 60 puntos técnicos aparece como «Sí procede» pero no se distingue la casilla marcada",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "Seguro de responsabilidad profesional: 83.000 € en el apartado 12 frente a 600.000 € por siniestro en el apartado 21",
+   "cite": "PCAP p.5 · PCAP p.34–35"
+  },
+  {
+   "text": "Subcontratación: el PCAP prohíbe subcontratar SCADA CE y SIEB, pero el PPT permite subcontratar con autorización",
+   "cite": "PCAP p.7–8 · PPT p.41"
+  },
+  {
+   "text": "Certificaciones: el PCAP pide certificados solo de Beckhoff y Schneider; el PPT exige además Hirschmann, ISA/IEC 62443 y CADP de AVEVA",
+   "cite": "PCAP p.8–9 · PPT p.8–9 · PPT p.37–38"
+  },
+  {
+   "text": "Solvencia técnica: no está claro si el 70 % se aplica sobre el valor estimado (174.300 €) o sobre el importe anual (58.100 €)",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "Clasificación: se citan dos vías y no se marca cuál es obligatoria",
+   "cite": "PCAP p.5–6"
+  },
+  {
+   "text": "Los datos de salarios y convenios son informativos y no contractuales, y el PPT cita dos convenios distintos sin aclarar cuál aplica",
+   "cite": "PPT p.38 · PPT p.61–62 · PCAP p.89–90"
+  }
+ ]
+}

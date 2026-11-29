@@ -1,0 +1,211 @@
+{
+ "schema": 1,
+ "id": "20997610",
+ "reviewed": "2026-11-29",
+ "title": "Licencias Microsoft 365 y Power Platform para el sector público vasco",
+ "buyer": "EJIE, S.A. (Sociedad Informática del Gobierno Vasco)",
+ "buyer_key": "EJIE, S.A. - Sociedad Informática del Gobierno Vasco",
+ "province": "Álava",
+ "cpv": "48920000",
+ "ref": "EJIE-2026-154",
+ "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso766539/es_doc/index.html",
+ "deadline": "2026-12-09",
+ "deadline_time": "10:00",
+ "questions_until": null,
+ "questions_cite": "",
+ "opening_days": null,
+ "opening_cite": "",
+ "platform": "Plataforma de licitación electrónica de Gobierno Vasco",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Todas las suscripciones Microsoft (lote único)",
+   "budget": 133391.4,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.11",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: una sola adjudicación por empresa.",
+ "lots_rule_cite": "PCAP p.11",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos el presupuesto del contrato sin IVA, en el mejor de los 3 últimos años",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año de los últimos tres, sin IVA?",
+   "unit": "€",
+   "cite": "PCAP p.30",
+   "proof": "Certificación registral de cuentas"
+  },
+  {
+   "id": "similar",
+   "kind": "yesno",
+   "label": "Solvencia técnica",
+   "rule": "Al menos un suministro de igual o similar naturaleza que incluya alguna de estas licencias, con importe, fecha y destinatario (sin importe mínimo en el pliego)",
+   "question": "¿Has suministrado licencias Microsoft similares a estas para algún cliente, con importe, fecha y destinatario?",
+   "cite": "PCAP p.31",
+   "proof": "Certificados de buena ejecución o declaración con documentos"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificado ENS",
+   "rule": "Certificado de conformidad con el ENS de categoría media en vigor; si solo revendes licencias, el del fabricante que cubra los sistemas del servicio",
+   "question": "¿Tienes el certificado ENS de categoría media en vigor, o el del fabricante que cubre los sistemas del servicio?",
+   "cite": "PCAP p.26–27 · PCAP p.38",
+   "proof": "Certificado emitido por organismo independiente"
+  },
+  {
+   "id": "igualdad",
+   "kind": "yesno",
+   "label": "Plan de igualdad",
+   "rule": "Si tienes más de 50 personas trabajadoras, plan de igualdad inscrito en el registro",
+   "question": "¿Tienes más de 50 personas trabajadoras? Si es así, ¿tu plan de igualdad está inscrito?",
+   "cite": "PCAP p.35 · PCAP p.59",
+   "proof": "Certificado de inscripción del plan de igualdad"
+  },
+  {
+   "id": "dpa",
+   "kind": "yesno",
+   "label": "Adenda de protección de datos del fabricante",
+   "rule": "Si hay datos personales (licencias SaaS), DPA firmado por el fabricante conforme al art. 28 RGPD",
+   "question": "¿Podrás aportar el DPA firmado por el fabricante?",
+   "cite": "PCAP p.25 · PCAP p.35–36",
+   "proof": "DPA firmado por el fabricante"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Precio del pedido inicial",
+   "pts": 100,
+   "formula": "linear_min",
+   "how": "Gana la oferta de menor precio global del pedido inicial. El pliego no fija fórmula de puntos; el simulador reparte en proporción al precio más bajo.",
+   "cite": "PCAP p.39",
+   "note": "El pliego adjudica solo por precio; la fórmula de puntos es una aproximación nuestra."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.39",
+  "note": "Con dos ofertas el pliego usa 20 puntos sobre la otra oferta; con una sola, 25 % sobre el presupuesto base. Conviene confirmar con EJIE si la media incluye todas las ofertas."
+ },
+ "effort": null,
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.12",
+  "note": "El pliego no prevé garantía complementaria por baja anormal."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades con tope del 10 % por nivel de servicio, seguridad y retrasos",
+   "cite": "PCAP p.20–24 · PCAP p.80",
+   "weight": 2
+  },
+  {
+   "id": "ens",
+   "label": "Certificado ENS obligatorio (propio o del fabricante); sin él la oferta queda excluida",
+   "cite": "PCAP p.27 · PCAP p.38",
+   "weight": 3
+  },
+  {
+   "id": "volume",
+   "label": "Pedidos adicionales no garantizados: solo se cobra lo que se pide",
+   "cite": "PCAP p.50 · PCAP p.109",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "El pliego permite basarse en la solvencia de otras entidades con DEUC propio y de la tercera, y exige acreditar la disponibilidad efectiva de los medios. No fija límite de uso.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.24 · PCAP p.62 · PCAP p.83"
+ },
+ "specific_checks": [
+  {
+   "text": "Oferta con máximo 2 decimales, sin decimales ocultos, sin celdas vacías y sin alterar el modelo del Anexo I; si no, se excluye",
+   "cite": "PCAP p.30"
+  },
+  {
+   "text": "Ninguna oferta puede superar el presupuesto máximo ni los precios unitarios máximos",
+   "cite": "PCAP p.18 · PCAP p.66"
+  },
+  {
+   "text": "El DEUC indica subcontratación sin cuantías; las cuantías van solo en el archivo de fórmulas",
+   "cite": "PCAP p.83"
+  },
+  {
+   "text": "Tabla completa de software (SKU, métrica, fechas, distribuidor) en PDF firmado",
+   "cite": "PCAP p.37–38"
+  },
+  {
+   "text": "Pedidos adicionales activados en un máximo de 2 días hábiles desde el pedido",
+   "cite": "PCAP p.12"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Reúne el DEUC, los documentos de solvencia y el certificado ENS (propio o del fabricante)",
+   "cite": "PCAP p.24–26 · PCAP p.30–31",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Prepara la tabla completa de software (SKU, métrica, fechas) en PDF firmado",
+   "cite": "PCAP p.37–38",
+   "help": "Lista de productos (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo I con los precios unitarios y revisa decimales y celdas",
+   "cite": "PCAP p.29–30 · PCAP p.107–108",
+   "help": "Revisión automática del formato (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Confirma con el fabricante el DPA y la autorización de licenciamiento (Anexo XVII)",
+   "cite": "PCAP p.35–36 · PCAP p.145–147",
+   "help": ""
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El Anexo I suma los pedidos adicionales máximos a 133.391,40 €, igual que el presupuesto total, mientras el pliego fija el importe variable en 108.098,64 €",
+   "cite": "PCAP p.15 · PCAP p.108–109"
+  },
+  {
+   "text": "El texto general prevé dos archivos electrónicos, pero la cláusula 25 indica que con solo fórmulas la documentación va en el archivo de fórmulas",
+   "cite": "PCAP p.29 · PCAP p.48"
+  },
+  {
+   "text": "La apertura del archivo de fórmulas no es pública según la cláusula 53, pero se hace en acto público según la cláusula 55.3",
+   "cite": "PCAP p.65 · PCAP p.67"
+  },
+  {
+   "text": "El pliego cita el Anexo XXII (IA), pero el anexo es el XIX",
+   "cite": "PCAP p.26 · PCAP p.156"
+  },
+  {
+   "text": "No aparece plazo para preguntas. La hora del cierre (10:00) procede de los datos del anuncio, no de los pliegos",
+   "cite": "PCAP p.2"
+  }
+ ]
+}

@@ -1,0 +1,382 @@
+{
+ "schema": 1,
+ "id": "20864002",
+ "reviewed": "2026-11-29",
+ "title": "Plataforma de administración electrónica para la Diputación de Alicante y entes vinculados",
+ "buyer": "Diputación Provincial de Alicante",
+ "buyer_key": "Presidencia de la Diputación Provincial de Alicante",
+ "province": "Alicante",
+ "cpv": "48311000",
+ "ref": "MIX5O-224/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=eIO5AkdCMP9%2BF6L2uCfUWg%3D%3D",
+ "deadline": "2026-12-07",
+ "deadline_time": "23:59",
+ "questions_until": "2026-11-29",
+ "questions_cite": "PCAP p.34",
+ "opening_days": null,
+ "opening_cite": "PCAP p.34 (sin fecha indicada)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 45,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Plataforma completa (sin lotes)",
+   "budget": 570247.93,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.13 · PCAP p.18",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: el contrato es una unidad funcional.",
+ "lots_rule_cite": "PCAP p.13",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 3235537.19,
+   "label": "Solvencia económica",
+   "rule": "Volumen de negocios en el mejor de los tres últimos años cerrados de al menos 1,5 veces el valor estimado (2.157.024,79 €)",
+   "question": "¿Cuál fue tu volumen de negocios en tu mejor año de los tres últimos cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.45–46 · PCAP p.50–51",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil",
+   "note": "Regla supletoria del artículo 87.3 LCSP, porque el pliego no concreta la solvencia. Si se aplica al valor anual medio, el mínimo sería 808.884,30 €. Confirmar con el órgano."
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 1509917.35,
+   "label": "Solvencia técnica",
+   "rule": "Servicios de igual o similar naturaleza (CPV 483, 723 o 725) en los tres últimos años, con importe anual acumulado en el año de mayor ejecución de al menos el 70 % del valor estimado",
+   "question": "¿Cuánto facturaste en servicios de software, implantación o soporte en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.45–46 · PCAP p.50–51",
+   "proof": "Certificados de buena ejecución",
+   "note": "Regla supletoria. El pliego no aclara si el 70 % se aplica al valor estimado o a la anualidad media."
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Dos personas distintas (director de proyecto y consultor de implantación), cada una con al menos 2 proyectos análogos en 5 años",
+   "question": "¿Tienes dos personas distintas que hayan participado cada una en al menos 2 implantaciones similares en los últimos 5 años?",
+   "cite": "PCAP p.46–47 · PPT p.29",
+   "proof": "Certificados de la empresa cliente con personal, duración, importe anualizado y objeto"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificación ENS",
+   "rule": "Certificado de conformidad con el ENS en categoría ALTA, emitido por entidad acreditada por el CCN",
+   "question": "¿Tu plataforma tiene certificado ENS de categoría ALTA emitido por una entidad acreditada por el CCN?",
+   "cite": "PPT p.30 · PPT p.33",
+   "proof": "Certificado ENS"
+  },
+  {
+   "id": "sara",
+   "kind": "yesno",
+   "label": "Punto de Presencia SARA",
+   "rule": "Condición de Punto de Presencia de la red SARA, o acceso por un PdP habilitado",
+   "question": "¿Tienes la condición de Punto de Presencia de la red SARA o acceso a través de uno?",
+   "cite": "PPT p.21 · PPT p.31",
+   "proof": "Documento de la Secretaría General de Administración Digital"
+  },
+  {
+   "id": "sir",
+   "kind": "yesno",
+   "label": "Integración SIR certificada",
+   "rule": "Superar la certificación SIR y figurar en el listado de instalaciones certificadas",
+   "question": "¿Tu plataforma ya está certificada para el registro SIR?",
+   "cite": "PPT p.20 · PPT p.31",
+   "proof": "Listado de instalaciones certificadas SIR"
+  },
+  {
+   "id": "cpd",
+   "kind": "yesno",
+   "label": "Centros de datos",
+   "rule": "CPD principal TIER IV y secundario TIER III, con disponibilidad mínima de 99,995 % y 99,982 %",
+   "question": "¿Tus centros de datos son TIER IV (principal) y TIER III (secundario), con disponibilidad mínima del 99,995 % y 99,982 %?",
+   "cite": "PPT p.30–32",
+   "proof": "Informes de ubicación y certificación de nivel TIER"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (precio total con IVA)",
+   "pts": 25,
+   "formula": "linear_min",
+   "how": "Escala por tramos de baja: 0,01–1,99 % = 25 % de los puntos; 2,00–3,99 % = 50 %; 4,00–5,99 % = 75 %; desde 6,00 % = 100 %. El resto, interpolación lineal entre la mayor baja y cero.",
+   "cite": "PCAP p.25",
+   "note": "La escala por tramos no está clara sobre cómo se combina con la interpolación. Confirmar con el órgano."
+  },
+  {
+   "id": "mc",
+   "kind": "choice",
+   "name": "Jornadas de mejora continua por encima de 15",
+   "pts": 5,
+   "question": "¿Cuántas jornadas de mejora continua ofreces además de las 15 mínimas?",
+   "options": [
+    {
+     "label": "15 jornadas (mínimo)",
+     "pts": 0,
+     "jornadas": 15
+    },
+    {
+     "label": "30 jornadas o más (umbral de saciedad)",
+     "pts": 5,
+     "jornadas": 30
+    }
+   ],
+   "cite": "PCAP p.25–26",
+   "note": "Proporcional a la mejor oferta: (ofertadas − 15) × 5 / (mejor − 15). Tope de saciedad en 30 jornadas."
+  },
+  {
+   "id": "cita",
+   "kind": "choice",
+   "name": "Módulo de gestión de cita previa",
+   "pts": 10,
+   "question": "¿Incluyes un módulo de cita previa para la atención presencial?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.26"
+  },
+  {
+   "id": "video",
+   "kind": "choice",
+   "name": "Módulo de atención por videoconferencia",
+   "pts": 10,
+   "question": "¿Incluyes un módulo de atención por videoconferencia con grabación archivada en el expediente?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.26"
+  },
+  {
+   "id": "analytics",
+   "kind": "choice",
+   "name": "Módulo de analítica de datos",
+   "pts": 5,
+   "question": "¿Incluyes un módulo de analítica de datos con licencias para todos los usuarios sin coste?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.26 · PCAP p.28",
+   "note": "La cabecera y la suma de 55 puntos dicen 5. El texto de la fórmula dice 10. Usamos 5."
+  },
+  {
+   "id": "j_sede",
+   "kind": "judgement",
+   "name": "Calidad funcional de la Sede Electrónica",
+   "pts": 8,
+   "how": "Coherencia sede-carpeta-registro (2), personalización (2), usabilidad (2), integración con notificaciones, firma y expediente (2).",
+   "cite": "PCAP p.27"
+  },
+  {
+   "id": "j_tramit",
+   "kind": "judgement",
+   "name": "Modelo de tramitación y motor procedimental",
+   "pts": 9,
+   "how": "Circuitos configurables (2), parametrización sin desarrollo (3), integración archivística (2), orientación al dato (2).",
+   "cite": "PCAP p.27"
+  },
+  {
+   "id": "j_firma",
+   "kind": "judgement",
+   "name": "Firma electrónica",
+   "pts": 10,
+   "how": "Firma en la nube (2), HSM y CEN/ETSI (2), portafirmas web y móvil (2), gestión de certificados (2), firmas longevas (2).",
+   "cite": "PCAP p.27–28"
+  },
+  {
+   "id": "j_colegiados",
+   "kind": "judgement",
+   "name": "Órganos colegiados",
+   "pts": 10,
+   "how": "Integración con expediente y actas (3), automatización de convocatorias y acuerdos (3), garantías telemáticas (2), grabaciones (2).",
+   "cite": "PCAP p.27"
+  },
+  {
+   "id": "j_seguridad",
+   "kind": "judgement",
+   "name": "Seguridad y protección de datos",
+   "pts": 8,
+   "how": "ENS, RGPD e ISO 27701 (2), auditoría (2), anonimato y trazabilidad (2), evidencias (2).",
+   "cite": "PCAP p.27–28"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 15,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.31–32",
+  "note": "La baja que se compara es la suma de la baja de precio y de las deducciones por módulos (a2 a a5). Ofrecer módulos aumenta la baja aparente. Confirmar la fórmula con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de dedicación ni de presencia. Solo exige personal in situ durante la Fase 1."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.57–58 · artículo 107.1 LCSP",
+  "note": "El pliego remite al artículo 107.1 LCSP sin escribir el porcentaje. Garantía provisional: no. Complementaria: no se establece."
+ },
+ "risk_flags": [
+  {
+   "id": "essential",
+   "label": "Reversibilidad y entrega de datos como obligación esencial: resolución y garantías en riesgo",
+   "cite": "PPT p.25–26 · PCAP p.70",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora, SLA y entrega de datos",
+   "cite": "PCAP p.62 · PPT p.23–25",
+   "weight": 2
+  },
+  {
+   "id": "processor",
+   "label": "Encargado de tratamiento de datos: contrato, ubicación de servidores y obligaciones esenciales",
+   "cite": "PCAP p.12 · PCAP p.69",
+   "weight": 2
+  },
+  {
+   "id": "migration",
+   "label": "Migración llave en mano, incluida negociación con el proveedor saliente",
+   "cite": "PPT p.28",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con declaración del Anexo VI y compromiso escrito de la entidad.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.43–44 · PCAP p.48 · PCAP p.51 · PCAP p.71–72"
+ },
+ "specific_checks": [
+  {
+   "text": "Los dos perfiles (director de proyecto y consultor de implantación) deben ser personas distintas, con 2 proyectos análogos cada una en 5 años, acreditados con certificado de la empresa cliente",
+   "cite": "PCAP p.46–47 · PPT p.29"
+  },
+  {
+   "text": "El certificado ENS de categoría ALTA y los demás certificados técnicos deben presentarse con la oferta",
+   "cite": "PPT p.30–31"
+  },
+  {
+   "text": "Los medios de prueba (memoria técnica) van en el sobre de criterios automáticos; si van en otro, la oferta se rechaza",
+   "cite": "PCAP p.30"
+  },
+  {
+   "text": "Ningún dato de criterios automáticos puede ir en el sobre de juicio de valor, o la oferta se rechaza",
+   "cite": "PCAP p.30 · PCAP p.55"
+  },
+  {
+   "text": "La memoria de juicio de valor no puede superar el límite de páginas: 25 según el PCAP y 15 según el PPT. Las páginas de más no se valoran",
+   "cite": "PCAP p.28 · PPT p.30"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -8,
+   "task": "Enviar preguntas a la Plataforma sobre las contradicciones (memoria, sobre de medios de prueba, analítica, CIF del consorcio del Plan Zonal 11, desglose del precio)",
+   "cite": "PCAP p.34",
+   "help": "Lista de preguntas (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Preparar la memoria técnica y la documentación técnica (ENS, CPD, SARA, SIR, ENI, PCSP, API) para el sobre de criterios automáticos",
+   "cite": "PPT p.30–31 · PCAP p.30",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -5,
+   "task": "Reunir certificados de experiencia del director de proyecto y del consultor de implantación (2 proyectos cada uno en 5 años)",
+   "cite": "PCAP p.46–47",
+   "help": "Plantilla de certificado (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Preparar la memoria de juicio de valor (45 puntos, máximo de páginas según la contradicción)",
+   "cite": "PCAP p.28 · PCAP p.54–55",
+   "help": "Esquema de memoria (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Rellenar el Anexo técnico-económico con precio y módulos (sobre de criterios automáticos)",
+   "cite": "PPT p.38 · PCAP p.25–26",
+   "help": "Simulador de baja (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Preparar el DEUC y las declaraciones responsables (sobre de requisitos previos)",
+   "cite": "PCAP p.47–48 · PCAP p.54",
+   "help": "Borrador del DEUC (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP fija la memoria de juicio de valor en 25 páginas y el PPT en 15 páginas",
+   "cite": "PCAP p.28 · PPT p.30"
+  },
+  {
+   "text": "El PCAP dice que los medios de prueba van en el sobre de requisitos previos y, en otro punto, que solo pueden ir en el sobre de criterios automáticos",
+   "cite": "PCAP p.30 · PCAP p.54"
+  },
+  {
+   "text": "El criterio a.5 (analítica) figura con 5 puntos en la cabecera y 10 en la fórmula",
+   "cite": "PCAP p.26 · PCAP p.28"
+  },
+  {
+   "text": "El desglose del precio del anexo final del PCAP (34.724,63 € y 444.475,31 €) no coincide con el de la cláusula 3 y el PPT (41.322,31 € y 528.925,62 €)",
+   "cite": "PCAP p.127 · PCAP p.18 · PPT p.38"
+  },
+  {
+   "text": "La tabla de anualidades presenta 690.000 € (con IVA) como importe de ejecución y hay una anualidad de 2028 para un contrato de un año",
+   "cite": "PCAP p.14 · PCAP p.59–60"
+  },
+  {
+   "text": "El CIF del Consorcio del Plan Zonal 11 es P0300054A en el PCAP y P0300055A en el PPT",
+   "cite": "PCAP p.11 · PPT p.3"
+  },
+  {
+   "text": "La solvencia no está concretada en el pliego y la regla supletoria admite dos lecturas (valor estimado total o valor anual medio)",
+   "cite": "PCAP p.45–46"
+  },
+  {
+   "text": "La fecha de cierre (7 de diciembre de 2026, 23:59) viene del anuncio y no aparece en los pliegos",
+   "cite": "ANUNCIO"
+  }
+ ]
+}

@@ -1,0 +1,302 @@
+{
+ "schema": 1,
+ "id": "20967457",
+ "reviewed": "2026-11-29",
+ "title": "Almacén automático de medicamentos para la farmacia del Hospital Lozano Blesa de Zaragoza",
+ "buyer": "Servicio Aragonés de Salud (Sector Zaragoza III)",
+ "buyer_key": "Gerencia Sector Sanitario de Zaragoza 3",
+ "province": "Zaragoza",
+ "cpv": "33100000",
+ "ref": "SAS_Z3_2026_INV_005",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=VuIedZxjWgI36J9Lctlsuw%3D%3D",
+ "deadline": "2026-12-31",
+ "deadline_time": "09:30",
+ "questions_until": null,
+ "questions_cite": null,
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 25,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suministro, instalación, integración y garantía de 2 años del almacén automático",
+   "budget": 63500,
+   "months": null
+  }
+ ],
+ "lots_cite": "PCAP p.1 · PCAP p.47",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no aplica límite de lotes.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen de negocios del mejor año de los tres últimos de al menos 1,5 veces la anualidad media sin IVA",
+   "question": "¿Cuál fue tu volumen de negocios global en tu mejor año entre 2023 y 2025?",
+   "unit": "€",
+   "cite": "PCAP p.39",
+   "proof": "Declaración responsable del licitador y cuentas anuales"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Suministros similares en los tres últimos años por al menos el 70 % del presupuesto sin IVA en el año de mayor ejecución",
+   "question": "¿Cuál es el importe anual acumulado de suministros similares en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.40",
+   "proof": "Relación de suministros y certificados con importe, fecha y destinatario"
+  },
+  {
+   "id": "registry",
+   "kind": "yesno",
+   "label": "Inscripción en el registro de licitadores",
+   "rule": "Inscrito en el Registro de Licitadores de Aragón o en el ROLECE antes del cierre (o solicitud admitida)",
+   "question": "¿Estás inscrito en el Registro de Licitadores de Aragón o en el ROLECE?",
+   "cite": "PCAP p.38",
+   "proof": "Certificado de inscripción"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Seguridad de la información (ENS)",
+   "rule": "Cumplir el Esquema Nacional de Seguridad (RD 311/2022) y la política de seguridad del Gobierno de Aragón",
+   "question": "¿Tu empresa y tu solución cumplen el Esquema Nacional de Seguridad?",
+   "cite": "PCAP p.29",
+   "proof": "Declaración y documentación de seguridad"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de riesgos profesionales",
+   "rule": "Seguro vigente hasta el cierre con compromiso de renovación. El importe mínimo no figura en el pliego",
+   "question": "¿Tienes un seguro de responsabilidad civil por riesgos profesionales vigente hasta el cierre de ofertas?",
+   "cite": "PCAP p.39",
+   "proof": "Póliza y recibo"
+  },
+  {
+   "id": "medios",
+   "kind": "yesno",
+   "label": "Adscripción de medios",
+   "rule": "Compromiso de medios personales y materiales que se mantendrán durante el contrato. El Anexo V no lista los medios",
+   "question": "¿Puedes comprometer a los medios personales y materiales que requiere el contrato durante toda la ejecución?",
+   "cite": "PCAP p.43",
+   "proof": "Compromiso de adscripción firmado"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 50,
+   "formula": "linear_min",
+   "k_pct": null,
+   "single_k_pct": null,
+   "how": "Hasta 50 puntos según una fórmula de raíz cúbica frente a la oferta más baja. 0 puntos para la oferta igual al presupuesto",
+   "cite": "PCAP p.49",
+   "note": "La fórmula del pliego es de raíz cúbica respecto a la oferta más baja. El motor usa una aproximación lineal hasta confirmar la fórmula con el órgano."
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 15,
+   "question": "¿Cuántos meses de garantía adicional ofreces?",
+   "options": [
+    {
+     "label": "0 meses adicionales",
+     "pts": 0
+    },
+    {
+     "label": "12 meses adicionales",
+     "pts": 8
+    },
+    {
+     "label": "24 meses adicionales",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.49"
+  },
+  {
+   "id": "schedule",
+   "kind": "choice",
+   "name": "Horario de trabajo fuera de jornada",
+   "pts": 10,
+   "question": "¿Te comprometes a trabajar fuera del horario habitual cuando el centro lo necesite?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.49"
+  },
+  {
+   "id": "technical",
+   "kind": "judgement",
+   "name": "Calidad del equipo y prestaciones (juicio de valor)",
+   "pts": 25,
+   "how": "Capacidad y configuración (hasta 8), ergonomía y seguridad (hasta 7), funcionalidades del software (hasta 5), solución de instalación (hasta 5). Mínimo 13 puntos",
+   "cite": "PCAP p.47–48",
+   "note": "Valorado por servicios técnicos del órgano con juicio de valor. Sin fórmula."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.50",
+  "note": "El pliego remite a los seis supuestos del Reglamento de 2001, sin porcentajes. No hay umbral fijo: no se calcula la baja anormal hasta confirmarlo con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 30,
+  "note": "Estimación orientativa del esfuerzo de preparación (no viene del pliego)"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.3 · PCAP p.19",
+  "note": "Garantía complementaria no exigida. Garantía provisional no mencionada."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 10 % por plazos, compromisos de la oferta y cumplimiento defectuoso",
+   "cite": "PCAP p.52",
+   "weight": 2
+  },
+  {
+   "id": "integration",
+   "label": "Integración obligatoria con Farmatools, bidireccional, con pruebas de aceptación",
+   "cite": "ANX p.1–2 · ANX p.7",
+   "weight": 3
+  },
+  {
+   "id": "deadline",
+   "label": "Cierre de ofertas y entrega del equipo el mismo día (31 de diciembre de 2026)",
+   "cite": "Anuncio · PPT p.8",
+   "weight": 3
+  },
+  {
+   "id": "warranty_support",
+   "label": "Garantía de 2 años con mantenimiento integral sin coste y respuesta en 24 horas",
+   "cite": "PPT p.6 · PCAP p.3",
+   "weight": 2
+  },
+  {
+   "id": "cyber",
+   "label": "Notificar incidentes en menos de 24 horas y corregir vulnerabilidades críticas en una semana",
+   "cite": "PCAP p.29–30",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El Anexo IV tiene una pregunta sobre completar la solvencia de otra empresa sin respuesta marcada. El pliego no lo confirma.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.13 · PCAP p.22 · PCAP p.40"
+ },
+ "specific_checks": [
+  {
+   "text": "Si incluyes precio o datos del sobre C en el sobre AB, quedas excluido",
+   "cite": "PCAP p.16"
+  },
+  {
+   "text": "La propuesta técnica necesita al menos 13 de 25 puntos para seguir",
+   "cite": "PCAP p.48"
+  },
+  {
+   "text": "El Anexo VII se firma con el precio en letra y en número, y la DRU con representante con poder suficiente",
+   "cite": "PCAP p.35 · PCAP p.46"
+  },
+  {
+   "text": "Los compromisos de garantía y horario ofertados son penalizables si no se cumplen",
+   "cite": "PCAP p.52"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Confirma tu inscripción en el Registro de Licitadores de Aragón o en el ROLECE",
+   "cite": "PCAP p.38",
+   "help": "Lo que hay que tener antes del cierre"
+  },
+  {
+   "when": -8,
+   "task": "Prepara la DRU y el DEUC para el sobre AB",
+   "cite": "PCAP p.13 · PCAP p.35–37",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -6,
+   "task": "Prepara la propuesta técnica del equipo y la documentación técnica (Anexo IX, 25 puntos)",
+   "cite": "PCAP p.47–48",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el Anexo VII con el precio y los compromisos de garantía y horario (sobre C)",
+   "cite": "PCAP p.46 · PCAP p.49",
+   "help": "Rebaja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El apartado E da un valor estimado de 61.983,47 € sin IVA, mientras que el presupuesto y el anuncio dan 63.500 €",
+   "cite": "PCAP p.2 · PCAP p.1"
+  },
+  {
+   "text": "La oferta cierra el 31 de diciembre de 2026 y el suministro debe estar entregado el mismo día, sin margen para adjudicar y formalizar",
+   "cite": "Anuncio · PPT p.8 · PCAP p.20"
+  },
+  {
+   "text": "El Anexo VII incluye criterios (garantía adicional, mano de obra por hora, desplazamiento) que no están en el Anexo X",
+   "cite": "PCAP p.46 · PCAP p.49"
+  },
+  {
+   "text": "La fórmula del precio se extrae mal del PDF: confirmar si es de raíz cúbica",
+   "cite": "PCAP p.49"
+  },
+  {
+   "text": "El cuadro remite a los Anexos XIV (modificaciones) y V (medios), que están en blanco",
+   "cite": "PCAP p.3 · PCAP p.43 · PCAP p.55"
+  },
+  {
+   "text": "El cuadro indica recurso especial, pero el art. 44 LCSP fija 100.000 € para suministros y el contrato tiene 63.500 €",
+   "cite": "PCAP p.4 · PCAP p.30 · PCAP p.9"
+  },
+  {
+   "text": "La casilla del sistema de presentación (Plataforma o gestor blockchain de Aragón) no se lee con claridad",
+   "cite": "PCAP p.1 · PCAP p.11–12"
+  },
+  {
+   "text": "La casilla de prórroga y de revisión de precios no se lee: el pliego no indica duración de prórroga ni fórmula",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "No hay plazo de preguntas publicado en el pliego",
+   "cite": "PCAP p.1–58"
+  }
+ ]
+}

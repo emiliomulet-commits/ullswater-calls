@@ -1,0 +1,355 @@
+{
+ "schema": 1,
+ "id": "20997587",
+ "reviewed": "2026-11-29",
+ "title": "Ampliación de discos NL-SAS de la cabina del Hospital Vall d'Hebron",
+ "buyer": "Institut Català de la Salut (Hospital Universitari Vall d'Hebron)",
+ "buyer_key": "ICS - Hospital Universitari Vall Hebron",
+ "province": "Barcelona",
+ "cpv": "30233130",
+ "ref": "CS/AH01/1101488952/26/PSS",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/08207b70-df9b-49e7-814e-0c971306a5fd/300945442",
+ "deadline": "2026-12-09",
+ "deadline_time": "14:00",
+ "questions_until": "2026-11-27",
+ "questions_cite": "PCAP19 p.12",
+ "opening_days": null,
+ "opening_cite": "PCAP19 p.16 (el pliego no indica el plazo)",
+ "platform": "Plataforma de Serveis de Contractació Pública (Sobre Digital)",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Discos NL-SAS, instalación y garantía (lote único)",
+   "budget": 59504.0,
+   "months": null
+  }
+ ],
+ "lots_cite": "PCAP2 p.1",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no aplica límite de lotes por licitador.",
+ "lots_rule_cite": "PCAP2 p.1",
+ "requirements": [
+  {
+   "id": "reli",
+   "kind": "yesno",
+   "label": "Inscripción en RELI o ROLECE",
+   "rule": "Estar inscrito en RELI o ROLECE a la fecha final de presentación de ofertas",
+   "question": "¿Estás inscrito en el RELI o en el ROLECE a la fecha de cierre?",
+   "cite": "PCAP19 p.8 · PCAP19 p.13",
+   "proof": "Certificado de inscripción"
+  },
+  {
+   "id": "declaracion",
+   "kind": "yesno",
+   "label": "Declaración responsable",
+   "rule": "No estar incurso en prohibición de contratar y disponer de las autorizaciones necesarias",
+   "question": "¿Puedes firmar la declaración responsable sin estar incurso en prohibición de contratar?",
+   "cite": "PCAP9 p.1 · PCAP19 p.13",
+   "proof": "Anexo 9 firmado"
+  },
+  {
+   "id": "capacidad",
+   "kind": "yesno",
+   "label": "Capacidad mínima ofertada",
+   "rule": "Oferta de al menos 150 TiB útiles netos adicionales en cada uno de los dos emplazamientos, con cálculo detallado",
+   "question": "¿Puedes ofrecer al menos 150 TiB netos adicionales en cada emplazamiento, con el cálculo de discos, protección y reservas?",
+   "cite": "PPT p.1–2",
+   "proof": "Cálculo de capacidad por emplazamiento en la oferta"
+  },
+  {
+   "id": "garantia",
+   "kind": "yesno",
+   "label": "Soporte del fabricante",
+   "rule": "Soporte oficial del fabricante de al menos 3 años desde la recepción, cobertura 9x5 y respuesta NBD",
+   "question": "¿Puedes acreditar un soporte oficial del fabricante de al menos 3 años, con cobertura 9x5 y respuesta el siguiente día laborable?",
+   "cite": "PPT p.4",
+   "proof": "Acreditación de la cobertura contratada"
+  },
+  {
+   "id": "plazos",
+   "kind": "yesno",
+   "label": "Plazos de entrega e instalación",
+   "rule": "Entrega en un máximo de 8 semanas desde la firma e instalación en un máximo de 4 semanas desde la recepción",
+   "question": "¿Puedes entregar en 8 semanas como máximo e instalar en 4 semanas como máximo?",
+   "cite": "PPT p.4",
+   "proof": "Plan de entrega en la oferta"
+  },
+  {
+   "id": "seguro",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Póliza de responsabilidad civil para los riesgos de la actividad en las instalaciones del ICS (importe según cuadro de características, no incluido)",
+   "question": "¿Tienes una póliza de responsabilidad civil que cubra la actividad en las instalaciones del ICS?",
+   "cite": "PCAP19 p.33",
+   "proof": "Póliza y recibo"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 42,
+   "formula": "proportional",
+   "note": "La fórmula aparece como imagen en el anexo 4 y no se puede leer en el texto. Confirmar con el órgano antes de presentar la oferta.",
+   "how": "Puntúa el precio; la fórmula figura como imagen en el anexo y no se puede verificar en el texto",
+   "cite": "PCAP4 p.1"
+  },
+  {
+   "id": "capacity",
+   "kind": "choice",
+   "name": "Capacidad adicional (TiB útiles por emplazamiento)",
+   "pts": 24,
+   "question": "¿Cuántos TiB útiles adicionales por emplazamiento ofreces por encima de los 150 mínimos?",
+   "options": [
+    {
+     "label": "150 TiB (el mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "+12 TiB",
+     "pts": 6
+    },
+    {
+     "label": "+24 TiB",
+     "pts": 12
+    },
+    {
+     "label": "+48 TiB o más",
+     "pts": 24
+    }
+   ],
+   "note": "El pliego dice 0,5 puntos por TiB por emplazamiento, con máximo de 24. Interpretamos que las opciones se miden por emplazamiento. Confirmar.",
+   "cite": "PCAP4 p.2"
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Ampliación de la garantía",
+   "pts": 12,
+   "question": "¿Cuántos meses de garantía ofreces por encima de los 3 años mínimos?",
+   "options": [
+    {
+     "label": "3 años (el mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "+6 meses",
+     "pts": 3
+    },
+    {
+     "label": "+12 meses",
+     "pts": 6
+    },
+    {
+     "label": "+24 meses o más",
+     "pts": 12
+    }
+   ],
+   "cite": "PCAP4 p.2"
+  },
+  {
+   "id": "delivery",
+   "kind": "choice",
+   "name": "Plazo de entrega del material",
+   "pts": 12,
+   "question": "¿En cuántas semanas entregas todo el material desde la firma?",
+   "options": [
+    {
+     "label": "8 semanas (el máximo)",
+     "pts": 0
+    },
+    {
+     "label": "7 semanas",
+     "pts": 2
+    },
+    {
+     "label": "6 semanas",
+     "pts": 4
+    },
+    {
+     "label": "5 semanas",
+     "pts": 6
+    },
+    {
+     "label": "4 semanas",
+     "pts": 8
+    },
+    {
+     "label": "3 semanas",
+     "pts": 10
+    },
+    {
+     "label": "2 semanas o menos",
+     "pts": 12
+    }
+   ],
+   "cite": "PCAP4 p.2"
+  },
+  {
+   "id": "install",
+   "kind": "choice",
+   "name": "Plazo de instalación de toda la solución",
+   "pts": 10,
+   "question": "¿En cuántas semanas instalas y pones en marcha toda la solución desde la recepción?",
+   "options": [
+    {
+     "label": "4 semanas (el máximo)",
+     "pts": 0
+    },
+    {
+     "label": "3 semanas",
+     "pts": 5
+    },
+    {
+     "label": "2 semanas o menos",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP4 p.2"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "two_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP6 p.1",
+  "note": "El anexo 6 fija 10 puntos para 3 o más ofertas y 25 % si hay una sola. El anexo 4 dice 15 puntos para excluir ofertas de la media. Hay contradicción; conviene confirmarlo con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "Suministro e instalación. El pliego no fija horas de trabajo: el esfuerzo lo marca el plan de intervención y las pruebas (PPT 2–3)."
+ },
+ "guarantee": {
+  "definitive_pct": null,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP19 p.6",
+  "note": "El pliego no lo indica en el texto recibido (cuadro de características no incluido)."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades del 10 % por pedido no entregado y del 10 % del total por paralización",
+   "cite": "PCAP8 p.1",
+   "weight": 3
+  },
+  {
+   "id": "supply_guarantee",
+   "label": "No se pueden cambiar referencias o componentes sin visto bueno del ICS",
+   "cite": "PCAP7 p.1",
+   "weight": 2
+  },
+  {
+   "id": "production",
+   "label": "Instalación en producción solo en ventanas autorizadas por el Servei TIC",
+   "cite": "PPT p.2–3",
+   "weight": 2
+  },
+  {
+   "id": "resolution",
+   "label": "Dos incumplimientos en dos meses pueden llevar a resolver; prohibición de contratar hasta 3 años si es grave",
+   "cite": "PCAP8 p.1",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no lo indica en el texto recibido (depende del cuadro de características).",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP19 p.9 · PCAP19 p.31"
+ },
+ "specific_checks": [
+  {
+   "text": "Antes de firmar hay que declarar dónde estarán los servidores y desde dónde se prestará el servicio",
+   "cite": "PCAP7 p.1"
+  },
+  {
+   "text": "Para equipos de almacenamiento, formulario de divulgación de fábricas en 25 días laborables desde la formalización",
+   "cite": "PCAP7 p.1"
+  },
+  {
+   "text": "El sistema EDI debe estar operativo antes de formalizar",
+   "cite": "PCAP8 p.1"
+  },
+  {
+   "text": "Cada empresa solo puede presentar una proposición; no puede estar en una UTE y presentarse sola",
+   "cite": "PCAP19 p.12"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Revisa y firma la declaración responsable (sobre único)",
+   "cite": "PCAP9 p.1 · PCAP15 p.1",
+   "help": "Modelo del anexo 9"
+  },
+  {
+   "when": -5,
+   "task": "Prepara la oferta técnica (capacidad, garantía, plazos) y la oferta económica",
+   "cite": "PCAP14 p.1 · PPT p.2",
+   "help": "Simulador de capacidad útil por emplazamiento (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Calcula la capacidad útil por emplazamiento: discos, protección, reservas y resultado neto",
+   "cite": "PPT p.2",
+   "help": "Pendiente de herramienta"
+  },
+  {
+   "when": -3,
+   "task": "Revisa subcontratación, UTE y certificado RELI/ROLECE si aplica",
+   "cite": "PCAP19 p.13 · PCAP13 p.1 · PCAP11 p.1",
+   "help": ""
+  },
+  {
+   "when": -2,
+   "task": "Da de alta la oferta en Sobre Digital, guarda las claves de cada sobre y envía con margen",
+   "cite": "PCAP19 p.10–11",
+   "help": "Consejo: envía la huella antes del cierre y el archivo completo en 24 horas"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El cuadro de características no figura en los documentos: solvencia, garantías, duración, sistema de precio, pagos y penalidades de plazo dependen de él",
+   "cite": "PCAP19 p.6–14"
+  },
+  {
+   "text": "Umbral de baja: 15 puntos en el anexo 4 y 10 en el anexo 6 para 3 o más ofertas",
+   "cite": "PCAP4 p.1 · PCAP6 p.1"
+  },
+  {
+   "text": "La fórmula de precio aparece como imagen y no se puede leer en el texto",
+   "cite": "PCAP4 p.1"
+  },
+  {
+   "text": "Sobre único frente a los anexos técnico y económico; el anexo 15 no figura",
+   "cite": "PCAP19 p.13 · PCAP14 p.1"
+  },
+  {
+   "text": "El criterio de capacidad dice «0,5 puntos por TiB, por emplazamiento»: no queda claro si se suma en total o por emplazamiento",
+   "cite": "PCAP4 p.2"
+  },
+  {
+   "text": "La cláusula 48 menciona el recurso especial, pero el importe está por debajo del umbral del artículo 44 LCSP",
+   "cite": "PCAP19 p.34"
+  },
+  {
+   "text": "El punto 3.1 habla de dos emplazamientos y el punto 4 indica entrega en las dependencias del área TIC",
+   "cite": "PPT p.2 · PPT p.4"
+  },
+  {
+   "text": "El plazo de preguntas venció el 27 de noviembre de 2026",
+   "cite": "PCAP19 p.12"
+  }
+ ]
+}

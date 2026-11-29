@@ -1,0 +1,248 @@
+{
+ "schema": 1,
+ "id": "21009384",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento de antenas y líneas de transmisión de los BAM en el Arsenal de Las Palmas",
+ "buyer": "Intendente de Las Palmas (Armada)",
+ "buyer_key": "Intendente de Las Palmas",
+ "province": "Las Palmas",
+ "cpv": "50334400",
+ "ref": "2026/AR45U/00002375",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=d%2FT2%2B6gJsr6ExvMJXBMHHQ%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "11:00",
+ "questions_until": null,
+ "questions_cite": "El pliego no fija plazo para preguntas (PCAP p.16)",
+ "opening_days": null,
+ "opening_cite": "El pliego no indica fecha de apertura (PCAP p.20)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Mantenimiento y reparación de equipos de comunicaciones de los BAM (no se divide)",
+   "budget": 10000.0,
+   "months": 6
+  }
+ ],
+ "lots_cite": "PCAP p.43",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se adjudica un único contrato a un único licitador.",
+ "lots_rule_cite": "PCAP p.43 · ANX2 p.2",
+ "requirements": [
+  {
+   "id": "rolecsp",
+   "kind": "yesno",
+   "label": "Registro de licitadores",
+   "rule": "Estar inscrito en el Registro Oficial de Licitadores y Empresas Clasificadas en la fecha de cierre",
+   "question": "¿Estás inscrito en el Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público, y tienes completos los datos adicionales de la Plataforma?",
+   "cite": "PCAP p.13 · PCAP p.17",
+   "proof": "Certificado de inscripción en el registro"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Póliza mínima de 50.000 € que no excluya las instalaciones militares; si hay franquicia, declararla",
+   "question": "¿Tienes una póliza de responsabilidad civil de al menos 50.000 € que cubra instalaciones militares?",
+   "cite": "PCAP p.62",
+   "proof": "Póliza o compromiso de entregarla antes de empezar"
+  },
+  {
+   "id": "cae",
+   "kind": "yesno",
+   "label": "Documentación de prevención (CAE)",
+   "rule": "Tener al día la documentación de prevención que exige el Arsenal para la empresa y para cada trabajador",
+   "question": "¿Tienes al día la documentación de prevención de riesgos que exige el Arsenal para tu empresa y tus trabajadores?",
+   "cite": "ANX4 p.1–2 · PPT p.3",
+   "proof": "Evaluación de riesgos, seguro de accidentes, TC1 y TC2, contrato del servicio de prevención, documentación de trabajadores"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Descuento sobre la mano de obra",
+   "pts": 95,
+   "formula": "linear_min",
+   "vrv_pct": 75,
+   "how": "Un único % de descuento para las tres categorías. Fórmula lineal con valor de referencia (VRV) del 75 % del precio máximo. El descuento no puede bajar de los costes laborales del convenio.",
+   "note": "La fórmula del pliego usa importes en euros y el VRV no aparece en el texto; hay que confirmarla con el órgano antes de simular puntos.",
+   "cite": "PCAP p.48–49"
+  },
+  {
+   "id": "response",
+   "kind": "choice",
+   "name": "Capacidad de respuesta",
+   "pts": 3,
+   "question": "¿En cuántos días naturales puede tu equipo atender una petición de mantenimiento o reparación?",
+   "options": [
+    {
+     "label": "1 día natural",
+     "pts": 3
+    },
+    {
+     "label": "2 días naturales",
+     "pts": 1.5
+    },
+    {
+     "label": "3 días naturales",
+     "pts": 0.75
+    },
+    {
+     "label": "Más de 3 días",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.49 · PCAP p.69"
+  },
+  {
+   "id": "iso",
+   "kind": "choice",
+   "name": "Certificados ISO",
+   "pts": 2,
+   "question": "¿Qué certificados ISO emitidos por organismo acreditado por ENAC tienes?",
+   "options": [
+    {
+     "label": "ISO 14001 (gestión ambiental)",
+     "pts": 0.8
+    },
+    {
+     "label": "ISO 9001 (calidad)",
+     "pts": 0.6
+    },
+    {
+     "label": "ISO 45001 (seguridad y salud)",
+     "pts": 0.6
+    },
+    {
+     "label": "Ninguno",
+     "pts": 0
+    }
+   ],
+   "note": "El pliego lista 40/30/30 puntos sin aclarar si se suman; lo interpretamos como suma (máximo 2 puntos). Confirmar con el órgano.",
+   "cite": "PCAP p.50 · PCAP p.69"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 30,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.50",
+  "note": "El pliego fija la baja anormal en un 30 % sobre el presupuesto de ejecución (no sobre la media), o un 25 % con más del 90 % de los puntos de los demás criterios. El engine debe aplicar el umbral sobre el presupuesto; el 50 % de aceptación es un supuesto nuestro."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas ni número de intervenciones; el esfuerzo depende de las averías y revisiones que pida el Arsenal."
+ },
+ "guarantee": {
+  "definitive_pct": null,
+  "abnormal_extra_pct": null,
+  "cite": "El pliego no fija garantía definitiva ni provisional (PCAP p.52 remite al art. 110 LCSP)",
+  "note": "No hay porcentaje en los documentos."
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Pagos parciales con 10 días de verificación y hasta 30 días de pago; suspensión tras 4 meses de demora",
+   "cite": "PCAP p.29 · PCAP p.59",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por respuesta fuera de plazo (5 %), leve 2 %, grave 5 %, muy grave 10 %, y 0,60 € por cada 1.000 € de demora",
+   "cite": "PCAP p.52–54",
+   "weight": 2
+  },
+  {
+   "id": "credit",
+   "label": "Adjudicación sujeta a crédito de 2027 (tramitación anticipada)",
+   "cite": "PCAP p.12 · PCAP p.46",
+   "weight": 1
+  },
+  {
+   "id": "cae",
+   "label": "Reunión diaria de coordinación en el Arsenal; sin asistencia pueden negar el trabajo ese día",
+   "cite": "PPT p.3",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no exige solvencia, así que no hay nada que integrar.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.19 · PCAP p.60–61 · PCAP p.71"
+ },
+ "specific_checks": [
+  {
+   "text": "Subcontratar sin comunicarlo o sin cumplir el plazo de 20 días puede costar entre el 15 % y el 50 % del subcontrato",
+   "cite": "PCAP p.56–57"
+  },
+  {
+   "text": "Acudir cada día a la reunión de coordinación de actividades empresariales; sin asistencia pueden negar el trabajo ese día",
+   "cite": "PPT p.3"
+  },
+  {
+   "text": "Contratar y responsabilizarte de los andamios (1.610 € del presupuesto)",
+   "cite": "PPT p.2 · PCAP p.45"
+  },
+  {
+   "text": "Declaración REACH y adhesión al código ético de Defensa antes de la adjudicación",
+   "cite": "PCAP p.21"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -6,
+   "task": "Revisa y firma la declaración responsable (Anexo II) y la declaración de grupo empresarial (Anexo V)",
+   "cite": "PCAP p.18 · PCAP p.66–67 · PCAP p.75",
+   "help": "Borrador de declaraciones (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Prepara el descuento sobre la mano de obra, la capacidad de respuesta y los certificados ISO en el Anexo III",
+   "cite": "PCAP p.69 · PCAP p.48–50",
+   "help": "Simulador de descuento (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Reúne la documentación de prevención exigida por el Arsenal (evaluación de riesgos, seguro, TC1/TC2, RC y documentos de cada trabajador)",
+   "cite": "ANX4 p.1–2 · PPT p.3",
+   "help": "Lista de comprobación CAE (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El pliego menciona el IVA en la cláusula general, pero el Anexo I dice que el contrato está exento de IGIC; la tabla de presupuesto también muestra un «IGIC 7 %» con 0 € y un total incluido confuso",
+   "cite": "PCAP p.11 · PCAP p.42 · PCAP p.44"
+  },
+  {
+   "text": "La fórmula del descuento usa importes en euros, pero el licitador ofrece un porcentaje; la tabla de valores de referencia (VRV) no aparece en el texto",
+   "cite": "PCAP p.49"
+  },
+  {
+   "text": "La baja anormal se refiere al «presupuesto de ejecución» sin definirlo",
+   "cite": "PCAP p.50"
+  },
+  {
+   "text": "La hora de cierre no figura en los pliegos; los datos del anuncio indican las 11:00",
+   "cite": "PCAP p.16"
+  },
+  {
+   "text": "La adjudicación queda condicionada al crédito de 2027 (tramitación anticipada)",
+   "cite": "PCAP p.12 · ANX3 p.1"
+  },
+  {
+   "text": "El Anexo I califica el contrato como mixto (51 % servicios y 49 % suministros), pero el CPV y el objeto son de servicios",
+   "cite": "PCAP p.42"
+  }
+ ]
+}

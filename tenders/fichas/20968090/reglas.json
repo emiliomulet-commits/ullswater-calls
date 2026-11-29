@@ -1,0 +1,306 @@
+{
+ "schema": 1,
+ "id": "20968090",
+ "reviewed": "2026-11-29",
+ "title": "Suministro de licencias Office 365 para el Ayuntamiento de Puertollano",
+ "buyer": "Ayuntamiento de Puertollano",
+ "buyer_key": "Alcaldía del Ayuntamiento de Puertollano",
+ "province": "Ciudad Real",
+ "cpv": "48000000",
+ "ref": "23389/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=MFYULiC%2Faw1Vq4S9zvaQpQ%3D%3D",
+ "deadline": "2026-12-04",
+ "deadline_time": "23:00",
+ "questions_until": null,
+ "questions_cite": "El pliego no fija plazo de preguntas",
+ "opening_days": null,
+ "opening_cite": "PCAP p.11",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suministro de 40 licencias Office 365 y mantenimiento de 4 años",
+   "budget": 23801.64,
+   "months": 48
+  }
+ ],
+ "lots_cite": "PCAP p.4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: el contrato no se divide.",
+ "lots_rule_cite": "PCAP p.4",
+ "requirements": [
+  {
+   "id": "roc",
+   "kind": "yesno",
+   "label": "Inscripción en ROLECE",
+   "rule": "Estar inscrito en el Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público en la fecha final de presentación",
+   "question": "¿Tu empresa está inscrita en el ROLECE (Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público)?",
+   "cite": "PCAP p.5–6",
+   "proof": "Certificado del ROLECE en vigor"
+  },
+  {
+   "id": "insurance",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Póliza por importe no inferior al precio del contrato, con vigencia durante todo el contrato",
+   "question": "¿Qué importe cubre tu seguro de responsabilidad civil?",
+   "unit": "€",
+   "cite": "PCAP p.15",
+   "proof": "Póliza y recibo en vigor"
+  },
+  {
+   "id": "objeto_social",
+   "kind": "yesno",
+   "label": "Objeto social",
+   "rule": "El objeto social debe comprender la actividad del contrato",
+   "question": "¿El objeto social de tu empresa incluye el suministro de software y licencias?",
+   "cite": "PCAP p.7",
+   "proof": "Estatutos inscritos en el Registro Mercantil"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 70,
+   "formula": "power_min",
+   "exponent": 0.1667,
+   "k_pct": null,
+   "single_k_pct": null,
+   "how": "Puntuación = 70 × [(A − B) / (A − C)]^(1/6). A = presupuesto (23.801,64 €), B = tu oferta, C = oferta más baja. La más baja recibe 70 puntos.",
+   "note": "El exponente 1/6 viene del pliego (texto «exp (1/6)»).",
+   "cite": "PCAP p.13"
+  },
+  {
+   "id": "training",
+   "kind": "choice",
+   "name": "Bolsa de horas de formación y soporte especializado",
+   "pts": 15,
+   "question": "¿Cuántas horas de formación gratuita sobre Office 365 y Teams ofreces?",
+   "options": [
+    {
+     "label": "0 horas",
+     "pts": 0
+    },
+    {
+     "label": "1 hora",
+     "pts": 1
+    },
+    {
+     "label": "2 horas",
+     "pts": 2
+    },
+    {
+     "label": "3 horas",
+     "pts": 3
+    },
+    {
+     "label": "4 horas",
+     "pts": 4
+    },
+    {
+     "label": "5 horas",
+     "pts": 5
+    },
+    {
+     "label": "6 horas",
+     "pts": 6
+    },
+    {
+     "label": "7 horas",
+     "pts": 7
+    },
+    {
+     "label": "8 horas",
+     "pts": 8
+    },
+    {
+     "label": "9 horas",
+     "pts": 9
+    },
+    {
+     "label": "10 horas",
+     "pts": 10
+    },
+    {
+     "label": "11 horas",
+     "pts": 11
+    },
+    {
+     "label": "12 horas",
+     "pts": 12
+    },
+    {
+     "label": "13 horas",
+     "pts": 13
+    },
+    {
+     "label": "14 horas",
+     "pts": 14
+    },
+    {
+     "label": "15 horas",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.13 · PCAP p.36"
+  },
+  {
+   "id": "extra_licenses",
+   "kind": "choice",
+   "name": "Licencias adicionales sin coste",
+   "pts": 15,
+   "question": "¿Cuántas licencias adicionales sin coste ofreces?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "1 licencia",
+     "pts": 5
+    },
+    {
+     "label": "2 licencias",
+     "pts": 10
+    },
+    {
+     "label": "3 licencias",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.13 · PCAP p.36"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.14",
+  "note": "El pliego no fija el umbral; remite al art. 85 RGLCAP. Usamos 10 puntos como valor de referencia. Confirmar con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 6,
+  "note": "Estimación para preparar declaraciones, póliza y oferta. No hay visita ni obra."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.5",
+  "note": "El pliego no exige garantía definitiva. No menciona garantía provisional."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades por retraso en la entrega (una semana) y por faltas graves y muy graves",
+   "cite": "PCAP p.21–22",
+   "weight": 2
+  },
+  {
+   "id": "data",
+   "label": "Tratamiento de datos como encargado: brechas en 48 horas y accesos accidentales en 36 horas",
+   "cite": "PCAP p.26 · PCAP p.28",
+   "weight": 2
+  },
+  {
+   "id": "ens",
+   "label": "Medidas del Esquema Nacional de Seguridad (Anexo II) que el Ayuntamiento puede comprobar",
+   "cite": "PCAP p.32",
+   "weight": 1
+  },
+  {
+   "id": "payment",
+   "label": "Pago contra lo recibido; el pliego no fija plazo de pago",
+   "cite": "PCAP p.20",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": false,
+  "integration_note": "No aplica: la solvencia se acredita solo con la inscripción en ROLECE",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.9 · PCAP p.14 · PCAP p.19"
+ },
+ "specific_checks": [
+  {
+   "text": "Entregar las 40 licencias en el plazo de una semana desde el día hábil siguiente a la formalización; un retraso de menos de 3 días hábiles es leve",
+   "cite": "PCAP p.5 · PCAP p.21"
+  },
+  {
+   "text": "Enviar la oferta completa en 24 horas si la Plataforma emite justificante de huella digital; si no, se considera retirada",
+   "cite": "PCAP p.8–9"
+  },
+  {
+   "text": "Tener implantadas las medidas del Anexo II del Esquema Nacional de Seguridad",
+   "cite": "PCAP p.32"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -4,
+   "task": "Comprueba que sigues inscrito en el ROLECE y pide el certificado",
+   "cite": "PCAP p.5–6 · PCAP p.15",
+   "help": "Inscripción obligatoria a la fecha final de presentación"
+  },
+  {
+   "when": -3,
+   "task": "Confirma la póliza de responsabilidad civil por importe no inferior al precio del contrato",
+   "cite": "PCAP p.15",
+   "help": "Póliza vigente durante todo el contrato"
+  },
+  {
+   "when": -2,
+   "task": "Rellena el Anexo I (declaración responsable) y el Anexo II (oferta económica con horas de formación y licencias extra)",
+   "cite": "PCAP p.9–10 · PCAP p.33–36",
+   "help": "Elige las horas y licencias antes de firmar"
+  },
+  {
+   "when": -1,
+   "task": "Presenta la oferta completa con margen. Si sale huella digital, envía el contenido completo en 24 horas",
+   "cite": "PCAP p.8–9",
+   "help": "Presentación solo por la Plataforma"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El título dice «Business Standard» y el cuerpo del pliego y el PPT dicen «Empresa Standard». Confirmar el producto exacto antes de cotizar",
+   "cite": "PCAP p.1 · PCAP p.2 · PPT p.1"
+  },
+  {
+   "text": "El calendario del PPT cubre 2026 a 2030 (5 años), pero el contrato dura 4 años",
+   "cite": "PPT p.3 · PCAP p.4"
+  },
+  {
+   "text": "El PPT anuncia un desglose por operaciones que no aparece en el documento",
+   "cite": "PPT p.3"
+  },
+  {
+   "text": "No queda claro si el límite de precio que excluye ofertas incluye el IVA",
+   "cite": "PCAP p.4 · PCAP p.12"
+  },
+  {
+   "text": "El seguro debe cubrir el «precio del contrato»; no aclara si es con o sin IVA (23.801,64 € o 28.799,98 €)",
+   "cite": "PCAP p.15"
+  },
+  {
+   "text": "La baja anormal se remite al art. 85 RGLCAP sin umbral fijo; el umbral de 10 puntos de la hoja es de referencia",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "El plazo de cierre (4 de diciembre, 23:00) viene del anuncio; el pliego solo fija 10 días hábiles desde la publicación",
+   "cite": "PCAP p.7–8"
+  }
+ ]
+}

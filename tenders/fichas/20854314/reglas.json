@@ -1,0 +1,235 @@
+{
+ "schema": 1,
+ "id": "20854314",
+ "reviewed": "2026-11-29",
+ "title": "Licencias de Microsoft 365 para Aguas del Huesna (Sevilla)",
+ "buyer": "Aguas del Huesna MP, S.L.U.",
+ "buyer_key": "Gerencia de Aguas de Huesna SL",
+ "province": "Sevilla",
+ "cpv": "48218000",
+ "ref": "PcAs/41/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=xA%2B2iquuiZScCF8sV%2BqtYA%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "PCAP p.7 (sin fecha indicada)",
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Todas las licencias de Microsoft 365 (un único bloque)",
+   "budget": 33310.32,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.1–2 · PCAP p.22",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "El pliego no divide el contrato en lotes de forma clara; se trata como un único bloque.",
+ "lots_rule_cite": "PCAP p.1–2 · PCAP p.22",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 291465.3,
+   "label": "Solvencia económica",
+   "rule": "Volumen de negocios en el ámbito del contrato de al menos 291.465,30 € (5 veces el valor estimado) en el mejor de los 3 últimos años",
+   "question": "¿Cuál fue tu volumen de negocios en el ámbito de licencias de software en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.25",
+   "proof": "Declaración del volumen de negocios y cuentas anuales"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 291465.3,
+   "label": "Solvencia técnica: contratos similares",
+   "rule": "Importe total de contratos similares (sin IVA) en los 3 ejercicios anteriores al año de la licitación de al menos 291.465,30 €",
+   "question": "¿Cuál es el importe total, sin IVA, de contratos de suministro similares de los 3 últimos ejercicios?",
+   "unit": "€",
+   "cite": "PCAP p.26",
+   "proof": "Relación de contratos firmada (importe, fechas, duración, objeto, promotor) y certificados"
+  },
+  {
+   "id": "partner",
+   "kind": "yesno",
+   "label": "Partner de Microsoft",
+   "rule": "Ser partner de Microsoft, acreditado con un certificado emitido por Microsoft",
+   "question": "¿Eres partner de Microsoft y puedes obtener el certificado que emite Microsoft?",
+   "cite": "PCAP p.26",
+   "proof": "Certificado emitido por Microsoft"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de riesgos profesionales",
+   "rule": "Seguro de indemnización por riesgos profesionales vigente hasta el fin del plazo de ofertas, con compromiso de renovación. El importe mínimo no está escrito en el pliego",
+   "question": "¿Tienes un seguro de indemnización por riesgos profesionales vigente hasta el fin del plazo, con compromiso de renovación?",
+   "cite": "PCAP p.25",
+   "proof": "Póliza y compromiso de renovación"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (precio)",
+   "pts": 100,
+   "formula": "linear_min",
+   "how": "0 puntos para una oferta igual al presupuesto (33.310,32 € sin IVA); 100 puntos para la oferta más baja admitida; interpolación lineal entre ambas, con dos decimales",
+   "cite": "PCAP p.33",
+   "note": "El texto de la fórmula está mal formateado en el pliego. Se interpreta como interpolación lineal entre 0 y 100 puntos."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.33",
+  "note": "El pliego remite al artículo 85 del Reglamento General de la Ley de Contratos y no fija cifra. Usamos 10 unidades porcentuales sobre la media como referencia orientativa; conviene confirmarlo con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 16,
+  "note": "Estimación orientativa de preparación de la oferta. Contrato de suministro sin trabajo de obra."
+ },
+ "guarantee": {
+  "definitive_pct": null,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.3 · PCAP p.14",
+  "note": "El cuadro no indica el porcentaje de garantía definitiva. No se menciona garantía provisional."
+ },
+ "risk_flags": [
+  {
+   "id": "variable_volume",
+   "label": "Importe variable: no es compromiso cierto de pago; el coste depende de las licencias activas cada mes",
+   "cite": "PPT p.3 · PCAP p.15",
+   "weight": 2
+  },
+  {
+   "id": "payment_60",
+   "label": "Pago a 60 días desde la entrada de la factura",
+   "cite": "PCAP p.15",
+   "weight": 2
+  },
+  {
+   "id": "labour_penalties",
+   "label": "Penalidades por salarios por debajo de convenio (600 € por trabajador) y por retrasos en la nómina",
+   "cite": "PCAP p.35–36",
+   "weight": 3
+  },
+  {
+   "id": "no_subcontract",
+   "label": "Subcontratación prohibida, en parte y en todo",
+   "cite": "PCAP p.30",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El cuadro del Anexo IV no deja marcado si se admite completar la solvencia con otro licitador",
+  "ute": true,
+  "subcontracting": false,
+  "cite": "PCAP p.8–9 · PCAP p.28 · PCAP p.30"
+ },
+ "specific_checks": [
+  {
+   "text": "Ser partner de Microsoft y presentar el certificado emitido por Microsoft",
+   "cite": "PCAP p.26"
+  },
+  {
+   "text": "No subcontratar: la prestación la realiza el licitador directamente o en UTE",
+   "cite": "PCAP p.30"
+  },
+  {
+   "text": "Presentar el Anexo VII con el precio por licencia y el total, con el IVA como partida aparte",
+   "cite": "PCAP p.31"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -8,
+   "task": "Pide el certificado de partner de Microsoft",
+   "cite": "PCAP p.26",
+   "help": "Certificado emitido por Microsoft"
+  },
+  {
+   "when": -6,
+   "task": "Reúne la relación de contratos similares de los 3 últimos ejercicios con sus certificados",
+   "cite": "PCAP p.26",
+   "help": "Relación de contratos con importes sin IVA"
+  },
+  {
+   "when": -4,
+   "task": "Prepara el Anexo VII con el precio por licencia y firma la declaración responsable (Anexo II)",
+   "cite": "PCAP p.23 · PCAP p.31",
+   "help": "Modelo de oferta económica"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El Anexo I y la cláusula de sobres se contradicen: la cláusula A habla de sobre único, el Anexo IX de «Sobre nº TRES» y la cláusula 2.2.4 B de «sobre nº DOS». Conviene preguntar cuántos sobres son.",
+   "cite": "PCAP p.8–10 · PCAP p.33"
+  },
+  {
+   "text": "Expediente: la portada dice PcAs/41/2026 y el Anexo I dice PeA/4/2023.",
+   "cite": "PCAP p.1 · PCAP p.22"
+  },
+  {
+   "text": "Los lotes no están desglosados: el cuadro lista lotes 1 a 4 sin cifras y el Anexo I está vacío.",
+   "cite": "PCAP p.1–2 · PCAP p.22"
+  },
+  {
+   "text": "El licenciamiento actual del PPT (10 Básico, 140 Estándar) no coincide con el de la oferta (40 Básico, 120 Estándar).",
+   "cite": "PPT p.2 · PPT p.3"
+  },
+  {
+   "text": "Revisión de precios: el cuadro marca SI y NO y no hay fórmula.",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "Modificaciones: el cuadro remite al Anexo XIII, que está vacío.",
+   "cite": "PCAP p.3 · PCAP p.38"
+  },
+  {
+   "text": "Órgano de recurso: el pliego cita el Tribunal Administrativo de Contratos Públicos y el Tribunal Administrativo de Recursos Contractuales de Andalucía.",
+   "cite": "PCAP p.4 · PCAP p.20"
+  },
+  {
+   "text": "Umbral del recurso especial: el valor estimado (58.293,06 €) queda por debajo de 100.000 €. El pliego dice que el recurso sí aplica. Conviene confirmarlo.",
+   "cite": "PCAP p.2 · PCAP p.4"
+  },
+  {
+   "text": "Prórroga: el cuadro marca SI y NO y el preaviso no está rellenado.",
+   "cite": "PCAP p.2 · PCAP p.6"
+  },
+  {
+   "text": "Garantía definitiva: el porcentaje está vacío en el cuadro y en el pliego.",
+   "cite": "PCAP p.3 · PCAP p.14"
+  },
+  {
+   "text": "El seguro de riesgos profesionales del Anexo IV no tiene importe.",
+   "cite": "PCAP p.25"
+  },
+  {
+   "text": "La fórmula del precio está mal formateada. Se interpreta como interpolación lineal entre 0 y 100 puntos.",
+   "cite": "PCAP p.33"
+  },
+  {
+   "text": "Subrogación: el cuadro remite al PPT, que no lista trabajadores ni costes.",
+   "cite": "PCAP p.3 · PPT p.1–3"
+  },
+  {
+   "text": "El plazo de presentación consta en los datos del anuncio de la Plataforma y no en los pliegos.",
+   "cite": "anuncio PLACSP"
+  }
+ ]
+}

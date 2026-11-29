@@ -1,0 +1,694 @@
+{
+ "id": "20997668",
+ "ref": "CONMIX-0310/2026",
+ "reviewed": "2026-11-29",
+ "title": "Sistema de digitalización con IA y chatbot para el archivo de RRHH del Ayuntamiento de Reus",
+ "title_official": "Subministrament d'un sistema de digitalització i classificació automàtica de documents de l'arxiu en paper de RRHH i d'un xatbot per l'espai laboral",
+ "buyer": "Ajuntament de Reus",
+ "unit": "Servei de Tecnologies de la Informació i Telecomunicacions (STIT)",
+ "place": "Reus (Cataluña)",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/d1a0b606-81fb-462d-b1c7-4766eb3b33f6/300948441",
+ "published": "2026-11-24",
+ "deadline": "2026-12-09",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "docs": {
+  "PCAP": {
+   "label": "Pliego de cláusulas administrativas y técnicas particulares (PCAP)",
+   "file": "01_Legal.pdf",
+   "pages": 63
+  },
+  "PPT": {
+   "label": "Pliego de prescripciones técnicas (PPT)",
+   "file": "02_Technical.pdf",
+   "pages": 47
+  }
+ },
+ "tags": {
+  "level": "Ayuntamiento",
+  "where": "Reus, Cataluña",
+  "contract": "Suministros y servicios (mixto)",
+  "sector": "Software y servicios digitales (CPV 72212220)",
+  "size": "Pequeño (menos de 100.000 €)",
+  "deadline": "Cierra en 10 días",
+  "procedure": "Abierto simplificado sumario",
+  "funds": "Presupuesto municipal",
+  "lots": "1 lote (sin división)",
+  "award": "Solo precio (fórmula)"
+ },
+ "verdict": {
+  "opportunity": "media",
+  "difficulty": "alta",
+  "text": "Buena oportunidad para integradores y desarrolladores con certificado ENS (Esquema Nacional de Seguridad) y experiencia en IA documental y en nube dentro de la UE. Es un contrato pequeño, con solo 28.181,76 € sin IVA, y puntúa únicamente el precio. La dificultad está en la parte técnica: el pliego pide cumplir todos los requisitos del guion y basta un punto sin justificar para quedar excluido. Ojo: el coste de la IA del chatbot queda fuera de tu oferta y las penalidades pueden llegar al 5 % del precio."
+ },
+ "summary": [
+  "El Ayuntamiento de Reus compra un sistema que digitaliza y clasifica con IA el archivo en papel de RRHH (unos 3.500 expedientes y 120.000 hojas) y un asistente virtual (chatbot) para la intranet.",
+  "El precio sin IVA es de 28.181,76 €, en un único lote. Con IVA, el presupuesto base es de 34.099,93 €.",
+  "Puntúa solo el precio (100 puntos, todos por fórmula). La digitalización suma 67 puntos, el chatbot 13 y el soporte en la nube 20.",
+  "Hay que cumplir todo el guion técnico de 16 puntos y tener certificado ENS de categoría media. La solvencia exigida es modesta, pero se acredita con cifras concretas.",
+  "Las ofertas se presentan en un sobre electrónico por la Plataforma de Contratación de la Generalitat hasta el 9 de diciembre de 2026 a las 23:59."
+ ],
+ "sections": [
+  {
+   "key": "what",
+   "h": "Qué se contrata y para quién",
+   "items": [
+    [
+     "Objeto",
+     "Un sistema que digitaliza y clasifica con inteligencia artificial (IA) el archivo en papel de recursos humanos, con soporte en la nube durante 1 año, y un asistente virtual (chatbot) para la intranet que responde dudas sobre normativa y convenio laboral.",
+     "PCAP 4 · PPT 2–3"
+    ],
+    [
+     "Volumen",
+     "Unos 3.500 expedientes laborales y 120.000 hojas a digitalizar y procesar.",
+     "PPT 5"
+    ],
+    [
+     "Tipo de contrato",
+     "Contrato mixto de suministros y servicios. Se adjudica con el régimen de los suministros.",
+     "PCAP 4"
+    ],
+    [
+     "Cómo funciona",
+     "El Ayuntamiento escanea los expedientes. El sistema separa los expedientes con OCR (reconocimiento óptico de caracteres) y modelos de lenguaje (LLM), y el personal de RRHH valida el resultado. Después se firma cada PDF con sello de órgano (PAdES-LTV) y se guardan los datos en base SQL y en JSON.",
+     "PPT 5–10"
+    ],
+    [
+     "Chatbot",
+     "Solo responde con los documentos oficiales cargados por RRHH, cita la fuente y no inventa respuestas (sistema RAG, generación aumentada por recuperación). Incluye un backoffice para cargar documentos, probar el asistente y auditar conversaciones.",
+     "PPT 11–12"
+    ],
+    [
+     "Órgano",
+     "Ajuntament de Reus, a través del Servei de Tecnologies de la Informació i Telecomunicacions (STIT).",
+     "PCAP 19 · PPT 1"
+    ],
+    [
+     "Por qué se contrata",
+     "RRHH tiene un gran archivo en papel sin digitalizar y recibe muchas consultas laborales repetidas.",
+     "PPT 4"
+    ]
+   ]
+  },
+  {
+   "key": "lots",
+   "h": "Lotes",
+   "lots": [
+    {
+     "n": 1,
+     "label": "Todo el objeto: digitalización con IA, chatbot y soporte en la nube de 1 año",
+     "fee": 28181.76,
+     "months": 18
+    }
+   ],
+   "cite": "PCAP 4 · PCAP 13",
+   "note": "El pliego no divide el contrato en lotes, porque debe ejecutarlo el mismo contratista para que el sistema sea único e integrado. Cada bloque de precio se oferta por separado (ver «Cuánto vale»)."
+  },
+  {
+   "key": "money",
+   "h": "Cuánto vale",
+   "items": [
+    [
+     "Presupuesto base",
+     "34.099,93 € con IVA, que equivalen a 28.181,76 € sin IVA. El desglose sin IVA es de 18.798,50 € (digitalización), 3.759,70 € (chatbot) y 5.623,56 € (soporte y nube).",
+     "PCAP 5 · PCAP 13 · PCAP 9"
+    ],
+    [
+     "IVA",
+     "5.918,17 € de IVA sobre 28.181,76 €. El pliego no cita el tipo, pero la diferencia entre ambas cifras implica un 21 %.",
+     "PCAP 5"
+    ],
+    [
+     "Valor estimado",
+     "33.818,11 € sin IVA: 28.181,76 € de duración inicial más 5.636,35 € de posibles modificaciones (20 %).",
+     "PCAP 5"
+    ],
+    [
+     "Sistema de precio",
+     "Precio fijado según el precio general de mercado, calculado con horas de los perfiles y coste de la nube. No se ofertan precios unitarios.",
+     "PCAP 5–7"
+    ],
+    [
+     "Duración",
+     "1 año y 6 meses desde el día siguiente a la formalización: 6 meses para suministrar e implantar y 1 año de soporte y mantenimiento en la nube.",
+     "PCAP 9 · PCAP 21"
+    ],
+    [
+     "Prórrogas",
+     "El apartado D no prevé prórrogas. El pliego general menciona que el contrato «podrá prorrogarse», por lo que conviene preguntar.",
+     "PCAP 9 · PCAP 21"
+    ],
+    [
+     "Revisión de precios",
+     "No se prevé.",
+     "PCAP 18"
+    ],
+    [
+     "Modificaciones previstas",
+     "Hasta un 20 % del presupuesto (IVA excluido) durante la duración inicial, para mejoras no incluidas que requieran consultoría o programación adicional.",
+     "PCAP 17 · PPT 35"
+    ],
+    [
+     "Subrogación de personal",
+     "Los pliegos no mencionan subrogación de personal.",
+     "—"
+    ],
+    [
+     "Financiación",
+     "Presupuesto municipal, con partidas 20711 49100 641 (inversión, 27.295,42 € con IVA) y 20711 49120 22799 (soporte). Gasto plurianual sujeto al crédito de cada ejercicio.",
+     "PCAP 8"
+    ],
+    [
+     "Antecedentes",
+     "El pliego no indica antecedentes del expediente.",
+     "—"
+    ]
+   ]
+  },
+  {
+   "key": "can",
+   "h": "¿Puedo presentarme?",
+   "items": [
+    [
+     "Clasificación",
+     "No se exige.",
+     "PCAP 11"
+    ],
+    [
+     "Solvencia económica",
+     "Volumen de negocio anual igual o superior a 1,5 veces el valor anual medio del contrato, en el mejor de los tres últimos años. Según el valor estimado, son unos 33.818,11 € (el pliego no detalla el cálculo).",
+     "PCAP 10"
+    ],
+    [
+     "Solvencia técnica",
+     "Haber realizado suministros del mismo objeto para al menos 3 entidades públicas o privadas, con un importe anual de al menos la mitad del presupuesto con IVA (17.049,97 €) en los últimos 3 años. Las empresas con menos de 5 años no tienen que cumplir el número de contratos, pero sí acreditar otros medios.",
+     "PCAP 10"
+    ],
+    [
+     "Habilitación",
+     "Los servicios y el servicio en la nube deben tener certificado ENS (RD 311/2022) de categoría media en vigor.",
+     "PCAP 10 · PPT 25"
+    ],
+    [
+     "Equipo mínimo",
+     "Responsable del contrato y responsable comercial (pueden ser la misma persona). Cap de proyecto con formación universitaria y 3 años de experiencia. Al menos un consultor o consultora especialista en IA y un programador o programadora sénior web, con 3 años de experiencia. Responsable de soporte y responsable de seguridad ENS.",
+     "PCAP 11–12 · PPT 37–38"
+    ],
+    [
+     "Adscripción de medios",
+     "Obligación contractual esencial: si cambias a una persona sin autorización y con 7 días de antelación, pueden penalizarte o resolver el contrato.",
+     "PCAP 12 · PPT 38"
+    ],
+    [
+     "Seguro",
+     "Seguro de responsabilidad civil profesional vigente hasta el cierre de ofertas, con cobertura de al menos 33.818,11 € y compromiso de renovación durante todo el contrato.",
+     "PCAP 10"
+    ],
+    [
+     "UTE e integración de solvencia",
+     "Se admiten uniones temporales de empresas (UTE). Cada empresa presenta su declaración y su compromiso. Se puede recurrir a la solvencia de otras empresas (art. 75 LCSP) con compromiso escrito.",
+     "PCAP 25–26 · PCAP 29 · PCAP 57"
+    ],
+    [
+     "Incompatibilidad",
+     "Quien haya participado en la preparación del pliego puede licitar si no falsea la competencia.",
+     "PCAP 25"
+    ]
+   ]
+  },
+  {
+   "key": "win",
+   "h": "Cómo se gana",
+   "criteria": [
+    {
+     "name": "Precio del sistema de digitalización (bloque 1)",
+     "pts": 67,
+     "kind": "fórmula",
+     "how": "Máximo de 18.798,50 € sin IVA. Puntúan 0 si ofreces ese importe. La oferta más baja saca 67. Reparto lineal: Pi = 67 × (máximo − tu oferta) / (máximo − oferta más baja). Dos decimales."
+    },
+    {
+     "name": "Precio del asistente virtual (bloque 2)",
+     "pts": 13,
+     "kind": "fórmula",
+     "how": "Máximo de 3.759,70 € sin IVA. Misma fórmula: 13 puntos para la más baja y 0 para el máximo."
+    },
+    {
+     "name": "Precio de soporte, mantenimiento y nube (bloque 3)",
+     "pts": 20,
+     "kind": "fórmula",
+     "how": "Máximo de 5.623,56 € sin IVA. Misma fórmula: 20 puntos para la más baja y 0 para el máximo."
+    }
+   ],
+   "cite": "PCAP 13",
+   "items": [
+    [
+     "Juicio de valor",
+     "Ninguno. Todo se puntúa con fórmula. Pero la parte técnica se revisa de forma eliminatoria (ver «Riesgos»).",
+     "PCAP 13 · PCAP 14"
+    ],
+    [
+     "Oferta sin baja",
+     "Una oferta que no baje del presupuesto de cada bloque no puede puntuar en ese criterio.",
+     "PCAP 13"
+    ],
+    [
+     "Baja anormal",
+     "Con 1 oferta: más de 25 puntos por debajo del presupuesto. Con 2 ofertas: la más baja, más de 20 puntos por debajo de la otra. Con 3 o más: más de 10 puntos por debajo de la media (se excluye la oferta muy alta del cálculo de la media). Tienes 5 días hábiles para justificarla.",
+     "PCAP 15 · PCAP 31"
+    ],
+    [
+     "Desempate",
+     "Criterios sociales del art. 147.2 LCSP, que el pliego no detalla. Hay que aportar la documentación cuando se produzca el empate.",
+     "PCAP 31"
+    ]
+   ],
+   "insight": "La parte técnica no suma puntos: decide si pasas o no. Los 100 puntos los decide el precio, y la digitalización pesa 67 de ellos. Una oferta mal desglosada en los tres bloques o un requisito técnico sin justificar te excluye."
+  },
+  {
+   "key": "when",
+   "h": "Qué entregar y cuándo",
+   "items": [
+    [
+     "Plazo",
+     "Hasta el 9 de diciembre de 2026 a las 23:59. El pliego fija 10 días hábiles desde la publicación del anuncio en el perfil del contratante. La fecha de publicación no consta en los pliegos.",
+     "PCAP 18 · PCAP 14"
+    ],
+    [
+     "Preguntas",
+     "Por la Plataforma o escribiendo a contractacio@reus.cat. Las preguntas y respuestas son públicas. El pliego no fija una fecha límite para preguntar.",
+     "PCAP 27–28"
+    ],
+    [
+     "Sobre único",
+     "Un único sobre electrónico con: declaración responsable (Anexo 1), oferta económica con los tres precios (Anexo 2) y la documentación técnica según el guion de 16 puntos.",
+     "PCAP 26 · PCAP 28 · PCAP 58–59"
+    ],
+    [
+     "Formato",
+     "Documentos en PDF firmados electrónicamente. Presentación solo telemática, sin acto público de apertura.",
+     "PCAP 27 · PCAP 18 · PCAP 31"
+    ],
+    [
+     "Garantías",
+     "Provisional: no se exige. Definitiva: no se exige.",
+     "PCAP 15 · PCAP 34"
+    ],
+    [
+     "Requerimiento de documentos",
+     "Quien presente la mejor oferta tendrá 7 días hábiles para aportar la documentación. Si no lo hace, pierde la oferta y se aplica una penalidad del 3 % del presupuesto sin IVA.",
+     "PCAP 33–34"
+    ],
+    [
+     "Formalización",
+     "Se formaliza al aceptar la adjudicación en un plazo de 15 días hábiles. Si la UTE gana, debe estar constituida antes.",
+     "PCAP 35"
+    ],
+    [
+     "Apertura",
+     "Sin acto público. El pliego no indica fecha de apertura.",
+     "PCAP 18 · PCAP 31"
+    ],
+    [
+     "Visita",
+     "El pliego no prevé visita previa.",
+     "—"
+    ],
+    [
+     "Recurso",
+     "No procede recurso especial del art. 44 LCSP por importe (valor estimado inferior a 100.000 €). Cabe recurso de reposición o contencioso-administrativo.",
+     "PCAP 39"
+    ]
+   ]
+  },
+  {
+   "key": "risk",
+   "h": "Riesgos y letra pequeña",
+   "groups": [
+    {
+     "h": "Cobro",
+     "items": [
+      [
+       "Facturas",
+       "La implantación se factura al firmar el acta de recepción. El soporte en la nube se factura cada trimestre. Las facturas van en formato electrónico (facturae) e incluyen el número de expediente y el NIO.",
+       "PPT 35 · PCAP 40"
+      ],
+      [
+       "Plazos de pago",
+       "El Ayuntamiento tiene 30 días para aprobar la factura y 30 días para pagarla, con un máximo de 60 días en total. Si se retrasa, hay intereses de demora.",
+       "PCAP 40–41"
+      ],
+      [
+       "Coste de la IA del chatbot",
+       "El uso de IA del chatbot lo asume el Ayuntamiento, fuera de tu oferta. En la digitalización, el uso de IA durante el contrato sí va incluido en el precio.",
+       "PPT 21 · PPT 7"
+      ]
+     ]
+    },
+    {
+     "h": "Ejecución y penalidades",
+     "items": [
+      [
+       "Implantación",
+       "Plazo máximo de 6 meses desde la formalización para la implantación. Cada mes de retraso es infracción grave.",
+       "PPT 4 · PPT 32"
+      ],
+      [
+       "Penalidades",
+       "Hasta un 5 % del precio sin IVA por incumplimientos de condiciones especiales, por obligaciones laborales o por no informar de subcontratistas. Además, régimen de penalidades de 30 a 1.500 € por incumplimiento.",
+       "PCAP 37–38 · PCAP 61–62"
+      ],
+      [
+       "Acuerdos de nivel de servicio (SLA)",
+       "Disponibilidad trimestral del sistema de al menos el 99,5 %. Respuesta en 5 segundos para al menos el 90 % de las peticiones. Incidencia muy grave resuelta en menos de 1 día laboral.",
+       "PPT 32–33"
+      ],
+      [
+       "Garantía",
+       "Un año desde la recepción, con reparación o reposición de bienes defectuosos.",
+       "PCAP 18 · PCAP 50"
+      ],
+      [
+       "Idioma",
+       "Todos los sistemas, documentos y manuales deben estar en catalán.",
+       "PPT 29 · PCAP 42"
+      ],
+      [
+       "Datos",
+       "Los datos deben alojarse en la UE. Al final, borrado total de los datos en un plazo máximo de 3 meses y certificado de eliminación.",
+       "PCAP 16–17 · PPT 42"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "errors",
+   "h": "Incoherencias en los pliegos",
+   "items": [
+    [
+     "Criterio único",
+     "El pliego de cláusulas habla de «un único criterio de adjudicación», pero luego fija tres criterios de precio.",
+     "PCAP 9 · PCAP 13"
+    ],
+    [
+     "Juicio de valor",
+     "El pliego técnico dice que «se valorará» el diseño, el horario de soporte y el equipo, pero el cuadro de características dice que no hay juicio de valor.",
+     "PPT 28–31 · PCAP 13"
+    ],
+    [
+     "Plazo del chatbot",
+     "El cuadro estima 1 mes para instalar el chatbot, mientras que el pliego técnico fija un máximo de 6 meses.",
+     "PCAP 5 · PPT 4"
+    ],
+    [
+     "Coste de la IA",
+     "El pliego técnico dice que el chatbot usa la cuenta municipal, con coste fuera de la oferta. El pliego de cláusulas incluye en la oferta 100 €/mes de IA del servicio en la nube durante el primer año.",
+     "PPT 21 · PPT 7 · PCAP 7"
+    ],
+    [
+     "Prórrogas",
+     "El apartado D no contempla prórrogas, pero el pliego general menciona que el contrato «podrá prorrogarse».",
+     "PCAP 9 · PCAP 21"
+    ],
+    [
+     "Subcontratación",
+     "El pliego de cláusulas dice que los perfiles son propios, con excepción de un responsable de seguridad, pero no está claro si el responsable de seguridad puede subcontratarse.",
+     "PCAP 17 · PCAP 12"
+    ],
+    [
+     "Redondeos",
+     "Hay diferencias de 0,01 € entre los importes del desglose (27.295,42 frente a 27.295,43) y la suma de las anualidades no cuadra con el total (34.099,92 frente a 34.099,93).",
+     "PCAP 5 · PCAP 8"
+    ],
+    [
+     "Plazo de presentación",
+     "El pliego fija 10 días hábiles desde la publicación del anuncio, pero no indica la fecha de publicación. El anuncio fija el cierre el 9/12/2026 a las 23:59.",
+     "PCAP 18"
+    ]
+   ],
+   "advice": "Pregunta por la Plataforma antes del cierre: coste de la IA del chatbot, si hay juicio de valor, si hay prórroga, plazo real del chatbot, si puede subcontratarse el responsable de seguridad y fecha de apertura."
+  }
+ ],
+ "headline": "Reus busca quien digitalice su archivo de RRHH con IA",
+ "headline_em": "digitalice su archivo de RRHH con IA",
+ "lede": "El Ayuntamiento de Reus compra un sistema con IA para digitalizar el archivo en papel de recursos humanos y un chatbot para el personal. Son 28.181,76 € sin IVA, en un solo lote, y puntúa solo el precio.",
+ "crumbs": "Licitaciones › España › Ayuntamientos › Cataluña",
+ "max_lots_per_bidder": 1,
+ "ti": {
+  "score": 95,
+  "cats": [
+   "cloud",
+   "sec",
+   "data",
+   "sw",
+   "dev",
+   "ops"
+  ],
+  "why": "Todo el contrato es tecnología: software de digitalización con IA, chatbot, nube y soporte. Solo los escáneres son municipales y ya existen.",
+  "share": "Todo el contrato (100 %). Los tres bloques son de software y servicios digitales.",
+  "buys": [
+   [
+    "Digitalización y clasificación con IA",
+    "Sistema que recibe escaneos desde una carpeta compartida, separa expedientes con OCR y LLM, clasifica páginas por búsqueda semántica y genera PDF/A firmados con PAdES-LTV. Metadatos en SQL y JSON. Dimensionado: 3.500 expedientes y 120.000 hojas.",
+    "PPT 5–7 · PPT 10 · PPT 20"
+   ],
+   [
+    "Interfaz de validación",
+    "Panel web con miniaturas, reordenación de páginas, validación de metadatos y tablero de control para RRHH.",
+    "PPT 8–9"
+   ],
+   [
+    "Nube y servicio al núvol",
+    "Plataforma certificada ENS categoría media, dentro de la UE, con alta disponibilidad, balanceo y redundancia 24x7. Copias de seguridad con RPO y RTO de 24 horas como máximo. Dos entornos: pruebas y producción.",
+    "PCAP 7 · PPT 14 · PPT 16"
+   ],
+   [
+    "IA generativa (Google Vertex AI)",
+    "Modelo Gemini 3.5 Flash en Google Vertex AI. Datos en nube privada no compartida. Si se usan fuera del sistema, deben anonimizarse.",
+    "PPT 21"
+   ],
+   [
+    "Asistente virtual (chatbot RAG)",
+    "Asistente que busca en los documentos oficiales cargados y cita la fuente. Backoffice con carga de documentos, pruebas, registro de conversaciones y widget configurable. Se instala en un servidor Linux dedicado para modelos pequeños y medianos.",
+    "PPT 11–12"
+   ],
+   [
+    "Integración e identidad",
+    "Inicio de sesión único (SSO) con el IAM municipal basado en Red Hat SSO (Keycloak), mediante OpenID Connect, OAuth 2.0 o SAML. Perfiles tomados de Active Directory por LDAP. API documentada. Integración con el portal del empleado epsilon RH.",
+    "PPT 12–13"
+   ],
+   [
+    "Arquitectura y seguridad",
+    "Software de código abierto, contenedores (Docker, Kubernetes), microservicios, CI/CD en el GIT municipal, monitorización con Zabbix, prácticas OWASP, doble factor (2FA), HTTPS y cifrado RSA 3072.",
+    "PPT 14–15 · PPT 17"
+   ],
+   [
+    "Accesibilidad y datos abiertos",
+    "Accesibilidad según el RD 1112/2018. Modelo de datos, diccionario de datos, perfiles DCAT-AP y copia periódica en local.",
+    "PPT 18 · PPT 23–27"
+   ],
+   [
+    "Soporte del año 1",
+    "Soporte correctivo, preventivo y de consultas con ticketing ITIL. Horario de lunes a viernes de 9:00 a 14:00, mejorable.",
+    "PPT 29–31"
+   ]
+  ],
+  "amounts": [
+   {
+    "label": "Sistema de digitalización e IA de RRHH",
+    "eur": 18798.5,
+    "estimate": false,
+    "text": "Precio máximo sin IVA del bloque 1.",
+    "cite": "PCAP 13"
+   },
+   {
+    "label": "Asistente virtual (chatbot)",
+    "eur": 3759.7,
+    "estimate": false,
+    "text": "Precio máximo sin IVA del bloque 2. El uso de IA del chatbot lo paga el Ayuntamiento fuera de la oferta.",
+    "cite": "PCAP 13 · PPT 21"
+   },
+   {
+    "label": "Soporte, mantenimiento y nube (1 año)",
+    "eur": 5623.56,
+    "estimate": false,
+    "text": "Precio máximo sin IVA del bloque 3.",
+    "cite": "PCAP 13"
+   },
+   {
+    "label": "De ese bloque: nube e IA del año 1",
+    "eur": 3000,
+    "estimate": false,
+    "text": "150 €/mes de nube más 100 €/mes de IA, es decir 3.000 € al año sin IVA. Cálculo del propio pliego.",
+    "cite": "PCAP 7"
+   },
+   {
+    "label": "De ese bloque: resto del soporte",
+    "eur": 2623.56,
+    "estimate": true,
+    "text": "Diferencia entre el bloque 3 y el coste de nube del pliego. Cifra orientativa, sin dato oficial.",
+    "cite": ""
+   }
+  ],
+  "brands_named": [
+   "Google Vertex AI",
+   "Gemini 3.5 Flash",
+   "Red Hat SSO (Keycloak)",
+   "Microsoft Active Directory",
+   "Zabbix",
+   "Docker",
+   "Kubernetes",
+   "epsilon RH (Grupo Castilla)",
+   "reCAPTCHA o equivalente"
+  ],
+  "brands_fit": [
+   "Microsoft (integración con Active Directory)",
+   "Red Hat (SSO basado en Keycloak y Linux)",
+   "Canonical (Linux para el servidor de IA)",
+   "Elastic (búsqueda semántica y vectorial para el RAG)",
+   "OpenText (gestión documental y exportación al gestor corporativo)",
+   "Foxit o Adobe (PDF/A y firma PAdES-LTV)",
+   "Veeam o Acronis (copias de seguridad con RPO de 24 h)",
+   "CyberArk (acceso privilegiado)",
+   "Cloudflare (CDN municipal, si se exige)",
+   "Nota: Google Cloud (Vertex AI) es obligatorio aunque no esté en la lista del ecosistema. El pliego exige código abierto, así que las marcas comerciales solo encajan en capas que lo permitan."
+  ],
+  "reqs": [
+   [
+    "Solvencia económica",
+    "Volumen de negocio de al menos 33.818,11 € en el mejor de los tres últimos años.",
+    "PCAP 10"
+   ],
+   [
+    "Solvencia técnica",
+    "Suministros del mismo objeto para al menos 3 entidades, con importe anual de al menos 17.049,97 € con IVA en los últimos 3 años.",
+    "PCAP 10"
+   ],
+   [
+    "Certificado ENS",
+    "Certificado ENS de categoría media en vigor para los servicios y para el servicio en la nube.",
+    "PCAP 10 · PPT 25"
+   ],
+   [
+    "Equipo técnico",
+    "Cap de proyecto (3 años), consultor IA y programador sénior web (3 años), responsable de soporte y responsable de seguridad ENS. No se pueden subcontratar.",
+    "PCAP 11–12 · PPT 37–38"
+   ],
+   [
+    "Seguro",
+    "Responsabilidad civil profesional de al menos 33.818,11 €.",
+    "PCAP 10"
+   ],
+   [
+    "Subcontratación",
+    "Solo se puede subcontratar el servicio en la nube. Hay que indicar el nombre o perfil de cada subcontratista.",
+    "PCAP 17 · PCAP 47–48"
+   ],
+   [
+    "UTE",
+    "Admitida. Debe constituirse formalmente antes de aceptar la adjudicación.",
+    "PCAP 25–26 · PCAP 35"
+   ],
+   [
+    "Plazo de implantación",
+    "6 meses desde la formalización.",
+    "PPT 4 · PPT 39"
+   ],
+   [
+    "Disponibilidad y respuesta",
+    "Disponibilidad trimestral de al menos el 99,5 %. Respuesta en 5 segundos para al menos el 90 % de las peticiones.",
+    "PPT 32–33"
+   ],
+   [
+    "Continuidad",
+    "RPO y RTO de 24 horas como máximo. Hay que describir las certificaciones TIER de los centros de datos.",
+    "PPT 16"
+   ],
+   [
+    "Ubicación de datos",
+    "Servidores y tratamiento dentro de la UE. Declaración de ubicación antes de la formalización.",
+    "PCAP 16–17 · PPT 45"
+   ]
+  ],
+  "win": "La tecnología no puntúa, pero sí filtra: cumplir el guion técnico y el ENS es obligatorio. Los puntos se ganan con precio, sobre todo en la digitalización (67 puntos). Un precio ajustado en los tres bloques, y no solo en el primero, marca la diferencia.",
+  "partners": "Encaja mejor un integrador con experiencia en IA documental, certificado ENS y nube en la UE. Un mayorista puede aportar precio especial de fabricante para las capas de código abierto y de nube, preventa para cumplir el guion técnico y apoyo para formar una UTE con un especialista en IA o en archivo digital.",
+  "share_pct": 100,
+  "score_ai": 95,
+  "signal": 3,
+  "score_note": ""
+ },
+ "faq": [
+  {
+   "q": "¿Hay lotes o puedo presentarme solo a una parte?",
+   "a": "No. El contrato es un único objeto que debe ejecutar el mismo contratista. Puedes ofertar por los tres bloques de precio, pero el objeto es uno solo.",
+   "cite": "PCAP 4 · PCAP 13"
+  },
+  {
+   "q": "¿Cuánto puedo ofertar como máximo?",
+   "a": "El presupuesto máximo sin IVA es de 28.181,76 €: 18.798,50 € para la digitalización, 3.759,70 € para el chatbot y 5.623,56 € para el soporte y la nube. Con IVA, el presupuesto base es de 34.099,93 €.",
+   "cite": "PCAP 8 · PCAP 13"
+  },
+  {
+   "q": "¿Qué solvencia piden y cómo se acredita?",
+   "a": "Volumen de negocio de al menos 33.818,11 € en el mejor de los tres últimos años. Además, suministros del mismo objeto para al menos 3 entidades, con importe anual de 17.049,97 € con IVA. El pliego no exige certificados de solvencia económica, sino declaración y compromisos.",
+   "cite": "PCAP 10"
+  },
+  {
+   "q": "¿Hace falta certificado ENS?",
+   "a": "Sí. Tanto los servicios de la empresa como el servicio en la nube deben tener certificado ENS (RD 311/2022) de categoría media en vigor.",
+   "cite": "PCAP 10 · PPT 25"
+  },
+  {
+   "q": "¿Cómo se reparten los puntos?",
+   "a": "Los 100 puntos son automáticos y dependen solo del precio: 67 para la digitalización, 13 para el chatbot y 20 para el soporte. No hay juicio de valor. La oferta más baja de cada bloque saca la puntuación máxima.",
+   "cite": "PCAP 13"
+  },
+  {
+   "q": "¿Quién paga la IA del chatbot?",
+   "a": "El Ayuntamiento. El uso de la IA del chatbot queda fuera de tu oferta. En la digitalización, el uso de IA durante el contrato sí está incluido en el precio.",
+   "cite": "PPT 21 · PPT 7"
+  },
+  {
+   "q": "¿Puedo subcontratar parte del trabajo?",
+   "a": "Solo el servicio en la nube. Los perfiles del equipo (cap de proyecto, consultor IA y programador sénior) deben ser personal propio. Hay que indicar los subcontratistas en la oferta.",
+   "cite": "PCAP 17 · PCAP 12"
+  },
+  {
+   "q": "¿Qué penalidades hay?",
+   "a": "Por incumplir condiciones especiales, obligaciones laborales o informar de subcontratistas, hasta el 5 % del precio sin IVA. Por incumplimientos ordinarios, entre 30 y 1.500 €, según sean leves, graves o muy graves.",
+   "cite": "PCAP 38 · PCAP 62"
+  },
+  {
+   "q": "¿Cuándo se presenta y cuándo se cobra?",
+   "a": "Hasta el 9 de diciembre de 2026 a las 23:59. La implantación tiene un máximo de 6 meses. Las facturas se aprueban en 30 días y se pagan en otros 30, con un máximo de 60 días en total.",
+   "cite": "PCAP 18 · PPT 4 · PCAP 40–41"
+  },
+  {
+   "q": "¿Hay garantía provisional o definitiva?",
+   "a": "No. No se exige garantía provisional ni definitiva. El periodo de garantía de los bienes es de un año desde la recepción.",
+   "cite": "PCAP 15 · PCAP 18 · PCAP 34"
+  },
+  {
+   "q": "¿Qué pasa si no presento toda la documentación técnica?",
+   "a": "Si la documentación técnica no sigue el guion de 16 puntos o no acredita cada requisito, la oferta queda excluida. Hay que justificar todos y cada uno de los requisitos técnicos.",
+   "cite": "PCAP 14 · PCAP 58–59"
+  }
+ ],
+ "updated": "2026-11-24",
+ "files": [
+  {
+   "name": "Pliego de cláusulas administrativas y técnicas particulares (PCAP)",
+   "file": "01_Legal.pdf",
+   "type": "PDF",
+   "pages": 63,
+   "bytes": 628605
+  },
+  {
+   "name": "Pliego de prescripciones técnicas (PPT)",
+   "file": "02_Technical.pdf",
+   "type": "PDF",
+   "pages": 47,
+   "bytes": 324686
+  }
+ ]
+}
