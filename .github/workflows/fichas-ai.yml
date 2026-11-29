@@ -5,7 +5,7 @@ on:
     inputs:
       n: { description: "How many new tenders (ignored if ids is set)", required: false, default: "10" }
       ids: { description: "PLACSP entry ids, comma separated (optional)", required: false }
-      model: { description: "Claude model", required: false, default: "claude-sonnet-5-5" }
+      model: { description: "Claude model (anthropic/claude-sonnet-5.5 = through Fluence, test only)", required: false, default: "claude-sonnet-5-5" }
       effort: { description: "Effort (low | medium | high)", required: false, default: "medium" }
       batch: { description: "Use the Batch API (half price, slower): yes | no", required: false, default: "yes" }
       min_value: { description: "Only tenders from this amount in euros (empty = small varied test)", required: false, default: "" }
@@ -84,6 +84,7 @@ jobs:
           PYTHONUNBUFFERED: "1"
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           KIMI_API_KEY: ${{ secrets.KIMI_API_KEY }}
+          FLUENCE_API_KEY: ${{ secrets.FLUENCE_API_KEY }}
           FICHA_N: ${{ github.event.inputs.n || '3' }}
           FICHA_IDS: ${{ github.event.inputs.ids }}
           FICHA_MODEL: ${{ github.event.inputs.model || 'claude-sonnet-5-5' }}
