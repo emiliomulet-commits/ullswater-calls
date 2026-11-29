@@ -5,7 +5,7 @@ on:
     inputs:
       n: { description: "How many new tenders (ignored if ids is set)", required: false, default: "10" }
       ids: { description: "PLACSP entry ids, comma separated (optional)", required: false }
-      model: { description: "Model: claude-… (Anthropic) or fluence:<catalog id> (Fluence Inference)", required: false, default: "claude-sonnet-5-5" }
+      model: { description: "Model: claude-… (Anthropic), anthropic/claude-… (Fluence, Anthropic-compatible) or fluence:<catalog id> (Fluence, OpenAI-compatible)", required: false, default: "claude-sonnet-5-5" }
       effort: { description: "Effort (low | medium | high)", required: false, default: "medium" }
       batch: { description: "Use the Batch API (half price, slower): yes | no", required: false, default: "yes" }
       min_value: { description: "Only tenders from this amount in euros (empty = small varied test)", required: false, default: "" }

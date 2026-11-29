@@ -44,7 +44,11 @@ PRICES = {  # $ per million tokens: input, output, cache read (cache write = 1.2
     "claude-opus-5-5": (4.0, 20.0, 0.20), "claude-sonnet-5-5": (2.0, 10.0, 0.10), "claude-haiku-5-5": (0.10, 0.50, 0.01),
 }
 FLUENCE = MODEL.startswith("fluence:")  # FICHA_MODEL="fluence:<catalog id>": any model through Fluence Inference (OpenAI-compatible)
-if FLUENCE:
+FLUENCE_A = MODEL.startswith("anthropic/")  # Fluence's Anthropic-compatible API (model ids like anthropic/claude-opus-5.5): answers cut at ~20k tokens are glued together
+FLUENCE_A_PRICES = {  # $ per million tokens quoted on 29-11-2026 (input, output, cache read); quoted, the bill can differ
+    "anthropic/claude-opus-5.5": (0.90, 4.50, 0.045), "anthropic/claude-sonnet-5.5": (0.45, 2.25, 0.0225), "anthropic/claude-haiku-5.5": (0.0554, 0.277, 0.0055),
+}
+if FLUENCE or FLUENCE_A:
     BATCH = False  # the Batch API is Anthropic's; Fluence answers each request directly
 LONG = {"claude-haiku-5-5": (100_000, 5.0)}  # Haiku 5.5: prompts over 100k tokens cost 5x ($0.50 / $2.50 per M)
 EUR_PER_USD = float(os.environ.get("EUR_PER_USD", "0.92"))
@@ -517,6 +521,10 @@ lots[].budget sin IVA y que cuadre con la ficha, deadline igual que en la ficha.
 
 
 def price(usage):
+    if FLUENCE_A:
+        pin, pout, pc = FLUENCE_A_PRICES.get(MODEL, FLUENCE_A_PRICES["anthropic/claude-sonnet-5.5"])
+        c = usage.get("cache_read_input_tokens", 0)
+        return round(((usage.get("input_tokens", 0) + usage.get("cache_creation_input_tokens", 0)) * pin + c * pc + usage.get("output_tokens", 0) * pout) / 1e6, 4)
     if FLUENCE:  # Fluence prices vary by route: FLUENCE_PRICES="in,out,cache" ($/M) for the estimate; the real spend is on the Fluence panel (Uso)
         pin, pout, pc = (float(x) for x in os.environ.get("FLUENCE_PRICES", "0,0,0").split(","))
         c = usage.get("cache_read_input_tokens", 0)
@@ -667,7 +675,44 @@ def call_kimi(system, messages, usage):
     return "".join(text), ("max_tokens" if stop == "length" else stop)
 
 
+def call_fluence(client, system, messages, usage):
+    """Fluence's Anthropic-compatible /v1/messages. No batch, no beta headers, at most 20,000 output tokens per answer:
+    when an answer is cut, ask the model to go on and glue the pieces together."""
+    sysb = [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}]
+    msgs, pieces, stop = list(messages), [], "end_turn"
+    for part in range(int(os.environ.get("FLUENCE_PARTS", "4"))):
+        for attempt in range(4):
+            try:
+                kw = dict(model=MODEL, max_tokens=int(os.environ.get("FLUENCE_MAX_TOKENS", "20000")), system=sysb, messages=msgs)
+                if os.environ.get("FLUENCE_EFFORT", "yes") == "yes":
+                    kw["extra_body"] = {"output_config": {"effort": EFFORT}}
+                msg = client.messages.create(**kw)
+                break
+            except Exception as e:  # noqa: BLE001
+                print("fluence retry", attempt, type(e).__name__, str(e)[:300], flush=True)
+                if attempt == 3:
+                    raise
+                time.sleep(20 * (attempt + 1))
+        u = msg.usage
+        for k in ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"):
+            usage[k] = usage.get(k, 0) + (getattr(u, k, 0) or 0)
+        usage["calls"] = usage.get("calls", 0) + 1
+        if msg.stop_reason == "refusal":
+            raise RuntimeError("refusal")
+        piece = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
+        pieces.append(piece)
+        stop = msg.stop_reason
+        if stop != "max_tokens":
+            break
+        usage["fluence_continued"] = usage.get("fluence_continued", 0) + 1
+        msgs = list(messages) + [{"role": "assistant", "content": "".join(pieces)},
+                                 {"role": "user", "content": "Tu respuesta se cortó. Continúa EXACTAMENTE desde el último carácter, sin repetir nada ni añadir comentarios."}]
+    return "".join(pieces), stop
+
+
 def call(client, system, messages, usage):
+    if FLUENCE_A:
+        return call_fluence(client, system, messages, usage)
     if FLUENCE or MODEL.startswith("kimi"):
         return call_kimi(system, messages, usage)
     if MODEL.startswith("@cf/"):
@@ -961,6 +1006,24 @@ def main():
         except Exception as e:  # noqa: BLE001
             sys.exit(f"Kimi rejects KIMI_API_KEY or is unreachable: {type(e).__name__} {str(e)[:200]}")
         MAX_CHARS = min(MAX_CHARS, int(os.environ.get("FICHA_KIMI_MAX_CHARS", "520000")))
+    elif FLUENCE_A:
+        import anthropic
+        key = os.environ.get("FLUENCE_API_KEY", "").strip()
+        print("FLUENCE_API_KEY:", "set" if key else "NOT SET", flush=True)
+        if not key:
+            sys.exit("FLUENCE_API_KEY is empty: add it in GitHub › Settings › Secrets › Actions")
+        client = anthropic.Anthropic(api_key=key, base_url=os.environ.get("FLUENCE_BASE_URL", "https://api.fluence.cloud"), max_retries=4, timeout=1800)
+        try:
+            client.messages.create(model=MODEL, max_tokens=16, messages=[{"role": "user", "content": "ok"}])
+        except anthropic.AuthenticationError:
+            sys.exit("Fluence rejects FLUENCE_API_KEY (401): the key in GitHub secrets is not valid")
+        try:  # which Claude models this key can use, so the log shows the right names
+            import urllib.request
+            req = urllib.request.Request(os.environ.get("FLUENCE_BASE_URL", "https://api.fluence.cloud") + "/v1/models", headers={"Authorization": "Bearer " + key})
+            names = [m["id"] for m in json.load(urllib.request.urlopen(req, timeout=60)).get("data", []) if "claude" in m.get("id", "")]
+            print("fluence claude models:", ", ".join(sorted(names)), flush=True)
+        except Exception as e:  # noqa: BLE001
+            print("fluence /v1/models:", type(e).__name__, str(e)[:200], flush=True)
     else:
         import anthropic
         key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
