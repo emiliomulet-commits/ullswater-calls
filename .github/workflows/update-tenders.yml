@@ -39,6 +39,13 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: python tenders/fetch_spain.py
 
+      - name: Fetch Italian tenders by level of government (ANAC Pubblicità Legale)
+        continue-on-error: true
+        timeout-minutes: 30
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python tenders/fetch_italy.py
+
       - name: Spanish contract awards (competition data for the free diagnosis)
         continue-on-error: true
         timeout-minutes: 60
@@ -46,7 +53,7 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: python tenders/awards_spain.py
 
-      - name: Build the site (EN + ES)
+      - name: Build the site (EN + ES, Spain and Italy sections)
         run: python tenders/build_tenders.py
 
       - name: Data version marker
