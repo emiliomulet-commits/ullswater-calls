@@ -83,7 +83,7 @@ No repitas la misma pregunta con otras palabras. Si el pliego no lo dice, no hag
 OBRAS = os.environ.get("FICHA_OBRAS", "") in ("1", "true", "yes")  # add the «Para quién es esta obra» section: the 5 ways (oficio, material, capacidad, tipo, tecnología)
 # token saver: send only the pages that matter so the whole prompt stays under ~100k tokens (Haiku 5.5 costs 5x above 100k)
 SMART = OBRAS or os.environ.get("FICHA_SMART", "") in ("1", "true", "yes")
-SMART_CHARS = int(os.environ.get("FICHA_SMART_CHARS", "240000"))  # ~70k tokens of documents + ~15k of instructions and example
+SMART_CHARS = int(os.environ.get("FICHA_SMART_CHARS", "150000"))  # pliego text runs ~2.2 characters per token: ~70k tokens of documents + ~15k of instructions (29-11 test: 240k chars gave 120k-tokens prompts)
 TRADE_KEYS = {k: v[0] for k, v in obras_rules.TRADES.items()}
 TECH_KEYS = {k: v[0] for k, v in obras_rules.TECH.items()}
 KIND_KEYS = ["nueva", "rehabilitacion", "reforma", "ampliacion", "urbanizacion", "carreteras", "agua", "instalaciones", "mantenimiento", "demolicion"]
@@ -365,13 +365,13 @@ def select_pages(parts, budget):
     ficha needs (budget by chapters, classification, funds, technology, materials), best first, until the budget is used.
     Pages with almost no text (plans, covers) are skipped. -> {code: set(page numbers)}, and what was left out, per document."""
     keep, used, cand = {}, 0, []
-    if sum(len(t) for p in parts for t in p["pages"]) <= budget:  # small file: send it all
+    if sum(len(re.sub(r"[ \t]{2,}", " ", t)) for p in parts for t in p["pages"]) <= budget:  # small file: send it all
         return {p["code"]: set(range(1, len(p["pages"]) + 1)) for p in parts}, {}
     core = [p for p in parts if p["code"].startswith(("PCAP", "ANU"))]
     rest = [p for p in parts if p not in core]
     for p in core:
         for i, t in enumerate(p["pages"], 1):
-            n = len(re.sub(r"\s+", " ", t))
+            n = len(re.sub(r"[ \t]{2,}", " ", t))
             if n < 150:
                 continue
             if used + n > budget * 0.6:  # a huge PCAP never eats the whole budget: the rest competes below
@@ -381,7 +381,7 @@ def select_pages(parts, budget):
     for p in rest:
         for i, t in enumerate(p["pages"], 1):
             tt = obras_rules.norm(t)
-            n = len(re.sub(r"\s+", " ", t))
+            n = len(re.sub(r"[ \t]{2,}", " ", t))
             if n < 200:
                 continue
             sc = sum(3 if k in ("budget", "capacity", "funds") else 2 if k in ("tech", "award", "green") else 1
@@ -416,7 +416,7 @@ def doc_block(parts):
             out.append(f'\n\n===== DOCUMENTO {p["code"]}: {p["name"]} ({len(p["pages"])} páginas'
                        + (f'; se incluyen {len(pages)}, el resto son planos, portadas o páginas sin datos para la ficha' if sk else '') + ') =====\n')
             for i in pages:
-                t = re.sub(r"[ \t]{3,}", "  ", p["pages"][i - 1]).strip()
+                t = re.sub(r"[ \t]{2,}", " ", p["pages"][i - 1]).strip()  # layout spaces cost tokens and say nothing
                 out.append(f"\n--- [{p['code']} p.{i}] ---\n{t}")
         return "".join(out), [], {k: f"{v[1] - v[0]} de {v[1]} páginas" for k, v in skipped.items()}
     order = sorted(parts, key=lambda p: (0 if p["code"].startswith("PCAP") else 1 if p["code"].startswith("ANX") else 2 if p["code"].startswith("PPT") else 3))
