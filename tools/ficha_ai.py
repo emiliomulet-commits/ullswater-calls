@@ -367,7 +367,8 @@ def select_pages(parts, budget):
     keep, used, cand = {}, 0, []
     if sum(len(re.sub(r"[ \t]{2,}", " ", t)) for p in parts for t in p["pages"]) <= budget:  # small file: send it all
         return {p["code"]: set(range(1, len(p["pages"]) + 1)) for p in parts}, {}
-    core = [p for p in parts if p["code"].startswith(("PCAP", "ANU"))]
+    # short documents (1-3 pages: summary of the budget, cuadro de características, DEUC notes) always go whole: cheap and often the key numbers
+    core = [p for p in parts if p["code"].startswith(("PCAP", "ANU")) or len(p["pages"]) <= 3]
     rest = [p for p in parts if p not in core]
     for p in core:
         for i, t in enumerate(p["pages"], 1):
@@ -384,7 +385,7 @@ def select_pages(parts, budget):
             n = len(re.sub(r"[ \t]{2,}", " ", t))
             if n < 200:
                 continue
-            sc = sum(3 if k in ("budget", "capacity", "funds") else 2 if k in ("tech", "award", "green") else 1
+            sc = sum(6 if k == "budget" else 3 if k in ("capacity", "funds") else 2 if k in ("tech", "award", "green") else 1
                      for k, rx in OBRAS_HINT_WORDS.items() if re.search(rx, tt))
             if i <= 3:  # first pages: index, object, summary of the project
                 sc += 2
