@@ -2,7 +2,7 @@
  "schema": 1,
  "id": "20896953",
  "reviewed": "2026-11-29",
- "title": "Software de nóminas y plataforma de carrera profesional en Torrent",
+ "title": "Software de nóminas y personal en la nube, y carrera profesional, en Torrent",
  "buyer": "Ayuntamiento de Torrent",
  "buyer_key": "Junta de Gobierno del Ayuntamiento de Torrent",
  "province": "Valencia",
@@ -14,30 +14,28 @@
  "questions_until": "2026-12-02",
  "questions_cite": "PCAP p.23",
  "opening_days": null,
- "opening_cite": null,
+ "opening_cite": "PCAP p.26",
  "platform": "Plataforma de Contratación del Sector Público",
  "envelopes": 3,
  "judgement_pts": 40,
- "criteria_scope": "lote 1",
- "criteria_scope_note": "Cada lote puntúa sobre 100. El diagnóstico principal (criteria) recoge los criterios del lote 1 (suman 100, 40 de juicio de valor). Los del lote 2 están en criteria_lot2 (suman 100, 40 de juicio de valor) y se diagnostican aparte.",
  "lots": [
   {
    "n": 1,
-   "label": "Sistema integral de gestión de nóminas y personal (SaaS, 5 años)",
+   "label": "Sistema integral de nóminas y personal en la nube, 5 años",
    "budget": 370000,
    "months": 60
   },
   {
    "n": 2,
-   "label": "Implantación del sistema de evaluación y carrera profesional horizontal y plataforma (importe anual, prórroga de 1 año)",
+   "label": "Asesoría de carrera profesional y plataforma web, 1 año + 1 prórroga",
    "budget": 32000,
    "months": 12
   }
  ],
- "lots_cite": "PCAP p.9–11",
+ "lots_cite": "PCAP p.9–10 · PCAP p.11",
  "max_lots_award": 2,
- "max_lots_per_team": 2,
- "lots_rule": "El pliego no fija límite de lotes por empresa. Solo se admite una proposición por licitador (PCAP p.18). Confirmar con el órgano.",
+ "max_lots_per_team": null,
+ "lots_rule": "El pliego no fija límite de lotes por empresa ni admite ofertas integradoras. Se usa el número de lotes (2) como máximo.",
  "lots_rule_cite": "PCAP p.3 · PCAP p.18",
  "requirements": [
   {
@@ -45,41 +43,31 @@
    "kind": "number_vs_lot",
    "basis": "budget",
    "factor": 1.5,
-   "label": "Solvencia económica",
-   "rule": "Facturación del mejor de los 3 últimos años de al menos 1,5 veces el presupuesto del lote (555.000 € lote 1; 48.000 € lote 2)",
-   "question": "¿Cuál fue tu facturación en tu mejor año de los últimos tres concluidos?",
+   "label": "Solvencia económica (lote 1)",
+   "rule": "Facturación del mejor año de los últimos 3 de al menos 555.000 € (1,5 veces el presupuesto del lote). Empresas de menos de 5 años: patrimonio neto o ratio activo/pasivo de al menos 370.000 €",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los últimos 3?",
    "unit": "€",
-   "cite": "PCAP p.12 · PCAP p.14",
+   "cite": "PCAP p.12",
    "proof": "Cuentas anuales depositadas en el Registro Mercantil"
   },
   {
-   "id": "similar_l1",
-   "kind": "number_min",
-   "min": 51800,
-   "label": "Servicios similares (lote 1)",
-   "rule": "Importe anual acumulado en el año de mayor ejecución de los últimos 3 años de al menos 51.800 €. Solo si te presentas al lote 1",
-   "question": "¿Cuánto facturaste en servicios de igual o similar naturaleza en tu mejor año de los últimos tres?",
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.14,
+   "label": "Solvencia técnica (lote 1)",
+   "rule": "Servicios similares en los últimos 3 años, con al menos 51.800 € en el año de mayor ejecución (70 % de la anualidad media de 74.000 €)",
+   "question": "¿Cuánto has facturado en servicios similares en el año de mayor ejecución de los últimos 3?",
    "unit": "€",
    "cite": "PCAP p.12–13",
    "proof": "Declaración responsable y certificados de los clientes"
   },
   {
-   "id": "similar_l2",
-   "kind": "number_min",
-   "min": 22400,
-   "label": "Servicios similares (lote 2)",
-   "rule": "Importe anual acumulado en el año de mayor ejecución de los últimos 3 años de al menos 22.400 €. Solo si te presentas al lote 2",
-   "question": "¿Cuánto facturaste en servicios de igual o similar naturaleza en tu mejor año de los últimos tres?",
-   "unit": "€",
-   "cite": "PCAP p.14–15",
-   "proof": "Declaración responsable y certificados de los clientes"
-  },
-  {
    "id": "iso",
    "kind": "yesno",
-   "label": "Certificación ISO (lote 1)",
-   "rule": "Alguna de ISO 9001, 27001, 27701 o 22301, o equivalente",
-   "question": "¿Tienes alguna de estas certificaciones ISO vigentes: 9001, 27001, 27701 o 22301?",
+   "label": "Certificación ISO",
+   "rule": "Alguna de estas: ISO 9001, ISO 27001, ISO 27701 o ISO 22301, o equivalente",
+   "question": "¿Tienes alguna de estas certificaciones: ISO 9001, ISO 27001, ISO 27701 o ISO 22301?",
    "cite": "PCAP p.13",
    "proof": "Certificado vigente"
   },
@@ -87,32 +75,10 @@
    "id": "ens",
    "kind": "yesno",
    "label": "Certificado ENS",
-   "rule": "Certificado de conformidad con el Esquema Nacional de Seguridad, como mínimo categoría media, para ambos lotes",
-   "question": "¿Tienes certificado ENS (Esquema Nacional de Seguridad) de categoría media o alta, vigente?",
-   "cite": "PCAP p.12 · PCAP p.5",
-   "proof": "Certificado vigente"
-  },
-  {
-   "id": "team_years",
-   "kind": "number_min",
-   "min": 10,
-   "label": "Responsable del proyecto (lote 2)",
-   "rule": "Al menos 10 años de experiencia en gestión de RRHH o planificación en administraciones locales",
-   "question": "¿Cuántos años de experiencia en gestión de RRHH en administraciones locales tiene tu responsable de proyecto?",
-   "unit": "años",
-   "cite": "PPT p.54",
-   "proof": "Historial profesional y declaración responsable"
-  },
-  {
-   "id": "team_training",
-   "kind": "number_min",
-   "min": 1000,
-   "label": "Formación del responsable (lote 2)",
-   "rule": "Al menos 1.000 horas de formación impartida en gestión pública o dirección de personas, de ellas 250 h en evaluación del desempeño",
-   "question": "¿Cuántas horas de formación impartida acumula tu responsable de proyecto en esas materias?",
-   "unit": "horas",
-   "cite": "PPT p.54",
-   "proof": "Certificados de impartición"
+   "rule": "Certificado ENS de categoría media, según el PCAP (el PPT y el criterio de 5 puntos piden Alta; ver known_issues)",
+   "question": "¿Tienes certificado ENS (Esquema Nacional de Seguridad) de categoría media o superior?",
+   "cite": "PCAP p.12 · PCAP p.20",
+   "proof": "Certificado ENS vigente"
   }
  ],
  "classification": null,
@@ -120,23 +86,21 @@
  "roles_question": null,
  "criteria": [
   {
-   "id": "price_l1",
+   "id": "price",
    "kind": "price",
-   "lot": 1,
    "name": "Oferta económica (lote 1)",
    "pts": 20,
    "formula": "linear_min",
-   "budget": 370000,
-   "how": "P = 20 × (B − O) / (B − Om). B = 370.000 € sin IVA. 0 puntos si ofreces el presupuesto; 20 puntos la oferta más baja",
+   "zero_at": "budget",
+   "how": "P = 20 × (B − O) / (B − Om). B = 370.000 € sin IVA. La oferta más barata obtiene 20 y una oferta igual al presupuesto obtiene 0",
    "cite": "PCAP p.5"
   },
   {
-   "id": "ens_l1",
+   "id": "ens_alto",
    "kind": "choice",
-   "lot": 1,
    "name": "Certificado ENS Alto",
    "pts": 5,
-   "question": "¿Tienes certificado ENS Alto vigente que cubra el servicio?",
+   "question": "¿Tienes certificado ENS de categoría Alta vigente que cubra los sistemas del servicio?",
    "options": [
     {
      "label": "Sí",
@@ -147,15 +111,14 @@
      "pts": 0
     }
    ],
-   "cite": "PCAP p.5 · PPT p.46"
+   "cite": "PCAP p.5 · PCAP p.46"
   },
   {
-   "id": "domain_l1",
+   "id": "dominio",
    "kind": "choice",
-   "lot": 1,
-   "name": "Dominio municipal en los portales",
+   "name": "Acceso a portales con dominio municipal",
    "pts": 5,
-   "question": "¿Te comprometes a habilitar los portales con dominio del Ayuntamiento sin coste adicional?",
+   "question": "¿Ofreces habilitar sin coste el acceso a los portales del proyecto con dominio del Ayuntamiento?",
    "options": [
     {
      "label": "Sí",
@@ -169,65 +132,62 @@
    "cite": "PCAP p.6 · PPT p.46"
   },
   {
-   "id": "competencias_l1",
+   "id": "competencias",
    "kind": "choice",
-   "lot": 1,
    "name": "Módulo de competencias y valoración de puestos",
    "pts": 10,
-   "question": "¿Tu solución ya incluye un módulo comercial integrado de gestión de competencias y valoración de puestos?",
+   "question": "¿Tu solución ya incluye un módulo comercialmente disponible de competencias y valoración de puestos, integrado?",
    "options": [
     {
      "label": "Sí, disponible hoy",
      "pts": 10
     },
     {
-     "label": "No",
+     "label": "No, o solo como desarrollo futuro",
      "pts": 0
     }
    ],
    "cite": "PCAP p.6 · PPT p.46"
   },
   {
-   "id": "integ_l1",
+   "id": "integraciones",
    "kind": "choice",
-   "lot": 1,
    "name": "Integraciones certificadas con contabilidad y expedientes",
    "pts": 10,
-   "question": "¿Cuántos certificados de integración de otras entidades puedes aportar?",
+   "question": "¿Cuántos productos distintos de contabilidad o gestión de expedientes tienes integrados y certificados por otro organismo?",
    "options": [
     {
      "label": "Ninguno",
      "pts": 0
     },
     {
-     "label": "1 certificado",
+     "label": "1 producto",
      "pts": 2.5
     },
     {
-     "label": "2 certificados",
+     "label": "2 productos",
      "pts": 5
     },
     {
-     "label": "3 certificados",
+     "label": "3 productos",
      "pts": 7.5
     },
     {
-     "label": "4 o más",
+     "label": "4 productos o más",
      "pts": 10
     }
    ],
-   "cite": "PCAP p.6 · PPT p.46–47"
+   "cite": "PCAP p.6 · PPT p.47"
   },
   {
-   "id": "hours_l1",
+   "id": "bolsa",
    "kind": "choice",
-   "lot": 1,
-   "name": "Bolsa de horas adicionales",
+   "name": "Bolsa de horas adicionales (según PPT)",
    "pts": 10,
-   "question": "¿Cuántas horas adicionales sin coste puedes ofrecer?",
+   "question": "¿Cuántas horas sin coste de soporte extra, formación o desarrollos puedes ofrecer?",
    "options": [
     {
-     "label": "Ninguna",
+     "label": "0 horas",
      "pts": 0
     },
     {
@@ -251,326 +211,354 @@
      "pts": 10
     }
    ],
-   "cite": "PPT p.47 · PCAP p.6 (escala distinta, ver known_issues)"
+   "cite": "PPT p.47 · PCAP p.6 (el PCAP da 15 puntos por 60 horas; ver known_issues)"
   },
   {
-   "id": "jv_func_l1",
+   "id": "j_funcional",
    "kind": "judgement",
-   "lot": 1,
-   "name": "Adecuación funcional y cobertura de gestión",
+   "name": "Adecuación funcional (juicio de valor)",
    "pts": 12,
-   "how": "Juicio técnico con demostración funcional",
+   "how": "Cobertura funcional, automatización, parametrización y adaptación a la administración local",
    "cite": "PCAP p.7 · PPT p.43"
   },
   {
-   "id": "jv_int_l1",
+   "id": "j_integracion",
    "kind": "judgement",
-   "lot": 1,
-   "name": "Integración, interoperabilidad y arquitectura",
+   "name": "Integración y arquitectura (juicio de valor)",
    "pts": 10,
-   "how": "Juicio técnico",
+   "how": "Integración con organismos, APIs, BI y calidad de la arquitectura SaaS",
    "cite": "PCAP p.7 · PPT p.43–44"
   },
   {
-   "id": "jv_impl_l1",
+   "id": "j_implantacion",
    "kind": "judgement",
-   "lot": 1,
-   "name": "Plan de implantación, migración y puesta en marcha",
+   "name": "Plan de implantación y migración (juicio de valor)",
    "pts": 8,
-   "how": "Juicio técnico",
+   "how": "Metodología, planificación, migración desde Meta4/CEGID, paralelos y riesgos",
    "cite": "PCAP p.7 · PPT p.44"
   },
   {
-   "id": "jv_ux_l1",
+   "id": "j_usabilidad",
    "kind": "judgement",
-   "lot": 1,
-   "name": "Usabilidad y portal del empleado",
+   "name": "Usabilidad y portal del empleado (juicio de valor)",
    "pts": 5,
-   "how": "Juicio técnico",
+   "how": "Facilidad de uso, accesibilidad, portal y experiencia de usuario",
    "cite": "PCAP p.7 · PPT p.44–45"
   },
   {
-   "id": "jv_sup_l1",
+   "id": "j_soporte",
    "kind": "judgement",
-   "lot": 1,
-   "name": "Plan de soporte, mantenimiento y formación",
+   "name": "Soporte, mantenimiento y formación (juicio de valor)",
    "pts": 5,
-   "how": "Juicio técnico",
+   "how": "Modelo de soporte, horarios, mantenimiento y plan de formación",
    "cite": "PCAP p.7 · PPT p.45"
   }
  ],
- "criteria_lot2": [
-  {
-   "id": "price_l2",
-   "kind": "price",
-   "lot": 2,
-   "name": "Oferta económica (lote 2)",
-   "pts": 30,
-   "formula": "proportional",
-   "how": "P = (Omin / Of) × 30. La oferta más baja obtiene 30 puntos",
-   "cite": "PCAP p.7 · PPT p.58"
-  },
-  {
-   "id": "hours_l2",
-   "kind": "choice",
-   "lot": 2,
-   "name": "Bolsa de horas de asistencia técnica",
-   "pts": 15,
-   "question": "¿Qué incremento de horas de asistencia técnica ofreces sobre el mínimo del pliego?",
-   "options": [
-    {
-     "label": "Sin incremento",
-     "pts": 0
-    },
-    {
-     "label": "+10 %",
-     "pts": 5
-    },
-    {
-     "label": "+20 %",
-     "pts": 10
-    },
-    {
-     "label": "+30 % o más",
-     "pts": 15
-    }
-   ],
-   "cite": "PCAP p.8 · PPT p.58–59"
-  },
-  {
-   "id": "training_l2",
-   "kind": "choice",
-   "lot": 2,
-   "name": "Mejoras de formación y transferencia",
-   "pts": 10,
-   "question": "¿Qué mejoras de formación ofreces sin coste?",
-   "options": [
-    {
-     "label": "Ninguna",
-     "pts": 0
-    },
-    {
-     "label": "Solo una de las dos (evaluadores o talleres)",
-     "pts": 5
-    },
-    {
-     "label": "Las dos",
-     "pts": 10
-    }
-   ],
-   "cite": "PCAP p.8 · PPT p.59"
-  },
-  {
-   "id": "func_l2",
-   "kind": "choice",
-   "lot": 2,
-   "name": "Mejoras funcionales de la plataforma",
-   "pts": 5,
-   "question": "¿Qué mejoras funcionales ofreces sin coste?",
-   "options": [
-    {
-     "label": "Ninguna",
-     "pts": 0
-    },
-    {
-     "label": "Solo exportación avanzada",
-     "pts": 1
-    },
-    {
-     "label": "Cuadros de mando o analítica (una de las dos)",
-     "pts": 2
-    },
-    {
-     "label": "Cuadros o analítica y exportación",
-     "pts": 3
-    },
-    {
-     "label": "Cuadros de mando y analítica",
-     "pts": 4
-    },
-    {
-     "label": "Las tres",
-     "pts": 5
-    }
-   ],
-   "cite": "PCAP p.8 · PPT p.59"
-  },
-  {
-   "id": "jv_demo_l2",
-   "kind": "judgement",
-   "lot": 2,
-   "name": "Demostración funcional de la plataforma (mínimo 10 de 15)",
-   "pts": 15,
-   "how": "15 ítems de 1 punto; por debajo de 10 puntos la oferta no pasa",
-   "cite": "PCAP p.9 · PPT p.56–57"
-  },
-  {
-   "id": "jv_model_l2",
-   "kind": "judgement",
-   "lot": 2,
-   "name": "Calidad del modelo de despliegue de evaluación",
-   "pts": 10,
-   "how": "Juicio técnico",
-   "cite": "PCAP p.9 · PPT p.58"
-  },
-  {
-   "id": "jv_change_l2",
-   "kind": "judgement",
-   "lot": 2,
-   "name": "Gestión del cambio, formación y comunicación",
-   "pts": 8,
-   "how": "Juicio técnico",
-   "cite": "PCAP p.9 · PPT p.58"
-  },
-  {
-   "id": "jv_value_l2",
-   "kind": "judgement",
-   "lot": 2,
-   "name": "Valor añadido técnico de la solución",
-   "pts": 7,
-   "how": "Juicio técnico",
-   "cite": "PCAP p.9 · PPT p.58"
-  }
- ],
- "judgement_pts_lot2": 40,
  "abnormal": {
   "kind": "below_mean_pp",
   "pp": null,
   "single_pct": null,
   "accept_rate": 0.5,
   "cite": "PCAP p.28–29",
-  "note": "El pliego no fija umbral propio y remite al artículo 85 del RGLCAP. Sin umbral numérico, el simulador no calcula la baja anormal."
+  "note": "El pliego remite al artículo 85 RGLCAP y no fija umbral propio. Confirmar con el órgano antes de usar un porcentaje."
  },
  "effort": {
-  "kind": "presence",
-  "weeks_per_building": 52,
-  "default_hours_week": 8,
-  "note": "Solo lote 2: dedicación mínima de asesoramiento de 8 horas semanales (PPT p.55). El lote 1 no fija horas de presencia."
+  "kind": "hours",
+  "hours_week": null,
+  "note": "Lote 1: el pliego no fija horas de dedicación. Lote 2: mínimo de 8 horas semanales de asesoramiento (PPT p.54)"
  },
  "guarantee": {
   "definitive_pct": 5,
   "abnormal_extra_pct": null,
-  "cite": "PCAP p.32"
+  "cite": "PCAP p.32",
+  "note": "Garantía definitiva del 5 % del precio final sin IVA. El pliego no regula una garantía complementaria por baja anormal."
  },
  "risk_flags": [
   {
    "id": "milestones",
-   "label": "Cobro del lote 1 por hitos de implantación (20 %, 25 %, 55 %) y después por trimestres",
+   "label": "Cobro por actas: 20 %, 25 % y 55 % de la implantación (lote 1)",
    "cite": "PPT p.41–42",
    "weight": 3
   },
   {
-   "id": "sla_penalties",
-   "label": "Penalidades por incumplir los acuerdos de nivel de servicio y por retrasos de implantación",
+   "id": "penalties",
+   "label": "Penalidades por tiempos de respuesta y por retraso en la implantación",
    "cite": "PPT p.39–41",
-   "weight": 3
-  },
-  {
-   "id": "scope",
-   "label": "Alcance amplio del lote 1: migración desde Meta4, integraciones y demostración funcional",
-   "cite": "PPT p.6–9 · PCAP p.7",
    "weight": 2
   },
   {
-   "id": "lockin",
-   "label": "Datos y configuraciones: entrega al final; entorno transitorio de 3 meses solo en el lote 2",
-   "cite": "PPT p.52 · PPT p.61–62",
+   "id": "data_location",
+   "label": "Datos en la nube: residencia en la UE y certificaciones exigidas",
+   "cite": "PPT p.9–10",
+   "weight": 2
+  },
+  {
+   "id": "parallels",
+   "label": "Paralelos de nómina al céntimo, que el Ayuntamiento puede exigir repetir",
+   "cite": "PPT p.38–39",
    "weight": 2
   }
  ],
  "solvency_paths": {
   "integration": true,
-  "integration_note": "Se admite con el Anexo VIII; el documento de compromiso debe acreditar disponibilidad efectiva",
+  "integration_note": "Se admite con el modelo del Anexo VIII y acreditando que tendrás los medios.",
   "ute": true,
   "subcontracting": true,
-  "cite": "PCAP p.11–12 · PCAP p.19 · PCAP p.28 · PCAP p.31"
+  "cite": "PCAP p.12 · PCAP p.31 · PCAP p.36"
  },
  "specific_checks": [
   {
-   "text": "Si el lote 2 no alcanza 10 puntos en la demostración funcional, la oferta no pasa a la valoración económica",
-   "cite": "PCAP p.9 · PPT p.57"
+   "text": "Los compromisos futuros de desarrollo no puntúan. El módulo o la integración deben poder acreditarse con documentación o certificados de terceros",
+   "cite": "PCAP p.6 · PPT p.46–47"
   },
   {
-   "text": "Ningún dato de criterios económicos ni automáticos puede aparecer en el sobre de juicio de valor; si aparece, se excluye",
-   "cite": "PCAP p.19–20 · PCAP p.22 · PPT p.48"
+   "text": "La demostración del lote 2 debe hacerse sobre una plataforma operativa; no valen presentaciones comerciales ni prototipos",
+   "cite": "PPT p.57"
   },
   {
-   "text": "La solución debe tener ENS vigente durante todo el contrato si se quieren los 5 puntos",
-   "cite": "PPT p.46"
+   "text": "La parte técnica de la oferta no puede contener referencias a los criterios económicos o automáticos: se excluye",
+   "cite": "PPT p.48"
   },
   {
-   "text": "Hay que declarar dónde se alojan los servidores y los servicios asociados, y si se subcontratan",
-   "cite": "PCAP p.37"
-  },
-  {
-   "text": "El equipo del lote 2 debe mantenerse durante todo el contrato; cualquier cambio necesita aprobación",
-   "cite": "PPT p.55"
+   "text": "Hay que indicar la parte subcontratada, su importe y el perfil de cada subcontratista, y si se subcontratan servidores",
+   "cite": "PCAP p.36 · PCAP p.37"
   }
  ],
  "docs_envelopes": [
   {
    "when": -12,
-   "task": "Último día para preguntas por la Plataforma (2 de diciembre)",
+   "task": "Envía tus preguntas por la Plataforma antes del 2 de diciembre",
    "cite": "PCAP p.23",
-   "help": "Pregunta por el ENS exigido, la escala de la bolsa de horas y el valor estimado"
+   "help": "Lista de preguntas sugeridas"
   },
   {
-   "when": -10,
-   "task": "Prepara el sobre 1: DEUC (Anexo XI), resumen de datos en PLACSP, declaraciones de UTE y subcontratación",
-   "cite": "PCAP p.18–19 · PCAP p.21–22",
-   "help": "Próximamente: borrador del DEUC"
+   "when": -9,
+   "task": "Prepara el DEUC (Anexo XI), el resumen de datos de la empresa y el Anexo V de medios (sobre 1)",
+   "cite": "PCAP p.18–19",
+   "help": "Borrador del DEUC (próximamente)"
   },
   {
    "when": -7,
-   "task": "Prepara el sobre 2 (juicio de valor): memoria técnica del lote 2 (DOC01 a DOC06) o documentación de la cláusula 4.12.1 del PPT para el lote 1",
-   "cite": "PPT p.47–48 · PPT p.59–60",
-   "help": ""
+   "task": "Reúne certificados ENS, ISO y de integración con gestores de contabilidad y expedientes (sobre 3)",
+   "cite": "PCAP p.20 · PCAP p.46–47",
+   "help": "Lo que te falta según este diagnóstico"
   },
   {
    "when": -5,
-   "task": "Prepara el sobre 3: oferta económica (Anexo II), certificado ENS y documentación de los criterios automáticos",
-   "cite": "PCAP p.20 · PCAP p.45–48 · PPT p.49",
-   "help": "Rebaja recomendada por lote según tu puntuación"
+   "task": "Redacta la memoria técnica (lote 1: proyecto técnico; lote 2: documentos DOC01 a DOC06) (sobre 2)",
+   "cite": "PPT p.47–48 · PPT p.59–60",
+   "help": "Estructura de la memoria"
   },
   {
    "when": -3,
-   "task": "Revisa solvencia y garantía: cuentas anuales, certificados de servicios similares, equipo del lote 2 y compromiso de garantía definitiva del 5 %",
-   "cite": "PCAP p.12–15 · PCAP p.32",
-   "help": ""
+   "task": "Rellena el Anexo II con el precio sin IVA y los compromisos de cada lote (sobre 3)",
+   "cite": "PCAP p.45–47",
+   "help": "Rebaja recomendada por lote"
   }
  ],
  "known_issues": [
   {
-   "text": "Valor estimado: el PCAP fija 434.000 €, mientras que el anuncio lo recoge como 402.000 €",
-   "cite": "PCAP p.10 · anuncio"
+   "text": "Valor estimado: el pliego dice 434.000 € y el anuncio 402.000 €",
+   "cite": "PCAP p.9–10 · Anuncio PLACSP"
   },
   {
-   "text": "Nivel ENS: el PCAP pide ENS medio en el sobre 3 y para ambos lotes, pero da 5 puntos por ENS Alto y el PPT exige nivel alto para la solución",
-   "cite": "PCAP p.12 · PCAP p.20 · PCAP p.5 · PPT p.8 · PPT p.46"
-  },
-  {
-   "text": "Bolsa de horas del lote 1: el PCAP da 2,5 puntos por cada 10 horas hasta 60 horas con un máximo de 15, pero el encabezado dice 10 puntos. El PPT da 2 puntos por cada 10 horas hasta 50 horas, con máximo 10. Aquí se usa la escala del PPT",
+   "text": "Bolsa de horas del lote 1: PCAP 15 puntos por 60 horas y PPT 10 puntos por 50 horas. Con el PCAP la fórmula suma 65 puntos",
    "cite": "PCAP p.6 · PPT p.47"
   },
   {
-   "text": "Certificados de integración: el PCAP cuenta por certificado, el PPT por producto distinto (con un certificado por producto)",
-   "cite": "PCAP p.6 · PPT p.46–47"
+   "text": "ENS: el PCAP pide categoría media, el criterio de 5 puntos y el PPT piden Alta",
+   "cite": "PCAP p.5 · PCAP p.12 · PPT p.8 · PPT p.46"
   },
   {
-   "text": "Baja anormal sin umbral: el pliego remite al artículo 85 RGLCAP y no fija un número de puntos porcentuales",
-   "cite": "PCAP p.28–29"
+   "text": "El Anexo II pide el importe con IVA, pero la fórmula de precio usa el importe sin IVA",
+   "cite": "PCAP p.5 · PCAP p.45–46"
   },
   {
-   "text": "Penalidades: la tabla del PPT menciona «servicio de conectividad del centro», texto que no corresponde a este contrato",
-   "cite": "PPT p.40"
+   "text": "El cuadro del PPT dice «con IVA incluido», pero las cifras son sin IVA",
+   "cite": "PPT p.42"
   },
   {
-   "text": "Plazo: el anuncio fija el cierre el 14 de diciembre de 2026, pero el PCAP lo calcula en 30 días naturales desde la publicación, y la fecha de publicación no consta",
-   "cite": "PCAP p.16 · anuncio"
+   "text": "Penalidades del PPT copiadas de un contrato de conectividad",
+   "cite": "PPT p.39–40"
   },
   {
-   "text": "Valoración por lotes: el PCAP presenta los criterios de cada lote con suma 100 (40 de juicio de valor en cada uno), no un total único de 100 para la licitación",
-   "cite": "PCAP p.5–9"
+   "text": "CPV del lote 1: 72267100-6 en el PCAP y 72267100-0 en el PPT",
+   "cite": "PCAP p.2 · PPT p.7"
+  },
+  {
+   "text": "Lote 1 y lote 2 tienen criterios distintos; el bloque lot_2 de este archivo recoge los criterios del lote 2",
+   "cite": "PCAP p.7–9"
   }
- ]
+ ],
+ "roles_hint": null,
+ "lot_2": {
+  "judgement_pts": 40,
+  "requirements": [
+   {
+    "id": "turnover_l2",
+    "kind": "number_vs_lot",
+    "basis": "budget",
+    "factor": 1.5,
+    "label": "Solvencia económica (lote 2)",
+    "rule": "Facturación del mejor año de los últimos 3 de al menos 48.000 € (1,5 veces el presupuesto del lote)",
+    "question": "¿Cuál fue tu facturación en tu mejor año de los últimos 3?",
+    "unit": "€",
+    "cite": "PCAP p.14",
+    "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+   },
+   {
+    "id": "similar_l2",
+    "kind": "number_vs_lot",
+    "basis": "budget",
+    "factor": 0.7,
+    "label": "Solvencia técnica (lote 2)",
+    "rule": "Servicios similares en los últimos 3 años, con al menos 22.400 € en el año de mayor ejecución (70 % de 32.000 €)",
+    "question": "¿Cuánto has facturado en servicios similares en el año de mayor ejecución de los últimos 3?",
+    "unit": "€",
+    "cite": "PCAP p.14–15",
+    "proof": "Declaración responsable y certificados"
+   },
+   {
+    "id": "team_l2",
+    "kind": "yesno",
+    "label": "Equipo mínimo (lote 2)",
+    "rule": "Equipo de 3 personas como mínimo. Responsable con 10 años de experiencia, 1.000 h de formación y 250 h en evaluación; consultor técnico-jurídico con 2 implantaciones previas y 50 h de formación",
+    "question": "¿Tu equipo tiene un responsable con 10 años de experiencia en RRHH local, un consultor técnico-jurídico con 2 implantaciones previas y 3 personas como mínimo?",
+    "cite": "PPT p.54–55 · PCAP p.15",
+    "proof": "Currículos, historial profesional y declaración responsable"
+   }
+  ],
+  "criteria": [
+   {
+    "id": "price_l2",
+    "kind": "price",
+    "name": "Oferta económica (lote 2)",
+    "pts": 30,
+    "formula": "proportional",
+    "how": "P = (Omin / Of) × 30. La oferta más barata obtiene 30",
+    "cite": "PCAP p.7–8 · PPT p.58"
+   },
+   {
+    "id": "horas_l2",
+    "kind": "choice",
+    "name": "Horas adicionales de asistencia técnica",
+    "pts": 15,
+    "question": "¿Qué porcentaje de horas adicionales de consultoría y acompañamiento ofreces sobre el mínimo del pliego?",
+    "options": [
+     {
+      "label": "0 %",
+      "pts": 0
+     },
+     {
+      "label": "+10 %",
+      "pts": 5
+     },
+     {
+      "label": "+20 %",
+      "pts": 10
+     },
+     {
+      "label": "+30 % o más",
+      "pts": 15
+     }
+    ],
+    "cite": "PCAP p.8 · PPT p.58–59"
+   },
+   {
+    "id": "formacion_l2",
+    "kind": "choice",
+    "name": "Mejoras de formación y transferencia",
+    "pts": 10,
+    "question": "¿Qué mejoras de formación sin coste ofreces (acciones para evaluadores y jornadas de acompañamiento)?",
+    "options": [
+     {
+      "label": "Ninguna",
+      "pts": 0
+     },
+     {
+      "label": "Una de las dos (hasta 5 puntos)",
+      "pts": 5
+     },
+     {
+      "label": "Las dos (hasta 10 puntos)",
+      "pts": 10
+     }
+    ],
+    "note": "El pliego dice «hasta 5» para cada mejora y no fija la puntuación de cada acción. Confirmar",
+    "cite": "PCAP p.8 · PPT p.59"
+   },
+   {
+    "id": "funcionales_l2",
+    "kind": "choice",
+    "name": "Mejoras funcionales de la plataforma",
+    "pts": 5,
+    "question": "¿Qué mejoras funcionales sin coste incluyes (cuadros de mando avanzados 2, analítica 2, exportación avanzada 1)?",
+    "options": [
+     {
+      "label": "Ninguna",
+      "pts": 0
+     },
+     {
+      "label": "1 punto (exportación)",
+      "pts": 1
+     },
+     {
+      "label": "2 puntos (cuadros o analítica)",
+      "pts": 2
+     },
+     {
+      "label": "3 puntos",
+      "pts": 3
+     },
+     {
+      "label": "4 puntos",
+      "pts": 4
+     },
+     {
+      "label": "5 puntos (las tres)",
+      "pts": 5
+     }
+    ],
+    "cite": "PCAP p.8 · PPT p.59"
+   },
+   {
+    "id": "demo_l2",
+    "kind": "judgement",
+    "name": "Demostración funcional (juicio de valor)",
+    "pts": 15,
+    "how": "15 ítems de hasta 1 punto cada uno. Mínimo de 10 puntos para pasar a la fase de precio",
+    "threshold": 10,
+    "cite": "PCAP p.9 · PPT p.56–57"
+   },
+   {
+    "id": "modelo_l2",
+    "kind": "judgement",
+    "name": "Calidad del modelo de despliegue (juicio de valor)",
+    "pts": 10,
+    "how": "Propuesta para objetivos e indicadores, soporte a evaluadores, calibración y mejora continua",
+    "cite": "PCAP p.9 · PPT p.58"
+   },
+   {
+    "id": "cambio_l2",
+    "kind": "judgement",
+    "name": "Gestión del cambio, formación y comunicación (juicio de valor)",
+    "pts": 8,
+    "how": "Estrategia formativa, comunicación interna y aceptación del modelo",
+    "cite": "PCAP p.9 · PPT p.58"
+   },
+   {
+    "id": "valor_l2",
+    "kind": "judgement",
+    "name": "Valor añadido técnico de la plataforma (juicio de valor)",
+    "pts": 7,
+    "how": "Adaptación funcional, usabilidad, flexibilidad evolutiva e integración con el ecosistema municipal",
+    "cite": "PCAP p.9 · PPT p.58"
+   }
+  ],
+  "effort": {
+   "kind": "hours",
+   "hours_week": 8,
+   "note": "Mínimo de 8 horas semanales de asesoramiento técnico (PPT p.54)"
+  }
+ }
 }

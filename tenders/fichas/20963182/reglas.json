@@ -1,0 +1,304 @@
+{
+ "schema": 1,
+ "id": "20963182",
+ "reviewed": "2026-11-29",
+ "title": "Soporte experto Microsoft para TMB (2027-2030), 2 lotes",
+ "buyer": "TMB (Transports de Barcelona y Ferrocarril Metropolità de Barcelona)",
+ "buyer_key": "Comitè de contractació de TMB",
+ "province": "Barcelona",
+ "cpv": "72253000",
+ "ref": "15013986",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/25aba3d6-704f-4c68-bfe6-268120f9dd24/300950901",
+ "deadline": "2030-02-22",
+ "deadline_time": "15:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.6 · PCAP p.26–27",
+ "opening_days": null,
+ "opening_cite": "PCAP p.46",
+ "platform": "Plataforma de contratación de la Generalitat de Catalunya (contractaciopublica.cat)",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Soporte Microsoft Unified Support",
+   "budget": 450000,
+   "months": 36
+  },
+  {
+   "n": 2,
+   "label": "Bolsa de 1.800 horas de soporte de partner Microsoft",
+   "budget": 135000,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.3–4",
+ "max_lots_award": null,
+ "max_lots_per_team": null,
+ "lots_rule": "Cada empresa puede presentar oferta a 2 lotes como máximo. El pliego no limita cuántos lotes puede ganar una empresa.",
+ "lots_rule_cite": "PCAP p.33 · PCAP p.3",
+ "requirements": [
+  {
+   "id": "economic",
+   "kind": "yesno",
+   "label": "Solvencia económica",
+   "rule": "El pliego no fija cifra mínima; se acredita con el DEUC",
+   "question": "¿Tu empresa puede acreditar solvencia económica y financiera suficiente según el DEUC?",
+   "cite": "PCAP p.6",
+   "proof": "Declaración responsable (DEUC) y cuentas anuales"
+  },
+  {
+   "id": "refs",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Contratos similares (solo lote 2)",
+   "rule": "3 contratos de soporte experto en tecnologías Microsoft en los últimos 3 años",
+   "question": "¿Cuántos contratos de soporte experto en tecnologías Microsoft has ejecutado en los últimos 3 años?",
+   "unit": "",
+   "cite": "PCAP p.7",
+   "proof": "Certificados de buena ejecución del adjudicatario"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificado de seguridad",
+   "rule": "ENS de nivel medio, o ISO 27001 con compromiso de iniciar el ENS en 6 meses",
+   "question": "¿Tienes el certificado ENS de nivel medio o una ISO 27001 vigente?",
+   "cite": "PCAP p.7 · PCAP p.12",
+   "proof": "Certificado de conformidad ENS o certificado ISO 27001"
+  },
+  {
+   "id": "ueb",
+   "kind": "yesno",
+   "label": "Partner Microsoft (lote 1)",
+   "rule": "Miembro del programa Unified Enterprise Broker de Microsoft o similar",
+   "question": "¿Microsoft te autoriza a presentar oferta al soporte Unified Support (programa Unified Enterprise Broker o similar)?",
+   "cite": "PCAP p.11",
+   "proof": "Certificación de Microsoft"
+  },
+  {
+   "id": "gold",
+   "kind": "yesno",
+   "label": "Partner Gold (lote 2)",
+   "rule": "Partner Gold de Microsoft en Windows, SQL Server, SharePoint, Exchange, Office 365, Azure, Power BI y Microsoft 365",
+   "question": "¿Tienes la certificación de Partner Gold de Microsoft en todas estas tecnologías: Windows, SQL Server, SharePoint, Exchange, Office 365, Azure, Power BI y Microsoft 365?",
+   "cite": "PCAP p.12",
+   "proof": "Certificación de Partner Gold de Microsoft"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo (lote 2)",
+   "rule": "Un coordinador certificado en 3 o más tecnologías Microsoft y 3 técnicos más certificados en Microsoft, Citrix o VMware",
+   "question": "¿Tienes un coordinador certificado en al menos 3 tecnologías Microsoft y 3 técnicos más certificados en Microsoft, Citrix o VMware?",
+   "cite": "PCAP p.8",
+   "proof": "CV y certificados"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Póliza vigente con certificado de la aseguradora. El pliego no fija importe.",
+   "question": "¿Tienes una póliza de responsabilidad civil vigente y la aseguradora puede emitir el certificado que pide el pliego?",
+   "cite": "PCAP p.12",
+   "proof": "Certificado de la aseguradora"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (lote 2)",
+   "pts": 90,
+   "formula": "proportional",
+   "how": "La oferta más baja obtiene 90 puntos; las demás, en proporción inversa a su precio.",
+   "note": "El lote 1 puntúa solo precio (100 puntos) con la misma fórmula. Este diagnóstico calcula el lote 2.",
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "citrix",
+   "kind": "choice",
+   "name": "Certificación Citrix CCP-V",
+   "pts": 5,
+   "question": "¿Tu equipo tiene al menos un perfil con certificación Citrix CCP-V o equivalente superior?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí, al menos un perfil CCP-V o equivalente",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "vmware",
+   "kind": "choice",
+   "name": "Certificación VMware VCP",
+   "pts": 5,
+   "question": "¿Tu equipo tiene al menos un perfil con certificación VMware VCP o equivalente superior?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí, al menos un perfil VCP o equivalente",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.10"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.10–11",
+  "note": "El pliego remite al artículo 85 del RGLCAP y no fija un porcentaje propio. Usamos 10 unidades porcentuales sobre la media de bajas como aproximación. Confirmar con el órgano antes de decidir."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 600,
+  "presence_hours_year": 320,
+  "note": "600 horas al año (320 presenciales, 280 remotas) en el lote 2. Horas no consumidas se acumulan dentro de la vigencia.",
+  "cite": "PCAP p.4 · PPT p.7"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.11",
+  "note": "No se exige si el total adjudicado es inferior a 60.000 €. El pliego no prevé garantía complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 10 % del importe por faltas muy graves",
+   "cite": "PCAP p.12–14",
+   "weight": 2
+  },
+  {
+   "id": "hours_billing",
+   "label": "Solo se cobran las horas validadas por TMB; las no usadas no se pagan al final",
+   "cite": "PCAP p.4",
+   "weight": 2
+  },
+  {
+   "id": "presence",
+   "label": "Incumplir horas presenciales o adscripción del equipo es infracción grave o muy grave",
+   "cite": "PCAP p.7 · PCAP p.13",
+   "weight": 2
+  },
+  {
+   "id": "subcontract",
+   "label": "Incidencias críticas no subcontratables; penalidad del 10 % si se incumple",
+   "cite": "PCAP p.14",
+   "weight": 1
+  },
+  {
+   "id": "ens_commit",
+   "label": "Compromiso de iniciar la certificación ENS en 6 meses si se declara ISO 27001",
+   "cite": "PCAP p.7 · PCAP p.12",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con responsabilidad solidaria; la entidad debe cumplir los criterios y no estar incursa en prohibición de contratar.",
+  "ute": true,
+  "subcontracting": "Permitida salvo incidencias críticas con riesgo para el negocio de TMB",
+  "cite": "PCAP p.14 · PCAP p.29–31"
+ },
+ "specific_checks": [
+  {
+   "text": "En el lote 1 solo puedes presentar oferta si Microsoft te autoriza (programa Unified Enterprise Broker o similar)",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "El equipo que ofreces es el que de verdad adscribes; cambiarlo sin justificación es incumplimiento esencial",
+   "cite": "PCAP p.7 · PCAP p.68"
+  },
+  {
+   "text": "No puedes subcontratar la resolución de incidencias críticas con riesgo para el negocio de TMB",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "No incluyas datos del equipo ni información valorable en el sobre 1; mezclar información entre sobres excluye la oferta",
+   "cite": "PCAP p.8 · PCAP p.39"
+  },
+  {
+   "text": "Presenta un sobre 3 separado por cada lote al que te presentes",
+   "cite": "PCAP p.82"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Envía tus preguntas por la plataforma (plazo: ver incoherencias)",
+   "cite": "PCAP p.6 · PCAP p.26–27",
+   "help": ""
+  },
+  {
+   "when": -10,
+   "task": "Reúne el sobre 1: DEUC, compromiso de medios, declaraciones y, si hay UTE, el compromiso de constitución",
+   "cite": "PCAP p.24–27 · PCAP p.82",
+   "help": ""
+  },
+  {
+   "when": -7,
+   "task": "Prepara el sobre 3 por lote: oferta económica (anexo 1), declaración de confidencialidad y, en el lote 2, detalle del equipo y CV",
+   "cite": "PCAP p.9",
+   "help": ""
+  },
+  {
+   "when": -4,
+   "task": "Prepara las claves de cada sobre cifrado y prueba el envío digital (en dos fases, con 24 horas para completar)",
+   "cite": "PCAP p.34–36",
+   "help": ""
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El anuncio recoge como plazo 22/02/2030 a las 15:00, fecha que coincide con el fin del contrato vigente y no aparece en los pliegos. Confirmar en la plataforma antes de usarla.",
+   "cite": "PCAP p.8 · anuncio"
+  },
+  {
+   "text": "Plazo de preguntas contradictorio: el cuadro dice 6 días antes y la cláusula 12 dice 12 días antes; respuesta 3 días antes frente a 6 días antes",
+   "cite": "PCAP p.6 · PCAP p.26–27"
+  },
+  {
+   "text": "Número de sobres: el cuadro fija 2 sobres (1 y 3) y las cláusulas generales describen 3 sobres",
+   "cite": "PCAP p.8–9 · PCAP p.38"
+  },
+  {
+   "text": "El anexo 13 de subcontratación debe ir en el sobre 3 según la cláusula 14, pero el anexo se titula «Sobre 1»",
+   "cite": "PCAP p.14 · PCAP p.93"
+  },
+  {
+   "text": "Los criterios de desempate no están enumerados en el pliego (remite al artículo 66.11 del RDLSE)",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "Parámetros de baja anormal con varios criterios no detallados; el diagnóstico usa un umbral aproximado (10 puntos sobre la media)",
+   "cite": "PCAP p.10–11"
+  },
+  {
+   "text": "La cabecera del pliego técnico dice 2023-2026 y el título del contrato dice 2027-2030",
+   "cite": "PPT p.1–2"
+  },
+  {
+   "text": "El pliego no fija cuántos lotes puede ganar una empresa; el diagnóstico lo trata como sin límite",
+   "cite": "PCAP p.3 · PCAP p.33"
+  },
+  {
+   "text": "El diagnóstico calcula el lote 2 (criterio con certificaciones). En el lote 1 la puntuación es solo precio",
+   "cite": "PCAP p.9–10"
+  }
+ ]
+}

@@ -1,0 +1,253 @@
+{
+ "schema": 1,
+ "id": "20897195",
+ "reviewed": "2026-11-29",
+ "title": "Licenciamiento Cloudflare y soporte técnico para Isdefe (36 meses)",
+ "buyer": "Isdefe",
+ "buyer_key": "Ingeniería de Sistemas para la Defensa de España, S.A., S.M.E., M.P.",
+ "province": "Madrid",
+ "cpv": "48900000",
+ "ref": "2026-01389",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=7yd26Tmgpsr9pbnDwlaUlg%3D%3D",
+ "deadline": "2026-12-14",
+ "deadline_time": "14:00",
+ "questions_until": "2026-12-02",
+ "questions_cite": "PCAP p.25",
+ "opening_days": null,
+ "opening_cite": "PCAP p.34 · PCAP p.38",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Licenciamiento Cloudflare y servicios de soporte (único lote)",
+   "budget": 246000,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.6 · PCAP p.9",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Un único lote. Cada empresa solo puede presentar una oferta y no puede figurar en más de una UTE.",
+ "lots_rule_cite": "PCAP p.28–29 · PCAP p.41",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 123000,
+   "label": "Solvencia económica",
+   "rule": "Volumen de negocios del mejor año de los últimos 3 de al menos 123.000 € sin IVA",
+   "question": "¿Cuál fue tu volumen de negocios (sin IVA) en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.13",
+   "proof": "Declaración y cuentas anuales depositadas"
+  },
+  {
+   "id": "similar",
+   "kind": "yesno",
+   "label": "Solvencia técnica",
+   "rule": "Dos contratos análogos en 3 años (uno de al menos 120.000 € sin IVA), o un contrato de al menos 240.000 € sin IVA. Licencias más soporte.",
+   "question": "¿Has ejecutado en los últimos 3 años dos contratos similares de licencias y soporte, con uno de al menos 120.000 €, o uno de al menos 240.000 €?",
+   "cite": "PCAP p.13–14",
+   "proof": "Certificados de buena ejecución o declaración responsable"
+  },
+  {
+   "id": "partner",
+   "kind": "yesno",
+   "label": "Partner de Cloudflare",
+   "rule": "Certificado del fabricante Cloudflare que acredite ser partner autorizado para el soporte de los productos ofertados, firmado para este expediente",
+   "question": "¿Tienes el certificado de partner de Cloudflare firmado por el fabricante para este expediente?",
+   "cite": "PCAP p.14",
+   "proof": "Documento firmado por Cloudflare para este expediente"
+  },
+  {
+   "id": "ec1_exp",
+   "kind": "number_min",
+   "min": 2,
+   "label": "Perfil EC1, experiencia en Cloudflare",
+   "rule": "El especialista debe tener al menos 2 años administrando y monitorizando Cloudflare",
+   "question": "¿Cuántos años de experiencia administrando Cloudflare tiene el especialista que propones?",
+   "unit": "años",
+   "cite": "PCAP p.19–20",
+   "proof": "CV con vida laboral y certificados"
+  },
+  {
+   "id": "rc_exp",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Responsable del servicio",
+   "rule": "Cualquier titulación y al menos 3 años gestionando contratos TIC similares (solo solvencia, no puntúa)",
+   "question": "¿Cuántos años gestionando contratos TIC similares tiene el responsable del servicio que propones?",
+   "unit": "años",
+   "cite": "PCAP p.14–15",
+   "proof": "CV con experiencia referida"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (precio)",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "Se compara el PTC de cada oferta (precios unitarios por unidades estimadas). La más barata que no sea anormal obtiene 100 puntos; las demás, en proporción a su PTC (PE = COE / COE máx × 100, con COE = PTC media / PTC).",
+   "note": "La media no altera el resultado proporcional; sirve solo para la baja anormal. Las ofertas anormales no entran en la media.",
+   "cite": "PCAP p.19–21"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 30,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.35",
+  "note": "Con varios licitadores: más de 20 unidades porcentuales por debajo de la media de bajadas del PTC. Con un solo licitador: más de 30 unidades porcentuales por debajo del PTC de licitación. La baja se mide sobre el PTC, no sobre el precio final."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 800,
+  "months": 36,
+  "note": "Horas estimadas, no garantizadas (PCAP p.9). Teletrabajo (PCAP p.8). El trabajo real depende de necesidades aprobadas por Isdefe."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 10,
+  "cite": "PCAP p.42–43",
+  "note": "Retención adicional del 10 % si la oferta fue presuntamente anormal"
+ },
+ "risk_flags": [
+  {
+   "id": "volume",
+   "label": "Sin volumen garantizado: solo se cobra lo pedido, aprobado y aceptado",
+   "cite": "PCAP p.9–11 · PPT p.21",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 20 % de la facturación trimestral; tope del 50 % del precio",
+   "cite": "PCAP p.56–57",
+   "weight": 2
+  },
+  {
+   "id": "availability",
+   "label": "Disponibilidad del 100 % por medición; por debajo del 90 % es falta muy grave",
+   "cite": "PCAP p.23–24 · PCAP p.55",
+   "weight": 2
+  },
+  {
+   "id": "team",
+   "label": "Cambio del perfil EC1 sin aviso ni candidato igual puede llevar a la resolución",
+   "cite": "PCAP p.19 · PCAP p.24 · PCAP p.58",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite integrar solvencia de otra empresa, con responsabilidad solidaria y compromiso escrito (Anexo VII)",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.15 · PCAP p.28–29 · PCAP p.16 · PCAP p.22 · PCAP p.46"
+ },
+ "specific_checks": [
+  {
+   "text": "Certificado de partner Cloudflare firmado por el fabricante para este expediente, sin el que no hay oferta válida",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "El perfil EC1 debe cumplir los mínimos (2 años con Cloudflare, 2 años en reglas y políticas) y aportarse con CV, títulos y vida laboral en el sobre 2; si sustituyes el perfil antes de firmar, la oferta no se tiene en cuenta",
+   "cite": "PCAP p.15–20 · PCAP p.19"
+  },
+  {
+   "text": "Precios unitarios: ninguno puede superar 190.000 € (licencias, 3 años) ni 70,00 € por hora (servicios); un precio en cero se considera cero a efectos de ejecución",
+   "cite": "PCAP p.66–67 · PCAP p.34"
+  },
+  {
+   "text": "Una sola oferta por empresa y por la totalidad del servicio; presentar más de una anula todas",
+   "cite": "PCAP p.28–29 · PCAP p.41 · PPT p.27"
+  },
+  {
+   "text": "Declarar la ubicación de servidores y lugar de prestación del soporte (Anexo XIII) si la oferta resulta mejor valorada",
+   "cite": "PCAP p.35–36 · PCAP p.87–90"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Envía tus preguntas por la Plataforma (último día: 2 de diciembre)",
+   "cite": "PCAP p.25",
+   "help": "Lista de preguntas sugeridas (próximamente)"
+  },
+  {
+   "when": -10,
+   "task": "Pide al fabricante Cloudflare el certificado de partner firmado para este expediente",
+   "cite": "PCAP p.14",
+   "help": "Modelo de solicitud al fabricante (próximamente)"
+  },
+  {
+   "when": -8,
+   "task": "Prepara el CV firmado del especialista EC1 y del responsable del servicio, con vida laboral y certificados",
+   "cite": "PCAP p.16–18",
+   "help": "Qué debe detallar el CV (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Prepara el sobre 1: DEUC, Anexo V y, si aplica, Anexos VI, VII y XI",
+   "cite": "PCAP p.31–33",
+   "help": "Checklist del sobre 1 (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Rellena el Anexo III (precios P1 y P2) y el Anexo III Bis, sin superar los precios máximos",
+   "cite": "PCAP p.66–76",
+   "help": "Calculadora de precios unitarios (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Comprueba la aritmética, firma electrónicamente y sube la oferta por la Plataforma",
+   "cite": "PCAP p.30–31 · PCAP p.66",
+   "help": "Guía de presentación en la Plataforma"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El CPV del anuncio (48000000) no coincide con los del PCAP (48900000, 71356300 y 72250000)",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "Servicios facturados trimestralmente en el PCAP, pero mensualmente en el PPT",
+   "cite": "PCAP p.11 · PPT p.26–27"
+  },
+  {
+   "text": "El seguro de responsabilidad civil figura como no aplicable, pero las penalidades y condiciones esenciales exigen mantenerlo y reponerlo",
+   "cite": "PCAP p.22 · PCAP p.55 · PCAP p.58"
+  },
+  {
+   "text": "Plazo de cambio de personal: 2 meses en el PCAP para cambios que no son bajas; el PPT pide 15 días como mínimo para cualquier cambio",
+   "cite": "PCAP p.24 · PPT p.19 · PPT p.25"
+  },
+  {
+   "text": "ENS y datos personales: el PCAP los marca como no aplicables, pero incluye anexos de ENS, cuestionario de datos y ubicación de servidores; el PPT exige ENS cuando resulte aplicable",
+   "cite": "PCAP p.12 · PCAP p.23 · PCAP p.87–97 · PPT p.8"
+  },
+  {
+   "text": "El PPT remite a «otros requisitos valorables» del Anexo I, pero el Anexo I no contiene criterios distintos del precio",
+   "cite": "PPT p.24 · PCAP p.19–20"
+  },
+  {
+   "text": "La solvencia técnica habla de dos contratos «por importe total» sin fijar el total mínimo; no queda claro si cuentan los dos",
+   "cite": "PCAP p.13–14"
+  },
+  {
+   "text": "Fecha y hora de cierre (14/12/2026 14:00) tomadas del anuncio de la Plataforma; los pliegos no las indican",
+   "cite": "PCAP p.30"
+  },
+  {
+   "text": "El Anexo VIII menciona el procedimiento 2026-01398; el número del expediente es 2026-01389",
+   "cite": "PCAP p.83"
+  }
+ ]
+}

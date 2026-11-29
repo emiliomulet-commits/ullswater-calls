@@ -1,0 +1,244 @@
+{
+ "schema": 1,
+ "id": "21021512",
+ "reviewed": "2026-11-29",
+ "title": "Soporte y mantenimiento del ERP Microsoft Dynamics NAV de Visesa",
+ "buyer": "Visesa (Vivienda y Suelo de Euskadi)",
+ "buyer_key": "VISESA - Vivienda y Suelo de Euskadi, S.A.",
+ "province": "Álava",
+ "cpv": "72267100",
+ "ref": "CON-260546",
+ "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso766942/es_doc/index.html",
+ "deadline": "2026-12-28",
+ "deadline_time": "10:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.15 · PPT p.14",
+ "opening_days": null,
+ "opening_cite": "PCAP p.17",
+ "platform": "Sistema de Licitación Electrónica de Kontratazio Publikoa Euskadi",
+ "envelopes": 3,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio completo de soporte, mantenimiento y evolución del ERP",
+   "budget": 483850,
+   "months": null
+  }
+ ],
+ "lots_cite": "Anuncio · PCAP p.2",
+ "max_lots_award": null,
+ "max_lots_per_team": null,
+ "lots_rule": null,
+ "lots_rule_cite": null,
+ "requirements": [
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Responsable de cuenta, responsable de equipo de desarrollo y analistas o programadores con experiencia en Microsoft Dynamics NAV (el pliego no fija años)",
+   "question": "¿Tienes un responsable de cuenta, un responsable de equipo y personas para análisis y programación con experiencia en Microsoft Dynamics NAV?",
+   "cite": "PPT p.11–12",
+   "proof": "CV y títulos del equipo"
+  },
+  {
+   "id": "hours_office",
+   "kind": "yesno",
+   "label": "Presencia en 2 horas",
+   "rule": "Equipo capaz de estar en las oficinas de Visesa en un máximo de 2 horas en incidencias críticas o altas",
+   "question": "¿Puedes tener a tu equipo en las oficinas de Visesa en 2 horas si hay una incidencia crítica o alta?",
+   "cite": "PPT p.10",
+   "proof": "Compromiso de disponibilidad"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "cuenta",
+   "label": "Responsable de cuenta",
+   "short": "responsable de cuenta"
+  },
+  {
+   "id": "equipo",
+   "label": "Responsable de equipo de desarrollo",
+   "short": "responsable de equipo"
+  },
+  {
+   "id": "analisis",
+   "label": "Analista / programador",
+   "short": "análisis y programación"
+  }
+ ],
+ "roles_question": "¿Cuántas horas al año puede dedicar cada perfil del equipo a este contrato?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (precio)",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "Supuesto de trabajo hasta recibir el Anexo I: el precio es el único criterio y la oferta más baja recibe el máximo. Si el Anexo I reparte puntos con otros criterios, se actualiza.",
+   "cite": "PCAP p.16 · PCAP p.27 (Anexo I pendiente)",
+   "note": "El pliego no reparte puntos; el Anexo I no se ha recibido. Este 100 % es un supuesto de trabajo."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 15,
+  "single_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.17",
+  "note": "Supuesto: el umbral de baja anormal está en el Anexo I (apartado 17), no recibido. Se usa 15 puntos como referencia y debe confirmarse."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 1536,
+  "note": "Horas anuales estimadas del Anexo V (48 + 288 + 1.200), sin contar la puesta en marcha ni la salida",
+  "cite": "PCAP p.46"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.12",
+  "note": "La complementaria depende del Anexo I (apartado 15)"
+ },
+ "risk_flags": [
+  {
+   "id": "ip",
+   "label": "Cesión de todos los derechos de propiedad intelectual de lo desarrollado, por tiempo indefinido",
+   "cite": "PPT p.13",
+   "weight": 3
+  },
+  {
+   "id": "team_penalty",
+   "label": "Penalidad del 20 % (o del 10 % del contrato si no se puede cuantificar) por incumplir medios o equipo ofrecido",
+   "cite": "PCAP p.36",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Demora en el pago superior a 4 meses: suspensión o resolución",
+   "cite": "PCAP p.37",
+   "weight": 2
+  },
+  {
+   "id": "unbilled",
+   "label": "Puesta en marcha con desviaciones a precio cerrado y horas de cambio de equipo no facturables",
+   "cite": "PPT p.5 · PPT p.12",
+   "weight": 2
+  },
+  {
+   "id": "onsite",
+   "label": "Presencia en las oficinas de Visesa en 2 horas para incidencias críticas o altas",
+   "cite": "PPT p.10",
+   "weight": 2
+  },
+  {
+   "id": "data",
+   "label": "Encargo de tratamiento de datos y notificación de brechas en 24 horas",
+   "cite": "PCAP p.29",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se puede usar la solvencia de otras entidades durante todo el contrato; no sirve para suplir la clasificación (no exigida)",
+  "ute": true,
+  "subcontracting": null,
+  "cite": "PCAP p.9 · PCAP p.21 · PCAP p.31"
+ },
+ "specific_checks": [
+  {
+   "text": "Cambiar a alguien del equipo exige avisar con 15 días y ofrecer un sustituto que cumpla los mismos requisitos, con 5 medias jornadas de formación no facturables",
+   "cite": "PPT p.12"
+  },
+  {
+   "text": "La puesta en marcha es en 10 días desde la firma, con al menos 5 jornadas; las desviaciones van a precio cerrado",
+   "cite": "PPT p.5"
+  },
+  {
+   "text": "Hay que aceptar la cesión a Visesa de todos los derechos de lo desarrollado, por tiempo indefinido y en todo el mundo",
+   "cite": "PPT p.13"
+  },
+  {
+   "text": "Hay que declarar dónde están los servidores y desde dónde se presta el servicio, y firmar el encargo de tratamiento de datos",
+   "cite": "PCAP p.7 · PCAP p.22 · PPT p.14"
+  },
+  {
+   "text": "Hay que cumplir el convenio colectivo y pagar los salarios según convenio (condición especial de ejecución)",
+   "cite": "PCAP p.7 · PCAP p.25"
+  },
+  {
+   "text": "Las empresas de 50 o más trabajadores deben declarar el 2 % de personas con discapacidad y el plan de igualdad",
+   "cite": "PCAP p.15–16 · PCAP p.51"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -20,
+   "task": "Pide por escrito el Anexo I (duración, solvencia, criterios, garantías, penalidades y plazo de consultas)",
+   "cite": "PCAP p.4–9 · PCAP p.15",
+   "help": "Preguntas a Visesa por la Plataforma y concursos@visesa.eus"
+  },
+  {
+   "when": -8,
+   "task": "Prepara el DEUC electrónico y las declaraciones del sobre 1 (Anexos IX y X)",
+   "cite": "PCAP p.14–16",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo V con tarifas por perfil, precios cerrados y plazo de entrega (sobre 3)",
+   "cite": "PCAP p.16–17 · PCAP p.46",
+   "help": "Cálculo de tarifas por perfil (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Si el Anexo I exige juicio de valor, prepara la documentación técnica sin precios (sobre 2)",
+   "cite": "PCAP p.14 · PCAP p.16",
+   "help": "Lo que pide el Anexo I (cuando esté disponible)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP remite al Anexo I para casi todo (presupuesto, duración, solvencia, criterios, garantías, penalidades, plazo de consultas). Los documentos recibidos no incluyen el Anexo I: el diagnóstico queda incompleto hasta tenerlo",
+   "cite": "PCAP p.2–9 · PCAP p.17"
+  },
+  {
+   "text": "El anuncio da 483.850 € sin IVA, pero la tabla del Anexo V suma 100.810 € sin IVA con las horas estimadas. No se puede reproducir el importe del anuncio",
+   "cite": "PCAP p.46 · Anuncio"
+  },
+  {
+   "text": "El anuncio indica una referencia de PLACSP, pero el enlace y el PCAP apuntan a la plataforma de Euskadi. Confirmar dónde se presenta la oferta",
+   "cite": "PCAP p.13–14 · Anuncio"
+  },
+  {
+   "text": "El sobre 2 (juicio de valor) es «en su caso» y el modelo del Anexo V solo recoge precio y compromisos; no sabemos si hay puntos de juicio de valor",
+   "cite": "PCAP p.14 · PCAP p.46"
+  },
+  {
+   "text": "El PCAP pide un plazo de entrega en el sobre 3, pero el modelo del Anexo V no tiene casilla para él",
+   "cite": "PCAP p.16 · PCAP p.46"
+  },
+  {
+   "text": "El PPT habla de 1 a 3 personas equivalentes, mientras que las 1.200 horas anuales de análisis y programación equivalen a unas 0,7 personas a jornada completa (suponiendo unas 1.650 horas por persona)",
+   "cite": "PPT p.12 · PCAP p.46"
+  },
+  {
+   "text": "Los tiempos de respuesta y resolución por prioridad no tienen cifras en el PPT, y el modelo de oferta los deja en blanco",
+   "cite": "PPT p.8–9 · PCAP p.47"
+  },
+  {
+   "text": "El Anexo VIII (listado de personal para subrogación) está en blanco. No sabemos si hay personal a subrogar",
+   "cite": "PCAP p.25 · PCAP p.50"
+  },
+  {
+   "text": "El plazo de consultas no aparece en los documentos recibidos (Anexo I, apartado 30)",
+   "cite": "PCAP p.15"
+  },
+  {
+   "text": "Las cláusulas 42 y 43 hablan de proyectos de obra, que no encajan con este servicio. Confirmar que no se aplican",
+   "cite": "PCAP p.34–35"
+  }
+ ]
+}

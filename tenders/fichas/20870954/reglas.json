@@ -1,0 +1,279 @@
+{
+ "schema": 1,
+ "id": "20870954",
+ "reviewed": "2026-11-29",
+ "title": "Repuestos, licencias y soporte remoto de los sistemas Rockwell de la red de agua del Ter-Llobregat",
+ "buyer": "Ens d'Abastament d'Aigua Ter-Llobregat (ATL)",
+ "buyer_key": "Ens d'Abastament d'Aigua Ter-Llobregat (ATL)",
+ "province": "Barcelona",
+ "cpv": "48921000",
+ "ref": "2026-0397-OSB",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/d0dd6567-76d3-4038-beeb-b5d12ea003d2/300930452",
+ "deadline": "2026-12-11",
+ "deadline_time": "13:00",
+ "questions_until": "2026-11-29",
+ "questions_cite": "PCAP p.25",
+ "opening_days": null,
+ "opening_cite": "PCAP p.35",
+ "platform": "PLYCA (portal de licitaciones de ATL)",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suministro completo: stock de repuestos, licencias y asistencia remota",
+   "budget": 699300,
+   "months": 60
+  }
+ ],
+ "lots_cite": "PCAP p.2–3",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no se divide el contrato. Una sola oferta por empresa.",
+ "lots_rule_cite": "PCAP p.2 · PCAP p.17",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocio en el mejor de los últimos 3 años de al menos 1.048.950 € (una vez y media el valor estimado)",
+   "question": "¿Cuál fue tu volumen de negocio anual en tu mejor año de los 3 últimos?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 97902,
+   "label": "Solvencia técnica",
+   "rule": "Al menos 97.902 € ejecutados en el mejor año de los últimos 3 en suministros o trabajos similares",
+   "question": "¿Cuánto ejecutaste en suministros similares en tu mejor año de los 3 últimos?",
+   "unit": "€",
+   "cite": "PCAP p.6–7",
+   "proof": "Relación de suministros con importes, fechas y destinatario, y certificados"
+  },
+  {
+   "id": "rockwell",
+   "kind": "yesno",
+   "label": "Fabricante o distribuidor autorizado Rockwell",
+   "rule": "Ser fabricante o distribuidor autorizado de Rockwell Automation en el territorio nacional",
+   "question": "¿Eres fabricante o distribuidor autorizado de Rockwell Automation en España?",
+   "cite": "PCAP p.7",
+   "proof": "Declaración de fabricante, o certificado del fabricante si eres distribuidor"
+  },
+  {
+   "id": "integrator",
+   "kind": "yesno",
+   "label": "Certificación de integrador Rockwell",
+   "rule": "Certificación oficial de integrador Rockwell, o ser fabricante, para la asistencia remota",
+   "question": "¿Tienes certificación oficial de integrador Rockwell?",
+   "cite": "PPT p.11",
+   "proof": "Certificado del fabricante"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "600.000 € por siniestro y año, con sublímite de 300.000 € por víctima en responsabilidad patronal",
+   "question": "¿Tienes un seguro de responsabilidad civil de al menos 600.000 € por siniestro y año?",
+   "cite": "PCAP p.7–8",
+   "proof": "Póliza y recibo"
+  },
+  {
+   "id": "resp_exp",
+   "kind": "yesno",
+   "label": "Responsable de servicio",
+   "rule": "Responsable de servicio con al menos 5 años de experiencia probada en comercialización de productos o servicios Rockwell",
+   "question": "¿Tienes una persona con 5 años de experiencia en productos o servicios Rockwell que pueda ser responsable del servicio?",
+   "cite": "PPT p.13",
+   "proof": "Currículum y certificados"
+  },
+  {
+   "id": "viability",
+   "kind": "yesno",
+   "label": "Declaración de viabilidad",
+   "rule": "Declaración responsable de viabilidad técnica, económica y temporal de la oferta",
+   "question": "¿Puedes firmar la declaración de viabilidad técnica, económica y temporal?",
+   "cite": "PCAP p.7 · PCAP p.78",
+   "proof": "Anexo 10 firmado"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "rs",
+   "label": "Responsable de servicio (experiencia Rockwell)",
+   "short": "responsable de servicio"
+  }
+ ],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 80,
+   "formula": "proportional",
+   "how": "Cuanto más baja la oferta, más puntos. La fórmula aparece como imagen en el pliego; el texto solo recoge el parámetro 1,8. Confirmar con el órgano antes de usar.",
+   "cite": "PCAP p.10–11"
+  },
+  {
+   "id": "response",
+   "kind": "choice",
+   "name": "Reducción del tiempo de reposición de equipo crítico",
+   "pts": 20,
+   "question": "¿En cuántas horas repones un equipo crítico tras la notificación de ATL?",
+   "options": [
+    {
+     "label": "72 horas (plazo base del pliego)",
+     "pts": 0
+    },
+    {
+     "label": "48 horas",
+     "pts": 10
+    },
+    {
+     "label": "24 horas",
+     "pts": 20
+    }
+   ],
+   "cite": "PCAP p.10 · PCAP p.71"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 15,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.11",
+  "note": "Con más de 2 ofertas: más de 10 unidades porcentuales por encima de la baja media. Con 2 o menos: más de 15 unidades por debajo del presupuesto base. El pliego no dice si la referencia es con o sin IVA. Si hay más de 5 ofertas, la media no cuenta la más alta ni la más baja."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de dedicación. El coste principal es el stock propio (PPT p.5), pendiente de estimar."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.12 · PCAP p.45"
+ },
+ "risk_flags": [
+  {
+   "id": "stock",
+   "label": "Stock propio de repuestos, que es tuyo y no se paga aparte",
+   "cite": "PPT p.5",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de 2 % y 0,1 % por infracción, esta última sin tope en la letra Y",
+   "cite": "PCAP p.13–14",
+   "weight": 3
+  },
+  {
+   "id": "payment",
+   "label": "Cobro: facturas electrónicas y posible demora de ATL de hasta 6 meses",
+   "cite": "PCAP p.50–51 · PCAP p.63",
+   "weight": 2
+  },
+  {
+   "id": "time_count",
+   "label": "Plazos de reposición contados solo en días laborables",
+   "cite": "PCAP p.10",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la integración con medios de otras empresas, si los dispones durante todo el contrato",
+  "ute": true,
+  "subcontracting": "Con autorización previa de ATL, sin porcentaje máximo. Las funciones del responsable del contrato no se pueden subcontratar.",
+  "cite": "PCAP p.12–13 · PCAP p.22 · PCAP p.24"
+ },
+ "specific_checks": [
+  {
+   "text": "Ser fabricante o distribuidor autorizado de Rockwell, con certificado del fabricante si eres distribuidor",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "Tener certificación de integrador Rockwell para la asistencia remota 24/7",
+   "cite": "PPT p.11"
+  },
+  {
+   "text": "Responsable de servicio con 5 años de experiencia, que no puede cambiarse sin autorización de ATL",
+   "cite": "PPT p.13 · PCAP p.72"
+  },
+  {
+   "text": "No ofertar a la baja la partida alzada de 63.000 € de servicios complementarios: causa de exclusión",
+   "cite": "PCAP p.4 · PCAP p.8"
+  },
+  {
+   "text": "Presentar la oferta en PDF (Anexo 4) y en Excel con precios a cero, sin datos de precio en el sobre A",
+   "cite": "PCAP p.33 · PCAP p.71"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Envía las preguntas antes de hoy, 29 de noviembre, por la plataforma",
+   "cite": "PCAP p.25",
+   "help": "Preguntas sugeridas en la ficha (apartado de errores)"
+  },
+  {
+   "when": -10,
+   "task": "Date de alta en PLYCA y prepara el DEUC (sobre A)",
+   "cite": "PCAP p.26–27 · PCAP p.30",
+   "help": "Alta en PLYCA: instrucciones en el perfil de ATL"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Anexo 4 (oferta en PDF y Excel) y los criterios automáticos (sobre B)",
+   "cite": "PCAP p.33 · PCAP p.71",
+   "help": "Calculadora de rebaja (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Reúne los certificados de fabricante o distribuidor y de integrador Rockwell",
+   "cite": "PCAP p.7 · PPT p.11",
+   "help": "Lista de documentos (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Garantía del material: el PPT fija mínimo de 1 año y el PCAP fija 3 meses",
+   "cite": "PPT p.8 · PCAP p.13"
+  },
+  {
+   "text": "Penalidad del 0,1 % por demora de reposición sin tope en la letra Y, frente al límite del 10 % por penalidad del artículo 28.9",
+   "cite": "PCAP p.13–14 · PCAP p.48"
+  },
+  {
+   "text": "Plazos de 24, 48 y 72 horas contados en días laborables (PCAP) frente a 72 horas desde el envío de la notificación (PPT)",
+   "cite": "PCAP p.10 · PPT p.9"
+  },
+  {
+   "text": "El PCAP dice que no hay modificaciones, pero el PPT admite nuevos equipos con precios nuevos que pueden subir la cuota mensual",
+   "cite": "PCAP p.12 · PPT p.12–13"
+  },
+  {
+   "text": "Duración: el PCAP cuenta 60 meses desde el 2/11/2026 o desde la formalización; el PPT cuenta 5 años desde la formalización",
+   "cite": "PCAP p.5 · PPT p.14"
+  },
+  {
+   "text": "Presupuesto: el PCAP da 846.153 € con IVA como importe máximo y 699.300 € sin IVA; no se aclara la referencia de la baja anormal",
+   "cite": "PCAP p.3 · PCAP p.11"
+  },
+  {
+   "text": "Fórmula del precio en imagen: el texto solo recoge el parámetro 1,8",
+   "cite": "PCAP p.10–11"
+  },
+  {
+   "text": "Tabla de distribución anual de la partida en blanco",
+   "cite": "PCAP p.5"
+  }
+ ]
+}

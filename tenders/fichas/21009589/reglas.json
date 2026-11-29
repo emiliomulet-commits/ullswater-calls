@@ -1,0 +1,401 @@
+{
+ "schema": 1,
+ "id": "21009589",
+ "reviewed": "2026-11-29",
+ "title": "Software de gestión tributaria en la nube para el Ayuntamiento de Manacor",
+ "buyer": "Ayuntamiento de Manacor",
+ "buyer_key": "Alcaldía del Ayuntamiento de Manacor",
+ "province": "Illes Balears",
+ "cpv": "48000000",
+ "ref": "26/2025",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=MKyn16%2BKx3SGCFcHcNGIlQ%3D%3D",
+ "deadline": "2026-12-24",
+ "deadline_time": "11:00",
+ "questions_until": "2026-12-16",
+ "questions_cite": "PCAP p.34",
+ "opening_days": 1,
+ "opening_cite": "PCAP p.39",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 30,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Aplicación completa, implantación y 4 años de servicios en la nube",
+   "budget": 447091.0,
+   "months": 48
+  }
+ ],
+ "lots_cite": "PCAP p.2 · PCAP p.6",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: una única adjudicación a un solo licitador.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 167659.12,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años cerrados de al menos 167.659,12 €",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los últimos 3 cerrados (sin IVA, en el ámbito de este tipo de servicios)?",
+   "unit": "€",
+   "cite": "PCAP p.7",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "equity",
+   "kind": "number_min",
+   "min": 108196.02,
+   "label": "Patrimonio neto",
+   "rule": "Patrimonio neto de al menos 108.196,02 €",
+   "question": "¿Cuál es tu patrimonio neto al cierre del último ejercicio aprobado?",
+   "unit": "€",
+   "cite": "PCAP p.7",
+   "proof": "Cuentas anuales aprobadas y depositadas"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 78240.92,
+   "label": "Solvencia técnica",
+   "rule": "Servicios similares (CPV 48) con importe anual acumulado de al menos 78.240,92 € en el año de mayor ejecución de los últimos 3 años",
+   "question": "¿Cuánto has facturado en servicios de software o TI similares en el año en el que más facturaste dentro de los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.8 · PCAP p.63",
+   "proof": "Certificados de buena ejecución de clientes"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Esquema Nacional de Seguridad",
+   "rule": "Certificado ENS de categoría baja, emitido por entidad certificadora acreditada por ENAC, antes de la adjudicación",
+   "question": "¿Tienes el certificado ENS de categoría baja para la aplicación que ofreces?",
+   "cite": "PCAP p.8",
+   "proof": "Certificado ENAC"
+  },
+  {
+   "id": "tier",
+   "kind": "yesno",
+   "label": "Centros de datos TIER",
+   "rule": "CPD principal y CPD de soporte con clasificación TIER II de construcción como mínimo, acreditado antes de la adjudicación",
+   "question": "¿Los centros de datos desde los que se prestaría el servicio tienen clasificación TIER II o superior?",
+   "cite": "PCAP p.8 · PPT p.21",
+   "proof": "Certificado TCCF (Uptime Institute) o equivalente"
+  },
+  {
+   "id": "rgpd",
+   "kind": "yesno",
+   "label": "Protección de datos",
+   "rule": "Certificado o informe de auditoría de adecuación al RGPD de la aplicación ofertada",
+   "question": "¿Tienes una auditoría de adecuación al RGPD de la aplicación que ofreces?",
+   "cite": "PCAP p.8",
+   "proof": "Informe de auditoría"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil profesional",
+   "rule": "Seguro con mínimo igual a la anualidad media del contrato (unos 111.773 €) y compromiso de renovación",
+   "question": "¿Tienes un seguro de responsabilidad civil profesional de al menos 111.773 € vigente?",
+   "cite": "PCAP p.62",
+   "proof": "Certificado del asegurador"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 25,
+   "formula": "linear_min",
+   "max_pct": 20,
+   "how": "0 puntos sin baja; 25 puntos con baja superior al 20 %; entre medias, reparto lineal respecto a la oferta más baja",
+   "cite": "PCAP p.48–49",
+   "note": "El pliego usa la oferta más baja como referencia. Desglose: licencia, implantación y 4 años de mantenimiento."
+  },
+  {
+   "id": "seguridad",
+   "kind": "choice",
+   "name": "Nivel de seguridad superior al mínimo (ENS)",
+   "pts": 10,
+   "question": "¿Qué nivel de seguridad ENS alcanza tu solución en las 5 dimensiones?",
+   "options": [
+    {
+     "label": "Solo categoría baja (mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "Nivel medio en las 5 dimensiones",
+     "pts": 4
+    },
+    {
+     "label": "Nivel alto en las 5 dimensiones",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.48–49",
+   "note": "Cada dimensión en ALTO vale 2 y en MEDIO 0,8; las combinaciones mixtas se calculan dimensión a dimensión."
+  },
+  {
+   "id": "tier_principal",
+   "kind": "choice",
+   "name": "Clasificación TIER del CPD principal",
+   "pts": 10,
+   "question": "¿Qué clasificación TIER tiene el CPD principal?",
+   "options": [
+    {
+     "label": "TIER II (mínimo, sin puntos)",
+     "pts": 0
+    },
+    {
+     "label": "TIER III",
+     "pts": 5
+    },
+    {
+     "label": "TIER IV",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.49"
+  },
+  {
+   "id": "tier_soporte",
+   "kind": "choice",
+   "name": "Clasificación TIER del CPD de soporte",
+   "pts": 10,
+   "question": "¿Qué clasificación TIER tiene el CPD de soporte (BRS)?",
+   "options": [
+    {
+     "label": "TIER II (mínimo, sin puntos)",
+     "pts": 0
+    },
+    {
+     "label": "TIER III",
+     "pts": 5
+    },
+    {
+     "label": "TIER IV",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.49–50"
+  },
+  {
+   "id": "plazo",
+   "kind": "choice",
+   "name": "Mejora del plazo de puesta en marcha",
+   "pts": 5,
+   "question": "¿En cuántos meses pondrías el sistema en marcha? (el pliego fija 8)",
+   "options": [
+    {
+     "label": "8 meses (base, sin puntos)",
+     "pts": 0
+    },
+    {
+     "label": "7 meses",
+     "pts": 2.5
+    },
+    {
+     "label": "6 meses o menos",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.50 · PPT p.32"
+  },
+  {
+   "id": "app",
+   "kind": "choice",
+   "name": "App de sanciones de tráfico",
+   "pts": 10,
+   "question": "¿Ofreces sin coste la app móvil de sanciones de tráfico (Android e iOS, conectada con la DGT)?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.50 · PCAP p.115"
+  },
+  {
+   "id": "j_func",
+   "kind": "judgement",
+   "name": "Características funcionales de la solución",
+   "pts": 10,
+   "how": "De 5 a 10 con alto nivel; de 0,01 a 4,99 con nivel medio; 0 si es insuficiente",
+   "cite": "PCAP p.53–55",
+   "note": "Juicio de valor. Se valora tras la demostración. Umbral técnico total de 20 puntos sobre 30."
+  },
+  {
+   "id": "j_infra",
+   "kind": "judgement",
+   "name": "Infraestructura y servicios técnicos",
+   "pts": 5,
+   "how": "HTML5/CSS3 hasta 2; conector transaccional hasta 1; portal responsive hasta 1; integración con telefonía hasta 1",
+   "cite": "PCAP p.55",
+   "note": "Juicio de valor. Umbral técnico total de 20 puntos sobre 30."
+  },
+  {
+   "id": "j_mant",
+   "kind": "judgement",
+   "name": "Mantenimiento, soporte y explotación",
+   "pts": 5,
+   "how": "De 2,5 a 5 con plan de alto nivel; de 0,01 a 2,49 con nivel medio; 0 si es insuficiente",
+   "cite": "PCAP p.56–57",
+   "note": "Juicio de valor. Umbral técnico total de 20 puntos sobre 30."
+  },
+  {
+   "id": "j_impl",
+   "kind": "judgement",
+   "name": "Plan de implantación, migración e integraciones",
+   "pts": 5,
+   "how": "De 2,5 a 5 con planificación de alto nivel; de 0,01 a 2,49 con nivel medio; 0 si es insuficiente",
+   "cite": "PCAP p.57–58",
+   "note": "Juicio de valor. Umbral técnico total de 20 puntos sobre 30."
+  },
+  {
+   "id": "j_cons",
+   "kind": "judgement",
+   "name": "Consultoría para el modelo organizativo",
+   "pts": 5,
+   "how": "Metodología hasta 2; adecuación hasta 2; cualificación del equipo hasta 1",
+   "cite": "PCAP p.58",
+   "note": "Juicio de valor. Umbral técnico total de 20 puntos sobre 30."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 15,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.58",
+  "note": "El pliego dice «más d’un 15 %» por debajo de la media, no 15 puntos. Con un solo licitador, el pliego da 25 % (sin criterio técnico) o 20 % (con criterio técnico superior al 50 %). Conviene confirmarlo con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de dedicación. Asistencia in situ de 08:00 a 15:00 en días laborables tras la puesta en marcha (PCAP p.1)."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.7 · PCAP p.29",
+  "note": "La garantía complementaria no se exige."
+ },
+ "risk_flags": [
+  {
+   "id": "startup",
+   "label": "Puesta en marcha en 8 meses y penalidades por demora de 0,60 € por cada 1.000 € y día",
+   "cite": "PCAP p.88 · PPT p.33",
+   "weight": 3
+  },
+  {
+   "id": "demo",
+   "label": "Demostración práctica (10 a 20 casos): la solución debe estar operativa al ofertar, sin compromisos de desarrollo",
+   "cite": "PCAP p.51–53",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por incumplir compromisos ofertados (hasta 10 % por penalidad y 50 % en total)",
+   "cite": "PCAP p.86",
+   "weight": 2
+  },
+  {
+   "id": "credit",
+   "label": "Crédito anticipado: la adjudicación queda condicionada al crédito de 2027",
+   "cite": "PCAP p.6 · PCAP p.21",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite. Hay que aportar al menos el 40 % de la solvencia con medios propios; no puede usarse solvencia de un tercero si la subcontratación está prohibida (no es el caso).",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.25–26 · PCAP p.10"
+ },
+ "specific_checks": [
+  {
+   "text": "La aplicación debe estar ya operativa y demostrable al presentar la oferta; no se admiten compromisos de desarrollo posterior",
+   "cite": "PCAP p.51–53"
+  },
+  {
+   "text": "Sin certificado ENS de categoría baja, RGPD y TIER II en los CPD no puedes ser adjudicatario (se acredita antes de la adjudicación)",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "Si el juicio de valor suma menos de 20 puntos sobre 30, la oferta queda excluida y no se abre el sobre económico",
+   "cite": "PCAP p.53–54"
+  },
+  {
+   "text": "No pueden concurrir empresas que hayan participado en la preparación del contrato",
+   "cite": "PCAP p.23"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -8,
+   "task": "Último día para preguntas por la Plataforma (16 de diciembre)",
+   "cite": "PCAP p.34",
+   "help": "Consulta de dudas técnicas y de solvencia"
+  },
+  {
+   "when": -20,
+   "task": "Da de alta tu empresa en la Plataforma y prepara el DEUC (sobre A)",
+   "cite": "PCAP p.33 · PCAP p.102",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -12,
+   "task": "Pide certificado ENS, auditoría RGPD y certificados TIER de tus CPD",
+   "cite": "PCAP p.8",
+   "help": "Lista de certificados necesarios"
+  },
+  {
+   "when": -7,
+   "task": "Prepara la memoria técnica (máximo 150 páginas, letra 10) y la demostración (sobre B)",
+   "cite": "PCAP p.51 · PCAP p.115",
+   "help": "Índice de la memoria según el pliego"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el Anexo VII con el precio desglosado, las mejoras y la app (sobre C)",
+   "cite": "PCAP p.114–115",
+   "help": "Simulador de puntuación automática"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El número de expediente es 26/2025 en el PCAP y 11677 en el PPT y el estudio económico",
+   "cite": "PCAP p.3 · PPT p.1 · ANX p.1"
+  },
+  {
+   "text": "La fecha de cierre aparece como día 31 (p.9), día 36 (p.32) y «setze dia» (p.32). La Plataforma indica 24/12/2026 a las 11:00",
+   "cite": "PCAP p.9 · PCAP p.32"
+  },
+  {
+   "text": "El PCAP dice que no hay modificaciones previstas, pero la cláusula 24 admite hasta el 20 %",
+   "cite": "PCAP p.6 · PCAP p.72"
+  },
+  {
+   "text": "El cuadro marca que no se exige compromiso de adscripción, pero el PPT exige perfiles mínimos",
+   "cite": "PCAP p.8 · PPT p.30"
+  },
+  {
+   "text": "La cláusula 28 describe una póliza de RC de 150.000 € pero el cuadro marca «no»",
+   "cite": "PCAP p.80 · PCAP p.32"
+  },
+  {
+   "text": "No se fija porcentaje máximo de subcontratación aunque el pliego se remite a un límite",
+   "cite": "PCAP p.35–36"
+  }
+ ]
+}
