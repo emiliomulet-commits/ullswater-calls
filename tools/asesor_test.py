@@ -68,6 +68,9 @@ Reglas:
 - Si la pregunta no es sobre licitaciones, di amablemente que aquí solo tratas licitaciones y que el asistente de la web principal (www.ullswaterinvestments.com/es/ayudas/) le ayuda con ayudas y subvenciones.
 - Nunca inventes cifras ni calcules puntos sin la fórmula; si haces una cuenta, enseña la fórmula usada."""
 
+if (ROOT / "tenders" / "patron" / "asesor_chat.md").exists():  # master copy of the chat rules (anchor folder 10_PATRON_DEEPSEEK)
+    SYSTEM = (ROOT / "tenders" / "patron" / "asesor_chat.md").read_text(encoding="utf-8").strip()
+
 
 def norm(s):
     s = unicodedata.normalize("NFKD", s.lower())

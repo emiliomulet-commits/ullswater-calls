@@ -175,6 +175,9 @@ Tu ficha se publica junto a otras escritas por nuestro mejor analista. Debe esta
 9. JSON: un único objeto válido y COMPLETO, sin comentarios, sin comas finales, comillas dobles, números sin separador de miles (7255862.55). Termina siempre de cerrar todas las llaves.
 """
 
+PATRON = ROOT / "tenders" / "patron"  # master copy of the quality guides (mirrored in the anchor folder licitaciones-anclaje/10_PATRON_DEEPSEEK)
+if (PATRON / "guia_calidad.md").exists():
+    RICH_PROMPT = "\n\n" + (PATRON / "guia_calidad.md").read_text(encoding="utf-8").strip() + "\n"
 RICH_FORMS = {  # one Opus ficha per «forma», to show what a top-quality «obras» block looks like (29-11 tests)
     "20934363": "FORMA 1 por oficio o partida (Elche: presupuesto por capítulos completo)",
     "20957958": "FORMA 2 por producto o material (Manzanares)",
@@ -204,6 +207,8 @@ FORMA 5, tecnología dentro de la obra (tech):
 MEMORIA TÉCNICA (pro.memoria.limit): copia el límite literal (páginas, letra, formato). Si el pliego no lo dice, deja «» (cadena vacía), sin frases.
 Ejemplos reales de la sección «obras» de nuestro mejor analista, una por forma (NO copies sus datos, son otras obras):
 """
+if (PATRON / "cinco_formas.md").exists():
+    RICH_FORMS_PROMPT = "\n\n" + (PATRON / "cinco_formas.md").read_text(encoding="utf-8").strip() + "\n"
 
 OBRAS_HINT_WORDS = {  # page selection: words that make a page worth sending (lower case, no accents)
     "budget": r"resumen (general )?de(l)? presupuesto|presupuesto de ejecucion material|ejecucion material|resumen por capitulos|capitulo [0-9ivx]+|total capitulo|p\.?e\.?m\b|gastos generales|beneficio industrial",
