@@ -1,0 +1,228 @@
+{
+ "schema": 1,
+ "id": "20957746",
+ "reviewed": "2026-11-29",
+ "title": "Software y migración de datos para el Archivo Municipal de Molina de Segura",
+ "buyer": "Ayuntamiento de Molina de Segura",
+ "buyer_key": "Junta de Gobierno del Ayuntamiento de Molina de Segura",
+ "province": "Murcia",
+ "cpv": "72320000",
+ "ref": "2026/27743",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=r9IgzY9UIDbLIx6q1oPaMg%3D%3D",
+ "deadline": "2026-12-03",
+ "deadline_time": "14:00",
+ "questions_until": "2026-11-21",
+ "questions_cite": "PCAP p.84",
+ "opening_days": null,
+ "opening_cite": "PCAP p.31–32 (el pliego no fija la fecha de apertura)",
+ "platform": "Plataforma de licitación del Ayuntamiento (Vortal), accesible desde el perfil de contratante",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Software, migración, soporte y seguridad (contrato único)",
+   "budget": 24793.39,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.66",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Contrato único sin lotes: solo puede adjudicarse un licitador.",
+ "lots_rule_cite": "PCAP p.66",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor de los 3 últimos años de al menos 1,5 veces el valor estimado (sin IVA)",
+   "question": "¿Cuál fue tu volumen de negocios en tu mejor año de los tres últimos cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.75",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "projects",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Proyectos similares",
+   "rule": "Al menos 3 proyectos o contratos similares ejecutados en los últimos 3 años",
+   "question": "¿Cuántos proyectos similares de software de archivo, migración de datos o descripción archivística has ejecutado en los últimos 3 años?",
+   "unit": "proyectos",
+   "cite": "PCAP p.75–76 · PPT p.22–23",
+   "proof": "Certificación de la relación de proyectos con destinatario y fechas"
+  },
+  {
+   "id": "ens",
+   "kind": "yesno",
+   "label": "Certificación ENS",
+   "rule": "Certificación de conformidad con el ENS (RD 311/2022) o, en su defecto, compromiso y declaración responsable de estar en proceso de adecuación o auditoría",
+   "question": "¿Tu empresa tiene la certificación de conformidad con el Esquema Nacional de Seguridad o está en proceso de obtenerla?",
+   "cite": "PPT p.5 · PCAP p.80",
+   "proof": "Certificado ENS o declaración responsable firmada"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Responsabilidad civil general y profesional con riesgos tecnológicos y protección de datos: 300.000 € por siniestro",
+   "question": "¿Tienes (o puedes contratar antes de adjudicar) un seguro de responsabilidad civil de 300.000 € con cobertura tecnológica y de protección de datos?",
+   "cite": "PCAP p.77–78",
+   "proof": "Póliza y recibo al corriente de pago"
+  }
+ ],
+ "classification": {
+  "group": "V",
+  "subgroup": "V-2",
+  "category": "1",
+  "note": "Alternativa a la solvencia económica y técnica: si no se tiene, hay que acreditar las dos",
+  "cite": "PCAP p.75 · PPT p.22"
+ },
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (precio)",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "Puntos = importe de la oferta más barata × 100 / importe de tu oferta. Es el único criterio.",
+   "cite": "PCAP p.78 · PPT p.14"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.79 · PCAP p.20",
+  "note": "El pliego remite al artículo 85 del RGLCAP sin copiar los umbrales. Hay que confirmarlos con el órgano antes de calcular. Plazo de justificación: 3 días (Anexo I) o 5 días hábiles (cláusula 20)."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no fija horas de dedicación. Hay que introducir la estimación del equipo antes de publicar el diagnóstico."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.77"
+ },
+ "risk_flags": [
+  {
+   "id": "payment",
+   "label": "Cobro en tres tramos: 16 %, 34 % y 50 % en cuotas mensuales tras conformidades",
+   "cite": "PCAP p.72 · PPT p.19–20",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades del 10 % por cumplimiento defectuoso y del 5 % al 10 % por medios, criterios u obligaciones sociales",
+   "cite": "PCAP p.82–83",
+   "weight": 2
+  },
+  {
+   "id": "security",
+   "label": "Seguridad: pentesting sin riesgos altos ni críticos antes de la recepción, y seguro de 300.000 €",
+   "cite": "PPT p.5 · PPT p.13 · PCAP p.77–78",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la solvencia de otras entidades si la pones a disposición durante todo el contrato; la falta de clasificación no se suple con medios externos",
+  "ute": true,
+  "subcontracting": false,
+  "cite": "PCAP p.15–16 · PCAP p.27–28 · PCAP p.82"
+ },
+ "specific_checks": [
+  {
+   "text": "Si no tienes el ENS, debes presentar el compromiso y la declaración de estar en proceso de adecuación o auditoría",
+   "cite": "PPT p.5 · PCAP p.80"
+  },
+  {
+   "text": "Debes tener el seguro de 300.000 € con cobertura tecnológica y de protección de datos antes de firmar o adjudicar (el pliego dice ambas cosas)",
+   "cite": "PCAP p.78"
+  },
+  {
+   "text": "No puedes subcontratar: todo el servicio lo ejecuta el licitador",
+   "cite": "PCAP p.82 · PPT p.26"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -3,
+   "task": "Revisa el cumplimiento del ENS y prepara el certificado o el compromiso y la declaración responsable (sobre único)",
+   "cite": "PPT p.5 · PCAP p.80",
+   "help": "Borrador del compromiso ENS (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Reúne la relación de 3 proyectos similares de los últimos 3 años y las cuentas anuales depositadas",
+   "cite": "PCAP p.75–76",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -1,
+   "task": "Redacta el programa de trabajo y la memoria técnica de la solución (NGINX, PHP, MySQL o MariaDB)",
+   "cite": "PCAP p.80 · PPT p.12",
+   "help": "Guía de contenido (próximamente)"
+  },
+  {
+   "when": 0,
+   "task": "Presenta la oferta completa en la plataforma antes de las 14:00",
+   "cite": "PCAP p.70",
+   "help": "Recordatorio de envío y recibo electrónico"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Prórroga: el PCAP dice «No procede» y el PPT (p. 13) habla de hasta 4 años; el PPT repite «Prórroga: NO» en otro apartado",
+   "cite": "PCAP p.73 · PPT p.13 · PPT p.20"
+  },
+  {
+   "text": "Criterios: el informe de necesidad menciona criterios con juicio de valor y ampliación de garantía; PCAP y PPT fijan solo el precio",
+   "cite": "ANX2 p.3 · PCAP p.78 · PPT p.14"
+  },
+  {
+   "text": "Justificación de oferta anormal: 3 días (Anexo I) frente a 5 días hábiles (cláusula 20)",
+   "cite": "PCAP p.79 · PCAP p.20"
+  },
+  {
+   "text": "Seguro de 300.000 €: el mismo apartado dice «previa a la firma» y «previa a la adjudicación»",
+   "cite": "PCAP p.78"
+  },
+  {
+   "text": "Referencia del expediente: 2026/27743 en PCAP y acuerdo de inicio; 2026/24195 en PPT e informe de necesidad",
+   "cite": "PCAP p.1 · ANX p.1 · PPT p.1 · ANX2 p.1"
+  },
+  {
+   "text": "Penalidades por condiciones especiales: el apartado 28.b.3 dice «no procede», pero el 28.e prevé penalidades sociales y los apartados 22 y 29 las califican de obligación esencial",
+   "cite": "PCAP p.83 · PCAP p.81 · PCAP p.84"
+  },
+  {
+   "text": "Solvencia económica: «1,5 veces el valor estimado» o «una cifra equivalente al presupuesto base o su 1,5x»; no queda claro si es sin IVA (37.190,09 €) o con IVA (45.000 €)",
+   "cite": "PCAP p.75 · PPT p.22"
+  },
+  {
+   "text": "Volumen de datos: el PPT dice 230,112 MB, pero las cifras por tipo suman 230.112 KB (unos 230 MB)",
+   "cite": "PPT p.8"
+  },
+  {
+   "text": "Contrato complementario marcado como «SÍ» sin contrato principal identificado",
+   "cite": "PCAP p.68 · PPT p.17"
+  },
+  {
+   "text": "Pentesting: «sin hallazgos críticos» en un apartado y «riesgo alto o crítico» en otro",
+   "cite": "PPT p.11 · PPT p.13"
+  },
+  {
+   "text": "El plazo de preguntas (21 de noviembre de 2026) ya ha pasado a la fecha de esta revisión (29 de noviembre de 2026)",
+   "cite": "PCAP p.84"
+  }
+ ]
+}

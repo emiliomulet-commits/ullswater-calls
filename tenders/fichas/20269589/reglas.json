@@ -1,0 +1,456 @@
+{
+ "schema": 1,
+ "id": "20269589",
+ "reviewed": "2026-11-29",
+ "title": "Servicios de seguridad de los sistemas de información de la GISS (lotes 1 y 2)",
+ "buyer": "Gerencia de Informática de la Seguridad Social",
+ "buyer_key": "Gerencia de Informática de la Seguridad Social",
+ "province": "Madrid",
+ "cpv": "72000000",
+ "ref": "2026/7028",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Q1an2EUNSnL%2B3JAijKO%2Bkg%3D%3D",
+ "deadline": "2026-12-11",
+ "deadline_time": "23:59",
+ "questions_until": "2026-11-29",
+ "questions_cite": "PCAP p.10",
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 49,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Gestión de la seguridad de la información: soporte y consultoría, desarrollo de componentes y proyectos",
+   "budget": 8640720.0,
+   "months": 24
+  },
+  {
+   "n": 2,
+   "label": "Análisis de ciberseguridad: monitorización SOC, gestión, configuración y análisis y mejora",
+   "budget": 911694.61,
+   "months": 12
+  }
+ ],
+ "lots_cite": "ANX p.9–16",
+ "max_lots_award": 2,
+ "max_lots_per_team": null,
+ "lots_rule": "No hay límite de lotes por licitador: puede ganar uno o varios. No se admiten ofertas integradoras.",
+ "lots_rule_cite": "PCAP p.16 · ANX p.6",
+ "criteria_note": "Esta hoja describe el lote 1 en los campos principales (criteria, requirements, abnormal, judgement_pts = 49, suma 100). El lote 2 tiene su propia tabla de criterios, requisitos y baja anormal, en el bloque lot2, con el mismo esquema. El motor debe ejecutar cada lote por separado.",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.5,
+   "label": "Solvencia económica (lote 1)",
+   "rule": "Volumen anual de negocios en el mejor de los tres últimos años de al menos el valor anual medio del lote 1 (la mitad del presupuesto, por ser 24 meses)",
+   "question": "¿Cuál fue tu volumen de negocio anual en servicios de seguridad o de informática en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "ANX p.20–21",
+   "proof": "Cuentas anuales aprobadas y depositadas en el Registro Mercantil",
+   "note": "El pliego no cifra el valor anual medio; el umbral se calcula como la mitad del presupuesto del lote 1."
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.35,
+   "label": "Solvencia técnica (lote 1)",
+   "rule": "Servicios de CPV 72 en los últimos tres años; en el año de mayor ejecución, al menos el 70 % de la anualidad media (35 % del presupuesto del lote 1)",
+   "question": "¿Cuánto has facturado en servicios de seguridad o informática (código CPV 72) en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "ANX p.21–22",
+   "proof": "Relación de servicios con importe, fecha y destinatario, y certificados de buena ejecución"
+  },
+  {
+   "id": "iso_personal",
+   "kind": "yesno",
+   "label": "Certificación para datos personales",
+   "rule": "ISO 27001 y 27002 o equivalente para el servicio que trata datos personales",
+   "question": "¿El servicio que prestarías está certificado en ISO 27001 y 27002 o en un estándar equivalente?",
+   "cite": "PCAP p.36",
+   "proof": "Certificado vigente"
+  },
+  {
+   "id": "team_years",
+   "kind": "yesno",
+   "label": "Experiencia del equipo (Anexo T3)",
+   "rule": "Años mínimos de experiencia por categoría: TSX 8, TSA 6, TSB 5, TSC 4, TMA 3, TMB 2",
+   "question": "¿Tu equipo cumple los años de experiencia exigidos para cada categoría (por ejemplo, 6 años para un consultor TSA y 3 para un analista-programador TMA)?",
+   "cite": "PPT p.55",
+   "proof": "Currículums y certificados de experiencia (sin datos personales en la oferta)"
+  }
+ ],
+ "classification": {
+  "lot1": "Grupo V, subgrupo 5, categoría 5",
+  "lot2": "Grupo V, subgrupo 5, categoría 4",
+  "cite": "ANX p.22–23",
+  "note": "Alternativa a la solvencia por medios; se acredita con certificado ROLECE"
+ },
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price_soporte",
+   "kind": "price",
+   "name": "Descuento en soporte y consultoría",
+   "pts": 28,
+   "formula": "linear_min",
+   "how": "Máximo para el mayor descuento único; el resto de forma lineal respecto a él",
+   "cite": "ANX p.28–30"
+  },
+  {
+   "id": "price_dev",
+   "kind": "price",
+   "name": "Descuento en desarrollo y proyectos",
+   "pts": 18,
+   "formula": "linear_min",
+   "how": "Misma fórmula, sobre el descuento de desarrollo de componentes y proyectos",
+   "cite": "ANX p.30–31"
+  },
+  {
+   "id": "staff",
+   "kind": "choice",
+   "name": "Mantener condiciones de trabajo (80 % del personal)",
+   "pts": 5,
+   "question": "¿Te comprometes a mantener las condiciones del contrato de trabajo, o mejores, para al menos el 80 % del equipo durante todo el contrato?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 5
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "ANX p.30–32"
+  },
+  {
+   "id": "quality_soporte",
+   "kind": "judgement",
+   "name": "Calidad del soporte y consultoría",
+   "pts": 16,
+   "pages": 15,
+   "how": "0, 1 o 3 puntos por aspecto (modelo organizativo, demanda, seguimiento de ANS, plan de mejora), convertidos a 16",
+   "cite": "ANX p.32–33"
+  },
+  {
+   "id": "quality_dev",
+   "kind": "judgement",
+   "name": "Calidad del desarrollo de componentes",
+   "pts": 16,
+   "pages": 15,
+   "how": "0, 1 o 3 puntos por aspecto (productividad, factores de salud, pruebas automatizadas), convertidos a 16",
+   "cite": "ANX p.33–35"
+  },
+  {
+   "id": "training",
+   "kind": "judgement",
+   "name": "Plan de mejora de la formación",
+   "pts": 7,
+   "pages": 10,
+   "how": "0 si no hay 20 horas anuales adicionales; 3 si el plan es viable pero poco detallado; 7 si es completo",
+   "cite": "ANX p.35–36"
+  },
+  {
+   "id": "digital",
+   "kind": "judgement",
+   "name": "Plan de transformación digital",
+   "pts": 10,
+   "pages": 10,
+   "how": "0, 4 o 10 puntos según concreción, viabilidad, indicadores y beneficios",
+   "cite": "ANX p.36–37"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "reduction_per_point": 0.1,
+  "reduction_criteria": [
+   "staff",
+   "training",
+   "digital"
+  ],
+  "cite": "ANX p.47–49",
+  "note": "Se mide la rebaja de descuento sobre la media de todas las ofertas. Con varios licitadores, umbral de 20 puntos sobre la media; con uno solo, 25 %. Cada punto obtenido en estabilidad, formación o transformación reduce el umbral 0,10 puntos."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cap_total_pct": 10,
+  "cite": "ANX p.49–51",
+  "note": "5 % del presupuesto sin IVA (partes por horas y proyectos) y 5 % del precio ofertado (monitorización). Complementaria del 5 % si la oferta es anormal, hasta el 10 %."
+ },
+ "effort": {
+  "kind": "presence",
+  "weeks_per_building": null,
+  "default_hours_week": null,
+  "lot1_team_avg": 51,
+  "note": "El pliego no fija horas totales. Equipo medio del lote 1: 32 (soporte) + 12 (desarrollo) + 7 (proyectos) recursos, con 1.760 horas anuales por recurso."
+ },
+ "risk_flags": [
+  {
+   "id": "ans_penalties",
+   "label": "Niveles de servicio trimestrales con penalidades por desviación",
+   "cite": "ANX p.145–146",
+   "weight": 3
+  },
+  {
+   "id": "security_penalties",
+   "label": "Penalidades de 6.000 € por incidencias de seguridad y resolución por incumplimiento reiterado",
+   "cite": "ANX p.156 · ANX p.160–162",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Pago tras acta a 30 días; resolución del contratista si el retraso supera 6 meses",
+   "cite": "PCAP p.31",
+   "weight": 2
+  },
+  {
+   "id": "rotation",
+   "label": "Rotación máxima del 10 %; por encima, días no facturables",
+   "cite": "ANX p.26",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la integración de solvencia de otras entidades (art. 75 LCSP), con responsabilidad solidaria",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.13 · PCAP p.19 · ANX p.161"
+ },
+ "specific_checks": [
+  {
+   "text": "Datos y servidores dentro del Espacio Económico Europeo; declaración de ubicación antes de la formalización",
+   "cite": "PCAP p.37 · PCAP p.39"
+  },
+  {
+   "text": "Cláusula de seguridad 22.3: incumplimientos graves o reiterados pueden resolver el contrato",
+   "cite": "ANX p.160–162"
+  },
+  {
+   "text": "Equipo inicial al 100 % desde el inicio del contrato; incorporaciones con verificación de 10 días hábiles",
+   "cite": "ANX p.84–85"
+  }
+ ],
+ "lot2": {
+  "budget": 911694.61,
+  "months": 12,
+  "label": "Análisis de ciberseguridad: monitorización SOC, gestión, configuración y análisis y mejora",
+  "requirements": [
+   {
+    "id": "turnover",
+    "kind": "number_vs_lot",
+    "basis": "budget",
+    "factor": 1.0,
+    "label": "Solvencia económica (lote 2)",
+    "rule": "Volumen anual de negocios en el mejor de los tres últimos años de al menos el valor anual medio del lote 2 (el presupuesto, por ser 12 meses)",
+    "question": "¿Cuál fue tu volumen de negocio anual en servicios de seguridad o de informática en tu mejor año de los últimos tres?",
+    "unit": "€",
+    "cite": "ANX p.20–21",
+    "proof": "Cuentas anuales aprobadas y depositadas en el Registro Mercantil"
+   },
+   {
+    "id": "similar",
+    "kind": "number_vs_lot",
+    "basis": "budget",
+    "factor": 0.7,
+    "label": "Solvencia técnica (lote 2)",
+    "rule": "Servicios de CPV 72 en los últimos tres años; en el año de mayor ejecución, al menos el 70 % del presupuesto anual del lote 2",
+    "question": "¿Cuánto has facturado en servicios de seguridad o informática (código CPV 72) en tu mejor año de los últimos tres?",
+    "unit": "€",
+    "cite": "ANX p.21–22",
+    "proof": "Relación de servicios con importe, fecha y destinatario, y certificados de buena ejecución"
+   },
+   {
+    "id": "soc",
+    "kind": "yesno",
+    "label": "SOC propio y certificado",
+    "rule": "SOC en territorio español, con ISO 27001 o ENS nivel alto u otra certificación reconocida, y pertenencia a la Red Nacional de SOCs",
+    "question": "¿Tienes un centro de operaciones de seguridad (SOC) en España, con certificado ISO 27001 o ENS nivel alto, y formas parte de la Red Nacional de SOCs?",
+    "cite": "ANX p.22–23",
+    "proof": "Certificados vigentes y acreditación de la Red Nacional de SOCs"
+   },
+   {
+    "id": "soc_clients",
+    "kind": "number_min",
+    "min": 2,
+    "label": "Experiencia del SOC con QRadar, XSIAM o NGSIEM",
+    "rule": "Al menos 1 año de experiencia y al menos 2 clientes usando QRadar, XSIAM o NGSIEM (el PCAP pide 5; ver known_issues)",
+    "question": "¿Cuántos clientes atiende tu SOC con QRadar, XSIAM o NGSIEM desde hace al menos un año?",
+    "unit": "",
+    "cite": "ANX p.22–24 · PCAP p.56",
+    "proof": "Documentación de la experiencia y de los clientes"
+   }
+  ],
+  "criteria": [
+   {
+    "id": "l2_price_mon",
+    "kind": "price",
+    "name": "Descuento sobre el servicio de monitorización (SOC)",
+    "pts": 30,
+    "formula": "linear_min",
+    "how": "Máximo para el mayor descuento sobre el importe del servicio gestionado; el resto, lineal",
+    "cite": "ANX p.38–39"
+   },
+   {
+    "id": "l2_price_gest",
+    "kind": "price",
+    "name": "Descuento en gestión y configuración de herramientas",
+    "pts": 11,
+    "formula": "linear_min",
+    "how": "Misma fórmula, sobre el descuento en horas",
+    "cite": "ANX p.39"
+   },
+   {
+    "id": "l2_price_anal",
+    "kind": "price",
+    "name": "Descuento en análisis y mejora",
+    "pts": 5,
+    "formula": "linear_min",
+    "how": "Misma fórmula, sobre el descuento en horas",
+    "cite": "ANX p.40–41"
+   },
+   {
+    "id": "l2_staff",
+    "kind": "choice",
+    "name": "Mantener condiciones de trabajo (80 % del personal)",
+    "pts": 5,
+    "question": "¿Te comprometes a mantener las condiciones del contrato de trabajo, o mejores, para al menos el 80 % del equipo?",
+    "options": [
+     {
+      "label": "Sí",
+      "pts": 5
+     },
+     {
+      "label": "No",
+      "pts": 0
+     }
+    ],
+    "cite": "ANX p.40–42"
+   },
+   {
+    "id": "l2_threat",
+    "kind": "judgement",
+    "name": "Plataforma inteligente de amenazas",
+    "pts": 10,
+    "pages": 30,
+    "how": "Bloque de 30 páginas para los cinco criterios de juicio de valor. Escala 0, 4, 8 o 12, convertida a 10",
+    "cite": "ANX p.41–44"
+   },
+   {
+    "id": "l2_incidents",
+    "kind": "judgement",
+    "name": "Gestión de incidentes",
+    "pts": 10,
+    "pages": 30,
+    "how": "Escala 0, 4, 8 o 12, convertida a 10. Premia mejoras de nivel de servicio por encima del pliego",
+    "cite": "ANX p.43–45"
+   },
+   {
+    "id": "l2_vuln",
+    "kind": "judgement",
+    "name": "Análisis de vulnerabilidades",
+    "pts": 10,
+    "pages": 30,
+    "how": "Escala 0, 4, 8 o 12, convertida a 10",
+    "cite": "ANX p.44–46"
+   },
+   {
+    "id": "l2_watch",
+    "kind": "judgement",
+    "name": "Vigilancia digital",
+    "pts": 9,
+    "pages": 30,
+    "how": "Escala 0, 4, 8 o 12, convertida a 9",
+    "cite": "ANX p.46–47"
+   },
+   {
+    "id": "l2_pentest",
+    "kind": "judgement",
+    "name": "Pruebas de seguridad",
+    "pts": 10,
+    "pages": 30,
+    "how": "Escala 0, 4, 8 o 12, convertida a 10. Premia pruebas adicionales y pruebas continuas",
+    "cite": "ANX p.47–48"
+   }
+  ],
+  "judgement_pts": 49,
+  "abnormal": {
+   "kind": "below_mean_pp",
+   "pp": 20,
+   "single_pct": 25,
+   "accept_rate": 0.5,
+   "reduction_per_point": 0.1,
+   "reduction_criteria": [
+    "l2_staff",
+    "l2_threat",
+    "l2_incidents",
+    "l2_vuln",
+    "l2_watch",
+    "l2_pentest"
+   ],
+   "cite": "ANX p.47–49",
+   "note": "El umbral se aplica a la media de los tres descuentos del lote 2 (SOC, gestión y análisis)."
+  }
+ },
+ "known_issues": [
+  {
+   "text": "La tabla de desarrollo del lote 1 pone 2.466.673,09 € y el cálculo da 2.038.572,80 €",
+   "cite": "ANX p.9 · ANX p.14"
+  },
+  {
+   "text": "La monitorización del SOC no tiene importe en el texto; la tabla le asigna el 72,52 % del lote 2",
+   "cite": "ANX p.9 · ANX p.15–16"
+  },
+  {
+   "text": "Número de clientes del SOC: 2 en el Anexo y 5 en el compromiso de adscripción (PCAP)",
+   "cite": "ANX p.22 · PCAP p.56"
+  },
+  {
+   "text": "La distribución por anualidades (5.3) deja vacío 2028 y no cuadra con el desglose",
+   "cite": "ANX p.16"
+  },
+  {
+   "text": "El valor anual medio no está cifrado; el umbral de solvencia económica se calcula sobre el presupuesto del lote",
+   "cite": "ANX p.20"
+  },
+  {
+   "text": "Pregunta sugerida al órgano: confirmar el número de clientes del SOC y el importe de la monitorización antes del 29 de noviembre",
+   "cite": "PCAP p.10"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Última fecha para pedir aclaraciones por la Plataforma (hoy 29 de noviembre)",
+   "cite": "PCAP p.10",
+   "help": "Preguntas sugeridas en known_issues"
+  },
+  {
+   "when": -5,
+   "task": "Descarga el DEUC (XML) del anuncio, rellena el sobre 1 y firma la declaración responsable",
+   "cite": "PCAP p.17–18",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Redacta la memoria técnica de cada lote con límite de páginas (15 y 10 en el lote 1; 30 en el bloque del lote 2)",
+   "cite": "ANX p.31–41",
+   "help": "Plantilla de memoria (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Completa el Documento 3 (descuentos por lote), el Documento 4 (estabilidad) y el Documento 5 (SOC, lote 2) en el sobre 3",
+   "cite": "PCAP p.50–56",
+   "help": "Cálculo de rebaja recomendada por lote"
+  }
+ ]
+}

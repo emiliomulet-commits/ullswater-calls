@@ -1,0 +1,209 @@
+{
+ "schema": 1,
+ "id": "20934602",
+ "reviewed": "2026-11-29",
+ "title": "Gestión de dominios de Internet y DNS de Mutua Universal",
+ "buyer": "Mutua Universal Mugenat, Mutua Colaboradora con la Seguridad Social nº 10",
+ "buyer_key": "Mutua Universal Mugenat, Mutua Colaboradora con la Seguridad Social nº 10",
+ "province": "Barcelona",
+ "cpv": "72417000",
+ "ref": "033-2026-0342",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=l1EtKf4tVOkXhk1FZxEyvw%3D%3D",
+ "deadline": "2026-12-07",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.15",
+ "opening_days": null,
+ "opening_cite": null,
+ "platform": "PLYCA Portal",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Gestión integral de dominios y DNS (sin división en lotes)",
+   "budget": 12210,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.1–2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes. Un único adjudicatario.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "icann",
+   "kind": "yesno",
+   "label": "Agente Registrador de ICANN y de ESNIC",
+   "rule": "Obligatorio para presentar oferta. No se puede subcontratar.",
+   "question": "¿Tu empresa es Agente Registrador acreditado de ICANN y de ESNIC?",
+   "cite": "PCAP p.5 · PPT p.2",
+   "proof": "Acreditación oficial y declaración responsable"
+  },
+  {
+   "id": "rolecsp",
+   "kind": "yesno",
+   "label": "Inscripción en el ROLECSP",
+   "rule": "Estar inscrito en el ROLECSP y registrado en PLYCA Portal",
+   "question": "¿Tu empresa está inscrita en el ROLECSP y registrada en PLYCA Portal?",
+   "cite": "PCAP p.8 · PCAP p.15",
+   "proof": "Certificado de inscripción en el ROLECSP"
+  },
+  {
+   "id": "servers",
+   "kind": "yesno",
+   "label": "Declaración de ubicación de servidores",
+   "rule": "Declarar dónde están los servidores, desde dónde se prestan los servicios y si se subcontratan",
+   "question": "¿Puedes declarar por escrito la ubicación de tus servidores y desde dónde prestarías el servicio?",
+   "cite": "PCAP p.19 · PCAP p.47",
+   "proof": "Anexo III firmado"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "linear_min",
+   "how": "P = 100 – ((bmax – b) / 5) × 100, con b = 1 – O/T. T = 12.210 € sin IVA. Las ofertas por encima de T quedan excluidas.",
+   "cite": "PCAP p.7",
+   "note": "El pliego no define con claridad bmax. Interpretamos que es la mayor baja entre las ofertas admitidas. Con esta fórmula, cada punto de diferencia en la baja resta solo unas décimas: conviene confirmarlo con el órgano."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.17",
+  "note": "La regla exige también una baja superior al 20 % sobre el presupuesto. Con una sola oferta, basta un 20 % de baja sobre presupuesto. El 50 % de aceptación es un supuesto."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas. El trabajo depende del volumen de dominios y de las incidencias de DNS."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.5",
+  "note": "Garantía provisional y complementaria marcadas como «No». La definitiva está marcada como «No», aunque el texto cita el art. 159.6 f) LCSP: confirmar."
+ },
+ "risk_flags": [
+  {
+   "id": "volume",
+   "label": "Importe estimado con precios unitarios: solo se paga lo que se pide",
+   "cite": "PCAP p.3–4 · PCAP p.24",
+   "weight": 3
+  },
+  {
+   "id": "termination",
+   "label": "Cualquiera de las partes puede rescindir con 3 meses de aviso",
+   "cite": "PCAP p.39",
+   "weight": 2
+  },
+  {
+   "id": "budget_law",
+   "label": "Cambios normativos sobre el presupuesto de Mutua pueden aplazar o resolver el contrato",
+   "cite": "PCAP p.16–17 · PCAP p.38–39",
+   "weight": 2
+  },
+  {
+   "id": "data",
+   "label": "Obligaciones de protección de datos con penalidad del 5 % y resolución",
+   "cite": "PCAP p.27 · PCAP p.36",
+   "weight": 2
+  },
+  {
+   "id": "transition",
+   "label": "Traspaso sin caída y sin coste, con cambio masivo de DNS",
+   "cite": "PPT p.3",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": false,
+  "integration_note": "El pliego no exige solvencia, así que no procede integrarla.",
+  "ute": true,
+  "subcontracting": true,
+  "subcontracting_note": "Permitida, salvo tareas críticas (rol de agente registrador, seguimiento, interlocución y facturación)",
+  "cite": "PCAP p.5–6 · PCAP p.18"
+ },
+ "specific_checks": [
+  {
+   "text": "Debes ser Agente Registrador de ICANN y de ESNIC al presentar la oferta",
+   "cite": "PCAP p.5 · PPT p.2"
+  },
+  {
+   "text": "La oferta no puede superar 12.210 € sin IVA. Si la supera, quedas excluido",
+   "cite": "PCAP p.16 · PCAP p.44"
+  },
+  {
+   "text": "Si te presentas en UTE, debes aportar el compromiso de constitución",
+   "cite": "PCAP p.18 · PCAP p.42"
+  },
+  {
+   "text": "Declara la ubicación de servidores y si subcontratas servidores o servicios asociados",
+   "cite": "PCAP p.19 · PCAP p.47"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Confirma tu acreditación ICANN/ESNIC y tu inscripción en el ROLECSP",
+   "cite": "PCAP p.5 · PCAP p.15",
+   "help": "Lista de comprobación (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Prepara el Anexo II con el precio por dominio y los importes de gestión y nuevas reservas",
+   "cite": "PCAP p.44–45",
+   "help": "Simulador de rebaja (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Firma los anexos con firma electrónica cualificada y sube el sobre a PLYCA Portal",
+   "cite": "PCAP p.20–21",
+   "help": "Guía de presentación (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El cuadro de características marca que no hay tratamiento de datos, pero el encargo de tratamiento, el Anexo III y la condición especial de ejecución sí lo exigen",
+   "cite": "PCAP p.1–2 · PCAP p.34–36 · PCAP p.46–49"
+  },
+  {
+   "text": "El cuadro marca «No» a subrogación, pero la cláusula 21 remite al artículo 130 LCSP",
+   "cite": "PCAP p.5 · PCAP p.25"
+  },
+  {
+   "text": "La garantía definitiva está marcada como «No», pero el texto cita el artículo 159.6 f) LCSP",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "Facturación: hitos anuales en el cuadro frente a facturas «por paciente» por meses vencidos en la cláusula de pago",
+   "cite": "PCAP p.3–4 · PCAP p.29"
+  },
+  {
+   "text": "Aviso de incidencias de datos: 1 hora en el PPT frente a 24 horas en el encargo de tratamiento",
+   "cite": "PPT p.7 · PCAP p.54"
+  },
+  {
+   "text": "Nuevas reservas: 1.500 € en el PPT frente a 4.500 € en 3 años en el PCAP",
+   "cite": "PPT p.5 · PCAP p.2 · PCAP p.4"
+  },
+  {
+   "text": "La columna C del Anexo II es un recuento de 53 dominios y no un importe",
+   "cite": "PCAP p.44 · PPT p.4–5"
+  },
+  {
+   "text": "La fórmula de precio no define de forma explícita bmax",
+   "cite": "PCAP p.7"
+  }
+ ]
+}

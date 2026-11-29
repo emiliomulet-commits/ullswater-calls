@@ -1,0 +1,506 @@
+{
+ "schema": 1,
+ "id": "20802039",
+ "reviewed": "2026-11-29",
+ "title": "Consultoría para el gobierno del dato del Ayuntamiento de Reus y Microsoft Purview",
+ "buyer": "Ajuntament de Reus",
+ "buyer_key": "Ajuntament de Reus",
+ "province": "Tarragona",
+ "cpv": "72300000",
+ "ref": "CONSER-0308/2026",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/cf6bb7df-5b3d-4ccc-8198-665d008486d1/300948340",
+ "deadline": "2027-01-08",
+ "deadline_time": "23:59",
+ "questions_until": "2027-01-05",
+ "questions_cite": "PCAP p.20 · PCAP p.32",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.38–39",
+ "platform": "Plataforma de Serveis de Contractació Pública",
+ "envelopes": 3,
+ "judgement_pts": 45,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio único para toda la Corporación (consultoría, Purview y soporte)",
+   "budget": 242455.5,
+   "months": 48
+  }
+ ],
+ "lots_cite": "PCAP p.4–5",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes. Cada empresa solo puede presentar una oferta.",
+ "lots_rule_cite": "PCAP p.32",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 109104.98,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos 109.104,98 € + IVA",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.9–10",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "tech_amount",
+   "kind": "number_min",
+   "min": 146685.58,
+   "label": "Experiencia en servicios del mismo objeto",
+   "rule": "Servicios del mismo objeto (CPV 3 primeros dígitos) por al menos 146.685,58 € con IVA en las últimas 3 anualidades",
+   "question": "¿Cuánto has facturado en servicios de gobierno del dato o similares en las últimas 3 anualidades (con IVA)?",
+   "unit": "€",
+   "cite": "PCAP p.10",
+   "proof": "Certificados de buena ejecución con importe y fechas"
+  },
+  {
+   "id": "tech_entities",
+   "kind": "yesno",
+   "label": "Clientes de referencia",
+   "rule": "Servicios prestados a al menos 3 entidades distintas, una del sector público",
+   "question": "¿Has prestado estos servicios a al menos 3 entidades distintas, una de ellas del sector público?",
+   "cite": "PCAP p.10",
+   "proof": "Certificados y declaraciones de los clientes"
+  },
+  {
+   "id": "team_profiles",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Cap de proyecto con formación universitaria y 3 años; 1 o 2 consultores sénior con 3 años y experiencia en Purview; responsable de seguridad con 3 años (RD 311/2022)",
+   "question": "¿Tienes en plantilla un cap de proyecto, uno o dos consultores sénior con experiencia en Purview y un responsable de seguridad, todos con formación universitaria y 3 años de experiencia?",
+   "cite": "PCAP p.10–11 · PPT p.23",
+   "proof": "Títulos, currículums firmados y certificados de experiencia"
+  },
+  {
+   "id": "dedication",
+   "kind": "yesno",
+   "label": "Dedicación exclusiva y plantilla propia",
+   "rule": "Cap de proyecto y consultores son personal propio y no pueden tener otras funciones",
+   "question": "¿Las personas del equipo son de tu plantilla y pueden dedicarse solo a este contrato?",
+   "cite": "PCAP p.11 · PCAP p.19 · PPT p.25",
+   "proof": "Contratos laborales y declaración de adscripción"
+  },
+  {
+   "id": "insurance",
+   "kind": "number_min",
+   "min": 290946.6,
+   "label": "Seguro de riesgos profesionales",
+   "rule": "Cobertura no inferior al valor estimado (290.946,60 €), vigente hasta el cierre y con compromiso de renovación",
+   "question": "¿Tu seguro de riesgos profesionales cubre al menos 290.946,60 €?",
+   "unit": "€",
+   "cite": "PCAP p.9",
+   "proof": "Certificado de la aseguradora y compromiso de renovación"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (consultoría)",
+   "pts": 28,
+   "formula": "linear_min",
+   "max_price": 242455.5,
+   "how": "0 puntos si ofreces el presupuesto (242.455,50 €) y el máximo para la oferta más baja. Fórmula lineal entre ambas; sin baja, 0 puntos.",
+   "cite": "PCAP p.13"
+  },
+  {
+   "id": "price_hour",
+   "kind": "price",
+   "name": "Precio de la hora adicional de consultor sénior",
+   "pts": 2,
+   "formula": "linear_min",
+   "max_price": 57.75,
+   "how": "Misma fórmula lineal, con tope de 57,75 €/h.",
+   "cite": "PCAP p.13"
+  },
+  {
+   "id": "cert_staff",
+   "kind": "choice",
+   "name": "Certificaciones del equipo",
+   "pts": 4,
+   "question": "¿Cuántas certificaciones en gobierno del dato o en Purview acreditan tu cap de proyecto y consultores?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "1 certificación",
+     "pts": 0.5
+    },
+    {
+     "label": "2 certificaciones",
+     "pts": 1
+    },
+    {
+     "label": "3 certificaciones",
+     "pts": 1.5
+    },
+    {
+     "label": "4 certificaciones",
+     "pts": 2
+    },
+    {
+     "label": "5 certificaciones",
+     "pts": 2.5
+    },
+    {
+     "label": "6 certificaciones",
+     "pts": 3
+    },
+    {
+     "label": "7 certificaciones",
+     "pts": 3.5
+    },
+    {
+     "label": "8 o más certificaciones",
+     "pts": 4
+    }
+   ],
+   "cite": "PCAP p.13"
+  },
+  {
+   "id": "training",
+   "kind": "choice",
+   "name": "Formaciones del equipo",
+   "pts": 4,
+   "question": "¿Cuántas formaciones acreditadas de 10 horas o más tiene tu equipo? Cada formación suma según sus horas (de 0,2 a 0,5 puntos), con tope total de 4.",
+   "options": [
+    {
+     "label": "Ninguna formación que cuente",
+     "pts": 0
+    },
+    {
+     "label": "Formaciones que suman 1 punto",
+     "pts": 1
+    },
+    {
+     "label": "Formaciones que suman 2 puntos",
+     "pts": 2
+    },
+    {
+     "label": "Formaciones que suman 3 puntos",
+     "pts": 3
+    },
+    {
+     "label": "Formaciones que suman 4 puntos (tope)",
+     "pts": 4
+    }
+   ],
+   "note": "El pliego no aclara si el tramo de horas es por formación o total. Revisar con el órgano.",
+   "cite": "PCAP p.13"
+  },
+  {
+   "id": "iso_9001",
+   "kind": "choice",
+   "name": "ISO 9001 o equivalente",
+   "pts": 1,
+   "question": "¿Tienes certificación ISO 9001 o equivalente?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 1
+    }
+   ],
+   "cite": "PCAP p.13"
+  },
+  {
+   "id": "iso_14001",
+   "kind": "choice",
+   "name": "ISO 14001 o equivalente",
+   "pts": 1,
+   "question": "¿Tienes certificación ISO 14001 o equivalente?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 1
+    }
+   ],
+   "cite": "PCAP p.14"
+  },
+  {
+   "id": "iso_20000",
+   "kind": "choice",
+   "name": "ISO/IEC 20000-1 o equivalente",
+   "pts": 1,
+   "question": "¿Tienes certificación ISO/IEC 20000-1 o equivalente?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 1
+    }
+   ],
+   "cite": "PCAP p.14"
+  },
+  {
+   "id": "iso_27001",
+   "kind": "choice",
+   "name": "ISO 27001 o equivalente",
+   "pts": 1,
+   "question": "¿Tienes certificación ISO 27001 o equivalente?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 1
+    }
+   ],
+   "cite": "PCAP p.14"
+  },
+  {
+   "id": "iso_38505",
+   "kind": "choice",
+   "name": "ISO 38505 o equivalente",
+   "pts": 1,
+   "question": "¿Tienes certificación ISO 38505 o equivalente (gobierno de datos)?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 1
+    }
+   ],
+   "cite": "PCAP p.14"
+  },
+  {
+   "id": "ens",
+   "kind": "choice",
+   "name": "Certificación ENS",
+   "pts": 2,
+   "question": "¿Tienes certificación ENS en los sistemas que darían soporte a este servicio, y de qué categoría?",
+   "options": [
+    {
+     "label": "No tengo ENS",
+     "pts": 0
+    },
+    {
+     "label": "ENS categoría media",
+     "pts": 1
+    },
+    {
+     "label": "ENS categoría alta",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.14–15"
+  },
+  {
+   "id": "use_cases",
+   "kind": "choice",
+   "name": "Casos de uso adicionales al mínimo de 50",
+   "pts": 10,
+   "question": "¿Cuántos casos de uso adicionales a los 50 mínimos puedes implantar?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "10 adicionales",
+     "pts": 2
+    },
+    {
+     "label": "20 adicionales",
+     "pts": 4
+    },
+    {
+     "label": "30 adicionales",
+     "pts": 6
+    },
+    {
+     "label": "40 adicionales",
+     "pts": 8
+    },
+    {
+     "label": "50 o más adicionales",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.15"
+  },
+  {
+   "id": "judgement",
+   "kind": "judgement",
+   "name": "Juicio de valor (sobre B)",
+   "pts": 45,
+   "how": "Notas Excelente (100 %), Notable (75 %), Buena (50 %), Aceptable (25 %); 0 si solo cumples lo mínimo. Desglose: metodología 5; modelo de gobierno 10; implantación tecnológica 1; catálogo y diccionario 4; formación y gestión del cambio 8; hoja de ruta 3; casos de uso 10; soporte y mantenimiento 4.",
+   "note": "Se valora en el sobre B por un comité; el resultado no se puede simular.",
+   "cite": "PCAP p.15–17"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.17–18",
+  "note": "Solo se aplica si la oferta obtiene 35 o más puntos en el resto de criterios. Con 3 o más ofertas: más de 10 puntos por debajo de la media (las ofertas más de 10 puntos por encima de la media se excluyen del cálculo). Con 2 ofertas, la regla es más de 20 puntos por debajo de la otra; el motor no la aplica."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica el total de horas. Se calcula con el presupuesto de 242.455,50 € y las tarifas de 73,50 y 57,75 €/h, con un máximo de 1.800 horas anuales por perfil (PCAP p.7)."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.18 · PCAP p.46"
+ },
+ "risk_flags": [
+  {
+   "id": "payment_semesters",
+   "label": "Cobro por semestres, condicionado a actas de recepción parcial y al cumplimiento de SLA",
+   "cite": "PPT p.28–29",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 5 % del precio y penalidades por SLA",
+   "cite": "PCAP p.50 · PPT p.30",
+   "weight": 2
+  },
+  {
+   "id": "staff",
+   "label": "Equipo propio y exclusivo; cambios sin aprobación pueden acabar en resolución",
+   "cite": "PCAP p.11 · PPT p.25",
+   "weight": 2
+  },
+  {
+   "id": "azure",
+   "label": "Soluciones con Azure o PaaS son motivo de exclusión",
+   "cite": "PPT p.10",
+   "weight": 3
+  },
+  {
+   "id": "licences",
+   "label": "Las licencias de Purview van por cuenta del Ayuntamiento, fuera del precio",
+   "cite": "PPT p.10",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite solo para la solvencia económica y técnica si la otra empresa presta de verdad el servicio. Los títulos y la experiencia profesional solo se integran si esa entidad presta los servicios.",
+  "ute": true,
+  "subcontracting": false,
+  "cite": "PCAP p.10 · PCAP p.19 · PCAP p.27–28 · PCAP p.60"
+ },
+ "specific_checks": [
+  {
+   "text": "El cap de proyecto y los consultores son personal propio, sin subcontratar. Revisa el responsable de seguridad con el órgano.",
+   "cite": "PCAP p.11 · PCAP p.19"
+  },
+  {
+   "text": "Propuestas que requieran Azure (landing zones o PaaS) son no conformes y motivo de exclusión",
+   "cite": "PPT p.10"
+  },
+  {
+   "text": "Las personas asignadas solo pueden dedicarse a este contrato",
+   "cite": "PCAP p.11 · PPT p.25"
+  },
+  {
+   "text": "Si pones precio o datos valorables en automático en el sobre B, quedas excluido",
+   "cite": "PCAP p.36 · PCAP p.73"
+  },
+  {
+   "text": "Los certificados de experiencia deben incluir nombre, entidad, funciones, fechas y duración",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "No ofertes analítica avanzada, IA ni machine learning: quedan fuera del contrato",
+   "cite": "PPT p.17"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Envía tus preguntas por la Plataforma antes del 27 de diciembre para tener respuesta garantizada",
+   "cite": "PCAP p.20 · PCAP p.31–32",
+   "help": "Lista de dudas del pliego (próximamente)"
+  },
+  {
+   "when": -10,
+   "task": "Prepara el sobre B: guion de 12 apartados y currículums firmados del equipo",
+   "cite": "PCAP p.35–36 · PCAP p.72–73",
+   "help": "Índice del guion (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Prepara el sobre C: precio, hora adicional, certificaciones, formaciones, ISO, ENS y casos de uso, con sus certificados",
+   "cite": "PCAP p.36 · PCAP p.74–76",
+   "help": "Modelo del Anexo III sobre C (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Firma el DEUC y el Anexo I (declaración responsable, conflicto de interés) para el sobre A",
+   "cite": "PCAP p.67–71",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Revisa firmas electrónicas y que el archivo de cada sobre está en PDF y pesa menos de 25 MB",
+   "cite": "PCAP p.29–31",
+   "help": "Checklist de Sobre Digital (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El presupuesto base se da con IVA incluido y se dice que es el precio máximo, pero los criterios usan 242.455,50 € sin IVA como tope",
+   "cite": "PCAP p.6 · PCAP p.13"
+  },
+  {
+   "text": "La cláusula Q dice que no hay revisión de precios; la cláusula 35 describe condiciones de revisión",
+   "cite": "PCAP p.19 · PCAP p.62"
+  },
+  {
+   "text": "La cláusula U dice que no hay subrogación; la cláusula 29 i) remite a un anexo que no aparece",
+   "cite": "PCAP p.19 · PCAP p.55"
+  },
+  {
+   "text": "Plazo de preguntas: 3 días antes del cierre (cláusula V) frente a 12 días antes para respuesta garantizada (cláusula 11.8)",
+   "cite": "PCAP p.20 · PCAP p.31–32"
+  },
+  {
+   "text": "El anuncio usa CPV 72300000 y el pliego lista primero 72222300-0",
+   "cite": "ANUNCIO · PCAP p.5"
+  },
+  {
+   "text": "El umbral de solvencia económica (109.104,98 €) sale del valor estimado con modificaciones, no del presupuesto base",
+   "cite": "PCAP p.5 · PCAP p.9"
+  },
+  {
+   "text": "No está claro si el responsable de seguridad puede ser externo",
+   "cite": "PCAP p.11 · PCAP p.19 · PPT p.25"
+  },
+  {
+   "text": "No está claro si la puntuación por formación es por formación o total",
+   "cite": "PCAP p.13"
+  },
+  {
+   "text": "Las anualidades suman 293.371,17 € frente a 293.371,16 € del total",
+   "cite": "PCAP p.6"
+  }
+ ]
+}

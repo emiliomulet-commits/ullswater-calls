@@ -1,0 +1,235 @@
+{
+ "schema": 1,
+ "id": "20906463",
+ "reviewed": "2026-11-29",
+ "title": "Instalaciones eléctricas y de datos en el puesto de control fronterizo del Puerto de Almería",
+ "buyer": "Tragsa (Empresa de Transformación Agraria, S.A., S.M.E., M.P.)",
+ "buyer_key": "Empresa de Transformación Agraria, S.A., S.M.E., M.P. (TRAGSA)",
+ "province": "Almería",
+ "cpv": "45315600",
+ "ref": "TSA0084457",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=05h6lgRnEnp9PLkba5eRog%3D%3D",
+ "deadline": "2026-12-04",
+ "deadline_time": "10:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.101 (no fija fecha)",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.17 · PCAP p.86",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Iluminación, fuerza, cuadros, líneas y puesta a tierra",
+   "budget": 129416.87,
+   "months": 5
+  },
+  {
+   "n": 2,
+   "label": "Cableado de datos, wifi, racks y control de accesos",
+   "budget": 29121.39,
+   "months": 5
+  }
+ ],
+ "lots_cite": "PCAP p.37–38 · PCAP p.81",
+ "max_lots_award": 2,
+ "max_lots_per_team": 2,
+ "lots_rule": "Sin límite de lotes por licitador: puedes ganar los dos.",
+ "lots_rule_cite": "PCAP p.37",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 103600,
+   "label": "Solvencia económica",
+   "rule": "Cifra anual de negocios de al menos 103.600 € en el mejor año de 2023 a 2025 (lote 1). Lote 2: 23.300 €. Si vas a los dos lotes se suman (126.900 €). Alternativa: estar clasificado (Grupo I, subgrupo 6, cat. 1 en lote 1; subgrupo 7, cat. 1 en lote 2).",
+   "question": "¿Cuál fue tu cifra anual de negocios en tu mejor año entre 2023 y 2025?",
+   "unit": "€",
+   "cite": "PCAP p.87–88",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 90600,
+   "label": "Solvencia técnica",
+   "rule": "Trabajos similares (mismo CPV) por al menos 90.600 € en el mejor año de 2021 a 2025 (lote 1). Lote 2: 20.400 €. Si vas a los dos lotes se suman (111.000 €).",
+   "question": "¿Cuánto facturaste en trabajos similares de instalaciones eléctricas en tu mejor año entre 2021 y 2025?",
+   "unit": "€",
+   "cite": "PCAP p.87–88",
+   "proof": "Certificados de buena ejecución y declaración de maquinaria"
+  },
+  {
+   "id": "ibte",
+   "kind": "yesno",
+   "label": "Instalador en baja tensión (IBTE), lote 1",
+   "rule": "Declaración de empresa instaladora en baja tensión, categoría especialista (IBTE), según ITC-BT-03",
+   "question": "¿Tu empresa está habilitada como instaladora en baja tensión, categoría especialista (IBTE)?",
+   "cite": "PCAP p.87 · PPT p.50–51",
+   "proof": "Declaración responsable de inicio de actividad IBTE o carné de instalador"
+  },
+  {
+   "id": "tipo_f",
+   "kind": "yesno",
+   "label": "Instalador de telecomunicación Tipo F, lote 2",
+   "rule": "Inscripción en el Registro de Empresas Instaladoras de Telecomunicación, Tipo F (redes de control, gestión y seguridad en edificios)",
+   "question": "¿Tu empresa está inscrita como instaladora de telecomunicación en el tipo F?",
+   "cite": "PCAP p.88 · PPT p.51",
+   "proof": "Certificado de inscripción en el registro de telecomunicación"
+  },
+  {
+   "id": "rolece",
+   "kind": "yesno",
+   "label": "Inscripción en el ROLECE",
+   "rule": "Inscrita en el ROLECE, o solicitud presentada antes del cierre",
+   "question": "¿Estás inscrita en el ROLECE, o has presentado la solicitud antes del 4 de diciembre?",
+   "cite": "PCAP p.87–89",
+   "proof": "Certificado de inscripción o acuse de la solicitud"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Explotación: 500.000 € por siniestro (sublímite 300.000 € por víctima). Patronal: 500.000 € por daños materiales y personales (300.000 € por víctima)",
+   "question": "¿Tienes una póliza de responsabilidad civil de explotación y patronal con esos mínimos?",
+   "cite": "PCAP p.98",
+   "proof": "Certificado de la aseguradora o correduría"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (por lote)",
+   "pts": 100,
+   "formula": "linear_min",
+   "how": "0 puntos si ofreces el presupuesto del lote; 100 puntos a la oferta más baja; reparto lineal entre ambas. Fórmula: Px = 100 × (Pr − Ox) / (Pr − Omo). Oferta de 0 € excluida.",
+   "cite": "PCAP p.92"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.92–93",
+  "note": "El pliego dice «un 20 %» por debajo de la media (porcentaje relativo, no puntos). Con dos ofertas: más de un 30 % por debajo de la otra. Con una: más de un 25 % por debajo del presupuesto corregido. Conviene confirmarlo con Tragsa."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de trabajo. Calcúlalas con las mediciones del cuadro de unidades y el plazo de 5 meses (PCAP p.93)."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.91",
+  "note": "Garantía definitiva del 5 %; sube al 10 % si la oferta es anormalmente baja. Garantía provisional: no aplica (PCAP p.90)."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades: 0,5 % por día de retraso y 1 % por incumplimientos; resolución si superan el 10 %",
+   "cite": "PCAP p.102",
+   "weight": 2
+  },
+  {
+   "id": "materials",
+   "label": "Material aportado por Tragsa en varias partidas, pero el PPT dice que todo el material es por tu cuenta",
+   "cite": "PPT p.29 · PCAP p.39",
+   "weight": 3
+  },
+  {
+   "id": "timeline",
+   "label": "Ejecución de 5 meses, planificación en 10 días y paralización por Tragsa con 5 días naturales de aviso",
+   "cite": "PCAP p.93 · PPT p.43",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Cobro mensual contra factura, con retención de garantía opcional y certificaciones revisadas por Tragsa",
+   "cite": "PCAP p.103 · PCAP p.91 · PPT p.30",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito de la otra entidad y su solvencia acreditada. Tragsa puede exigir responsabilidad conjunta.",
+  "ute": true,
+  "subcontracting": true,
+  "subcontracting_note": "Parcial permitido, salvo interlocución con Tragsa y replanteo de obra (tareas críticas). Indicarlo en la oferta.",
+  "cite": "PCAP p.8 · PCAP p.7 · PCAP p.102"
+ },
+ "specific_checks": [
+  {
+   "text": "Debes poner precio a todas las partidas del cuadro: no se admiten ofertas parciales",
+   "cite": "PCAP p.38"
+  },
+  {
+   "text": "Ninguna partida puede superar su precio unitario máximo ni el presupuesto del lote",
+   "cite": "PCAP p.38"
+  },
+  {
+   "text": "Si ganas, presenta la documentación de los requisitos en 7 días hábiles; si no, penalidad del 3 % del presupuesto base",
+   "cite": "PCAP p.20"
+  },
+  {
+   "text": "Una oferta de 0 € queda excluida",
+   "cite": "PCAP p.92"
+  },
+  {
+   "text": "El IBTE (lote 1) y el registro Tipo F (lote 2) se piden a la mejor oferta antes de adjudicar",
+   "cite": "PPT p.50–51"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -3,
+   "task": "Revisa los precios unitarios de todas las partidas del Anexo II (sobre único) y confirma que no hay huecos",
+   "cite": "PCAP p.108–156",
+   "help": "Lista de partidas por lote (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Firma electrónicamente la declaración responsable de requisitos mínimos indicando los lotes a los que te presentas",
+   "cite": "PCAP p.87–89",
+   "help": "Borrador de declaración (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Reúne seguro de responsabilidad civil, IBTE o Tipo F, ROLECE, certificados de Seguridad Social y AEAT, y la cuenta bancaria",
+   "cite": "PCAP p.98 · PCAP p.105–107",
+   "help": "Lista de documentos según lote (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Solvencia económica del lote 1: 103.600 € en el apartado general y 90.600 € en empresas de nueva creación",
+   "cite": "PCAP p.87 · PCAP p.90"
+  },
+  {
+   "text": "Planificación de obra: 10 días naturales desde el acta de inicio (PCAP) frente a 10 días laborables desde la firma (PPT)",
+   "cite": "PCAP p.93 · PPT p.43"
+  },
+  {
+   "text": "Varias partidas indican material aportado por Tragsa, mientras que el PPT dice que todo el material corre por el adjudicatario",
+   "cite": "PCAP p.39–41 · PCAP p.64–66 · PPT p.29"
+  },
+  {
+   "text": "El criterio de criterios de juicio de valor menciona un sobre C, pero la licitación tiene un único sobre",
+   "cite": "PCAP p.86–87 · PCAP p.92"
+  },
+  {
+   "text": "Se indica presupuesto definido, pero los precios son máximos y no hay garantía de unidades",
+   "cite": "PCAP p.38 · PPT p.32"
+  },
+  {
+   "text": "El pliego no fija fecha límite para preguntas",
+   "cite": "PCAP p.101"
+  }
+ ]
+}

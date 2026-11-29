@@ -1,0 +1,383 @@
+{
+ "schema": 1,
+ "id": "20914024",
+ "reviewed": "2026-11-29",
+ "title": "Copias de seguridad (local y externa) para el TPFE, Madrid",
+ "buyer": "TPFE (Entidad Estatal Trabajo Penitenciario y Formación para el Empleo)",
+ "buyer_key": "Entidad Estatal de Derecho Público Trabajo Penitenciario y Formación para el Empleo, M.P.",
+ "province": "Madrid",
+ "cpv": "72910000",
+ "ref": "2026/00084",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=qjqS%2F1TXGmrjHF5qKI4aaw%3D%3D",
+ "deadline": "2026-12-15",
+ "deadline_time": "18:00",
+ "questions_until": null,
+ "questions_cite": "ANX p.13",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.13",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 33,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Servicio de backup local y externo (lote único)",
+   "budget": 176400,
+   "months": 24
+  }
+ ],
+ "lots_cite": "ANX p.2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único y no divisible por razones técnicas; una empresa solo puede presentar una oferta.",
+ "lots_rule_cite": "ANX p.2 · PCAP p.8",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Cifra anual de negocios del mejor año de los tres últimos concluidos de al menos 264.600 € (1,5 veces el presupuesto sin IVA)",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los tres últimos concluidos?",
+   "unit": "€",
+   "cite": "ANX p.3",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil o certificado del ROLECE"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 123480,
+   "label": "Solvencia técnica",
+   "rule": "Servicios similares (CPV 72) en los tres últimos años: el año de mayor ejecución debe sumar al menos 123.480 €",
+   "question": "¿Cuánto has facturado en servicios de informática o copias de seguridad (CPV 72) en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "ANX p.3",
+   "proof": "Certificados de buena ejecución firmados o verificables por CSV"
+  },
+  {
+   "id": "commvault",
+   "kind": "yesno",
+   "label": "Habilitación CommVault",
+   "rule": "Certificado de CommVault de nivel «Authorized» para diseñar e implantar sus soluciones",
+   "question": "¿Tienes el certificado de CommVault de nivel «Authorized»?",
+   "cite": "ANX p.4 · ANX p.5",
+   "proof": "Certificado emitido por CommVault"
+  },
+  {
+   "id": "ens_sub",
+   "kind": "yesno",
+   "label": "Certificado ENS del centro externo",
+   "rule": "Si subcontratas la copia externa, el centro de datos debe tener certificado ENS categoría MEDIA vigente y con alcance sobre el servicio",
+   "question": "Si la copia externa la presta otra empresa, ¿tiene esa empresa certificado ENS categoría MEDIA vigente con alcance sobre este servicio?",
+   "cite": "ANX p.12 · ANX p.17",
+   "proof": "Certificado ENS de la empresa subcontratada"
+  }
+ ],
+ "classification": {
+  "required": false,
+  "alternative": "Grupo V, subgrupo V-5, categoría 2",
+  "note": "No es exigible; se puede usar como alternativa a la solvencia de 7.1 y 7.2",
+  "cite": "ANX p.3"
+ },
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 50,
+   "formula": "proportional",
+   "k_pct": null,
+   "single_k_pct": null,
+   "how": "Puntos = 50 × (oferta más baja / tu oferta). Sin umbral.",
+   "cite": "ANX p.6"
+  },
+  {
+   "id": "mf_casp",
+   "kind": "choice",
+   "name": "Partner CASP CORE para el mantenimiento de licencias",
+   "pts": 4,
+   "question": "¿El mantenimiento de las licencias lo prestará un partner de nivel CASP CORE?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 4
+    }
+   ],
+   "cite": "ANX p.6 · ANX5 p.2"
+  },
+  {
+   "id": "mf_ms",
+   "kind": "choice",
+   "name": "Certificaciones Microsoft Cloud",
+   "pts": 2,
+   "question": "¿Cuántas certificaciones de Microsoft Cloud relacionadas con el servicio tienes?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "Una",
+     "pts": 1
+    },
+    {
+     "label": "Dos o más",
+     "pts": 2
+    }
+   ],
+   "cite": "ANX p.6 · ANX5 p.2"
+  },
+  {
+   "id": "mf_vmw",
+   "kind": "choice",
+   "name": "Certificaciones VMware",
+   "pts": 1,
+   "question": "¿Tienes certificaciones de VMware relacionadas con el servicio?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí, una o más",
+     "pts": 1
+    }
+   ],
+   "cite": "ANX p.6 · ANX5 p.2"
+  },
+  {
+   "id": "infra_storage",
+   "kind": "choice",
+   "name": "Ampliación de almacenamiento local",
+   "pts": 3,
+   "question": "¿Cuánta capacidad útil adicional de almacenamiento local ofreces frente al mínimo del PPT?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "Al menos un 20 %",
+     "pts": 1
+    },
+    {
+     "label": "Al menos un 30 %",
+     "pts": 2
+    },
+    {
+     "label": "Al menos un 50 %",
+     "pts": 3
+    }
+   ],
+   "cite": "ANX p.6 · ANX5 p.2"
+  },
+  {
+   "id": "infra_redundancy",
+   "kind": "choice",
+   "name": "Infraestructura redundante",
+   "pts": 3,
+   "question": "¿Cuántos de estos elementos añades: redundancia eléctrica, redundancia de red y segundo nodo o servidor de backup?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "Uno",
+     "pts": 1
+    },
+    {
+     "label": "Dos",
+     "pts": 2
+    },
+    {
+     "label": "Los tres",
+     "pts": 3
+    }
+   ],
+   "cite": "ANX p.7 · ANX5 p.2"
+  },
+  {
+   "id": "infra_isolated",
+   "kind": "choice",
+   "name": "Entorno aislado de recuperación",
+   "pts": 2,
+   "question": "¿Ofreces un entorno aislado independiente para restaurar y verificar sistemas?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 2
+    }
+   ],
+   "cite": "ANX p.7 · ANX5 p.2"
+  },
+  {
+   "id": "infra_network",
+   "kind": "choice",
+   "name": "Conectividad y velocidad",
+   "pts": 2,
+   "question": "¿Qué mejora de conectividad ofreces?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "10 GbE",
+     "pts": 1
+    },
+    {
+     "label": "10 GbE redundante",
+     "pts": 2
+    }
+   ],
+   "cite": "ANX p.7 · ANX5 p.2"
+  },
+  {
+   "id": "judgement",
+   "kind": "judgement",
+   "name": "Aspectos técnicos del Plan de Servicio",
+   "pts": 33,
+   "how": "Modelo de prestación (7), gestión de copias externas y en la nube (7), planificación (5), incidencias en festivos y emergencias (4), documentación y manuales (4), notificaciones periódicas (3) y otros aspectos de eficiencia (3). Mínimo 17 puntos para seguir.",
+   "cite": "ANX p.7–8",
+   "note": "El juicio lo hace el órgano de contratación; no se puede simular con fórmula."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 30,
+  "accept_rate": 0.5,
+  "cite": "ANX p.8",
+  "note": "Con tres o más ofertas: más de 20 puntos por debajo de la media. Con dos: más de 30 por debajo de la otra oferta. Con una sola: más de 30 por debajo del presupuesto."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 60,
+  "note": "Estimación nuestra: Plan de Servicio (máx. 20 páginas), Anexo 2 con mejoras, DEUC y certificados"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "ANX p.4",
+  "note": "Sin garantía provisional ni complementaria"
+ },
+ "risk_flags": [
+  {
+   "id": "penalty_delay",
+   "label": "Demora: 0,60 € diarios por cada 1.000 € y posible resolución tras 10 días hábiles de demora",
+   "cite": "ANX p.10",
+   "weight": 2
+  },
+  {
+   "id": "incidents",
+   "label": "Retrasos en la resolución de incidencias: penalidades del 5 % al 50 % del precio",
+   "cite": "ANX p.9",
+   "weight": 2
+  },
+  {
+   "id": "cnc",
+   "label": "Condiciones especiales de ejecución: penalidad del 10 % del precio si se incumplen",
+   "cite": "ANX p.9–10",
+   "weight": 2
+  },
+  {
+   "id": "essential",
+   "label": "Condiciones esenciales: copia local sin cintas, copia externa de un año y autonomía de las copias",
+   "cite": "ANX p.16–17",
+   "weight": 2
+  },
+  {
+   "id": "exit",
+   "label": "Salida del proveedor actual: entrega de documentación y borrado certificado de copias",
+   "cite": "ANX p.11",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a la solvencia de otra empresa; la responsabilidad es conjunta",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "ANX p.10 · ANX p.12 · PCAP p.5"
+ },
+ "specific_checks": [
+  {
+   "text": "Sin el certificado de CommVault «Authorized» en el sobre 1 no se cumple la habilitación exigida",
+   "cite": "ANX p.4 · ANX p.5"
+  },
+  {
+   "text": "El Plan de Servicio debe tener máximo 20 páginas, ir en el sobre 2 y firmarse; sin él la oferta queda inaceptable",
+   "cite": "ANX p.5 · ANX2 p.1"
+  },
+  {
+   "text": "La oferta no puede superar 176.400 € sin IVA y debe tener máximo dos decimales; si no, se excluye",
+   "cite": "ANX p.5"
+  },
+  {
+   "text": "La copia local no puede hacerse con cintas y ambas copias deben funcionar de forma autónoma; son condiciones esenciales",
+   "cite": "ANX p.16–17"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Envía tus preguntas por correo a licitaciones@tpfe.es (fecha de inicio, mejora del 20 % de almacenamiento, solvencia y clasificación)",
+   "cite": "ANX p.13 · ANX p.3",
+   "help": "Lista de preguntas (próximamente)"
+  },
+  {
+   "when": -7,
+   "task": "Consigue el certificado CommVault «Authorized», firma el DEUC y la declaración responsable (sobre 1)",
+   "cite": "ANX p.4–5 · ANX3 p.1–2",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Redacta el Plan de Servicio de máximo 20 páginas y su Anexo 2-B (sobre 2)",
+   "cite": "ANX p.5 · ANX2 p.1",
+   "help": "Guía del Plan de Servicio (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el Anexo 2 con el precio, las mejoras y dos decimales (sobre 3)",
+   "cite": "ANX5 p.1–2",
+   "help": "Calculadora de la oferta por fórmula"
+  },
+  {
+   "when": -1,
+   "task": "Envía primero la huella electrónica y después la oferta en un máximo de 24 horas",
+   "cite": "PCAP p.8",
+   "help": "Checklist de envío en la Plataforma"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El Cuadro fija el inicio del contrato el 27 de diciembre de 2026 (o desde la formalización) y el PPT el 28 de diciembre (o desde la adjudicación)",
+   "cite": "ANX p.3 · PPT p.3"
+  },
+  {
+   "text": "El PPT pide una mejora del 20 % de almacenamiento que el Cuadro no puntúa como obligatoria; aclarar si es requisito o mejora",
+   "cite": "PPT p.6 · ANX p.6–7"
+  },
+  {
+   "text": "La cláusula 15.2 del Cuadro remite al apartado 18 para las condiciones especiales, que en el Cuadro son el apartado 17",
+   "cite": "ANX p.9–10"
+  },
+  {
+   "text": "El Cuadro menciona la clasificación V-5 categoría 2 como alternativa de solvencia aunque declara que no es exigible",
+   "cite": "ANX p.3"
+  }
+ ]
+}

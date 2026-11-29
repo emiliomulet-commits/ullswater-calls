@@ -1,0 +1,208 @@
+{
+ "schema": 1,
+ "id": "20971952",
+ "reviewed": "2026-11-29",
+ "title": "Licencias Microsoft 365 Apps para 265 usuarios de BASE (Tarragona)",
+ "buyer": "BASE-Gestió d'Ingressos",
+ "buyer_key": "BASE-Gestió d'Ingressos",
+ "province": "Tarragona",
+ "cpv": "48900000",
+ "ref": "1-2026/98-GEC",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/f057f1b8-5e5c-4dc0-b3ca-a35fcadbee68/300952261",
+ "deadline": "2026-12-07",
+ "deadline_time": "23:59",
+ "questions_until": "2026-11-27",
+ "questions_cite": "PCAP p.14",
+ "opening_days": null,
+ "opening_cite": "PCAP p.18",
+ "platform": "Plataforma de Serveis de Contractació Pública de la Generalitat (contractaciopublica.cat)",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Suscripciones Microsoft 365 Apps for Enterprise (265 usuarios), contrato único",
+   "budget": 161607.6,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.2–3",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Contrato único: solo puede adjudicarse a una oferta.",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 53869.2,
+   "label": "Solvencia económica",
+   "rule": "Volumen de negocio de al menos 53.869,20 € en los últimos 3 ejercicios",
+   "question": "¿Cuál fue tu volumen de negocio (facturación) en el último de los 3 últimos ejercicios? Indica la cifra en euros.",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil o declaración jurada"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 2,
+   "label": "Contratos similares",
+   "rule": "Al menos 2 contratos de objeto igual o similar de 53.869,20 € o más por año, en los últimos 3 años",
+   "question": "¿Cuántos contratos similares, de al menos 53.869,20 € por año, has ejecutado en los últimos 3 años?",
+   "unit": "",
+   "cite": "PCAP p.6–7",
+   "proof": "Certificados del cliente con objeto, periodo e importe"
+  },
+  {
+   "id": "channel",
+   "kind": "yesno",
+   "label": "Canal autorizado por Microsoft",
+   "rule": "Licencias nuevas, originales y legítimas de canales autorizados por el fabricante",
+   "question": "¿Compras y vendes estas licencias a través de un canal autorizado por Microsoft?",
+   "cite": "PPT p.3",
+   "proof": "Acuerdo de canal con Microsoft"
+  },
+  {
+   "id": "iae",
+   "kind": "yesno",
+   "label": "Alta en el IAE",
+   "rule": "Alta en el IAE en el epígrafe del objeto del contrato",
+   "question": "¿Estás dado de alta en el IAE en una actividad relacionada con software o servicios informáticos?",
+   "cite": "PCAP p.23 · PCAP p.37",
+   "proof": "Modelo de alta del IAE y declaración responsable"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "La oferta más barata obtiene 100 puntos; las demás, en proporción (precio más bajo entre precio ofertado por 100). Ofertas con precio 0 o por encima del máximo unitario se excluyen.",
+   "cite": "PCAP p.19–20"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.20",
+  "note": "Con 3 o más ofertas: más de 10 unidades porcentuales por debajo de la media. Con 1 oferta: más de 25 %. Con 2 ofertas, el pliego usa 20 unidades porcentuales por debajo de la otra oferta, regla que este modelo no recoge: revisar a mano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 0,
+  "note": "Suministro de licencias: el pliego no exige equipo, presencia ni visitas."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.4 · PCAP p.19",
+  "note": "El pliego no prevé garantía complementaria por baja anormal."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades sin cuantía fija por retraso; 3 % si no formalizas o retiras la oferta (4.848,23 €)",
+   "cite": "PCAP p.19 · PCAP p.31–32",
+   "weight": 2
+  },
+  {
+   "id": "invoice",
+   "label": "Factura electrónica con requisitos formales; cualquier error motiva el rechazo",
+   "cite": "PCAP p.25–26",
+   "weight": 2
+  },
+  {
+   "id": "manufacturer",
+   "label": "Dependencia de un solo fabricante y canal autorizado obligatorio",
+   "cite": "PPT p.3",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito del tercero presentado por el licitador de la mejor oferta; si no se aporta a tiempo, la oferta es inadmisible.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.7 · PCAP p.9 · PCAP p.4 · PCAP p.26"
+ },
+ "specific_checks": [
+  {
+   "text": "Las licencias deben estar asignadas al tenant Microsoft 365 de BASE, sin crear otro ni migrar usuarios",
+   "cite": "PPT p.3"
+  },
+  {
+   "text": "Antes de facturar, enviar la evidencia de activación de todas las licencias con su fecha final",
+   "cite": "PCAP p.28"
+  },
+  {
+   "text": "En el Sobre B, el Excel de la herramienta prevalece sobre el Anexo 1 si hay diferencias; el precio unitario va con dos decimales",
+   "cite": "PCAP p.15"
+  },
+  {
+   "text": "Ninguna empresa puede presentar más de una oferta ni figurar en más de una UTE",
+   "cite": "PCAP p.14"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -6,
+   "task": "Da de alta la oferta en Sobre Digital y guarda el correo de activación y las claves de cada sobre",
+   "cite": "PCAP p.11–12",
+   "help": "Qué hacer con las claves (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Prepara el Sobre A: Anexos 2, 3 y, si procede, 4, 5 y 6",
+   "cite": "PCAP p.14–15",
+   "help": "Borrador de declaración responsable (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Rellena el Anexo 1 y la plantilla Excel del Sobre B con el precio unitario y total",
+   "cite": "PCAP p.15 · PCAP p.35",
+   "help": "Simulador de baja anormal (próximamente)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP y el PPT dan números de expediente distintos: 1-2026/98-GEC y 1-2026/0098-GEC",
+   "cite": "PCAP p.1 · PPT p.1"
+  },
+  {
+   "text": "El anuncio es de PLACSP, pero las ofertas se presentan por la herramienta de la Generalitat (contractaciopublica.cat)",
+   "cite": "PCAP p.10 · PPT p.4"
+  },
+  {
+   "text": "La partida aparece con dos códigos distintos (7030/932/22002 y 7030/7932/22002)",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "El pago en tres anualidades del 33,33 % suma 99,99 %",
+   "cite": "PCAP p.25"
+  },
+  {
+   "text": "El pliego habla de subcontratar el mantenimiento, pero el objeto son suscripciones de software",
+   "cite": "PCAP p.4 · PCAP p.26"
+  },
+  {
+   "text": "El pliego remite a una prescripción segunda del PPT con condiciones especiales que el PPT no contiene",
+   "cite": "PCAP p.30 · PPT p.3"
+  },
+  {
+   "text": "No se sabe si el volumen de negocio se exige en cada uno de los tres años o como media: se ha tratado como el mejor año",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "La fecha de cierre (7 de diciembre de 2026 a las 23:59) sale del anuncio, no del pliego; el plazo para preguntas (27 de noviembre) ya ha vencido",
+   "cite": "PPT p.4 · PCAP p.14"
+  }
+ ]
+}

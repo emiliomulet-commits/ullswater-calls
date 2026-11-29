@@ -1,0 +1,345 @@
+{
+ "schema": 1,
+ "id": "21009430",
+ "reviewed": "2026-11-29",
+ "title": "Transporte de profesionales sanitarios con taxi o VTC en Ponferrada y El Bierzo",
+ "buyer": "Gerencia de Asistencia Sanitaria del Bierzo",
+ "buyer_key": "Gerencia de Asistencia Sanitaria del Bierzo",
+ "province": "León",
+ "cpv": "60120000",
+ "ref": "3401-34P-1-2027-2020017392",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=JunYpLcmxndLAIVZdUs8KA%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "PCAP p.52",
+ "opening_days": null,
+ "opening_cite": "PCAP p.21–22",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Todo el servicio de transporte",
+   "budget": 163152.7,
+   "months": 19
+  }
+ ],
+ "lots_cite": "PCAP p.42",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Un único lote: no se puede dividir ni presentar parcialmente.",
+ "lots_rule_cite": "PCAP p.42",
+ "requirements": [
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Seguro de riesgos profesionales de al menos 100.000 €, vigente y con compromiso de renovación",
+   "question": "¿Tienes un seguro de responsabilidad civil de al menos 100.000 € y te comprometes a renovarlo durante todo el contrato?",
+   "cite": "PCAP p.45 · PCAP p.50",
+   "proof": "Certificado de la aseguradora y compromiso de renovación"
+  },
+  {
+   "id": "vehicles",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Vehículos mínimos",
+   "rule": "Al menos 3 vehículos con las características del pliego técnico",
+   "question": "¿Cuántos vehículos con licencia de taxi o VTC podrías adscribir al servicio?",
+   "unit": "vehículos",
+   "cite": "PCAP p.45 · PPT p.3",
+   "proof": "Declaración responsable con marca y modelo"
+  },
+  {
+   "id": "license",
+   "kind": "yesno",
+   "label": "Licencias de transporte",
+   "rule": "Licencia de taxi o VTC para cada vehículo y autorizaciones de transporte antes de formalizar",
+   "question": "¿Tienes licencia de taxi o VTC y autorización de transporte para todos los vehículos que ofrecerías?",
+   "cite": "PCAP p.50 · PPT p.3",
+   "proof": "Licencias y autorizaciones"
+  },
+  {
+   "id": "age",
+   "kind": "yesno",
+   "label": "Antigüedad de la flota",
+   "rule": "La antigüedad media no puede superar 6 años",
+   "question": "¿La antigüedad media de tus vehículos es de 6 años o menos?",
+   "cite": "PPT p.3",
+   "proof": "Fichas técnicas"
+  },
+  {
+   "id": "response",
+   "kind": "yesno",
+   "label": "Respuesta en 15 minutos",
+   "rule": "Llegar al PAC de Ponferrada II en 15 minutos desde la llamada; obligación esencial",
+   "question": "¿Puedes garantizar que un vehículo llega al centro en 15 minutos desde la llamada, de forma continua?",
+   "cite": "PCAP p.50 · PPT p.1",
+   "proof": "Plan de servicio"
+  },
+  {
+   "id": "callcenter",
+   "kind": "yesno",
+   "label": "Centralita y representante 24 h",
+   "rule": "Centralita telefónica 24 horas y representante disponible 24 h, 365 días",
+   "question": "¿Tienes centralita 24 horas y un representante disponible todos los días del año?",
+   "cite": "PPT p.3",
+   "proof": "Compromiso de servicio"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 70,
+   "formula": "linear_min",
+   "how": "0 puntos si tu total es igual al presupuesto máximo (163.152,70 €); 70 si eres la oferta válida más barata; el resto, en proporción lineal.",
+   "cite": "PCAP p.46–47"
+  },
+  {
+   "id": "vehicles",
+   "kind": "choice",
+   "name": "Nº de vehículos adscritos",
+   "pts": 15,
+   "question": "¿Cuántos vehículos adscribirías frente al mayor número que ofrezca la competencia?",
+   "options": [
+    {
+     "label": "El mayor número ofrecido",
+     "pts": 15
+    },
+    {
+     "label": "El 80 % del mayor",
+     "pts": 12
+    },
+    {
+     "label": "La mitad del mayor",
+     "pts": 7.5
+    }
+   ],
+   "note": "Proporcional (15 × tu nº / el mayor). El diagnóstico no conoce el mayor nº; usa tramos aproximados.",
+   "cite": "PCAP p.46"
+  },
+  {
+   "id": "age",
+   "kind": "choice",
+   "name": "Antigüedad media de la flota",
+   "pts": 5,
+   "question": "¿Cuántas veces la antigüedad de la flota más nueva de la licitación es la tuya?",
+   "options": [
+    {
+     "label": "La más nueva de la licitación",
+     "pts": 5
+    },
+    {
+     "label": "El doble",
+     "pts": 2.5
+    },
+    {
+     "label": "El triple",
+     "pts": 1.7
+    }
+   ],
+   "note": "Proporcional (5 × antigüedad menor / tu antigüedad). Se mide en meses completos.",
+   "cite": "PCAP p.46–47"
+  },
+  {
+   "id": "control",
+   "kind": "choice",
+   "name": "Control telemático de servicios facturados",
+   "pts": 4,
+   "question": "¿Ofreces información de los servicios a tiempo real por procedimiento telemático?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 4
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.47"
+  },
+  {
+   "id": "adapted",
+   "kind": "choice",
+   "name": "Vehículos adaptados a movilidad reducida",
+   "pts": 3,
+   "question": "¿Cuántos vehículos adaptados (acreditados documentalmente) ofreces frente al mayor número de la licitación?",
+   "options": [
+    {
+     "label": "El mayor número",
+     "pts": 3
+    },
+    {
+     "label": "El 80 % del mayor",
+     "pts": 2.4
+    },
+    {
+     "label": "La mitad del mayor",
+     "pts": 1.5
+    }
+   ],
+   "note": "Proporcional (3 × tu nº / el mayor).",
+   "cite": "PCAP p.47"
+  },
+  {
+   "id": "eco",
+   "kind": "choice",
+   "name": "Vehículos con etiqueta ECO o 0",
+   "pts": 3,
+   "question": "¿Cuántos vehículos ECO o 0 ofreces frente al mayor número de la licitación?",
+   "options": [
+    {
+     "label": "El mayor número",
+     "pts": 3
+    },
+    {
+     "label": "El 80 % del mayor",
+     "pts": 2.4
+    },
+    {
+     "label": "La mitad del mayor",
+     "pts": 1.5
+    }
+   ],
+   "note": "Proporcional (3 × tu nº / el mayor).",
+   "cite": "PCAP p.47"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.46",
+  "note": "El pliego dice «un 20 % inferior a la media», no puntos. Con dos o más ofertas, además hay que superar la mitad de la media de puntos del resto de criterios. Con una sola oferta: 20 % menos del presupuesto y más del 60 % de los puntos del resto."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de trabajo: la calculadora no estima el esfuerzo."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.47–48"
+ },
+ "risk_flags": [
+  {
+   "id": "response_time",
+   "label": "Respuesta de 15 minutos: obligación esencial; resolución si se repite 4 meses",
+   "cite": "PCAP p.50 · PCAP p.51",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades: 5 % por incumplir la condición de ejecución; 2 % o 4 % por respuesta tardía",
+   "cite": "PCAP p.51",
+   "weight": 2
+  },
+  {
+   "id": "fleet_commitment",
+   "label": "Cumplir lo ofertado en vehículos, adaptados, ECO y antigüedad: obligación esencial",
+   "cite": "PCAP p.50",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Pago mensual a mes vencido con factura electrónica y justificantes previos",
+   "cite": "PCAP p.48–49 · PCAP p.33",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Puedes usar medios de otra entidad con compromiso escrito de disponer de ellos durante todo el contrato",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.11–12 · PCAP p.32"
+ },
+ "specific_checks": [
+  {
+   "text": "Cumplir lo ofertado en vehículos, adaptados, ECO y antigüedad; es obligación esencial",
+   "cite": "PCAP p.50"
+  },
+  {
+   "text": "Llegar al PAC en 15 minutos desde la llamada; la reiteración durante 4 meses permite resolver",
+   "cite": "PCAP p.50–51"
+  },
+  {
+   "text": "Las ofertas con variantes quedan excluidas",
+   "cite": "PCAP p.42 · PCAP p.8"
+  },
+  {
+   "text": "El precio ofertado no puede superar los precios unitarios máximos por trayecto",
+   "cite": "PCAP p.47"
+  },
+  {
+   "text": "Seguro de responsabilidad civil de 100.000 € durante todo el contrato",
+   "cite": "PCAP p.50"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Da de alta tu empresa en el procedimiento de la Gerencia Regional de Salud en la Sede electrónica",
+   "cite": "PCAP p.19",
+   "help": ""
+  },
+  {
+   "when": -8,
+   "task": "Firma el DEUC (importado del XML del perfil) y el Anexo 1 (sobre 1)",
+   "cite": "PCAP p.53–54",
+   "help": ""
+  },
+  {
+   "when": -5,
+   "task": "Prepara el Anexo 2 (oferta económica) y el Anexo 3 con vehículos, antigüedad, control, adaptados y ECO (sobre 2)",
+   "cite": "PCAP p.49 · PCAP p.69–70",
+   "help": ""
+  },
+  {
+   "when": -3,
+   "task": "Reúne las fichas técnicas de los vehículos y la prueba documental de adaptación",
+   "cite": "PCAP p.49",
+   "help": ""
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El número de expediente cambia entre el PCAP (2020017392), el anexo 2 (2020017007) y el DEUC (17392)",
+   "cite": "PCAP p.1 · PCAP p.69 · ANX p.2"
+  },
+  {
+   "text": "El importe de 179.467,97 € aparece como IVA incluido (apartado 11.1) y como valor estimado sin IVA (apartado 13.1)",
+   "cite": "PCAP p.43 · PCAP p.45"
+  },
+  {
+   "text": "El CPV del cuadro (60120000, 60140000, 60100000) no coincide con el CPV 60112000 de la nota final del PPT",
+   "cite": "PCAP p.41 · PPT p.4"
+  },
+  {
+   "text": "El PCAP describe tres sobres, incluido el de juicio de valor, pero el cuadro no fija criterios de juicio de valor",
+   "cite": "PCAP p.14 · PCAP p.46"
+  },
+  {
+   "text": "El cuadro dice que no hay modificaciones, pero el PCAP general obliga a aceptar modificaciones de hasta el 20 %",
+   "cite": "PCAP p.51 · PCAP p.30"
+  },
+  {
+   "text": "La fórmula de antigüedad está mal ordenada; confirmar el numerador con el órgano de contratación",
+   "cite": "PCAP p.46–47"
+  },
+  {
+   "text": "El plazo de presentación viene del anuncio y no está en los pliegos",
+   "cite": "PCAP p.20 · PPT p.4"
+  }
+ ]
+}

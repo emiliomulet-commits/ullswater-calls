@@ -1,0 +1,339 @@
+{
+ "schema": 1,
+ "id": "20987032",
+ "reviewed": "2026-11-29",
+ "title": "Software de nóminas y personal del Ararteko, 5 años en la nube",
+ "buyer": "Ararteko",
+ "buyer_key": "ARARTEKO Defensoría del Pueblo del País Vasco-Ararteko",
+ "province": "Álava",
+ "cpv": "72263000",
+ "ref": "11/2026/PA",
+ "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso766079/es_doc/index.html",
+ "deadline": "2026-12-14",
+ "deadline_time": "12:00",
+ "questions_until": "2026-12-10",
+ "questions_cite": "PCAP p.26",
+ "opening_days": null,
+ "opening_cite": "El pliego no fija fecha de apertura",
+ "platform": "Kontratazio Publikoa Euskadin",
+ "envelopes": 3,
+ "judgement_pts": 49,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Implantación y mantenimiento de la herramienta de nóminas y personal",
+   "budget": 102500,
+   "months": 60
+  }
+ ],
+ "lots_cite": "PCAP p.4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no hay límite de lotes por empresa, porque no hay lotes.",
+ "lots_rule_cite": "PCAP p.4",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 30750,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor año 2023–2025 de al menos 30.750 € sin IVA",
+   "question": "¿Cuál fue tu facturación sin IVA en tu mejor año entre 2023 y 2025?",
+   "unit": "€",
+   "cite": "PCAP p.13",
+   "proof": "Cuentas depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Solvencia técnica",
+   "rule": "Tres servicios de la misma naturaleza o similares entre 2023 y 2025",
+   "question": "¿Cuántos servicios de implantación o mantenimiento de software de nóminas o gestión de personal has prestado entre 2023 y 2025?",
+   "unit": "",
+   "cite": "PCAP p.13",
+   "proof": "Relación de servicios y certificados de buena ejecución"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Coordinación de proyecto (3 años), asesoría funcional (3 años) y asesoría técnica de sistemas y carga de datos (2 años). Dos personas bastan si una cubre dos perfiles",
+   "question": "¿Tienes personas con estos perfiles y experiencia: coordinación de proyectos de nóminas (3 años), asesoría funcional de nóminas (3 años) y técnico de sistemas y carga de datos (2 años)?",
+   "cite": "PCAP p.14",
+   "proof": "Currículum, titulaciones y compromiso de adscripción de medios"
+  }
+ ],
+ "classification": {
+  "group": "V",
+  "subgroup": "5",
+  "category": "1",
+  "replaces": [
+   "turnover",
+   "similar"
+  ],
+  "cite": "PCAP p.13",
+  "note": "Alternativa a la solvencia económica y técnica (Real Decreto 773/2015)."
+ },
+ "roles": [
+  {
+   "id": "coord",
+   "label": "Coordinador/a de proyecto",
+   "short": "coordinación de proyecto",
+   "years": 3
+  },
+  {
+   "id": "funcional",
+   "label": "Asesor/a funcional de nóminas",
+   "short": "asesoría funcional",
+   "years": 3
+  },
+  {
+   "id": "tecnico",
+   "label": "Asesor/a técnico/a de sistemas y carga de datos",
+   "short": "asesoría técnica",
+   "years": 2
+  }
+ ],
+ "roles_question": "¿Cuántos años ha coordinado o asesorado cada perfil en proyectos de nóminas?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 30,
+   "formula": "linear_min",
+   "how": "0 puntos al presupuesto (102.500 € sin IVA); 30 puntos a la oferta más baja; el resto, proporcional",
+   "cite": "PCAP p.16"
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Ampliación de la garantía",
+   "pts": 10,
+   "question": "¿Cuántos meses de garantía ofreces además de los 12 del pliego?",
+   "options": [
+    {
+     "label": "12 meses (el mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "Ampliación igual a la mejor oferta",
+     "pts": 10
+    }
+   ],
+   "note": "Los puntos intermedios son proporcionales a los meses ofrecidos frente a la mejor oferta; el pliego no fija el máximo de meses. Confirmar la fórmula con el órgano.",
+   "cite": "PCAP p.16–17"
+  },
+  {
+   "id": "hours_support",
+   "kind": "choice",
+   "name": "Horario de atención a usuarios",
+   "pts": 6,
+   "question": "¿Hasta qué hora amplías la atención a usuarios desde las 08:00?",
+   "options": [
+    {
+     "label": "Hasta las 15:00 (el mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "Hasta las 17:00",
+     "pts": 3
+    },
+    {
+     "label": "Hasta las 19:00",
+     "pts": 6
+    }
+   ],
+   "cite": "PCAP p.17"
+  },
+  {
+   "id": "resolution",
+   "kind": "choice",
+   "name": "Tiempo de resolución de incidencias",
+   "pts": 5,
+   "question": "¿Qué tiempos de resolución mejoras respecto al pliego?",
+   "options": [
+    {
+     "label": "Ninguna mejora",
+     "pts": 0
+    },
+    {
+     "label": "Crítica en 3 horas",
+     "pts": 2
+    },
+    {
+     "label": "Media en 12 horas",
+     "pts": 1.5
+    },
+    {
+     "label": "Leve en 2 días",
+     "pts": 1.5
+    },
+    {
+     "label": "Crítica en 3 horas y media en 12 horas",
+     "pts": 3.5
+    },
+    {
+     "label": "Las tres mejoras",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.17"
+  },
+  {
+   "id": "judg1",
+   "kind": "judgement",
+   "name": "Calidad funcional de la herramienta",
+   "pts": 20,
+   "how": "Memoria técnica: gestión de antigüedades, trienios, IRPF, nóminas y facilidad de uso. Umbral del conjunto de juicio: 24,5 puntos",
+   "cite": "PCAP p.14–15"
+  },
+  {
+   "id": "judg2",
+   "kind": "judgement",
+   "name": "Plan de implantación",
+   "pts": 10,
+   "how": "Fases, plazos, hitos, metodología de carga de datos, pruebas y paralelos",
+   "cite": "PCAP p.15"
+  },
+  {
+   "id": "judg3",
+   "kind": "judgement",
+   "name": "Plan de formación y apoyo a usuarios",
+   "pts": 10,
+   "how": "Necesidades de formación, sesiones, materiales y resolución de dudas",
+   "cite": "PCAP p.15"
+  },
+  {
+   "id": "judg4",
+   "kind": "judgement",
+   "name": "Soporte, mantenimiento y control de calidad",
+   "pts": 9,
+   "how": "Canales de atención, gestión de incidencias, mantenimiento, indicadores y mejoras",
+   "cite": "PCAP p.15"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.17–18",
+  "note": "El pliego habla de un 20 % por debajo de la media, no de puntos. Con 25–29 puntos totales el umbral baja al 25 %. Aquí se simplifica al 20 %. Confirmar con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 48,
+  "cite": "PPT p.15–16",
+  "note": "Mínimo de formación del pliego (6 jornadas de 8 horas). El resto del esfuerzo no lo fija el pliego."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "provisional": false,
+  "cite": "PCAP p.6"
+ },
+ "risk_flags": [
+  {
+   "id": "payments",
+   "label": "Pago de la implantación en 4 hitos por acta; el primer cobro llega tras la instalación",
+   "cite": "PCAP p.5–6",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por retrasos (30 €/día) e incidencias; tope del 10 % por penalidad y del 50 % en total",
+   "cite": "PCAP p.8–9",
+   "weight": 2
+  },
+  {
+   "id": "no_subcontract",
+   "label": "Tareas críticas que no se pueden subcontratar: nóminas, mantenimiento y atención a usuarios",
+   "cite": "PCAP p.11",
+   "weight": 2
+  },
+  {
+   "id": "transition",
+   "label": "Obligación de plan de transición y salida a otro proveedor",
+   "cite": "PPT p.19–20",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a la solvencia de otra entidad con compromiso y documentos; no puede usarla más de un licitador",
+  "ute": true,
+  "subcontracting": "limited",
+  "subcontracting_note": "Tareas críticas no subcontratables; el resto con declaración previa de al menos 5 días hábiles",
+  "cite": "PCAP p.10–11 · PCAP p.31 · PCAP p.54"
+ },
+ "specific_checks": [
+  {
+   "text": "El equipo que propones debe ser el que de verdad dedicarás; cambiarlo sin autorización puede llevar a la resolución",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "Si subcontratas, la parametrización y el cálculo de nóminas, el mantenimiento y la atención a usuarios deben hacerlos tu propia empresa",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "El precio no puede aparecer en el sobre C: si aparece, la oferta queda excluida",
+   "cite": "PCAP p.19"
+  },
+  {
+   "text": "La memoria técnica no puede superar 80 páginas; si la supera, la oferta no se admite",
+   "cite": "PCAP p.18–19"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Prepara el sobre B: oferta económica (modelo III.1) y currículum y titulación del personal adicional",
+   "cite": "PCAP p.18 · PCAP p.98",
+   "help": "Modelo III.1 del pliego"
+  },
+  {
+   "when": -5,
+   "task": "Redacta la memoria técnica (máximo 80 páginas, cuatro apartados en el orden del pliego)",
+   "cite": "PCAP p.18–19",
+   "help": "Índice por criterio"
+  },
+  {
+   "when": -4,
+   "task": "Último día para enviar preguntas por la Plataforma",
+   "cite": "PCAP p.26",
+   "help": "Preguntas antes del 10 de diciembre"
+  },
+  {
+   "when": -2,
+   "task": "Último día para pedir documentación de la licitación",
+   "cite": "PCAP p.26",
+   "help": "Descarga de pliegos y anexos"
+  },
+  {
+   "when": -1,
+   "task": "Firma y sube todos los sobres a la Plataforma (no se admite papel ni otro registro)",
+   "cite": "PCAP p.13 · PCAP p.28",
+   "help": "Comprueba el envío antes del cierre"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La tabla resumen de criterios (36 + 5 + 5 = 46, cabecera de 51) no coincide con el detalle (30 + 10 + 6 + 5 = 51)",
+   "cite": "PCAP p.16–17"
+  },
+  {
+   "text": "La fecha de inicio del contrato (1 de julio de 2026 o formalización) no encaja con el primer pago en 2027 y los paralelos desde el 1 de enero de 2027",
+   "cite": "PCAP p.5–6 · PPT p.3 · PPT p.19"
+  },
+  {
+   "text": "Los dos tramos de baja anormal (20 % con 30–35 puntos; 25 % con 25–29 puntos) se simplifican aquí a 20 %",
+   "cite": "PCAP p.17–18"
+  },
+  {
+   "text": "La fórmula de ampliación de garantía no deja claro si puntúan todos los meses o solo los que superan los 12",
+   "cite": "PCAP p.16–17"
+  }
+ ]
+}

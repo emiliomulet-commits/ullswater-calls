@@ -1,0 +1,377 @@
+{
+ "schema": 1,
+ "id": "21009579",
+ "reviewed": "2026-11-29",
+ "title": "Vigilancia marítima con radar, AIS y cámaras en las islas Columbretes",
+ "buyer": "Tragsatec",
+ "buyer_key": "Tecnologías y Servicios Agrarios, S.A., S.M.E., M.P. (TRAGSATEC)",
+ "province": "Castellón",
+ "cpv": "48810000",
+ "ref": "TEC0007314",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=9Y4gIrm87%2BDmnwcj%2BxbdTg%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "09:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.56 (el pliego no fija fecha)",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.18",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Sistema completo (sin lotes)",
+   "budget": 147105,
+   "months": 28
+  }
+ ],
+ "lots_cite": "PCAP p.38",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes. No se admiten ofertas parciales.",
+ "lots_rule_cite": "PCAP p.38–39",
+ "requirements": [
+  {
+   "id": "habilitacion",
+   "kind": "yesno",
+   "label": "Habilitación de radiocomunicaciones",
+   "rule": "Inscripción en el Registro de Empresas Instaladoras de Equipos de Radiocomunicaciones",
+   "question": "¿Está tu empresa inscrita en el Registro de Empresas Instaladoras de Equipos de Radiocomunicaciones?",
+   "cite": "PCAP p.42",
+   "proof": "Copia de la inscripción y renovación vigente, si procede (PCAP p.59)"
+  },
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 59000,
+   "label": "Solvencia económica",
+   "rule": "Cifra anual de negocios de al menos 59.000 € sin impuestos en el mejor año de 2023, 2024 o 2025",
+   "question": "¿Cuál fue tu cifra anual de negocios en tu mejor año entre 2023 y 2025, sin impuestos?",
+   "unit": "€",
+   "cite": "PCAP p.42",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil (solo la mejor oferta, PCAP p.59)"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 44130,
+   "label": "Solvencia técnica",
+   "rule": "Trabajos similares (mismo CPV) por al menos 44.130 € sin impuestos en el mejor año de 2023–2025",
+   "question": "¿Cuánto facturaste en trabajos similares (mismo CPV) en tu mejor año entre 2023 y 2025, sin impuestos?",
+   "unit": "€",
+   "cite": "PCAP p.42",
+   "proof": "Certificados de buena ejecución o declaración con documentos (PCAP p.59–60)"
+  },
+  {
+   "id": "personnel",
+   "kind": "yesno",
+   "label": "Personal técnico",
+   "rule": "Un ingeniero de Telecomunicaciones o Industrial (o equivalente) y un técnico de grado medio o superior en instalaciones eléctricas, automáticas o de telecomunicaciones",
+   "question": "¿Cuentas con un ingeniero de Telecomunicaciones o Industrial y con un técnico de instalaciones eléctricas, automáticas o de telecomunicaciones integrados en la empresa?",
+   "cite": "PCAP p.44",
+   "proof": "Titulaciones (PCAP p.59). Ojo: el requisito aparece en el apartado de empresas de nueva creación; ver known_issues."
+  },
+  {
+   "id": "adsc_altura",
+   "kind": "yesno",
+   "label": "Adscripción: trabajos en altura",
+   "rule": "Al menos una persona con 2 trabajos en altura por cuerdas en infraestructuras de telecomunicaciones, vigilancia marítima, torres o mástiles en los últimos 5 años",
+   "question": "¿Tienes una persona que haya hecho al menos 2 trabajos en altura por cuerdas en telecomunicaciones, vigilancia marítima o torres en los últimos 5 años?",
+   "cite": "PCAP p.43",
+   "proof": "CV firmado con los dos trabajos (PCAP p.60)"
+  },
+  {
+   "id": "adsc_inst",
+   "kind": "yesno",
+   "label": "Adscripción: instalaciones",
+   "rule": "Al menos una persona con 2 trabajos de instalación de equipos electrónicos, radares, cámaras, AIS, radiocomunicaciones o instalaciones eléctricas en los últimos 5 años",
+   "question": "¿Tienes una persona que haya hecho al menos 2 trabajos de instalación de equipos electrónicos, radares, cámaras, AIS o radiocomunicaciones en los últimos 5 años?",
+   "cite": "PCAP p.43",
+   "proof": "CV firmado con los dos trabajos (PCAP p.60)"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Explotación 500.000 € por evento y anualidad; patronal 300.000 € por víctima; productos y post-trabajos 500.000 €, con 24 meses de reclamación",
+   "question": "¿Tu empresa tiene (o podrá tener durante el contrato) un seguro de responsabilidad civil con esos límites mínimos?",
+   "cite": "PCAP p.53",
+   "proof": "Póliza y recibo de pago"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 45,
+   "formula": "linear_min",
+   "base": "budget",
+   "k_pct": null,
+   "single_k_pct": null,
+   "how": "La oferta más baja obtiene 45. Las demás: 45 × (presupuesto − su oferta) / (presupuesto − la más baja). Una oferta igual al presupuesto obtiene 0.",
+   "cite": "PCAP p.45",
+   "note": "Pr es el presupuesto base (147.105 €), no la media de ofertas. Cada euro de rebaja vale lo mismo, comparado con el presupuesto y con la mejor oferta."
+  },
+  {
+   "id": "dori",
+   "kind": "choice",
+   "name": "Distancia DORI de las cámaras",
+   "pts": 15,
+   "question": "¿Qué distancia de reconocimiento para una persona declara el fabricante de la cámara con mayor alcance?",
+   "options": [
+    {
+     "label": "Menos de 1.000 m",
+     "pts": 0
+    },
+    {
+     "label": "1.250 m",
+     "pts": 3.75
+    },
+    {
+     "label": "1.500 m",
+     "pts": 7.5
+    },
+    {
+     "label": "1.750 m",
+     "pts": 11.25
+    },
+    {
+     "label": "2.000 m o más",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.46",
+   "note": "En el pliego la puntuación es lineal entre 1.000 y 2.000 m; las opciones son puntos de referencia de esa recta."
+  },
+  {
+   "id": "integration",
+   "kind": "choice",
+   "name": "Capacidad de integración con sistemas externos",
+   "pts": 15,
+   "question": "¿Cuántos mecanismos abiertos y documentados soporta la plataforma de forma nativa, frente al máximo ofertado por la competencia?",
+   "options": [
+    {
+     "label": "El máximo ofertado entre todas las ofertas",
+     "pts": 15
+    },
+    {
+     "label": "75 % del máximo",
+     "pts": 11.25
+    },
+    {
+     "label": "50 % del máximo",
+     "pts": 7.5
+    },
+    {
+     "label": "25 % del máximo",
+     "pts": 3.75
+    }
+   ],
+   "cite": "PCAP p.46–47",
+   "note": "Fórmula proporcional: 15 × Ni / Nmax. Depende del máximo que oferten los demás, que no conocemos; el diagnóstico usa referencias."
+  },
+  {
+   "id": "ocr",
+   "kind": "choice",
+   "name": "Reconocimiento automático de matrículas (OCR)",
+   "pts": 10,
+   "question": "¿Qué nivel de reconocimiento automático de matrículas o distintivos ofrece tu solución?",
+   "options": [
+    {
+     "label": "Sin reconocimiento automático",
+     "pts": 0
+    },
+    {
+     "label": "Asistido por operador",
+     "pts": 2
+    },
+    {
+     "label": "OCR integrado en la plataforma",
+     "pts": 5
+    },
+    {
+     "label": "OCR con asociación al objetivo de radar, AIS o vídeo",
+     "pts": 8
+    },
+    {
+     "label": "OCR con asociación, alertas, evidencias e historial",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.47"
+  },
+  {
+   "id": "ice",
+   "kind": "choice",
+   "name": "Índice de cobertura efectiva de la reserva (ICE)",
+   "pts": 15,
+   "question": "¿Qué cobertura efectiva de la reserva (ICE, en %) resulta de tu estudio de cobertura?",
+   "options": [
+    {
+     "label": "95 % o más",
+     "pts": 15
+    },
+    {
+     "label": "Entre 90 % y 95 %",
+     "pts": 12
+    },
+    {
+     "label": "Entre 85 % y 90 %",
+     "pts": 9
+    },
+    {
+     "label": "Entre 80 % y 85 %",
+     "pts": 6
+    },
+    {
+     "label": "Entre 70 % y 80 %",
+     "pts": 3
+    },
+    {
+     "label": "Menos del 70 %",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.47",
+   "note": "El ICE se calcula con la fórmula del pliego (radar 50 %, cámaras 30 %, AIS 20 %, cada uno frente al máximo ofertado). Exige estudio firmado y plano GIS (PCAP p.48–49)."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.49",
+  "note": "El pliego usa un 20 % por debajo de la media de precios corregidos (3 o más ofertas), no puntos porcentuales. Con 2 ofertas, un 30 % por debajo de la otra. Con 1 oferta, un 25 % por debajo del presupuesto corregido. Interpretamos el 20 % como relativo. Conviene confirmarlo con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 160,
+  "note": "Estimación nuestra: el pliego no indica horas. Incluye preparación del sobre B, estudio de cobertura y plano GIS, y coordinación de la oferta."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.44"
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades: 0,5 % por día de retraso y 1 % por incumplimiento; resolución si superan el 5 % o el 10 %",
+   "cite": "PCAP p.57 · PCAP p.31",
+   "weight": 2
+  },
+  {
+   "id": "availability",
+   "label": "Disponibilidad mínima del 95 % durante el periodo de garantía, sin penalidad concreta fijada",
+   "cite": "PCAP p.55–56",
+   "weight": 2
+  },
+  {
+   "id": "islands",
+   "label": "Instalación y mantenimiento en una isla, con desplazamientos y condiciones marinas, a riesgo del contratista",
+   "cite": "PPT p.2 · PPT p.14 · PCAP p.51",
+   "weight": 2
+  },
+  {
+   "id": "data_eu",
+   "label": "Servidores y tratamiento de datos dentro de la UE; declaración antes de formalizar; encargado del tratamiento",
+   "cite": "PCAP p.36 · PCAP p.15–16",
+   "weight": 2
+  },
+  {
+   "id": "maintenance_conflict",
+   "label": "Mantenimiento: 3 años en el PPT frente a 24 meses en el PCAP",
+   "cite": "PPT p.15 · PCAP p.50–51",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite. Puedes usar la solvencia de otra entidad si demuestras que la tendrás durante todo el contrato. Esa entidad no puede estar en prohibición de contratar.",
+  "ute": true,
+  "subcontracting": "Parcial; se excluye la interlocución y coordinación con Tragsatec",
+  "cite": "PCAP p.7–8 · PCAP p.33 · PCAP p.57"
+ },
+ "specific_checks": [
+  {
+   "text": "Tu oferta no puede superar 147.105 € sin IVA. Una oferta de 0 € queda excluida",
+   "cite": "PCAP p.38–39 · PCAP p.45"
+  },
+  {
+   "text": "Indica en la oferta las subcontratas, con su importe y su perfil",
+   "cite": "PCAP p.33"
+  },
+  {
+   "text": "Antes de firmar, declara dónde estarán los servidores (UE) y desde dónde se prestará el servicio",
+   "cite": "PCAP p.36"
+  },
+  {
+   "text": "Adjunta la documentación técnica de cada criterio: fichas oficiales, estudio de cobertura firmado y plano GIS",
+   "cite": "PCAP p.48–49"
+  },
+  {
+   "text": "No incluyas en el sobre A datos de la oferta económica ni de los criterios automáticos: serían excluidos",
+   "cite": "PCAP p.49"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Completa el DEUC (xml) y descárgalo en PDF firmado (sobre A)",
+   "cite": "PCAP p.41–42",
+   "help": "Próximamente: guía del DEUC"
+  },
+  {
+   "when": -7,
+   "task": "Prepara la declaración de adscripción de medios (Anexo VIII) y los CV firmados de las dos personas (sobre A)",
+   "cite": "PCAP p.43 · PCAP p.83 · PCAP p.60",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -5,
+   "task": "Rellena la plantilla del Anexo II con el precio total sin IVA y los criterios cualitativos (sobre B)",
+   "cite": "PCAP p.61–66",
+   "help": "Rebaja recomendada"
+  },
+  {
+   "when": -4,
+   "task": "Reúne fichas oficiales DORI, manuales de integración y el estudio de cobertura con plano GIS (sobre B)",
+   "cite": "PCAP p.48–49",
+   "help": "Checklist de documentos técnicos"
+  },
+  {
+   "when": -2,
+   "task": "Firma y cifra el sobre B y sube la hoja Excel de la plantilla",
+   "cite": "PCAP p.66",
+   "help": "Comprobación previa al envío"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PPT exige mantenimiento preventivo de al menos 3 años; el PCAP fija 24 meses de mantenimiento y 24 meses de garantía",
+   "cite": "PPT p.15 · PCAP p.50–51"
+  },
+  {
+   "text": "El PCAP menciona un sobre C y una memoria técnica, pero el Anexo I dice que no hay criterios de juicio de valor; el contrato usa solo sobres A y B",
+   "cite": "PCAP p.14 · PCAP p.49"
+  },
+  {
+   "text": "El requisito de personal técnico aparece en el apartado de empresas de nueva creación; no queda claro si se exige a todos los licitadores",
+   "cite": "PCAP p.44"
+  },
+  {
+   "text": "El pliego no fija fecha límite para preguntas",
+   "cite": "PCAP p.56"
+  },
+  {
+   "text": "El CPV 48810000 (sistemas de información) no recoge claramente los equipos de radar y cámaras; la solvencia pide trabajos con el mismo CPV",
+   "cite": "PCAP p.38 · PCAP p.42"
+  }
+ ]
+}

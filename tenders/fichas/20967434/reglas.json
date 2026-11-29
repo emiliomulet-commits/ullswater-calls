@@ -1,0 +1,232 @@
+{
+ "schema": 1,
+ "id": "20967434",
+ "reviewed": "2026-11-29",
+ "title": "Ropa de trabajo y EPI para el Ayuntamiento de Firgas",
+ "buyer": "Ayuntamiento de la Villa de Firgas",
+ "buyer_key": "Alcaldía del Ayuntamiento de la Villa de Firgas",
+ "province": "Las Palmas",
+ "cpv": "18100000",
+ "ref": "4400/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=DcZi683Ju02zz8fXU2i3eQ%3D%3D",
+ "deadline": "2026-12-07",
+ "deadline_time": "01:00",
+ "questions_until": null,
+ "questions_cite": "El pliego no indica plazo de preguntas",
+ "opening_days": null,
+ "opening_cite": "El pliego no fija fecha de apertura (PCAP p.24–25)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Todo el suministro (154 artículos, sin lotes)",
+   "budget": 23364.49,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.6–7 · PCAP p.1",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Un único lote; no hay límite de lotes porque no hay división (PCAP p.6–7).",
+ "requirements": [
+  {
+   "id": "registro",
+   "kind": "yesno",
+   "label": "Inscripción en el Registro de Licitadores",
+   "rule": "Estar inscrito en el Registro Oficial de Licitadores a la fecha final de ofertas, o haber presentado la solicitud antes de esa fecha",
+   "question": "¿Estás inscrito en el Registro Oficial de Licitadores o has presentado la solicitud de inscripción antes del cierre?",
+   "cite": "PCAP p.18",
+   "proof": "Certificado del Registro o acuse de la solicitud"
+  },
+  {
+   "id": "posventa",
+   "kind": "yesno",
+   "label": "Servicio de posventa",
+   "rule": "Servicio de posventa y asistencia técnica durante la garantía, para cambios y sustituciones",
+   "question": "¿Tienes servicio de posventa y asistencia técnica para cambios y sustituciones durante la garantía?",
+   "cite": "PCAP p.41 · PPT p.15",
+   "proof": "Descripción del servicio en la oferta"
+  },
+  {
+   "id": "seguro",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Póliza de responsabilidad civil y justificante de pago, que se piden al adjudicatario; el pliego no fija cuantía",
+   "question": "¿Tienes póliza de responsabilidad civil y justificante de pago?",
+   "cite": "PCAP p.29",
+   "proof": "Póliza y justificante de pago"
+  },
+  {
+   "id": "medios",
+   "kind": "yesno",
+   "label": "Compromiso de medios y responsable",
+   "rule": "Compromiso de adscribir los medios personales y materiales suficientes y designar responsable del contrato",
+   "question": "¿Puedes comprometerte a tener los medios necesarios y designar un responsable del contrato?",
+   "cite": "PCAP p.28 · PCAP p.47",
+   "proof": "Anexo III"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (porcentaje de baja)",
+   "pts": 70,
+   "formula": "proportional",
+   "how": "La mayor baja obtiene 70 puntos y el resto en proporción directa. 0 % de baja = 0 puntos. Se aplica a los precios unitarios del pliego, con dos decimales. Las ofertas por encima del presupuesto se excluyen.",
+   "cite": "PCAP p.19–20"
+  },
+  {
+   "id": "delivery",
+   "kind": "choice",
+   "name": "Reducción del plazo de entrega",
+   "pts": 30,
+   "question": "¿Cuántos días naturales menos que los 60 del pliego puedes garantizar para la entrega?",
+   "options": [
+    {
+     "label": "Sin reducción o fuera de los tramos",
+     "pts": 0
+    },
+    {
+     "label": "10 días menos (50 días)",
+     "pts": 10
+    },
+    {
+     "label": "20 días menos (40 días)",
+     "pts": 20
+    },
+    {
+     "label": "30 días menos (30 días)",
+     "pts": 30
+    }
+   ],
+   "cite": "PCAP p.19–20"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.26",
+  "note": "El pliego no fija el umbral numérico de baja anormal; remite al art. 149 LCSP y al art. 85 RGLCAP. Plazo de justificación: 5 días hábiles. Confirmar con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "Suministro de catálogo, sin presencia en obra. El pliego no fija horas."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.21"
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora (0,60 € por cada 1.000 € al día) y por incumplimiento de hasta el 3 %, 4 %, 5 % o 6 %",
+   "cite": "PCAP p.37–38 · PPT p.17",
+   "weight": 2
+  },
+  {
+   "id": "no_volume",
+   "label": "El importe es un techo de gasto; no hay cantidad garantizada",
+   "cite": "PCAP p.15",
+   "weight": 2
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía de 3 años y posventa obligatoria durante la garantía",
+   "cite": "PCAP p.40–41 · PPT p.14–15",
+   "weight": 2
+  },
+  {
+   "id": "police_items",
+   "label": "Artículos de Policía Local (chaleco antibalas, defensa, navaja): certificación y posibles autorizaciones que el pliego no detalla",
+   "cite": "PPT p.12–13 · PCAP p.28",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "No se exige solvencia; no aplica integración (PCAP p.17)",
+  "ute": true,
+  "ute_note": "Se admite con compromiso de constitución y representante único",
+  "subcontracting": true,
+  "subcontracting_note": "Se admite. Hay que indicar en la oferta la parte, el importe y la empresa subcontratista",
+  "cite": "PCAP p.17 · PCAP p.22–23 · PCAP p.34–35"
+ },
+ "specific_checks": [
+  {
+   "text": "La oferta se presenta solo por la Plataforma de Contratación del Sector Público; no se admiten ofertas en papel",
+   "cite": "PCAP p.21"
+  },
+  {
+   "text": "Una sola proposición por licitador; no se puede estar en UTE y también solo",
+   "cite": "PCAP p.22"
+  },
+  {
+   "text": "El precio no puede superar el presupuesto base; si lo supera, la oferta se excluye",
+   "cite": "PCAP p.15 · PCAP p.19"
+  },
+  {
+   "text": "Cada artículo debe tener marcado CE y certificado de calidad de la norma UNE correspondiente",
+   "cite": "PPT p.13"
+  },
+  {
+   "text": "Declarar en el Anexo I la plantilla (discapacidad, temporalidad, mujeres) y la subcontratación; sirve para el desempate",
+   "cite": "PCAP p.20 · PCAP p.23 · PCAP p.43–44"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Revisa el Anexo I (declaración responsable) y rellena los datos de plantilla y subcontratación",
+   "cite": "PCAP p.43–45",
+   "help": ""
+  },
+  {
+   "when": -6,
+   "task": "Calcula la baja a aplicar a los 154 precios unitarios del pliego",
+   "cite": "PCAP p.8–14 · PCAP p.46",
+   "help": ""
+  },
+  {
+   "when": -5,
+   "task": "Confirma con tus proveedores si puedes entregar en 50, 40 o 30 días naturales y firma el Anexo II",
+   "cite": "PCAP p.19–20 · PCAP p.46",
+   "help": ""
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La modificación del 10 % se calcula como 2.500 €, que equivale al 10 % del presupuesto con IGIC (25.000 €). Sobre el presupuesto sin IGIC (23.364,49 €), serían 2.336,45 €",
+   "cite": "PCAP p.7 · PCAP p.38"
+  },
+  {
+   "text": "Los pliegos no indican fecha ni hora de cierre; el anuncio dice 7 de diciembre de 2026 a las 01:00. Confirmar en la Plataforma",
+   "cite": "PCAP p.21 · anuncio"
+  },
+  {
+   "text": "El cuadro resumen marca «manual y electrónica», pero el PCAP exige presentación exclusivamente electrónica",
+   "cite": "PCAP p.1 · PCAP p.21"
+  },
+  {
+   "text": "No hay umbral numérico de baja anormal; el pliego remite al art. 149 LCSP y al art. 85 RGLCAP",
+   "cite": "PCAP p.26"
+  },
+  {
+   "text": "No hay plazo de preguntas en el pliego; preguntar por la Plataforma",
+   "cite": "PCAP p.21"
+  },
+  {
+   "text": "La casilla de recurso especial del cuadro resumen no está marcada de forma clara",
+   "cite": "PCAP p.1"
+  }
+ ]
+}

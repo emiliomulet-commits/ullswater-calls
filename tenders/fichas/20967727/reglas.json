@@ -1,0 +1,328 @@
+{
+ "schema": 1,
+ "id": "20967727",
+ "reviewed": "2026-11-29",
+ "title": "Mantenimiento de equipos Dell del Servicio Extremeño de Salud",
+ "buyer": "Servicio Extremeño de Salud",
+ "buyer_key": "Dirección General de Planificación Económica",
+ "province": "Badajoz",
+ "cpv": "50312600",
+ "ref": "CSE/99/1126066380/26/PA",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=M4vPJZGlF00S7pcxhTeWOg%3D%3D",
+ "deadline": "2026-12-28",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-16",
+ "questions_cite": "PCAP p.8",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.18 · ANX2 p.8",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Mantenimiento de equipos Dell del SES (todo el contrato)",
+   "budget": 364274.4,
+   "works": null,
+   "buildings": null,
+   "months": 24
+  }
+ ],
+ "lots_cite": "ANX2 p.3–5",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: un único contrato.",
+ "lots_rule_cite": "ANX2 p.3",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.9,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor año de los tres últimos de al menos 327.846,96 € (1,5 veces el valor anual medio)",
+   "question": "¿Cuál fue tu facturación anual en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "ANX2 p.6",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.42,
+   "label": "Solvencia técnica",
+   "rule": "Servicios de igual naturaleza (CPV 503) por al menos 152.995,25 € en el año de mayor ejecución de los tres últimos años",
+   "question": "¿Cuánto facturaste en tu mejor año de mantenimiento de equipos informáticos en los tres últimos años?",
+   "unit": "€",
+   "cite": "ANX2 p.6–7",
+   "proof": "Relación de servicios con importes y fechas, y certificados de buena ejecución"
+  },
+  {
+   "id": "dell_cert",
+   "kind": "yesno",
+   "label": "Certificado del fabricante Dell/EMC",
+   "rule": "Certificado en vigor que acredite capacidad para dar soporte y mantenimiento a estos equipos, durante todo el contrato",
+   "question": "¿Tienes un certificado en vigor de Dell/EMC que te permita dar soporte y mantenimiento a estos equipos?",
+   "cite": "PPT p.4 · ANX2 p.18",
+   "proof": "Certificado sellado y firmado por el organismo certificador"
+  }
+ ],
+ "classification": {
+  "group": "V",
+  "subgroup": "3",
+  "category": "3 (categoría C del RD 1098/2001)",
+  "cite": "ANX2 p.7",
+  "note": "Alternativa a la solvencia por requisitos; no es obligatoria"
+ },
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 30,
+   "formula": "linear_min",
+   "k_pct": null,
+   "single_k_pct": null,
+   "how": "La oferta más barata obtiene 30 puntos y las demás en proporción a su baja sobre el presupuesto (fórmula A del CRC)",
+   "cite": "ANX2 p.8–9",
+   "note": "La expresión matemática no aparece en el texto de los documentos; verificar antes de usar la simulación"
+  },
+  {
+   "id": "guarantee",
+   "kind": "choice",
+   "name": "Ampliación de garantía",
+   "pts": 20,
+   "question": "¿Cuántos meses más de garantía ofreces sobre los 2 años mínimos?",
+   "options": [
+    {
+     "label": "Sin ampliación",
+     "pts": 0
+    },
+    {
+     "label": "6 meses más (proporcional, ilustrativo)",
+     "pts": 10
+    },
+    {
+     "label": "12 meses más (máximo)",
+     "pts": 20
+    }
+   ],
+   "cite": "ANX2 p.10",
+   "note": "Entre 0 y 12 meses, proporcional según ANX2 p.10"
+  },
+  {
+   "id": "response",
+   "kind": "choice",
+   "name": "Tiempo de respuesta en severidad 2",
+   "pts": 10,
+   "question": "¿En cuánto tiempo responde tu equipo ante una incidencia de severidad 2, 24x7?",
+   "options": [
+    {
+     "label": "30 minutos",
+     "pts": 10
+    },
+    {
+     "label": "60 minutos",
+     "pts": 5
+    },
+    {
+     "label": "Más de 60 minutos",
+     "pts": 0
+    }
+   ],
+   "cite": "ANX2 p.10"
+  },
+  {
+   "id": "pm",
+   "kind": "choice",
+   "name": "Mantenimiento preventivo in situ",
+   "pts": 10,
+   "question": "¿Te comprometes a un mantenimiento preventivo in situ en el primer trimestre?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 10
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "ANX2 p.10"
+  },
+  {
+   "id": "hours",
+   "kind": "choice",
+   "name": "Bolsa de horas anuales para firmware",
+   "pts": 5,
+   "question": "¿Cuántas horas anuales de bolsa para firmware ofreces?",
+   "options": [
+    {
+     "label": "48 horas",
+     "pts": 5
+    },
+    {
+     "label": "24 horas",
+     "pts": 2.5
+    },
+    {
+     "label": "Ninguna",
+     "pts": 0
+    }
+   ],
+   "cite": "ANX p.4 · ANX2 p.10"
+  },
+  {
+   "id": "reinvest",
+   "kind": "choice",
+   "name": "Reinversión en software de ciberseguridad",
+   "pts": 25,
+   "question": "¿Te comprometes a reinvertir el 5 % del presupuesto base en el software AntiRansomware con instalación, en el primer cuatrimestre?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 25
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "ANX2 p.10–11 · PPT p.3"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 7,
+  "single_pct": 25,
+  "two_bidders_pp": 20,
+  "accept_rate": 0.5,
+  "cite": "ANX2 p.12",
+  "note": "Con 3 ofertas el pliego fija un tramo de 2 a 7 puntos a elección del órgano; usamos 7. Con 2 ofertas, más de 20 puntos sobre la otra."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": null,
+  "note": "El pliego no indica horas de dedicación; no se puede estimar el esfuerzo"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "ANX2 p.14",
+  "note": "5 % del precio final ofertado sin IVA; se admite retención en el precio. Sin garantía provisional ni complementaria."
+ },
+ "risk_flags": [
+  {
+   "id": "penalties",
+   "label": "Penalidades por disponibilidad y tiempos de respuesta y resolución; tope del 50 % del precio",
+   "cite": "ANX2 p.19–21",
+   "weight": 3
+  },
+  {
+   "id": "dell_cert",
+   "label": "Certificado Dell/EMC obligatorio durante todo el contrato; obligación esencial",
+   "cite": "ANX2 p.18 · ANX2 p.22",
+   "weight": 3
+  },
+  {
+   "id": "fleet_changes",
+   "label": "Altas y bajas de máquinas con un mes de aviso; el precio depende del desglose por máquina",
+   "cite": "PPT p.8 · ANX2 p.16",
+   "weight": 2
+  },
+  {
+   "id": "reinvest",
+   "label": "Reinversión de 5 % en software con instalación en el primer cuatrimestre",
+   "cite": "ANX2 p.10–11 · PPT p.3",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito (Anexo VII); una empresa no puede completar la solvencia de dos licitadores",
+  "ute": true,
+  "subcontracting": "Permitida; el subcontratista debe tener certificado Dell/EMC en vigor",
+  "cite": "PCAP p.7 · ANX p.21–22 · ANX2 p.17"
+ },
+ "specific_checks": [
+  {
+   "text": "Tener el certificado Dell/EMC en vigor y mantenerlo durante todo el contrato",
+   "cite": "PPT p.4 · ANX2 p.18"
+  },
+  {
+   "text": "Dar de alta y afiliar a todo el personal asignado, y aplicar el convenio sectorial",
+   "cite": "ANX2 p.17–18"
+  },
+  {
+   "text": "Declarar el porcentaje de trabajadores con discapacidad si quieres la preferencia en caso de empate",
+   "cite": "ANX p.17 · PCAP p.12–13"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -14,
+   "task": "Pide el certificado en vigor de Dell/EMC",
+   "cite": "PPT p.4 · ANX2 p.18",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -8,
+   "task": "Revisa y firma la declaración responsable (Anexo III) y el Anexo IV (sobre 1)",
+   "cite": "ANX p.5–19 · PCAP p.10",
+   "help": "Borrador de declaración (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Rellena la oferta económica (Anexo II) y el Anexo II bis con los compromisos (sobre 3)",
+   "cite": "ANX p.1–4 · ANX2 p.15",
+   "help": "Simulador de oferta por fórmula"
+  },
+  {
+   "when": -3,
+   "task": "Calcula el coste de mantenimiento de cada máquina con su software, para poder dar de alta o baja equipos",
+   "cite": "PPT p.8",
+   "help": "Lista de equipos del Anexo I"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PPT dice «2 cabinas ECS y 2 PowerScale», pero su Anexo I lista unos 10 nodos ECS y más de 40 nodos PowerScale",
+   "cite": "PPT p.3 · PPT p.9–11"
+  },
+  {
+   "text": "Varias líneas del Anexo I empiezan después del 1 de mayo de 2027 (switches el 25/09/2027; nodos el 06/02/2029 y el 08/02/2029), aunque el contrato termina el 30/04/2029",
+   "cite": "PPT p.9–11 · ANX2 p.15"
+  },
+  {
+   "text": "El certificado Dell se pide «para aportar» en la licitación (PPT) o se exige durante la ejecución (CRC)",
+   "cite": "PPT p.4 · ANX2 p.18 · ANX2 p.22"
+  },
+  {
+   "text": "El PCAP describe tres sobres; el CRC usa dos",
+   "cite": "PCAP p.9–11 · ANX2 p.8 · ANX2 p.15"
+  },
+  {
+   "text": "El PCAP dice que el Anexo III sigue el DEUC; el CRC dice que no se admite DEUC",
+   "cite": "PCAP p.10 · ANX2 p.15"
+  },
+  {
+   "text": "La reinversión es del 5 % del presupuesto, pero el mismo apartado menciona «superior al 15 %»; además el CRC marca «admisión de mejoras: no» y puntúa la reinversión como mejora",
+   "cite": "ANX2 p.9–11"
+  },
+  {
+   "text": "El criterio de respuesta mide la severidad 2, mientras el PPT pone 30 minutos en la severidad 1; la penalidad de resolución de severidad 2 habla de 12 horas y de 2 horas",
+   "cite": "PPT p.5–8 · ANX2 p.20–21"
+  },
+  {
+   "text": "El texto no reproduce la expresión de la fórmula A del precio",
+   "cite": "ANX2 p.8–9"
+  },
+  {
+   "text": "Con 3 ofertas, el tramo de baja anormal (2 a 7 unidades) queda a elección del órgano",
+   "cite": "ANX2 p.12"
+  }
+ ]
+}
