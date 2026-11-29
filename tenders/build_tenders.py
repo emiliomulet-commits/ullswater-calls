@@ -25,6 +25,7 @@ import build_site as B  # noqa: E402  (CSS, ORG_REF, OG_IMAGE)
 import call_pages  # noqa: E402  (support form)
 from labels import COUNTRIES, CPV, NATURE, country, country_slug, cpv_label  # noqa: E402
 import build_spain  # noqa: E402
+import build_italy  # noqa: E402
 
 SITE = ROOT / "site-tenders"
 DATA = SITE / "data"
@@ -282,7 +283,7 @@ def page(lang, title, desc, path, body, alt=None, jsonld=None, robots=None):
 {top}
 {body}
 {bottom}
-<script src="/assets/tenders.js" defer></script>{'<script src="/assets/spain.js" defer></script>' if 'id="f-lvl"' in body else ""}{menu_js}{CHAT}</body></html>"""
+<script src="/assets/tenders.js" defer></script>{('<script src="/assets/italy.js" defer></script>' if 'data-country="it"' in body else '<script src="/assets/spain.js" defer></script>') if 'id="f-lvl"' in body else ""}{menu_js}{CHAT}</body></html>"""
 
 
 def ask_bar(lang, qs=None, ph=None, sid=""):
@@ -476,7 +477,7 @@ def main():
     stats = json.loads((DATA / "stats.json").read_text(encoding="utf-8"))
     eu = json.loads((DATA / "eu.json").read_text(encoding="utf-8"))
     upd = datetime.fromisoformat(stats["updated"]).date()
-    for old in ("tender", "country", "closing-soon", "es", "assets", "spain", "docs"):
+    for old in ("tender", "country", "closing-soon", "es", "assets", "spain", "italy", "docs"):
         shutil.rmtree(SITE / old, ignore_errors=True)
     (SITE / "assets").mkdir(parents=True, exist_ok=True)
     (SITE / "assets" / "tenders.js").write_text(JS.replace("__I18N__", i18n_js()).replace("__SUPPORT__", json.dumps(call_pages.SUPPORT_FORM)), encoding="utf-8")
@@ -492,6 +493,10 @@ def main():
         if modified:
             lastmod[path] = modified
 
+    ctx_common = dict(
+        T=T, MON=MON, money=money, fdate=fdate, cpv_label=cpv_label, CPV=CPV, base=BASE, data_dir=DATA, site_dir=SITE,
+        support=call_pages.SUPPORT_FORM, help_url=lambda ref, path: help_url(ref, path), ask=ask_bar)
+    it_stats = build_italy.build(write, page, None, dict(ctx_common))  # before Spain: both write assets/spain.js, Spain's must win
     sp_stats = build_spain.build(write, page, None, dict(
         T=T, MON=MON, money=money, fdate=fdate, cpv_label=cpv_label, CPV=CPV, base=BASE, data_dir=DATA, site_dir=SITE,
         support=call_pages.SUPPORT_FORM, help_url=lambda ref, path: help_url(ref, path), ask=ask_bar))
@@ -528,7 +533,7 @@ def main():
               "creator": B.ORG_REF, "license": "https://eur-lex.europa.eu/eli/dec/2011/833/oj", "dateModified": stats["updated"],
               "isBasedOn": ["https://ec.europa.eu/info/funding-tenders/opportunities/portal/", "https://ted.europa.eu/"],
               "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": BASE + "/data/eu.json"}]}
-        write(t["home"], page(lang, title, desc, t["home"], hero + build_spain.spain_band(lang, sp_stats, fdate) + finder(lang, stats, "ESP" if lang == "es" and "ESP" in countries else "EU") + tail, T["es" if lang == "en" else "en"]["home"], ld))
+        write(t["home"], page(lang, title, desc, t["home"], hero + build_spain.spain_band(lang, sp_stats, fdate) + build_italy.italy_band(lang, it_stats, fdate) + finder(lang, stats, "ESP" if lang == "es" and "ESP" in countries else "EU") + tail, T["es" if lang == "en" else "en"]["home"], ld))
 
         # EU institutions page + country pages
         other = T["es" if lang == "en" else "en"]
@@ -563,6 +568,7 @@ def main():
         f"For the tenders we have read in full we publish our own factsheet (ficha), a free «can you win it?» diagnosis and an assistant that answers citing document and page.\n\n"
         f"- [Tender Finder]({BASE}/) · [Spanish]({BASE}/es/)\n- [EU-institution tenders]({BASE}/country/eu/) · [JSON]({BASE}/data/eu.json)\n"
         f"- [Public tenders in Spain by level of government (State, regions, diputaciones, comarcas, town councils)]({BASE}/spain/) · [Spanish]({BASE}/es/espana/) · [JSON]({BASE}/data/es/spain.json)\n"
+        f"- [Public tenders in Italy by level of government (State, regions and health services, provinces, comuni), from ANAC]({BASE}/italy/) · [Spanish]({BASE}/es/italia/) · [IT tenders]({BASE}/italy/it/) · [JSON]({BASE}/data/it/italy.json)\n"
         f"- [Closing in 15 days]({BASE}/closing-soon/)\n- Countries: {top}\n- National tenders as JSON: {BASE}/data/ted/<ISO3>.json (e.g. ESP)\n"
         f"- Statistics: {BASE}/data/stats.json\n- EU grants (not tenders): {CALLS}/\n- Bid support for public tenders (Tender Readiness): {MAIN}/tender-readiness/ · [Spanish]({MAIN}/es/tender-readiness/)\n"
         f"{fichas_md}", encoding="utf-8")
