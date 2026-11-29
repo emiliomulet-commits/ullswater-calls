@@ -624,6 +624,7 @@ def call_kimi(system, messages, usage):
     req_body = {"model": model_id, "messages": flat, "max_tokens": max_out, "stream": True, "stream_options": {"include_usage": True}}
     if "kimi" in model_id.lower() and os.environ.get("KIMI_THINKING", "no") != "yes":
         req_body["thinking"] = {"type": "disabled"}  # Kimi K3 thinks by default and the thinking ate the whole answer (29-11 test: empty JSON, stop=length)
+        req_body["reasoning"] = {"enabled": False}  # same switch in the OpenRouter-style spelling (Fluence ignored «thinking» on 29-11)
     req_body.update(json.loads(os.environ.get("OA_EXTRA") or "{}"))
     body = json.dumps(req_body).encode()
     for attempt in range(4):
@@ -667,9 +668,23 @@ def call_kimi(system, messages, usage):
     return "".join(text), ("max_tokens" if stop == "length" else stop)
 
 
+def call_oa_parts(system, messages, usage):
+    """OpenAI-compatible routes can cap each answer (Kimi K3 on Fluence: ~9,100 tokens): ask to go on and glue the parts."""
+    msgs, pieces, stop = list(messages), [], "end"
+    for _ in range(int(os.environ.get("OA_PARTS", "6"))):
+        out, stop = call_kimi(system, msgs, usage)
+        pieces.append(out)
+        if stop != "max_tokens" or not out:
+            break
+        usage["continued"] = usage.get("continued", 0) + 1
+        msgs = list(messages) + [{"role": "assistant", "content": "".join(pieces)},
+                                 {"role": "user", "content": "Tu respuesta se cortó. Continúa EXACTAMENTE desde el último carácter, sin repetir nada ni añadir comentarios."}]
+    return "".join(pieces), stop
+
+
 def call(client, system, messages, usage):
     if FLUENCE or MODEL.startswith("kimi"):
-        return call_kimi(system, messages, usage)
+        return call_oa_parts(system, messages, usage)
     if MODEL.startswith("@cf/"):
         return call_cf(system, messages, usage)
     params = dict(model=MODEL, max_tokens=64000, output_config={"effort": EFFORT},
