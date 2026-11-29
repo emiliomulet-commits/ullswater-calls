@@ -1066,7 +1066,9 @@ async function topicCacheGet(env, key, ttlH = TOPIC_TTL_H) {
   } catch (e) { console.log("topic cache: " + (e.message || e)); return null; }
 }
 async function topicCachePut(env, key, r) {
-  if (!key || !env.DB || !r || r.engine !== "claude" || r.error || !r.answer || r.answer.length < 80) return;
+  // on a ficha the answer links the tender's own documents, which the link check does not know: that alone does not block saving
+  const linkOnly = key && key.startsWith("f1|") && /^unknown links:/.test(r && r.error || "");
+  if (!key || !env.DB || !r || r.engine !== "claude" || (r.error && !linkOnly) || !r.answer || r.answer.length < 80) return;
   try {
     await topicTable(env);
     await env.DB.prepare("INSERT OR REPLACE INTO topic_cache (k, answer, sources, ts) VALUES (?1, ?2, ?3, ?4)").bind(key, r.answer, JSON.stringify({ s: r.sources || [], g: r.suggest || [] }), Math.floor(Date.now() / 1000)).run();
