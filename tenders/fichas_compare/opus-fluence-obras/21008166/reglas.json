@@ -1,0 +1,379 @@
+{
+ "schema": 1,
+ "id": "21008166",
+ "reviewed": "2026-11-29",
+ "title": "Rehabilitación energética de 295 viviendas protegidas en Gran Canaria",
+ "buyer": "Instituto Canario de la Vivienda",
+ "buyer_key": "Instituto Canario de la Vivienda",
+ "province": "Las Palmas",
+ "cpv": "45211100",
+ "ref": "OBR-PAU-MRR.P1.C2.I01-01/26",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=oDk4NDkYVvYeC9GJQOEBkQ%3D%3D",
+ "deadline": "2026-12-14",
+ "deadline_time": "15:00",
+ "questions_until": null,
+ "questions_cite": "",
+ "opening_days": null,
+ "opening_cite": "",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "envelopes_cite": "PCAP p.34",
+ "envelopes_note": "El pliego cita el «archivo electrónico número 2». La cláusula 15, que describe los sobres, no figura entre las páginas leídas.",
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "96 viviendas «Ciudad del Campo» (Las Palmas de Gran Canaria)",
+   "budget": 2552182.08,
+   "pem": 2091952.53,
+   "buildings": 96,
+   "months": 7
+  },
+  {
+   "n": 2,
+   "label": "84 viviendas «San Fernando» (San Bartolomé de Tirajana)",
+   "budget": 2485697.52,
+   "pem": 2037456.98,
+   "buildings": 84,
+   "months": 7
+  },
+  {
+   "n": 3,
+   "label": "73 viviendas «Residencial Las Rosas» (Santa Lucía de Tirajana)",
+   "budget": 1978481.35,
+   "pem": 1621706.03,
+   "buildings": 73,
+   "months": 10
+  },
+  {
+   "n": 4,
+   "label": "42 viviendas «Mogán» (Mogán)",
+   "budget": 1895140.25,
+   "pem": 1553393.65,
+   "buildings": 42,
+   "months": 10
+  }
+ ],
+ "lots_cite": "PCAP p.9 · PCAP p.21–27",
+ "lots_note": "«buildings» indica el número de viviendas de cada lote. El presupuesto es el valor estimado sin IGIC.",
+ "max_lots_award": 3,
+ "max_lots_per_team": null,
+ "lots_rule": "Puedes ofertar a los 4 lotes, pero solo ganar 3. Se adjudican en orden, del lote 1 al 4. Con 3 lotes ya ganados no puedes ganar otro, salvo que fuera a quedar desierto. Si hay menos ofertas que lotes, el límite no se aplica.",
+ "lots_rule_cite": "PCAP p.9",
+ "requirements": [
+  {
+   "id": "registry",
+   "kind": "yesno",
+   "label": "Inscripción en registro",
+   "rule": "Estar inscrito en el ROLECE o en el Registro de Contratistas de Canarias el último día del plazo de ofertas",
+   "question": "¿Está tu empresa inscrita en el ROLECE o en el Registro de Contratistas de Canarias?",
+   "cite": "PCAP p.16",
+   "proof": "Certificado de inscripción en el registro"
+  },
+  {
+   "id": "classification_l12",
+   "kind": "yesno",
+   "label": "Clasificación (solo lotes 1 y 2)",
+   "rule": "Lote 1: C3, C9 y J1 en categoría 3. Lote 2: C3 y C9 en categoría 3. En los lotes 3 y 4 no se exige",
+   "question": "Si vas a los lotes 1 o 2: ¿tienes clasificación en los subgrupos C3 y C9 en categoría 3 (y J1 en categoría 3 para el lote 1)?",
+   "cite": "PCAP p.16–17",
+   "proof": "Certificado de clasificación del ROLECE"
+  },
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos el valor estimado del lote (en los lotes 1 y 2 basta la clasificación)",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos?",
+   "unit": "€",
+   "cite": "PCAP p.18–19",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Obras de rehabilitación de viviendas (u obra nueva de edificación) en los últimos 5 años que sumen, en el mejor año, al menos el 70 % del valor estimado del lote",
+   "question": "¿Cuánta obra de edificación o rehabilitación ejecutaste en tu mejor año de los últimos 5?",
+   "unit": "€",
+   "cite": "PCAP p.20",
+   "proof": "Certificados de buena ejecución con importe, fechas y lugar"
+  }
+ ],
+ "classification": {
+  "required_lots": [
+   1,
+   2
+  ],
+  "lot_1": "C3, C9 y J1, categoría 3",
+  "lot_2": "C3 y C9, categoría 3",
+  "lot_3": "No exigida (tabla alternativa: C9 y J1, categoría 2)",
+  "lot_4": "No exigida (tabla alternativa: C2 categoría 2 y C9 categoría 3)",
+  "cite": "PCAP p.16–17"
+ },
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 30,
+   "formula": "log_min",
+   "how": "30 puntos para la oferta más baja sin IGIC; el resto, 30 × (1 + log10(oferta más baja / tu oferta))",
+   "cite": "PCAP p.34",
+   "note": "Fórmula logarítmica (art. 41 de la Ley canaria 4/2021): las diferencias de precio pesan poco"
+  },
+  {
+   "id": "term",
+   "kind": "choice",
+   "name": "Reducción del plazo de ejecución",
+   "pts": 25,
+   "question": "¿Cuántos meses puedes acortar el plazo máximo del lote (7 o 10 meses)?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "1 mes",
+     "pts": 12
+    },
+    {
+     "label": "2 meses o más",
+     "pts": 25
+    }
+   ],
+   "cite": "PCAP p.29–30"
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 20,
+   "question": "¿Cuántos años de garantía añades al año obligatorio?",
+   "options": [
+    {
+     "label": "Ninguno (1 año en total)",
+     "pts": 0
+    },
+    {
+     "label": "+1 año",
+     "pts": 5
+    },
+    {
+     "label": "+2 años",
+     "pts": 10
+    },
+    {
+     "label": "+3 años (4 en total)",
+     "pts": 20
+    }
+   ],
+   "cite": "PCAP p.30–31"
+  },
+  {
+   "id": "quality",
+   "kind": "choice",
+   "name": "Control de calidad extra",
+   "pts": 15,
+   "question": "¿Qué porcentaje extra de la ejecución material pagarás en ensayos, por encima del 1 %?",
+   "options": [
+    {
+     "label": "Nada",
+     "pts": 0
+    },
+    {
+     "label": "+0,25 %",
+     "pts": 7.5
+    },
+    {
+     "label": "+0,5 % (el máximo)",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.31–32",
+   "note": "Los puntos son proporcionales (15 × importe / 0,5 % del PEM); las opciones intermedias son ejemplos"
+  },
+  {
+   "id": "env_carbon",
+   "kind": "choice",
+   "name": "Registro de huella de carbono",
+   "pts": 2,
+   "question": "¿Está tu empresa inscrita en el Registro de huella de carbono, compensación y proyectos de absorción de CO2?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí, el día de la oferta",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.32"
+  },
+  {
+   "id": "env_other",
+   "kind": "choice",
+   "name": "Resto del criterio medioambiental (incluye materiales Ecolabel)",
+   "pts": 8,
+   "question": "¿Puedes comprometer materiales con etiqueta ecológica Ecolabel y las demás medidas ambientales del pliego?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí, todas",
+     "pts": 8
+    }
+   ],
+   "cite": "PCAP p.32–34",
+   "note": "El detalle de estos 8 puntos está en la página 33, que no hemos podido leer: confírmalo en el pliego"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "",
+  "note": "Las páginas leídas no fijan el umbral. Usamos solo como orientación la regla general supletoria del art. 85 del reglamento de la LCSP (RGLCAP): más de 10 puntos por debajo de la media, o un 25 % si hay una sola oferta. Pregúntalo al órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 40,
+  "note": "Estimación nuestra: no hay memoria técnica ni juicio de valor; el trabajo es la solvencia, los compromisos y el estudio de precios por lote"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "",
+  "note": "Las páginas leídas no fijan la garantía; el 5 % es el general del art. 107 LCSP. La provisional está en la cláusula 14, no leída"
+ },
+ "risk_flags": [
+  {
+   "id": "short_term",
+   "label": "Plazos de 7 meses (lotes 1 y 2) que hay que acortar 2 meses para tener los 25 puntos, en viviendas habitadas",
+   "cite": "PCAP p.27 · PCAP p.29–30 · ANX9 p.22",
+   "weight": 3
+  },
+  {
+   "id": "no_revision",
+   "label": "Sin revisión de precios",
+   "cite": "PCAP p.27",
+   "weight": 2
+  },
+  {
+   "id": "eu_funds",
+   "label": "Fondos europeos con hitos en 2026 y controles del Mecanismo de Recuperación",
+   "cite": "PCAP p.8 · PCAP p.12",
+   "weight": 2
+  },
+  {
+   "id": "cash_2027",
+   "label": "Casi todo el crédito está en 2027; en 2026 solo hay entre 75.153,40 € y 245.755,93 € por lote",
+   "cite": "PCAP p.24–25",
+   "weight": 1
+  },
+  {
+   "id": "long_warranty",
+   "label": "Garantía de hasta 4 años y hasta un 1,5 % del PEM en ensayos si ofertas el máximo",
+   "cite": "PCAP p.30–32",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite apoyarse en medios de otras empresas (modelo del Anexo I) si dispones de ellos durante toda la obra",
+  "ute": true,
+  "ute_note": "La clasificación se acumula; todas las empresas deben estar clasificadas en obras",
+  "subcontracting": null,
+  "cite": "PCAP p.18 · PCAP p.21"
+ },
+ "specific_checks": [
+  {
+   "text": "Debes estar inscrito en el ROLECE o en el Registro de Contratistas de Canarias el último día del plazo de ofertas",
+   "cite": "PCAP p.16"
+  },
+  {
+   "text": "Si ofertas un plazo mayor que el máximo del lote, tu oferta se rechaza",
+   "cite": "PCAP p.29"
+  },
+  {
+   "text": "Una empresa vinculada o dependiente de otra no puede ofertar al mismo lote que ella",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "Ejecutarás con los mismos medios con los que acreditaste la solvencia",
+   "cite": "PCAP p.21"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -14,
+   "task": "Comprueba tu inscripción en el ROLECE o en el registro canario, y tu clasificación si vas a los lotes 1 o 2",
+   "cite": "PCAP p.16–17",
+   "help": "Lista de requisitos por lote"
+  },
+  {
+   "when": -12,
+   "task": "Si no lo estás, pide la inscripción en el Registro de huella de carbono (vale 2 puntos y debe estar hecha el día de la oferta)",
+   "cite": "PCAP p.32",
+   "help": "Cuánto vale cada punto frente al precio"
+  },
+  {
+   "when": -8,
+   "task": "Reúne las cuentas anuales y los certificados de buena ejecución de los últimos 5 años",
+   "cite": "PCAP p.19–20",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -5,
+   "task": "Prepara la declaración responsable de materiales con Ecolabel (archivo electrónico n.º 2)",
+   "cite": "PCAP p.34",
+   "help": ""
+  },
+  {
+   "when": -3,
+   "task": "Fija por lote el precio, la reducción de plazo, la garantía y el control de calidad extra",
+   "cite": "PCAP p.28–34",
+   "help": "Rebaja recomendada por lote"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La cláusula 10.3 remite a las penalidades de la cláusula 33, pero según el índice están en la 34",
+   "cite": "PCAP p.27 · PCAP p.4"
+  },
+  {
+   "text": "Se exige inscripción registral citando el art. 159.4 a) LCSP (procedimiento simplificado) en un procedimiento abierto sujeto a regulación armonizada",
+   "cite": "PCAP p.16 · PCAP p.28"
+  },
+  {
+   "text": "Para los lotes 3 y 4 se dice que no se exige clasificación, pero hay una tabla con subgrupos y se cita la regla de los contratos de hasta 500.000 €",
+   "cite": "PCAP p.17"
+  },
+  {
+   "text": "El informe de clasificación del proyecto de San Fernando propone C2, C6 e instalaciones (grupo I); el PCAP pide C3 y C9",
+   "cite": "PCAP p.17 · ANX10 p.663"
+  },
+  {
+   "text": "Gastos generales del 13 % en el proyecto de Las Rosas frente al 16 % del PCAP",
+   "cite": "ANX9 p.926 · PCAP p.26"
+  },
+  {
+   "text": "El lote 4 tiene el mayor coste laboral (497.700,49 €) siendo el lote más pequeño",
+   "cite": "PCAP p.22"
+  },
+  {
+   "text": "No figuran en las páginas leídas la baja anormal, el desempate, las garantías, la fecha límite de preguntas, los pagos, las penalidades ni la subcontratación (cláusulas 14, 15, 19, 33, 34 y 35)",
+   "cite": "PCAP p.3–4"
+  }
+ ]
+}
