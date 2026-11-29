@@ -8,7 +8,7 @@
  *   GET  /widget.js                       -> the "Asistente de ayudas" chat widget, embedded on every site of the network
  *                                            (<script src=".../widget.js" defer data-site="www|calls|news|events|project"></script>).
  * Data comes from the public JSON files of calls.ullswaterinvestments.com (calls, Spanish R&D calls) and www (kb.json: pages of www,
- * news, events and project landings; /es/ayudas/ayudas.json: Spanish State and regional grants; data/projects.json).
+ * news, events and project landings; /es/ayudas/ayudas.json: Spanish State and regional grants; /pt/apoios/apoios.json: Portugal 2030 notices; data/projects.json).
  * D1 binding DB (database ullswater-ai): table questions (anonymous log of chat questions) and table hits (rate limiting,
  * keyed by a daily hash of the IP, purged after 2 days). Optional variables: DAILY_CLAUDE_LIMIT (default 400), CLAUDE_MODEL, QA_KEY (secret: test mode via header X-QA-Key, no limits, logged as "-qa").
  */
@@ -242,6 +242,8 @@ async function loadData() {
   // network knowledge base (www, news, events, project landings), Spanish grants and projects, all built by the www workflow
   const [kb, ay, pj] = await Promise.all([getJSON(`${WWW}/data/kb.json${wq}`, 1800).catch(() => null),
     getJSON(`${WWW}/es/ayudas/ayudas.json${wq}`, 1800).catch(() => ({ calls: [] })), getJSON(`${WWW}/data/projects.json${wq}`, 1800).catch(() => ({ projects: [] }))]);
+  const apt = await getJSON(`${WWW}/pt/apoios/apoios.json${wq}`, 1800).catch(() => ({ notices: [] }));
+  DATA.apoiosPt = (apt.notices || []).map(a => ({ ...a, hay: norm([a.codigo, a.titulo, a.programa, (a.programas || []).join(" "), a.regiao, (a.fundos || []).join(" "), a.para, (a.tipologias || []).join(" ")].join(" ")) }));
   DATA.ayudas = (ay.calls || []).map(a => ({ ...a, hay: norm([a.titulo, a.resumen, a.original, a.organismo, a.region, a.finalidad, (a.categorias || []).join(" "), a.tipo].join(" ")) }));
   DATA.projects = pj.projects || [];
   DATA.kb = null;
@@ -577,6 +579,11 @@ const TOOLS = [
       company: { type: "string", enum: ["pyme", "gran empresa", "any"], description: "Default any." }, limit: { type: "integer", description: "Default 8, max 15." } } } },
   { name: "get_ayuda", description: "One Spanish grant in depth (BDNS code, the number in /es/ayudas/convocatoria/<code>/): key data, a summary of its official documents by topic (who can apply, what is funded, eligible costs, amount, how and when to apply, evaluation, obligations, compatibility) with the article each point comes from, FAQs, and the passages of the official call and regulatory bases most related to the question. Use it for any question about a specific grant, above all the one on the page the user is viewing.",
     input_schema: { type: "object", properties: { id: { type: "string", description: "BDNS code, e.g. 936950." }, question: { type: "string", description: "The user's question, in Spanish, to pick the relevant passages of the official text." } }, required: ["id"] } },
+  { name: "search_apoios_pt", description: "Open notices (avisos) of Portugal 2030, the EU cohesion funds in Portugal (COMPETE 2030, Sustentável 2030, Pessoas 2030, the regional programmes Norte, Centro, Lisboa, Alentejo, Algarve, Açores, Madeira, and Mar 2030), as published on www.ullswaterinvestments.com/pt/apoios/ (one page per notice): deadline, budget, funds, operation types and the official PDF. Query in Portuguese. Use it for any question about grants, incentives (SI, SIAC, SICE, SIID, STEP) or EU funds in Portugal.",
+    input_schema: { type: "object", properties: { query: { type: "string", description: "Portuguese keywords, e.g. 'inovação produtiva', 'descarbonização', 'contratação', 'aquicultura'." },
+      region: { type: "string", description: "Norte, Centro, Lisboa, Alentejo, Algarve, Açores or Madeira. National notices are always included." },
+      companies_only: { type: "boolean", description: "Only notices aimed at companies (indicative)." }, code: { type: "string", description: "Notice code, e.g. NORTE2030-2026-12." },
+      status: { type: "string", enum: ["open", "soon"], description: "open (default) or soon (scheduled, not yet open)." }, limit: { type: "integer", description: "Default 8, max 15." } } } },
   { name: "get_projects", description: "Ullswater's European R&D projects (ITEA / Eureka): role, status and whether the consortium is open to new partners, with the link to each project site.",
     input_schema: { type: "object", properties: {} } },
   { name: "search_tenders", description: "Open public tenders (public procurement, contratos públicos, licitaciones) from tenders.ullswaterinvestments.com: calls for tenders of the EU institutions and agencies (country EU) and the national, regional and local tenders of each European country published in TED (above EU thresholds). Search one or more countries at a time. Filter by CPV code (2-digit division or longer prefix), contract type, deadline and estimated value. Keyword matching on title (English/Spanish versions), buyer, city and summary: use short English keywords, and prefer a CPV filter for sectors. CPV divisions: " + Object.entries(CPV_DIV).map(([k, v]) => k + " " + v).join("; ") + ".",
@@ -678,6 +685,21 @@ async function runTool(name, a, d, seen, env, lang, base = TENDERS) {
         budget_eur: x.presupuesto, opens: x.inicio, closes: x.fin, status: x.estado, beneficiaries: x.beneficiarios, eu_funds: x.fondos, page: x.url, official: x.bdns })) };
   }
   if (name === "get_ayuda") return await getAyuda(d, a, env);
+  if (name === "search_apoios_pt") {
+    const all = d.apoiosPt || [], terms = tokens(a.query || ""), lim = Math.min(a.limit || 8, 15), reg = a.region ? norm(a.region) : null;
+    const pool = all.filter(x => (a.status === "soon" ? x.estado === "brevemente" : x.estado === "aberto")
+      && (!reg || norm(x.regiao).includes(reg) || x.regiao === "Todo o país") && (!a.companies_only || x.para !== "Entidades públicas e outras")
+      && (!a.code || norm(x.codigo) === norm(a.code)));
+    const byFin = (p, q) => String(p.x.fim || "9999").localeCompare(String(q.x.fim || "9999"));
+    let hits = pool.map(x => ({ x, s: terms.length ? terms.reduce((s, t) => s + (x.hay.includes(t) ? 1 : 0), 0) : 1 }))
+      .filter(h => h.s > 0).sort((p, q) => q.s - p.s || byFin(p, q)).slice(0, lim), note;
+    if (!hits.length && pool.length) { hits = pool.map(x => ({ x, s: 0 })).sort(byFin).slice(0, lim); note = `No notice matches the keywords; these are the ${pool.length} notices that match the other filters, closing first.`; }
+    return { total_open: all.filter(x => x.estado === "aberto").length, matching_filters: pool.length, note, search_page: `${WWW}/pt/apoios/`,
+      interreg_spain_portugal: `${WWW}/pt/#interreg-es-pt (POCTEP, https://www.poctep.eu)`,
+      notices: hits.map(({ x }) => ({ code: x.codigo, title: x.titulo, programme: x.programa, programmes: x.programas, region: x.regiao, funds: x.fundos,
+        for_whom: x.para + " (indicative, from the operation types; check the official notice)", budget_eur: x.dotacao, opens: x.inicio, closes: x.fim, status: x.estado,
+        operation_types: (x.tipologias || []).slice(0, 6), page: x.url, official_documents: (x.documentos || []).slice(0, 4).map(dd => ({ name: dd.nome, type: dd.tipo, url: dd.url })) })) };
+  }
   if (name === "get_projects") return { projects: d.projects.map(p => ({ acronym: p.acronym, title: p.title, programme: p.programme, challenge: p.challenge, status: p.status,
     role: p.role, pitch: p.pitch, open_to_new_partners: p.open_to_new_partners, url: p.url })), page: `${WWW}/projects/` };
   if (name === "search_tenders") return await searchTenders(a, lang);
@@ -721,6 +743,7 @@ How to work:
 - EU calls: search_calls, filter_calls, get_call, compare_calls. Their data is in English: write those queries in English. Read a call with get_call before saying what it funds or who can apply.
 - Public tenders in Spain (any level: State, comunidad autónoma, diputación, comarca, ayuntamiento, or a Spanish town or region): search_tenders_spain, and link the finder or level page it returns (Spanish pages ${TENDERS}/es/espana/, English ${TENDERS}/spain/). It covers far more Spanish tenders than TED.
 - Public tenders, public procurement, contracts, «licitaciones», «contratos públicos», «concursos públicos»: search_tenders (countries as ISO alpha-3 codes, EU for the EU institutions; Spain is ESP; for a sector use the CPV filter), then get_tender for one tender. Tenders are not grants: a buyer pays for services, supplies or works. When the user does not say where, search EU and the user's own country (ESP if they write in Spanish). Link the tender page when it exists, otherwise the official TED notice, and the country listing for more. For help to bid, use contact_expert with tender_id and link Tender Readiness.
+- Grants and EU funds in Portugal (Portugal 2030 notices): search_apoios_pt (query in Portuguese). For projects with Spanish partners, also mention Interreg Spain-Portugal (POCTEP).
 - Grants and subsidies in Spain (State or regional, any sector): search_ayudas (query in Spanish). search_spain_calls only covers competitive R&D and industry calls.
 - Questions about one specific Spanish grant (eligibility, costs, amount, deadlines, documents, evaluation, obligations): get_ayuda with its BDNS code and the question. Answer from the official texts it returns and cite the article (e.g. «según la base 5 de las bases reguladoras»).
 - Ullswater, its services, courses, projects, news articles and events: search_site (query in English), then get_page for details. get_projects lists the projects.
@@ -833,6 +856,7 @@ function toolStatus(t) {
   if (t.name === "search_site") return `Searching the site: ${String(a.query || "").slice(0, 60)}`;
   if (t.name === "get_page") return "Reading the page";
   if (t.name === "search_ayudas") return "Checking grants in Spain";
+  if (t.name === "search_apoios_pt") return "Checking grants in Portugal";
   if (t.name === "get_ayuda") return "Reading the official documents of the grant";
   if (t.name === "get_projects") return "Checking our projects";
   if (t.name === "search_tenders") return "Searching public tenders" + (Array.isArray(a.countries) && a.countries.length ? ` (${a.countries.join(", ")})` : "");
