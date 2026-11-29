@@ -129,7 +129,14 @@ def candidates(n):
 AGG_FEED = "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores.atom"
 
 
-def by_ids_zips(want, months=int(os.environ.get("FICHA_ZIP_MONTHS") or 14)):
+BUDGET_END = [0.0]  # FICHA_COLLECT_MINUTES: stop looking after this long and go with what was found (the rest waits for the next run)
+
+
+def over_budget():
+    return bool(BUDGET_END[0]) and time.time() > BUDGET_END[0]
+
+
+def by_ids_zips(want, months=int(os.environ.get("FICHA_ZIP_MONTHS") or 3)):
     """Latest entry of each wanted id from <feed>_YYYYMM.zip, newest month first; stops when all are found
     (an id found in a month keeps its newest entry of that month: later months were read before)."""
     import zipfile
@@ -142,7 +149,7 @@ def by_ids_zips(want, months=int(os.environ.get("FICHA_ZIP_MONTHS") or 14)):
         d = (d - timedelta(days=1)).replace(day=1)
     for feed in (S.FEED, AGG_FEED):
         for ym in yms:
-            if not want:
+            if not want or over_budget():
                 break
             zurl = feed.replace(".atom", f"_{ym}.zip")
             try:
@@ -190,7 +197,8 @@ def by_ids(ids):
         maxp = int(os.environ.get("FICHA_MAX_PAGES") or 25)  # recent pages: the latest state of tenders updated lately
         for feed in (S.FEED, AGG_FEED):
             url, pages = feed, 0
-            while url and want and pages < maxp:
+            t1 = time.time()
+            while url and want and pages < maxp and not over_budget():
                 raw, _, _ = S.get(url); pages += 1
                 root = ET.fromstring(raw)
                 for entry in (e for e in root if S.local(e.tag) == "entry"):
@@ -200,7 +208,9 @@ def by_ids(ids):
                         if cfs is not None:
                             found.append((eid, entry, cfs, S.docs_of(cfs))); want.discard(eid)
                 url = next((l.get("href") for l in root if S.local(l.tag) == "link" and l.get("rel") == "next"), None)
-            print(f"feed {feed.rsplit('/', 2)[-2]}: {pages} pages, {len(found)} found", flush=True)
+                if pages % 5 == 0:
+                    print(f"  page {pages}: {len(found)} found, {len(want)} left ({time.time() - t1:.0f}s, {len(raw) / 1e6:.1f} MB/page)", flush=True)
+            print(f"feed {feed.rsplit('/', 2)[-2]}: {pages} pages, {len(found)} found ({time.time() - t1:.0f}s)", flush=True)
         if want:  # older ones: the monthly zips of each feed (every Atom page of the month), much faster than paging back
             found += by_ids_zips(want)
     if want:
@@ -713,6 +723,7 @@ def main():
             ids = ids[i::n]
         print(len(ids), "ids to do", flush=True)
     if os.environ.get("FICHA_COLLECT"):  # only walk the feeds once and save the entries for the parallel jobs
+        BUDGET_END[0] = time.time() + 60 * float(os.environ.get("FICHA_COLLECT_MINUTES") or 25)
         items = by_ids(ids)
         root = ET.Element("entries")
         root.extend(e for _, e, _, _ in items)
