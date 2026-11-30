@@ -412,7 +412,7 @@ def fichas():
            "avg_cost_eur_per_ok": round(tot * A.EUR_PER_USD / max(len(ok), 1), 3), "results": res}
     out = ROOT / "tenders" / "fichas_batches"
     out.mkdir(exist_ok=True)
-    (out / f"{date.today().isoformat()}_italia_{A.MODEL}_{int(time.time())}.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / f"{date.today().isoformat()}_italia_{re.sub(r"[^A-Za-z0-9.-]+", "-", A.MODEL)}_{int(time.time())}.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
     lines = [f"## Fichas IA Italia: {len(ok)} de {len(res)} hechas ({rep['only_notice']} solo con el anuncio) · {A.MODEL}", "",
              f"Coste total: **{rep['cost_eur']} €** · media por ficha: **{rep['avg_cost_eur_per_ok']} €**", "",
              "| id | órgano | docs | págs. | € | estado |", "|---|---|---|---|---|---|"]
