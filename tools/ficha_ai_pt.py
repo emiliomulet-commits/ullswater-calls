@@ -191,6 +191,8 @@ def system_prompt():
 def finish(f, eid, rec, idx, parts, cut):
     f = I.finish(f, eid, rec, idx, parts, cut)
     f["country"] = "pt"
+    if not f.get("crumbs"):
+        f["crumbs"] = f"Licitaciones › Portugal › {LEVEL_ES.get(rec.get('level'), 'Otros organismos')}" + (f" › {rec['region']}" if rec.get("region") else "")
     f["only_notice"] = not any(p["code"] not in ("BASE", "ANU") for p in parts)
     return f
 
@@ -217,7 +219,7 @@ def process(client, system, eid):
             try:
                 f = A.parse(out)["ficha"]
                 f = finish(f, eid, rec, idx, parts, cut)
-                problems = A.check_ficha(f, idx)
+                problems = A.check_ficha(f, idx) + [f"falta {k}" for k in ("headline", "headline_em", "lede") if not f.get(k)]
             except Exception as e:  # noqa: BLE001
                 f, problems = None, [f"el JSON no es válido ({e}; stop={stop})"]
             if not problems or rnd == 1:
