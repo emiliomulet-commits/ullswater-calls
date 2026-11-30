@@ -263,7 +263,7 @@ def process(client, system, eid):
         rec, idx, parts = gather(eid)
         if not parts:
             return {"id": eid, "status": "sin documentos ni anuncio"}
-        text, cut = A.doc_block(parts)
+        text, cut, _ = A.doc_block(parts)
         usage.update(doc_chars=len(text), doc_pages=sum(len(p["pages"]) for p in parts), docs=len([x for x in idx["docs"] if x["file"] not in ("anac.txt", "ted.txt")]))
         meta = (f"Licitación italiana, anuncio ANAC {eid} (CIG {rec.get('ref')}). Título oficial: {rec['title']}. Órgano: {rec.get('buyer')}. "
                 f"Nivel: {LEVEL_ES.get(rec.get('level'), 'Otros organismos')}. Región: {rec.get('region') or 'sin indicar'}. Ciudad: {rec.get('city') or ''}. "
