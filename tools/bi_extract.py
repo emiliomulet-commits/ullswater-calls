@@ -145,6 +145,8 @@ def one(eid, xml):
         import json_repair
         d = json_repair.loads(t[a:b + 1])
         rec["reparado"] = True
+    if isinstance(d, list):  # json_repair sometimes wraps the object in a list
+        d = next((x for x in d if isinstance(x, dict)), {})
     rec["datos"] = d
     rec["uso"] = dict(usage, usd=FA.price(usage), segundos=round(time.time() - t0))
     rec["checks"] = checks(d, official_of(cfs)) if isinstance(d, dict) else ["respuesta no es un objeto JSON"]
@@ -161,13 +163,21 @@ def run(entries, ids_file, shard, shards):
         if f.exists():
             continue
         t0 = time.time()
-        try:
-            rec = one(eid, E[eid]) if eid in E else {"id": eid, "error": "entrada no encontrada"}
-        except Exception as e:  # noqa: BLE001
-            traceback.print_exc()
-            rec = {"id": eid, "error": f"{type(e).__name__}: {str(e)[:300]}"}
+        rec = None
+        for attempt in range(3):  # Fluence's security check fails under load (protection_unavailable): wait and try again
+            try:
+                rec = one(eid, E[eid]) if eid in E else {"id": eid, "error": "entrada no encontrada"}
+                break
+            except Exception as e:  # noqa: BLE001
+                traceback.print_exc()
+                rec = {"id": eid, "error": f"{type(e).__name__}: {str(e)[:300]}"}
+                if attempt < 2:
+                    time.sleep(180 * (attempt + 1))
+        if rec.get("error") and "protection_unavailable" in rec["error"]:
+            print(f"{eid}: Fluence did not answer, left for the next run", flush=True)
+            continue
         f.write_text(json.dumps(rec, ensure_ascii=False, indent=1))
-        d = rec.get("datos") or {}
+        d = rec.get("datos") if isinstance(rec.get("datos"), dict) else {}
         print(f"[{n}/{len(ids)}] {eid}: {rec.get('error') or 'ok'} tec={len(d.get('tecnologias') or [])} "
               f"perf={len(d.get('perfiles') or [])} lic={len((d.get('resultado') or {}).get('licitadores') or [])} "
               f"usd={(rec.get('uso') or {}).get('usd')} checks={rec.get('checks')}", flush=True)
