@@ -32,6 +32,25 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import ficha_ai as FA  # noqa: E402
 S = FA.S
+_read_doc = FA.read_doc
+
+
+def read_doc_html(body):
+    """Some notices only carry GeneralDocument links that answer with an HTML page (the announcement itself, or a page
+    from a regional platform): keep its visible text, so these tenders are not left as "no readable documents"."""
+    r = _read_doc(body)
+    if r or b"<html" not in body[:2000].lower():
+        return r
+    import html as H
+    t = body.decode("utf-8", "replace")
+    t = re.sub(r"(?is)<(script|style|head)\b.*?</\1>", " ", t)
+    t = re.sub(r"(?i)<br\s*/?>|</(p|div|tr|li|h\d)>", "\n", t)
+    t = H.unescape(re.sub(r"<[^>]+>", " ", t))
+    t = "\n".join(x.strip() for x in t.splitlines() if x.strip())
+    return [("", [t])] if len(t) > 800 else []
+
+
+FA.read_doc = read_doc_html
 
 OUT = ROOT / "tenders" / "bi" / "extract"
 PROMPT = (ROOT / "tenders" / "bi" / "prompt_extract.md").read_text(encoding="utf-8")
