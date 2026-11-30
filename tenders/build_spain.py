@@ -428,6 +428,76 @@ def ti_promo(n, cta=True):
             f'</div></div></section>')
 
 
+TI_CAT_SHORT = {"cloud": "Nube", "hw": "Equipos y servidores", "net": "Redes", "sec": "Ciberseguridad", "data": "Datos e IA", "sw": "Software",
+                "dev": "Desarrollo digital", "ops": "Soporte TI", "cctv": "Videovigilancia"}
+TI_SHOW = {}  # filled by build_ti_hub: {"big": [...], "soon": [...], "open": n}
+
+
+def _eur_short(v):
+    if not v:
+        return "Importe en la ficha"
+    if v >= 1e6:
+        return f"{v / 1e6:,.1f} M€".replace(",", "X").replace(".", ",").replace("X", ".").replace(",0 M€", " M€")
+    return f"{v:,.0f} €".replace(",", ".")
+
+
+def _show_card(m):
+    cats = [TI_CAT_SHORT[c] for c in ((m["f"].get("ti") or {}).get("cats") or []) if c in TI_CAT_SHORT][:2]
+    d = date.fromisoformat(m["deadline"][:10])
+    days = (d - date.today()).days
+    when = "Cierra hoy" if days <= 0 else ("Cierra mañana" if days == 1 else f"Cierra en {days} días")
+    return (f'<article class="tis-c"><a class="tis-a" href="{ficha_path(m["id"])}"><p class="tis-v">{_eur_short(m["value"])}<small>{" sin IVA" if m["value"] else ""}</small></p>'
+            + (f'<p class="tis-cat">{"".join(f"<span>{escape(c)}</span>" for c in cats)}</p>' if cats else "")
+            + f'<h3>{escape(_cut(m["headline"], 95))}</h3><p class="tis-b">{escape(_cut(m["buyer"], 70))}' + (f' · {escape(_cut(m["place"], 40))}' if m["place"] else "") + "</p>"
+            f'<p class="tis-d{" soon" if days <= 7 else ""}">{when} · {_fd(m["deadline"])}</p><span class="tis-go">Ver ficha →</span></a></article>')
+
+
+def ti_showcase():
+    """Home (/es/) showcase: the 6 largest and the 6 closing first among the IT tenders we have read in full."""
+    if not TI_SHOW.get("big"):
+        return ""
+    n = TI_SHOW["open"]
+    rows = "".join(
+        f'<input type="radio" name="tis-t" id="tis-{k}"{" checked" if k == "big" else ""}><label for="tis-{k}">{lab}</label>'
+        for k, lab in (("big", "Las más grandes"), ("soon", "Cierran antes")))
+    tracks = "".join(f'<div class="tis-tr" data-k="{k}"><button class="tis-n tis-p" type="button" aria-label="Anteriores">‹</button><div class="tis-row">{"".join(_show_card(m) for m in TI_SHOW[k])}</div>'
+                     f'<button class="tis-n tis-x" type="button" aria-label="Siguientes">›</button></div>' for k in ("big", "soon"))
+    return (f'<section class="tis" id="tecnologia"><div class="wrap"><div class="tis-h"><div><p class="tis-k"><span>Tecnología</span>Escaparate de licitaciones TI</p>'
+            f'<h2>Licitaciones públicas de tecnología e informática</h2><p class="tis-l">Software, equipos, redes, ciberseguridad, nube e inteligencia artificial. '
+            f'Cada una leída entera por Ullswater, con ficha, PDF y diagnóstico gratuito.</p></div>'
+            f'<a class="tis-all" href="{TI_HUB}">Ver las {n} →</a></div>'
+            f'<div class="tis-tabs">{rows}{tracks}</div>'
+            f'<p class="tis-f"><b>Nuevo servicio:</b> búsqueda especial de licitaciones TI, consultoría y ayuda con la oferta · 90 €/mes, ahora gratis en pruebas. '
+            f'<a href="/es/espana/#servicio-ti">Más información</a></p></div>'
+            '<script>document.querySelectorAll(".tis-tr").forEach(function(t){var r=t.querySelector(".tis-row");'
+            't.querySelector(".tis-p").onclick=function(){r.scrollBy({left:-r.clientWidth*0.9,behavior:"smooth"})};'
+            't.querySelector(".tis-x").onclick=function(){r.scrollBy({left:r.clientWidth*0.9,behavior:"smooth"})}})</script></section>')
+
+
+TIS_CSS = """.tis{background:#fff;border-top:4px solid #c9a646;border-bottom:1px solid #efe6d2}.tis .wrap{padding:40px 20px 34px}
+.tis-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin:0 0 18px}
+.tis-k{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a8862f}
+.tis-k span{background:#0b1f3a;color:#e2c46b;border-radius:4px;padding:4px 9px;letter-spacing:.08em}
+.tis h2{font-size:32px;line-height:1.2;color:var(--navy);margin:0 0 8px}.tis-l{margin:0;color:var(--muted);font-size:17px;max-width:760px}
+.tis-all{background:#c9a646;color:#0b1f3a;font-weight:800;font-size:18px;border-radius:10px;padding:14px 24px;text-decoration:none;white-space:nowrap}.tis-all:hover,.tis-all:focus-visible{background:#0b1f3a;color:#fff}
+.tis-tabs>input{position:absolute;opacity:0;pointer-events:none}.tis-tabs>label{display:inline-block;margin:0 8px 14px 0;padding:8px 16px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-weight:700;color:var(--navy);font-size:15px;background:#fff}
+#tis-big:checked+label,#tis-soon:checked+label{background:#0b1f3a;border-color:#0b1f3a;color:#fff}#tis-big:focus-visible+label,#tis-soon:focus-visible+label{outline:2px solid #c9a646}
+.tis-tr{display:none;position:relative}#tis-big:checked~.tis-tr[data-k=big],#tis-soon:checked~.tis-tr[data-k=soon]{display:block}
+.tis-row{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/4);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:thin}
+.tis-c{scroll-snap-align:start}.tis-a{display:flex;flex-direction:column;height:100%;box-sizing:border-box;background:linear-gradient(160deg,#0b1f3a,#1a3466);color:#fff;border-radius:14px;padding:18px 18px 16px;text-decoration:none;border:1px solid #0b1f3a;transition:transform .15s,box-shadow .15s}
+.tis-a:hover,.tis-a:focus-visible{transform:translateY(-3px);box-shadow:0 12px 26px rgba(11,31,58,.28);border-color:#c9a646}
+.tis-v{margin:0 0 8px;font-size:30px;font-weight:800;color:#e2c46b;line-height:1.1}.tis-v small{font-size:13px;font-weight:600;color:#c9d2e3}
+.tis-cat{margin:0 0 8px;display:flex;flex-wrap:wrap;gap:6px}.tis-cat span{font-size:12px;border:1px solid rgba(226,196,107,.55);color:#f3e3b0;border-radius:999px;padding:2px 9px}
+.tis-a h3{margin:0 0 8px;font-size:17px;line-height:1.3;color:#fff}.tis-b{margin:0 0 10px;font-size:14px;color:#c9d2e3;flex:1}
+.tis-d{margin:0 0 10px;font-size:14px;font-weight:700;color:#9fe0c8}.tis-d.soon{color:#ffb38a}.tis-go{font-weight:800;color:#e2c46b;font-size:15px}
+.tis-n{position:absolute;top:42%;z-index:2;width:42px;height:42px;border-radius:50%;border:2px solid #c9a646;background:#fff;color:#0b1f3a;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.tis-p{left:-20px}.tis-x{right:-20px}.tis-n:hover{background:#c9a646}
+.tis-f{margin:14px 0 0;font-size:15px;color:var(--muted)}.tis-f b{color:var(--navy)}
+@media(max-width:1100px){.tis-row{grid-auto-columns:calc((100% - 32px)/3)}}@media(max-width:820px){.tis-row{grid-auto-columns:calc((100% - 16px)/2)}}
+@media(max-width:560px){.tis-row{grid-auto-columns:82%}.tis h2{font-size:25px}.tis-n{display:none}.tis-all{width:100%;text-align:center}}
+"""
+
+
 TI_CSS = """.tip{background:linear-gradient(135deg,#0b1f3a 0%,#16305c 60%,#0b1f3a 100%);color:#fff;border-top:4px solid #c9a646;border-bottom:4px solid #c9a646;position:relative;overflow:hidden}
 .tip::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(201,166,70,.22),rgba(201,166,70,0) 70%)}
 .tip .wrap{padding:46px 20px;position:relative}.tip-in{display:grid;grid-template-columns:1.6fr 1fr;gap:40px;align-items:center}
@@ -472,7 +542,7 @@ CSS = """.call.es .more.fch{background:#c9a227;color:#0b1f3a;padding:5px 14px;bo
 .filters.es7 .wrap{grid-template-columns:1fr 1fr 2fr repeat(4,1fr)}.call.es .facts{gap:6px;font-size:13px;align-items:flex-start}.call.es .facts span{white-space:nowrap;line-height:1.4;border:1px solid #dfe3ea;background:#f6f7f9;border-radius:999px;padding:3px 10px;color:#33415c}.facts .tg.eu{background:#e8eefb;color:#1d3f8f;border-color:#c7d4f3}.facts .tg.dl{background:#fdecea;color:#a1261b;border-color:#f5c6c1}.facts .tg.sz{background:#f4efe1;color:#6b5414;border-color:#e6d9b3}@media(max-width:1100px){.filters.es7 .wrap{grid-template-columns:1fr 1fr}.filters.es7 .q{grid-column:1/-1}}
 @media(max-width:900px){.esp-g{grid-template-columns:1fr;gap:26px}.esp h1,.esp h2{font-size:29px}.esp-lv{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.esp-st strong{font-size:28px}.esp-lv{grid-template-columns:1fr}.esp .btn{width:100%;text-align:center}}"""
-CSS += TI_CSS
+CSS += TI_CSS + TIS_CSS
 
 
 def fmt(n, lang):
@@ -876,6 +946,8 @@ def build_ti_hub(write, page, ctx, metas):
         return
     op = sorted((m for m in ti if not m["closed"]), key=lambda m: m["deadline"] or "")
     cl = sorted((m for m in ti if m["closed"]), key=lambda m: m["deadline"] or "", reverse=True)
+    TI_SHOW.update(open=len(op), big=sorted((m for m in op if m["value"]), key=lambda m: -m["value"])[:6],
+                   soon=[m for m in op if m["deadline"][:10] > date.today().isoformat()][:6])
     lead = (f"{len(op)} licitaciones públicas abiertas en España de servicios tecnológicos o con productos informáticos: software, equipos, redes, ciberseguridad, nube e inteligencia artificial. "
             "Las hemos leído enteras: qué se contrata, cuánto vale, qué solvencia piden y cómo se reparten los puntos, con PDF y diagnóstico gratuito.")
     body = (f'<main><style>{HUB_CSS}</style><section class="hero"><div class="wrap"><div class="crumbs"><a href="/es/">Licitaciones</a> › <a href="/es/espana/">España</a> › Tecnología</div>'

@@ -539,7 +539,7 @@ def main():
               "creator": B.ORG_REF, "license": "https://eur-lex.europa.eu/eli/dec/2011/833/oj", "dateModified": stats["updated"],
               "isBasedOn": ["https://ec.europa.eu/info/funding-tenders/opportunities/portal/", "https://ted.europa.eu/"],
               "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": BASE + "/data/eu.json"}]}
-        write(t["home"], page(lang, title, desc, t["home"], hero + build_spain.spain_band(lang, sp_stats, fdate) + build_italy.italy_band(lang, it_stats, fdate) + build_portugal.portugal_band(lang, pt_stats, fdate) + finder(lang, stats, "ESP" if lang == "es" and "ESP" in countries else "EU") + tail, T["es" if lang == "en" else "en"]["home"], ld))
+        write(t["home"], page(lang, title, desc, t["home"], hero + (build_spain.ti_showcase() if lang == "es" else "") + build_spain.spain_band(lang, sp_stats, fdate) + build_italy.italy_band(lang, it_stats, fdate) + build_portugal.portugal_band(lang, pt_stats, fdate) + finder(lang, stats, "ESP" if lang == "es" and "ESP" in countries else "EU") + tail, T["es" if lang == "en" else "en"]["home"], ld))
 
         # EU institutions page + country pages
         other = T["es" if lang == "en" else "en"]
