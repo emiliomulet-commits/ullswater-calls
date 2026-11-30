@@ -222,7 +222,7 @@ def run(entries, ids_file, shard, shards):
                 rec = {"id": eid, "error": f"{type(e).__name__}: {str(e)[:300]}"}
                 if attempt < 2:
                     time.sleep(180 * (attempt + 1))
-        if rec.get("error") and "protection_unavailable" in rec["error"]:
+        if rec.get("error") and any(k in rec["error"] for k in ("protection_unavailable", "protection_capacity", " 429", "concurrency")):
             print(f"{eid}: Fluence did not answer, left for the next run", flush=True)
             continue
         f.write_text(json.dumps(rec, ensure_ascii=False, separators=(",", ":")))
