@@ -336,6 +336,22 @@ def by_ids(ids):
             if eid in want:
                 cfs = next(e for e in entry if S.local(e.tag) == "ContractFolderStatus")
                 found.append((eid, entry, cfs, S.docs_of(cfs))); want.discard(eid)
+    if want and os.environ.get("FICHA_ENTRY_URL"):
+        # the entry each site build keeps for every open works tender (fetch_spain.py): seconds instead of hours of feed paging
+        import urllib.request
+        base, n0, t1 = os.environ["FICHA_ENTRY_URL"].rstrip("/"), len(found), time.time()
+        for eid in sorted(want):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(f"{base}/{eid}.xml", headers={"User-Agent": S.UA}), timeout=60) as r:
+                    entry = ET.fromstring(r.read())
+            except Exception:  # noqa: BLE001  (not kept yet: looked up in the feeds below)
+                continue
+            cfs = next((e for e in entry if S.local(e.tag) == "ContractFolderStatus"), None)
+            if cfs is not None:
+                found.append((eid, entry, cfs, S.docs_of(cfs))); want.discard(eid)
+        print(f"kept entries: {len(found) - n0} found, {len(want)} left ({time.time() - t1:.0f}s)", flush=True)
+    if not want or os.environ.get("FICHA_ENTRIES"):
+        pass
     else:
         maxp = int(os.environ.get("FICHA_MAX_PAGES") or 25)  # recent pages: the latest state of tenders updated lately
         for feed in (S.FEED, AGG_FEED):
@@ -1273,6 +1289,8 @@ def main():
             client.messages.create(model=MODEL, max_tokens=16, messages=[{"role": "user", "content": "ok"}])
         except anthropic.AuthenticationError:
             sys.exit("The Claude API rejects ANTHROPIC_API_KEY (401): the key in GitHub secrets is not valid")
+    if ids and os.environ.get("FICHA_COLLECT_MINUTES"):  # do not spend the whole run looking for tenders: go with what was found
+        BUDGET_END[0] = time.time() + 60 * float(os.environ["FICHA_COLLECT_MINUTES"])
     items = by_ids(ids) if ids else candidates(int(os.environ.get("FICHA_N", "10")))
     system = system_prompt()
     if os.environ.get("FICHA_PACE_SECONDS"):

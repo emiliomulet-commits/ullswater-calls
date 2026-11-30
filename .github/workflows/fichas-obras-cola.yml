@@ -38,8 +38,9 @@ jobs:
       - name: Next tenders in the queue
         run: |
           curl -sfL -o spain.json https://tenders.ullswaterinvestments.com/data/es/spain.json
-          echo "FICHA_IDS=$(python tenders/obras/cola_obras.py spain.json '${{ github.event.inputs.n || '55' }}')" >> "$GITHUB_ENV"
-          rm -f spain.json
+          curl -sfL -o kept.json https://tenders.ullswaterinvestments.com/data/es/obras-entries/index.json || echo "[]" > kept.json
+          echo "FICHA_IDS=$(python tenders/obras/cola_obras.py spain.json '${{ github.event.inputs.n || '55' }}' kept.json)" >> "$GITHUB_ENV"
+          rm -f spain.json kept.json
       - name: Write the fichas, one every 6 minutes
         if: env.FICHA_IDS != ''
         env:
@@ -53,6 +54,8 @@ jobs:
           FICHA_OUT: tenders/fichas
           FICHA_PACE_SECONDS: ${{ github.event.inputs.pace || '360' }}
           FICHA_STOP_AFTER_MIN: "320"
+          FICHA_ENTRY_URL: https://tenders.ullswaterinvestments.com/data/es/obras-entries
+          FICHA_COLLECT_MINUTES: "40"
           FICHA_PUSH_EVERY: "10"
           FICHA_MONTH_MAX_USD: ${{ github.event.inputs.month_usd || '15' }}
           FICHA_MONTH_MAX: ${{ github.event.inputs.month_max || '1300' }}
