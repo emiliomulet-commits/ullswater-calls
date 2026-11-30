@@ -69,7 +69,7 @@ jobs:
           git add -A tenders
           git commit -q -m "fichas: cola de obras (DeepSeek)" || exit 0
           for i in 1 2 3 4 5; do
-            git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin HEAD:"${GITHUB_REF_NAME}" && break
+            git pull --rebase --autostash -q origin "${GITHUB_REF_NAME}" && git push -q origin HEAD:"${GITHUB_REF_NAME}" && break
             sleep 20
           done
           gh workflow run update-tenders.yml --repo "${{ github.repository }}" --ref "${GITHUB_REF_NAME}"
