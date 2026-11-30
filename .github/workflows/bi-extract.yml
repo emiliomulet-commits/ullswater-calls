@@ -56,8 +56,10 @@ jobs:
       - name: Entries of the 2026 database run
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          RUN=$(python -c "import json;print(json.load(open('tenders/bi/extract_run.json'))['entries_run'])")
-          gh run download "$RUN" -n entries-ti-2026 -D entries
+          mkdir -p entries
+          if [ -f tenders/bi/extract_entries.json.gz ]; then cp tenders/bi/extract_entries.json.gz entries/entries_ti_2026.json.gz; else
+            RUN=$(python -c "import json;print(json.load(open('tenders/bi/extract_run.json'))['entries_run'])")
+            gh run download "$RUN" -n entries-ti-2026 -D entries; fi
           ls -la entries
       - name: Extract
         env:
