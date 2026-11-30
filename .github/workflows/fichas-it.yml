@@ -8,7 +8,7 @@ on:
       model: { description: "Model (fluence:deepseek/deepseek-v4.1-flash = DeepSeek through Fluence, Emilio 30-11-2026; or a Claude model id)", required: false, default: "fluence:deepseek/deepseek-v4.1-flash" }
       effort: { description: "Effort (low | medium | high)", required: false, default: "medium" }
       batch: { description: "Use the Batch API (Claude only, half price, slower): yes | no", required: false, default: "no" }
-      workers: { description: "Tenders sent to the model at the same time", required: false, default: "3" }
+      workers: { description: "Tenders sent to the model at the same time", required: false, default: "1" }
       max_chars: { description: "Max characters of documents per tender (520000 ≈ 150k tokens, fits DeepSeek)", required: false, default: "520000" }
 
 permissions:
@@ -56,8 +56,9 @@ jobs:
           FLUENCE_API_KEY: ${{ secrets.FLUENCE_API_KEY }}
           FICHA_EFFORT: ${{ github.event.inputs.effort || 'medium' }}
           FICHA_BATCH: ${{ github.event.inputs.batch || 'no' }}
-          FICHA_WORKERS: ${{ github.event.inputs.workers || '3' }}
+          FICHA_WORKERS: ${{ github.event.inputs.workers || '1' }}
           IT_BI: "yes"
+          FLUENCE_PRICES: "0.0282,0.1127,0.0071"  # $/M in, out, cache read; the API lists the cache price in another unit
           FICHA_MAX_CHARS: ${{ github.event.inputs.max_chars || '520000' }}
         run: python tools/ficha_ai_it.py
       - name: Keep the full text read by the AI (for the Azure database)

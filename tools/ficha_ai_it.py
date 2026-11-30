@@ -394,6 +394,17 @@ def fichas():
     system = system_prompt()
     with ThreadPoolExecutor(int(os.environ.get("FICHA_WORKERS", "4"))) as ex:
         res = list(ex.map(lambda i: process(client, system, i), ids))
+    # Fluence limits how many requests the whole account runs at once (other jobs share it): 429 «protection_capacity».
+    # Those tenders are tried again one by one, waiting between rounds, instead of being lost.
+    busy = lambda r: any(k in str(r.get("status", "")) for k in ("429", "protection", "capacity"))  # noqa: E731
+    for rnd in range(int(os.environ.get("IT_BUSY_ROUNDS", "6"))):
+        again = [i for i, r in enumerate(res) if busy(r)]
+        if not again:
+            break
+        print(f"Fluence busy: {len(again)} tenders again in 5 min (round {rnd + 1})", flush=True)
+        time.sleep(300)
+        for i in again:
+            res[i] = process(client, system, ids[i])
     tot = sum(r.get("cost_usd") or 0 for r in res)
     ok = [r for r in res if str(r.get("status", "")).startswith("ok")]
     rep = {"date": date.today().isoformat(), "country": "it", "model": A.MODEL, "batch": A.BATCH, "tenders": len(res), "ok": len(ok),
