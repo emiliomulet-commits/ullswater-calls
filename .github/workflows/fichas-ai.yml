@@ -5,14 +5,18 @@ on:
     inputs:
       n: { description: "How many new tenders (ignored if ids is set)", required: false, default: "10" }
       ids: { description: "PLACSP entry ids, comma separated (optional)", required: false }
-      model: { description: "Claude model", required: false, default: "claude-sonnet-5-5" }
+      model: { description: "Model: claude-… (Anthropic), anthropic/claude-… (Fluence, Anthropic-compatible) or fluence:<catalog id> (Fluence, OpenAI-compatible)", required: false, default: "claude-sonnet-5-5" }
       effort: { description: "Effort (low | medium | high)", required: false, default: "medium" }
       batch: { description: "Use the Batch API (half price, slower): yes | no", required: false, default: "yes" }
       min_value: { description: "Only tenders from this amount in euros (empty = small varied test)", required: false, default: "" }
       workers: { description: "Tenders processed at the same time", required: false, default: "3" }
       out: { description: "Output folder (tenders/fichas publishes; anything else is a comparison)", required: false, default: "tenders/fichas" }
+      obras: { description: "Works tenders: add «Para quién es esta obra» (5 ways) + FAQ and send only the useful pages (yes | no | pro = also executive report, traps, envelopes, technical-report guide, partners)", required: false, default: "no" }
       ti: { description: "Add the «Servicios TI, IA y digitales» section and FAQ (yes | no)", required: false, default: "no" }
       ids_file: { description: "JSON list of ids in the repo, e.g. tenders/ti/pendientes.json (instead of ids)", required: false, default: "" }
+      rich: { description: "Add a top-quality Opus works example and a detailed style guide to the prompt, for cheaper models (yes | no)", required: false, default: "no" }
+      asesor: { description: "Instead of fichas: test the free advisor chat with 30 questions on the first id, two models via Fluence (yes | no)", required: false, default: "no" }
+      max_out: { description: "Max output tokens per answer for Fluence models (empty = default)", required: false, default: "" }
       jobs: { description: "Parallel jobs when ids_file is set (1-12)", required: false, default: "1" }
 
 permissions:
@@ -67,7 +71,7 @@ jobs:
         with: { node-version: "22" }
       - run: |
           sudo apt-get install -y -q poppler-utils libpango-1.0-0 libpangoft2-1.0-0 fonts-inter >/dev/null || sudo apt-get install -y -q poppler-utils libpango-1.0-0 libpangoft2-1.0-0 >/dev/null
-          pip install -q "anthropic>=1.0" weasyprint || pip install -q anthropic weasyprint
+          pip install -q "anthropic>=1.0" weasyprint json_repair || pip install -q anthropic weasyprint json_repair
       - name: Free-model comparison only - deploy a temporary Worker with the Workers AI binding
         if: startsWith(github.event.inputs.model, '@cf/')
         env:
@@ -83,6 +87,7 @@ jobs:
           PYTHONUNBUFFERED: "1"
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           KIMI_API_KEY: ${{ secrets.KIMI_API_KEY }}
+          FLUENCE_API_KEY: ${{ secrets.FLUENCE_API_KEY }}
           FICHA_N: ${{ github.event.inputs.n || '3' }}
           FICHA_IDS: ${{ github.event.inputs.ids }}
           FICHA_MODEL: ${{ github.event.inputs.model || 'claude-sonnet-5-5' }}
@@ -92,6 +97,11 @@ jobs:
           FICHA_WORKERS: ${{ github.event.inputs.workers || '3' }}
           FICHA_OUT: ${{ github.event.inputs.out || 'tenders/fichas' }}
           FICHA_TI: ${{ github.event.inputs.ti || 'no' }}
+          FICHA_OBRAS: ${{ github.event.inputs.obras || 'no' }}
+          FICHA_RICH: ${{ github.event.inputs.rich || 'no' }}
+          ASESOR_TEST: ${{ github.event.inputs.asesor || 'no' }}
+          ASESOR_ID: ${{ github.event.inputs.ids }}
+          FLUENCE_MAX_TOKENS: ${{ github.event.inputs.max_out }}
           FICHA_IDS_FILE: ${{ github.event.inputs.ids_file }}
           FICHA_ENTRIES: ${{ github.event.inputs.ids_file != '' && 'entries.xml' || '' }}
           FICHA_SHARD: ${{ github.event.inputs.ids_file != '' && matrix.shard || '' }}

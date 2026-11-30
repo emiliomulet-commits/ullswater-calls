@@ -1,0 +1,75 @@
+name: Works queue - one AI ficha every 6 minutes (DeepSeek via Fluence)
+
+# Every 6 hours: take the next open works tenders without a ficha (biggest first) and write their fichas one by one,
+# a new one every 6 minutes, so Fluence never gets a burst. Every 10 fichas are pushed and the site is rebuilt.
+# Stops for the month when the spend or count limit below is reached (ledger: tenders/obras/cola_gasto.json).
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      n: { description: "Tenders in this run (max ~55 in 6 h)", required: false, default: "55" }
+      pace: { description: "Seconds between the start of one ficha and the next", required: false, default: "360" }
+      month_usd: { description: "Stop for the month at this Fluence spend in $ (estimate)", required: false, default: "15" }
+      month_max: { description: "Stop for the month at this many fichas", required: false, default: "1300" }
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: fichas-obras-cola
+  cancel-in-progress: false
+
+jobs:
+  queue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: |
+          sudo apt-get install -y -q poppler-utils libpango-1.0-0 libpangoft2-1.0-0 fonts-inter >/dev/null || sudo apt-get install -y -q poppler-utils libpango-1.0-0 libpangoft2-1.0-0 >/dev/null
+          pip install -q "anthropic>=1.0" weasyprint json_repair || pip install -q anthropic weasyprint json_repair
+      - name: Next tenders in the queue
+        run: |
+          curl -sfL -o spain.json https://tenders.ullswaterinvestments.com/data/es/spain.json
+          echo "FICHA_IDS=$(python tenders/obras/cola_obras.py spain.json '${{ github.event.inputs.n || '55' }}')" >> "$GITHUB_ENV"
+          rm -f spain.json
+      - name: Write the fichas, one every 6 minutes
+        if: env.FICHA_IDS != ''
+        env:
+          PYTHONUNBUFFERED: "1"
+          GH_TOKEN: ${{ github.token }}
+          FLUENCE_API_KEY: ${{ secrets.FLUENCE_API_KEY }}
+          FICHA_MODEL: fluence:deepseek/deepseek-v4.1-flash
+          FICHA_BATCH: "no"
+          FICHA_OBRAS: pro
+          FICHA_RICH: "yes"
+          FICHA_OUT: tenders/fichas
+          FICHA_PACE_SECONDS: ${{ github.event.inputs.pace || '360' }}
+          FICHA_STOP_AFTER_MIN: "320"
+          FICHA_PUSH_EVERY: "10"
+          FICHA_MONTH_MAX_USD: ${{ github.event.inputs.month_usd || '15' }}
+          FICHA_MONTH_MAX: ${{ github.event.inputs.month_max || '1300' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python tools/ficha_ai.py
+      - name: Push the rest and rebuild the site
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A tenders
+          git commit -q -m "fichas: cola de obras (DeepSeek)" || exit 0
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash -q origin "${GITHUB_REF_NAME}" && git push -q origin HEAD:"${GITHUB_REF_NAME}" && break
+            sleep 20
+          done
+          gh workflow run update-tenders.yml --repo "${{ github.repository }}" --ref "${GITHUB_REF_NAME}"

@@ -535,6 +535,49 @@ async function searchTendersSpain(a, lang, base = TENDERS) {
       eu_funds: r.funds === "ngeu" ? "Next Generation EU (PRTR)" : r.funds === "eu" ? "EU funds" : r.funds === "none" ? "none" : undefined, official_notice: r.url,
       ullswater_factsheet: fis.includes(String(r.id)) ? fichaUrl(r.id, base) + " (read in full: use get_tender_spain_ficha)" : undefined })) };
 }
+// Portuguese tenders by level of government and district (tenders./pt/portugal/, from Portal BASE)
+const PT_LV = { nacional: "Estado (administração central, SNS, empresas do Estado)", autonomico: "Açores / Madeira (região autónoma)", diputacion: "área metropolitana / CIM / entidade intermunicipal", comarca: "freguesia", ayuntamiento: "município (câmara municipal, SMAS, empresa municipal)", otros: "outra entidade pública" };
+const PT_LV_SLUG = { pt: { nacional: "estado", autonomico: "regioes-autonomas", diputacion: "intermunicipais", comarca: "freguesias", ayuntamiento: "municipios", otros: "outras-entidades" },
+  es: { nacional: "estatales", autonomico: "regiones-autonomas", diputacion: "intermunicipales", comarca: "freguesias", ayuntamiento: "municipios", otros: "otros" },
+  en: { nacional: "national", autonomico: "regional", diputacion: "intermunicipal", comarca: "parishes", ayuntamiento: "municipal", otros: "other" } };
+const TPT = { recs: null, at: 0 };
+async function tPortugal() {
+  if (TPT.recs && Date.now() - TPT.at < 1800e3) return TPT.recs;
+  try {
+    const j = await getJSON(`${TENDERS}/data/pt/portugal.json?t=${Math.floor(Date.now() / 1800e3)}`, 1800);
+    for (const r of j) { r._c = (r.cpv || []).map(String); r._h = norm([r.title, r.buyer, r.city, r.region, r.ref, r._c.join(" ")].join(" ")); }
+    TPT.recs = j; TPT.at = Date.now();
+  } catch (e) { console.log("portugal tenders unavailable: " + (e.message || e)); }
+  return TPT.recs || [];
+}
+async function searchTendersPortugal(a, lang) {
+  const today = new Date().toISOString().slice(0, 10), lim = Math.min(Math.max(a.limit || 8, 1), 20), recs = await tPortugal();
+  const terms = tokens(a.query || ""), cpv = String(a.cpv || "").replace(/\D/g, ""), lv = a.level && a.level !== "any" ? a.level : null;
+  const reg = norm(a.district || ""), place = norm(a.place || ""), nat = a.contract_type && a.contract_type !== "any" ? a.contract_type : null, hits = [];
+  for (const r of recs) {
+    if (r.deadline < today) continue;
+    if (lv && r.level !== lv) continue;
+    if (reg && !norm(r.region || "").includes(reg)) continue;
+    if (place && !norm([r.city, r.region, r.buyer].join(" ")).includes(place)) continue;
+    if (nat && r.nature !== nat) continue;
+    if (cpv && !r._c.some(c => c.startsWith(cpv))) continue;
+    if (a.it_only && !r.ti) continue;
+    if (a.deadline_to && r.deadline > a.deadline_to) continue;
+    if (a.min_value != null && !((r.value || 0) >= a.min_value)) continue;
+    if (a.max_value != null && !(r.value != null && r.value <= a.max_value)) continue;
+    const sc = terms.length ? terms.reduce((s, t) => s + (r._h.includes(t) ? (norm(r.title).includes(t) ? 2 : 1) : 0), 0) : 1;
+    if (sc) hits.push({ r, sc });
+  }
+  hits.sort((x, y) => (terms.length ? y.sc - x.sc : 0) || x.r.deadline.localeCompare(y.r.deadline));
+  const L = lang === "pt" || lang === "es" ? lang : "en", home = `${TENDERS}${{ pt: "/pt/portugal/", es: "/es/portugal/", en: "/portugal/" }[L]}`;
+  return { total_matches: hits.length, open_in_portugal: recs.length, finder: home, level_page: lv ? home + PT_LV_SLUG[L][lv] + "/" : undefined,
+    it_page: a.it_only ? home + { pt: "informatica/", es: "ti/", en: "it/" }[L] : undefined,
+    note: terms.length && !hits.length ? "No tender matches these keywords: titles are in Portuguese. Try simpler Portuguese words (limpeza, software, empreitada, manutenção) or a CPV division." : undefined,
+    tenders: hits.slice(0, lim).map(({ r }) => ({ id: r.id, ref: r.ref, title: r.title, buyer: r.buyer, level: PT_LV[r.level] || r.level, district: r.region, municipality: r.city,
+      contract_type: r.nature, procedure: r.procedure, cpv: r._c.map(c => `${c} ${CPV_DIV[c.slice(0, 2)] || ""}`.trim()), deadline: r.deadline,
+      value_excl_vat: r.value ? `${r.value} EUR` : undefined, it_digital: r.ti || undefined, eu_funds: r.funds === "ngeu" ? "PRR / Next Generation EU" : r.funds === "eu" ? "EU funds" : undefined,
+      official_notice: r.url, tender_documents: r.docs, diario_da_republica: r.dr })) };
+}
 async function getTender(a, lang) {
   const id = String(a.id || "").trim(), want = tCode(a.country);
   const order = [...new Set([want, "EU", ...TD.c.keys()].filter(Boolean))];
@@ -606,6 +649,14 @@ const TOOLS = [
       award: { type: "string", enum: ["price", "quality", "any"], description: "price = awarded on price only; quality = price plus quality criteria." },
       concession: { type: "boolean", description: "true = only concessions (services or works concessions)." },
       limit: { type: "integer", description: "Default 8, max 20." } } } },
+  { name: "search_tenders_portugal", description: "Every open Portuguese public tender (concursos públicos em prazo) from Portal BASE, where every Portuguese contracting authority publishes its procedure notices (also in the Diário da República), below and above EU thresholds. Classified by level of government: nacional (State, ministries, institutes, SNS hospitals and ULS, State companies), autonomico (Azores and Madeira regional governments), diputacion (metropolitan areas, CIM and intermunicipal services/companies), comarca (freguesias / parishes), ayuntamiento (municipalities, SMAS, municipal companies), otros (universities, schools, foundations, other bodies); regional and local tenders carry the district (Aveiro, Beja, Braga, Bragança, Castelo Branco, Coimbra, Évora, Faro, Guarda, Leiria, Lisboa, Portalegre, Porto, Santarém, Setúbal, Viana do Castelo, Vila Real, Viseu) or Açores / Madeira, and the municipality. Use it for any question about public tenders in Portugal; titles are in Portuguese: use short Portuguese keywords. Returns the official notice, the e-procurement platform with the tender documents and the Diário da República PDF.",
+    input_schema: { type: "object", properties: { query: { type: "string", description: "Short Portuguese keywords, e.g. 'limpeza', 'software', 'empreitada', 'iluminação'. Optional." },
+      level: { type: "string", enum: ["nacional", "autonomico", "diputacion", "comarca", "ayuntamiento", "otros", "any"] },
+      district: { type: "string", description: "District in Portuguese, or Açores / Madeira, e.g. Porto, Lisboa, Faro (Algarve), Braga." },
+      place: { type: "string", description: "Municipality or buyer, e.g. Sintra, Guimarães." }, cpv: { type: "string", description: "CPV prefix, e.g. 72, 45, 90." },
+      contract_type: { type: "string", enum: ["services", "supplies", "works", "any"] }, it_only: { type: "boolean", description: "Only IT, software, telecoms and digital tenders." },
+      deadline_to: { type: "string", description: "YYYY-MM-DD" }, min_value: { type: "number", description: "Minimum base price excl. VAT (EUR)." }, max_value: { type: "number" },
+      limit: { type: "number" } } } },
   { name: "get_tender_spain_ficha", description: "Ullswater's factsheet (ficha) of one Spanish public tender, written from reading every official document (PCAP, PPT, annexes): object, lots, budget, who can bid (solvency), deadlines, award criteria with points and formulas, risks, inconsistencies found and common mistakes, each fact with its source document and page, plus links to download every official document. Use it for any question about a tender that has a factsheet (search_tenders_spain marks them with ullswater_factsheet) and always when the user is on a /es/espana/licitacion/<id>/ page.",
     input_schema: { type: "object", properties: { id: { type: "string", description: "Tender id (the number in /es/espana/licitacion/<id>/ or the id returned by search_tenders_spain)." } }, required: ["id"] } },
   { name: "get_tender", description: "Full facts of one open tender found with search_tenders (or the tender page the user is viewing): buyer, CPV, contract type, procedure, deadline, value, lots, description and links.",
@@ -704,6 +755,7 @@ async function runTool(name, a, d, seen, env, lang, base = TENDERS) {
     role: p.role, pitch: p.pitch, open_to_new_partners: p.open_to_new_partners, url: p.url })), page: `${WWW}/projects/` };
   if (name === "search_tenders") return await searchTenders(a, lang);
   if (name === "search_tenders_spain") return await searchTendersSpain(a, lang, base);
+  if (name === "search_tenders_portugal") return await searchTendersPortugal(a, lang);
   if (name === "get_tender_spain_ficha") return await getTenderSpainFicha(a, base);
   if (name === "get_tender") return await getTender(a, lang);
   if (name === "contact_expert") {
@@ -743,6 +795,7 @@ How to work:
 - EU calls: search_calls, filter_calls, get_call, compare_calls. Their data is in English: write those queries in English. Read a call with get_call before saying what it funds or who can apply.
 - Public tenders in Spain (any level: State, comunidad autónoma, diputación, comarca, ayuntamiento, or a Spanish town or region): search_tenders_spain, and link the finder or level page it returns (Spanish pages ${TENDERS}/es/espana/, English ${TENDERS}/spain/). It covers far more Spanish tenders than TED.
 - Public tenders, public procurement, contracts, «licitaciones», «contratos públicos», «concursos públicos»: search_tenders (countries as ISO alpha-3 codes, EU for the EU institutions; Spain is ESP; for a sector use the CPV filter), then get_tender for one tender. Tenders are not grants: a buyer pays for services, supplies or works. When the user does not say where, search EU and the user's own country (ESP if they write in Spanish). Link the tender page when it exists, otherwise the official TED notice, and the country listing for more. For help to bid, use contact_expert with tender_id and link Tender Readiness.
+- Public tenders in Portugal (any level: State and SNS, Azores, Madeira, intermunicipal, município, freguesia, or a Portuguese town or district): search_tenders_portugal, and link the finder or level page it returns (Portuguese ${TENDERS}/pt/portugal/, Spanish ${TENDERS}/es/portugal/, English ${TENDERS}/portugal/). It covers far more Portuguese tenders than TED. For Spanish companies near the border, mention that we help them bid in Portugal (Tender Readiness).
 - Grants and EU funds in Portugal (Portugal 2030 notices): search_apoios_pt (query in Portuguese). For projects with Spanish partners, also mention Interreg Spain-Portugal (POCTEP).
 - Grants and subsidies in Spain (State or regional, any sector): search_ayudas (query in Spanish). search_spain_calls only covers competitive R&D and industry calls.
 - Questions about one specific Spanish grant (eligibility, costs, amount, deadlines, documents, evaluation, obligations): get_ayuda with its BDNS code and the question. Answer from the official texts it returns and cite the article (e.g. «según la base 5 de las bases reguladoras»).
@@ -861,6 +914,7 @@ function toolStatus(t) {
   if (t.name === "get_projects") return "Checking our projects";
   if (t.name === "search_tenders") return "Searching public tenders" + (Array.isArray(a.countries) && a.countries.length ? ` (${a.countries.join(", ")})` : "");
   if (t.name === "search_tenders_spain") return "Searching public tenders in Spain";
+  if (t.name === "search_tenders_portugal") return "Searching public tenders in Portugal";
   if (t.name === "get_tender_spain_ficha") return "Reading our factsheet of the tender";
   if (t.name === "get_tender") return "Reading the tender";
   if (t.name === "contact_expert") return "Getting the contact options";
@@ -925,11 +979,13 @@ async function runAgent(env, b, emit) {
          : `The user is on page ${here}${page.title ? ` ("${String(page.title).slice(0, 140).replace(/"/g, "'")}")` : ""}.`);
   const onTenders = /tenders/.test(host);
   const ms = onTenders && !mf ? String(page.path || "").match(/\/(?:es\/espana|spain)\/(?:([a-z-]+)\/)?/) : null;
+  const mpt = onTenders && !mf ? String(page.path || "").match(/\/(?:pt\/portugal|es\/portugal|portugal)\/(?:([a-z-]+)\/)?/) : null;
   const ES_LV_BY_SLUG = { estatales: "nacional", national: "nacional", autonomicas: "autonomico", regional: "autonomico", diputaciones: "diputacion", provincial: "diputacion", comarcas: "comarca", county: "comarca", ayuntamientos: "ayuntamiento", municipal: "ayuntamiento", otros: "otros", other: "otros" };
   const focus = !onTenders ? "" :
-    "\nThis assistant runs on the public tenders site (tenders.ullswaterinvestments.com): focus ONLY on public tenders (licitaciones, contratación pública) and how to bid for them, using search_tenders_spain, get_tender_spain_ficha, search_tenders, get_tender and contact_expert. " +
+    "\nThis assistant runs on the public tenders site (tenders.ullswaterinvestments.com): focus ONLY on public tenders (licitaciones, contratación pública) and how to bid for them, using search_tenders_spain, get_tender_spain_ficha, search_tenders_portugal, search_tenders, get_tender and contact_expert. " +
     `If the question is about something else, do not answer it here: in one or two sentences say this assistant covers public tenders and send the user to the right page with a link: grants or subsidies for companies in Spain → [Ayudas España](${WWW}/es/ayudas/); EU funding calls (Horizon Europe, Digital Europe, LIFE…) → [Convocatorias UE](${SITE}/); our consulting services → [Servicios](${WWW}/es/) or Tender Readiness (${WWW}/tender-readiness/); events → https://events.ullswaterinvestments.com/; news → https://news.ullswaterinvestments.com/. Use the English pages when the user writes in English.` +
-    (ms ? `\nThe user is on the Spanish tenders section (${here})${ms[1] && ES_LV_BY_SLUG[ms[1]] ? `, level «${ms[1]}»: use search_tenders_spain with level ${ES_LV_BY_SLUG[ms[1]]} by default` : ms[1] ? `, page of the region «${ms[1]}»: use search_tenders_spain with that region by default` : ": use search_tenders_spain by default"}.` : "");
+    (ms ? `\nThe user is on the Spanish tenders section (${here})${ms[1] && ES_LV_BY_SLUG[ms[1]] ? `, level «${ms[1]}»: use search_tenders_spain with level ${ES_LV_BY_SLUG[ms[1]]} by default` : ms[1] ? `, page of the region «${ms[1]}»: use search_tenders_spain with that region by default` : ": use search_tenders_spain by default"}.` : "") +
+    (mpt ? `\nThe user is on the Portuguese tenders section (${here})${mpt[1] ? `, page «${mpt[1]}» (a level of government, a district or the IT page): use search_tenders_portugal with that filter by default` : ": use search_tenders_portugal by default"}.` : "");
   const system = [{ type: "text", text: AGENT_SYSTEM, cache_control: { type: "ephemeral" } }, { type: "text", text: ctx + focus }];
   const messages = [...cleanHistory(b.history), { role: "user", content: q }];
   const model = env.CLAUDE_MODEL || CLAUDE_MODEL, seen = new Set(), used = [];

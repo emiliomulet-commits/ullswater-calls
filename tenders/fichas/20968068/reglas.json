@@ -1,0 +1,468 @@
+{
+ "schema": 1,
+ "id": "20968068",
+ "reviewed": "2026-11-30",
+ "title": "Reforma de las plantas 5 a 8 del Hospital Divino Vallés y edificio nuevo para el Grado de Medicina, Burgos",
+ "buyer": "Universidad de Burgos",
+ "buyer_key": "Rectorado de la Universidad de Burgos",
+ "province": "Burgos",
+ "cpv": "45214400",
+ "ref": "UBU/2026/0020",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=AKpMP8XCZamLAncw3qdZkA%3D%3D",
+ "deadline": "2027-01-08",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "El pliego no fija fecha límite para preguntar (PCAP p.60)",
+ "opening_days": null,
+ "opening_cite": "El pliego no indica la fecha de apertura",
+ "platform": "Plataforma de Contratación Electrónica PLYCA (Universidad de Burgos)",
+ "envelopes": 3,
+ "judgement_pts": 49,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Plantas 5, 6, 7 y 8 del Hospital Divino Vallés y edificio de nueva planta de acceso",
+   "budget": 14359030.73,
+   "months": 18
+  }
+ ],
+ "lots_cite": "PCAP p.2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa, porque el PCAP considera que no es divisible sin alargar el plazo y comprometer la seguridad.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación",
+   "rule": "Grupo C, subgrupo 2, categoría 5 y grupo C, subgrupo 4, categoría 5, con declaración de vigencia",
+   "question": "¿Tiene tu empresa la clasificación C2 y C4 en categoría 5, en vigor?",
+   "cite": "PCAP p.25 · PCAP p.72",
+   "proof": "Certificado de inscripción como contratista de obras y declaración de vigencia (Anexo XI)"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo técnico adscrito",
+   "rule": "Jefe de obra (arquitecto o arquitecto técnico) e ingeniero adscritos al contrato, con CV, títulos y certificados",
+   "question": "¿Puedes adscribir un jefe de obra y un ingeniero con su CV y títulos y mantenerlos durante toda la obra?",
+   "cite": "PCAP p.24 · PCAP p.26",
+   "proof": "CV, títulos universitarios y compromiso de adscripción firmado"
+  },
+  {
+   "id": "visit",
+   "kind": "yesno",
+   "label": "Visita técnica obligatoria",
+   "rule": "Hay que visitar el hospital en uno de los tres días guiados y aportar el justificante en el sobre 1",
+   "question": "¿Puede tu equipo asistir a la visita guiada en las fechas que publique la Universidad y aportar el justificante?",
+   "cite": "PCAP p.13 · PCAP p.17",
+   "proof": "Justificante de la visita entregado por los servicios técnicos"
+  },
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 14350436.54,
+   "label": "Solvencia económica (solo sin clasificación)",
+   "rule": "Volumen anual de negocios de al menos 14.350.436,54 € en el mejor de los tres últimos ejercicios, solo para empresas de la UE que no estén clasificadas",
+   "question": "Si tu empresa no está clasificada, ¿cuál fue tu volumen de negocio en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.26",
+   "proof": "Declaración del volumen de negocios global de la empresa"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 9566957.69,
+   "label": "Solvencia técnica (solo sin clasificación)",
+   "rule": "Obras ejecutadas en los últimos 5 años por 9.566.957,69 € en el año de mayor ejecución, con certificados de buena ejecución",
+   "question": "Si tu empresa no está clasificada, ¿cuánto has ejecutado en obras similares en tu mejor año de los últimos cinco?",
+   "unit": "€",
+   "cite": "PCAP p.26",
+   "proof": "Certificados de buena ejecución con importe, fechas y lugar"
+  }
+ ],
+ "classification": {
+  "group": "C",
+  "subgroup": "2 y 4",
+  "category": "5",
+  "required": true,
+  "cite": "PCAP p.25"
+ },
+ "roles": [
+  {
+   "id": "jefe",
+   "label": "Jefe de obra (arquitecto o arquitecto técnico)",
+   "short": "jefe de obra"
+  },
+  {
+   "id": "ingeniero",
+   "label": "Ingeniero (grado, máster o ingeniero técnico)",
+   "short": "ingeniería"
+  }
+ ],
+ "roles_question": "¿Cuántos certificados tienes de obras docentes, sanitarias o terciarias de más de 5.000.000 € ejecutadas en los últimos 15 años, por cada técnico?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 35,
+   "formula": "concave_55",
+   "k_pct": 55,
+   "how": "Px = 30 × (1 − 0,55^b) + 5 × b/100, con b = baja en %; después se reescala para que la mejor oferta tenga 35 puntos. 1 % de baja da 13,55 de 30; 2 % da 21,02; 5 % da 28,74; 10 % da 30,42",
+   "cite": "PCAP p.5–6",
+   "note": "La fórmula no es lineal ni una regla de tres: es cóncava y se aplana, para desincentivar bajas desproporcionadas. Si el motor no tiene esta fórmula, calcula la puntuación a mano con la expresión de arriba."
+  },
+  {
+   "id": "team_chief",
+   "kind": "choice",
+   "name": "Equipo técnico: jefe de obra",
+   "pts": 5,
+   "question": "¿Cuántos certificados de obras similares de más de 5 M€ puedes aportar del jefe de obra?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "1 certificado",
+     "pts": 1
+    },
+    {
+     "label": "2 certificados",
+     "pts": 2
+    },
+    {
+     "label": "3 certificados",
+     "pts": 3
+    },
+    {
+     "label": "4 certificados",
+     "pts": 4
+    },
+    {
+     "label": "5 o más certificados",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.7"
+  },
+  {
+   "id": "team_engineer",
+   "kind": "choice",
+   "name": "Equipo técnico: ingeniero",
+   "pts": 5,
+   "question": "¿Cuántos certificados de obras similares de más de 5 M€ puedes aportar del ingeniero?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "1 certificado",
+     "pts": 1
+    },
+    {
+     "label": "2 certificados",
+     "pts": 2
+    },
+    {
+     "label": "3 certificados",
+     "pts": 3
+    },
+    {
+     "label": "4 certificados",
+     "pts": 4
+    },
+    {
+     "label": "5 o más certificados",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.7"
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 2,
+   "question": "¿Cuántos años adicionales de garantía puedes ofrecer sobre el año mínimo?",
+   "options": [
+    {
+     "label": "Ninguno (1 año, el mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "1 año más",
+     "pts": 0.5
+    },
+    {
+     "label": "2 años más",
+     "pts": 1
+    },
+    {
+     "label": "3 años más",
+     "pts": 1.5
+    },
+    {
+     "label": "4 años o más",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.7"
+  },
+  {
+   "id": "improvements",
+   "kind": "choice",
+   "name": "Mejoras de reducción del consumo energético",
+   "pts": 4,
+   "question": "¿Cuántas de las cuatro mejoras energéticas vas a ofertar?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "Una",
+     "pts": 1
+    },
+    {
+     "label": "Dos",
+     "pts": 2
+    },
+    {
+     "label": "Tres",
+     "pts": 3
+    },
+    {
+     "label": "Las cuatro",
+     "pts": 4
+    }
+   ],
+   "cite": "PCAP p.8–9"
+  },
+  {
+   "id": "a1",
+   "kind": "judgement",
+   "name": "2A.1 Análisis técnico del proyecto",
+   "pts": 8,
+   "how": "Dos subcriterios de 4 puntos con escala de 0, 25, 50, 75 y 100 %",
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "a2",
+   "kind": "judgement",
+   "name": "2A.2 Programación de los trabajos",
+   "pts": 8,
+   "how": "Plan con rendimientos (4), actividades críticas y riesgos (2) y certificaciones mensuales (2), con escala de 0 a 100 %",
+   "cite": "PCAP p.10–11"
+  },
+  {
+   "id": "a3",
+   "kind": "judgement",
+   "name": "2A.3 Propuesta de planificación de la obra",
+   "pts": 6,
+   "how": "Análisis de las plantas y del edificio nuevo (3) y proceso constructivo y metodología (3)",
+   "cite": "PCAP p.11–12"
+  },
+  {
+   "id": "a4",
+   "kind": "judgement",
+   "name": "2A.4 Ejecución del hormigón visto",
+   "pts": 6,
+   "how": "Tajos y métodos constructivos (3) y materiales, encofrados, juntas y controles (3)",
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "b1",
+   "kind": "judgement",
+   "name": "2B.1 Integración con las instalaciones existentes",
+   "pts": 9,
+   "how": "Tres subcriterios de 3 puntos: afecciones, soluciones de integración y continuidad de funcionamiento",
+   "cite": "PCAP p.13–14"
+  },
+  {
+   "id": "b2",
+   "kind": "judgement",
+   "name": "2B.2 Conocimiento de las instalaciones proyectadas",
+   "pts": 6,
+   "how": "Dos subcriterios de 3 puntos: identificación de instalaciones y coordinación entre especialidades",
+   "cite": "PCAP p.14"
+  },
+  {
+   "id": "b3",
+   "kind": "judgement",
+   "name": "2B.3 Conocimiento de las instalaciones actuales del edificio en uso",
+   "pts": 6,
+   "how": "Dos subcriterios de 3 puntos: identificación de lo existente y análisis de sus condicionantes",
+   "cite": "PCAP p.14–15"
+  }
+ ],
+ "judgement_threshold": {
+  "pct": 50,
+  "pts": 24.5,
+  "note": "Si la oferta no alcanza 24,50 puntos sobre los 49 de juicio de valor, queda excluida y no se abre la documentación económica.",
+  "cite": "PCAP p.15"
+ },
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.6",
+  "note": "El pliego no fija umbrales propios: remite al artículo 149 LCSP y al artículo 85 RGLCAP. Tomamos como referencia el criterio clásico del artículo 85 (más de 20 puntos porcentuales por debajo de la media de las ofertas admitidas, o más de 25 % por debajo del presupuesto si hay una sola); conviene confirmarlo por la Plataforma."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 450,
+  "note": "Estimación: estudio del proyecto, visita obligatoria, 40 páginas de memoria más 5 A3, ofertas de cinco subcontratas y plan de obra"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "provisional_pct": 0,
+  "cite": "PCAP p.20"
+ },
+ "risk_flags": [
+  {
+   "id": "visit",
+   "label": "Visita técnica obligatoria: sin el justificante la oferta queda excluida y las fechas se publican aparte",
+   "cite": "PCAP p.13 · PCAP p.17",
+   "weight": 3
+  },
+  {
+   "id": "threshold",
+   "label": "Exclusión si la memoria técnica no llega a 24,50 puntos de 49",
+   "cite": "PCAP p.15",
+   "weight": 3
+  },
+  {
+   "id": "improvements",
+   "label": "Cuatro mejoras energéticas valoradas en 112.000 € que se ejecutan sin subir el precio y sin poder modificarse",
+   "cite": "PCAP p.9",
+   "weight": 3
+  },
+  {
+   "id": "norevision",
+   "label": "Precio cerrado 18 meses sin revisión de precios",
+   "cite": "PCAP p.4–5",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades del 1 % al 10 % y 1.000 € por día en la documentación de licencia de actividad",
+   "cite": "PCAP p.21–23",
+   "weight": 2
+  },
+  {
+   "id": "subcontract",
+   "label": "Subcontratación limitada al 75 % del importe de adjudicación",
+   "cite": "PCAP p.30",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la integración con medios de otras empresas (art. 75 LCSP) mediante el Anexo IV, con compromiso de disponibilidad efectiva durante todo el contrato",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.26 · PCAP p.64 · PCAP p.66 · PCAP p.30"
+ },
+ "specific_checks": [
+  {
+   "text": "El precio y los criterios de fórmula solo van en el sobre de documentación económica: incluirlos en el técnico es causa de exclusión",
+   "cite": "PCAP p.16 · PCAP p.18"
+  },
+  {
+   "text": "La memoria técnica no puede pasar de 40 páginas A4 más 5 A3; lo que exceda no se valora",
+   "cite": "PCAP p.18"
+  },
+  {
+   "text": "Cada documento firmado electrónicamente no puede superar los 8 MB",
+   "cite": "PCAP p.16"
+  },
+  {
+   "text": "Un licitador solo puede presentar una oferta y no puede estar a la vez solo y en UTE",
+   "cite": "PCAP p.19"
+  },
+  {
+   "text": "La adscripción del equipo técnico es obligación esencial: sustituirlo exige igual cualificación y experiencia acreditadas",
+   "cite": "PCAP p.24 · PCAP p.26"
+  },
+  {
+   "text": "La oferta no puede superar los 14.359.030,73 € sin IVA; si los supera se rechaza",
+   "cite": "PCAP p.19"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -37,
+   "task": "Comprobar la clasificación C2 y C4 categoría 5 y darse de alta en la plataforma PLYCA",
+   "cite": "PCAP p.25 · PCAP p.57",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -31,
+   "task": "Descargar el proyecto del enlace de OneDrive del pliego técnico y estudiar las mediciones",
+   "cite": "PPT p.1",
+   "help": "Lista de partidas y materiales"
+  },
+  {
+   "when": -28,
+   "task": "Hacer la visita técnica obligatoria al hospital y guardar el justificante",
+   "cite": "PCAP p.13 · PCAP p.17",
+   "help": "Guía de la memoria de instalaciones"
+  },
+  {
+   "when": -20,
+   "task": "Cerrar ofertas de climatización, electricidad, fontanería, ascensores y fotovoltaica y los certificados del equipo",
+   "cite": "PCAP p.7",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -12,
+   "task": "Redactar la memoria técnica de 40 páginas A4 más 5 A3 con los siete apartados",
+   "cite": "PCAP p.18",
+   "help": "Guía de la memoria técnica"
+  },
+  {
+   "when": -5,
+   "task": "Rellenar el sobre 1: DEUC, Anexo VI, Anexo VIII y justificante de visita",
+   "cite": "PCAP p.17 · PCAP p.63–69",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Rellenar el Anexo II (precio, equipo, garantía y mejoras) y el Anexo IX y firmar los tres sobres",
+   "cite": "PCAP p.19 · PCAP p.61–62 · PCAP p.70",
+   "help": "Baja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La solvencia económica para empresas sin clasificación se fija en 14.350.436,54 €, pero el presupuesto base es 14.359.030,73 €: 8.594,19 € de diferencia sin explicar",
+   "cite": "PCAP p.3 · PCAP p.26"
+  },
+  {
+   "text": "La solvencia técnica se pide por 9.566.957,694 €, con tres decimales en un importe en euros",
+   "cite": "PCAP p.26"
+  },
+  {
+   "text": "El Anexo XII remite al «PUNTO 32 del Cuadro de Características» para la declaración de no estar de baja en el IAE, pero ese punto no la regula",
+   "cite": "PCAP p.25 · PCAP p.73"
+  },
+  {
+   "text": "El PCAP no indica en qué sobre van el Anexo VIII (condiciones especiales) ni el Anexo XIII (declaración de ausencia de conflicto de intereses)",
+   "cite": "PCAP p.17–21 · PCAP p.69 · PCAP p.74"
+  },
+  {
+   "text": "La visita es obligatoria y su justificante excluyente, pero las fechas de los tres días de visita no están fijadas en el pliego",
+   "cite": "PCAP p.13"
+  },
+  {
+   "text": "El régimen de ofertas anormalmente bajas remite al artículo 149 LCSP y al 85 RGLCAP sin fijar porcentajes para este contrato",
+   "cite": "PCAP p.6"
+  }
+ ]
+}

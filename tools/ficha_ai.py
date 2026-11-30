@@ -29,7 +29,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import sample_ficha as S  # noqa: E402
 sys.path.insert(0, str(ROOT / "tenders" / "ti"))
-import ti_rules  # noqa: E402  (the selector's CPV/title rules keep the AI's «interés TI» score honest)  (feed reading and document download, already proven against PLACSP's WAF)
+import ti_rules  # noqa: E402
+sys.path.insert(0, str(ROOT / "tenders" / "obras"))
+import obras_rules  # noqa: E402  (free labels of the 5 ways to read a works tender, given to the AI as hints)  (the selector's CPV/title rules keep the AI's «interés TI» score honest)  (feed reading and document download, already proven against PLACSP's WAF)
 import ficha_render as R  # noqa: E402
 
 EXAMPLE = ROOT / "tenders" / "fichas" / "20957771"
@@ -41,6 +43,13 @@ MAX_CHARS = int(os.environ.get("FICHA_MAX_CHARS", "2400000"))  # ~700k tokens of
 PRICES = {  # $ per million tokens: input, output, cache read (cache write = 1.25 x input)
     "claude-opus-5-5": (4.0, 20.0, 0.20), "claude-sonnet-5-5": (2.0, 10.0, 0.10), "claude-haiku-5-5": (0.10, 0.50, 0.01),
 }
+FLUENCE = MODEL.startswith("fluence:")  # FICHA_MODEL="fluence:<catalog id>": any model through Fluence Inference (OpenAI-compatible)
+FLUENCE_A = MODEL.startswith("anthropic/")  # Fluence's Anthropic-compatible API (model ids like anthropic/claude-opus-5.5): answers cut at ~20k tokens are glued together
+FLUENCE_A_PRICES = {  # $ per million tokens quoted on 29-11-2026 (input, output, cache read); quoted, the bill can differ
+    "anthropic/claude-opus-5.5": (0.90, 4.50, 0.045), "anthropic/claude-sonnet-5.5": (0.45, 2.25, 0.0225), "anthropic/claude-haiku-5.5": (0.0554, 0.277, 0.0055),
+}
+if FLUENCE or FLUENCE_A:
+    BATCH = False  # the Batch API is Anthropic's; Fluence answers each request directly
 LONG = {"claude-haiku-5-5": (100_000, 5.0)}  # Haiku 5.5: prompts over 100k tokens cost 5x ($0.50 / $2.50 per M)
 EUR_PER_USD = float(os.environ.get("EUR_PER_USD", "0.92"))
 CODE = {"Legal": "PCAP", "Technical": "PPT", "General": "ANU"}
@@ -77,6 +86,140 @@ subcontratación o UTE, penalidades, dudas o contradicciones de los pliegos…),
 "faq": lista de {{"q": pregunta corta, "a": respuesta clara de 1 a 4 frases con cifras exactas, "cite": cita en el formato de la ficha (ej. «PCAP 12 · PPT 3»)}}.
 No repitas la misma pregunta con otras palabras. Si el pliego no lo dice, no hagas la pregunta.
 """
+
+OBRAS = os.environ.get("FICHA_OBRAS", "") in ("1", "true", "yes", "pro")  # add the «Para quién es esta obra» section: the 5 ways (oficio, material, capacidad, tipo, tecnología)
+# token saver: send only the pages that matter so the whole prompt stays under ~100k tokens (Haiku 5.5 costs 5x above 100k)
+SMART = OBRAS or os.environ.get("FICHA_SMART", "") in ("1", "true", "yes")
+SMART_CHARS = int(os.environ.get("FICHA_SMART_CHARS", "150000"))  # pliego text runs ~2.2 characters per token: ~70k tokens of documents + ~15k of instructions (29-11 test: 240k chars gave 120k-tokens prompts)
+TRADE_KEYS = {k: v[0] for k, v in obras_rules.TRADES.items()}
+TECH_KEYS = {k: v[0] for k, v in obras_rules.TECH.items()}
+KIND_KEYS = ["nueva", "rehabilitacion", "reforma", "ampliacion", "urbanizacion", "carreteras", "agua", "instalaciones", "mantenimiento", "demolicion"]
+GREEN_KEYS = ["eficiencia", "renovables", "accesibilidad", "patrimonio", "vivienda", "educativo", "sanitario", "deportivo", "economia_circular", "adaptacion_climatica"]
+OBRAS_PROMPT = f"""
+
+SECCIÓN EXTRA «obras» (Para quién es esta obra), OBLIGATORIA en esta tanda
+Esta ficha la leerán constructoras, subcontratas, instaladores, fabricantes y distribuidores de materiales e integradores de tecnología.
+Lee el presupuesto del proyecto (resumen por capítulos), las mediciones y la memoria si vienen en los documentos, y añade a la ficha la clave «obras»:
+"obras": {{
+ "who": lista de 3 a 6 tipos de empresa a los que interesa esta obra, en orden (ej. «Constructora general con clasificación C», «Instalador de climatización», «Fabricante de carpintería de aluminio»),
+ "budget_source": de dónde salen los importes por partida (ej. «Resumen de presupuesto por capítulos, PRES p.2») o «Los documentos no incluyen el presupuesto por capítulos»,
+ "pem": presupuesto de ejecución material en euros (número) o null; "pem_cite",
+ "trades": FORMA 1, por oficio o partida: lista de {{"key" (solo de {json.dumps(TRADE_KEYS, ensure_ascii=False)}, o "otros"), "label" (nombre del capítulo tal como lo llama el proyecto),
+   "eur" (importe del capítulo en PEM, número o null), "pct" (% sobre el PEM, número o null), "estimate" (true si es estimación tuya), "text" (qué incluye, 1 frase), "cite"}}, de mayor a menor importe.
+   Si no hay presupuesto por capítulos, estima las partidas principales con estimate=true y dilo en text. No dejes la lista vacía si es una obra.
+ "materials": FORMA 2, por producto o material: lista (máx. 10) de {{"label" (producto), "qty" (cantidad con unidad, texto, o «»), "eur" (número o null), "spec" (requisito técnico clave), "brands" (marcas o modelos que cita el proyecto, literal, con «o equivalente» si lo dice; lista vacía si no cita), "cite"}}: los productos que un fabricante o distribuidor querría vender (ascensores, placas solares, aerotermia, aislamiento, carpintería, luminarias, prefabricados, mezclas bituminosas, tuberías…),
+ "capacity": FORMA 3, por capacidad de la empresa: {{
+   "classification": lista de {{"group", "subgroup", "category", "text" (qué significa en sencillo, ej. «C2 categoría 4: estructuras de fábrica u hormigón, obras de 840.000 a 2.400.000 € al año»), "cite"}}; vacía si no se exige,
+   "classification_required": true si es obligatoria, false si es alternativa a la solvencia o no se pide,
+   "solvency": lista de [etiqueta, texto, cita] (volumen de negocio, obras similares en los últimos 5–10 años, jefe de obra y equipo, medios, certificados ISO),
+   "routes": lista de 3 {{"route": «solo» | «UTE» | «subcontrata», "fit": «sí» | «depende» | «difícil», "text": para qué empresa es viable esa vía y por qué (1–2 frases)}},
+   "subcontracting": límites y condiciones de subcontratación (porcentaje máximo, partes críticas, pagos a subcontratistas), con cita, o «El pliego no lo limita»
+ }},
+ "kind": FORMA 4, tipo de obra y sostenibilidad: {{"main": una de {json.dumps(KIND_KEYS)}, "tags": lista de las que apliquen de {json.dumps(GREEN_KEYS)},
+   "funds": {{"source": «NextGenerationEU / PRTR» | «FEDER» | «FEADER» | «Otros fondos UE» | «Fondos propios» | «No consta», "text" (programa, obligaciones como DNSH, publicidad, etiquetado, hitos), "cite"}},
+   "green": lista de [etiqueta, texto, cita] (calificación energética antes y después, ahorro de energía o CO2, residuos, criterios ambientales que puntúan), "text": 1–2 frases para un especialista en rehabilitación o eficiencia}},
+ "tech": FORMA 5, tecnología dentro de la obra: {{"score" (0–100: 0 nada; 20 instalaciones básicas de telecomunicaciones; 50 una parte clara es tecnología; 80+ la obra es sobre todo tecnología),
+   "items": lista de {{"key" (solo de {json.dumps(TECH_KEYS, ensure_ascii=False)}), "label", "eur" (número o null), "estimate" (bool), "text" (qué se instala, con cantidades y requisitos), "cite"}},
+   "text": 1–2 frases para un integrador TI o de seguridad (qué puede ofrecer y a quién: a la constructora como subcontrata o en UTE)}}
+}}
+Usa solo lo que dicen los documentos; si una forma no aplica (ej. no hay tecnología), deja la lista vacía y explícalo en text. Nada de marcas que el proyecto no cite.
+Los importes del presupuesto por capítulos son de ejecución material (PEM); dilo si es así. Las pistas «Etiquetas previas» de abajo son automáticas y pueden fallar: corrígelas.
+
+CLAVE EXTRA «faq» en la ficha, OBLIGATORIA: las 8 a 10 preguntas que de verdad haría una constructora, una subcontrata o un fabricante antes de presentarse a ESTA obra
+(clasificación y solvencia, importes por capítulo, plazo de ejecución, materiales exigidos, subcontratación, criterios y mejoras que puntúan, penalidades, revisión de precios, visita a la obra…),
+contestadas solo con lo que dicen los documentos. "faq": lista de {{"q", "a" (1 a 4 frases con cifras exactas), "cite"}}. Si el pliego no lo dice, no hagas la pregunta.
+"""
+PRO = os.environ.get("FICHA_PRO", "") in ("1", "true", "yes") or os.environ.get("FICHA_OBRAS", "") == "pro"  # «ficha Opus»: executive report, traps, envelopes, technical-report guide, partners (Emilio 29-11)
+PRO_PROMPT = """
+
+CLAVE EXTRA «pro» en la ficha, OBLIGATORIA en esta tanda: lo que necesita quien PREPARA la oferta y el gerente que decide. Todo con cita de página.
+"pro": {
+ "exec": INFORME EJECUTIVO para dirección (¿vamos o no vamos?): {
+   "go": «sí» | «depende» | «no» (para una empresa típica de las de «who»), "for_whom": para qué empresa es un «sí» (1 frase),
+   "why": 2–3 frases con las razones decisivas (importe, competencia esperable, dónde se ganan los puntos, riesgo),
+   "bid_cost": {"eur_min", "eur_max" (números: coste de preparar la oferta: horas de técnicos y estudio de costes, memoria técnica, garantía provisional si la hay, visitas; estimación tuya), "text": cómo lo has calculado (1 frase)},
+   "margin": {"pct_min", "pct_max" (números: margen bruto razonable sobre el precio si se gana con una baja normal para este tipo de obra; estimación), "text": de qué depende (1 frase)},
+   "top_risks": las 3 cosas que pueden hacer perder dinero o quedar excluido, frases cortas,
+   "plan": lista de 4–7 {"when": fecha «AAAA-MM-DD» calculada desde hoy y el cierre, "what": tarea (decidir, visitar la obra, preguntas, pedir avales y seguros, cerrar UTE o subcontratas, firmar y presentar)}
+ },
+ "traps": TRAMPAS Y RIESGOS OCULTOS, 4–10 {"level": «rojo» (puede excluirte o costarte mucho dinero) | «ámbar» (vigílalo) | «verde» (mejor de lo habitual), "h": título corto, "text": qué dice el pliego y por qué importa, en 1–2 frases con cifras, "cite"}:
+   penalidades altas, subrogación de personal, avales y retenciones, plazos de ejecución o de pago irreales, revisión de precios excluida, mejoras gratuitas, criterios que favorecen a quien ya conoce la obra, obligaciones caras escondidas en anexos, causas de exclusión fáciles de pisar. Ordena de rojo a verde. No repitas «errors».
+ "envelopes": CHECKLIST DE LA OFERTA, los sobres o archivos electrónicos EXACTOS que pide este pliego: lista de {"name": nombre literal del sobre (ej. «Sobre 1: documentación administrativa»), "how": formato, firma electrónica y límites de páginas (1 frase),
+   "docs": lista de {"name": documento, "text": qué poner y avisos (1 frase), "model": anexo o modelo del pliego que hay que usar (ej. «Anexo III») o «», "cite"}}. No mezcles en un sobre lo que el pliego prohíbe adelantar (precio en el sobre técnico = exclusión): dilo en "how".
+ "memoria": GUÍA DE LA MEMORIA TÉCNICA, un objeto por cada criterio de JUICIO DE VALOR (lista vacía si no hay): {"criterion": nombre, "pts": número, "limit": páginas, letra o formato máximo («» si no lo dice),
+   "outline": 4–8 apartados del índice recomendado en el orden en que el pliego los valora, "evidence": 2–5 pruebas o datos que hay que aportar (planos, cronograma, certificados, fotos, equipos), "tips": qué distingue una memoria de máxima puntuación de una normal según el pliego (1–2 frases), "cite"}.
+ "partners": SOCIOS: {"needs": lista de 1–4 {"profile": qué tipo de socio o subcontrata busca una empresa que no llega sola (ej. «Empresa con clasificación G-4 cat. 5 para UTE»), "why": qué requisito o criterio cubre, "route": «UTE» | «subcontrata» | «medios externos (art. 75 LCSP)»},
+   "email": {"subject", "body": correo breve (6–10 líneas, de usted, sin nombres propios, con huecos [Nombre] [Empresa]) para proponer a ese socio presentarse juntos a ESTA obra, con importe, plazo de cierre y qué aporta cada uno}}
+}
+Las estimaciones (coste de ofertar, margen) márcalas como tales en text; el resto, solo lo que dicen los documentos.
+"""
+RICH = os.environ.get("FICHA_RICH", "") in ("1", "true", "yes")  # models below Claude (DeepSeek…): add a top-quality works example made by Opus and a detailed style guide
+RICH_EXAMPLE = ROOT / "tenders" / "fichas_compare" / "opus-pro" / "20705985"  # Ávila, works «pro» ficha written by Claude Opus 5.5 (Emilio liked it, 29-11)
+RICH_PROMPT = """
+
+=== GUÍA DE CALIDAD (OBLIGATORIA): cómo escribe nuestro mejor analista ===
+Tu ficha se publica junto a otras escritas por nuestro mejor analista. Debe estar a su altura. Abajo tienes una ficha suya COMPLETA de otra obra
+(Ávila, licitación 20705985) con las claves «obras», «pro» y «faq»: úsala como patrón de estructura, extensión, tono y detalle. NO copies sus datos: todo lo de tu ficha sale de los documentos de TU licitación.
+
+1. EXTENSIÓN MÍNIMA (si los documentos lo permiten):
+   - sections: what 5–8 filas; money 6–10; can 5–8; win una fila por criterio con sus puntos y cómo se reparten; when 5–8; risk 3–5 grupos con 2–4 filas cada uno; errors todas las contradicciones que veas.
+   - pro.traps 7–10 (al menos 2 «rojo» y 1 «verde»); pro.envelopes todos los sobres con TODOS sus documentos; pro.memoria un objeto por cada criterio de juicio de valor, con 4–8 apartados; pro.exec.plan 6–7 hitos con fechas reales entre hoy y el cierre; partners 2–4 perfiles y el correo completo.
+   - obras.trades 6–10 capítulos con importes y % si el presupuesto los da; obras.materials 6–10 productos con cantidades; faq 8–10.
+2. CADA FRASE DICE ALGO CONCRETO: cifra, plazo, porcentaje, página. Prohibido el relleno («es importante revisar el pliego», «conviene estudiar bien la oferta»). Mal: «Hay penalidades por retraso». Bien: «0,60 € por cada 1.000 € de precio y día de retraso; a partir del 5 % del precio, el Ayuntamiento puede resolver el contrato (PCAP 24)».
+3. CITAS: cada fila, trampa, documento del sobre, criterio, apartado y FAQ lleva su cita «CÓDIGO página» copiada de las marcas «--- [CÓDIGO p.N] ---». Si no encuentras la página, no inventes el dato.
+4. VEREDICTO Y RESUMEN EJECUTIVO: verdict.text empieza por PARA QUIÉN es (tipo de empresa, clasificación, tamaño) y sigue con dónde se gana (puntos) y el riesgo principal, 4–6 frases. pro.exec.why da razones decisivas con números. go = «depende» si la respuesta cambia según la empresa.
+5. «Dónde se decide»: explica qué criterios conseguirá casi todo el mundo (por ejemplo plazos o garantías con puntos máximos fáciles) y cuáles marcan la diferencia, con los puntos de cada uno.
+6. TRAMPAS: cada una con el hecho del pliego + por qué cuesta dinero o excluye + qué hacer, en 1–2 frases. Busca en anexos y cláusulas finales: precio cerrado, sin revisión de precios, errores del proyecto a cargo del contratista, marcas sin «o equivalente», adelantar datos de un sobre en otro, plazos y garantías ofrecidos que luego son obligatorios, mano de obra publicada, visita, tramitación anticipada.
+7. COHERENCIA (compruébalo antes de responder): los puntos de reglas.criteria suman 100 y coinciden con sections.win y con el gráfico; judgement_pts = suma de los criterios de juicio de valor; importes con y sin IVA cuadran; la fecha de cierre es la misma en ficha, reglas y plan; ninguna fecha del plan es posterior al cierre; las rutas de capacity coinciden con verdict y partners.
+8. LENGUAJE: español de España, frases cortas, de tú en la ficha y de usted en el correo; explica las siglas la primera vez (UTE, PEM, LCSP, DEUC). Titular periodístico con verbo y cifra.
+9. JSON: un único objeto válido y COMPLETO, sin comentarios, sin comas finales, comillas dobles, números sin separador de miles (7255862.55). Termina siempre de cerrar todas las llaves.
+"""
+
+PATRON = ROOT / "tenders" / "patron"  # master copy of the quality guides (mirrored in the anchor folder licitaciones-anclaje/10_PATRON_DEEPSEEK)
+if (PATRON / "guia_calidad.md").exists():
+    RICH_PROMPT = "\n\n" + (PATRON / "guia_calidad.md").read_text(encoding="utf-8").strip() + "\n"
+RICH_FORMS = {  # one Opus ficha per «forma», to show what a top-quality «obras» block looks like (29-11 tests)
+    "20934363": "FORMA 1 por oficio o partida (Elche: presupuesto por capítulos completo)",
+    "20957958": "FORMA 2 por producto o material (Manzanares)",
+    "21008166": "FORMA 4 tipo de obra, sostenibilidad y fondos UE (Gran Canaria, NextGenerationEU)",
+    "20980211": "FORMA 5 tecnología dentro de la obra (puerto de Benalmádena)",
+}
+RICH_FORMS_PROMPT = """
+
+=== LAS CINCO FORMAS DE LA SECCIÓN «obras»: reglas de calidad (OBLIGATORIAS) ===
+FORMA 1, por oficio o partida (trades):
+ - Copia los capítulos con su importe EXACTO de PEM tal como lo da el resumen de presupuesto o los totales de capítulo. Ordena de mayor a menor.
+ - La suma de los "eur" no puede pasar del PEM. Si solo encuentras algunos capítulos, añade una fila «Resto de capítulos (…)» con PEM menos lo encontrado, estimate=true, y di en text qué incluye.
+ - Nunca inventes un porcentaje sin importe: pct = eur / PEM x 100 con 2 decimales. Si no hay importe, eur=null y pct=null, estimate=true y explícalo.
+FORMA 2, por producto o material (materials):
+ - qty es cantidad + unidad copiada de las mediciones («1.250 m²», «6 ud», «49,335 m²»). Si no hay número, qty = «» (nunca solo la unidad).
+ - spec: el requisito técnico literal más útil para el fabricante (clase, resistencia, eficiencia, RF, norma). brands: marcas literales del proyecto, con «o equivalente» si lo dice.
+FORMA 3, por capacidad de la empresa (capacity):
+ - classification: grupo, subgrupo y categoría exactos y en text qué significa con la horquilla anual de la categoría. classification_required según el pliego (y según el valor estimado: más de 500.000 € en obras = obligatoria para españolas).
+ - routes: las tres vías (solo, UTE, subcontrata) coherentes con verdict y pro.partners. subcontracting: porcentaje máximo y condiciones con cita, o «El pliego no lo limita» si de verdad no lo dice.
+FORMA 4, tipo de obra, sostenibilidad y fondos (kind):
+ - funds.source solo si los documentos citan el programa (NextGenerationEU/PRTR, FEDER…); si no, «Fondos propios» o «No consta». Si hay fondos UE, explica DNSH, publicidad e hitos.
+ - green: solo datos medibles del proyecto (calificación energética, kWp de fotovoltaica, ahorro, residuos), con cita.
+FORMA 5, tecnología dentro de la obra (tech):
+ - score según el PESO de la tecnología en el PEM: menos del 1 % → 10–20; 1–5 % → 20–35; 5–20 % → 40–60; más del 20 % → 60–80; obra casi toda tecnológica → 80–100. Sin tecnología → 0–10.
+ - items: solo instalaciones de tecnología (red y cableado, BMS/KNX, CCTV, accesos, megafonía, audiovisuales, sensores). La fotovoltaica y la climatización son energía/instalaciones, no TI, salvo su control o monitorización.
+ - text: qué puede ofrecer un integrador y a quién (a la constructora como subcontrata o en UTE), con los importes.
+MEMORIA TÉCNICA (pro.memoria.limit): copia el límite literal (páginas, letra, formato). Si el pliego no lo dice, deja «» (cadena vacía), sin frases.
+Ejemplos reales de la sección «obras» de nuestro mejor analista, una por forma (NO copies sus datos, son otras obras):
+"""
+if (PATRON / "cinco_formas.md").exists():
+    RICH_FORMS_PROMPT = "\n\n" + (PATRON / "cinco_formas.md").read_text(encoding="utf-8").strip() + "\n"
+
+OBRAS_HINT_WORDS = {  # page selection: words that make a page worth sending (lower case, no accents)
+    "budget": r"resumen (general )?de(l)? presupuesto|presupuesto de ejecucion material|ejecucion material|resumen por capitulos|capitulo [0-9ivx]+|total capitulo|p\.?e\.?m\b|gastos generales|beneficio industrial",
+    "capacity": r"clasificacion|grupo [a-k]\b|subgrupo|categoria [1-6]\b|solvencia|volumen anual de negocios|obras (de igual o similar|similares)|jefe de obra|subcontrat",
+    "award": r"criterios? de adjudicacion|puntuacion|puntos|formula|oferta anormal|desproporcionad|mejoras",
+    "funds": r"next ?generation|prtr|mrr|plan de recuperacion|feder|feader|fondos europeos|dnsh|danos significativos|etiquetado (verde|digital)",
+    "green": r"calificacion energetica|certificado de eficiencia|demanda energetica|emisiones|co2|kwh|residuos de construccion|economia circular",
+    "tech": r"domotic|bms\b|gestion tecnica|cableado estructurado|red de datos|wifi|fibra optica|videovigilancia|cctv|control de accesos|intrusion|megafonia|\bbim\b|sensor|telegestion|scada|knx|ict\b",
+    "materials": r"o equivalente|marca|modelo|fabricante|ascensor|fotovolt|aerotermia|bomba de calor|aislamiento|carpinteria|luminaria|prefabricad|mezcla bituminosa|tuberia",
+    "time": r"plazo de ejecucion|plazo de garantia|programa de trabajo|revision de precios|penalidad|visita",
+}
 
 
 # ---------- 1. which tenders ----------
@@ -304,8 +447,74 @@ def fetch(eid, entry, cfs, ds):
     return idx, parts
 
 
+def select_pages(parts, budget):
+    """Token saver for long works projects: keep every page of the announcement, the PCAP and its annexes (requirements,
+    criteria, money), then the pages of the rest (PPT, project: memoria, mediciones, presupuesto) that carry the facts the
+    ficha needs (budget by chapters, classification, funds, technology, materials), best first, until the budget is used.
+    Pages with almost no text (plans, covers) are skipped. -> {code: set(page numbers)}, and what was left out, per document."""
+    keep, used, cand = {}, 0, []
+    if sum(len(re.sub(r"[ \t]{2,}", " ", t)) for p in parts for t in p["pages"]) <= budget:  # small file: send it all
+        return {p["code"]: set(range(1, len(p["pages"]) + 1)) for p in parts}, {}
+    # short documents (1-3 pages: summary of the budget, cuadro de características, DEUC notes) always go whole: cheap and often the key numbers
+    core = [p for p in parts if p["code"].startswith(("PCAP", "ANU")) or len(p["pages"]) <= 3]
+    rest = [p for p in parts if p not in core]
+    for p in core:
+        for i, t in enumerate(p["pages"], 1):
+            n = len(re.sub(r"[ \t]{2,}", " ", t))
+            if n < 150:
+                continue
+            if used + n > budget * 0.6:  # a huge PCAP never eats the whole budget: the rest competes below
+                cand.append((1, p["code"], i, n))
+                continue
+            keep.setdefault(p["code"], set()).add(i); used += n
+    for p in rest:
+        # a budget / mediciones document (most pages with «capítulo», «presupuesto»…, whatever the file is called)
+        bud = sum(1 for t in p["pages"] if re.search(OBRAS_HINT_WORDS["budget"], obras_rules.norm(t)))
+        budget_doc = len(p["pages"]) >= 8 and bud >= 0.3 * len(p["pages"]) or bool(re.search(r"presupuesto|medicion", obras_rules.norm(p.get("name", ""))))
+        for i, t in enumerate(p["pages"], 1):
+            tt = obras_rules.norm(t)
+            n = len(re.sub(r"[ \t]{2,}", " ", t))
+            if n < 200:
+                continue
+            sc = sum(6 if k == "budget" else 3 if k in ("capacity", "funds") else 2 if k in ("tech", "award", "green") else 1
+                     for k, rx in OBRAS_HINT_WORDS.items() if re.search(rx, tt))
+            if re.search(r"resumen (general )?(de(l)? )?presupuesto|resumen por capitulos|resumen de capitulos|presupuesto de ejecucion material asciende", tt):
+                sc += 12  # the one page with every chapter and its amount: the trades section depends on it (29-11 pilot: sent 0 of 197 budget pages)
+            if budget_doc and i > len(p["pages"]) - 4:
+                sc += 8  # the chapter summary is usually on the last pages of the budget document
+            if i <= 3:  # first pages: index, object, summary of the project
+                sc += 2
+            if p["code"].startswith("PPT") and i <= 15:
+                sc += 1
+            if sc:
+                cand.append((sc, p["code"], i, n))
+    for sc, code, i, n in sorted(cand, key=lambda x: (-x[0], x[3])):
+        if used + n > budget:
+            continue
+        keep.setdefault(code, set()).add(i); used += n
+    skipped = {}
+    for p in parts:
+        k = keep.get(p["code"], set())
+        if len(k) < len(p["pages"]):
+            skipped[p["code"]] = (len(p["pages"]) - len(k), len(p["pages"]))
+    return keep, skipped
+
+
 def doc_block(parts):
-    """All the text, page by page, inside the character budget. Anything left out is listed (never silently cut)."""
+    """All the text, page by page, inside the character budget. Anything left out is listed (never silently cut).
+    With SMART, only the pages chosen by select_pages (each page keeps its real number, so citations stay right)."""
+    if SMART:
+        keep, skipped = select_pages(parts, min(SMART_CHARS, MAX_CHARS))
+        out = []
+        for p in sorted(parts, key=lambda p: (0 if p["code"].startswith("ANU") else 1 if p["code"].startswith("PCAP") else 2 if p["code"].startswith("ANX") else 3)):
+            pages = sorted(keep.get(p["code"], ()))
+            sk = skipped.get(p["code"])
+            out.append(f'\n\n===== DOCUMENTO {p["code"]}: {p["name"]} ({len(p["pages"])} páginas'
+                       + (f'; se incluyen {len(pages)}, el resto son planos, portadas o páginas sin datos para la ficha' if sk else '') + ') =====\n')
+            for i in pages:
+                t = re.sub(r"[ \t]{2,}", " ", p["pages"][i - 1]).strip()  # layout spaces cost tokens and say nothing
+                out.append(f"\n--- [{p['code']} p.{i}] ---\n{t}")
+        return "".join(out), [], {k: f"{v[1] - v[0]} de {v[1]} páginas" for k, v in skipped.items()}
     order = sorted(parts, key=lambda p: (0 if p["code"].startswith("PCAP") else 1 if p["code"].startswith("ANX") else 2 if p["code"].startswith("PPT") else 3))
     left, out, cut = MAX_CHARS, [], []
     for p in order:
@@ -319,7 +528,7 @@ def doc_block(parts):
                 break
             out.append(f"\n--- [{p['code']} p.{i}] ---\n{t}")
             left -= len(t) + 20
-    return "".join(out), cut
+    return "".join(out), cut, {}
 
 
 # ---------- 3. the model ----------
@@ -372,10 +581,37 @@ lots[].budget sin IVA y que cuadre con la ficha, deadline igual que en la ficha.
 
 === EJEMPLO: reglas.json de la licitación 20957771 ===
 {ex_r}
-""" + (TI_PROMPT if TI else "")
+""" + (TI_PROMPT if TI else "") + (OBRAS_PROMPT if OBRAS else "") + (PRO_PROMPT if PRO else "") + (rich_block() if RICH else "")
+
+
+def rich_block():
+    ex = json.loads((RICH_EXAMPLE / "ficha.json").read_text(encoding="utf-8")) if "20705985" not in os.environ.get("FICHA_IDS", "") else {}
+    for k in ("files", "pages_selected", "reviewed", "updated"):
+        ex.pop(k, None)
+    skip = set(re.split(r"[,\s]+", os.environ.get("FICHA_IDS", "")))  # never show the model a ficha of the tender it is writing
+    forms = ""
+    for eid, what in RICH_FORMS.items():
+        fp = ROOT / "tenders" / "fichas" / eid / "ficha.json"
+        if eid not in skip and fp.exists():
+            ob = json.loads(fp.read_text(encoding="utf-8")).get("obras")
+            if ob:
+                forms += f"\n--- {what} ---\n" + json.dumps(ob, ensure_ascii=False) + "\n"
+    return (RICH_PROMPT + (RICH_FORMS_PROMPT + forms if OBRAS else "") + "\n=== FICHA DE CALIDAD MÁXIMA (obra de Ávila 20705985, mismo formato que debes devolver en «ficha») ===\n"
+            + json.dumps(ex, ensure_ascii=False, indent=1)
+            + "\n\n=== SUS REGLAS (reglas.json de Ávila 20705985) ===\n" + (RICH_EXAMPLE / "reglas.json").read_text(encoding="utf-8"))
 
 
 def price(usage):
+    if FLUENCE_A:
+        pin, pout, pc = FLUENCE_A_PRICES.get(MODEL, FLUENCE_A_PRICES["anthropic/claude-sonnet-5.5"])
+        c = usage.get("cache_read_input_tokens", 0)
+        return round(((usage.get("input_tokens", 0) + usage.get("cache_creation_input_tokens", 0)) * pin + c * pc + usage.get("output_tokens", 0) * pout) / 1e6, 4)
+    if FLUENCE:  # Fluence prices vary by route: FLUENCE_PRICES="in,out,cache" ($/M) for the estimate; the real spend is on the Fluence panel (Uso)
+        if usage.get("usd_reported"):
+            return round(usage["usd_reported"], 4)
+        pin, pout, pc = (float(x) for x in os.environ.get("FLUENCE_PRICES", "0,0,0").split(","))
+        c = usage.get("cache_read_input_tokens", 0)
+        return round(((usage.get("input_tokens", 0) - c) * pin + c * pc + usage.get("output_tokens", 0) * pout) / 1e6, 4)
     if MODEL.startswith("kimi"):  # Moonshot list price, $ per million tokens (override with KIMI_PRICES="in,out,cache")
         pin, pout, pc = (float(x) for x in os.environ.get("KIMI_PRICES", "2.00,10.00,0.20").split(","))
         c = usage.get("cache_read_input_tokens", 0)
@@ -460,16 +696,27 @@ def call_cf(system, messages, usage):
     return out, "end"
 
 
+def oa_conf():
+    """(name, key, base URL, model id, max output tokens) of the OpenAI-compatible provider: Fluence Inference or Kimi."""
+    if FLUENCE:
+        return ("fluence", os.environ.get("FLUENCE_API_KEY", "").strip(), os.environ.get("FLUENCE_BASE_URL", "https://api.fluence.cloud/v1"),
+                MODEL.split(":", 1)[1], int(os.environ.get("FLUENCE_MAX_TOKENS") or "64000"))
+    return ("kimi", os.environ.get("KIMI_API_KEY", "").strip(), os.environ.get("KIMI_BASE_URL", "https://api.moonshot.ai/v1"),
+            MODEL, int(os.environ.get("KIMI_MAX_TOKENS", "32000")))
+
+
 def call_kimi(system, messages, usage):
-    """Kimi (Moonshot AI) through its OpenAI-compatible API, same prompts. Streamed so long answers do not time out."""
+    """Kimi (Moonshot AI) or Fluence Inference through the OpenAI-compatible API, same prompts. Streamed so long answers do not time out."""
     import urllib.request
     import urllib.error
-    key = os.environ["KIMI_API_KEY"].strip()
-    base = os.environ.get("KIMI_BASE_URL", "https://api.moonshot.ai/v1")
+    name, key, base, model_id, max_out = oa_conf()
     flat = [{"role": "system", "content": system}] + [
         {"role": m["role"], "content": m["content"] if isinstance(m["content"], str) else "".join(b["text"] for b in m["content"])} for m in messages]
-    body = json.dumps({"model": MODEL, "messages": flat, "max_tokens": int(os.environ.get("KIMI_MAX_TOKENS", "32000")),
-                       "stream": True, "stream_options": {"include_usage": True}}).encode()
+    req_body = {"model": model_id, "messages": flat, "max_tokens": max_out, "stream": True, "stream_options": {"include_usage": True}}
+    if "kimi" in model_id.lower() and os.environ.get("KIMI_THINKING", "no") != "yes":
+        req_body["thinking"] = {"type": "disabled"}  # Kimi K3 thinks by default and the thinking ate the whole answer (29-11 test: empty JSON, stop=length)
+    req_body.update(json.loads(os.environ.get("OA_EXTRA") or "{}"))
+    body = json.dumps(req_body).encode()
     for attempt in range(4):
         try:
             req = urllib.request.Request(base + "/chat/completions", data=body, headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
@@ -484,6 +731,9 @@ def call_kimi(system, messages, usage):
                         piece = (ch.get("delta") or {}).get("content")
                         if piece:
                             text.append(str(piece))
+                        rc = (ch.get("delta") or {}).get("reasoning_content") or (ch.get("delta") or {}).get("reasoning")
+                        if rc:
+                            usage["reasoning_chars"] = usage.get("reasoning_chars", 0) + len(str(rc))
                         if ch.get("finish_reason"):
                             stop = ch["finish_reason"]
                             u = ch.get("usage") or u
@@ -491,12 +741,17 @@ def call_kimi(system, messages, usage):
             break
         except urllib.error.HTTPError as e:
             msg = e.read()[:300].decode("utf-8", "replace")
-            print("kimi http", e.code, msg, flush=True)
+            print(name, "http", e.code, msg, flush=True)
+            if e.code == 400 and "protection_unavailable" in msg and attempt < 3:  # Fluence's security check timed out under load (29-11): wait and ask again
+                print(name, "protection_unavailable, retry", attempt + 1, flush=True)
+                usage["protection_retries"] = usage.get("protection_retries", 0) + 1
+                time.sleep(60 * (attempt + 1))
+                continue
             if e.code in (400, 401, 402, 403, 404) or attempt == 3:
-                raise RuntimeError(f"kimi {e.code}: {msg}")
+                raise RuntimeError(f"{name} {e.code}: {msg}")
             time.sleep(30 * (attempt + 1))
         except Exception as e:  # noqa: BLE001
-            print("kimi retry", attempt, type(e).__name__, str(e)[:200], flush=True)
+            print(name, "retry", attempt, type(e).__name__, str(e)[:200], flush=True)
             if attempt == 3:
                 raise
             time.sleep(30 * (attempt + 1))
@@ -504,11 +759,84 @@ def call_kimi(system, messages, usage):
     usage["cache_read_input_tokens"] = usage.get("cache_read_input_tokens", 0) + (u.get("cached_tokens") or (u.get("prompt_tokens_details") or {}).get("cached_tokens") or 0)
     usage["output_tokens"] = usage.get("output_tokens", 0) + (u.get("completion_tokens") or 0)
     usage["calls"] = usage.get("calls", 0) + 1
+    if u.get("cost") is not None:  # some OpenAI-compatible routers report the charged amount
+        usage["usd_reported"] = round(usage.get("usd_reported", 0) + float(u.get("cost") or 0), 6)
+    print(name, "answer:", len("".join(text)), "characters, stop =", stop, "usage =", u, "reasoning chars =", usage.get("reasoning_chars", 0), flush=True)
     return "".join(text), ("max_tokens" if stop == "length" else stop)
 
 
+def call_fluence(client, system, messages, usage):
+    """Fluence's Anthropic-compatible /v1/messages. No batch, no beta headers, at most 20,000 output tokens per answer:
+    when an answer is cut, ask the model to go on and glue the pieces together."""
+    sysb = [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}]
+    msgs, pieces, stop = list(messages), [], "end_turn"
+    for part in range(int(os.environ.get("FLUENCE_PARTS", "4"))):
+        for attempt in range(4):
+            try:
+                kw = dict(model=MODEL, max_tokens=int(os.environ.get("FLUENCE_MAX_TOKENS") or "20000"), system=sysb, messages=msgs)
+                if os.environ.get("FLUENCE_EFFORT", "yes") == "yes":
+                    kw["extra_body"] = {"output_config": {"effort": EFFORT}}
+                msg = client.messages.create(**kw)
+                break
+            except Exception as e:  # noqa: BLE001
+                print("fluence retry", attempt, type(e).__name__, str(e)[:300], flush=True)
+                if attempt == 3:
+                    raise
+                time.sleep(20 * (attempt + 1))
+        u = msg.usage
+        for k in ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"):
+            usage[k] = usage.get(k, 0) + (getattr(u, k, 0) or 0)
+        usage["calls"] = usage.get("calls", 0) + 1
+        if msg.stop_reason == "refusal":
+            raise RuntimeError("refusal")
+        piece = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
+        pieces.append(piece)
+        stop = msg.stop_reason
+        if stop != "max_tokens":
+            break
+        usage["fluence_continued"] = usage.get("fluence_continued", 0) + 1
+        msgs = list(messages) + [{"role": "assistant", "content": "".join(pieces)},
+                                 {"role": "user", "content": "Tu respuesta se cortó. Continúa EXACTAMENTE desde el último carácter, sin repetir nada ni añadir comentarios."}]
+    return "".join(pieces), stop
+
+
+def call_oa_parts(system, messages, usage):
+    """OpenAI-compatible Fluence models (DeepSeek…): when the answer is cut by the output limit, ask to go on and glue the pieces."""
+    msgs, text, stop = list(messages), "", "end"
+    for _ in range(int(os.environ.get("FLUENCE_PARTS", "8"))):
+        piece, stop = call_kimi(system, msgs, usage)
+        text = glue(text, piece)
+        if stop != "max_tokens":
+            break
+        usage["fluence_continued"] = usage.get("fluence_continued", 0) + 1
+        msgs = list(messages) + [{"role": "assistant", "content": text},
+                                 {"role": "user", "content": "Tu respuesta se cortó. Sigue con el mismo JSON: empieza repitiendo LITERALMENTE los últimos 80 caracteres que escribiste "
+                                  "(para que yo pueda empalmar) y continúa desde ahí, sin comentarios ni ``` ni empezar de nuevo."}]
+    return text, stop
+
+
+def glue(text, piece):
+    """Join a continuation to the text so far: the model was asked to repeat the last characters, so find the overlap and cut it."""
+    if not text:
+        return piece
+    piece = re.sub(r"^\s*```(?:json)?\s*", "", piece)
+    tail = text[-400:]
+    for n in range(min(len(tail), len(piece), 300), 11, -1):  # longest suffix of text that starts the new piece
+        if tail.endswith(piece[:n]):
+            return text + piece[n:]
+    k = piece[:40]
+    i = tail.rfind(k) if len(k) >= 12 else -1  # the repeat starts a bit earlier than the cut
+    if i >= 0:
+        return text[:len(text) - len(tail) + i] + piece
+    return text + piece
+
+
 def call(client, system, messages, usage):
-    if MODEL.startswith("kimi"):
+    if FLUENCE:
+        return call_oa_parts(system, messages, usage)
+    if FLUENCE_A:
+        return call_fluence(client, system, messages, usage)
+    if FLUENCE or MODEL.startswith("kimi"):
         return call_kimi(system, messages, usage)
     if MODEL.startswith("@cf/"):
         return call_cf(system, messages, usage)
@@ -552,7 +880,23 @@ def parse(text):
     t = text.strip()
     t = re.sub(r"^```(?:json)?\s*|\s*```$", "", t)
     a, b = t.find("{"), t.rfind("}")
-    return json.loads(t[a:b + 1])
+    try:
+        return json.loads(t[a:b + 1])
+    except json.JSONDecodeError:
+        if not (FLUENCE or MODEL.startswith("kimi")):
+            raise
+        try:  # cheaper models sometimes drop a quote or a brace: repair, and keep it only if nothing is lost
+            import json_repair
+        except ImportError:
+            raise
+        j = json_repair.loads(t[a:b + 1])
+        if isinstance(j, dict) and isinstance(j.get("ficha"), dict) and "reglas" not in j and isinstance(j["ficha"].get("reglas"), dict):
+            j["reglas"] = j["ficha"].pop("reglas")  # a brace missing before «reglas» puts it inside the ficha (DeepSeek 29-11)
+        if not (isinstance(j, dict) and isinstance(j.get("ficha"), dict) and j.get("reglas")):
+            raise
+        print("JSON repaired (json_repair)", flush=True)
+        j["_repaired"] = True
+        return j
 
 
 # ---------- 4. checks ----------
@@ -619,6 +963,28 @@ def check_ficha(f, idx):
         fq = f.get("faq")
         if not isinstance(fq, list) or len(fq) < 4 or not all(isinstance(x, dict) and x.get("q") and x.get("a") for x in fq):
             errs.append("falta faq: lista de al menos 4 objetos con q, a y cite")
+    if OBRAS:
+        o = f.get("obras")
+        if not isinstance(o, dict) or not isinstance(o.get("trades"), list) or not isinstance(o.get("capacity"), dict) \
+                or not isinstance(o.get("kind"), dict) or not isinstance(o.get("tech"), dict) or not isinstance(o.get("materials"), list):
+            errs.append("falta la sección obras (trades y materials como listas; capacity, kind y tech como objetos)")
+        else:
+            for x in o["trades"]:
+                if isinstance(x, dict) and x.get("key") not in TRADE_KEYS:
+                    x["key"] = "otros"
+            o["tech"]["items"] = [x for x in (o["tech"].get("items") or []) if isinstance(x, dict) and x.get("key") in TECH_KEYS]
+        fq = f.get("faq")
+        if not isinstance(fq, list) or len(fq) < 4 or not all(isinstance(x, dict) and x.get("q") and x.get("a") for x in fq):
+            errs.append("falta faq: lista de al menos 4 objetos con q, a y cite")
+    if PRO:
+        pr = f.get("pro")
+        if not isinstance(pr, dict) or not isinstance(pr.get("exec"), dict) or not isinstance(pr.get("traps"), list) or not isinstance(pr.get("envelopes"), list):
+            errs.append("falta la clave pro (exec como objeto; traps y envelopes como listas; memoria y partners)")
+        else:
+            pr["traps"] = [x for x in pr["traps"] if isinstance(x, dict) and x.get("h")]
+            for x in pr["traps"]:
+                x["level"] = {"rojo": "rojo", "red": "rojo", "ámbar": "ámbar", "ambar": "ámbar", "amarillo": "ámbar", "verde": "verde", "green": "verde"}.get(str(x.get("level") or "").lower(), "ámbar")
+            pr["traps"].sort(key=lambda x: ["rojo", "ámbar", "verde"].index(x["level"]))
     if not errs:
         try:
             R.body(f, idx)
@@ -643,13 +1009,25 @@ def process(client, system, item):
         idx, parts = fetch(eid, entry, cfs, ds)
         if not parts:
             return {"id": eid, "status": "sin documentos legibles"}
-        text, cut = doc_block(parts)
+        text, cut, sel = doc_block(parts)
         usage["doc_chars"] = len(text)
+        if sel:
+            usage["pages_sent"] = sel
         usage["doc_pages"] = sum(len(p["pages"]) for p in parts)
         meta = (f"Licitación PLACSP id {eid}. Título oficial: {idx['title']}. Órgano: {idx['buyer']}. Enlace: {idx['link']}. "
                 f"Fecha de hoy: {date.today().isoformat()}. Datos del anuncio: plazo {S.first(cfs, 'EndDate')} {S.first(cfs, 'EndTime')}, "
                 f"importe sin IVA {S.first(cfs, 'TaxExclusiveAmount')} €, valor estimado {S.first(cfs, 'EstimatedOverallContractAmount')} €, "
                 f"CPV {S.first(cfs, 'ItemClassificationCode')}, tipo {S.first(cfs, 'TypeCode')}, procedimiento {S.first(cfs, 'ProcedureCode')}.")
+        if OBRAS:
+            pp = next((e for e in cfs if S.local(e.tag) == "ProcurementProject"), cfs)
+            cpvs = list(dict.fromkeys((e.text or "").strip()[:8] for e in S.deep(pp, "ItemClassificationCode") if (e.text or "").strip()))
+            try:
+                val = float(S.first(cfs, "TaxExclusiveAmount") or 0)
+            except ValueError:
+                val = 0
+            pre = obras_rules.labels(idx["title"], cpvs, val)
+            usage["obras_pre"] = pre
+            meta += " Etiquetas previas automáticas (pistas, corrígelas): " + json.dumps(pre, ensure_ascii=False) + "."
         user = [{"type": "text", "text": "DOCUMENTOS OFICIALES:" + text, "cache_control": {"type": "ephemeral"}},
                 {"type": "text", "text": meta + "\nEscribe ahora el JSON {\"ficha\": …, \"reglas\": …} de esta licitación."}]
         msgs = [{"role": "user", "content": user}]
@@ -658,13 +1036,25 @@ def process(client, system, item):
         for rnd in range(2):
             try:
                 j = parse(out)
+                if j.pop("_repaired", False):
+                    usage["json_repaired"] = usage.get("json_repaired", 0) + 1
                 f, rules = j["ficha"], j.get("reglas")
             except Exception as e:  # noqa: BLE001
                 problems = [f"el JSON no es válido ({e}; stop={stop})"]
                 f, rules = None, None
             if f is not None:
                 f = finish_ficha(f, eid, idx, entry, cfs, parts, cut)
+                if sel:
+                    f["pages_selected"] = sel  # shown in the disclaimer: which part of each long document was read
                 problems = check_ficha(f, idx)
+                if OBRAS and os.environ.get("FICHA_OBRAS") == "pro" and not problems:  # the reviewer checklist (5 ways, traps, memoria): its hard failures go back to the model
+                    try:
+                        import ficha_review
+                        rv = ficha_review.review(f)
+                        usage.setdefault("review", []).append({"score": rv["score"], "bad": rv["bad"], "warn": rv["warn"]})
+                        problems = [b for b in rv["bad"] if not b.startswith("estado")]
+                    except Exception as e:  # noqa: BLE001
+                        print(eid, "review skipped:", type(e).__name__, e, flush=True)
                 if rules and not problems:
                     d.mkdir(parents=True, exist_ok=True)
                     rules.update(id=eid, reviewed=date.today().isoformat(), official_url=f["official_url"])
@@ -677,6 +1067,7 @@ def process(client, system, item):
             if not problems or rnd == 1:
                 break
             print(eid, "repair:", problems, flush=True)
+            usage["correction_rounds"] = usage.get("correction_rounds", 0) + 1
             msgs = msgs[:1] + [{"role": "assistant", "content": out},
                                {"role": "user", "content": "Corrige estos problemas y devuelve el JSON completo otra vez, igual de detallado:\n- " + "\n- ".join(problems)}]
             out, stop = call(client, system, msgs, usage)
@@ -697,6 +1088,11 @@ def process(client, system, item):
             (d / "index.json").write_text(json.dumps(idx, ensure_ascii=False, indent=1), encoding="utf-8")
             R.main(d)
             (d / "ficha.html").unlink(missing_ok=True)
+            if f.get("pro"):  # design B «panel de decisión»: page-by-page PDF (the site uses ficha-b.pdf when it exists)
+                import ficha_render_b as B
+                B.main(d)
+                for x in ("ficha-b.html", "ficha-b-pdf.html"):
+                    (d / x).unlink(missing_ok=True)
         usage.update(cost_usd=price(usage), seconds=round(time.time() - t0), status=status, problems=problems, not_read=cut)
         usage["cost_eur"] = round(usage["cost_usd"] * EUR_PER_USD, 4)
         if d.exists():
@@ -711,8 +1107,78 @@ def process(client, system, item):
         return usage
 
 
+def push_progress(msg):
+    """Commit and push the fichas written so far (the queue publishes a few at a time, so a stopped job loses nothing)."""
+    try:
+        subprocess.run(["git", "add", "-A", "tenders"], cwd=ROOT, check=True)
+        if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode == 0:
+            return
+        subprocess.run(["git", "commit", "-q", "-m", msg], cwd=ROOT, check=True)
+        for _ in range(5):
+            br = os.environ.get("GITHUB_REF_NAME", "main")
+            pl = subprocess.run(["git", "pull", "--rebase", "--autostash", "-q", "origin", br], cwd=ROOT, capture_output=True, text=True)
+            ps = subprocess.run(["git", "push", "-q", "origin", "HEAD:" + br], cwd=ROOT, capture_output=True, text=True) if pl.returncode == 0 else pl
+            print(f"push {'ok' if ps.returncode == 0 else 'failed: ' + (ps.stderr or ps.stdout).strip()[:300]}", flush=True)
+            if pl.returncode == 0 and ps.returncode == 0:
+                if os.environ.get("GH_TOKEN"):  # a push made with the Actions token does not start other workflows: ask for the site rebuild
+                    subprocess.run(["gh", "workflow", "run", "update-tenders.yml", "--ref", br], cwd=ROOT)
+                return
+            time.sleep(20)
+    except Exception as e:  # noqa: BLE001
+        print("push skipped:", type(e).__name__, e, flush=True)
+
+
+def paced(client, system, items):
+    """The works queue: one tender at a time, a new one every FICHA_PACE_SECONDS (Fluence copes badly with bursts, 29-11),
+    stop starting new ones after FICHA_STOP_AFTER_MIN minutes (the job has 6 h) or when the month's spend or count
+    reaches FICHA_MONTH_MAX_USD / FICHA_MONTH_MAX (ledger tenders/obras/cola_gasto.json), push every FICHA_PUSH_EVERY fichas."""
+    pace = float(os.environ["FICHA_PACE_SECONDS"])
+    stop_after = float(os.environ.get("FICHA_STOP_AFTER_MIN") or 330) * 60
+    max_usd = float(os.environ.get("FICHA_MONTH_MAX_USD") or 0)
+    max_n = int(os.environ.get("FICHA_MONTH_MAX") or 0)
+    every = int(os.environ.get("FICHA_PUSH_EVERY") or 0)
+    led_p = ROOT / "tenders" / "obras" / "cola_gasto.json"
+    led = json.loads(led_p.read_text(encoding="utf-8")) if led_p.exists() else {}
+    month = date.today().strftime("%Y-%m")
+    m = led.setdefault(month, {"usd": 0.0, "fichas": 0, "ok": 0})
+    start, res = time.time(), []
+    for k, it in enumerate(items):
+        if time.time() - start > stop_after:
+            print("queue: time limit, next run continues", flush=True)
+            break
+        if (max_usd and m["usd"] >= max_usd) or (max_n and m["fichas"] >= max_n):
+            print(f"queue: monthly limit reached ({m}), stopping", flush=True)
+            break
+        t0 = time.time()
+        r = process(client, system, it)
+        res.append(r)
+        m["usd"] = round(m["usd"] + (r.get("cost_usd") or 0), 4)
+        m["fichas"] += 1
+        m["ok"] += str(r.get("status", "")).startswith("ok")
+        if not str(r.get("status", "")).startswith("ok"):  # the queue skips a tender after 2 failed attempts
+            fp = ROOT / "tenders" / "obras" / "cola_fallos.json"
+            fa = json.loads(fp.read_text(encoding="utf-8")) if fp.exists() else {}
+            fa[str(r.get("id"))] = fa.get(str(r.get("id")), 0) + 1
+            why_p = ROOT / "tenders" / "obras" / "cola_fallos_motivo.json"
+            why = json.loads(why_p.read_text(encoding="utf-8")) if why_p.exists() else {}
+            why[str(r.get("id"))] = f'{date.today().isoformat()} {str(r.get("status", ""))[:300]}'
+            why_p.write_text(json.dumps(why, ensure_ascii=False, indent=1), encoding="utf-8")
+            fp.write_text(json.dumps(fa, ensure_ascii=False, indent=1), encoding="utf-8")
+        led_p.write_text(json.dumps(led, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"queue: {k + 1}/{len(items)} {r.get('id')} {r.get('status')} {time.time() - t0:.0f}s · month {m}", flush=True)
+        if every and len(res) % every == 0:
+            push_progress(f"fichas: cola de obras, {len(res)} más")
+        wait = pace - (time.time() - t0)
+        if wait > 0 and k + 1 < len(items):
+            time.sleep(wait)
+    return res
+
+
 def main():
     global MAX_CHARS
+    if os.environ.get("ASESOR_TEST", "") in ("1", "true", "yes"):  # free-advisor chat test: same questions, two models (tools/asesor_test.py)
+        import asesor_test
+        return asesor_test.main()
     client = None
     ids = [x.strip() for x in os.environ.get("FICHA_IDS", "").split(",") if x.strip()]
     if os.environ.get("FICHA_IDS_FILE"):  # a JSON list of ids; FICHA_SHARD="i/n" keeps every n-th one from i
@@ -732,6 +1198,40 @@ def main():
         return
     if MODEL.startswith("@cf/"):  # free comparison: Cloudflare Workers AI reads at most ~131k tokens
         MAX_CHARS = min(MAX_CHARS, int(os.environ.get("FICHA_CF_MAX_CHARS", "280000")))
+    elif FLUENCE:  # context depends on the model: FICHA_FLUENCE_MAX_CHARS (default ~170k tokens, fits a 256k model with room to answer)
+        if not os.environ.get("FLUENCE_API_KEY", "").strip():
+            sys.exit("FLUENCE_API_KEY is empty: add it in GitHub › Settings › Secrets › Actions")
+        print("FLUENCE_API_KEY: set", flush=True)
+        import urllib.request
+        import urllib.error
+        _, key, base, model_id, _ = oa_conf()
+        try:  # the models this key can call, so a wrong name shows up in the log before any download
+            req = urllib.request.Request(base + "/models", headers={"Authorization": "Bearer " + key})
+            data = json.load(urllib.request.urlopen(req, timeout=60)).get("data", [])
+            names = [m["id"] for m in data]
+            print(f"fluence: {len(names)} models; {model_id} {'listed' if model_id in names else 'NOT listed'}", flush=True)
+            entry = next((m for m in data if m.get("id") == model_id), {})
+            print("fluence model entry:", json.dumps({k: v for k, v in entry.items() if k != "description"}, ensure_ascii=False)[:600], flush=True)
+            pr = entry.get("pricing") or {}
+            if pr and not os.environ.get("FLUENCE_PRICES"):  # per-token prices (OpenRouter style) -> $ per million, so ai_usage.json shows a real estimate
+                try:
+                    def per_m(v):  # Fluence lists $ per million ("0.0654"); OpenRouter-style lists $ per token ("6.5e-08")
+                        v = float(v or 0)
+                        return v if v >= 1e-3 else v * 1e6
+                    pin = per_m(pr.get("prompt") or pr.get("input"))
+                    pout = per_m(pr.get("completion") or pr.get("output"))
+                    pc = per_m(pr.get("input_cache_read") or pr.get("cache_read")) or pin
+                    if pin or pout:
+                        os.environ["FLUENCE_PRICES"] = f"{pin},{pout},{pc}"
+                        print("fluence prices $/M (in,out,cache):", os.environ["FLUENCE_PRICES"], flush=True)
+                except (TypeError, ValueError):
+                    pass
+            if model_id not in names:
+                near = [n for n in names if n.split("/")[0] == model_id.split("/")[0]] or sorted(names)[:40]
+                sys.exit(f"Fluence does not list {model_id} for this key. Similar ids: {', '.join(sorted(near)[:80])}")
+        except urllib.error.HTTPError as e:
+            sys.exit(f"Fluence rejects FLUENCE_API_KEY or is unreachable: {e.code} {e.read()[:200]!r}")
+        MAX_CHARS = min(MAX_CHARS, int(os.environ.get("FICHA_FLUENCE_MAX_CHARS", "520000")))
     elif MODEL.startswith("kimi"):  # 256k-token context
         if not os.environ.get("KIMI_API_KEY", "").strip():
             sys.exit("KIMI_API_KEY is empty: add it in GitHub › Settings › Secrets › Actions")
@@ -744,6 +1244,24 @@ def main():
         except Exception as e:  # noqa: BLE001
             sys.exit(f"Kimi rejects KIMI_API_KEY or is unreachable: {type(e).__name__} {str(e)[:200]}")
         MAX_CHARS = min(MAX_CHARS, int(os.environ.get("FICHA_KIMI_MAX_CHARS", "520000")))
+    elif FLUENCE_A:
+        import anthropic
+        key = os.environ.get("FLUENCE_API_KEY", "").strip()
+        print("FLUENCE_API_KEY:", "set" if key else "NOT SET", flush=True)
+        if not key:
+            sys.exit("FLUENCE_API_KEY is empty: add it in GitHub › Settings › Secrets › Actions")
+        client = anthropic.Anthropic(api_key=key, base_url=os.environ.get("FLUENCE_BASE_URL", "https://api.fluence.cloud"), max_retries=4, timeout=1800)
+        try:
+            client.messages.create(model=MODEL, max_tokens=16, messages=[{"role": "user", "content": "ok"}])
+        except anthropic.AuthenticationError:
+            sys.exit("Fluence rejects FLUENCE_API_KEY (401): the key in GitHub secrets is not valid")
+        try:  # which Claude models this key can use, so the log shows the right names
+            import urllib.request
+            req = urllib.request.Request(os.environ.get("FLUENCE_BASE_URL", "https://api.fluence.cloud") + "/v1/models", headers={"Authorization": "Bearer " + key})
+            names = [m["id"] for m in json.load(urllib.request.urlopen(req, timeout=60)).get("data", []) if "claude" in m.get("id", "")]
+            print("fluence claude models:", ", ".join(sorted(names)), flush=True)
+        except Exception as e:  # noqa: BLE001
+            print("fluence /v1/models:", type(e).__name__, str(e)[:200], flush=True)
     else:
         import anthropic
         key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
@@ -757,8 +1275,11 @@ def main():
             sys.exit("The Claude API rejects ANTHROPIC_API_KEY (401): the key in GitHub secrets is not valid")
     items = by_ids(ids) if ids else candidates(int(os.environ.get("FICHA_N", "10")))
     system = system_prompt()
-    with ThreadPoolExecutor(int(os.environ.get("FICHA_WORKERS", "3"))) as ex:
-        res = list(ex.map(lambda it: process(client, system, it), items))
+    if os.environ.get("FICHA_PACE_SECONDS"):
+        res = paced(client, system, items)
+    else:
+        with ThreadPoolExecutor(int(os.environ.get("FICHA_WORKERS", "3"))) as ex:
+            res = list(ex.map(lambda it: process(client, system, it), items))
     tot = sum(r.get("cost_usd") or 0 for r in res)
     ok = [r for r in res if str(r.get("status", "")).startswith("ok")]
     rep = {"date": date.today().isoformat(), "model": MODEL, "effort": EFFORT, "batch": BATCH, "tenders": len(res), "ok": len(ok),
@@ -766,7 +1287,7 @@ def main():
            "avg_cost_eur_per_ok": round(tot * EUR_PER_USD / max(len(ok), 1), 3), "results": res}
     out = ROOT / "tenders" / "fichas_batches"
     out.mkdir(exist_ok=True)
-    (out / f"{date.today().isoformat()}_{MODEL.replace('/', '_').lstrip('@_')}_{int(time.time())}.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / f"{date.today().isoformat()}_{MODEL.replace('/', '_').replace(':', '_').lstrip('@_')}_{int(time.time())}.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
     lines = [f"## Fichas IA: {len(ok)} de {len(res)} hechas · modelo {MODEL} ({EFFORT}{', por lotes -50 %' if BATCH else ''})", "",
              f"Coste total: **{rep['cost_eur']} €** ({rep['cost_usd']} $) · media por ficha: **{rep['avg_cost_eur_per_ok']} €**", "",
              "| id | órgano | págs. | tokens entrada | tokens salida | € | estado |", "|---|---|---|---|---|---|---|"]
