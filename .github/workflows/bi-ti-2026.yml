@@ -1,0 +1,55 @@
+name: BI - database of IT tenders 2026 (PLACSP, no AI)
+
+# Reads every monthly PLACSP zip of 2026 (state + regional platforms) in parallel, keeps the IT tenders first published
+# in 2026 with all official data and results, and commits the database to tenders/bi/data/ on the branch that ran it.
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["tenders/bi/*.py", ".github/workflows/bi-ti-2026.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bi-ti-2026-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  month:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        feed: [placsp, agregadas]
+        ym: ["202601", "202602", "202603", "202604", "202605", "202606", "202607", "202608", "202609", "202610", "202611"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python tenders/bi/build_db_2026.py month ${{ matrix.feed }} ${{ matrix.ym }} m-${{ matrix.feed }}-${{ matrix.ym }}.json.gz
+      - uses: actions/upload-artifact@v4
+        with: { name: "m-${{ matrix.feed }}-${{ matrix.ym }}", path: "m-*.json.gz", retention-days: 7 }
+
+  merge:
+    needs: month
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q openpyxl
+      - uses: actions/download-artifact@v4
+        with: { path: months, pattern: "m-*" }
+      - run: ls -la months/* | head -40; python tenders/bi/build_db_2026.py merge months tenders/bi/data
+      - name: Commit the database
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add tenders/bi/data
+          git commit -m "BI TI 2026: base de datos desde PLACSP ($(date -u +%F))" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 10; done
