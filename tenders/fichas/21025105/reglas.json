@@ -1,0 +1,371 @@
+{
+ "schema": 1,
+ "id": "21025105",
+ "reviewed": "2026-11-30",
+ "title": "100 viviendas protegidas y 100 plazas de garaje en Tazacorte (La Palma)",
+ "buyer": "Instituto Canario de la Vivienda",
+ "buyer_key": "Instituto Canario de la Vivienda",
+ "province": "Santa Cruz de Tenerife",
+ "cpv": "45211000",
+ "ref": "OBR-PAU-MRR.P6.C02.I02-04/26",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=nPFKo8OmpEpVkTabT%2FRM8A%3D%3D",
+ "deadline": "2026-12-15",
+ "deadline_time": "15:00",
+ "questions_until": null,
+ "questions_cite": "El pliego no fija fecha límite de preguntas en las páginas incluidas",
+ "opening_days": null,
+ "opening_cite": "El pliego no indica fecha de apertura en las páginas incluidas",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Edificio de 100 viviendas protegidas y 100 plazas de garaje en Tazacorte",
+   "budget": 17645661.55,
+   "buildings": 1,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.8 · PCAP p.18",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: la obra es una unidad funcional y se oferta completa.",
+ "lots_rule_cite": "PCAP p.8",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación",
+   "rule": "Grupo C, categoría 6, sin subgrupos, obligatoria y en vigor en la fecha de presentación",
+   "question": "¿Tiene tu empresa la clasificación de grupo C, categoría 6, en vigor?",
+   "cite": "PCAP p.14–15",
+   "proof": "Certificado de clasificación del ROLECE o del registro de contratistas"
+  },
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos el importe del contrato (17.645.661,55 €); solo se aplica si no tienes clasificación",
+   "question": "¿Cuál fue tu facturación en tu mejor año entre los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.16",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Obra nueva de edificación (no rehabilitación) ejecutada en los últimos 5 años; en el mejor año, al menos el 70 % de la anualidad media (12.351.963,09 €)",
+   "question": "¿Cuánto has facturado en obra nueva de edificación en tu mejor año de los últimos cinco?",
+   "unit": "€",
+   "cite": "PCAP p.17",
+   "proof": "Certificados de buena ejecución con importe, fechas y lugar"
+  },
+  {
+   "id": "means",
+   "kind": "yesno",
+   "label": "Medios comprometidos",
+   "rule": "Si ganas, ejecutas con los mismos medios con que acreditaste la solvencia; cambiarlos exige autorización",
+   "question": "¿Puedes comprometer para toda la obra los medios con los que acreditas la solvencia?",
+   "cite": "PCAP p.18",
+   "proof": "Declaración de medios y modelo del Anexo I si usas medios externos"
+  }
+ ],
+ "classification": {
+  "group": "C",
+  "subgroup": "sin subgrupos",
+  "category": "6",
+  "required": true,
+  "cite": "PCAP p.14–15"
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 30,
+   "formula": "log",
+   "how": "30 puntos a la oferta más baja; el resto, 30 × (1 + log10(mejor oferta / tu oferta)). Una bajada fuerte apenas suma y nunca resta.",
+   "cite": "PCAP p.29"
+  },
+  {
+   "id": "plazo",
+   "kind": "choice",
+   "name": "Reducción del plazo de ejecución",
+   "pts": 25,
+   "question": "¿En cuántos meses te comprometes a terminar la obra, sobre un máximo de 12?",
+   "options": [
+    {
+     "label": "12 meses (sin reducción)",
+     "pts": 0,
+     "months": 12
+    },
+    {
+     "label": "11 meses (1 mes menos)",
+     "pts": 15,
+     "months": 11
+    },
+    {
+     "label": "10 meses o menos (2 meses o más)",
+     "pts": 25,
+     "months": 10
+    }
+   ],
+   "cite": "PCAP p.25"
+  },
+  {
+   "id": "garantia",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 20,
+   "question": "¿Cuántos años adicionales de garantía ofreces sobre el año obligatorio?",
+   "options": [
+    {
+     "label": "Solo el año obligatorio",
+     "pts": 0
+    },
+    {
+     "label": "2 años en total",
+     "pts": 5
+    },
+    {
+     "label": "3 años en total",
+     "pts": 10
+    },
+    {
+     "label": "4 años en total (máximo valorado)",
+     "pts": 20
+    }
+   ],
+   "cite": "PCAP p.26"
+  },
+  {
+   "id": "calidad",
+   "kind": "choice",
+   "name": "Control de calidad de la obra",
+   "pts": 15,
+   "question": "¿Qué porcentaje extra del PEM destinas a ensayos por encima del 1 % legal?",
+   "options": [
+    {
+     "label": "Nada por encima del 1 % legal",
+     "pts": 0
+    },
+    {
+     "label": "+0,25 % del PEM",
+     "pts": 7.5
+    },
+    {
+     "label": "+0,5 % del PEM (máximo)",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.26–27",
+   "note": "El pliego reparte los puntos de forma proporcional a la mejor oferta (P = pm × O / mo); las opciones son una aproximación."
+  },
+  {
+   "id": "huella",
+   "kind": "choice",
+   "name": "Registro de huella de carbono",
+   "pts": 3,
+   "question": "¿Está tu empresa inscrita en el Registro de huella de carbono, compensación y proyectos de absorción de CO2?",
+   "options": [
+    {
+     "label": "No inscrita",
+     "pts": 0
+    },
+    {
+     "label": "Inscrita en la fecha de presentación",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.27–28"
+  },
+  {
+   "id": "eco",
+   "kind": "choice",
+   "name": "Materiales con certificación ECOLABEL",
+   "pts": 7,
+   "question": "¿Qué porcentaje del coste total de materiales cubres con productos con ECOLABEL o declaración ambiental?",
+   "options": [
+    {
+     "label": "Menos del 15 %",
+     "pts": 0
+    },
+    {
+     "label": "15 %",
+     "pts": 3
+    },
+    {
+     "label": "30 %",
+     "pts": 5
+    },
+    {
+     "label": "45 % o más",
+     "pts": 7
+    }
+   ],
+   "cite": "PCAP p.28"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "LCSP art. 149 (el PCAP no incluye la cláusula de ofertas anómalas en las páginas recibidas)",
+  "note": "El pliego no fija umbral propio en las páginas incluidas; se aplican los valores supletorios del artículo 149 LCSP. Conviene preguntarlo por la Plataforma antes de fijar la baja."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 450,
+  "note": "Estimación: estudio de precios de estructura e instalaciones, visita a La Palma, ofertas de subcontratas y preparación de los compromisos de plazo, garantía y ECOLABEL"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "provisional_pct": null,
+  "cite": "LCSP arts. 106–107 (la cláusula 14 del PCAP no viene en las páginas recibidas)"
+ },
+ "risk_flags": [
+  {
+   "id": "classification",
+   "label": "Clasificación de grupo C, categoría 6, obligatoria y no integrable con medios externos",
+   "cite": "PCAP p.14–18",
+   "weight": 3
+  },
+  {
+   "id": "plazo",
+   "label": "Plazo de 12 meses con 25 puntos por bajar a 10: riesgo alto de retraso y penalidades",
+   "cite": "PCAP p.23 · PCAP p.25",
+   "weight": 3
+  },
+  {
+   "id": "mejoras",
+   "label": "Las mejoras que puntúan cuestan dinero: 0,5 % extra de ensayos (72.318 €) y 4 años de garantía",
+   "cite": "PCAP p.26–27",
+   "weight": 2
+  },
+  {
+   "id": "revision",
+   "label": "Sin revisión de precios durante 12 meses en un contrato de 17,6 M€",
+   "cite": "PCAP p.23",
+   "weight": 2
+  },
+  {
+   "id": "ecolabel",
+   "label": "El porcentaje de materiales ECOLABEL declarado se puede exigir después",
+   "cite": "PCAP p.28",
+   "weight": 1
+  },
+  {
+   "id": "isla",
+   "label": "Obra en La Palma: transporte marítimo y desplazamientos incluidos en el precio",
+   "cite": "PCAP p.8 · PCAP p.23",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admiten medios externos para la solvencia con el modelo del Anexo I (art. 75 LCSP), pero no sirven para tener la clasificación",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.15–18 · PCAP p.4"
+ },
+ "specific_checks": [
+  {
+   "text": "Una oferta con plazo superior a 12 meses se rechaza",
+   "cite": "PCAP p.25"
+  },
+  {
+   "text": "El justificante de la huella de carbono y la declaración de materiales ECOLABEL van en el archivo electrónico número 2",
+   "cite": "PCAP p.28"
+  },
+  {
+   "text": "En UTE todas las empresas deben estar clasificadas como empresa de obras; la clasificación se acumula",
+   "cite": "PCAP p.15–16"
+  },
+  {
+   "text": "La clasificación debe concurrir en la fecha final de presentación y subsistir al formalizar el contrato",
+   "cite": "PCAP p.13"
+  },
+  {
+   "text": "La oferta no puede superar el presupuesto base y va sin IGIC (0 %)",
+   "cite": "PCAP p.19"
+  },
+  {
+   "text": "No se pueden dar órdenes directas al personal del contratista: riesgo de cesión ilegal",
+   "cite": "PCAP p.53"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -14,
+   "task": "Comprueba que tienes la clasificación C6 en vigor o cierra el socio de la UTE",
+   "cite": "PCAP p.14–16",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -10,
+   "task": "Pide precios de estructura, instalaciones, ascensores, fotovoltaica, aerotermia y protección contra incendios",
+   "cite": "ANX4 p.2906 · ANX6 p.1589 · ANX5 p.136",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -8,
+   "task": "Reúne el DEUC, la clasificación y el Anexo I si usas medios externos (archivo 1)",
+   "cite": "PCAP p.13 · PCAP p.18",
+   "help": "Borrador del DEUC"
+  },
+  {
+   "when": -5,
+   "task": "Prepara el justificante de huella de carbono y la declaración de materiales ECOLABEL (archivo 2)",
+   "cite": "PCAP p.28",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -2,
+   "task": "Cierra las ofertas de plazo, garantía y control de calidad (archivo 2)",
+   "cite": "PCAP p.25–27",
+   "help": "Coste de cada mejora"
+  },
+  {
+   "when": -1,
+   "task": "Fija la baja con la fórmula logarítmica y presenta (archivo 3)",
+   "cite": "PCAP p.29",
+   "help": "Baja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Las cláusulas 14 (garantía provisional), 15 (contenido de las proposiciones), 19 (ofertas anómalas), 31 (condiciones especiales), 33 (abonos), 34 (penalidades) y 35 (subcontratación) no vienen en las páginas recibidas: no se pueden verificar sobres, garantías, umbral de temeridad, penalidades ni forma de pago",
+   "cite": "PCAP p.3–4"
+  },
+  {
+   "text": "El presupuesto base se presenta como importe con IGIC, pero el IGIC aplicable es del 0 % y el valor estimado se dice sin IGIC por la misma cifra",
+   "cite": "PCAP p.18–19 · PCAP p.22"
+  },
+  {
+   "text": "La solvencia económica se fija en una vez el valor anual medio, pero el resultado es el importe total del contrato (17.645.661,55 €) y no la anualidad",
+   "cite": "PCAP p.16"
+  },
+  {
+   "text": "El plazo de 12 meses no encaja con el objetivo CID 31, fijado para el segundo trimestre de 2026, ya pasado cuando se licita",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "El resumen del presupuesto por capítulos no se ha podido leer; los importes de la ficha son parciales y el resto es estimación",
+   "cite": "ANX4 p.2907 · ANX4 p.2957"
+  },
+  {
+   "text": "El proyecto incluye un 1,5 % cultural de 264.684,92 € y un presupuesto para conocimiento de la Administración de 17.910.346,47 € que no aparecen en el PCAP",
+   "cite": "ANX4 p.72 · PCAP p.19"
+  }
+ ]
+}
