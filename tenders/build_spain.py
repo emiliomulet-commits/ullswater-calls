@@ -384,6 +384,8 @@ LVL_H1_ES = {"nacional": "estatales (Administración General del Estado)", "auto
              "ayuntamiento": "de ayuntamientos", "otros": "de otros organismos públicos"}
 
 TI_HUB = "/es/espana/tecnologia/"
+OBRAS_HUB = "/es/espana/obras/"
+OBRAS_HOST = "licitacionesdeobra.ullswaterinvestments.com"
 BOOK = "https://outlook.office.com/bookwithme/user/e458fce3fc324c73bf552650547cf141@ullswaterinvestments.com/meetingtype/nBIRMB9DAUGZ7TZQg15B-A2?anonymous"
 
 
@@ -666,6 +668,9 @@ def build(write, page, why_box_unused, ctx):
                            for k in LEVELS if st["levels"].get(k))
         teaser = ('<a class="tip-t" href="#servicio-ti"><b>Nuevo</b><span>Licitaciones de <strong>tecnología e informática</strong>: búsqueda especial, consultoría y ayuda con la oferta · '
                   '90 €/mes, <strong>ahora gratis en pruebas</strong></span><i>Descúbrelo ↓</i></a>') if lang == "es" and ti_count() else ""
+        if lang == "es" and obras_count():
+            teaser += (f'<a class="tip-t" href="{OBRAS_HUB}"><b>Nuevo</b><span>Licitaciones de <strong>obras</strong> leídas enteras: oficios, materiales, clasificación, '
+                       f'trampas y «¿te presentas?» · <strong>{obras_count()} fichas</strong></span><i>Ver obras →</i></a>')
         body = (f'<main>' + spain_band(lang, st, fdate, "h1", teaser + crumbs.replace('class="crumbs"', 'class="crumbs" style="margin-bottom:18px"'), ask_html)
                 + (ti_promo(ti_count()) if lang == "es" else "")
                 + f'<div class="wrap"><section class="sec" id="niveles"><h2>{t["levels_h"]}</h2><div class="esp-lv">{lv_tiles}</div></section></div>'
@@ -830,6 +835,7 @@ def build_fichas(write, page, ctx):
         write(ficha_path(i), page("es", title, desc, ficha_path(i), body, None, ld, None if m else "noindex,follow"), (f.get("updated") or f.get("reviewed")) if m else None)
     build_hub(write, page, ctx, metas)
     build_ti_hub(write, page, ctx, metas)
+    build_obras_hub(write, page, ctx, metas)
 
 
 def e_crumbs(f):
@@ -847,6 +853,7 @@ def build_hub(write, page, ctx, metas):
     body = (f'<main><style>{HUB_CSS}</style><section class="hero"><div class="wrap"><div class="crumbs"><a href="/es/">Licitaciones</a> › <a href="/es/espana/">España</a> › Fichas</div>'
             f'<p class="kicker">Fichas Ullswater</p><h1>Fichas de licitaciones públicas analizadas</h1><p class="lead">{escape(lead)}</p>'
             '<div class="actions"><a class="btn" href="/es/espana/">Buscar entre todas las licitaciones abiertas</a>'
+            + f'<a class="btn ghost" href="{OBRAS_HUB}">Licitaciones de obras</a>'
             '<a class="btn ghost" href="https://www.ullswaterinvestments.com/es/tender-readiness/">Asesoramiento para licitar</a></div></div></section>'
             f'<div class="wrap"><section class="sec"><h2>Abiertas ({len(op)})</h2><div class="fh-g">{"".join(hub_card(m) for m in op)}</div></section>'
             + (f'<section class="sec"><h2>Cerradas, como referencia ({len(cl)})</h2><div class="fh-g">{"".join(hub_card(m) for m in cl)}</div></section>' if cl else "")
@@ -886,3 +893,113 @@ def build_ti_hub(write, page, ctx, metas):
            "mainEntity": {"@type": "ItemList", "numberOfItems": len(ti), "itemListElement": [
                {"@type": "ListItem", "position": n + 1, "url": base + ficha_path(m["id"]), "name": m["headline"]} for n, m in enumerate(op + cl)]}}]
     write(TI_HUB, page("es", f"Licitaciones de tecnología e informática en España ({len(op)} abiertas) | Ullswater Investments", lead[:155], TI_HUB, body, None, ld))
+
+
+GO_TXT = {"sí": ("Te conviene presentarte", "#0f766e"), "si": ("Te conviene presentarte", "#0f766e"), "depende": ("Depende de tu empresa", "#b45309"), "no": ("Mejor no presentarse", "#b91c1c")}
+KIND_TXT = {"nueva": "Obra nueva", "reforma": "Reforma", "rehabilitacion": "Rehabilitación", "rehabilitación": "Rehabilitación", "mantenimiento": "Mantenimiento",
+            "urbanizacion": "Urbanización", "urbanización": "Urbanización", "demolicion": "Demolición", "ampliacion": "Ampliación", "ampliación": "Ampliación"}
+
+
+def obras_count():
+    n = 0
+    for i in FICHAS:
+        try:
+            if isinstance(json.loads((FICHAS_DIR / i / "ficha.json").read_text(encoding="utf-8")).get("obras"), dict):
+                n += 1
+        except (OSError, ValueError):
+            pass
+    return n
+
+
+def _region(m):
+    w = (m["tags"].get("where") or m["place"] or "").split(",")[-1].strip()
+    return re.sub(r"^.*\((.*)\)$", r"\1", w).strip() or "Otras"
+
+
+def obras_card(m):
+    """Card of a works tender: budget (PEM), kind of work, «¿te presentas?» and who it is for."""
+    f = m["f"]
+    o = f.get("obras") or {}
+    ex = (f.get("pro") or {}).get("exec") or {}
+    kind = o.get("kind") or {}
+    pem = o.get("pem")
+    try:
+        pem = float(pem)
+    except (TypeError, ValueError):
+        pem = None
+    go = GO_TXT.get(str(ex.get("go") or "").lower())
+    k = KIND_TXT.get(str(kind.get("main") or "").lower(), (kind.get("main") or "").capitalize())
+    tags = [t.replace("_", " ") for t in kind.get("tags") or [] if isinstance(t, str)][:3]
+    size = "g" if (pem or 0) >= 5e6 else "m" if (pem or 0) >= 1e6 else "p"
+    st = (f'<span class="fh-x">Cerrada el {_fd(m["deadline"])}</span>' if m["closed"] else f'<span class="fh-d">Cierra el {_fd(m["deadline"])}</span>')
+    who = ex.get("for_whom") or ""
+    return (f'<article class="fh-c ob-c" data-r="{escape(_region(m))}" data-s="{size}" data-k="{escape(k)}" data-q="{escape((m["headline"] + " " + m["buyer"] + " " + m["place"]).lower())}">'
+            f'<p class="fh-k">{escape(k)}{" · " + escape(", ".join(tags)) if tags else ""} · {escape(m["place"])}</p>'
+            f'<h3><a href="{ficha_path(m["id"])}">{escape(m["headline"])}</a></h3>'
+            + (f'<p class="ob-pem"><b>{_eur(pem)}</b> de presupuesto de ejecución material</p>' if pem else "")
+            + (f'<p class="ob-go" style="color:{go[1]}">● {go[0]}</p>' if go else "")
+            + (f'<p class="fh-l">{escape(_cut(who, 200))}</p>' if who else f'<p class="fh-l">{escape(_cut(m["lede"], 200))}</p>')
+            + f'<p class="fh-m">{st} · {escape(m["buyer"][:70])}</p>'
+            f'<p class="fh-a"><a href="{ficha_path(m["id"])}">Ver ficha</a> · <a href="/docs/es/{m["id"]}/ficha-ullswater-{m["id"]}.pdf">PDF</a>'
+            + ("" if m["closed"] else f' · <a href="{ficha_path(m["id"])}diagnostico/">¿Te presentas?</a>') + "</p></article>")
+
+
+OBRAS_CSS = (".ob-pem{margin:0 0 6px;font-size:15px;color:#233567}.ob-go{margin:0 0 8px;font-weight:600;font-size:14px}"
+             ".ob-f{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px;align-items:center}.ob-f input,.ob-f select{font:inherit;padding:9px 12px;border:1px solid #d1d5db;border-radius:8px;background:#fff;min-width:0}"
+             ".ob-f input{flex:1 1 260px}.ob-n{color:#6b7280;font-size:14px;margin:6px 0 0}"
+             ".ob-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:20px 0 0}.ob-k div{background:rgba(255,255,255,.1);border-radius:10px;padding:12px 14px}"
+             ".ob-k b{display:block;font-size:24px}.ob-k span{font-size:14px;opacity:.9}"
+             ".ob-5{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:14px 0}.ob-5 div{border:1px solid #e5e7eb;border-radius:12px;padding:14px;background:#fff}"
+             ".ob-5 b{display:block;color:#233567;margin-bottom:4px}")
+
+OBRAS_JS = """<script>(function(){var q=document.getElementById('obq'),r=document.getElementById('obr'),s=document.getElementById('obs'),k=document.getElementById('obk'),n=document.getElementById('obn');
+function f(){var t=(q.value||'').toLowerCase().trim(),c=0;document.querySelectorAll('.ob-c').forEach(function(e){var ok=(!t||e.dataset.q.indexOf(t)>=0)&&(!r.value||e.dataset.r===r.value)&&(!s.value||e.dataset.s===s.value)&&(!k.value||e.dataset.k===k.value);e.style.display=ok?'':'none';if(ok)c++;});n.textContent=c+' licitaciones';}
+[q,r,s,k].forEach(function(e){e.addEventListener('input',f);e.addEventListener('change',f);});f();})();</script>"""
+
+
+def build_obras_hub(write, page, ctx, metas):
+    """/es/espana/obras/ (also served at licitacionesdeobra.ullswaterinvestments.com): works tenders we have read in full."""
+    ob = [m for m in metas if isinstance(m["f"].get("obras"), dict)]
+    if not ob:
+        return
+    op = sorted((m for m in ob if not m["closed"]), key=lambda m: m["deadline"] or "")
+    cl = sorted((m for m in ob if m["closed"]), key=lambda m: m["deadline"] or "", reverse=True)
+    pems = []
+    for m in op:
+        try:
+            pems.append(float((m["f"].get("obras") or {}).get("pem")))
+        except (TypeError, ValueError):
+            pass
+    regions = sorted({_region(m) for m in ob})
+    kinds = sorted({KIND_TXT.get(str((m["f"]["obras"].get("kind") or {}).get("main") or "").lower(), str((m["f"]["obras"].get("kind") or {}).get("main") or "").capitalize()) for m in ob} - {""})
+    lead = (f"{len(op)} licitaciones públicas de obras abiertas en España que hemos leído enteras: proyecto, pliegos, presupuesto por capítulos y anexos. "
+            "Para cada una te decimos para qué empresa es, qué oficios y materiales pide, qué clasificación y solvencia exigen, dónde se ganan los puntos y qué trampas tiene, citando documento y página.")
+    kpis = (f'<div class="ob-k"><div><b>{len(op)}</b><span>obras abiertas analizadas</span></div>'
+            + (f'<div><b>{_eur(sum(pems))}</b><span>de presupuesto de ejecución material</span></div>' if pems else "")
+            + f'<div><b>{len(regions)}</b><span>lugares de España</span></div><div><b>Cada 6 min</b><span>se añade una ficha nueva</span></div></div>')
+    filt = ('<div class="ob-f"><input id="obq" type="search" placeholder="Busca por obra, municipio u organismo" aria-label="Buscar">'
+            '<select id="obr" aria-label="Lugar"><option value="">Todos los lugares</option>' + "".join(f'<option>{escape(x)}</option>' for x in regions) + '</select>'
+            '<select id="obs" aria-label="Tamaño"><option value="">Todos los tamaños</option><option value="p">Menos de 1 M€</option><option value="m">De 1 a 5 M€</option><option value="g">Más de 5 M€</option></select>'
+            '<select id="obk" aria-label="Tipo de obra"><option value="">Todos los tipos de obra</option>' + "".join(f'<option>{escape(x)}</option>' for x in kinds) + '</select></div>'
+            '<p class="ob-n" id="obn"></p>')
+    five = ('<section class="sec"><h2>Cinco formas de encontrar tu obra</h2><div class="ob-5">'
+            '<div><b>Por oficio</b>Qué partidas tiene la obra y cuánto pesa cada una: estructura, instalaciones, carpintería, urbanización.</div>'
+            '<div><b>Por material</b>Qué materiales y cantidades pide, para fabricantes y distribuidores.</div>'
+            '<div><b>Por capacidad</b>Clasificación, solvencia, equipo y plazo: si tu empresa puede presentarse sola o en UTE.</div>'
+            '<div><b>Por tipo y fondos</b>Obra nueva, reforma o rehabilitación, y si lleva fondos europeos u otras ayudas.</div>'
+            '<div><b>Por tecnología</b>Instalaciones inteligentes, control y monitorización dentro de la obra.</div></div></section>')
+    body = (f'<main><style>{HUB_CSS}{OBRAS_CSS}</style><section class="hero"><div class="wrap"><div class="crumbs"><a href="/es/">Licitaciones</a> › <a href="/es/espana/">España</a> › Obras</div>'
+            f'<p class="kicker">Licitaciones de obra · Ullswater</p><h1>Licitaciones públicas de obras en España, leídas enteras</h1><p class="lead">{escape(lead)}</p>{kpis}'
+            f'<div class="actions"><a class="btn" href="#abiertas">Ver las obras abiertas</a><a class="btn ghost" href="{BOOK}" target="_blank" rel="noopener">Reserva una reunión</a></div></div></section>'
+            f'<div class="wrap">{five}<section class="sec" id="abiertas"><h2>Obras abiertas ({len(op)})</h2>{filt}<div class="fh-g">{"".join(obras_card(m) for m in op)}</div></section>'
+            + (f'<section class="sec"><h2>Cerradas, como referencia ({len(cl)})</h2><div class="fh-g">{"".join(obras_card(m) for m in cl)}</div></section>' if cl else "")
+            + '<section class="about"><h2>Cómo hacemos las fichas de obra</h2><p>Revisamos cada día las licitaciones de obras de la Plataforma de Contratación del Sector Público. '
+              'Descargamos el proyecto y los pliegos, los leemos con ayuda de inteligencia artificial y comprobamos que las partidas sumen el presupuesto, que las cantidades tengan cifra y que cada dato lleve su cita. '
+              'Cada ficha incluye un diagnóstico «¿te presentas?», el plan hasta el cierre, los sobres que hay que preparar y un asistente que responde sobre la obra. '
+              'Es una guía orientativa: manda siempre el pliego oficial.</p></section></div></main>' + OBRAS_JS)
+    base = ctx["base"]
+    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Licitaciones públicas de obras en España", "url": base + OBRAS_HUB, "inLanguage": "es",
+           "description": lead, "author": ORG, "publisher": ORG,
+           "mainEntity": {"@type": "ItemList", "numberOfItems": len(ob), "itemListElement": [
+               {"@type": "ListItem", "position": n + 1, "url": base + ficha_path(m["id"]), "name": m["headline"]} for n, m in enumerate(op + cl)]}}]
+    write(OBRAS_HUB, page("es", f"Licitaciones de obras en España ({len(op)} abiertas, leídas enteras) | Ullswater Investments", lead[:155], OBRAS_HUB, body, None, ld))

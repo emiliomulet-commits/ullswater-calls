@@ -1,14 +1,21 @@
-# tenders.ullswaterinvestments.com: static site served by Workers Static Assets (no script yet).
-# Later phases (alerts, AI pre-check of a tender) can add `main = "..."` here.
+# tenders.ullswaterinvestments.com (and licitacionesdeobra.ullswaterinvestments.com): static site served by Workers Static Assets.
+# index.js only runs for "/" so the works subdomain opens on /es/espana/obras/.
 name = "ullswater-tenders"
 compatibility_date = "2026-11-01"
 keep_vars = true
+main = "index.js"
 
 # Custom domain (Cloudflare creates the DNS record and certificate on first deploy).
 # Must stay above [assets]: after a table header TOML would read it as assets.routes.
-routes = [{ pattern = "tenders.ullswaterinvestments.com", custom_domain = true }]
+routes = [
+  { pattern = "tenders.ullswaterinvestments.com", custom_domain = true },
+  { pattern = "licitacionesdeobra.ullswaterinvestments.com", custom_domain = true },
+  { pattern = "www.licitacionesdeobra.ullswaterinvestments.com", custom_domain = true },
+]
 
 [assets]
+binding = "ASSETS"
+run_worker_first = ["/"]
 directory = "../../site-tenders"
 html_handling = "auto-trailing-slash"
 not_found_handling = "404-page"
