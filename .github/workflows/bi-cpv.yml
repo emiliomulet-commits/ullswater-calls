@@ -1,0 +1,54 @@
+name: BI - CPV code names (Spanish)
+
+# Downloads the official CPV 2008 code list with Spanish names from the Plataforma de Contratación (not reachable
+# from the cloud sandbox) and saves it as tenders/bi/cpv_es.json {code8: name}.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/bi-cpv.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cpv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and convert
+        run: |
+          set -e
+          for u in https://contrataciondelestado.es/codice/cl/2.08/CPV2008-2.08.gc https://contrataciondelestado.es/codice/cl/2.07/CPV2008-2.07.gc https://contrataciondelestado.es/codice/cl/2.04/CPV2008-2.04.gc; do
+            curl -sSL -m 120 -A "Mozilla/5.0" -o cpv.gc "$u" && head -c 200 cpv.gc && grep -q "<Row" cpv.gc && break || true
+          done
+          python3 - <<'PY'
+          import json, xml.etree.ElementTree as ET
+          t = ET.parse("cpv.gc").getroot()
+          loc = lambda e: e.tag.split("}")[-1]
+          out = {}
+          for row in t.iter():
+              if loc(row) != "Row":
+                  continue
+              vals = {}
+              for v in row:
+                  if loc(v) != "Value":
+                      continue
+                  ref = v.get("ColumnRef")
+                  sv = next((x.text for x in v.iter() if loc(x) == "SimpleValue"), None)
+                  vals[ref] = sv
+              code = vals.get("code") or vals.get("Code")
+              name = next((vals[k] for k in vals if k and k.lower().startswith("nombre")), None) or vals.get("name") or vals.get("Name")
+              if code:
+                  out[code[:8]] = name
+          print(len(out), list(out.items())[:3])
+          assert len(out) > 5000
+          json.dump(out, open("tenders/bi/cpv_es.json", "w"), ensure_ascii=False, indent=0)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add tenders/bi/cpv_es.json
+          git commit -qm "BI: nombres de los códigos CPV" || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 5; done
