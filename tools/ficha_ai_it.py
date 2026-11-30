@@ -311,13 +311,38 @@ def process(client, system, eid):
         return usage
 
 
-def fichas():
+def client_for_model():
+    """Same checks as tools/ficha_ai.py main, for the three kinds of model id."""
+    if A.FLUENCE:
+        if not os.environ.get("FLUENCE_API_KEY", "").strip():
+            sys.exit("FLUENCE_API_KEY is empty: add it in GitHub › Settings › Secrets › Actions")
+        _, key, base, model_id, _ = A.oa_conf()
+        req = urllib.request.Request(base + "/models", headers={"Authorization": "Bearer " + key})
+        data = json.load(urllib.request.urlopen(req, timeout=60)).get("data", [])
+        entry = next((m for m in data if m.get("id") == model_id), None)
+        if not entry:
+            sys.exit(f"Fluence does not list {model_id} for this key")
+        pr = entry.get("pricing") or {}
+        if pr and not os.environ.get("FLUENCE_PRICES"):
+            per_m = lambda v: (lambda x: x if x >= 1e-3 else x * 1e6)(float(v or 0))  # noqa: E731
+            pin, pout = per_m(pr.get("prompt") or pr.get("input")), per_m(pr.get("completion") or pr.get("output"))
+            os.environ["FLUENCE_PRICES"] = f"{pin},{pout},{per_m(pr.get('input_cache_read') or pr.get('cache_read')) or pin}"
+        print("fluence:", model_id, "prices $/M", os.environ.get("FLUENCE_PRICES"), flush=True)
+        A.MAX_CHARS = min(A.MAX_CHARS, int(os.environ.get("FICHA_FLUENCE_MAX_CHARS", "520000")))
+        return None
     import anthropic
+    if A.FLUENCE_A:
+        return anthropic.Anthropic(api_key=os.environ["FLUENCE_API_KEY"].strip(), base_url=os.environ.get("FLUENCE_BASE_URL", "https://api.fluence.cloud"),
+                                   max_retries=4, timeout=1800)
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
     if not key:
         sys.exit("ANTHROPIC_API_KEY is empty")
-    client = anthropic.Anthropic(api_key=key, max_retries=4, timeout=1800)
+    return anthropic.Anthropic(api_key=key, max_retries=4, timeout=1800)
+
+
+def fichas():
     ids = [j["id"] for j in json.loads((WORK / "jobs.json").read_text(encoding="utf-8"))]
+    client = client_for_model()
     system = system_prompt()
     with ThreadPoolExecutor(int(os.environ.get("FICHA_WORKERS", "4"))) as ex:
         res = list(ex.map(lambda i: process(client, system, i), ids))

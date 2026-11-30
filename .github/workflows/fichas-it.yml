@@ -5,18 +5,18 @@ on:
     inputs:
       n: { description: "How many open IT tenders without ficha (largest first; ignored if ids is set)", required: false, default: "5" }
       ids: { description: "ANAC notice ids (idAvviso), comma separated (optional)", required: false }
-      model: { description: "Claude model", required: false, default: "claude-haiku-5-5" }
+      model: { description: "Model (fluence:deepseek/deepseek-v4.1-flash = DeepSeek through Fluence, Emilio 30-11-2026; or a Claude model id)", required: false, default: "fluence:deepseek/deepseek-v4.1-flash" }
       effort: { description: "Effort (low | medium | high)", required: false, default: "medium" }
-      batch: { description: "Use the Batch API (half price, slower): yes | no", required: false, default: "yes" }
-      workers: { description: "Tenders sent to the model at the same time", required: false, default: "6" }
-      max_chars: { description: "Max characters of documents per tender (600000 ≈ 170k tokens)", required: false, default: "600000" }
+      batch: { description: "Use the Batch API (Claude only, half price, slower): yes | no", required: false, default: "no" }
+      workers: { description: "Tenders sent to the model at the same time", required: false, default: "3" }
+      max_chars: { description: "Max characters of documents per tender (520000 ≈ 150k tokens, fits DeepSeek)", required: false, default: "520000" }
 
 permissions:
   contents: write
   actions: write
 
 concurrency:
-  group: fichas-it-${{ github.ref }}
+  group: fichas-it-${{ github.ref }}-${{ github.run_id }}  # several batches can run side by side
   cancel-in-progress: false
 
 jobs:
@@ -51,11 +51,13 @@ jobs:
           IT_STEP: fichas
           IT_WORK: /tmp/itdocs
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          FICHA_MODEL: ${{ github.event.inputs.model || 'claude-haiku-5-5' }}
+          FICHA_MODEL: ${{ github.event.inputs.model || 'fluence:deepseek/deepseek-v4.1-flash' }}
+          FICHA_RICH: "yes"
+          FLUENCE_API_KEY: ${{ secrets.FLUENCE_API_KEY }}
           FICHA_EFFORT: ${{ github.event.inputs.effort || 'medium' }}
-          FICHA_BATCH: ${{ github.event.inputs.batch || 'yes' }}
-          FICHA_WORKERS: ${{ github.event.inputs.workers || '6' }}
-          FICHA_MAX_CHARS: ${{ github.event.inputs.max_chars || '600000' }}
+          FICHA_BATCH: ${{ github.event.inputs.batch || 'no' }}
+          FICHA_WORKERS: ${{ github.event.inputs.workers || '3' }}
+          FICHA_MAX_CHARS: ${{ github.event.inputs.max_chars || '520000' }}
         run: python tools/ficha_ai_it.py
       - name: Commit the fichas to this branch (the tenders site rebuilds from them)
         if: always()
