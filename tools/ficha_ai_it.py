@@ -255,6 +255,53 @@ def finish(f, eid, rec, idx, parts, cut):
     return f
 
 
+BI_PROMPT = ROOT / "tenders" / "bi" / "prompt_extract.md"  # same data schema as the IT panel of Spain (thread «panel BI»)
+BI_OUT = ROOT / "tenders" / "bi" / "extract"
+BI_IT_NOTE = """
+CONTEXTO ITALIA: esta licitación es italiana (d.lgs. 36/2023, Codice dei contratti pubblici). Los documentos están en italiano:
+disciplinare = pliego administrativo, capitolato = pliego técnico, CIG/CUP = códigos del contrato y del proyecto, MePA/Consip =
+mercado electrónico estatal. Devuelve los valores en español y los nombres (productos, perfiles, criterios) tal como aparecen.
+Los códigos de documento de las citas son los de este mensaje (ANU, TED, PIAT, DISC, CAP, BANDO, CONTR, ANX…).
+"""
+
+
+def bi_extract(client, system, msgs, out, eid, rec, parts, cut, usage_f):
+    """Same conversation as the ficha, so the documents come from the model's cache (Emilio 30-11: one reading for
+    the ficha and for the BI data): datos for the BI database, the full AI answer and the text read."""
+    if os.environ.get("IT_BI", "yes") != "yes" or not BI_PROMPT.exists():
+        return
+    usage, t0 = {"model": A.MODEL}, time.time()
+    ask = msgs[:1] + [{"role": "assistant", "content": out},
+                      {"role": "user", "content": "Ahora, con LOS MISMOS DOCUMENTOS OFICIALES de arriba, olvida el formato de ficha y "
+                       "sigue estas instrucciones nuevas:\n\n" + BI_PROMPT.read_text(encoding="utf-8") + BI_IT_NOTE + "\nDevuelve ahora el JSON."}]
+    r = {"id": "it-" + eid, "pais": "IT", "id_origen": eid, "cig": rec.get("ref"), "titulo": rec.get("title"), "organismo": rec.get("buyer"),
+         "docs": [{"code": p["code"], "name": p["name"], "pages": len(p["pages"])} for p in parts], "no_incluido": cut}
+    try:
+        raw, stop = A.call(client, system, ask, usage)
+        t = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip())
+        a, b = t.find("{"), t.rfind("}")
+        try:
+            d = json.loads(t[a:b + 1])
+        except json.JSONDecodeError:
+            import json_repair
+            d = json_repair.loads(t[a:b + 1])
+            r["reparado"] = True
+        if isinstance(d, list):
+            d = next((x for x in d if isinstance(x, dict)), {})
+        r.update(datos=d, respuesta_bruta=raw, uso=dict(usage, usd=A.price(usage), segundos=round(time.time() - t0)))
+    except Exception as e:  # noqa: BLE001
+        r["error"] = f"{type(e).__name__}: {str(e)[:300]}"
+    BI_OUT.mkdir(parents=True, exist_ok=True)
+    (BI_OUT / f"it-{eid}.json").write_text(json.dumps(r, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    import gzip  # full text read, for the database (run artifact, not in git)
+    tx = WORK / "bi_textos"
+    tx.mkdir(exist_ok=True)
+    (tx / f"it-{eid}.json.gz").write_bytes(gzip.compress(json.dumps(
+        {"id": "it-" + eid, "pais": "IT", "docs": [{"code": p["code"], "name": p["name"], "pages": p["pages"]} for p in parts]}, ensure_ascii=False).encode()))
+    usage_f["bi_usd"] = (r.get("uso") or {}).get("usd")
+    print(eid, "BI", r.get("error") or "ok", usage_f["bi_usd"], "$", flush=True)
+
+
 def process(client, system, eid):
     t0 = time.time()
     usage = {"model": A.MODEL, "effort": A.EFFORT}
@@ -289,6 +336,7 @@ def process(client, system, eid):
                                {"role": "user", "content": "Corrige estos problemas y devuelve el JSON completo otra vez, igual de detallado:\n- " + "\n- ".join(problems)}]
             out, stop = A.call(client, system, msgs, usage)
         status = "ok" if f is not None and not problems else "error: " + "; ".join(problems)[:300]
+        bi_extract(client, system, msgs[:1], out, eid, rec, parts, cut, usage)
         if status == "ok":
             d.mkdir(parents=True, exist_ok=True)
             (d / "ficha.json").write_text(json.dumps(f, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -297,7 +345,7 @@ def process(client, system, eid):
             (d / "ficha.html").unlink(missing_ok=True)
             if f.get("only_notice"):
                 status = "ok (solo anuncio)"
-        usage.update(cost_usd=A.price(usage), seconds=round(time.time() - t0), status=status, problems=problems, not_read=cut)
+        usage.update(cost_usd=round(A.price(usage) + (usage.get("bi_usd") or 0), 4), seconds=round(time.time() - t0), status=status, problems=problems, not_read=cut)
         usage["cost_eur"] = round(usage["cost_usd"] * A.EUR_PER_USD, 4)
         if d.exists():
             (d / "ai_usage.json").write_text(json.dumps(usage, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -32,7 +32,7 @@ jobs:
       - name: Tools (pdftotext, openssl, weasyprint, Playwright + Chromium)
         run: |
           sudo apt-get install -y -q poppler-utils libpango-1.0-0 libpangoft2-1.0-0 fonts-inter >/dev/null || sudo apt-get install -y -q poppler-utils libpango-1.0-0 libpangoft2-1.0-0 >/dev/null
-          pip install -q "anthropic>=1.0" weasyprint || pip install -q anthropic weasyprint
+          pip install -q "anthropic>=1.0" weasyprint json_repair || pip install -q anthropic weasyprint json_repair
           mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i -q playwright@1.49.1 >/dev/null && npx playwright install --with-deps chromium >/dev/null
       - name: 1. Pick the tenders and save the official notice (ANAC + TED)
         env:
@@ -57,14 +57,19 @@ jobs:
           FICHA_EFFORT: ${{ github.event.inputs.effort || 'medium' }}
           FICHA_BATCH: ${{ github.event.inputs.batch || 'no' }}
           FICHA_WORKERS: ${{ github.event.inputs.workers || '3' }}
+          IT_BI: "yes"
           FICHA_MAX_CHARS: ${{ github.event.inputs.max_chars || '520000' }}
         run: python tools/ficha_ai_it.py
+      - name: Keep the full text read by the AI (for the Azure database)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "textos-${{ github.run_id }}", path: /tmp/itdocs/bi_textos, if-no-files-found: ignore, retention-days: 90 }
       - name: Commit the fichas to this branch (the tenders site rebuilds from them)
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A tenders/fichas_it tenders/fichas_batches
+          git add -A tenders/fichas_it tenders/fichas_batches tenders/bi/extract
           git commit -q -m "fichas: AI factsheets for Italian IT tenders" || exit 0
           for i in 1 2 3 4 5; do
             git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin HEAD:"${GITHUB_REF_NAME}" && break
