@@ -12,7 +12,7 @@ on:
       n: { description: "Tenders in this run (max ~55 in 6 h)", required: false, default: "55" }
       pace: { description: "Seconds between the start of one ficha and the next", required: false, default: "360" }
       month_usd: { description: "Stop for the month at this Fluence spend in $ (estimate)", required: false, default: "15" }
-      month_max: { description: "Stop for the month at this many fichas", required: false, default: "900" }
+      month_max: { description: "Stop for the month at this many fichas", required: false, default: "1300" }
 
 permissions:
   contents: write
@@ -55,7 +55,7 @@ jobs:
           FICHA_STOP_AFTER_MIN: "320"
           FICHA_PUSH_EVERY: "10"
           FICHA_MONTH_MAX_USD: ${{ github.event.inputs.month_usd || '15' }}
-          FICHA_MONTH_MAX: ${{ github.event.inputs.month_max || '900' }}
+          FICHA_MONTH_MAX: ${{ github.event.inputs.month_max || '1300' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

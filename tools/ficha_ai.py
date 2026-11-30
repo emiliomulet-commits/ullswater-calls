@@ -1157,6 +1157,10 @@ def paced(client, system, items):
             fp = ROOT / "tenders" / "obras" / "cola_fallos.json"
             fa = json.loads(fp.read_text(encoding="utf-8")) if fp.exists() else {}
             fa[str(r.get("id"))] = fa.get(str(r.get("id")), 0) + 1
+            why_p = ROOT / "tenders" / "obras" / "cola_fallos_motivo.json"
+            why = json.loads(why_p.read_text(encoding="utf-8")) if why_p.exists() else {}
+            why[str(r.get("id"))] = f'{date.today().isoformat()} {str(r.get("status", ""))[:300]}'
+            why_p.write_text(json.dumps(why, ensure_ascii=False, indent=1), encoding="utf-8")
             fp.write_text(json.dumps(fa, ensure_ascii=False, indent=1), encoding="utf-8")
         led_p.write_text(json.dumps(led, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"queue: {k + 1}/{len(items)} {r.get('id')} {r.get('status')} {time.time() - t0:.0f}s · month {m}", flush=True)
@@ -1209,8 +1213,12 @@ def main():
             pr = entry.get("pricing") or {}
             if pr and not os.environ.get("FLUENCE_PRICES"):  # per-token prices (OpenRouter style) -> $ per million, so ai_usage.json shows a real estimate
                 try:
-                    pin, pout = float(pr.get("prompt") or 0) * 1e6, float(pr.get("completion") or 0) * 1e6
-                    pc = float(pr.get("input_cache_read") or pr.get("cache_read") or 0) * 1e6 or pin
+                    def per_m(v):  # Fluence lists $ per million ("0.0654"); OpenRouter-style lists $ per token ("6.5e-08")
+                        v = float(v or 0)
+                        return v if v >= 1e-3 else v * 1e6
+                    pin = per_m(pr.get("prompt") or pr.get("input"))
+                    pout = per_m(pr.get("completion") or pr.get("output"))
+                    pc = per_m(pr.get("input_cache_read") or pr.get("cache_read")) or pin
                     if pin or pout:
                         os.environ["FLUENCE_PRICES"] = f"{pin},{pout},{pc}"
                         print("fluence prices $/M (in,out,cache):", os.environ["FLUENCE_PRICES"], flush=True)
