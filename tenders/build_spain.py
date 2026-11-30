@@ -780,6 +780,7 @@ def build(write, page, why_box_unused, ctx):
                  f'<div class="actions"><a class="btn" href="{t["home"]}?region={escape(r)}#finder">{t["open_finder"]}</a><a class="btn ghost" href="{lvl_path("nacional", lang)}">{lvl_label("nacional", lang, True)} →</a></div></div></section>'
                  f'<div class="wrap"><div class="resbar"><span><strong>{fmt(len(rs), lang)}</strong> {t["count"]}</span></div>{static_list(rs, "region=" + escape(r))}{why()}</div></main>')
             write(reg_path(r, lang), page(lang, f"{h1} ({fmt(len(rs), lang)}) | Ullswater Investments", lead, reg_path(r, lang), b, reg_path(r, "es" if lang == "en" else "en")))
+    REC_BY_ID.update({x["id"]: x for x in recs if x.get("id")})  # province and region of each open tender, for the works filters
     build_fichas(write, page, ctx)
     return st
 
@@ -983,77 +984,266 @@ def obras_count():
     return n
 
 
+REC_BY_ID = {}
+
+CCAA_NORM = [("valencia", "Comunitat Valenciana"), ("balear", "Illes Balears"), ("madrid", "Comunidad de Madrid"), ("catalu", "Cataluña"),
+             ("andaluc", "Andalucía"), ("arag", "Aragón"), ("asturias", "Asturias"), ("canarias", "Canarias"), ("cantabria", "Cantabria"),
+             ("castilla-la mancha", "Castilla-La Mancha"), ("castilla y le", "Castilla y León"), ("extremadura", "Extremadura"), ("galicia", "Galicia"),
+             ("rioja", "La Rioja"), ("murcia", "Región de Murcia"), ("navarra", "Navarra"), ("país vasco", "País Vasco"), ("euskadi", "País Vasco"),
+             ("ceuta", "Ceuta"), ("melilla", "Melilla")]
+PROV_NAMES = ["Álava", "Albacete", "Alicante", "Almería", "Asturias", "Ávila", "Badajoz", "Barcelona", "Burgos", "Cáceres", "Cádiz", "Cantabria", "Castellón",
+              "Ciudad Real", "Córdoba", "Cuenca", "Girona", "Granada", "Guadalajara", "Gipuzkoa", "Huelva", "Huesca", "Illes Balears", "Jaén", "A Coruña",
+              "La Rioja", "Las Palmas", "León", "Lleida", "Lugo", "Madrid", "Málaga", "Murcia", "Navarra", "Ourense", "Palencia", "Pontevedra", "Salamanca",
+              "Santa Cruz de Tenerife", "Segovia", "Sevilla", "Soria", "Tarragona", "Teruel", "Toledo", "Valencia", "Valladolid", "Bizkaia", "Zamora",
+              "Zaragoza", "Ceuta", "Melilla"]
+PROV_ALIAS = {"elche": "Alicante", "burjassot": "Valencia", "boadilla del monte": "Madrid", "castelldefels": "Barcelona", "vic": "Barcelona", "maó": "Illes Balears",
+              "ciutadella": "Illes Balears", "palma": "Illes Balears", "calvià": "Illes Balears", "gran canaria": "Las Palmas", "tazacorte": "Santa Cruz de Tenerife",
+              "la orotava": "Santa Cruz de Tenerife", "manzanares": "Ciudad Real", "gijón": "Asturias", "canals d'urgell": "Lleida", "priego de córdoba": "Córdoba",
+              "almuñécar": "Granada", "vitoria": "Álava", "benalmádena": "Málaga", "haro": "La Rioja", "las palmas de gran canaria": "Las Palmas"}
+
+
+def _ccaa(txt):
+    t = (txt or "").lower()
+    if " y " in t and sum(1 for k, _ in CCAA_NORM if k in t) > 1:
+        return "Varias comunidades"
+    return next((v for k, v in CCAA_NORM if k in t), "")
+
+
 def _region(m):
-    w = (m["tags"].get("where") or m["place"] or "").split(",")[-1].strip()
-    return re.sub(r"^.*\((.*)\)$", r"\1", w).strip() or "Otras"
+    r = REC_BY_ID.get(m["id"]) or {}
+    paren = re.findall(r"\(([^)]*)\)", m["place"] or "")
+    return _ccaa(r.get("region")) or _ccaa(paren[-1] if paren else (m["tags"].get("where") or "")) or "Otras"
 
 
-def obras_card(m):
-    """Card of a works tender: budget (PEM), kind of work, «¿te presentas?» and who it is for."""
+def _province(m):
+    r = REC_BY_ID.get(m["id"]) or {}
+    if r.get("province"):
+        return r["province"]
+    t = (m["place"] or "").split("(")[0].lower()
+    for k, v in sorted(PROV_ALIAS.items(), key=lambda kv: -len(kv[0])):
+        if k in t:
+            return v
+    return next((p for p in PROV_NAMES if p.lower() in t), "Varias o no consta")
+
+
+def _num(x):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return None
+
+
+ORG_MAP = [(r"univers", "Universidad"), (r"portuari|puerto", "Autoridad portuaria"), (r"diputaci|cabildo|consell insular", "Diputación, cabildo o consell"),
+           (r"municipal", "Empresa municipal"), (r"ayuntamiento|municip|local", "Ayuntamiento"),
+           (r"empresa|sociedad|entidad|adif|tragsa|sareb", "Empresa pública"), (r"estado|general del estado|ministerio", "Estado"),
+           (r"comunidad|generalitat|junta|gobierno|autonóm|xunta", "Comunidad autónoma")]
+OBRA_CPV = [("4521", "Edificación"), ("4526", "Edificación"), ("45233", "Carreteras"), ("4523", "Redes de agua, gas y energía"), ("4522", "Obra civil (puentes, túneles, estructuras)"),
+            ("4524", "Puertos y obras hidráulicas"), ("4525", "Plantas e instalaciones industriales"), ("4531", "Instalaciones"), ("4533", "Instalaciones"),
+            ("4532", "Instalaciones"), ("4534", "Instalaciones"), ("454", "Acabados y reformas interiores"), ("451", "Demolición y movimiento de tierras")]
+OBRA_MAIN = {"carreteras": "Carreteras", "urbanizacion": "Urbanización", "agua": "Redes de agua, gas y energía", "hidraulica": "Puertos y obras hidráulicas",
+             "instalaciones": "Instalaciones", "mantenimiento": "Mantenimiento y conservación"}
+USE_TAGS = {"vivienda": "Vivienda", "educativo": "Educativo", "sanitario": "Sanitario", "deportivo": "Deportivo", "patrimonio": "Patrimonio histórico"}
+USE_WORDS = [(r"juzgad|oficina|administrativ|sede", "Administrativo y oficinas"), (r"museo|teatro|cultural|biblioteca", "Cultural"),
+             (r"residencia|asistencial|centro de d[ií]a|social", "Social y asistencial"), (r"laborator|investigaci", "Investigación y laboratorios"),
+             (r"colegio|escuela|instituto|aulario|educa", "Educativo"), (r"hospital|salud|sanitari", "Sanitario"), (r"vivienda", "Vivienda"),
+             (r"polideportiv|pabell|piscina|deportiv", "Deportivo")]
+MAIN_TXT = {"nueva": "Obra nueva", "reforma": "Reforma", "rehabilitacion": "Rehabilitación", "ampliacion": "Ampliación"}
+TRADE_TXT = {"estructura": "Cimentación y estructura", "urbanizacion": "Urbanización y pavimentos", "albanileria": "Albañilería y fachadas", "fachadas": "Albañilería y fachadas",
+             "hidraulica": "Redes de agua y saneamiento", "tierras": "Movimiento de tierras", "electricidad": "Electricidad", "carpinteria_ext": "Carpintería exterior",
+             "climatizacion": "Climatización y ventilación", "ascensores": "Ascensores", "acabados": "Acabados interiores", "firmes": "Firmes y asfaltos",
+             "fontaneria": "Fontanería", "cubierta": "Cubiertas", "instalaciones": "Instalaciones", "otros": "Otros"}
+MAT_WORDS = [(r"hormig|ferralla|corrugad", "Hormigón y acero"), (r"acero estructural|perfil|met[aá]lic", "Estructura metálica"), (r"madera|clt", "Madera"),
+             (r"aluminio|pvc|carpinter|ventana", "Carpintería y ventanas"), (r"vidrio|acristal", "Vidrio"), (r"bitumin|asfalt|aglomerado|mezcla", "Asfaltos y mezclas bituminosas"),
+             (r"tuber|pead|fundici[oó]n d[uú]ctil|saneamiento", "Tuberías"), (r"cable|cuadro|luminari|led|el[eé]ctric", "Material eléctrico e iluminación"),
+             (r"aislam|lana|xps|eps|sate", "Aislamiento"), (r"cer[aá]mic|ladrill|termoarcilla|baldos|gres", "Cerámica y ladrillo"),
+             (r"climatiz|aerotermi|bomba de calor|ventilaci|fancoil", "Climatización"), (r"fotovolt|placa solar|panel solar", "Fotovoltaica"),
+             (r"ascensor", "Ascensores"), (r"zahorra|árido|escollera|grava", "Áridos y zahorras"), (r"impermeab|l[aá]mina", "Impermeabilización")]
+TECH_TXT = {"red": "Redes y telecomunicaciones", "energia_digital": "Gestión energética digital", "bms": "Control del edificio (BMS)", "bim": "BIM",
+            "seguridad": "Seguridad y vídeo", "sensores": "Sensores y monitorización", "audiovisual": "Audiovisual"}
+GO_F = {"sí": "Te conviene presentarte", "si": "Te conviene presentarte", "depende": "Depende de tu empresa", "no": "Mejor no presentarse"}
+
+
+CLS_GROUP = {"A": "Movimiento de tierras", "B": "Puentes y estructuras", "C": "Edificación", "D": "Ferrocarril", "E": "Obras hidráulicas", "F": "Obras marítimas",
+             "G": "Viales y pistas", "H": "Conducciones de petróleo y gas", "I": "Instalaciones eléctricas", "J": "Instalaciones mecánicas", "K": "Especiales"}
+
+
+def _cls_label(c):
+    g = str(c.get("group") or "").strip()
+    sg = re.sub(r"\D", "", str(c.get("subgroup") or ""))
+    return f"{g}{int(sg) if sg else ''} · {CLS_GROUP.get(g, '')}"
+
+
+def obras_facets(m):
+    """The 20 filters of the works section, from the ficha (and the PLACSP record for province and region). Values are lists (a tender can have several)."""
+    f, S = m["f"], m["secs"]
+    o = f.get("obras") or {}
+    kind, cap, ex = o.get("kind") or {}, o.get("capacity") or {}, (f.get("pro") or {}).get("exec") or {}
+    tags = f.get("tags") or {}
+    pem = _num(o.get("pem")) or m["value"]
+    lvl = (tags.get("level") or "").lower()
+    org = next((v for k, v in ORG_MAP if re.search(k, lvl)), "Otros organismos") if lvl else "Otros organismos"
+    if org == "Empresa pública" and re.search(r"estatal|adif|tragsa|sareb", lvl + " " + m["buyer"].lower()):
+        org = "Empresa pública estatal"
+    tr = "" if pem is None else ("Menos de 500.000 €" if pem < 5e5 else "De 0,5 a 1 M€" if pem < 1e6 else "De 1 a 5 M€" if pem < 5e6 else "De 5 a 15 M€" if pem < 15e6 else "Más de 15 M€")
+    lots = (S.get("lots") or {}).get("lots") or []
+    months = max([_num(x.get("months")) or 0 for x in lots] or [0])
+    plazo = "No consta" if not months else "Hasta 6 meses" if months <= 6 else "De 7 a 12 meses" if months <= 12 else "De 13 a 24 meses" if months <= 24 else "Más de 24 meses"
+    cpv = re.findall(r"CPV (\d{5,8})", tags.get("sector") or "")
+    main = str(kind.get("main") or "").lower()
+    tipo = OBRA_MAIN.get(main) or next((v for k, v in OBRA_CPV if cpv and cpv[0].startswith(k)), "Edificación")
+    txt = (m["title"] + " " + m["headline"]).lower()
+    uses = sorted({USE_TAGS[t] for t in kind.get("tags") or [] if t in USE_TAGS} | {v for k, v in USE_WORDS if re.search(k, txt)})
+    if tipo == "Edificación" and not uses:
+        uses = ["Otros edificios"]
+    nr = MAIN_TXT.get(main, "Otras (mantenimiento, conservación, redes)")
+    trades = sorted((t for t in o.get("trades") or [] if t.get("key") != "otros"), key=lambda t: -(_num(t.get("eur")) or _num(t.get("pct")) or 0))
+    oficio = [TRADE_TXT.get(trades[0].get("key"), (trades[0].get("label") or "Otros")[:40])] if trades else ["No consta"]
+    mtxt = " ".join((x.get("label") or "") + " " + (x.get("spec") or "") for x in o.get("materials") or []).lower()
+    mats = sorted({v for k, v in MAT_WORDS if re.search(k, mtxt)}) or ["No consta"]
+    items = (o.get("tech") or {}).get("items") or []
+    tech = sorted({TECH_TXT.get(i.get("key"), "Otra tecnología") for i in items}) or ["Sin tecnología relevante"]
+    cl = [c for c in cap.get("classification") or [] if re.fullmatch(r"[A-K]", str(c.get("group") or "").strip())]
+    grupos = sorted({_cls_label(c) for c in cl})
+    cats = [int(c) for c in (re.sub(r"\D", "", str(x.get("category") or "")) for x in cl) if c]
+    req = bool(cap.get("classification_required"))
+    if not req:
+        grupos_v, cat_v = ["No exige clasificación"], "No exige clasificación"
+    else:
+        grupos_v = grupos or ["Exige clasificación (grupo no indicado)"]
+        cat_v = f"Categoría {max(cats)}" if cats else "Categoría no indicada"
+    routes = {str(r.get("route") or "").lower(): str(r.get("fit") or "").lower() for r in cap.get("routes") or []}
+    lu = (["Con lotes"] if len(lots) > 1 else ["Sin lotes"]) + (["UTE recomendada"] if routes.get("ute") in ("sí", "si") and routes.get("solo") not in ("sí", "si") else [])
+    fees = [x for x in (_num(x.get("fee")) for x in lots) if x]
+    basis = min(fees) if len(fees) > 1 else (pem or (fees[0] if fees else None))
+    pyme = ("Apta para pyme" if (basis and basis < 1e6) or (req and cats and max(cats) <= 3) or (not req and basis and basis < 5e6)
+            else "Para empresas medianas o grandes")
+    crit = (S.get("win") or {}).get("criteria") or []
+    tot = sum(_num(c.get("pts")) or 0 for c in crit)
+    pr = sum(_num(c.get("pts")) or 0 for c in crit if re.search(r"precio|econ[oó]mic|baja|alquiler", str(c.get("name") or ""), re.I))
+    award = (tags.get("award") or "").lower()
+    if tot:
+        w = 100 * pr / tot
+        peso = "Solo precio" if w >= 95 else "Sobre todo precio (60–94 %)" if w >= 60 else "Equilibrado (40–59 %)" if w >= 40 else "Sobre todo técnico (menos del 40 % precio)"
+    else:
+        peso = "Solo precio" if "solo precio" in award else "No consta"
+    fs = ((kind.get("funds") or {}).get("source") or "") + " " + (tags.get("funds") or "")
+    fondos = ("NextGenerationEU" if re.search(r"nextgen|prtr|mrr", fs, re.I) else "FEDER" if re.search(r"feder", fs, re.I) and "posible" not in fs.lower()
+              else "Otros fondos europeos" if re.search(r"fondos ue|otros fondos ue|cef", fs, re.I) else "Sin fondos europeos")
+    go = GO_F.get(str(ex.get("go") or "").lower(), "Sin veredicto")
+    return {"ccaa": [_region(m)], "prov": [_province(m)], "org": [org], "pem": [tr or "No consta"], "plazo": [plazo], "tipo": [tipo], "uso": uses or ["No aplica (obra civil)"],
+            "nr": [nr], "oficio": oficio, "mat": mats, "tech": tech, "cls": grupos_v, "cat": [cat_v], "sincl": ["Sin clasificación obligatoria" if not req else "Con clasificación obligatoria"],
+            "lu": lu, "pyme": [pyme], "peso": [peso], "fondos": [fondos], "go": [go]}
+
+
+# key, label, always visible, fixed order of options (others sorted by count)
+OBRAS_FILTERS = [("ccaa", "Comunidad autónoma", True, None), ("pem", "Presupuesto", True, ["Menos de 500.000 €", "De 0,5 a 1 M€", "De 1 a 5 M€", "De 5 a 15 M€", "Más de 15 M€", "No consta"]),
+                 ("dias", "Cierre", True, ["7 días o menos", "De 8 a 15 días", "De 16 a 30 días", "Más de 30 días"]), ("tipo", "Tipo de obra", True, None),
+                 ("cls", "Clasificación exigida", True, None),
+                 ("prov", "Provincia", False, None), ("org", "Tipo de organismo", False, None),
+                 ("plazo", "Plazo de ejecución", False, ["Hasta 6 meses", "De 7 a 12 meses", "De 13 a 24 meses", "Más de 24 meses", "No consta"]),
+                 ("uso", "Uso del edificio", False, None), ("nr", "Nueva, reforma o rehabilitación", False, None), ("oficio", "Oficio principal", False, None),
+                 ("mat", "Material destacado", False, None), ("tech", "Tecnología en obra", False, None), ("cat", "Categoría de clasificación", False, None),
+                 ("sincl", "Clasificación obligatoria", False, ["Sin clasificación obligatoria", "Con clasificación obligatoria"]), ("lu", "Lotes y UTE", False, None),
+                 ("pyme", "Apta para pyme", False, ["Apta para pyme", "Para empresas medianas o grandes"]),
+                 ("peso", "Peso del precio", False, ["Solo precio", "Sobre todo precio (60–94 %)", "Equilibrado (40–59 %)", "Sobre todo técnico (menos del 40 % precio)", "No consta"]),
+                 ("fondos", "Fondos europeos", False, ["NextGenerationEU", "FEDER", "Otros fondos europeos", "Sin fondos europeos"]),
+                 ("go", "Veredicto de la ficha", False, ["Te conviene presentarte", "Depende de tu empresa", "Mejor no presentarse", "Sin veredicto"])]
+
+
+def _cls_sort(v):
+    g = re.match(r"([A-K])(\d*) ·", v)
+    return (0, v[0], int(g.group(2) or 0)) if g else (1, v, 0)
+
+
+def obras_filters_html(facets):
+    """Selects for the 20 filters: 5 always visible, the rest under «Más filtros». Options show how many tenders have each value."""
+    from collections import Counter
+    out_v, out_m = [], []
+    for k, label, vis, order in OBRAS_FILTERS:
+        if k == "dias":
+            opts = [(x, None) for x in order]
+        else:
+            cnt = Counter(v for fc in facets for v in fc[k])
+            keys = [x for x in order if cnt.get(x)] if order else sorted(cnt, key=_cls_sort) if k == "cls" else sorted(cnt, key=lambda v: (-cnt[v], v))
+            if order:
+                keys += sorted(x for x in cnt if x not in order)
+            opts = [(x, cnt[x]) for x in keys]
+        sel = (f'<label class="ob-l"><span>{label}</span><select data-k="{k}"><option value="">Todos</option>'
+               + "".join(f'<option value="{escape(v)}">{escape(v)}{f" ({n})" if n else ""}</option>' for v, n in opts) + "</select></label>")
+        (out_v if vis else out_m).append(sel)
+    return ('<div class="ob-f"><input id="obq" type="search" placeholder="Busca por obra, municipio u organismo" aria-label="Buscar">'
+            '<button type="button" id="obx" class="ob-x">Quitar filtros</button></div>'
+            f'<div class="ob-fv">{"".join(out_v)}</div>'
+            f'<details class="ob-more" id="obmore"><summary>Más filtros ({len(out_m)})</summary><div class="ob-fv">{"".join(out_m)}</div></details>'
+            '<p class="ob-n" id="obn"></p>')
+
+
+def obras_card(m, fc=None):
+    """Card of a works tender: budget (PEM), kind of work, «¿te presentas?» and who it is for; data-* carry the filter values."""
     f = m["f"]
     o = f.get("obras") or {}
     ex = (f.get("pro") or {}).get("exec") or {}
     kind = o.get("kind") or {}
-    pem = o.get("pem")
-    try:
-        pem = float(pem)
-    except (TypeError, ValueError):
-        pem = None
+    pem = _num(o.get("pem"))
     go = GO_TXT.get(str(ex.get("go") or "").lower())
     k = KIND_TXT.get(str(kind.get("main") or "").lower(), (kind.get("main") or "").capitalize())
     tags = [t.replace("_", " ") for t in kind.get("tags") or [] if isinstance(t, str)][:3]
-    size = "g" if (pem or 0) >= 5e6 else "m" if (pem or 0) >= 1e6 else "p"
     st = (f'<span class="fh-x">Cerrada el {_fd(m["deadline"])}</span>' if m["closed"] else f'<span class="fh-d">Cierra el {_fd(m["deadline"])}</span>')
     who = ex.get("for_whom") or ""
-    return (f'<article class="fh-c ob-c" data-r="{escape(_region(m))}" data-s="{size}" data-k="{escape(k)}" data-q="{escape((m["headline"] + " " + m["buyer"] + " " + m["place"]).lower())}">'
+    fc = fc or obras_facets(m)
+    data = "".join(f' data-{key}="{escape("|".join(v))}"' for key, v in fc.items())
+    return (f'<article class="fh-c ob-c" data-dl="{escape(m["deadline"] or "")}"{data} data-q="{escape((m["headline"] + " " + m["buyer"] + " " + m["place"]).lower())}">'
             f'<p class="fh-k">{escape(k)}{" · " + escape(", ".join(tags)) if tags else ""} · {escape(m["place"])}</p>'
             f'<h3><a href="{ficha_path(m["id"])}">{escape(m["headline"])}</a></h3>'
             + (f'<p class="ob-pem"><b>{_eur(pem)}</b> de presupuesto de ejecución material</p>' if pem else "")
             + (f'<p class="ob-go" style="color:{go[1]}">● {go[0]}</p>' if go else "")
             + (f'<p class="fh-l">{escape(_cut(who, 200))}</p>' if who else f'<p class="fh-l">{escape(_cut(m["lede"], 200))}</p>')
+            + f'<p class="ob-tg">{escape(" · ".join([c.split(" · ")[0] for c in fc["cls"][:4]] + fc["pyme"]))}</p>'
             + f'<p class="fh-m">{st} · {escape(m["buyer"][:70])}</p>'
             f'<p class="fh-a"><a href="{ficha_path(m["id"])}">Ver ficha</a> · <a href="/docs/es/{m["id"]}/ficha-ullswater-{m["id"]}.pdf">PDF</a>'
             + ("" if m["closed"] else f' · <a href="{ficha_path(m["id"])}diagnostico/">¿Te presentas?</a>') + "</p></article>")
 
 
-OBRAS_CSS = (".ob-pem{margin:0 0 6px;font-size:15px;color:#233567}.ob-go{margin:0 0 8px;font-weight:600;font-size:14px}"
-             ".ob-f{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px;align-items:center}.ob-f input,.ob-f select{font:inherit;padding:9px 12px;border:1px solid #d1d5db;border-radius:8px;background:#fff;min-width:0}"
-             ".ob-f input{flex:1 1 260px}.ob-n{color:#6b7280;font-size:14px;margin:6px 0 0}"
+OBRAS_CSS = (".ob-pem{margin:0 0 6px;font-size:15px;color:#233567}.ob-go{margin:0 0 8px;font-weight:600;font-size:14px}.ob-tg{margin:0 0 6px;font-size:13px;color:#6b7280}"
+             ".ob-f{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 10px;align-items:center}.ob-f input,.ob-fv select{font:inherit;padding:9px 12px;border:1px solid #d1d5db;border-radius:8px;background:#fff;min-width:0;width:100%}"
+             ".ob-f input{flex:1 1 260px;width:auto}.ob-x{font:inherit;padding:9px 14px;border:1px solid #d1d5db;border-radius:8px;background:#f9fafb;cursor:pointer}"
+             ".ob-fv{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.ob-l{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#4b5563;min-width:0}"
+             ".ob-l select.on{border-color:#233567;box-shadow:0 0 0 1px #233567}.ob-more{margin:12px 0 0}.ob-more summary{cursor:pointer;font-weight:600;color:#233567;margin-bottom:10px}"
+             ".ob-n{color:#6b7280;font-size:14px;margin:10px 0 0}"
              ".ob-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:20px 0 0}.ob-k div{background:rgba(255,255,255,.1);border-radius:10px;padding:12px 14px}"
              ".ob-k b{display:block;font-size:24px}.ob-k span{font-size:14px;opacity:.9}"
              ".ob-5{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:14px 0}.ob-5 div{border:1px solid #e5e7eb;border-radius:12px;padding:14px;background:#fff}"
              ".ob-5 b{display:block;color:#233567;margin-bottom:4px}")
 
-OBRAS_JS = """<script>(function(){var q=document.getElementById('obq'),r=document.getElementById('obr'),s=document.getElementById('obs'),k=document.getElementById('obk'),n=document.getElementById('obn');
-function f(){var t=(q.value||'').toLowerCase().trim(),c=0;document.querySelectorAll('.ob-c').forEach(function(e){var ok=(!t||e.dataset.q.indexOf(t)>=0)&&(!r.value||e.dataset.r===r.value)&&(!s.value||e.dataset.s===s.value)&&(!k.value||e.dataset.k===k.value);e.style.display=ok?'':'none';if(ok)c++;});n.textContent=c+' licitaciones';}
-[q,r,s,k].forEach(function(e){e.addEventListener('input',f);e.addEventListener('change',f);});f();})();</script>"""
+OBRAS_JS = """<script>(function(){var q=document.getElementById('obq'),n=document.getElementById('obn'),S=[].slice.call(document.querySelectorAll('.ob-fv select')),
+C=[].slice.call(document.querySelectorAll('.ob-c')),today=new Date();today.setHours(0,0,0,0);
+function days(e){var d=new Date((e.dataset.dl||'')+'T00:00:00');return isNaN(d)?9999:Math.round((d-today)/864e5);}
+function band(x){return x<=7?'7 días o menos':x<=15?'De 8 a 15 días':x<=30?'De 16 a 30 días':'Más de 30 días';}
+function f(save){var t=(q.value||'').toLowerCase().trim(),c=0,p=[];S.forEach(function(s){s.classList.toggle('on',!!s.value);if(s.value)p.push(s.dataset.k+'='+encodeURIComponent(s.value));});
+C.forEach(function(e){var ok=!t||e.dataset.q.indexOf(t)>=0;S.forEach(function(s){if(!ok||!s.value)return;var v=s.dataset.k==='dias'?[band(days(e))]:(e.dataset[s.dataset.k]||'').split('|');if(v.indexOf(s.value)<0)ok=false;});
+e.style.display=ok?'':'none';if(ok)c++;});var tot=document.querySelectorAll('#abiertas .ob-c').length;
+n.textContent=c===C.length?C.length+' licitaciones':c+' de '+C.length+' licitaciones con estos filtros';
+if(save!==false){try{history.replaceState(null,'',location.pathname+(p.length?'?'+p.join('&'):'')+location.hash);}catch(_){}}}
+var u=new URLSearchParams(location.search);S.forEach(function(s){var v=u.get(s.dataset.k);if(v){s.value=v;if(s.closest('details'))document.getElementById('obmore').open=true;}});
+q.addEventListener('input',f);S.forEach(function(s){s.addEventListener('change',f);});
+document.getElementById('obx').addEventListener('click',function(){q.value='';S.forEach(function(s){s.value='';});f();});f(false);})();</script>"""
 
 
 def build_obras_hub(write, page, ctx, metas):
-    """/es/espana/obras/ (also served at licitacionesdeobra.ullswaterinvestments.com): works tenders we have read in full."""
+    """/es/espana/obras/ (also served at licitacionesdeobra.ullswaterinvestments.com): works tenders we have read in full, with 20 filters."""
     ob = [m for m in metas if isinstance(m["f"].get("obras"), dict)]
     if not ob:
         return
     op = sorted((m for m in ob if not m["closed"]), key=lambda m: m["deadline"] or "")
     cl = sorted((m for m in ob if m["closed"]), key=lambda m: m["deadline"] or "", reverse=True)
-    pems = []
-    for m in op:
-        try:
-            pems.append(float((m["f"].get("obras") or {}).get("pem")))
-        except (TypeError, ValueError):
-            pass
-    regions = sorted({_region(m) for m in ob})
-    kinds = sorted({KIND_TXT.get(str((m["f"]["obras"].get("kind") or {}).get("main") or "").lower(), str((m["f"]["obras"].get("kind") or {}).get("main") or "").capitalize()) for m in ob} - {""})
+    fac = {m["id"]: obras_facets(m) for m in ob}
+    pems = [x for x in (_num((m["f"].get("obras") or {}).get("pem")) for m in op) if x]
+    regions = {fac[m["id"]]["ccaa"][0] for m in op}
     lead = (f"{len(op)} licitaciones públicas de obras abiertas en España que hemos leído enteras: proyecto, pliegos, presupuesto por capítulos y anexos. "
             "Para cada una te decimos para qué empresa es, qué oficios y materiales pide, qué clasificación y solvencia exigen, dónde se ganan los puntos y qué trampas tiene, citando documento y página.")
     kpis = (f'<div class="ob-k"><div><b>{len(op)}</b><span>obras abiertas analizadas</span></div>'
             + (f'<div><b>{_eur(sum(pems))}</b><span>de presupuesto de ejecución material</span></div>' if pems else "")
-            + f'<div><b>{len(regions)}</b><span>lugares de España</span></div><div><b>Cada 6 min</b><span>se añade una ficha nueva</span></div></div>')
-    filt = ('<div class="ob-f"><input id="obq" type="search" placeholder="Busca por obra, municipio u organismo" aria-label="Buscar">'
-            '<select id="obr" aria-label="Lugar"><option value="">Todos los lugares</option>' + "".join(f'<option>{escape(x)}</option>' for x in regions) + '</select>'
-            '<select id="obs" aria-label="Tamaño"><option value="">Todos los tamaños</option><option value="p">Menos de 1 M€</option><option value="m">De 1 a 5 M€</option><option value="g">Más de 5 M€</option></select>'
-            '<select id="obk" aria-label="Tipo de obra"><option value="">Todos los tipos de obra</option>' + "".join(f'<option>{escape(x)}</option>' for x in kinds) + '</select></div>'
-            '<p class="ob-n" id="obn"></p>')
+            + f'<div><b>{len(regions)}</b><span>comunidades autónomas</span></div><div><b>20 filtros</b><span>por lugar, presupuesto, clasificación, oficio y más</span></div></div>')
     five = ('<section class="sec"><h2>Cinco formas de encontrar tu obra</h2><div class="ob-5">'
             '<div><b>Por oficio</b>Qué partidas tiene la obra y cuánto pesa cada una: estructura, instalaciones, carpintería, urbanización.</div>'
             '<div><b>Por material</b>Qué materiales y cantidades pide, para fabricantes y distribuidores.</div>'
@@ -1062,12 +1252,15 @@ def build_obras_hub(write, page, ctx, metas):
             '<div><b>Por tecnología</b>Instalaciones inteligentes, control y monitorización dentro de la obra.</div></div></section>')
     body = (f'<main><style>{HUB_CSS}{OBRAS_CSS}</style><section class="hero"><div class="wrap"><div class="crumbs"><a href="/es/">Licitaciones</a> › <a href="/es/espana/">España</a> › Obras</div>'
             f'<p class="kicker">Licitaciones de obra · Ullswater</p><h1>Licitaciones públicas de obras en España, leídas enteras</h1><p class="lead">{escape(lead)}</p>{kpis}'
-            f'<div class="actions"><a class="btn" href="#abiertas">Ver las obras abiertas</a><a class="btn ghost" href="{BOOK}" target="_blank" rel="noopener">Reserva una reunión</a></div></div></section>'
-            f'<div class="wrap">{five}<section class="sec" id="abiertas"><h2>Obras abiertas ({len(op)})</h2>{filt}<div class="fh-g">{"".join(obras_card(m) for m in op)}</div></section>'
-            + (f'<section class="sec"><h2>Cerradas, como referencia ({len(cl)})</h2><div class="fh-g">{"".join(obras_card(m) for m in cl)}</div></section>' if cl else "")
+            f'<div class="actions"><a class="btn" href="#abiertas">Buscar obras</a><a class="btn ghost" href="{BOOK}" target="_blank" rel="noopener">Reserva una reunión</a></div></div></section>'
+            f'<div class="wrap"><section class="sec" id="abiertas"><h2>Obras abiertas ({len(op)})</h2>{obras_filters_html([fac[m["id"]] for m in op])}'
+            f'<div class="fh-g">{"".join(obras_card(m, fac[m["id"]]) for m in op)}</div></section>'
+            + (f'<section class="sec"><h2>Cerradas, como referencia ({len(cl)})</h2><div class="fh-g">{"".join(obras_card(m, fac[m["id"]]) for m in cl)}</div></section>' if cl else "")
+            + five
             + '<section class="about"><h2>Cómo hacemos las fichas de obra</h2><p>Revisamos cada día las licitaciones de obras de la Plataforma de Contratación del Sector Público. '
               'Descargamos el proyecto y los pliegos, los leemos con ayuda de inteligencia artificial y comprobamos que las partidas sumen el presupuesto, que las cantidades tengan cifra y que cada dato lleve su cita. '
               'Cada ficha incluye un diagnóstico «¿te presentas?», el plan hasta el cierre, los sobres que hay que preparar y un asistente que responde sobre la obra. '
+              '«Apta para pyme» es nuestra estimación: el presupuesto (o el lote más pequeño) es menor de 1 M€, la clasificación exigida es como mucho de categoría 3, o no exige clasificación y es menor de 5 M€. '
               'Es una guía orientativa: manda siempre el pliego oficial.</p></section></div></main>' + OBRAS_JS)
     base = ctx["base"]
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Licitaciones públicas de obras en España", "url": base + OBRAS_HUB, "inLanguage": "es",
