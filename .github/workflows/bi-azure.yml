@@ -1,0 +1,55 @@
+name: BI - Load into Azure SQL
+
+# Loads the 2026 IT tenders BI database (official data, IT catalogue, AI reading) into Azure SQL Database (free offer).
+# Needs the repository secrets AZURE_SQL_SERVER, AZURE_SQL_USER and AZURE_SQL_PASSWORD. Runs by hand, on a push that
+# changes this file, after every round of the AI reading (bi-extract-all) and every 6 hours from the default branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/bi-azure.yml", "tenders/bi/azure/**"]
+  workflow_run:
+    workflows: ["BI - AI extraction of all 2026 IT tenders (DeepSeek via Fluence)"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bi-azure
+  cancel-in-progress: false
+
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      AZURE_SQL_SERVER: ${{ secrets.AZURE_SQL_SERVER }}
+      AZURE_SQL_USER: ${{ secrets.AZURE_SQL_USER }}
+      AZURE_SQL_PASSWORD: ${{ secrets.AZURE_SQL_PASSWORD }}
+    steps:
+      - name: Secrets present?
+        id: s
+        run: |
+          if [ -n "$AZURE_SQL_SERVER" ] && [ -n "$AZURE_SQL_USER" ] && [ -n "$AZURE_SQL_PASSWORD" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "Faltan los secretos de Azure; no se carga nada."; fi
+      - uses: actions/checkout@v4
+        if: steps.s.outputs.ok == '1'
+        with: { ref: "claude/project-thread-1a26ha" }
+      - uses: actions/setup-python@v5
+        if: steps.s.outputs.ok == '1'
+        with: { python-version: "3.12" }
+      - name: ODBC driver and libraries
+        if: steps.s.outputs.ok == '1'
+        run: |
+          if ! odbcinst -q -d 2>/dev/null | grep -q "ODBC Driver 18"; then
+            curl -sSL https://packages.microsoft.com/keys/microsoft.asc | sudo tee /etc/apt/trusted.gpg.d/microsoft.asc >/dev/null
+            curl -sSL "https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/prod.list" | sudo tee /etc/apt/sources.list.d/mssql-release.list >/dev/null
+            sudo apt-get update -q && sudo ACCEPT_EULA=Y apt-get install -y -q msodbcsql18 unixodbc-dev >/dev/null
+          fi
+          pip install -q pyodbc openpyxl
+      - name: IT catalogue
+        if: steps.s.outputs.ok == '1'
+        run: python tenders/bi/catalogo/contar.py tenders/bi/data/licitaciones_ti_2026.sqlite out
+      - name: Load
+        if: steps.s.outputs.ok == '1'
+        run: python tenders/bi/azure/load_azure.py tenders/bi/data/licitaciones_ti_2026.sqlite out/catalogo_ti_2026.json tenders/bi/extract

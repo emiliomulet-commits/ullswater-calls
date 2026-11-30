@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Carga la base BI de licitaciones TI 2026 en Azure SQL Database (oferta gratuita), para Metabase, Power BI o Excel.
+
+  python tenders/bi/azure/load_azure.py <db.sqlite> <catalogo_ti_2026.json> <extract dir>
+
+Conexión por variables de entorno (secretos de GitHub): AZURE_SQL_SERVER, AZURE_SQL_USER, AZURE_SQL_PASSWORD
+y opcional AZURE_SQL_DB (por defecto licitaciones_ti). Cada carga rehace las tablas completas (dbo.*):
+  licitacion, lote, resultado, criterio, documento, aviso           datos oficiales de la Plataforma
+  catalogo, licitacion_tecnologia, resultado_tecnologia               catálogo TI (572 tecnologías) y dónde aparece
+  ia_licitacion, ia_tecnologia, ia_perfil, ia_licitador, ia_criterio, ia_sla, ia_precio_ganador   lo leído por la IA
+  v_ventas (vista)                                                     empresa x categoría x organismo con importe
+"""
+import glob
+import json
+import os
+import sqlite3
+import sys
+import time
+
+import pyodbc
+
+
+def connect():
+    srv = os.environ["AZURE_SQL_SERVER"].strip()
+    if "." not in srv:
+        srv += ".database.windows.net"
+    db = os.environ.get("AZURE_SQL_DB", "licitaciones_ti").strip()
+    drv = next((d for d in pyodbc.drivers() if "ODBC Driver 18" in d), None) or next(d for d in pyodbc.drivers() if "SQL Server" in d)
+    cs = (f"DRIVER={{{drv}}};SERVER=tcp:{srv},1433;DATABASE={db};UID={os.environ['AZURE_SQL_USER'].strip()};"
+          f"PWD={os.environ['AZURE_SQL_PASSWORD']};Encrypt=yes;TrustServerCertificate=no;Connection Timeout=60;")
+    for i in range(6):  # a paused free database takes up to a minute to wake up
+        try:
+            return pyodbc.connect(cs, autocommit=False)
+        except pyodbc.Error as e:
+            print("conexión fallida, reintento:", str(e)[:200], flush=True)
+            time.sleep(30)
+    raise SystemExit("no se pudo conectar a Azure SQL")
+
+
+def sqltype(vals, name):
+    vs = [v for v in vals if v is not None]
+    if vs and all(isinstance(v, bool) for v in vs):
+        return "BIT"
+    if vs and all(isinstance(v, int) and not isinstance(v, bool) for v in vs):
+        return "BIGINT"
+    if vs and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in vs):
+        return "FLOAT"
+    n = max((len(str(v)) for v in vs), default=1)
+    return f"NVARCHAR({max(16, min(4000, n * 2))})" if n <= 2000 else "NVARCHAR(MAX)"
+
+
+def load(cur, table, cols, rows):
+    rows = [[(json.dumps(v, ensure_ascii=False) if isinstance(v, (list, dict)) else v) for v in r] for r in rows]
+    types = [sqltype([r[i] for r in rows], c) for i, c in enumerate(cols)]
+    cur.execute(f"IF OBJECT_ID('dbo.{table}', 'U') IS NOT NULL DROP TABLE dbo.{table}")
+    cur.execute(f"CREATE TABLE dbo.{table} (" + ", ".join(f"[{c}] {t}" for c, t in zip(cols, types)) + ")")
+    if rows:
+        cur.fast_executemany = True
+        q = f"INSERT INTO dbo.{table} (" + ", ".join(f"[{c}]" for c in cols) + ") VALUES (" + ", ".join("?" * len(cols)) + ")"
+        for i in range(0, len(rows), 5000):
+            cur.executemany(q, rows[i:i + 5000])
+    print(f"{table}: {len(rows):,} filas", flush=True)
+
+
+def main(dbp, catp, extract):
+    con = connect()
+    cur = con.cursor()
+    s = sqlite3.connect(dbp)
+    for t in ("licitacion", "lote", "resultado", "criterio", "documento", "aviso"):
+        try:
+            q = s.execute(f"SELECT * FROM {t}")
+        except sqlite3.OperationalError:
+            continue
+        cols = [d[0] for d in q.description]
+        load(cur, t, cols, [list(r) for r in q.fetchall()])
+        con.commit()
+    if catp and os.path.exists(catp):
+        cj = json.load(open(catp, encoding="utf-8"))
+        load(cur, "catalogo", ["entrada", "familia", "familia_nombre", "subcategoria", "clase", "nombre", "licitaciones_2026", "importe_licitado"],
+             [[i, e["familia"], e["familia_nombre"], e["subcategoria"], e["clase"], e["nombre"], e["licitaciones"], e["importe"]] for i, e in enumerate(cj["entradas"])])
+        load(cur, "licitacion_tecnologia", ["licitacion", "entrada"], [[k, i] for k, v in cj["por_licitacion"].items() for i in v])
+        load(cur, "resultado_tecnologia", ["licitacion", "lote", "empresa", "empresa_id", "organismo", "importe", "entrada"],
+             [[v[0], v[1], v[2], v[3], v[4], v[5], i] for v in cj["ventas"] for i in v[6]])
+        con.commit()
+    il, it, ip, ilic, ic, isla, ipg = [], [], [], [], [], [], []
+    for f in sorted(glob.glob(os.path.join(extract, "*.json"))):
+        j = json.load(open(f, encoding="utf-8"))
+        d = j.get("datos") if isinstance(j.get("datos"), dict) else {}
+        lid = j.get("id")
+        u = j.get("uso") or {}
+        il.append([lid, j.get("error"), d.get("es_ti"), d.get("contiene_tecnologia"), d.get("sector_comprador"), d.get("resumen"),
+                   d.get("solvencia_economica"), d.get("solvencia_tecnica"), d.get("umbral_baja_anormal"), d.get("horario_servicio"),
+                   d.get("ubicacion_datos"), d.get("normativa_exigida"), d.get("dudas"), j.get("checks"), u.get("usd"), u.get("segundos"), d])
+        for x in d.get("tecnologias") or []:
+            if isinstance(x, dict):
+                c = x.get("cita") or {}
+                it.append([lid] + [x.get(k) for k in ("familia", "subcategoria", "tecnologia", "texto_original", "fabricante", "producto", "modelo",
+                           "version", "marca", "base_instalada", "momento", "tipo_compra", "cantidad", "unidad", "precio_unitario_max",
+                           "importe_total", "especificaciones", "garantia", "integraciones", "normas", "lote")] + [c.get("doc"), c.get("pag")])
+        for x in d.get("perfiles") or []:
+            if isinstance(x, dict):
+                ip.append([lid] + [x.get(k) for k in ("perfil", "num_personas", "dedicacion_pct", "horas", "tarifa_max_hora", "titulacion",
+                           "experiencia_anios", "certificaciones", "modalidad", "lugar")])
+        res = d.get("resultado") or {}
+        for x in res.get("licitadores") or []:
+            if isinstance(x, dict):
+                ilic.append([lid] + [x.get(k) for k in ("lote", "empresa", "nif", "admitida", "motivo_exclusion", "puntos_tecnicos",
+                             "puntos_economicos", "puntos_total", "posicion", "oferta", "anormalmente_baja", "justificada")])
+        for x in res.get("precios_ganador") or []:
+            if isinstance(x, dict):
+                ipg.append([lid, x.get("concepto"), x.get("precio"), x.get("unidad")])
+        for x in d.get("criterios") or []:
+            if isinstance(x, dict):
+                ic.append([lid] + [x.get(k) for k in ("lote", "criterio", "tipo", "subtipo", "peso", "formula_precio")])
+        for x in d.get("sla") or []:
+            if isinstance(x, dict):
+                isla.append([lid, x.get("indicador"), x.get("valor"), x.get("penalizacion")])
+    num = lambda v: v if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+    for rows, idx in ((it, (13, 15, 16)), (ip, (2, 3, 4, 5, 7)), (ilic, (6, 7, 8, 9, 10)), (ipg, (2,)), (ic, (5,))):
+        for r in rows:
+            for k in idx:
+                r[k] = num(r[k])
+    load(cur, "ia_licitacion", ["licitacion", "error", "es_ti", "contiene_tecnologia", "sector_comprador", "resumen", "solvencia_economica",
+                                "solvencia_tecnica", "umbral_baja_anormal", "horario_servicio", "ubicacion_datos", "normativa", "dudas", "avisos",
+                                "coste_usd", "segundos", "json_completo"], il)
+    load(cur, "ia_tecnologia", ["licitacion", "familia", "subcategoria", "tecnologia", "texto_original", "fabricante", "producto", "modelo", "version",
+                                "marca", "base_instalada", "momento", "tipo_compra", "cantidad", "unidad", "precio_unitario_max", "importe_total",
+                                "especificaciones", "garantia", "integraciones", "normas", "lote", "cita_doc", "cita_pag"], it)
+    load(cur, "ia_perfil", ["licitacion", "perfil", "num_personas", "dedicacion_pct", "horas", "tarifa_max_hora", "titulacion", "experiencia_anios",
+                            "certificaciones", "modalidad", "lugar"], ip)
+    load(cur, "ia_licitador", ["licitacion", "lote", "empresa", "nif", "admitida", "motivo_exclusion", "puntos_tecnicos", "puntos_economicos",
+                               "puntos_total", "posicion", "oferta", "anormalmente_baja", "justificada"], ilic)
+    load(cur, "ia_precio_ganador", ["licitacion", "concepto", "precio", "unidad"], ipg)
+    load(cur, "ia_criterio", ["licitacion", "lote", "criterio", "tipo", "subtipo", "peso", "formula_precio"], ic)
+    load(cur, "ia_sla", ["licitacion", "indicador", "valor", "penalizacion"], isla)
+    con.commit()
+    if catp and os.path.exists(catp):
+        cur.execute("CREATE OR ALTER VIEW dbo.v_ventas AS SELECT r.empresa, r.empresa_id, r.organismo, c.familia_nombre AS familia, c.subcategoria, "
+                    "c.nombre AS tecnologia, c.clase, r.licitacion, r.lote, r.importe FROM dbo.resultado_tecnologia r JOIN dbo.catalogo c ON c.entrada = r.entrada")
+        con.commit()
+    print("carga en Azure terminada", flush=True)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None, sys.argv[3] if len(sys.argv) > 3 else "tenders/bi/extract")
