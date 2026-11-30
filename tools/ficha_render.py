@@ -308,6 +308,9 @@ def faq_section(fq, docs_url, pdf=False):
 
 DOCS_NOTE_ES = "Copia de los documentos publicados en la Plataforma de Contratación del Sector Público. La versión válida es siempre la de la Plataforma."
 DOCS_NOTE_IT = "Documentos leídos: el anuncio oficial en ANAC (y en TED si se publicó allí) y los documentos públicos de la plataforma de contratación de la licitación. La versión válida es siempre la oficial."
+DOCS_NOTE_PT = "Documentos leídos: los datos del Portal BASE, el anuncio oficial en el Diário da República y, cuando la plataforma electrónica los deja descargar sin registro, el programa do procedimento y el caderno de encargos. La versión válida es siempre la oficial."
+ONLY_NOTICE_PT = ('<p class="note"><b>Ficha hecha con el anuncio oficial.</b> Las peças do procedimento (programa do procedimento y caderno de encargos) están en la plataforma electrónica '
+                  'de esta licitación, que pide registrarse, así que esta ficha resume el anuncio del Diário da República. Léelas en la plataforma antes de presentarte.</p>')
 ONLY_NOTICE = ('<p class="note"><b>Ficha hecha con el anuncio oficial.</b> No hemos podido descargar los pliegos desde la plataforma de esta licitación (muchas piden registrarse), '
                'así que esta ficha resume el anuncio. Lee el disciplinare y el capitolato en la plataforma antes de presentarte.</p>')
 
@@ -429,9 +432,9 @@ def body(f, idx, pdf=False, local=None, logo=True, pdf_url=None, today=None, rul
  <section><h2>{e(secs['when']['h'])}</h2><dl>{rows(secs['when']['items'], docs_url, pdf)}</dl></section>
  <section><h2>{e(risk['h'])}</h2><div class="rgs">{risk_html}</div></section>
  {f'<section class="errs" id="incoherencias"><h2>{e(err["h"])}</h2><dl>{rows(err["items"], docs_url, pdf)}</dl><p class="note">{e(err.get("advice") or "")}</p></section>' if err.get("items") else ''}
- <section><h2>Documentos oficiales</h2><p class="note">{DOCS_NOTE_IT if f.get("country") == "it" else DOCS_NOTE_ES}</p>
+ <section><h2>Documentos oficiales</h2><p class="note">{DOCS_NOTE_IT if f.get("country") == "it" else DOCS_NOTE_PT if f.get("country") == "pt" else DOCS_NOTE_ES}</p>
   <div class="tw"><table class="files"><thead><tr><th>Documento</th><th>Formato</th><th class="num">Tamaño</th>{'' if pdf else '<th></th>'}</tr></thead><tbody>{files}</tbody></table></div>
-  <p class="note">Anuncio, pliegos y rectificaciones en la <a href="{e(f['official_url'])}" target="_blank" rel="noopener">ficha oficial de la licitación</a>{f' y en la <a href="{e(f["platform_url"])}" target="_blank" rel="noopener">plataforma de contratación</a>' if f.get("platform_url") else ""}.</p>{ONLY_NOTICE if f.get("only_notice") else ""}</section>
+  <p class="note">Anuncio, pliegos y rectificaciones en la <a href="{e(f['official_url'])}" target="_blank" rel="noopener">ficha oficial de la licitación</a>{f' y en la <a href="{e(f["platform_url"])}" target="_blank" rel="noopener">plataforma de contratación</a>' if f.get("platform_url") else ""}.</p>{(ONLY_NOTICE_PT if f.get("country") == "pt" else ONLY_NOTICE) if f.get("only_notice") else ""}</section>
  {envelopes_section(f.get("pro"), docs_url, pdf)}
  {memoria_section(f.get("pro"), docs_url, pdf)}
  {partners_section(f.get("pro"), docs_url, pdf)}
