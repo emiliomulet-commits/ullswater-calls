@@ -281,7 +281,7 @@ def month(feed, ym, out):
                                 print(f"  entry error: {e!r}", file=sys.stderr)
                             continue
                         if rec and eid and upd >= best.get(eid, ("", None))[0]:
-                            best[eid] = (upd, rec)
+                            best[eid] = (upd, rec, ET.tostring(el, encoding="unicode"))
             break
         except Exception as e:
             print(f"  {feed} {ym} attempt {attempt + 1}: {e!r}", file=sys.stderr)
@@ -289,7 +289,9 @@ def month(feed, ym, out):
                 raise
             time.sleep(120)
     print(f"{feed} {ym}: {size / 1e6:.0f} MB, {n:,} entries, {len(best):,} IT tenders of {YEAR}, {bad} errors, {time.time() - t0:.0f}s")
-    Path(out).write_bytes(gzip.compress(json.dumps({k: [u, r] for k, (u, r) in best.items()}, ensure_ascii=False).encode()))
+    Path(out).write_bytes(gzip.compress(json.dumps({k: [u, r] for k, (u, r, _) in best.items()}, ensure_ascii=False).encode()))
+    # the full Atom entry of each tender (documents and all), for the AI extraction (tools/bi_extract.py)
+    Path(out.replace("m-", "e-", 1)).write_bytes(gzip.compress(json.dumps({k: [u, x] for k, (u, _, x) in best.items()}, ensure_ascii=False).encode()))
 
 
 COLS = {}
@@ -297,7 +299,16 @@ COLS = {}
 
 def merge(src, outdir):
     best = {}
-    for f in sorted(Path(src).rglob("*.json.gz")):
+    raw = {}
+    for f in sorted(Path(src).rglob("e-*.json.gz")):
+        for k, (u, x) in json.loads(gzip.decompress(f.read_bytes())).items():
+            if u >= raw.get(k, ("", None))[0]:
+                raw[k] = (u, x)
+    if raw:
+        (Path(outdir).parent / "entries").mkdir(parents=True, exist_ok=True)
+        (Path(outdir).parent / "entries" / "entries_ti_2026.json.gz").write_bytes(
+            gzip.compress(json.dumps({k.rsplit("/", 1)[-1]: x for k, (u, x) in raw.items()}, ensure_ascii=False).encode()))
+    for f in sorted(Path(src).rglob("m-*.json.gz")):
         for k, (u, r) in json.loads(gzip.decompress(f.read_bytes())).items():
             if u >= best.get(k, ("", None))[0]:
                 best[k] = (u, r)

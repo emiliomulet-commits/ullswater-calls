@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 8
       matrix:
         feed: [placsp, agregadas]
         ym: ["202601", "202602", "202603", "202604", "202605", "202606", "202607", "202608", "202609", "202610", "202611"]
@@ -32,7 +32,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: python tenders/bi/build_db_2026.py month ${{ matrix.feed }} ${{ matrix.ym }} m-${{ matrix.feed }}-${{ matrix.ym }}.json.gz
       - uses: actions/upload-artifact@v4
-        with: { name: "m-${{ matrix.feed }}-${{ matrix.ym }}", path: "m-*.json.gz", retention-days: 7 }
+        with: { name: "m-${{ matrix.feed }}-${{ matrix.ym }}", path: "*-*.json.gz", retention-days: 7 }
 
   merge:
     needs: month
@@ -46,6 +46,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { path: months, pattern: "m-*" }
       - run: ls -la months/* | head -40; python tenders/bi/build_db_2026.py merge months tenders/bi/data
+      - uses: actions/upload-artifact@v4
+        with: { name: "entries-ti-2026", path: "tenders/bi/entries/entries_ti_2026.json.gz", retention-days: 30 }
       - name: Commit the database
         run: |
           git config user.name "github-actions[bot]"
