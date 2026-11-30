@@ -1,6 +1,9 @@
 name: AI factsheets for Portuguese IT tenders (Portal BASE + Diário da República + public documents)
 
 on:
+  schedule:  # Emilio 30-11-2026: every day, fichas of the new Portuguese IT tenders (DeepSeek through Fluence, ~0,002 € each)
+    - cron: "23 7 * * *"   # after the morning update of the Portuguese tenders (update-tenders.yml 05:41 UTC)
+    - cron: "53 15 * * *"  # after the afternoon update; also retries any ficha that failed in the morning
   workflow_dispatch:
     inputs:
       n: { description: "How many open IT tenders without ficha (largest first; ignored if ids is set)", required: false, default: "5" }
@@ -33,7 +36,7 @@ jobs:
           PYTHONUNBUFFERED: "1"
           PT_STEP: jobs
           PT_WORK: /tmp/ptdocs
-          PT_N: ${{ github.event.inputs.n || '5' }}
+          PT_N: ${{ github.event.inputs.n || '40' }}
           PT_IDS: ${{ github.event.inputs.ids }}
           FICHA_MODEL: ${{ github.event.inputs.model || 'fluence:deepseek/deepseek-v4.1-flash' }}
         run: python tools/ficha_ai_pt.py
@@ -46,7 +49,7 @@ jobs:
           FICHA_RICH: "yes"
           FICHA_EFFORT: medium
           FICHA_BATCH: "no"
-          FICHA_WORKERS: ${{ github.event.inputs.workers || '2' }}
+          FICHA_WORKERS: ${{ github.event.inputs.workers || '4' }}
           FLUENCE_API_KEY: ${{ secrets.FLUENCE_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python tools/ficha_ai_pt.py
