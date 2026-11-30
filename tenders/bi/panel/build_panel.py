@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Panel BI de licitaciones TI 2026 (v1): a static, interactive dashboard built from tenders/bi/data/licitaciones_ti_2026.sqlite.
 
-  python tenders/bi/build_panel.py <db.sqlite> <out dir> [extract dir]
+  python tenders/bi/panel/build_panel.py <db.sqlite> <out dir> [extract dir] [catalogo_ti_2026.json]
 
 Writes <out>/index.html (the page, tenders/bi/panel/panel.html), <out>/data.json (one compact row per tender and per lot result,
 filtered in the browser) and <out>/detalle/<n>.json (criteria, documents, lots and notices, loaded when a tender is opened).
@@ -37,7 +37,7 @@ class Dict:
         return self.i[s]
 
 
-def main(db, out, extract=None):
+def main(db, out, extract=None, catalogo=None):
     out = Path(out)
     (out / "detalle").mkdir(parents=True, exist_ok=True)
     c = sqlite3.connect(db)
@@ -63,6 +63,19 @@ def main(db, out, extract=None):
                          "lotes", "cpv", "url", "sist", "fondos"],
             "cols_res": ["lic", "lote", "res", "gan", "gan_id", "pyme", "importe", "baja", "ofertas", "fecha", "presupuesto"],
             "dic": {k: v.v for k, v in D.items()}, "lic": lic, "res": res}
+    # detailed IT catalogue (tenders/bi/catalogo/contar.py): entries found in each tender and in each awarded lot
+    if catalogo and Path(catalogo).exists():
+        cj = json.loads(Path(catalogo).read_text())
+        data["cat"] = [[e["familia"], e["familia_nombre"], e["subcategoria"], e["clase"][0], e["nombre"]] for e in cj["entradas"]]
+        pl = cj["por_licitacion"]
+        for row in lic:
+            row.append(pl.get(row[0], []))
+        data["cols_lic"].append("tec")
+        lotmap = {(v[0], v[1] or ""): v[6] for v in cj["ventas"]}
+        for row in res:
+            lid = lic[row[0]][0]
+            row.append(lotmap.get((lid, row[1]), pl.get(lid, [])))
+        data["cols_res"].append("tec")
     meta = json.loads((Path(db).parent / "resumen.json").read_text()) if (Path(db).parent / "resumen.json").exists() else {}
     data["meta"] = {"generado": meta.get("generado", ""), "fuente": "Plataforma de Contratación del Sector Público (datos abiertos)"}
     (out / "data.json").write_text(dumps(data))
@@ -103,4 +116,4 @@ def main(db, out, extract=None):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None)
+    main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None, sys.argv[4] if len(sys.argv) > 4 else None)

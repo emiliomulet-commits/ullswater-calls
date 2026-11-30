@@ -1,0 +1,697 @@
+# Catálogo de tecnologías TI. Una línea por entrada: familia | subcategoría | tipo (T = tipo de producto/servicio, M = marca o producto concreto) | nombre | patrón (regex sobre texto en minúsculas y sin acentos; vacío = el nombre)
+# PUESTO DE TRABAJO
+puesto_trabajo|portatiles|T|Ordenador portátil|portatil(es)?|portatils?|laptops?|notebooks?
+puesto_trabajo|portatiles|T|Chromebook|chromebooks?
+puesto_trabajo|portatiles|T|Portátil convertible 2 en 1|convertibles?|2 en 1
+puesto_trabajo|portatiles|T|Portátil rugerizado|rugeriz\w*|ruggedi\w*
+puesto_trabajo|sobremesa|T|Ordenador de sobremesa|sobremesa|ordenadores? personales?|\bpcs?\b|ordinadors?|ordenadores?
+puesto_trabajo|sobremesa|T|Estación de trabajo (workstation)|estaciones? de trabajo|workstations?
+puesto_trabajo|sobremesa|T|Mini PC|mini ?pcs?
+puesto_trabajo|sobremesa|T|Ordenador todo en uno (AIO)|todo en uno|all ?in ?one
+puesto_trabajo|cliente_ligero|T|Cliente ligero (thin client)|clientes? ligeros?|thin ?clients?|zero ?clients?
+puesto_trabajo|cliente_ligero|T|Escritorio virtual (VDI)|escritorios? virtual\w*|\bvdi\b|virtual desktop
+puesto_trabajo|tabletas|T|Tableta|tabletas?|tablets?|tauletes?
+puesto_trabajo|tabletas|T|PDA / terminal de mano|\bpdas?\b|terminales? (de mano|portatiles)|terminals? portatils
+puesto_trabajo|monitores|T|Monitor|monitor(es)? (informatic\w*|de \d+|led|lcd|para (ordenador|pc)|de ordenador|\d+ ?("|pulgadas))|pantallas? (de ordenador|para ordenador)|\d+ ?pulgadas
+puesto_trabajo|monitores|T|Pantalla de gran formato / cartelería digital|carteleria digital|senalizacion digital|digital signage|videowall|video ?wall|pantallas? (de gran formato|led|informativas)
+puesto_trabajo|perifericos|T|Teclado y ratón|teclados?|ratones|raton
+puesto_trabajo|perifericos|T|Auriculares y diademas|auriculares|diademas?|cascos? (de|con) microfono
+puesto_trabajo|perifericos|T|Webcam|webcams?|camaras? web
+puesto_trabajo|perifericos|T|Docking station / replicador|docking|replicadores? de puertos|estaciones? de acoplamiento
+puesto_trabajo|perifericos|T|Lector de tarjetas / DNIe|lectores? de (tarjetas|dnie|dni)|lector de tarjeta
+puesto_trabajo|perifericos|T|Tableta de firma digitalizada|tabletas? de firma|pads? de firma|firma digitalizada
+puesto_trabajo|perifericos|T|Lector de código de barras|lectores? de codigos? de barras|codigo de barras|pistolas? lectoras
+puesto_trabajo|perifericos|T|Disco duro / SSD / memoria|discos? duros?|\bssd\b|memorias? (ram|usb)|pendrives?
+puesto_trabajo|perifericos|T|Proyector|proyectores?|projectors?
+puesto_trabajo|perifericos|T|Escáner de documentos|escaneres?|escaner|scanners?|digitalizadores? de documentos
+puesto_trabajo|impresion|T|Impresora|impresoras?|impressores?|printers?
+puesto_trabajo|impresion|T|Equipo multifunción|multifuncion\w*|multifunci\w*
+puesto_trabajo|impresion|T|Fotocopiadora|fotocopiadoras?|copiadoras?
+puesto_trabajo|impresion|T|Plotter / gran formato|plotters?|traçadors?|impresion de gran formato
+puesto_trabajo|impresion|T|Impresora 3D|impresoras? 3d|impresion 3d|fabricacion aditiva
+puesto_trabajo|impresion|T|Servicio de impresión gestionada|impresion gestionada|servicios? de impresion|managed print|pago por copia|coste por copia
+puesto_trabajo|impresion|T|Consumibles de impresión (tóner, tinta)|toner\w*|consumibles (de )?(informatic|de impresion|de impresoras)|cartuchos? de tinta|tintas?
+puesto_trabajo|impresion|T|Impresora de etiquetas / pulseras|impresoras? de (etiquetas|pulseras)|etiquetadoras?
+puesto_trabajo|impresion|T|Impresora de tarjetas|impresoras? de tarjetas
+puesto_trabajo|gestion_dispositivos|T|Gestión de dispositivos móviles (MDM/UEM)|\bmdm\b|\buem\b|gestion de dispositivos( moviles)?|mobile device management
+puesto_trabajo|gestion_dispositivos|T|Despliegue y renovación de puestos|renovacion (del |de )?(parque|equipos|puestos)|despliegue de puestos|parque (informatico|de equipos|microinformatico)
+puesto_trabajo|gestion_dispositivos|T|Renting de equipos informáticos|renting|arrendamiento (de equipos|de ordenadores|operativo)|alquiler de (equipos|ordenadores)
+puesto_trabajo|gestion_dispositivos|T|Carro de carga de portátiles|carros? de carga|armarios? de carga|carros? (para|de) portatiles
+puesto_trabajo|portatiles|M|HP (equipos)|\bhp\b|hewlett.packard
+puesto_trabajo|portatiles|M|Dell|\bdell\b
+puesto_trabajo|portatiles|M|Lenovo|lenovo
+puesto_trabajo|portatiles|M|Apple Mac / MacBook|macbook|\bimac\b|\bmac ?(mini|pro|studio)\b|\bapple\b
+puesto_trabajo|tabletas|M|Apple iPad|ipads?
+puesto_trabajo|tabletas|M|Samsung Galaxy|samsung
+puesto_trabajo|portatiles|M|Acer|\bacer\b
+puesto_trabajo|portatiles|M|Asus|\basus\b
+puesto_trabajo|portatiles|M|Microsoft Surface|surface
+puesto_trabajo|portatiles|M|Fujitsu|fujitsu
+puesto_trabajo|portatiles|M|Panasonic Toughbook|toughbook|panasonic
+puesto_trabajo|tabletas|M|Zebra (terminales y etiquetas)|zebra
+puesto_trabajo|tabletas|M|Honeywell|honeywell
+puesto_trabajo|monitores|M|LG|\blg\b
+puesto_trabajo|monitores|M|Philips (monitores)|philips
+puesto_trabajo|impresion|M|Canon|\bcanon\b(?! (de|del|anual|por|fijo))
+puesto_trabajo|impresion|M|Ricoh|ricoh
+puesto_trabajo|impresion|M|Kyocera|kyocera
+puesto_trabajo|impresion|M|Konica Minolta|konica|minolta
+puesto_trabajo|impresion|M|Xerox|xerox
+puesto_trabajo|impresion|M|Brother|brother
+puesto_trabajo|impresion|M|Epson|epson
+puesto_trabajo|impresion|M|Lexmark|lexmark
+puesto_trabajo|impresion|M|Sharp|\bsharp\b
+puesto_trabajo|impresion|M|Toshiba|toshiba
+puesto_trabajo|impresion|M|PaperCut|papercut
+puesto_trabajo|perifericos|M|Logitech|logitech
+puesto_trabajo|perifericos|M|Jabra|jabra
+puesto_trabajo|perifericos|M|Wacom|wacom
+puesto_trabajo|perifericos|M|Kodak Alaris (escáneres)|kodak
+puesto_trabajo|gestion_dispositivos|M|Microsoft Intune|intune
+puesto_trabajo|gestion_dispositivos|M|VMware Workspace ONE / AirWatch|workspace one|airwatch
+puesto_trabajo|gestion_dispositivos|M|Ivanti|ivanti|landesk
+puesto_trabajo|gestion_dispositivos|M|Microsoft SCCM / Configuration Manager|sccm|configuration manager|\bmecm\b
+puesto_trabajo|cliente_ligero|M|IGEL|\bigel\b
+puesto_trabajo|cliente_ligero|M|Citrix|citrix
+puesto_trabajo|cliente_ligero|M|VMware Horizon|horizon view|vmware horizon
+puesto_trabajo|cliente_ligero|M|Azure Virtual Desktop|azure virtual desktop|\bavd\b
+# CENTRO DE DATOS
+centro_datos|servidores|T|Servidor|servidor(es)?|servidors?|servers?
+centro_datos|servidores|T|Servidor blade / chasis|blades?|chasis
+centro_datos|servidores|T|Servidor de cálculo / HPC|\bhpc\b|supercomput\w*|computacion de altas prestaciones|alto rendimiento|cluster de calculo|calculo cientifico
+centro_datos|servidores|T|GPU / aceleradores|\bgpus?\b|aceleradores? graficos?|tarjetas? graficas?
+centro_datos|servidores|T|Mainframe / host|mainframe|\bhost\b|\bz/os\b|ibm z
+centro_datos|servidores|T|Sistema operativo de servidor|sistemas? operativos?
+centro_datos|almacenamiento|T|Cabina de almacenamiento (SAN)|cabinas? de (almacenamiento|discos)|\bsan\b (fc|fibre|storage)|almacenamiento (en )?(disco|compartido|primario|corporativo)
+centro_datos|almacenamiento|T|NAS|\bnas\b
+centro_datos|almacenamiento|T|Almacenamiento de objetos|almacenamiento de objetos|object storage|\bs3\b
+centro_datos|almacenamiento|T|Almacenamiento all-flash|all.flash|full.flash
+centro_datos|almacenamiento|T|Almacenamiento (genérico)|almacenamiento|emmagatzematge
+centro_datos|backup|T|Copias de seguridad|copias? de seguridad|backups?|c[oò]pies de seguretat|respaldo
+centro_datos|backup|T|Librería de cintas|librerias? de cintas|cintas? (lto|magneticas)|\blto\b
+centro_datos|backup|T|Recuperación ante desastres|recuperacion (ante|de) desastres|disaster recovery|\bdrp?\b|plan de contingencia|centro de respaldo|cpd de respaldo
+centro_datos|backup|T|Archivado de datos|archivado (de datos|del correo)|archiving
+centro_datos|virtualizacion|T|Virtualización de servidores|virtualizacio\w*|hipervisor|hypervisor|maquinas? virtuales?
+centro_datos|virtualizacion|T|Contenedores / Kubernetes|kubernetes|contenedores (docker|software)|docker|openshift|\bk8s\b
+centro_datos|hiperconvergencia|T|Infraestructura hiperconvergente|hiperconverg\w*|hyperconverg\w*|\bhci\b
+centro_datos|cpd_fisico|T|CPD / centro de proceso de datos|\bcpds?\b|centros? de (proceso|procesamiento) de datos|data ?center|centro de datos
+centro_datos|cpd_fisico|T|Climatización de CPD|climatizacion (del |de )?cpd|refrigeracion (del |de )?cpd|clima de precision|in.?row
+centro_datos|cpd_fisico|T|SAI / UPS|\bsais?\b|\bups\b|alimentacion ininterrumpida
+centro_datos|cpd_fisico|T|Rack / armario|racks?|armarios? (de comunicaciones|rack|de servidores)
+centro_datos|cpd_fisico|T|Extinción de incendios en CPD|extincion (automatica )?(de incendios )?(del |en (el )?)?cpd|gas extintor
+centro_datos|cpd_fisico|T|Housing / colocation|housing|colocation|coubicacion
+centro_datos|cpd_fisico|T|Monitorización de infraestructura|monitorizacion|monitoratge|observabilidad
+centro_datos|servidores|M|HPE (Hewlett Packard Enterprise)|\bhpe\b|proliant|synergy|hewlett packard enterprise
+centro_datos|servidores|M|Dell PowerEdge|poweredge
+centro_datos|servidores|M|Lenovo ThinkSystem|thinksystem
+centro_datos|servidores|M|IBM Power / iSeries / AS400|ibm power|\bpower ?[789]|\bpower ?10\b|iseries|as/?400|\bibm i\b
+centro_datos|servidores|M|IBM (genérico)|\bibm\b
+centro_datos|servidores|M|Fujitsu Primergy|primergy
+centro_datos|servidores|M|Cisco UCS|\bucs\b
+centro_datos|servidores|M|Supermicro|supermicro
+centro_datos|servidores|M|Nvidia|nvidia
+centro_datos|servidores|M|Intel|\bintel\b(?!.ligenc)
+centro_datos|servidores|M|AMD|\bamd\b
+centro_datos|servidores|M|Windows Server|windows server
+centro_datos|servidores|M|Red Hat Enterprise Linux|red ?hat|\brhel\b
+centro_datos|servidores|M|SUSE Linux|\bsuse\b|\bsles\b
+centro_datos|servidores|M|Linux (genérico)|linux|ubuntu|debian
+centro_datos|servidores|M|Oracle Solaris / SPARC|solaris|sparc
+centro_datos|servidores|M|Oracle Exadata / ODA|exadata|\boda\b|oracle database appliance
+centro_datos|almacenamiento|M|NetApp|netapp
+centro_datos|almacenamiento|M|Pure Storage|pure ?storage
+centro_datos|almacenamiento|M|Dell PowerStore / PowerScale / Unity / Isilon|powerstore|powerscale|powermax|isilon|dell unity|data ?domain|powerprotect
+centro_datos|almacenamiento|M|EMC|\bemc\b
+centro_datos|almacenamiento|M|HPE 3PAR / Primera / Alletra / Nimble|3par|primera|alletra|nimble|storeonce
+centro_datos|almacenamiento|M|Hitachi Vantara|hitachi
+centro_datos|almacenamiento|M|IBM FlashSystem / Storwize|flashsystem|storwize
+centro_datos|almacenamiento|M|Huawei OceanStor|oceanstor
+centro_datos|almacenamiento|M|Synology|synology
+centro_datos|almacenamiento|M|QNAP|qnap
+centro_datos|almacenamiento|M|Quantum|quantum (scalar|storage)
+centro_datos|backup|M|Veeam|veeam
+centro_datos|backup|M|Commvault|commvault
+centro_datos|backup|M|Veritas NetBackup / Backup Exec|veritas|netbackup|backup exec
+centro_datos|backup|M|Rubrik|rubrik
+centro_datos|backup|M|Cohesity|cohesity
+centro_datos|backup|M|Acronis|acronis
+centro_datos|backup|M|Zerto|zerto
+centro_datos|backup|M|IBM Spectrum Protect / TSM|spectrum protect|\btsm\b|tivoli
+centro_datos|backup|M|Exagrid|exagrid
+centro_datos|virtualizacion|M|VMware vSphere / vCenter / ESXi|vmware|vsphere|vcenter|esxi|\bvsan\b|\bnsx\b|vcf\b|cloud foundation
+centro_datos|virtualizacion|M|Broadcom (VMware)|broadcom
+centro_datos|virtualizacion|M|Microsoft Hyper-V|hyper-?v
+centro_datos|virtualizacion|M|Proxmox|proxmox
+centro_datos|virtualizacion|M|Red Hat OpenShift|openshift
+centro_datos|virtualizacion|M|Oracle VM / OLVM|oracle vm|olvm|oracle linux virtualization
+centro_datos|hiperconvergencia|M|Nutanix|nutanix
+centro_datos|hiperconvergencia|M|Dell VxRail|vxrail
+centro_datos|hiperconvergencia|M|Azure Stack HCI|azure stack
+centro_datos|hiperconvergencia|M|HPE SimpliVity|simplivity
+centro_datos|cpd_fisico|M|Schneider Electric / APC|schneider|\bapc\b
+centro_datos|cpd_fisico|M|Vertiv / Liebert|vertiv|liebert
+centro_datos|cpd_fisico|M|Eaton|\beaton\b
+centro_datos|cpd_fisico|M|Riello|riello
+centro_datos|cpd_fisico|M|Salicru|salicru
+centro_datos|cpd_fisico|M|Nagios|nagios
+centro_datos|cpd_fisico|M|Zabbix|zabbix
+centro_datos|cpd_fisico|M|PRTG|\bprtg\b
+centro_datos|cpd_fisico|M|Dynatrace|dynatrace
+centro_datos|cpd_fisico|M|Grafana|grafana
+centro_datos|cpd_fisico|M|SolarWinds|solarwinds
+centro_datos|cpd_fisico|M|Centreon|centreon
+centro_datos|cpd_fisico|M|Elastic (ELK)|elastic|elk|kibana|logstash
+# NUBE
+nube|iaas|T|Infraestructura como servicio (IaaS)|\biaas\b|infraestructura como servicio|maquinas virtuales en la nube
+nube|paas|T|Plataforma como servicio (PaaS)|\bpaas\b|plataforma como servicio
+nube|saas|T|Software como servicio (SaaS)|\bsaas\b|software como servicio|modalidad saas|en modo saas|en la nube
+nube|nube_hibrida|T|Nube híbrida / multinube|nube hibrida|hybrid cloud|multinube|multicloud|multi.cloud
+nube|nube_soberana|T|Nube soberana / pública española|nube soberana|soberania (digital|del dato)|nube (publica|privada)|cloud (publico|privado)
+nube|migracion_nube|T|Migración a la nube|migracion (a la|al) (nube|cloud)|cloud migration
+nube|iaas|T|Alojamiento / hosting|hosting|alojamiento|allotjament
+nube|iaas|T|Servicios cloud (genérico)|\bnube\b|\bcloud\b|nuvol|nuvem
+nube|iaas|M|Microsoft Azure|azure
+nube|iaas|M|Amazon Web Services (AWS)|\baws\b|amazon web services
+nube|iaas|M|Google Cloud|google cloud|\bgcp\b
+nube|iaas|M|Oracle Cloud (OCI)|oracle cloud|\boci\b
+nube|iaas|M|IBM Cloud|ibm cloud
+nube|iaas|M|OVHcloud|\bovh\w*
+nube|nube_soberana|M|Nube SARA / Red SARA|red sara|\bsara\b (red|nube)
+nube|nube_soberana|M|Arsys|arsys
+nube|nube_soberana|M|Telefónica Tech Cloud|telefonica tech
+nube|nube_hibrida|M|OpenStack|openstack
+# REDES
+redes|lan|T|Conmutador (switch)|switch(es)?|conmutador(es)?|commutadors?
+redes|lan|T|Router|routers?|encaminadores?|enrutadores?
+redes|lan|T|Cableado estructurado|cableado (estructurado|de (red|datos|voz))|cablejat|cat ?6a?\b|categoria 6
+redes|lan|T|Red de área local (LAN)|\blan\b|red (local|corporativa|de datos|informatica|multiservicio)|xarxa (local|corporativa|de dades)
+redes|lan|T|Electrónica de red|electronica de red|equipamiento de red|equipos? de (red|comunicaciones)|electronica de xarxa
+redes|lan|T|Balanceador de carga|balanceadores? de carga|load balanc\w*|\badc\b
+redes|lan|T|Gestión de red / NAC|\bnac\b|control de acceso a (la )?red|network access control
+redes|wifi|T|Red wifi / inalámbrica|wi-?fi|wlan|inalambric\w*|sense fils|wireless
+redes|wifi|T|Punto de acceso wifi|puntos? de acceso (inalambric\w*|wifi)|access points?
+redes|wifi|T|Wifi público / municipal|wifi (publica|municipal|gratuita)|wifi4eu|hotspots?
+redes|wan_sdwan|T|SD-WAN|sd-?wan
+redes|wan_sdwan|T|Red WAN / MPLS|\bwan\b|mpls|red (de area extensa|privada virtual)|xarxa wan
+redes|wan_sdwan|T|VPN|\bvpns?\b|red privada virtual
+redes|wan_sdwan|T|Acceso a Internet|acceso a internet|conexion a internet|internet|ancho de banda
+redes|fibra|T|Fibra óptica|fibra optica|fibra|\bftth\b|\bgpon\b
+redes|fibra|T|Radioenlace|radioenlaces?|enlaces? (radio|inalambricos|punto a punto)|microondas
+redes|fibra|T|Comunicaciones por satélite|satelit\w*|starlink|vsat
+redes|telefonia_fija|T|Telefonía fija|telefonia (fija)?|telefon\w*|voz fija
+redes|telefonia_fija|T|Centralita / PBX|centralitas?|\bpbx\b|\bipbx\b
+redes|telefonia_fija|T|Telefonía IP / VoIP|voz ?ip|\bvoip\b|telefonia ip|\bsip\b|trunk sip
+redes|telefonia_fija|T|Terminal telefónico|terminales? telefonicos?|telefonos? ip|terminals? telefonics
+redes|telefonia_fija|T|Centro de llamadas / contact center|call ?center|contact ?center|centro de (atencion de )?llamadas|centro de contacto|centralita virtual
+redes|telefonia_movil|T|Telefonía móvil|telefonia movil|moviles|smartphones?|terminales? moviles|telefons? mobils?|telefonia mobil
+redes|telefonia_movil|T|Datos móviles / M2M / tarjetas SIM|tarjetas? sim|\bsims?\b|\bm2m\b|datos moviles
+redes|comunicaciones_unificadas|T|Comunicaciones unificadas|comunicaciones unificadas|unified communications|\bucaas\b
+redes|radio_tetra|T|Radio TETRA / radiocomunicaciones|\btetra\b|radiocomunicaci\w*|walkie|emisoras?|radiotelefonos?|\bpmr\b|\bdmr\b|red de radio
+redes|5g|T|5G / redes privadas móviles|\b5g\b|\b4g\b|\blte\b|red privada movil
+redes|lan|M|Cisco|cisco|meraki|catalyst|nexus
+redes|lan|M|HPE Aruba|aruba
+redes|lan|M|Juniper / Mist|juniper|juniper mist
+redes|lan|M|Huawei|huawei
+redes|lan|M|Extreme Networks|extreme networks
+redes|lan|M|Fortinet (switch/wifi)|fortiswitch|fortiap
+redes|lan|M|Allied Telesis|allied telesis
+redes|lan|M|Ruckus / CommScope|ruckus|commscope
+redes|lan|M|Ubiquiti|ubiquiti|unifi
+redes|lan|M|Mikrotik|mikrotik
+redes|lan|M|F5 Networks|\bf5\b|big-?ip
+redes|lan|M|Alcatel-Lucent Enterprise|alcatel
+redes|lan|M|Arista|arista
+redes|telefonia_fija|M|Avaya|avaya
+redes|telefonia_fija|M|Mitel|mitel
+redes|telefonia_fija|M|Unify / Atos OpenScape|unify|openscape
+redes|telefonia_fija|M|Asterisk|asterisk
+redes|telefonia_fija|M|3CX|3cx
+redes|telefonia_fija|M|Genesys|genesys
+redes|telefonia_fija|M|Altitude|altitude
+redes|telefonia_movil|M|Telefónica / Movistar|telefonica|movistar
+redes|telefonia_movil|M|Vodafone|vodafone
+redes|telefonia_movil|M|Orange|\borange\b (espagne|espana)|orange espagne
+redes|telefonia_movil|M|MásOrange / Yoigo / Masmovil|masmovil|yoigo|masorange
+redes|telefonia_movil|M|Apple iPhone|iphone
+redes|radio_tetra|M|Motorola Solutions|motorola
+redes|radio_tetra|M|Sepura|sepura
+redes|radio_tetra|M|Hytera|hytera
+redes|radio_tetra|M|Airbus (Tetrapol / Tetra)|airbus|tetrapol
+redes|radio_tetra|M|Kenwood|kenwood
+redes|radio_tetra|M|SIRDEE|sirdee
+redes|fibra|M|Cellnex|cellnex
+# CIBERSEGURIDAD
+ciberseguridad|cortafuegos|T|Cortafuegos (firewall)|cortafuegos|firewalls?|tallafocs|\bngfw\b|\butm\b
+ciberseguridad|cortafuegos|T|Web Application Firewall (WAF)|\bwaf\b|web application firewall
+ciberseguridad|cortafuegos|T|Protección DDoS|ddos|denegacion de servicio
+ciberseguridad|cortafuegos|T|Proxy / filtrado web / SASE|\bproxy\b|filtrado (web|de contenidos|de navegacion)|\bsase\b|\bsse\b|secure web gateway|\bswg\b|\bztna\b|zero trust
+ciberseguridad|edr_xdr|T|Antivirus / protección de puesto|antivirus|antimalware|proteccion (del |de )?(puesto|endpoint)|\bepp\b
+ciberseguridad|edr_xdr|T|EDR / XDR / MDR|\bedr\b|\bxdr\b|\bmdr\b|deteccion y respuesta
+ciberseguridad|correo_seguro|T|Seguridad del correo / antispam|antispam|seguridad (del|de) correo|correo seguro|phishing
+ciberseguridad|identidades_accesos|T|Gestión de identidades (IAM)|gestion de identidades|\biam\b|identity|identidad digital|directorio activo|active directory|\bldap\b|\bentra id\b
+ciberseguridad|identidades_accesos|T|Autenticación multifactor (MFA)|\bmfa\b|doble factor|multifactor|\b2fa\b|segundo factor
+ciberseguridad|identidades_accesos|T|Accesos privilegiados (PAM)|\bpam\b|accesos privilegiados|privileged access
+ciberseguridad|identidades_accesos|T|Inicio de sesión único (SSO)|\bsso\b|single sign|inicio de sesion unico
+ciberseguridad|identidades_accesos|T|Certificados digitales / PKI|certificados? (digitales|electronicos|ssl|de servidor)|\bpki\b|\bssl\b|\btls\b|\bhsm\b
+ciberseguridad|soc_siem|T|Centro de operaciones de seguridad (SOC)|\bsoc\b|centro de operaciones de seguridad|centre d.operacions de seguretat
+ciberseguridad|soc_siem|T|SIEM / gestión de eventos|\bsiem\b|correlacion de eventos|gestion de eventos de seguridad|\bsoar\b
+ciberseguridad|soc_siem|T|Ciberinteligencia / vigilancia digital|ciberinteligencia|threat intelligence|vigilancia digital|cibervigilancia
+ciberseguridad|soc_siem|T|Respuesta a incidentes|respuesta (a|ante) incidentes|gestion de incidentes de seguridad|\bcsirt\b|\bcert\b
+ciberseguridad|auditoria_pentest|T|Auditoría de seguridad / pentest|pentest\w*|test de intrusion|pruebas de (intrusion|penetracion)|hacking etico|auditoria (de )?(seguridad|ciberseguridad|tecnica)
+ciberseguridad|auditoria_pentest|T|Gestión de vulnerabilidades|vulnerabilidad\w*|escaneo de vulnerabilidades
+ciberseguridad|ens_cumplimiento|T|Esquema Nacional de Seguridad (ENS)|esquema nacional de seguridad|\bens\b|esquema nacional de seguretat
+ciberseguridad|ens_cumplimiento|T|Protección de datos / RGPD / DPO|\brgpd\b|\blopd\w*\b|proteccion de datos|delegado de proteccion|\bdpo\b|\bdpd\b
+ciberseguridad|ens_cumplimiento|T|NIS2 / ISO 27001|nis ?2|27001|iso 27\d+
+ciberseguridad|ens_cumplimiento|T|Prevención de fuga de datos (DLP)|\bdlp\b|fuga de (datos|informacion)|data loss
+ciberseguridad|ens_cumplimiento|T|Cifrado|cifrado|encripta\w*|xifratge
+ciberseguridad|formacion_seguridad|T|Concienciación en ciberseguridad|concienciacion|sensibilizacion (en )?(ciber)?seguridad|simulacion de phishing
+ciberseguridad|edr_xdr|T|Ciberseguridad (genérico)|ciberseguridad|ciberseguretat|seguridad (informatica|de la informacion|tic|ti)|seguretat (informatica|de la informacio)
+ciberseguridad|cortafuegos|M|Fortinet / FortiGate|fortinet|fortigate|forti\w+
+ciberseguridad|cortafuegos|M|Palo Alto Networks|palo ?alto|prisma access|cortex xdr
+ciberseguridad|cortafuegos|M|Check Point|check ?point
+ciberseguridad|cortafuegos|M|Sophos|sophos
+ciberseguridad|cortafuegos|M|Cisco Firepower / Umbrella|firepower|umbrella|\basa\b
+ciberseguridad|cortafuegos|M|Imperva|imperva
+ciberseguridad|cortafuegos|M|Cloudflare|cloudflare
+ciberseguridad|cortafuegos|M|Akamai|akamai
+ciberseguridad|cortafuegos|M|Zscaler|zscaler
+ciberseguridad|cortafuegos|M|Netskope|netskope
+ciberseguridad|cortafuegos|M|Stormshield|stormshield
+ciberseguridad|cortafuegos|M|WatchGuard|watchguard
+ciberseguridad|edr_xdr|M|CrowdStrike|crowdstrike
+ciberseguridad|edr_xdr|M|SentinelOne|sentinel ?one
+ciberseguridad|edr_xdr|M|Microsoft Defender|defender
+ciberseguridad|edr_xdr|M|Trend Micro|trend ?micro|apex one|vision one
+ciberseguridad|edr_xdr|M|ESET|\beset\b
+ciberseguridad|edr_xdr|M|Kaspersky|kaspersky
+ciberseguridad|edr_xdr|M|Bitdefender|bitdefender
+ciberseguridad|edr_xdr|M|WithSecure / F-Secure|withsecure|f-secure
+ciberseguridad|edr_xdr|M|Panda / WatchGuard Endpoint|panda (security|adaptive|endpoint)|adaptive defense
+ciberseguridad|edr_xdr|M|Trellix / McAfee|trellix|mcafee
+ciberseguridad|edr_xdr|M|Symantec / Broadcom|symantec
+ciberseguridad|edr_xdr|M|Cybereason|cybereason
+ciberseguridad|soc_siem|M|Splunk|splunk
+ciberseguridad|soc_siem|M|IBM QRadar|qradar
+ciberseguridad|soc_siem|M|Microsoft Sentinel|azure sentinel|microsoft sentinel
+ciberseguridad|soc_siem|M|Wazuh|wazuh
+ciberseguridad|soc_siem|M|CCN-CERT (herramientas: PILAR, CLARA, LUCIA, microCLAUDIA, EMMA, INES)|ccn|\bpilar\b (ccn|herramienta)|microclaudia|\bccn-cert\b
+ciberseguridad|soc_siem|M|Darktrace|darktrace
+ciberseguridad|soc_siem|M|LogRhythm|logrhythm
+ciberseguridad|auditoria_pentest|M|Tenable / Nessus|tenable|nessus
+ciberseguridad|auditoria_pentest|M|Qualys|qualys
+ciberseguridad|auditoria_pentest|M|Rapid7|rapid7
+ciberseguridad|identidades_accesos|M|CyberArk|cyberark
+ciberseguridad|identidades_accesos|M|Okta|\bokta\b
+ciberseguridad|identidades_accesos|M|One Identity|one identity
+ciberseguridad|identidades_accesos|M|Microsoft Entra ID / Azure AD|entra id|azure ad|azure active directory
+ciberseguridad|identidades_accesos|M|Cl@ve|cl@ve|\bclave (pin|permanente|movil)
+ciberseguridad|identidades_accesos|M|FNMT (certificados)|fnmt
+ciberseguridad|identidades_accesos|M|Camerfirma / Izenpe / ACCV / Firmaprofesional|camerfirma|izenpe|\baccv\b|firmaprofesional|ancert
+ciberseguridad|correo_seguro|M|Proofpoint|proofpoint
+ciberseguridad|correo_seguro|M|Mimecast|mimecast
+ciberseguridad|correo_seguro|M|Barracuda|barracuda
+ciberseguridad|correo_seguro|M|Cisco Secure Email / IronPort|ironport|secure email
+ciberseguridad|formacion_seguridad|M|KnowBe4|knowbe4
+ciberseguridad|ens_cumplimiento|M|GlobalSuite|globalsuite
+# SOFTWARE DE EMPRESA
+software_empresa|erp|T|ERP / sistema de gestión integral|\berp\b|planificacion de recursos empresariales|gestion integral|sistema de gestion empresarial
+software_empresa|contabilidad_publica|T|Contabilidad pública / económico-financiero|contabilidad|comptabilitat|gestion economic[oa]|economico.financier\w*|gestion presupuestaria|tesoreria|intervencion
+software_empresa|contabilidad_publica|T|Facturación electrónica|factura(cion)? electronica|facturae|\bface\b|e-?factura
+software_empresa|rrhh_nominas|T|Recursos humanos y nóminas|nominas?|recursos humanos|\brrhh\b|gestion de personal|gestio de personal|portal del empleado|control (de )?presencia|control horario|fichaje
+software_empresa|compras|T|Compras / licitación electrónica|licitacion electronica|contratacion electronica|gestion de (compras|contratos|la contratacion)|perfil del contratante|e-?procurement
+software_empresa|compras|T|Gestión de inventario / almacén|inventario|gestion de (almacen|stocks|activos)|logistica|\bsga\b|activos fijos
+software_empresa|crm|T|CRM / gestión de relaciones con ciudadanos|\bcrm\b|gestion de (relaciones|clientes|la relacion)|atencion (al ciudadano|ciudadana)|010\b|cita previa
+software_empresa|gestion_documental|T|Gestión documental|gestion documental|gestor documental|document management|gestio documental|\becm\b|\bdms\b
+software_empresa|gestion_documental|T|Digitalización de documentos|digitalizacion (de|del) (documentos|archivo|fondos|expedientes|historias)|digitalitzacio|escaneado|escaneo
+software_empresa|gestion_documental|T|OCR / reconocimiento de documentos|\bocr\b|reconocimiento (optico|de caracteres)|\bicr\b|captura (inteligente )?de documentos
+software_empresa|erp|T|Gestión de proyectos (software)|gestion de proyectos|project management|\bppm\b
+software_empresa|erp|T|Gestión de flotas (software)|gestion de flotas|telematica de flotas|localizacion (gps )?de vehiculos
+software_empresa|erp|T|GIS / sistema de información geográfica|\bgis\b|\bsig\b|sistemas? de informacion geografica|cartografi\w*|geoportal|georreferenc\w*|\bide\b
+software_empresa|erp|T|Gestión de mantenimiento (GMAO)|\bgmao\b|\bcmms\b|gestion (del )?mantenimiento asistid|gestion de mantenimiento
+software_empresa|erp|T|Software de diseño CAD / BIM|\bcad\b|\bbim\b|diseno asistido
+software_empresa|erp|T|Software científico / estadístico|software (cientifico|estadistico|de calculo)|estadistic\w* (software|programa)
+software_empresa|erp|T|Gestión de bibliotecas|gestion bibliotecaria|sistema (integrado )?de gestion de bibliotecas|catalogo (bibliografico|colectivo)|\bsigb\b
+software_empresa|erp|T|Gestión de colecciones y museos|gestion de (colecciones|museos|fondos museisticos)
+software_empresa|erp|T|Gestión de instalaciones deportivas y reservas|reservas? (online|de instalaciones)|gestion de (instalaciones deportivas|reservas)|venta de entradas|ticketing
+software_empresa|erp|M|SAP|\bsap\b|s/?4 ?hana|\bhana\b|successfactors|ariba
+software_empresa|erp|M|Oracle E-Business Suite / Fusion / PeopleSoft|e-?business suite|oracle fusion|peoplesoft|jd ?edwards|oracle ebs
+software_empresa|erp|M|Microsoft Dynamics 365 / Navision|dynamics|navision|business central
+software_empresa|erp|M|Sage|\bsage\b
+software_empresa|erp|M|Odoo|odoo
+software_empresa|erp|M|Unit4|unit ?4
+software_empresa|erp|M|Infor|\binfor\b
+software_empresa|erp|M|Workday|workday
+software_empresa|erp|M|Ekon / Cegid|ekon|cegid
+software_empresa|erp|M|Wolters Kluwer A3|a3 ?(innuva|nom|con|eco|asesor|erp)|wolters kluwer
+software_empresa|contabilidad_publica|M|SicalWin (Aytos)|sicalwin|\bsical\b|aytos
+software_empresa|contabilidad_publica|M|GPA / Gestión Presupuestaria|\bgpa\b (gestion|presupuest)
+software_empresa|contabilidad_publica|M|TAO (Grupo Castilla / T-Systems)|\btao\b (gestion|tributos|t-systems)
+software_empresa|contabilidad_publica|M|SIC3 / SOROLLA2 / CANOA (IGAE)|sic3|sorolla|canoa|igae
+software_empresa|contabilidad_publica|M|Absis|absis
+software_empresa|contabilidad_publica|M|Gesthispania / Gestión Tributaria|gesthispania
+software_empresa|contabilidad_publica|M|Abenza / Abs / Firmadoc|firmadoc|abenza
+software_empresa|rrhh_nominas|M|Meta4 / Cegid PeopleNet|meta4|peoplenet
+software_empresa|rrhh_nominas|M|Epsilon RRHH|epsilon rrhh|epsilon net
+software_empresa|rrhh_nominas|M|NEDAES / SIGP (Estado)|nedaes|\bsigp\b|badaral
+software_empresa|rrhh_nominas|M|SuccessFactors|successfactors
+software_empresa|rrhh_nominas|M|Kronos / UKG|kronos|\bukg\b
+software_empresa|rrhh_nominas|M|Gestiona RRHH (savia)|savia rrhh
+software_empresa|compras|M|PLACSP / VORTAL / PIXELWARE / Licit@|vortal|pixelware|licit@|\bplacsp\b
+software_empresa|crm|M|Salesforce|salesforce
+software_empresa|crm|M|Microsoft Dynamics CRM|dynamics crm
+software_empresa|crm|M|SugarCRM / SuiteCRM|sugarcrm|suitecrm|vtiger
+software_empresa|crm|M|Zendesk|zendesk
+software_empresa|gestion_documental|M|OpenText / Documentum|opentext|documentum|livelink
+software_empresa|gestion_documental|M|Alfresco / Hyland|alfresco|hyland|onbase
+software_empresa|gestion_documental|M|Microsoft SharePoint|sharepoint
+software_empresa|gestion_documental|M|IBM FileNet|filenet
+software_empresa|gestion_documental|M|Athento|athento
+software_empresa|gestion_documental|M|Docuware|docuware
+software_empresa|gestion_documental|M|ABBYY|abbyy
+software_empresa|erp|M|Esri ArcGIS|esri|arcgis
+software_empresa|erp|M|QGIS / gvSIG|qgis|gvsig
+software_empresa|erp|M|Autodesk AutoCAD / Revit|autodesk|autocad|revit|civil 3d|\bbim 360\b
+software_empresa|erp|M|Bentley / MicroStation|bentley|microstation
+software_empresa|erp|M|Presto / Cype (mediciones y estructuras)|\bpresto\b (mediciones|software)|\bcype\b|arquimedes
+software_empresa|erp|M|MATLAB / MathWorks|matlab|mathworks|simulink
+software_empresa|erp|M|SPSS / SAS / Stata / R|\bspss\b|\bsas (institute|viya|enterprise)|stata|rstudio|\bposit\b
+software_empresa|erp|M|ANSYS / COMSOL (simulación)|ansys|comsol|abaqus|simulia
+software_empresa|erp|M|Wolfram Mathematica|mathematica|wolfram
+software_empresa|erp|M|Atlassian Jira / Confluence|atlassian|jira|confluence
+software_empresa|erp|M|Absysnet / Koha (bibliotecas)|absys|\bkoha\b|ex ?libris|alma (ex libris)
+software_empresa|erp|M|Domus (museos)|\bdomus\b (museos|coleccion)|sistema domus
+software_empresa|erp|M|Maximo (IBM)|ibm maximo
+# ADMINISTRACIÓN ELECTRÓNICA
+administracion_electronica|sede_electronica|T|Sede electrónica|sede electronica|seu electronica|sedes electronicas
+administracion_electronica|sede_electronica|T|Carpeta ciudadana|carpeta ciudadana|carpeta del ciudadano
+administracion_electronica|sede_electronica|T|Pasarela de pagos / pago electrónico|pasarela de pagos?|pago (telematico|electronico|online)|tpv virtual|redsys|bizum
+administracion_electronica|expedientes|T|Gestor de expedientes|gestor de expedientes|gestion de expedientes|tramitacion (electronica|de expedientes)|tramitador|expediente electronico|workflow|bpm
+administracion_electronica|expedientes|T|Administración electrónica (plataforma)|administracion electronica|administracio electronica|e-?administracion|tramitacion electronica
+administracion_electronica|registro|T|Registro electrónico / oficina de registro|registro electronico|registre|oficina de (asistencia en materia de )?registro|\boamr\b|registro general
+administracion_electronica|notificaciones|T|Notificaciones electrónicas|notificaci\w* electronic\w*|notifica\b|notific@|direccion electronica habilitada|\bdehu?\b
+administracion_electronica|firma|T|Firma electrónica|firma electronica|signatura electronica|portafirmas|port@firmas|firma (digital|biometrica)|sello electronico
+administracion_electronica|archivo|T|Archivo electrónico|archivo electronico|arxiu electronic|archive|preservacion digital|archivo (digital|definitivo)
+administracion_electronica|padron|T|Padrón de habitantes|padron|padro (municipal|d.habitants)|estadistica de poblacion|censo
+administracion_electronica|tributos|T|Gestión tributaria y recaudación|tributari\w*|recaudacion|tributs|impuestos|tasas|catastro|\bibi\b|multas|sancion\w*
+administracion_electronica|transparencia|T|Portal de transparencia|transparencia|transparencia|gobierno abierto|participacion ciudadana|presupuestos participativos
+administracion_electronica|expedientes|T|Gestión de subvenciones|gestion de (subvenciones|ayudas)|\bbdns\b|solicitudes de ayudas
+administracion_electronica|expedientes|T|Gestión de servicios sociales|servicios sociales|historia social|dependencia|\bsiuss\b|atencion a la dependencia
+administracion_electronica|expedientes|T|Gestión policial y de seguridad ciudadana|gestion policial|policia local|atestados|eurocop|denuncias
+administracion_electronica|expedientes|T|Justicia digital / gestión procesal|gestion procesal|expediente judicial|justicia digital|juzgados|minerva|lexnet|avantius|adriano|atlante|vereda|cicerone
+administracion_electronica|expedientes|T|Gestión urbanística / licencias|licencias (urbanisticas|de obras|de actividad)|gestion urbanistica|disciplina urbanistica
+administracion_electronica|expedientes|T|Gestión de cementerios|cementerios?
+administracion_electronica|expedientes|T|Gestión de actas y órganos colegiados / videoactas|videoactas?|actas (de|del) pleno|organos colegiados|plenos|grabacion de plenos
+administracion_electronica|expedientes|T|Votación electrónica|votacion electronica|voto electronico|e-?voting
+administracion_electronica|expedientes|M|Gestiona (esPublico)|espublico|gestiona espublico
+administracion_electronica|expedientes|M|Sede/Expedientes de AYTOS (Firmadoc, Sedipualba)|sedipualba|firmadoc
+administracion_electronica|expedientes|M|T-Systems / SIGEM|sigem
+administracion_electronica|expedientes|M|Absis / Aupac / AL-SIGM|aupac|al-?sigm
+administracion_electronica|expedientes|M|Tecnoges / Moad (diputaciones)|\bmoad\b|tecnoges
+administracion_electronica|expedientes|M|Gexflow / Eprinsa (Córdoba)|eprinsa|gexflow
+administracion_electronica|expedientes|M|Sedelectronica / Savia / Avanza Local|avanza local|sedelectronica
+administracion_electronica|expedientes|M|Accede (Diputaciones)|plataforma accede|\baccede\b (diputacion|eprinsa)
+administracion_electronica|expedientes|M|Tramit@ / W@nda (Andalucía)|tramit@|w@nda|@ries|@firma
+administracion_electronica|expedientes|M|Eurocop|eurocop
+administracion_electronica|expedientes|M|Minerva / LexNET (Justicia)|minerva|lexnet
+administracion_electronica|registro|M|GEISER / ORVE / SIR|geiser|\borve\b|\bsir\b (registro|sistema de interconexion)|sistema de interconexion de registros
+administracion_electronica|notificaciones|M|Notific@ / DEHú|notific@|dehu
+administracion_electronica|firma|M|@firma / AutoFirma / Portafirmas (AGE)|autofirma|portafirmas|@firma|valide
+administracion_electronica|firma|M|Viafirma|viafirma
+administracion_electronica|firma|M|DocuSign|docusign
+administracion_electronica|firma|M|Validated ID / VIDsigner|validated id|vidsigner|vidchain
+administracion_electronica|archivo|M|Archive (AGE)|\barchive\b (age|sistema)
+administracion_electronica|archivo|M|Albalá / Arxiu (archivos)|albala|arxiu electronic
+administracion_electronica|archivo|M|InSide (documentos y expedientes)|\binside\b (expediente|documento|age)
+administracion_electronica|padron|M|INE (Ida-Padrón)|ida.?padron
+administracion_electronica|tributos|M|Catastro (DGC)|catastro
+administracion_electronica|transparencia|M|Consul / Decidim (participación)|consul democracy|decidim
+administracion_electronica|sede_electronica|M|Red SARA / PID / Plataforma de intermediación|intermediacion de datos|plataforma de intermediacion|\bsvd\b|\bscsp\b
+# OFIMÁTICA Y COLABORACIÓN
+ofimatica_colaboracion|correo|T|Correo electrónico|correo (electronico|corporativo)|e-?mail|correu|mail corporativo
+ofimatica_colaboracion|suite_ofimatica|T|Suite ofimática / licencias de oficina|ofimatica|ofimatic\w*|paquete office|suite ofimatica
+ofimatica_colaboracion|videoconferencia|T|Videoconferencia / sala híbrida|videoconferencia|videoconferencies|salas? (hibridas|de reuniones)|reuniones (virtuales|online)|teletrabajo|webinar|streaming|retransmision
+ofimatica_colaboracion|intranet|T|Intranet / portal del empleado|intranet|portal del empleado|portal (interno|corporativo)|extranet
+ofimatica_colaboracion|intranet|T|Gestor de contenidos web (CMS)|\bcms\b|gestor de contenidos|content management
+ofimatica_colaboracion|suite_ofimatica|M|Microsoft 365 / Office 365|microsoft 365|office 365|\bm365\b|\bo365\b|\boffice\b
+ofimatica_colaboracion|suite_ofimatica|M|Microsoft (licencias, genérico)|microsoft
+ofimatica_colaboracion|suite_ofimatica|M|Microsoft EA / CSP / Select (licenciamiento)|enterprise agreement|\bcsp\b|\bmpsa\b|software assurance
+ofimatica_colaboracion|suite_ofimatica|M|Windows (escritorio)|windows (1[01]|enterprise|pro|desktop)|\bwindows\b
+ofimatica_colaboracion|suite_ofimatica|M|Google Workspace|google workspace|g ?suite|gmail
+ofimatica_colaboracion|suite_ofimatica|M|LibreOffice / OpenOffice|libreoffice|openoffice
+ofimatica_colaboracion|suite_ofimatica|M|Adobe (Acrobat, Creative Cloud)|adobe|acrobat|creative cloud|photoshop|indesign|illustrator|premiere
+ofimatica_colaboracion|suite_ofimatica|M|Corel / CorelDRAW|corel
+ofimatica_colaboracion|suite_ofimatica|M|Canva|\bcanva\b
+ofimatica_colaboracion|videoconferencia|M|Microsoft Teams|microsoft teams|\bteams\b (rooms|de microsoft)
+ofimatica_colaboracion|videoconferencia|M|Zoom|\bzoom\b (rooms|video|workplace)
+ofimatica_colaboracion|videoconferencia|M|Cisco Webex|webex
+ofimatica_colaboracion|videoconferencia|M|Poly / Polycom|polycom
+ofimatica_colaboracion|videoconferencia|M|Yealink|yealink
+ofimatica_colaboracion|videoconferencia|M|Neat|\bneat\b (board|bar)
+ofimatica_colaboracion|videoconferencia|M|Barco ClickShare|clickshare|barco
+ofimatica_colaboracion|videoconferencia|M|Crestron|crestron
+ofimatica_colaboracion|correo|M|Microsoft Exchange|exchange server|microsoft exchange
+ofimatica_colaboracion|correo|M|Zimbra|zimbra
+ofimatica_colaboracion|correo|M|IBM / HCL Notes (Lotus)|lotus|hcl notes|domino
+ofimatica_colaboracion|intranet|M|Liferay|liferay
+ofimatica_colaboracion|intranet|M|Drupal|drupal
+ofimatica_colaboracion|intranet|M|WordPress|wordpress
+ofimatica_colaboracion|intranet|M|Joomla|joomla
+ofimatica_colaboracion|intranet|M|OpenCms|opencms
+ofimatica_colaboracion|intranet|M|Nextcloud / Owncloud|nextcloud|owncloud
+ofimatica_colaboracion|intranet|M|Slack|\bslack\b
+ofimatica_colaboracion|intranet|M|Dropbox / Box|dropbox|dropbox
+# DESARROLLO DE APLICACIONES
+desarrollo_aplicaciones|desarrollo_medida|T|Desarrollo de software a medida|desarrollo (de )?(software|aplicaciones|sistemas|nuevas funcionalidades)|desenvolupament|programacion|a medida|evolutivos?
+desarrollo_aplicaciones|mantenimiento_aplicaciones|T|Mantenimiento de aplicaciones|mantenimiento (correctivo|evolutivo|adaptativo|perfectivo)|mantenimiento (de|del|de las) (aplicaci|sistemas? de informacion|software|programas)|manteniment (d.aplicacions|evolutiu|correctiu)
+desarrollo_aplicaciones|web|T|Portal / sitio web|portal web|pagina web|sitio web|paginas web|web (municipal|corporativa|institucional)|portals? web|lloc web|\bweb\b
+desarrollo_aplicaciones|web|T|Tienda online / comercio electrónico|comercio electronico|tienda (online|virtual)|e-?commerce|marketplace
+desarrollo_aplicaciones|app_movil|T|Aplicación móvil|aplicacion(es)? (para dispositivos )?mov\w*|app (movil|municipal|turistica)|\bapps?\b|aplicacio mobil
+desarrollo_aplicaciones|bajo_codigo|T|Plataforma de bajo código (low-code)|low.?code|bajo codigo|no.?code
+desarrollo_aplicaciones|pruebas|T|Pruebas y calidad de software (QA)|pruebas (de software|funcionales|de rendimiento|automatizadas)|testing|\bqa\b|aseguramiento de la calidad|oficina de calidad
+desarrollo_aplicaciones|accesibilidad|T|Accesibilidad digital|accesibilidad (web|digital)|\bwcag\b|une 301549|accesibilitat
+desarrollo_aplicaciones|desarrollo_medida|T|Integración / interoperabilidad / APIs|interoperabilidad|integracion (de sistemas|entre)|\bapis?\b|bus de (servicios|integracion)|\besb\b|middleware|servicios web
+desarrollo_aplicaciones|desarrollo_medida|T|DevOps / integración continua|devops|devsecops|integracion continua|\bci/cd\b|despliegue continuo
+desarrollo_aplicaciones|desarrollo_medida|T|Fábrica de software|factoria de software|fabrica de software|centro de desarrollo
+desarrollo_aplicaciones|desarrollo_medida|T|Experiencia de usuario (UX/UI)|\bux\b|\bui\b|experiencia de usuario|diseno de interfaz|usabilidad
+desarrollo_aplicaciones|desarrollo_medida|T|Realidad virtual / aumentada / metaverso|realidad (virtual|aumentada|mixta|extendida)|\bvr\b|\bar\b|metaverso|gafas de realidad|inmersiv\w*
+desarrollo_aplicaciones|desarrollo_medida|T|Videojuegos / gamificación|videojuegos?|gamificacion|serious games
+desarrollo_aplicaciones|desarrollo_medida|T|Blockchain|blockchain|cadena de bloques|\bdlt\b
+desarrollo_aplicaciones|desarrollo_medida|T|Automatización robótica de procesos (RPA)|\brpa\b|automatizacion (robotica )?de procesos|robots? de software|hiperautomatizacion
+desarrollo_aplicaciones|desarrollo_medida|M|Java / J2EE|\bjava\b|j2ee|jakarta|spring
+desarrollo_aplicaciones|desarrollo_medida|M|.NET (Microsoft)|\.net\b|\bc#
+desarrollo_aplicaciones|desarrollo_medida|M|Angular / React / Vue|angular\w*|react\.?js|\breact\b|vue\.?js
+desarrollo_aplicaciones|desarrollo_medida|M|Python|python
+desarrollo_aplicaciones|desarrollo_medida|M|PHP|\bphp\b|laravel|symfony
+desarrollo_aplicaciones|desarrollo_medida|M|Oracle Forms / APEX|oracle forms|\bapex\b
+desarrollo_aplicaciones|desarrollo_medida|M|COBOL / Natural / Adabas|cobol|natural/adabas|adabas
+desarrollo_aplicaciones|desarrollo_medida|M|Git / GitLab / GitHub|gitlab|github|\bgit\b
+desarrollo_aplicaciones|bajo_codigo|M|OutSystems|outsystems
+desarrollo_aplicaciones|bajo_codigo|M|Microsoft Power Platform (Power Apps, Automate)|power ?apps|power ?automate|power platform
+desarrollo_aplicaciones|bajo_codigo|M|Mendix|mendix
+desarrollo_aplicaciones|bajo_codigo|M|Appian|appian
+desarrollo_aplicaciones|desarrollo_medida|M|UiPath|uipath
+desarrollo_aplicaciones|desarrollo_medida|M|Blue Prism / Automation Anywhere|blue prism|automation anywhere
+desarrollo_aplicaciones|desarrollo_medida|M|MuleSoft / WSO2 / Talend|mulesoft|wso2|talend
+desarrollo_aplicaciones|web|M|Shopify / Prestashop / Magento|shopify|prestashop|magento
+desarrollo_aplicaciones|app_movil|M|Android / iOS|android|\bios\b
+desarrollo_aplicaciones|desarrollo_medida|M|Unity / Unreal|unity 3d|unreal engine
+desarrollo_aplicaciones|desarrollo_medida|M|Meta Quest / HTC Vive / HoloLens|meta quest|oculus|htc vive|hololens
+# DATOS E IA
+datos_ia|bases_datos|T|Base de datos (licencias y administración)|bases? de datos(?! (bibliograf|cientif|juridic|de revistas))|bbdd|base de dades|\bdba\b
+datos_ia|bi_cuadros_mando|T|Business Intelligence / cuadros de mando|business intelligence|\bbi\b|cuadros? de mando|dashboards?|quadres? de comandament|inteligencia de negocio|informes? (analiticos|de gestion)
+datos_ia|big_data|T|Big data / data lake / almacén de datos|big data|data ?lake|data ?warehouse|almacen de datos|lakehouse|plataforma de datos|espacio de datos|espacios de datos
+datos_ia|big_data|T|Analítica de datos / ciencia de datos|analitica|analisis de datos|ciencia de datos|data science|cientifico de datos|mineria de datos|analitica predictiva|modelos predictivos
+datos_ia|ia_generativa|T|Inteligencia artificial (genérico)|inteligencia artificial|intel.ligencia artificial|\bia\b|\bai\b|machine learning|aprendizaje automatico|deep learning|redes neuronales
+datos_ia|ia_generativa|T|IA generativa / LLM / copilotos|ia generativa|intel.ligencia artificial generativa|\bllms?\b|grandes modelos de lenguaje|copilot\w*|\bgpt\b|modelos? de lenguaje
+datos_ia|chatbot|T|Chatbot / asistente virtual|chatbots?|asistentes? virtual\w*|asistente conversacional|agentes? (virtuales|conversacionales|de ia)|voicebot
+datos_ia|chatbot|T|Procesamiento de lenguaje natural / transcripción|lenguaje natural|\bnlp\b|\bpln\b|transcripcion (automatica)?|reconocimiento de voz|speech to text|traduccion automatica|subtitulado (automatico)?
+datos_ia|vision_artificial|T|Visión artificial|vision (artificial|por computador)|reconocimiento (de imagenes|facial)|analitica de video|computer vision
+datos_ia|gobierno_dato|T|Gobierno del dato / calidad de datos|gobierno del dato|gobernanza (del|de) dato|calidad (del|de) dato|data governance|\bmdm\b|catalogo de datos|datos maestros
+datos_ia|datos_abiertos|T|Datos abiertos (open data)|datos abiertos|open ?data|dades obertes|reutilizacion de la informacion
+datos_ia|big_data|T|Estadística / encuestas (servicio)|encuestas?|estadistic\w*|barometro|sondeo
+datos_ia|big_data|T|Observatorio / sistema de indicadores|observatorio|indicadores
+datos_ia|bases_datos|M|Oracle Database|oracle
+datos_ia|bases_datos|M|Microsoft SQL Server|sql server|\bmssql\b
+datos_ia|bases_datos|M|PostgreSQL|postgres\w*|edb|enterprisedb
+datos_ia|bases_datos|M|MySQL / MariaDB|mysql|mariadb
+datos_ia|bases_datos|M|IBM Db2 / Informix|\bdb2\b|informix
+datos_ia|bases_datos|M|MongoDB|mongo\w*
+datos_ia|bases_datos|M|Sybase / SAP ASE|sybase
+datos_ia|bi_cuadros_mando|M|Microsoft Power BI|power ?bi
+datos_ia|bi_cuadros_mando|M|Qlik|qlik
+datos_ia|bi_cuadros_mando|M|Tableau|tableau
+datos_ia|bi_cuadros_mando|M|MicroStrategy|microstrategy
+datos_ia|bi_cuadros_mando|M|SAP BusinessObjects|business ?objects
+datos_ia|bi_cuadros_mando|M|Oracle Analytics / OBIEE|obiee|oracle analytics
+datos_ia|bi_cuadros_mando|M|Pentaho|pentaho
+datos_ia|bi_cuadros_mando|M|Looker / Google Data Studio|looker|data studio
+datos_ia|big_data|M|Databricks|databricks
+datos_ia|big_data|M|Snowflake|snowflake
+datos_ia|big_data|M|Cloudera / Hadoop / Spark|cloudera|hadoop|spark
+datos_ia|big_data|M|Microsoft Fabric / Synapse|microsoft fabric|synapse
+datos_ia|big_data|M|Informatica|informatica powercenter|informatica (idmc|intelligent)
+datos_ia|ia_generativa|M|OpenAI / ChatGPT / Azure OpenAI|openai|chatgpt|azure openai
+datos_ia|ia_generativa|M|Microsoft Copilot|microsoft copilot|copilot (365|studio|pro)
+datos_ia|ia_generativa|M|Google Gemini / Vertex AI|google gemini|vertex ai
+datos_ia|ia_generativa|M|Anthropic Claude|anthropic|\bclaude\b (ai|de anthropic)
+datos_ia|ia_generativa|M|Meta Llama / Mistral (modelos abiertos)|\bllama ?[234]|mistral ai
+datos_ia|ia_generativa|M|ALIA / MarIA (modelos públicos españoles)|modelo alia|\bmarIA\b
+datos_ia|chatbot|M|IBM watsonx|watsonx|ibm watson
+datos_ia|datos_abiertos|M|CKAN|\bckan\b
+# SERVICIOS TI
+servicios_ti|soporte_usuarios_cau|T|Centro de atención a usuarios (CAU) / service desk|\bcau\b|centro de atencion (a|al) usuarios?|service ?desk|help ?desk|mesa de (ayuda|servicio)|soporte (a|al) usuarios?|atencion a usuarios|suport (a|als) usuaris
+servicios_ti|soporte_usuarios_cau|T|Soporte in situ / microinformática|microinformatica|soporte (presencial|in situ|de campo)|tecnicos? de campo|soporte de (primer|segundo|tercer) nivel|\bn1\b|\bn2\b
+servicios_ti|soporte_usuarios_cau|T|Gestión de servicios TI (ITSM / ITIL)|\bitsm\b|\bitil\b|gestion de (servicios ti|incidencias|peticiones)|catalogo de servicios
+servicios_ti|operacion_sistemas|T|Administración y operación de sistemas|administracion de sistemas|operacion (de|del) (sistemas|infraestructura|cpd)|explotacion|sistemas (informaticos|de informacion)|administracio de sistemes|operacio
+servicios_ti|operacion_sistemas|T|Mantenimiento de hardware|mantenimiento (de|del|de los) (equipos|hardware|servidores|impresoras)|mantenimiento (preventivo y correctivo)|reparacion de equipos|asistencia tecnica
+servicios_ti|operacion_sistemas|T|Soporte de fabricante / extensión de garantía|soporte (del )?fabricante|extension de garantia|garantia extendida|care ?pack|soporte (premium|24x7)|smartnet|soporte y mantenimiento|actualizacion de (licencias|versiones)
+servicios_ti|operacion_sistemas|T|Licencias y suscripciones de software (genérico)|renovacion (de )?(las |la )?(licencias|suscripciones|subscripcions)|licencias?|llicencies|suscripcion(es)?|subscripci\w*|licenciamiento
+servicios_ti|outsourcing|T|Externalización TI (outsourcing)|outsourcing|externalizacion|servicios gestionados|managed services|gestion integral de (los )?servicios
+servicios_ti|oficina_tecnica|T|Oficina técnica / PMO|oficina tecnica|\bpmo\b|oficina de (proyectos|gestion)|direccion de proyecto|gestion de proyectos? tic
+servicios_ti|consultoria|T|Consultoría TIC / transformación digital|consultoria|asesoramiento|assessorament|asistencia tecnica|transformacion digital|plan (estrategico|director) (de sistemas|tic|digital)|estrategia digital|digitalizacion
+servicios_ti|consultoria|T|Auditoría TI|auditoria (informatica|de sistemas|tic|ti)
+servicios_ti|formacion|T|Formación TIC / competencias digitales|formacion (en|tic|informatica|digital)|competencias digitales|capacitacion digital|alfabetizacion digital|cursos? (de|en) informatica|formacio
+servicios_ti|operacion_sistemas|T|Gestión de residuos electrónicos / RAEE|\braee\b|reciclaje de equipos|residuos electronicos|borrado seguro|destruccion de (discos|soportes)
+servicios_ti|outsourcing|M|Inetum|inetum
+servicios_ti|outsourcing|M|Indra / Minsait|indra|minsait
+servicios_ti|outsourcing|M|Accenture|accenture
+servicios_ti|outsourcing|M|NTT Data|ntt|everis
+servicios_ti|outsourcing|M|Capgemini|capgemini
+servicios_ti|outsourcing|M|Sopra Steria|sopra
+servicios_ti|outsourcing|M|Atos / Eviden|\batos\b|eviden
+servicios_ti|outsourcing|M|IECISA / El Corte Inglés|iecisa|corte ingles
+servicios_ti|outsourcing|M|Ayesa|ayesa
+servicios_ti|outsourcing|M|Deloitte / PwC / EY / KPMG|deloitte|pwc|\bey\b|kpmg
+servicios_ti|soporte_usuarios_cau|M|ServiceNow|servicenow
+servicios_ti|soporte_usuarios_cau|M|GLPI|\bglpi\b
+servicios_ti|soporte_usuarios_cau|M|Remedy / BMC|remedy|\bbmc\b|helix
+servicios_ti|soporte_usuarios_cau|M|Jira Service Management|service management
+servicios_ti|soporte_usuarios_cau|M|OTRS / Znuny|otrs|znuny
+servicios_ti|soporte_usuarios_cau|M|ManageEngine|manageengine|servicedesk plus
+servicios_ti|soporte_usuarios_cau|M|TeamViewer / AnyDesk|teamviewer|anydesk
+# SANIDAD DIGITAL
+sanidad_digital|historia_clinica|T|Historia clínica electrónica|historia clinica|historia (de salud|sanitaria)|\bhce\b|\bhis\b|sistema de informacion (hospitalaria|sanitaria|clinica)|historia clinica electronica
+sanidad_digital|historia_clinica|T|Gestión hospitalaria / admisión|gestion (hospitalaria|de pacientes|clinica)|admision|citacion|listas de espera
+sanidad_digital|historia_clinica|T|Interoperabilidad sanitaria (HL7 / FHIR)|hl7|fhir|interoperabilidad sanitaria|\bihe\b|snomed|cie-?10
+sanidad_digital|imagen_medica_pacs|T|PACS / imagen médica / RIS|\bpacs\b|\bris\b|imagen (medica|diagnostica|radiologica)|radiologia (digital)?|\bdicom\b|teleradiologia|visor diagnostico
+sanidad_digital|imagen_medica_pacs|T|Anatomía patológica digital|patologia digital|anatomia patologica|escaneres? de preparaciones
+sanidad_digital|laboratorio|T|Sistema de información de laboratorio (LIS)|\blis\b|sistema de (informacion|gestion) de laboratorio|laboratorio clinico|gestion de laboratorio
+sanidad_digital|laboratorio|T|Farmacia hospitalaria / prescripción|farmacia|prescripcion|dispensacion|armarios? automatizados|robot de farmacia|unidosis
+sanidad_digital|telemedicina|T|Telemedicina / teleasistencia|telemedicina|teleconsulta|telemonitorizacion|teleasistencia|teleatencion|monitorizacion remota|salud digital|e-?salud
+sanidad_digital|receta_electronica|T|Receta electrónica|receta electronica|recepta electronica|e-?receta
+sanidad_digital|equipos_medicos_conectados|T|Equipos médicos conectados / monitorización de pacientes|monitores? de (constantes|paciente)|monitorizacion de pacientes|electromedicina|dispositivos medicos|ecografos?|electrocardiograf\w*
+sanidad_digital|equipos_medicos_conectados|T|Llamada paciente-enfermera / gestión de turnos|paciente.enfermer\w*|llamada enfermera|gestion de (colas|turnos)|gestores? de colas|turnomatic\w*
+sanidad_digital|historia_clinica|M|Diraya (Andalucía)|diraya
+sanidad_digital|historia_clinica|M|Selene (Cerner/Oracle Health)|selene|cerner|oracle health
+sanidad_digital|historia_clinica|M|HCIS (Dedalus)|\bhcis\b|dedalus
+sanidad_digital|historia_clinica|M|Millennium / Abucasis / Orion Clinic|abucasis|orion clinic
+sanidad_digital|historia_clinica|M|SAP IS-H / Medtrix|is-?h|medtrix
+sanidad_digital|historia_clinica|M|Florence / Gacela / Ianus / Jimena (CCAA)|gacela|\bianus\b|jimena|cornalvo|medoracyl|\bomi-?ap\b|turriano|osabide|ehcos
+sanidad_digital|historia_clinica|M|Epic|epic systems
+sanidad_digital|historia_clinica|M|InterSystems (HealthShare / IRIS)|intersystems|healthshare
+sanidad_digital|imagen_medica_pacs|M|Philips Healthcare|philips (healthcare|intellispace)
+sanidad_digital|imagen_medica_pacs|M|Siemens Healthineers|siemens healthineers|syngo
+sanidad_digital|imagen_medica_pacs|M|GE HealthCare|ge healthcare|general electric
+sanidad_digital|imagen_medica_pacs|M|Agfa HealthCare|agfa
+sanidad_digital|imagen_medica_pacs|M|Carestream|carestream
+sanidad_digital|imagen_medica_pacs|M|Fujifilm Synapse|fujifilm
+sanidad_digital|imagen_medica_pacs|M|Canon Medical|canon medical
+sanidad_digital|laboratorio|M|Roche Diagnostics|roche diagnostics|\broche\b
+sanidad_digital|laboratorio|M|Abbott|abbott
+sanidad_digital|laboratorio|M|Beckman Coulter|beckman
+sanidad_digital|laboratorio|M|Werfen|werfen
+sanidad_digital|laboratorio|M|Omnicell / Swisslog / BD Pyxis|omnicell|swisslog|pyxis
+# EDUCACIÓN DIGITAL
+educacion_digital|plataforma_aprendizaje|T|Plataforma de aprendizaje (LMS) / campus virtual|\blms\b|campus virtual|aula virtual|teleformacion|e-?learning|plataforma (de )?formacion|plataforma educativa|mooc
+educacion_digital|paneles_interactivos|T|Panel / pizarra digital interactiva|paneles? (digitales )?interactiv\w*|pizarras? (digitales|interactivas)|\bpdi\b|pantallas? (digitales )?interactiv\w*|panells? interactius
+educacion_digital|aula_digital|T|Aula digital / equipamiento de aulas|aulas? (digital|del futuro|tecnologic|stem|ateca|maker)|digitalizacion (de|del) (aulas|sistema educativo|centros educativos)|codigo escuela|robotica educativa|kits? de robotica
+educacion_digital|aula_digital|T|Robótica y programación educativa|robotica|robots? educativos?|programacion (educativa|y robotica)|micro:?bit|arduino|\blego\b
+educacion_digital|gestion_academica|T|Gestión académica / secretaría|gestion academica|secretaria (virtual|academica)|matricula|expediente academico|gestion de (alumnos|centros educativos)
+educacion_digital|gestion_academica|T|Biblioteca digital / préstamo de libros electrónicos|biblioteca digital|libros? electronicos?|e-?books?|ebiblio|prestamo digital|recursos digitales|bases de datos (bibliograficas|cientificas)|revistas electronicas|suscripciones (electronicas|a revistas)
+educacion_digital|plataforma_aprendizaje|M|Moodle|moodle
+educacion_digital|plataforma_aprendizaje|M|Blackboard / Canvas|blackboard|canvas lms|instructure
+educacion_digital|plataforma_aprendizaje|M|Google Classroom / Workspace for Education|google classroom|workspace for education
+educacion_digital|plataforma_aprendizaje|M|Educamos / Raíces / Séneca / Ítaca / Rayuela (CCAA)|educamos|plataforma raices|\bseneca\b (junta|andalucia|plataforma)|\bitaca\b (gva|educacion)|\brayuela\b|\bxade\b|delphos|plumier|educacyl|educamadrid
+educacion_digital|paneles_interactivos|M|Promethean|promethean
+educacion_digital|paneles_interactivos|M|SMART Technologies|smart board|smart technologies|smart interactive
+educacion_digital|paneles_interactivos|M|ViewSonic|viewsonic
+educacion_digital|paneles_interactivos|M|BenQ|benq
+educacion_digital|paneles_interactivos|M|Clevertouch|clevertouch
+educacion_digital|gestion_academica|M|Universitas XXI (OCU)|universitas xxi|\bocu\b
+educacion_digital|gestion_academica|M|Sigma (universidades)|sigma (aie|gestion universitaria)|sigma aie
+educacion_digital|gestion_academica|M|Elsevier / Scopus / ScienceDirect|elsevier|scopus|sciencedirect
+educacion_digital|gestion_academica|M|Clarivate / Web of Science|clarivate|web of science
+educacion_digital|gestion_academica|M|Springer Nature / Wiley / IEEE|springer|wiley|\bieee\b|taylor (&|and) francis|sage journals
+educacion_digital|gestion_academica|M|EBSCO / ProQuest|ebsco|proquest
+educacion_digital|gestion_academica|M|Turnitin|turnitin|ouriginal|urkund
+# CIUDAD INTELIGENTE E IOT
+ciudad_inteligente_iot|sensores|T|Sensores / IoT|sensor\w*|\biot\b|internet de las cosas|lorawan|sigfox|nb-?iot|telemetria|telecontrol|scada
+ciudad_inteligente_iot|sensores|T|Estación meteorológica / calidad del aire / ruido|estaciones? meteorologic\w*|calidad del aire|sonometr\w*|contaminacion acustica|medicion de ruido
+ciudad_inteligente_iot|alumbrado|T|Telegestión del alumbrado|telegestion (del )?alumbrado|alumbrado inteligente|smart lighting|control (punto a punto )?del alumbrado
+ciudad_inteligente_iot|trafico|T|Gestión del tráfico / semáforos|trafico|semafor\w*|centro de control de trafico|regulacion (semaforica|del trafico)|aforos? de trafico|paneles de mensaje variable
+ciudad_inteligente_iot|aparcamiento|T|Aparcamiento inteligente / ORA|aparcamiento (inteligente|regulado)|parquimetros?|plazas libres|smart parking|zona azul
+ciudad_inteligente_iot|aparcamiento|T|Zona de bajas emisiones (ZBE)|zona de bajas emisiones|\bzbe\b|zones de baixes emissions
+ciudad_inteligente_iot|residuos|T|Residuos inteligentes (contenedores con sensor / identificación)|contenedores? (inteligentes|con (control|identificacion|tarjeta))|sensores de llenado|identificacion de usuario
+ciudad_inteligente_iot|agua|T|Telelectura de contadores / agua inteligente|telelectura|contadores? (inteligentes|de agua)|smart water|lectura remota
+ciudad_inteligente_iot|gemelo_digital|T|Gemelo digital|gemelos? digital\w*|digital twin
+ciudad_inteligente_iot|plataforma_ciudad|T|Plataforma de ciudad inteligente / destino inteligente|smart ?city|ciudad(es)? inteligente\w*|ciutat intel\w*|plataforma (de ciudad|urbana|smart)|destinos? turistic\w* inteligente\w*|\bdti\b|smart destination
+ciudad_inteligente_iot|plataforma_ciudad|T|Plataforma de inteligencia turística|inteligencia turistica|sistema de inteligencia turistica|big data turistico|turismo inteligente
+ciudad_inteligente_iot|sensores|T|Drones|drones?|\brpas\b|aeronaves? no tripuladas
+ciudad_inteligente_iot|sensores|T|Puntos de recarga de vehículo eléctrico (gestión)|puntos? de recarga|recarga (de )?vehiculos? electricos?|cargadores? electricos?
+ciudad_inteligente_iot|plataforma_ciudad|M|FIWARE|fiware
+ciudad_inteligente_iot|plataforma_ciudad|M|Plataforma Thinking City / Sentilo / Smart Valencia (VLCi)|thinking city|sentilo|\bvlci\b
+ciudad_inteligente_iot|sensores|M|Libelium|libelium
+ciudad_inteligente_iot|trafico|M|Kapsch / Swarco / Etra|kapsch|swarco|\betra\b
+# SEGURIDAD FÍSICA
+seguridad_fisica|videovigilancia|T|Videovigilancia / CCTV|videovigilancia|videovigilancia|cctv|camaras? (de (video)?vigilancia|de seguridad|ip|domo)|circuito cerrado|camera|cameres
+seguridad_fisica|videovigilancia|T|Grabador / gestor de vídeo (NVR / VMS)|\bnvr\b|\bvms\b|grabador\w*|videograbador\w*|gestor de video
+seguridad_fisica|control_accesos|T|Control de accesos|control (de )?accesos?|control d.accessos|tornos? (de|de control de) acceso|torniquetes|lectores? de (proximidad|tarjetas de acceso)|biometr\w*|reconocimiento facial
+seguridad_fisica|control_accesos|T|Detección de intrusión / alarmas|intrusion|alarmas?|anti ?intrusion|central receptora|central receptora de alarmas|deteccion perimetral
+seguridad_fisica|control_accesos|T|Detección de incendios (sistemas)|deteccion (de )?incendios|centrales? de incendios
+seguridad_fisica|lectura_matriculas|T|Lectura de matrículas (LPR/OCR)|lectura de matriculas|lectores? de matriculas|\blpr\b|\banpr\b|reconocimiento de matriculas
+seguridad_fisica|lectura_matriculas|T|Radar / foto-rojo / control de velocidad|cinemometros?|radar\w*|foto-?rojo|control de velocidad
+seguridad_fisica|centro_control|T|Centro de control / mando y control|centro de (control|mando|coordinacion)|sala de control|cecop|\bc4i\b|mando y control
+seguridad_fisica|emergencias|T|112 / gestión de emergencias|\b112\b|\b061\b|emergencias|gestion de emergencias|coordinacion de emergencias|avisos a la poblacion|sistemas de alerta
+seguridad_fisica|emergencias|T|Inhibidores / sistemas antidrones / escáneres de seguridad|antidron\w*|inhibidores?|escaneres? de (seguridad|equipaje|rayos)|arcos? detectores?|detectores? de metales|rayos x
+seguridad_fisica|videovigilancia|M|Axis Communications|\baxis\b
+seguridad_fisica|videovigilancia|M|Hikvision|hikvision
+seguridad_fisica|videovigilancia|M|Dahua|dahua
+seguridad_fisica|videovigilancia|M|Bosch Security|bosch
+seguridad_fisica|videovigilancia|M|Hanwha (Samsung Techwin)|hanwha|wisenet
+seguridad_fisica|videovigilancia|M|Avigilon / Motorola|avigilon
+seguridad_fisica|videovigilancia|M|Milestone XProtect|milestone|xprotect
+seguridad_fisica|videovigilancia|M|Genetec|genetec
+seguridad_fisica|videovigilancia|M|Uniview|uniview
+seguridad_fisica|videovigilancia|M|Dallmeier|dallmeier
+seguridad_fisica|control_accesos|M|HID Global|hid global
+seguridad_fisica|control_accesos|M|Honeywell / Lenel|lenel
+seguridad_fisica|control_accesos|M|Siemens Siveillance|siveillance
+seguridad_fisica|control_accesos|M|Dorlet|dorlet
+seguridad_fisica|control_accesos|M|Kaba / dormakaba|dormakaba|\bkaba\b
+seguridad_fisica|control_accesos|M|Salto|salto systems
+seguridad_fisica|control_accesos|M|Smiths Detection / Rapiscan|smiths detection|rapiscan
+seguridad_fisica|emergencias|M|Ericsson / Frequentis (centros de emergencias)|ericsson|frequentis
+# TECNOLOGÍA EN OTROS CONTRATOS
+tecnologia_en_otros|obras|T|Instalaciones de telecomunicaciones en obra (ICT)|\bict\b|infraestructura comun de telecomunicaciones|instalaciones de (telecomunicaciones|voz y datos)|canalizaciones? de telecomunicaciones
+tecnologia_en_otros|obras|T|BIM en obra|\bbim\b|modelado de informacion
+tecnologia_en_otros|vehiculos|T|Equipamiento tecnológico de vehículos|equipamiento (tecnologico|electronico) de vehiculos|transmisiones (en|de) vehiculos|terminales embarcados|equipos embarcados|camaras? (embarcadas|corporales|unipersonales)|bodycam\w*
+tecnologia_en_otros|transporte_billetaje_sae|T|Billetaje / validadoras / SAE|billetaje|validadoras?|\bsae\b|ayuda a la explotacion|venta de billetes|tarjeta (ciudadana|de transporte)|pago con tarjeta bancaria|\bemv\b
+tecnologia_en_otros|transporte_billetaje_sae|T|Información al viajero / paneles|informacion al (viajero|pasajero)|paneles? (de informacion|informativos)|marquesinas inteligentes
+tecnologia_en_otros|transporte_billetaje_sae|T|Señalización ferroviaria / ERTMS / CBTC|ertms|cbtc|enclavamientos?|senalizacion ferroviaria|\basfa\b|\betcs\b|gsm-?r
+tecnologia_en_otros|transporte_billetaje_sae|T|Control de tráfico aéreo / navegación aérea|navegacion aerea|control de trafico aereo|radioayudas
+tecnologia_en_otros|transporte_billetaje_sae|T|Sistemas portuarios (Port Community, VTS)|port community|\bvts\b|trafico maritimo
+tecnologia_en_otros|audiovisuales|T|Equipamiento audiovisual|audiovisual\w*|megafonia|sonorizacion|equipos de sonido|iluminacion escenica|produccion audiovisual|camaras? de video|realizacion (de television|audiovisual)
+tecnologia_en_otros|audiovisuales|T|Radio y televisión (emisión)|radiodifusion|\btdt\b|transmision de senal|centros? emisores?|television digital
+tecnologia_en_otros|domotica|T|Control de edificios (BMS / domótica)|\bbms\b|domotic\w*|gestion (tecnica )?(de|del) edificio|edificio inteligente|\bknx\b
+tecnologia_en_otros|energia|T|Gestión energética / contadores inteligentes|gestion energetica|eficiencia energetica|monitorizacion energetica|contadores? inteligentes|smart grid|plataforma energetica
+tecnologia_en_otros|energia|T|Placas solares con monitorización / autoconsumo|fotovoltaic\w*|autoconsumo|placas solares
+tecnologia_en_otros|domotica|T|Ascensores / instalaciones con telemetría|ascensores? (con )?(telemetria|telecontrol|conectados)
+tecnologia_en_otros|audiovisuales|M|Sony|\bsony\b
+tecnologia_en_otros|audiovisuales|M|Panasonic|panasonic
+tecnologia_en_otros|audiovisuales|M|Shure|shure
+tecnologia_en_otros|audiovisuales|M|Blackmagic|blackmagic
+tecnologia_en_otros|domotica|M|Siemens Desigo / Johnson Controls / Honeywell (BMS)|desigo|johnson controls|metasys
+tecnologia_en_otros|transporte_billetaje_sae|M|GMV|\bgmv\b
+tecnologia_en_otros|transporte_billetaje_sae|M|Thales|thales
+tecnologia_en_otros|transporte_billetaje_sae|M|Alstom / Siemens Mobility / CAF Signalling|alstom|siemens mobility|caf signalling
+tecnologia_en_otros|transporte_billetaje_sae|M|Hitachi Rail|hitachi rail

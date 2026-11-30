@@ -58,6 +58,15 @@ nav.tabs a[aria-current="page"] { color: var(--ink); border-color: var(--gold) }
 .card h3 { font: 600 15px var(--f-display); margin: 0 0 2px }
 .card .sub { color: var(--muted); font-size: 12px; margin: 0 0 8px }
 .chart { width: 100%; height: 320px }
+.crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 12px; font-size: 14px }
+.crumbs button { background: none; border: 0; color: var(--accent); padding: 0; font: inherit; cursor: pointer; text-decoration: underline }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px }
+.tile { text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; cursor: pointer; font: inherit; color: var(--ink) }
+.tile:hover, .tile:focus-visible { border-color: var(--accent) }
+.tile b { display: block; font-size: 15px; margin-bottom: 4px }
+.tile span { display: block; font-size: 12px; color: var(--muted) }
+.heat td.h { text-align: right; font-variant-numeric: tabular-nums; font-size: 12px }
+.tags { display: flex; flex-wrap: wrap; gap: 4px }
 .tbl { overflow-x: auto; max-width: 100% }
 main, .card, .grid2 > * { min-width: 0 }
 main { grid-template-columns: minmax(0, 1fr) }
@@ -99,7 +108,9 @@ a { color: var(--accent) }
     <label class="f">Buscar (título, organismo, empresa)<input id="q" type="search" placeholder="p. ej. ciberseguridad, Sevilla, Indra"></label>
     <label class="f">Publicada desde<select id="mfrom"></select></label>
     <label class="f">Publicada hasta<select id="mto"></select></label>
-    <label class="f">Familia de tecnología<select id="fam"></select></label>
+    <label class="f">Producto, tecnología o marca<input id="tec" type="search" list="tecl" placeholder="p. ej. portátiles, Fortinet, SAP" autocomplete="off"><datalist id="tecl"></datalist></label>
+    <label class="f">Categoría del catálogo TI<select id="csub"></select></label>
+    <label class="f">Familia (clasificación por CPV)<select id="fam"></select></label>
     <label class="f">Comunidad autónoma<select id="ccaa"></select></label>
     <label class="f">Provincia<select id="prov"></select></label>
     <label class="f">Nivel de administración<select id="nivel"></select></label>
@@ -120,7 +131,7 @@ a { color: var(--accent) }
     <section class="kpis" id="kpis" aria-label="Cifras clave"></section>
     <nav class="tabs" id="tabs">
       <a href="#resumen">Resumen</a><a href="#territorio">Territorio</a><a href="#organismos">Organismos</a>
-      <a href="#ganadores">Empresas ganadoras</a><a href="#competencia">Competencia</a><a href="#tecnologias">Tecnologías (IA)</a>
+      <a href="#ganadores">Empresas ganadoras</a><a href="#competencia">Competencia</a><a href="#catalogo">Catálogo TI</a><a href="#ventas">Quién vende qué</a><a href="#tecnologias">Detalle IA (muestra)</a>
       <a href="#licitaciones">Licitación a licitación</a>
     </nav>
     <section id="view"></section>
@@ -142,7 +153,31 @@ const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).
 const MES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 const mlabel = m => MES[+m.slice(5, 7) - 1] + " " + m.slice(2, 4);
 
-let D, L = [], R = [], IA = {}, F = [], byLic = new Map(), charts = [], state = {gan: ""};
+let D, L = [], R = [], IA = {}, F = [], byLic = new Map(), charts = [], state = {gan: "", tec: -1, cf: "", cs: "", vg: "sub"}, CAT = [], CATK = new Map();
+const SUBN = {portatiles: "Portátiles", sobremesa: "Sobremesa", cliente_ligero: "Cliente ligero y VDI", tabletas: "Tabletas y terminales", monitores: "Monitores y pantallas", perifericos: "Periféricos",
+  impresion: "Impresión", gestion_dispositivos: "Gestión de dispositivos", servidores: "Servidores", almacenamiento: "Almacenamiento", backup: "Copias de seguridad", virtualizacion: "Virtualización",
+  hiperconvergencia: "Hiperconvergencia", cpd_fisico: "CPD físico y monitorización", iaas: "IaaS y hosting", paas: "PaaS", saas: "SaaS", nube_hibrida: "Nube híbrida", nube_soberana: "Nube soberana",
+  migracion_nube: "Migración a la nube", lan: "Red local (LAN)", wifi: "Wifi", wan_sdwan: "WAN, SD-WAN e Internet", fibra: "Fibra y radioenlaces", telefonia_fija: "Telefonía fija y centralitas",
+  telefonia_movil: "Telefonía móvil", comunicaciones_unificadas: "Comunicaciones unificadas", radio_tetra: "Radio TETRA", "5g": "5G", cortafuegos: "Cortafuegos y seguridad perimetral",
+  edr_xdr: "Antivirus, EDR y XDR", correo_seguro: "Correo seguro", identidades_accesos: "Identidades y accesos", soc_siem: "SOC y SIEM", auditoria_pentest: "Auditoría y pentest",
+  ens_cumplimiento: "ENS y cumplimiento", formacion_seguridad: "Concienciación", erp: "ERP y software de gestión", contabilidad_publica: "Contabilidad pública", rrhh_nominas: "RR. HH. y nóminas",
+  compras: "Compras e inventario", crm: "CRM y atención ciudadana", gestion_documental: "Gestión documental", sede_electronica: "Sede electrónica", expedientes: "Expedientes y gestión sectorial",
+  registro: "Registro", notificaciones: "Notificaciones", firma: "Firma electrónica", archivo: "Archivo electrónico", padron: "Padrón", tributos: "Tributos y recaudación", transparencia: "Transparencia y participación",
+  correo: "Correo", suite_ofimatica: "Ofimática y licencias de escritorio", videoconferencia: "Videoconferencia", intranet: "Intranet, web y colaboración", desarrollo_medida: "Desarrollo a medida",
+  web: "Web", app_movil: "Apps móviles", bajo_codigo: "Bajo código", pruebas: "Pruebas y calidad", accesibilidad: "Accesibilidad", mantenimiento_aplicaciones: "Mantenimiento de aplicaciones",
+  bases_datos: "Bases de datos", bi_cuadros_mando: "BI y cuadros de mando", big_data: "Big data y analítica", ia_generativa: "Inteligencia artificial", chatbot: "Chatbots y lenguaje natural",
+  vision_artificial: "Visión artificial", gobierno_dato: "Gobierno del dato", datos_abiertos: "Datos abiertos", soporte_usuarios_cau: "Soporte a usuarios (CAU)", operacion_sistemas: "Operación, mantenimiento y licencias",
+  outsourcing: "Outsourcing", oficina_tecnica: "Oficina técnica", consultoria: "Consultoría", formacion: "Formación", historia_clinica: "Historia clínica", imagen_medica_pacs: "Imagen médica (PACS)",
+  laboratorio: "Laboratorio y farmacia", telemedicina: "Telemedicina", receta_electronica: "Receta electrónica", equipos_medicos_conectados: "Equipos médicos conectados",
+  plataforma_aprendizaje: "Plataformas de aprendizaje", paneles_interactivos: "Paneles interactivos", aula_digital: "Aula digital y robótica", gestion_academica: "Gestión académica y recursos",
+  sensores: "Sensores, IoT y drones", alumbrado: "Alumbrado", trafico: "Tráfico", aparcamiento: "Aparcamiento y ZBE", residuos: "Residuos", agua: "Agua", gemelo_digital: "Gemelo digital",
+  plataforma_ciudad: "Plataforma de ciudad", videovigilancia: "Videovigilancia", control_accesos: "Control de accesos y alarmas", lectura_matriculas: "Matrículas y radares",
+  centro_control: "Centros de control", emergencias: "Emergencias", obras: "Obras", vehiculos: "Vehículos", transporte_billetaje_sae: "Transporte (billetaje, SAE, señalización)",
+  audiovisuales: "Audiovisuales", domotica: "Edificios y domótica", energia: "Energía"};
+const subLabel = s => { if (SUBN[s]) return SUBN[s]; s = String(s || "").replace(/_/g, " "); return s.charAt(0).toUpperCase() + s.slice(1); };
+const catLabel = i => CAT[i] ? CAT[i].nombre : "";
+const catKey = (i, lvl) => lvl === "fam" ? CAT[i].fam : lvl === "sub" ? CAT[i].fam + "|" + CAT[i].sub : String(i);
+const keyLabel = (k, lvl) => lvl === "fam" ? (CAT.find(c => c.fam === k) || {}).famN : lvl === "sub" ? subLabel(k.split("|")[1]) + " (" + (CAT.find(c => c.fam === k.split("|")[0]) || {}).famN + ")" : catLabel(+k);
 const SELECTS = ["fam", "ccaa", "prov", "nivel", "estado", "tipo", "proc"];
 
 async function load() {
@@ -152,6 +187,15 @@ async function load() {
   R = D.res.map(a => { const o = {}; CR.forEach((c, i) => o[c] = a[i]); o.ganN = d.gan[o.gan]; o.L = L[o.lic]; o.L.res.push(o); return o; });
   for (const l of L) l.k += " " + norm(l.res.map(r => r.ganN).join(" "));
   try { IA = await (await fetch("ia.json")).json(); } catch (e) { IA = {}; }
+  CAT = (D.cat || []).map(([fam, famN, sub, cl, nombre], i) => ({i, fam, famN, sub, cl, nombre, n: 0}));
+  for (const l of L) { l.tec = l.tec || []; for (const i of l.tec) if (CAT[i]) CAT[i].n++; }
+  for (const r of R) r.tec = r.tec || [];
+  CAT.forEach(c => CATK.set(norm(c.nombre), c.i));
+  $("#tecl").innerHTML = CAT.filter(c => c.n).sort((a, b) => b.n - a.n).map(c => `<option value="${esc(c.nombre)}">${esc(c.famN)} · ${fmtN(c.n)} licitaciones</option>`).join("");
+  const fams = [...new Map(CAT.map(c => [c.fam, c.famN])).entries()];
+  $("#csub").innerHTML = `<option value="">Todas</option>` + fams.map(([f, fn]) => `<optgroup label="${esc(fn)}"><option value="f:${f}">${esc(fn)} (toda la familia)</option>${
+    [...new Set(CAT.filter(c => c.fam === f).map(c => c.sub))].map(sb => `<option value="s:${f}|${sb}">${esc(subLabel(sb))}</option>`).join("")}</optgroup>`).join("");
+  if (!CAT.length) { $("#tec").closest("label").hidden = true; $("#csub").closest("label").hidden = true; }
   const months = [...new Set(L.map(l => l.pub.slice(0, 7)).filter(Boolean))].sort();
   $("#mfrom").innerHTML = months.map(m => `<option value="${m}">${mlabel(m)}</option>`).join("");
   $("#mto").innerHTML = months.map(m => `<option value="${m}">${mlabel(m)}</option>`).join("");
@@ -161,14 +205,17 @@ async function load() {
       .map(([v, n]) => `<option value="${v}">${esc(arr[v])} (${fmtN(n)})</option>`).join(""); };
   opts("fam", d.fam); opts("ccaa", d.ccaa); opts("prov", d.prov); opts("nivel", d.nivel); opts("estado", d.estado); opts("tipo", d.tipo); opts("proc", d.proc);
   $("#src").textContent = `${fmtN(L.length)} licitaciones TI publicadas en 2026 · Fuente: ${D.meta.fuente}` + (D.meta.generado ? ` · actualizado ${D.meta.generado}` : "");
-  for (const id of ["q", "mfrom", "mto", "senal", "size", ...SELECTS]) $("#" + id).addEventListener(id === "q" ? "input" : "change", apply);
-  $("#reset").onclick = () => { for (const id of ["q", "senal", "size", ...SELECTS]) $("#" + id).value = ""; state.gan = "";
+  for (const id of ["q", "mfrom", "mto", "senal", "size", "csub", ...SELECTS]) $("#" + id).addEventListener(id === "q" ? "input" : "change", apply);
+  $("#tec").addEventListener("change", () => { const v = norm($("#tec").value.trim()), t = v ? (CATK.has(v) ? CATK.get(v) : bestCat(v)) : -1;
+    if (t >= 0) $("#tec").value = catLabel(t); if (t === state.tec) return; state.tec = t; apply(); });
+  $("#reset").onclick = () => { for (const id of ["q", "senal", "size", "csub", "tec", ...SELECTS]) $("#" + id).value = ""; state.gan = ""; state.tec = -1;
     $("#mfrom").value = months[0]; $("#mto").value = months[months.length - 1]; apply(); };
   apply();
 }
 
 function apply() {
   const q = norm($("#q").value.trim()), f = {}; for (const id of SELECTS) f[id] = $("#" + id).value;
+  const cs = $("#csub").value;
   const mf = $("#mfrom").value, mt = $("#mto").value, sn = $("#senal").value, sz = $("#size").value.split("-").map(Number);
   F = L.filter(l => {
     const m = l.pub.slice(0, 7);
@@ -177,10 +224,14 @@ function apply() {
     if (sn && l.senal !== +sn) return false;
     if (sz.length === 2 && !(l.importe >= sz[0] && l.importe < sz[1])) return false;
     if (state.gan && !l.res.some(r => r.gan_id === state.gan)) return false;
+    if (state.tec >= 0 && !l.tec.includes(state.tec)) return false;
+    if (cs && !l.tec.some(i => inCs(i, cs))) return false;
     if (q && !q.split(/\s+/).every(w => l.k.includes(w))) return false;
     return true; });
-  $("#chips").innerHTML = state.gan ? `<button class="chip" id="cg">Empresa: ${esc((R.find(r => r.gan_id === state.gan) || {}).ganN)} ✕</button>` : "";
+  $("#chips").innerHTML = (state.gan ? `<button class="chip" id="cg">Empresa: ${esc((R.find(r => r.gan_id === state.gan) || {}).ganN)} ✕</button>` : "") +
+    (state.tec >= 0 ? `<button class="chip" id="ct">Tecnología: ${esc(catLabel(state.tec))} ✕</button>` : "");
   if (state.gan) $("#cg").onclick = () => { state.gan = ""; apply(); };
+  if (state.tec >= 0) $("#ct").onclick = () => { state.tec = -1; $("#tec").value = ""; apply(); };
   kpis(); route();
 }
 
@@ -201,7 +252,7 @@ function route() {
   const v = (location.hash || "#resumen").slice(1);
   document.querySelectorAll("#tabs a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + v ? "page" : "false"));
   charts.forEach(c => c.dispose()); charts = [];
-  ({resumen, territorio, organismos, ganadores, competencia, tecnologias, licitaciones}[v] || resumen)();
+  ({resumen, territorio, organismos, ganadores, competencia, catalogo, ventas, tecnologias, licitaciones}[v] || resumen)();
 }
 window.addEventListener("hashchange", route);
 
@@ -296,7 +347,7 @@ function ganadores() {
       {t: "Organismos", v: g => g.orgs.size, n: 1}, {t: "Baja media", v: g => g.bajas.length ? g.bajas.reduce((a, b) => a + b, 0) / g.bajas.length : -1, n: 1,
         h: g => g.bajas.length ? pct(g.bajas.reduce((a, b) => a + b, 0) / g.bajas.length) : "–"},
       {t: "Pyme", v: g => g.pyme, h: g => g.pyme === 1 ? `<span class="pill ok">Pyme</span>` : g.pyme === 0 ? `<span class="pill">Grande</span>` : ""},
-      {t: "Fuerte en", v: g => top(g.fams)}], g => { state.gan = g.id; apply(); }));
+      {t: "Fuerte en", v: g => top(g.fams)}], g => openEmpresa(g.id)));
   const t12 = list.sort((a, b) => b.imp - a.imp).slice(0, 12);
   hbar($("#c1"), t12.map(g => [g.name, g.imp]), k => k, "importe");
   const rs = resOf(F).filter(r => r.importe && r.pyme != null);
@@ -359,6 +410,99 @@ function tecnologias() {
   hbar($("#c2"), [...fam.entries()].sort((a, b) => b[1] - a[1]), k => k.replace(/_/g, " "), "n");
 }
 
+function inCs(i, cs) { const c = CAT[i]; if (!c) return false; return cs.startsWith("f:") ? c.fam === cs.slice(2) : (c.fam + "|" + c.sub) === cs.slice(2); }
+function bestCat(v) { // typed text that is not exactly an entry: the most frequent entry whose name contains it
+  const m = CAT.filter(c => norm(c.nombre).includes(v)).sort((a, b) => b.n - a.n)[0]; return m ? m.i : -1; }
+function setTec(i, go) { state.tec = i; $("#tec").value = catLabel(i); if (go) location.hash = go; apply(); }
+
+function catalogo() {
+  if (!CAT.length) { $("#view").innerHTML = card("Catálogo TI", "", `<p class="empty">Catálogo no cargado.</p>`); return; }
+  const stat = new Map(); // entry -> {n, imp, adj, gan}
+  for (const l of F) for (const i of l.tec) { const s = stat.get(i) || {n: 0, imp: 0, adj: 0, gan: new Map()}; s.n++; s.imp += l.importe; stat.set(i, s); }
+  for (const r of resOf(F)) if (r.importe) for (const i of r.tec) { const s = stat.get(i); if (!s) continue; s.adj += r.importe; if (r.ganN) s.gan.set(r.ganN, (s.gan.get(r.ganN) || 0) + r.importe); }
+  const agg = key => { const m = new Map(); for (const l of F) for (const k of new Set(l.tec.map(key))) { const o = m.get(k) || {n: 0, imp: 0, prod: new Set()}; o.n++; o.imp += l.importe; m.set(k, o); }
+    for (const [i] of stat) { const o = m.get(key(i)); if (o) o.prod.add(i); } return m; };
+  const crumbs = `<div class="crumbs"><button data-c="">Todas las familias</button>${state.cf ? ` › <button data-c="${state.cf}">${esc((CAT.find(c => c.fam === state.cf) || {}).famN)}</button>` : ""}${state.cs ? ` › <b>${esc(subLabel(state.cs))}</b>` : ""}</div>`;
+  let body;
+  if (!state.cf) {
+    const m = agg(i => CAT[i].fam);
+    body = `<div class="tiles">${[...m.entries()].sort((a, b) => b[1].n - a[1].n).map(([f, o]) => `<button class="tile" data-f="${f}"><b>${esc((CAT.find(c => c.fam === f) || {}).famN)}</b>
+      <span>${fmtN(o.n)} licitaciones · ${fmtE(o.imp)}</span><span>${fmtN(o.prod.size)} productos y marcas distintos</span></button>`).join("")}</div>`;
+  } else if (!state.cs) {
+    const m = agg(i => CAT[i].fam === state.cf ? CAT[i].sub : "_");
+    m.delete("_");
+    body = `<div class="tiles">${[...m.entries()].sort((a, b) => b[1].n - a[1].n).map(([sb, o]) => `<button class="tile" data-s="${sb}"><b>${esc(subLabel(sb))}</b>
+      <span>${fmtN(o.n)} licitaciones · ${fmtE(o.imp)}</span><span>${fmtN(o.prod.size)} productos y marcas</span></button>`).join("")}</div>`;
+  }
+  const rows = [...stat.entries()].filter(([i]) => (!state.cf || CAT[i].fam === state.cf) && (!state.cs || CAT[i].sub === state.cs)).map(([i, s]) => Object.assign({i}, s));
+  const top = mp => { const e = [...mp.entries()].sort((a, b) => b[1] - a[1])[0]; return e ? e[0] : ""; };
+  $("#view").innerHTML = card("Catálogo de tecnologías TI", "Encontradas en títulos y lotes de las licitaciones con los filtros actuales. Elige familia y categoría; clic en un producto para ver quién lo vende",
+    crumbs + (body || "")) + card(state.cs ? subLabel(state.cs) : state.cf ? "Productos y marcas de la familia" : "Todos los productos y marcas", "Tipo = clase de producto o servicio · Marca = fabricante o producto concreto",
+    table(rows, [{t: "Producto, tecnología o marca", v: r => CAT[r.i].nombre}, {t: "Clase", v: r => CAT[r.i].cl, h: r => CAT[r.i].cl === "m" ? `<span class="pill">Marca</span>` : `<span class="pill ok">Tipo</span>`},
+      {t: "Categoría", v: r => subLabel(CAT[r.i].sub)}, {t: "Licitaciones", v: r => r.n, n: 1, sort: 1, h: r => fmtN(r.n)},
+      {t: "Importe licitado", v: r => r.imp, n: 1, h: r => fmtE(r.imp)}, {t: "Adjudicado", v: r => r.adj, n: 1, h: r => fmtE(r.adj)},
+      {t: "Principal adjudicatario", v: r => top(r.gan)}], r => setTec(r.i, "#ventas")));
+  $("#view").querySelectorAll("[data-c]").forEach(b => b.onclick = () => { state.cf = b.dataset.c; state.cs = ""; catalogo(); });
+  $("#view").querySelectorAll("[data-f]").forEach(b => b.onclick = () => { state.cf = b.dataset.f; state.cs = ""; catalogo(); });
+  $("#view").querySelectorAll("[data-s]").forEach(b => b.onclick = () => { state.cs = b.dataset.s; catalogo(); });
+}
+
+function keep(i) { const cs = $("#csub").value; return CAT[i] && (state.tec < 0 || i === state.tec) && (!cs || inCs(i, cs)); }
+function ventasRows(rs, lvl) { // one row per company x category (a lot with two categories counts in both)
+  const m = new Map();
+  for (const r of rs) { if (!r.importe || !r.ganN) continue;
+    for (const k of new Set(r.tec.filter(keep).map(i => catKey(i, lvl)))) {
+      const id = r.gan_id + "¦" + k, o = m.get(id) || {gid: r.gan_id, gan: r.ganN, k, n: 0, imp: 0, orgs: new Set()};
+      o.n++; o.imp += r.importe; o.orgs.add(r.L.org); m.set(id, o); } }
+  return [...m.values()];
+}
+function ventas() {
+  if (!CAT.length) { $("#view").innerHTML = card("Quién vende qué", "", `<p class="empty">Catálogo no cargado.</p>`); return; }
+  const lvl = state.vg, cs = $("#csub").value;
+  const rs = resOf(F).filter(r => r.importe && r.tec.length && (state.tec < 0 || r.tec.includes(state.tec)) && (!cs || r.tec.some(i => inCs(i, cs))));
+  const rows = ventasRows(rs, lvl), tot = rs.reduce((s, r) => s + r.importe, 0);
+  const famOf = new Map(); for (const r of rs) for (const i of r.tec.filter(keep)) famOf.set(CAT[i].fam, CAT[i].famN);
+  const byG = new Map(); for (const r of rs) if (r.ganN) { const g = byG.get(r.gan_id) || {id: r.gan_id, name: r.ganN, imp: 0, f: new Map()}; g.imp += r.importe;
+    for (const f of new Set(r.tec.filter(keep).map(i => CAT[i].fam))) g.f.set(f, (g.f.get(f) || 0) + r.importe); byG.set(r.gan_id, g); }
+  const topG = [...byG.values()].sort((a, b) => b.imp - a.imp).slice(0, 15), fams = [...famOf.keys()];
+  const max = Math.max(1, ...topG.flatMap(g => [...g.f.values()]));
+  const heat = `<div class="tbl"><table class="heat"><thead><tr><th>Empresa</th>${fams.map(f => `<th class="n">${esc(famOf.get(f))}</th>`).join("")}</tr></thead><tbody>${
+    topG.map(g => `<tr tabindex="0" data-g="${esc(g.id)}"><td>${esc(g.name)}</td>${fams.map(f => { const v = g.f.get(f) || 0;
+      return `<td class="h" style="background:color-mix(in srgb, var(--accent) ${Math.round(60 * Math.sqrt(v / max))}%, transparent)">${v ? fmtE(v) : ""}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const byO = new Map(); for (const r of rs) { const o = byO.get(r.L.org) || {org: r.L.org, imp: 0, n: 0, gan: new Map()}; o.imp += r.importe; o.n++; if (r.ganN) o.gan.set(r.ganN, (o.gan.get(r.ganN) || 0) + r.importe); byO.set(r.L.org, o); }
+  const top = mp => { const e = [...mp.entries()].sort((a, b) => b[1] - a[1])[0]; return e ? e[0] : ""; };
+  const sel = `<label class="f" style="max-width:320px">Agrupar categorías por<select id="vg"><option value="fam">Familia</option><option value="sub">Subcategoría</option><option value="prod">Producto o marca</option></select></label>`;
+  $("#view").innerHTML = `<p class="note">${state.tec >= 0 ? `Producto: <b>${esc(catLabel(state.tec))}</b>. ` : ""}${fmtN(rs.length)} lotes adjudicados con categoría TI, ${fmtE(tot)}. Elige un producto o categoría en los filtros de la izquierda para acotar. Un lote con varias categorías cuenta en cada una.</p>` +
+    card("Empresas × familia de tecnología", "Importe adjudicado de las 15 empresas que más venden con estos filtros. Clic en una empresa para ver su ficha", heat) +
+    card("Qué ha vendido cada empresa", "Una fila por empresa y categoría", sel + table(rows, [
+      {t: "Empresa", v: o => o.gan}, {t: "Categoría", v: o => keyLabel(o.k, lvl)}, {t: "Lotes", v: o => o.n, n: 1, h: o => fmtN(o.n)},
+      {t: "Importe adjudicado", v: o => o.imp, n: 1, sort: 1, h: o => fmtE(o.imp)}, {t: "Organismos compradores", v: o => o.orgs.size, n: 1}], o => openEmpresa(o.gid), 25)) +
+    card("Quién compra", "Organismos con más importe adjudicado en estas categorías", table([...byO.values()], [
+      {t: "Organismo", v: o => D.dic.org[o.org]}, {t: "Lotes", v: o => o.n, n: 1}, {t: "Importe adjudicado", v: o => o.imp, n: 1, sort: 1, h: o => fmtE(o.imp)},
+      {t: "Proveedor principal", v: o => top(o.gan)}], o => { $("#q").value = D.dic.org[o.org]; location.hash = "#licitaciones"; apply(); }, 25));
+  $("#vg").value = lvl; $("#vg").onchange = e => { state.vg = e.target.value; ventas(); };
+  $("#view").querySelectorAll("[data-g]").forEach(tr => { tr.onclick = () => openEmpresa(tr.dataset.g); tr.onkeydown = e => e.key === "Enter" && openEmpresa(tr.dataset.g); });
+}
+
+function openEmpresa(gid) {
+  const rs = R.filter(r => r.gan_id === gid && r.importe), name = (rs[0] || R.find(r => r.gan_id === gid) || {}).ganN || "";
+  const tot = rs.reduce((s, r) => s + r.importe, 0), pyme = (rs.find(r => r.pyme != null) || {}).pyme;
+  const by = (key) => { const m = new Map(); for (const r of rs) for (const k of new Set([].concat(key(r)))) m.set(k, (m.get(k) || 0) + r.importe); return [...m.entries()].sort((a, b) => b[1] - a[1]); };
+  const fam = by(r => r.tec.map(i => CAT[i].famN)), prod = by(r => r.tec.map(i => CAT[i].nombre)), org = by(r => D.dic.org[r.L.org]);
+  const mini = (rows, head) => `<div class="tbl"><table><thead><tr><th>${head}</th><th class="n">Importe</th><th class="n">Cuota</th></tr></thead><tbody>${rows.slice(0, 12).map(([k, v]) =>
+    `<tr><td>${esc(k)}</td><td class="n">${fmtE(v)}</td><td class="n">${pct(100 * v / tot)}</td></tr>`).join("")}</tbody></table></div>`;
+  $("#dlgT").textContent = name;
+  $("#dlgB").innerHTML = `<dl class="kv"><dt>Adjudicado 2026</dt><dd>${fmtE(tot)} en ${fmtN(rs.length)} lotes</dd><dt>Organismos clientes</dt><dd>${fmtN(org.length)}</dd>
+    <dt>Tamaño</dt><dd>${pyme === 1 ? "Pyme" : pyme === 0 ? "Gran empresa" : "Sin dato"}</dd></dl>
+    <p><button class="chip" id="egf">Filtrar todo el panel por esta empresa</button></p>
+    <h4>Qué vende (familias)</h4>${mini(fam, "Familia")}<h4>Productos y marcas</h4>${mini(prod, "Producto o marca")}<h4>A quién vende</h4>${mini(org, "Organismo")}
+    <h4>Contratos</h4><div class="tbl"><table><tbody>${rs.sort((a, b) => b.importe - a.importe).slice(0, 40).map(r => `<tr tabindex="0" data-l="${r.lic}"><td>${esc(r.L.titulo)}</td><td>${esc(r.L.orgN)}</td><td class="n">${fmtE(r.importe)}</td></tr>`).join("")}</tbody></table></div>
+    <p class="note">Un lote con varias categorías cuenta en cada una, por eso las cuotas por familia o producto pueden sumar más del 100 %.</p>`;
+  $("#dlg").open || $("#dlg").showModal();
+  $("#egf").onclick = () => { $("#dlg").close(); state.gan = gid; apply(); };
+  $("#dlgB").querySelectorAll("[data-l]").forEach(tr => tr.onclick = () => openLic(L[+tr.dataset.l]));
+}
+
 function licitaciones() {
   $("#view").innerHTML = card("Licitación a licitación", `${fmtN(F.length)} licitaciones con los filtros actuales. Clic en una fila para ver el detalle`, table(F, [
     {t: "Publicada", v: l => l.pub, sort: 1, h: l => `<span class="mono">${esc(l.pub)}</span>`}, {t: "Título", v: l => l.titulo},
@@ -385,6 +529,7 @@ async function openLic(l) {
     ["Duración", f.duracion ? `${f.duracion} ${esc(f.duracion_unidad || "")}` : ""], ["Prórrogas", esc(f.prorrogas)], ["CPV", `<span class="mono">${esc(f.cpvs)}</span>`],
     ["Familias TI", esc(l.fam.map(x => D.dic.fam[x]).join(", "))], ["Fondos UE", esc(f.fondos_ue)], ["Clasificación exigida", esc(f.clasificacion_exigida)],
     ["En la Plataforma", l.url ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">Abrir la licitación oficial</a>` : ""]]);
+  if (l.tec?.length) h += `<h4>Tecnologías detectadas (catálogo TI)</h4><div class="tags">${l.tec.map(i => `<button class="chip" data-tec="${i}">${esc(catLabel(i))}</button>`).join("")}</div>`;
   if (d.resultado?.length) h += `<h4>Resultado por lote</h4><div class="tbl"><table><thead><tr><th>Lote</th><th>Resultado</th><th>Ganador</th><th class="n">Adjudicado</th><th class="n">Baja</th><th class="n">Ofertas</th><th class="n">Más baja / más alta</th></tr></thead><tbody>${
     d.resultado.map(r => `<tr><td>${esc(r.lote)}</td><td>${esc(r.resultado)}</td><td>${esc(r.ganador)}${r.ganador_pyme === 1 ? ` <span class="pill ok">Pyme</span>` : ""}</td><td class="n">${r.importe_sin_iva ? fmtE(r.importe_sin_iva) : ""}</td><td class="n">${pct(r.baja_pct)}</td><td class="n">${r.num_ofertas ?? ""}</td><td class="n">${r.oferta_mas_baja ? fmtE(r.oferta_mas_baja) : ""} / ${r.oferta_mas_alta ? fmtE(r.oferta_mas_alta) : ""}</td></tr>`).join("")}</tbody></table></div>`;
   if (d.lote?.length) h += `<h4>Lotes</h4><div class="tbl"><table><tbody>${d.lote.map(x => `<tr><td>${esc(x.lote)}</td><td>${esc(x.nombre)}</td><td class="n">${x.presupuesto_sin_iva ? fmtE(x.presupuesto_sin_iva) : ""}</td></tr>`).join("")}</tbody></table></div>`;
@@ -397,6 +542,7 @@ async function openLic(l) {
   }
   if (d.documento?.length) h += `<h4>Documentos oficiales</h4><ul>${d.documento.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.tipo)}: ${esc(x.nombre || "documento")}</a></li>`).join("")}</ul>`;
   $("#dlgB").innerHTML = h;
+  $("#dlgB").querySelectorAll("[data-tec]").forEach(b => b.onclick = () => { $("#dlg").close(); setTec(+b.dataset.tec, "#ventas"); });
 }
 $("#dlgX").onclick = () => $("#dlg").close();
 load().catch(e => { $("#view").innerHTML = `<p class="empty">No se han podido cargar los datos (${esc(e.message)}).</p>`; });
