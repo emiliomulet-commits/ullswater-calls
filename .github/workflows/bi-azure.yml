@@ -50,6 +50,15 @@ jobs:
       - name: IT catalogue
         if: steps.s.outputs.ok == '1'
         run: python tenders/bi/catalogo/contar.py tenders/bi/data/licitaciones_ti_2026.sqlite out
+      - name: Full texts of the documents read (artifacts of the AI extraction runs)
+        if: steps.s.outputs.ok == '1'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p textos
+          for R in $(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/bi-extract-all.yml/runs?per_page=50" --jq '.workflow_runs[].id'); do
+            gh run download "$R" -p 'textos-*' -D "textos/$R" 2>/dev/null || true
+          done
+          find textos -name '*.json.gz' | wc -l
       - name: Load
         if: steps.s.outputs.ok == '1'
-        run: python tenders/bi/azure/load_azure.py tenders/bi/data/licitaciones_ti_2026.sqlite out/catalogo_ti_2026.json tenders/bi/extract
+        run: python tenders/bi/azure/load_azure.py tenders/bi/data/licitaciones_ti_2026.sqlite out/catalogo_ti_2026.json tenders/bi/extract textos

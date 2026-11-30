@@ -67,6 +67,14 @@ jobs:
           SH=$(python -c "import json;print(json.load(open('tenders/bi/extract_all.json')).get('shards',10))")
           export BI_BUDGET_USD=$(python -c "import json;c=json.load(open('tenders/bi/extract_all.json'));print(c.get('budget_usd',200)/c.get('shards',10))")
           python tools/bi_extract.py run entries/entries_ti_2026.json.gz tenders/bi/extract_all_ids.json ${{ matrix.shard }} "$SH"
+      - name: Full texts read (kept 90 days, loaded into Azure)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: textos-${{ github.run_id }}-${{ matrix.shard }}
+          path: tenders/bi/textos/
+          retention-days: 90
+          if-no-files-found: ignore
       - name: Commit
         if: always()
         run: |

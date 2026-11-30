@@ -14,8 +14,11 @@ REGLAS
 7. "fabricante": nombre comercial normalizado (Microsoft, no «Microsoft Ibérica S.R.L.»). null si no se nombra marca.
 8. "resultado": rellénalo solo si hay resolución, acta o informe de valoración entre los documentos. Una fila por empresa y
    lote en "licitadores", incluidas las excluidas y las que perdieron.
-9. Si algo es dudoso, dilo en "dudas" (lista de frases cortas).
-10. Responde solo con el JSON, sin ``` ni comentarios.
+9. "otros_datos": cualquier dato útil para vender o competir que no encaje en otro campo (p. ej. sistemas actuales que se
+   sustituyen, proveedor saliente, plazos de implantación, volúmenes de usuarios o tickets, penalizaciones, condiciones de pago).
+   Máximo 20, valor corto, sin repetir lo ya puesto en otros campos.
+10. Si algo es dudoso, dilo en "dudas" (lista de frases cortas).
+11. Responde solo con el JSON, sin ``` ni comentarios.
 
 CLASIFICACIÓN (familia: subcategorías)
 puesto_trabajo: portatiles, sobremesa, cliente_ligero, tabletas, monitores, perifericos, impresion, gestion_dispositivos
@@ -89,5 +92,6 @@ JSON (devuelve exactamente estas claves)
    "precios_ganador": [{"concepto": "", "precio": null, "unidad": null, "cita": {}}],
    "productos_ofertados": [{"fabricante": null, "producto": null, "cita": {}}],
    "motivo_desierto": null},
+ "otros_datos": [{"dato": "", "valor": "", "cita": {}}],
  "dudas": []
 }

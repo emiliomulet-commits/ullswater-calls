@@ -62,7 +62,7 @@ def load(cur, table, cols, rows):
     print(f"{table}: {len(rows):,} filas", flush=True)
 
 
-def main(dbp, catp, extract):
+def main(dbp, catp, extract, textos=None):
     con = connect()
     cur = con.cursor()
     s = sqlite3.connect(dbp)
@@ -82,7 +82,7 @@ def main(dbp, catp, extract):
         load(cur, "resultado_tecnologia", ["licitacion", "lote", "empresa", "empresa_id", "organismo", "importe", "entrada"],
              [[v[0], v[1], v[2], v[3], v[4], v[5], i] for v in cj["ventas"] for i in v[6]])
         con.commit()
-    il, it, ip, ilic, ic, isla, ipg = [], [], [], [], [], [], []
+    il, it, ip, ilic, ic, isla, ipg, io = [], [], [], [], [], [], [], []
     for f in sorted(glob.glob(os.path.join(extract, "*.json"))):
         j = json.load(open(f, encoding="utf-8"))
         d = j.get("datos") if isinstance(j.get("datos"), dict) else {}
@@ -112,6 +112,9 @@ def main(dbp, catp, extract):
         for x in d.get("criterios") or []:
             if isinstance(x, dict):
                 ic.append([lid] + [x.get(k) for k in ("lote", "criterio", "tipo", "subtipo", "peso", "formula_precio")])
+        for x in d.get("otros_datos") or []:
+            if isinstance(x, dict):
+                io.append([lid, x.get("dato"), x.get("valor")])
         for x in d.get("sla") or []:
             if isinstance(x, dict):
                 isla.append([lid, x.get("indicador"), x.get("valor"), x.get("penalizacion")])
@@ -133,13 +136,42 @@ def main(dbp, catp, extract):
     load(cur, "ia_precio_ganador", ["licitacion", "concepto", "precio", "unidad"], ipg)
     load(cur, "ia_criterio", ["licitacion", "lote", "criterio", "tipo", "subtipo", "peso", "formula_precio"], ic)
     load(cur, "ia_sla", ["licitacion", "indicador", "valor", "penalizacion"], isla)
+    load(cur, "ia_otros_datos", ["licitacion", "dato", "valor"], io)
     con.commit()
     if catp and os.path.exists(catp):
         cur.execute("CREATE OR ALTER VIEW dbo.v_ventas AS SELECT r.empresa, r.empresa_id, r.organismo, c.familia_nombre AS familia, c.subcategoria, "
                     "c.nombre AS tecnologia, c.clase, r.licitacion, r.lote, r.importe FROM dbo.resultado_tecnologia r JOIN dbo.catalogo c ON c.entrada = r.entrada")
         con.commit()
+    if textos and os.path.isdir(textos):
+        load_texts(con, textos)
     print("carga en Azure terminada", flush=True)
 
 
+def load_texts(con, folder):
+    """Full text of every document read, page by page. Incremental: only tenders not loaded yet (the texts are large)."""
+    import glob
+    import gzip
+    cur = con.cursor()
+    cur.execute("IF OBJECT_ID('dbo.documento_texto') IS NULL CREATE TABLE dbo.documento_texto (licitacion NVARCHAR(64), doc NVARCHAR(64), "
+                "nombre NVARCHAR(400), pagina INT, texto NVARCHAR(MAX))")
+    con.commit()
+    have = {r[0] for r in cur.execute("SELECT DISTINCT licitacion FROM dbo.documento_texto").fetchall()}
+    cur.fast_executemany = True
+    n = 0
+    for f in sorted(glob.glob(os.path.join(folder, "**", "*.json.gz"), recursive=True)):
+        j = json.loads(gzip.decompress(open(f, "rb").read()))
+        if j["id"] in have:
+            continue
+        rows = [[j["id"], (d.get("code") or "")[:64], (d.get("name") or "")[:400], i, t]
+                for d in j["docs"] for i, t in enumerate(d["pages"], 1) if t and t.strip()]
+        if rows:
+            cur.executemany("INSERT INTO dbo.documento_texto VALUES (?,?,?,?,?)", rows)
+            con.commit()
+        have.add(j["id"])
+        n += 1
+    print(f"documento_texto: {n} licitaciones nuevas", flush=True)
+
+
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None, sys.argv[3] if len(sys.argv) > 3 else "tenders/bi/extract")
+    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None, sys.argv[3] if len(sys.argv) > 3 else "tenders/bi/extract",
+         sys.argv[4] if len(sys.argv) > 4 else None)

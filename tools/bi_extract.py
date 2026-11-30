@@ -37,6 +37,9 @@ OUT = ROOT / "tenders" / "bi" / "extract"
 PROMPT = (ROOT / "tenders" / "bi" / "prompt_extract.md").read_text(encoding="utf-8")
 DOC_CHARS = int(os.environ.get("BI_DOC_CHARS", "230000"))  # ~100k tokens of documents
 RES_CHARS = int(os.environ.get("BI_RES_CHARS", "70000"))    # of which results documents first
+TEXTS = ROOT / "tenders" / "bi" / "textos"  # full text of every document read (gz, not in git: uploaded as a run artifact, then to Azure)
+RX_TOC = re.compile(r"(\.{4,}|…{2,}|_{4,})\s*\d{1,3}\s*$")  # table of contents line: "3. Objeto ........ 12"
+RX_PAGE = re.compile(r"^(p[aá]g(ina)?\.?\s*)?\d{1,4}(\s*(de|/)\s*\d{1,4})?$", re.I)
 RX_RES = re.compile(r"acta|resoluci|adjudicaci|valoraci|formaliz|propuesta de adj|requerimiento|clasificaci[oó]n de (las )?ofertas", re.I)
 
 
@@ -80,6 +83,19 @@ def commit(msg):
     subprocess.run(["bash", "-c", cmds], cwd=ROOT, check=False)
 
 
+def trim(pages):
+    """Drop what repeats word for word on most pages (headers, footers, logos), page numbers and table of contents lines:
+    no data, many tokens. Lines that differ in any number are kept, so table rows and amounts are never dropped."""
+    rep = set()
+    if len(pages) >= 4:
+        from collections import Counter
+        seen = Counter(ln for t in pages for ln in {x.strip() for x in t.splitlines() if len(x.strip()) >= 6})
+        rep = {k for k, v in seen.items() if v >= max(3, 0.4 * len(pages))}
+    return ["\n".join(x for x in t.splitlines()
+                      if not (x.strip() and (x.strip() in rep or RX_TOC.search(x.strip()) or RX_PAGE.match(x.strip()))))
+            for t in pages]
+
+
 def block(parts):
     """Document text page by page: results documents first (short and the key to the winners), then PCAP, PPT, annexes."""
     def grp(p):
@@ -90,7 +106,7 @@ def block(parts):
     for p in sorted(parts, key=grp):
         g = grp(p)
         out.append(f'\n\n===== DOCUMENTO {p["code"]}: {p["name"]} ({len(p["pages"])} páginas) =====\n')
-        for i, t in enumerate(p["pages"], 1):
+        for i, t in enumerate(trim(p["pages"]), 1):
             t = re.sub(r"[ \t]{2,}", " ", t).strip()
             if not t:
                 continue
@@ -147,10 +163,15 @@ def one(eid, xml):
     ds = S.docs_of(cfs)
     t0 = time.time()
     idx, parts = FA.fetch(eid, entry, cfs, ds)
+    if parts:  # keep everything that was read, so nothing has to be downloaded or read again
+        TEXTS.mkdir(parents=True, exist_ok=True)
+        (TEXTS / f"{eid}.json.gz").write_bytes(gzip.compress(json.dumps(
+            {"id": eid, "docs": [{"code": p["code"], "name": p["name"], "pages": p["pages"]} for p in parts]}, ensure_ascii=False).encode()))
     text, cut, nres = block(parts)
     usage = {}
     rec = {"id": eid, "docs": [{k: d.get(k) for k in ("kind", "name", "file", "pages", "codes", "error")} for d in idx["docs"]],
-           "docs_resultado": nres, "no_incluido": cut, "caracteres": len(text)}
+           "docs_resultado": nres, "no_incluido": cut, "caracteres": len(text),
+           "caracteres_originales": sum(len(t) for p in parts for t in p["pages"])}
     if not parts:
         rec["error"] = "sin documentos legibles"
         return rec
@@ -165,6 +186,7 @@ def one(eid, xml):
         import json_repair
         d = json_repair.loads(t[a:b + 1])
         rec["reparado"] = True
+        rec["respuesta_bruta"] = raw
     if isinstance(d, list):  # json_repair sometimes wraps the object in a list
         d = next((x for x in d if isinstance(x, dict)), {})
     rec["datos"] = d
