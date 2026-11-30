@@ -281,8 +281,11 @@ def client_for_model():
 
 
 def fichas():
-    client = client_for_model()
     ids = [j["id"] for j in json.loads((WORK / "jobs.json").read_text(encoding="utf-8"))]
+    if not ids:  # daily run with no new IT tender: nothing to write
+        print("no new tenders")
+        return
+    client = client_for_model()
     system = system_prompt()
     with ThreadPoolExecutor(int(os.environ.get("FICHA_WORKERS", "4"))) as ex:
         res = list(ex.map(lambda i: process(client, system, i), ids))
