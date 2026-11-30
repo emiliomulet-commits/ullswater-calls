@@ -1,0 +1,742 @@
+{
+ "id": "19116662",
+ "docs": [
+  {
+   "kind": "Legal",
+   "name": "E2596 PCAP.pdf",
+   "file": "01_Legal.pdf",
+   "pages": 63,
+   "codes": [
+    "PCAP"
+   ],
+   "error": null
+  },
+  {
+   "kind": "Technical",
+   "name": "8. PPT.pdf",
+   "file": "02_Technical.pdf",
+   "pages": 13,
+   "codes": [
+    "PPT"
+   ],
+   "error": null
+  }
+ ],
+ "docs_resultado": 0,
+ "no_incluido": [],
+ "caracteres": 177501,
+ "datos": {
+  "es_ti": true,
+  "contiene_tecnologia": true,
+  "sector_comprador": "universidad",
+  "resumen": "Ampliació i renovació del subsistema d'emmagatzematge del CSUC en dos lots (SAN/NAS de blocs i BeeGFS), amb subministrament, instal·lació, configuració i 60 mesos de garantia de suport.",
+  "presupuesto_desglose": [
+   {
+    "concepto": "Lot 1: Ampliació del subsistema d'emmagatzematge de blocs (SAN/NAS)",
+    "tipo": "equipos",
+    "importe": 255000,
+    "cita": {
+     "doc": "PCAP",
+     "pag": 8
+    }
+   },
+   {
+    "concepto": "Lot 2: Renovació del subsistema d'emmagatzematge BeeGFS",
+    "tipo": "equipos",
+    "importe": 357000,
+    "cita": {
+     "doc": "PCAP",
+     "pag": 8
+    }
+   }
+  ],
+  "anualidades": [],
+  "revision_precios": null,
+  "prorrogas": {
+   "numero": 0,
+   "meses_total": 0,
+   "fin_maximo": null
+  },
+  "modificacion_max_pct": null,
+  "tecnologias": [
+   {
+    "familia": "centro_datos",
+    "subcategoria": "almacenamiento",
+    "tecnologia": "cabina d'emmagatzematge de blocs SAN/NAS",
+    "texto_original": "L'ampliació haurà de ser composta d'una cabina del mateix fabricant i model, doble controladora, però amb una capacitat total d'espai mínim en disc de 1.000 TiB útils",
+    "fabricante": "Huawei",
+    "producto": "Dorado 6000",
+    "modelo": "Dorado 6000",
+    "version": null,
+    "marca": "exigida",
+    "base_instalada": true,
+    "momento": "ampliacion",
+    "tipo_compra": "compra",
+    "cantidad": 1000,
+    "unidad": "TiB útils",
+    "precio_unitario_max": null,
+    "importe_total": null,
+    "especificaciones": "Mateix fabricant i model que la cabina existent, doble controladora, mínim 1.000 TiB útils sense compressió ni deduplicació; equips nous, no recondicionats ni EoL",
+    "garantia": "60 mesos de garantia de suport del fabricant",
+    "integraciones": [
+     "Huawei Dorado 6000 existent",
+     "HPE 5980",
+     "Cisco NCS-5500"
+    ],
+    "normas": [
+     "Reial decret 311/2022 (ENS)"
+    ],
+    "lote": "1",
+    "cita": {
+     "doc": "PPT",
+     "pag": 6
+    }
+   },
+   {
+    "familia": "centro_datos",
+    "subcategoria": "almacenamiento",
+    "tecnologia": "replicació síncrona de datastores HyperMetro",
+    "texto_original": "haurà de permetre la rèplica en temps real de datastores mitjançant la tecnologia HyperMetro",
+    "fabricante": "Huawei",
+    "producto": "HyperMetro",
+    "modelo": null,
+    "version": null,
+    "marca": "exigida",
+    "base_instalada": true,
+    "momento": "ampliacion",
+    "tipo_compra": "licencia_perpetua",
+    "cantidad": null,
+    "unidad": null,
+    "precio_unitario_max": null,
+    "importe_total": null,
+    "especificaciones": "Rèplica en temps real de datastores amb alta disponibilitat i consistència entre els dos entorns",
+    "garantia": null,
+    "integraciones": [
+     "Huawei Dorado 6000"
+    ],
+    "normas": [],
+    "lote": "1",
+    "cita": {
+     "doc": "PPT",
+     "pag": 6
+    }
+   },
+   {
+    "familia": "redes",
+    "subcategoria": "lan",
+    "tecnologia": "connectors QSFP28 100 Gbps",
+    "texto_original": "2 connectors per a l'equip CISCO NCS-5500 (tipus QSFP28). 4 connectors per a l'equip HPE 5980 (tipus QSFP28). 2 connectors per al commutador de frontend (tipus QSFP28)",
+    "fabricante": null,
+    "producto": null,
+    "modelo": null,
+    "version": null,
+    "marca": "sin_marca",
+    "base_instalada": false,
+    "momento": "nuevo",
+    "tipo_compra": "compra",
+    "cantidad": 8,
+    "unidad": "connectors",
+    "precio_unitario_max": null,
+    "importe_total": null,
+    "especificaciones": "Connexió mínima de 100 Gbps redundada per a frontend i backend",
+    "garantia": null,
+    "integraciones": [
+     "Cisco NCS-5500",
+     "HPE 5980"
+    ],
+    "normas": [],
+    "lote": "1",
+    "cita": {
+     "doc": "PPT",
+     "pag": 7
+    }
+   },
+   {
+    "familia": "redes",
+    "subcategoria": "lan",
+    "tecnologia": "commutador de frontend",
+    "texto_original": "La connexió del frontend es realitzarà cap a un equip HPE 5980",
+    "fabricante": "HPE",
+    "producto": "5980",
+    "modelo": "5980",
+    "version": null,
+    "marca": "sin_marca",
+    "base_instalada": true,
+    "momento": "mantenimiento",
+    "tipo_compra": "servicio",
+    "cantidad": null,
+    "unidad": null,
+    "precio_unitario_max": null,
+    "importe_total": null,
+    "especificaciones": "Equip de xarxa existent al qual s'ha de connectar el frontend",
+    "garantia": null,
+    "integraciones": [],
+    "normas": [],
+    "lote": "1",
+    "cita": {
+     "doc": "PPT",
+     "pag": 7
+    }
+   },
+   {
+    "familia": "redes",
+    "subcategoria": "wan_sdwan",
+    "tecnologia": "router de l'Anella Científica",
+    "texto_original": "aquest, al seu torn, cap a l'equip de l'Anella Científica, un CISCO NCS-5500",
+    "fabricante": "Cisco",
+    "producto": "NCS-5500",
+    "modelo": "NCS-5500",
+    "version": null,
+    "marca": "sin_marca",
+    "base_instalada": true,
+    "momento": "mantenimiento",
+    "tipo_compra": "servicio",
+    "cantidad": null,
+    "unidad": null,
+    "precio_unitario_max": null,
+    "importe_total": null,
+    "especificaciones": "Equip de l'Anella Científica al qual es connecta el frontend",
+    "garantia": null,
+    "integraciones": [],
+    "normas": [],
+    "lote": "1",
+    "cita": {
+     "doc": "PPT",
+     "pag": 7
+    }
+   },
+   {
+    "familia": "centro_datos",
+    "subcategoria": "almacenamiento",
+    "tecnologia": "emmagatzematge distribuït paral·lel BeeGFS",
+    "texto_original": "Renovació del subsistema d'emmagatzematge BeeGFS amb un mínim de 1.000 TiB útil i un mínim de rendiment de 150 Gbps",
+    "fabricante": null,
+    "producto": "BeeGFS",
+    "modelo": null,
+    "version": "darrera versió disponible",
+    "marca": "exigida",
+    "base_instalada": true,
+    "momento": "renovacion",
+    "tipo_compra": "compra",
+    "cantidad": 1000,
+    "unidad": "TiB útils",
+    "precio_unitario_max": null,
+    "importe_total": null,
+    "especificaciones": "Alta disponibilitat, escalabilitat i rendiment; rendiment mínim de lectura des dels entorns de càlcul científic de 150 GB/s; eines de gestió i monitoratge centralitzat",
+    "garantia": "60 mesos de garantia de suport",
+    "integraciones": [
+     "Rocky Linux 10",
+     "InfiniBand HDR",
+     "Mellanox QM8790"
+    ],
+    "normas": [],
+    "lote": "2",
+    "cita": {
+     "doc": "PPT",
+     "pag": 7
+    }
+   },
+   {
+    "familia": "centro_datos",
+    "subcategoria": "servidores",
+    "tecnologia": "servidors nodes BeeGFS",
+    "texto_original": "Els servidors que actuaran com a nodes BeeGFS hauran de disposar de processadors d'alt rendiment",
+    "fabricante": null,
+    "producto": null,
+    "modelo": null,
+    "version": null,
+    "marca": "sin_marca",
+    "base_instalada": false,
+    "momento": "nuevo",
+    "tipo_compra": "compra",
+    "cantidad": 2,
+    "unidad": "servidors per cabina (mínim)",
+    "precio_unitario_max": null,
+    "importe_total": null,
+    "especificaciones": "Xassís rack màxim 2U; processadors d'alt rendiment i RAM suficient; dos discs locals NVMe per SO amb RAID1 hardware, mínim 1,92 TB, enterprise; dues fonts redundants 1+1 hot-swap; mòdul de gestió remota amb port 1 GbE dedicat i interfície HTML5; interfícies InfiniBand HDR i Ethernet",
+    "garantia": "60 mesos de garantia de suport del fabricant",
+    "integraciones": [
+     "BeeGFS",
+     "Rocky Linux",
+     "Mellanox QM8790",
+     "InfiniBand HDR"
+    ],
+    "normas": [],
+    "lote": "2",
+    "cita": {
+     "doc": "PPT",
+     "pag": 8
+    }
+   },
+   {
+    "familia": "centro_datos",
+    "subcategoria": "almacenamiento",
+    "tecnologia": "cabines d'emmagatzematge extern",
+    "texto_original": "les cabines d'emmagatzematge extern, els servidors que actuaran com a nodes BeeGFS i l'electrònica de xarxa necessària",
+    "fabricante": null,
+    "producto": null,
+    "modelo": null,
+    "version": null,
+    "marca": "sin_marca",
+    "base_instalada": false,
+    "momento": "nuevo",
+    "tipo_compra": "compra",
+    "cantidad": null,
+    "unidad": null,
+    "precio_unitario_max": null,
+    "importe_total": null,
+    "especificaciones": "Capacitat escalable, redundància i tolerància a fallades, presentació de volums amb baixa latència, eines de gestió i monitoratge i polítiques de qualitat de servei; xassís rack màxim 2U; dues fonts redundants 1+1 hot-swap; fitxes tècniques de rendiment lectura/escriptura",
+    "garantia": "60 mesos de garantia de suport",
+    "integraciones": [
+     "BeeGFS"
+    ],
+    "normas": [],
+    "lote": "2",
+    "cita": {
+     "doc": "PPT",
+     "pag": 8
+    }
+   },
+   {
+    "familia": "redes",
+    "subcategoria": "lan",
+    "tecnologia": "InfiniBand HDR (commutador Mellanox QM8790)",
+    "texto_original": "ports redundats mitjançant tecnologia InfiniBand HDR ... que es connectaran a l'electrònica de xarxa instal·lada en el CSUC (Melanox QM8790)",
+    "fabricante": "Mellanox",
+    "producto": "QM8790",
+    "modelo": "QM8790",
+    "version": "HDR",
+    "marca": "exigida",
+    "base_instalada": true,
+    "momento": "ampliacion",
+    "tipo_compra": "compra",
+    "cantidad": null,
+    "unidad": null,
+    "precio_unitario_max": null,
+    "importe_total": null,
+    "especificaciones": "Baixa latència i amplada de banda per a entorns d'alt rendiment; escalable i tolerant a fallades",
+    "garantia": null,
+    "integraciones": [
+     "BeeGFS",
+     "Mellanox QM9790"
+    ],
+    "normas": [],
+    "lote": "2",
+    "cita": {
+     "doc": "PPT",
+     "pag": 7
+    }
+   },
+   {
+    "familia": "redes",
+    "subcategoria": "lan",
+    "tecnologia": "commutador InfiniBand NDR400 OSFP",
+    "texto_original": "Es disposen de commutadors Mellanox QM9790 NDR400 amb connectors OSFP",
+    "fabricante": "Mellanox",
+    "producto": "QM9790",
+    "modelo": "QM9790",
+    "version": "NDR400",
+    "marca": "exigida",
+    "base_instalada": true,
+    "momento": "ampliacion",
+    "tipo_compra": "compra",
+    "cantidad": null,
+    "unidad": null,
+    "precio_unitario_max": null,
+    "importe_total": null,
+    "especificaciones": "Connectors OSFP per connectar els servidors BeeGFS amb connectors HDR",
+    "garantia": null,
+    "integraciones": [
+     "Mellanox QM8790"
+    ],
+    "normas": [],
+    "lote": "2",
+    "cita": {
+     "doc": "PPT",
+     "pag": 9
+    }
+   },
+   {
+    "familia": "redes",
+    "subcategoria": "lan",
+    "tecnologia": "cables breakout NDR400 OSFP i HDR200",
+    "texto_original": "4 cables addicionals de 5 m de longitud de tipus \"breakout\" NDR400 OSFP – 2xQSFP56 HDR200 ... i 4 cables addicionals HDR200 de 5 m",
+    "fabricante": null,
+    "producto": null,
+    "modelo": null,
+    "version": null,
+    "marca": "sin_marca",
+    "base_instalada": false,
+    "momento": "ampliacion",
+    "tipo_compra": "compra",
+    "cantidad": 8,
+    "unidad": "cables",
+    "precio_unitario_max": null,
+    "importe_total": null,
+    "especificaciones": "Longitud 5 m; també cablejat de connexió amb distància de 10 m entre servidors BeeGFS i commutadors NDR400",
+    "garantia": null,
+    "integraciones": [
+     "Mellanox QM9790",
+     "Mellanox QM8790"
+    ],
+    "normas": [],
+    "lote": "2",
+    "cita": {
+     "doc": "PPT",
+     "pag": 9
+    }
+   },
+   {
+    "familia": "otros",
+    "subcategoria": "otros",
+    "tecnologia": "sistema operatiu Rocky Linux",
+    "texto_original": "Tots els servidors s'han d'entregar amb la darrera versió disponible Rocky Linux 10",
+    "fabricante": null,
+    "producto": "Rocky Linux",
+    "modelo": null,
+    "version": "10",
+    "marca": "exigida",
+    "base_instalada": false,
+    "momento": "nuevo",
+    "tipo_compra": "licencia_perpetua",
+    "cantidad": null,
+    "unidad": null,
+    "precio_unitario_max": null,
+    "importe_total": null,
+    "especificaciones": "Darrera versió disponible, instal·lada en disc local NVMe amb RAID1",
+    "garantia": null,
+    "integraciones": [
+     "BeeGFS"
+    ],
+    "normas": [],
+    "lote": "2",
+    "cita": {
+     "doc": "PPT",
+     "pag": 8
+    }
+   }
+  ],
+  "servicios": [
+   {
+    "tipo": "implantacion",
+    "descripcion": "Instal·lació física en bastidors i cablatge (també de l'electrònica de xarxa) i revisió prèvia de les instal·lacions tècniques del CPD",
+    "cita": {
+     "doc": "PPT",
+     "pag": 9
+    }
+   },
+   {
+    "tipo": "implantacion",
+    "descripcion": "Configuració dels nous sistemes, posada en marxa, optimització i integració a l'entorn del Centre, amb documentació exhaustiva de les configuracions",
+    "cita": {
+     "doc": "PPT",
+     "pag": 10
+    }
+   },
+   {
+    "tipo": "formacion",
+    "descripcion": "Pla de formació per a un màxim de 10 tècnics del CSUC (Lot 1: 2 jornades; Lot 2: 1 jornada) i manual d'administració dels equips",
+    "cita": {
+     "doc": "PPT",
+     "pag": 11
+    }
+   },
+   {
+    "tipo": "mantenimiento",
+    "descripcion": "Garantia de suport de 60 mesos: tasques preventives i correctives, gestió proactiva d'incidències amb desplaçament al CPD, revisió i actualització de SO i firmware anualment i per seguretat",
+    "cita": {
+     "doc": "PPT",
+     "pag": 11
+    }
+   },
+   {
+    "tipo": "soporte_cau",
+    "descripcion": "Suport telefònic 24x7x365 davant incidències i consultes amb resposta immediata i sistema de seguiment d'incidències amb base de coneixement consultable per internet",
+    "cita": {
+     "doc": "PPT",
+     "pag": 11
+    }
+   },
+   {
+    "tipo": "otros",
+    "descripcion": "Inventari complet de tot l'equipament subministrat en finalitzar la instal·lació (descripció, número de sèrie, part number i import de compra)",
+    "cita": {
+     "doc": "PPT",
+     "pag": 12
+    }
+   }
+  ],
+  "metodologias": [],
+  "perfiles": [
+   {
+    "perfil": "Tècnics de suport del servei de garantia",
+    "num_personas": null,
+    "dedicacion_pct": null,
+    "horas": null,
+    "tarifa_max_hora": null,
+    "titulacio": null,
+    "experiencia_anios": null,
+    "certificaciones": [],
+    "modalidad": null,
+    "lugar": "CSUC / CPD extern",
+    "cita": {
+     "doc": "PPT",
+     "pag": 12
+    }
+   },
+   {
+    "perfil": "Personal qualificat i certificat (ENS)",
+    "num_personas": null,
+    "dedicacion_pct": null,
+    "horas": null,
+    "tarifa_max_hora": null,
+    "titulacio": null,
+    "experiencia_anios": null,
+    "certificaciones": [
+     "CISA",
+     "CISM",
+     "CEH",
+     "ISO 27001"
+    ],
+    "modalidad": null,
+    "lugar": null,
+    "cita": {
+     "doc": "PCAP",
+     "pag": 24
+    }
+   }
+  ],
+  "subrogacion": {
+   "hay": null,
+   "personas": null,
+   "coste_anual": null,
+   "convenio": "Últim conveni col·lectiu sectorial vigent (condició especial d'execució)"
+  },
+  "horario_servicio": "Cobertura horària 24x7x365",
+  "idiomas": [
+   "català",
+   "castellà"
+  ],
+  "sla": [
+   {
+    "indicador": "Temps de resposta incidència prioritat alta",
+    "valor": "màxim 2 hores naturals",
+    "penalització": "0,01% per cada 30 minuts que se superi",
+    "cita": {
+     "doc": "PCAP",
+     "pag": 19
+    }
+   },
+   {
+    "indicador": "Temps de resolució incidència prioritat alta",
+    "valor": "màxim 8 hores naturals",
+    "penalització": "0,05% per cada hora que se superi",
+    "cita": {
+     "doc": "PCAP",
+     "pag": 19
+    }
+   },
+   {
+    "indicador": "Temps de resposta incidència prioritat mitjana",
+    "valor": "màxim 8 hores naturals",
+    "penalització": "0,01% per cada hora que se superi",
+    "cita": {
+     "doc": "PCAP",
+     "pag": 19
+    }
+   },
+   {
+    "indicador": "Temps de resolució incidència prioritat mitjana",
+    "valor": "màxim 24 hores naturals",
+    "penalització": "0,05% per cada 2 hores que se superi",
+    "cita": {
+     "doc": "PCAP",
+     "pag": 19
+    }
+   },
+   {
+    "indicador": "Temps de resposta incidència prioritat baixa",
+    "valor": "màxim 1 dia laborable",
+    "penalització": "0,01% per cada dia que se superi",
+    "cita": {
+     "doc": "PCAP",
+     "pag": 19
+    }
+   },
+   {
+    "indicador": "Temps de resolució incidència prioritat baixa",
+    "valor": "màxim 5 dies laborables",
+    "penalització": "0,05% per cada dia natural que se superi",
+    "cita": {
+     "doc": "PCAP",
+     "pag": 19
+    }
+   },
+   {
+    "indicador": "Informes d'incidències de prioritat alta",
+    "valor": "disponibles en un termini màxim de 3 dies laborables",
+    "penalització": null,
+    "cita": {
+     "doc": "PPT",
+     "pag": 11
+    }
+   }
+  ],
+  "plazo_entrega": "Equipament instal·lat i en producció com a màxim el 10 de juny de 2026",
+  "propiedad_codigo_datos": "Els productes protegits per propietat intel·lectual o industrial portaran aparellada la cessió d'aquest al CSUC",
+  "normativa_exigida": [
+   "Reial decret 311/2022, de 3 de maig (Esquema Nacional de Seguretat)",
+   "Guies CCN-STIC sèrie 800 i CCN-STIC-824",
+   "Directiva 2009/125/EC (disseny ecològic)",
+   "Directiva 2011/65/UE (RoHS)",
+   "CEN-CENELEC CLC TR50600-99-1 (gestió energètica de CPD)",
+   "Directiva 2012/19/UE (RAEE)",
+   "Directiva 2011/92/EU (avaluació d'impacte ambiental)",
+   "Reglament (UE) 2021/241 i principi DNSH"
+  ],
+  "ubicacion_datos": null,
+  "criterios": [
+   {
+    "lote": "1",
+    "criterio": "Capacitat màxima del sistema (emmagatzematge)",
+    "tipo": "formula",
+    "subtipo": "calidad",
+    "peso": 100,
+    "formula_precio": null,
+    "cita": {
+     "doc": "PCAP",
+     "pag": 15
+    }
+   },
+   {
+    "lote": "2",
+    "criterio": "Capacitat màxima del sistema (emmagatzematge)",
+    "tipo": "formula",
+    "subtipo": "calidad",
+    "peso": 50,
+    "formula_precio": null,
+    "cita": {
+     "doc": "PCAP",
+     "pag": 16
+    }
+   },
+   {
+    "lote": "2",
+    "criterio": "Capacitat màxima de rendiment de lectura des dels entorns de càlcul científic",
+    "tipo": "formula",
+    "subtipo": "calidad",
+    "peso": 50,
+    "formula_precio": null,
+    "cita": {
+     "doc": "PCAP",
+     "pag": 17
+    }
+   }
+  ],
+  "umbral_baja_anormal": null,
+  "umbral_tecnico_minimo": null,
+  "solvencia_economica": "Volum anual de negoci del millor exercici (dins dels tres últims tancats, 2022-2024) igual o superior a 612.000,00 €; alternativament certificat bancari de saldo mitjà superior a 612.000,00 €",
+  "solvencia_tecnica": "Certificats de subministraments similars dels quatre últims anys (2022, 2023, 2024 o 2025) expedits per l'entitat receptora, amb import del millor any natural igual o superior a 255.000 € (lot 1) i 357.000 € (lot 2)",
+  "clasificacion_empresarial": null,
+  "certificados_empresa": [
+   {
+    "certificado": "Certificació de Conformitat amb l'ENS (obligatòria per a sistemes de categoria MITJANA, voluntària per a BÀSICA)",
+    "cita": {
+     "doc": "PCAP",
+     "pag": 24
+    }
+   },
+   {
+    "certificado": "Pòlissa d'assegurança de responsabilitat civil per danys a tercers d'un mínim de 500.000 €",
+    "cita": {
+     "doc": "PCAP",
+     "pag": 49
+    }
+   }
+  ],
+  "adscripcion_medios": "Els licitadors s'han de comprometre a adscriure a l'execució del contracte els mitjans personals i materials suficients; el compromís té caràcter d'obligació essencial i s'integra en el contracte",
+  "ute_permitida": true,
+  "subcontratacion_max_pct": null,
+  "limite_lotes_por_empresa": null,
+  "clausulas_sociales_ambientales": [
+   {
+    "clausula": "Aplicar a la plantilla el conveni col·lectiu sectorial vigent i mesures de conciliació de la vida laboral i familiar",
+    "cita": {
+     "doc": "PCAP",
+     "pag": 58
+    }
+   },
+   {
+    "clausula": "Contractar un 50% de dones en les noves contractacions, un 15% de persones amb discapacitat i un 15% de persones a l'atur (col·lectius desafavorits)",
+    "cita": {
+     "doc": "PCAP",
+     "pag": 58
+    }
+   },
+   {
+    "clausula": "Organitzar formació professional en el lloc de treball i afavorir l'estabilitat d'ocupació i la igualtat d'oportunitats",
+    "cita": {
+     "doc": "PCAP",
+     "pag": 58
+    }
+   },
+   {
+    "clausula": "Recollida selectiva dels residus generats i retirada d'envasos i embalatges",
+    "cita": {
+     "doc": "PCAP",
+     "pag": 58
+    }
+   },
+   {
+    "clausula": "Aplicar criteris de reducció d'emissions de gasos d'efecte d'hivernacle i promoció del reciclatge i d'envasos reutilitzables en fabricació, emmagatzematge, transport i funcionament",
+    "cita": {
+     "doc": "PCAP",
+     "pag": 60
+    }
+   },
+   {
+    "clausula": "Compliment del principi DNSH (no causar perjudici significatiu) i de la Directiva 2009/125/EC d'eficiència energètica i de materials",
+    "cita": {
+     "doc": "PCAP",
+     "pag": 54
+    }
+   },
+   {
+    "clausula": "Contractació subjecta als principis de contractació pública socialment responsable de productes electrònics (convenis OIT i Drets Humans de l'ONU)",
+    "cita": {
+     "doc": "PCAP",
+     "pag": 50
+    }
+   }
+  ],
+  "resultado": {
+   "documentos_resultado": [],
+   "licitadores": [],
+   "ute_miembros": [],
+   "precios_ganador": [],
+   "productos_ofertados": [],
+   "motivo_desierto": null
+  },
+  "dudas": [
+   "No hi ha cap document de resolució d'adjudicació, acta de la mesa ni informe de valoració, per la qual cosa el resultat queda buit.",
+   "El PCAP fixa el pressupost com a preu màxim tancat no susceptible de millora a la baixa i diu que no s'admeten ofertes amb baixa econòmica, però no concreta percentatge d'umbral de baixa anormal.",
+   "La solvència econòmica es concreta en 612.000 € (import total de la licitació), però no s'indica si s'aplica per lot o de forma global.",
+   "La subcontractació de la prestació principal està prohibida; no s'especifica percentatge màxim per a la resta de subcontractació.",
+   "El PCAP indica que el valor estimat es determina a l'apartat C.1, però allà només consta el pressupost base de licitació (612.000 € sense IVA), sense xifra separada de VEC.",
+   "No es defineix el nombre exacte de cabines d'emmagatzematge extern del lot 2, només que hi ha d'haver un mínim de dos servidors redundants per cada cabina.",
+   "El PPT esmenta indistintament 'Melanox QM8790' i 'Mellanox QM9790 NDR400' com a electrònica de xarxa instal·lada; s'ha normalitzat la marca com a Mellanox.",
+   "El PPT demana un rendiment mínim de lectura de 150 GBps al lot 2, mentre que l'objecte del lot parla de 150 Gbps; possible discrepància d'unitats."
+  ]
+ },
+ "uso": {
+  "reasoning_chars": 200176,
+  "input_tokens": 457062,
+  "cache_read_input_tokens": 226048,
+  "output_tokens": 66233,
+  "calls": 8,
+  "fluence_continued": 7,
+  "usd": 0.0179,
+  "segundos": 309
+ },
+ "checks": []
+}
