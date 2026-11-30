@@ -67,6 +67,13 @@ nav.tabs a[aria-current="page"] { color: var(--ink); border-color: var(--gold) }
 .tile span { display: block; font-size: 12px; color: var(--muted) }
 .heat td.h { text-align: right; font-variant-numeric: tabular-nums; font-size: 12px }
 .tags { display: flex; flex-wrap: wrap; gap: 4px }
+details.fam { border-top: 1px solid var(--line); padding: 8px 0 }
+details.fam summary { cursor: pointer; font-weight: 600; font-size: 15px }
+details.fam summary span { font-weight: 400; color: var(--muted); font-size: 13px }
+.subg { margin: 8px 0 0 12px }
+.subg h5 { margin: 0 0 4px; font: 600 12px var(--f-body); text-transform: uppercase; letter-spacing: .04em; color: var(--muted) }
+.chip.m { background: color-mix(in srgb, var(--gold) 18%, transparent); color: var(--ink) }
+.chip small { opacity: .7; margin-left: 3px }
 .tbl { overflow-x: auto; max-width: 100% }
 main, .card, .grid2 > * { min-width: 0 }
 main { grid-template-columns: minmax(0, 1fr) }
@@ -442,6 +449,16 @@ function catalogo() {
       {t: "Categoría", v: r => subLabel(CAT[r.i].sub)}, {t: "Licitaciones", v: r => r.n, n: 1, sort: 1, h: r => fmtN(r.n)},
       {t: "Importe licitado", v: r => r.imp, n: 1, h: r => fmtE(r.imp)}, {t: "Adjudicado", v: r => r.adj, n: 1, h: r => fmtE(r.adj)},
       {t: "Principal adjudicatario", v: r => top(r.gan)}], r => setTec(r.i, "#ventas")));
+  // every technology found, family by family (the full list, not only the top of the table)
+  const famsAll = [...new Map(CAT.map(c => [c.fam, c.famN])).entries()].filter(([f]) => !state.cf || f === state.cf);
+  const nFound = [...stat.keys()].length;
+  $("#view").insertAdjacentHTML("beforeend", card(`Las ${fmtN(nFound)} tecnologías, familia a familia`, "Azul = tipo de producto o servicio · Dorado = marca o producto concreto · el número es de licitaciones. Clic para ver quién lo vende",
+    famsAll.map(([f, fn]) => { const subs = [...new Set(CAT.filter(c => c.fam === f).map(c => c.sub))].filter(sb => !state.cs || sb === state.cs);
+      const items = sb => CAT.filter(c => c.fam === f && c.sub === sb && stat.has(c.i)).sort((a, b) => (a.cl > b.cl ? -1 : a.cl < b.cl ? 1 : 0) || stat.get(b.i).n - stat.get(a.i).n);
+      const nf = CAT.filter(c => c.fam === f && stat.has(c.i)).length; if (!nf) return "";
+      return `<details class="fam" ${state.cf ? "open" : ""}><summary>${esc(fn)} <span>· ${fmtN(nf)} tecnologías</span></summary>${subs.map(sb => { const it = items(sb); return it.length ? `<div class="subg"><h5>${esc(subLabel(sb))}</h5><div class="tags">${
+        it.map(c => `<button class="chip ${c.cl === "m" ? "m" : ""}" data-tec="${c.i}">${esc(c.nombre)}<small>${fmtN(stat.get(c.i).n)}</small></button>`).join("")}</div></div>` : ""; }).join("")}</details>`; }).join("")));
+  $("#view").querySelectorAll("[data-tec]").forEach(b => b.onclick = () => setTec(+b.dataset.tec, "#ventas"));
   $("#view").querySelectorAll("[data-c]").forEach(b => b.onclick = () => { state.cf = b.dataset.c; state.cs = ""; catalogo(); });
   $("#view").querySelectorAll("[data-f]").forEach(b => b.onclick = () => { state.cf = b.dataset.f; state.cs = ""; catalogo(); });
   $("#view").querySelectorAll("[data-s]").forEach(b => b.onclick = () => { state.cs = b.dataset.s; catalogo(); });
