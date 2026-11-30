@@ -1116,8 +1116,10 @@ def push_progress(msg):
         subprocess.run(["git", "commit", "-q", "-m", msg], cwd=ROOT, check=True)
         for _ in range(5):
             br = os.environ.get("GITHUB_REF_NAME", "main")
-            if subprocess.run(["git", "pull", "--rebase", "-q", "origin", br], cwd=ROOT).returncode == 0 and \
-               subprocess.run(["git", "push", "-q", "origin", "HEAD:" + br], cwd=ROOT).returncode == 0:
+            pl = subprocess.run(["git", "pull", "--rebase", "--autostash", "-q", "origin", br], cwd=ROOT, capture_output=True, text=True)
+            ps = subprocess.run(["git", "push", "-q", "origin", "HEAD:" + br], cwd=ROOT, capture_output=True, text=True) if pl.returncode == 0 else pl
+            print(f"push {'ok' if ps.returncode == 0 else 'failed: ' + (ps.stderr or ps.stdout).strip()[:300]}", flush=True)
+            if pl.returncode == 0 and ps.returncode == 0:
                 if os.environ.get("GH_TOKEN"):  # a push made with the Actions token does not start other workflows: ask for the site rebuild
                     subprocess.run(["gh", "workflow", "run", "update-tenders.yml", "--ref", br], cwd=ROOT)
                 return
