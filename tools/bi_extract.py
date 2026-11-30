@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""BI of IT tenders 2026: detailed data of each tender read by the AI (DeepSeek via Fluence) from its official documents.
+
+No ficha: one JSON per tender with technologies (product by product), services, profiles and rates, SLA, criteria,
+solvency and, when the resolution / minutes are published, every bidder with its scores (prompt: tenders/bi/prompt_extract.md).
+
+  python tools/bi_extract.py pick <db.sqlite> <n> <out ids.json>      varied sample from the official 2026 database
+  python tools/bi_extract.py run <entries.json.gz> <ids.json> <shard> <shards>
+
+Writes tenders/bi/extract/<id>.json ({"datos": …, "uso": tokens and $, "docs": what was read, "checks": automatic checks}).
+Reuses tools/ficha_ai.py for the document download (PLACSP WAF-proof), text by page and the Fluence call.
+"""
+import gzip
+import json
+import os
+import random
+import re
+import sqlite3
+import sys
+import time
+import traceback
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+os.environ.setdefault("FICHA_MODEL", "fluence:deepseek/deepseek-v4.1-flash")
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import ficha_ai as FA  # noqa: E402
+S = FA.S
+
+OUT = ROOT / "tenders" / "bi" / "extract"
+PROMPT = (ROOT / "tenders" / "bi" / "prompt_extract.md").read_text(encoding="utf-8")
+DOC_CHARS = int(os.environ.get("BI_DOC_CHARS", "230000"))  # ~100k tokens of documents
+RES_CHARS = int(os.environ.get("BI_RES_CHARS", "70000"))    # of which results documents first
+RX_RES = re.compile(r"acta|resoluci|adjudicaci|valoraci|formaliz|propuesta de adj|requerimiento|clasificaci[oó]n de (las )?ofertas", re.I)
+
+
+def pick(db, n, out):
+    """Varied sample: mostly tenders with a result (to test the winners' part), some open or in evaluation, all IT
+    families, small and large, every region."""
+    c = sqlite3.connect(db)
+    rows = c.execute("SELECT id, estado_codigo, ti_familias, ti_senal, presupuesto_sin_iva, comunidad FROM licitacion").fetchall()
+    rnd = random.Random(2026)
+    rnd.shuffle(rows)
+    want = {"RES": int(n * .35), "ADJ": int(n * .25), "EV": int(n * .15), "PUB": int(n * .15)}
+    pickd, fam = [], {}
+    for r in sorted(rows, key=lambda r: (r[3] != 3, rnd.random())):  # main IT CPV first
+        if len(pickd) >= n:
+            break
+        st = r[1]
+        f = (r[2] or "?").split(",")[0]
+        if want.get(st, 0) > 0 and fam.get(f, 0) < n // 6:
+            want[st] -= 1; fam[f] = fam.get(f, 0) + 1; pickd.append(r)
+    for r in rows:  # top up: title-only signal (tech inside other contracts) and anything else
+        if len(pickd) >= n:
+            break
+        if r not in pickd and (r[3] == 1 or len(pickd) >= n - 5):
+            pickd.append(r)
+    Path(out).write_text(json.dumps([r[0] for r in pickd]))
+    print(f"{len(pickd)} picked:", {k: sum(1 for r in pickd if r[1] == k) for k in ("PUB", "EV", "ADJ", "RES", "ANUL", "PRE")})
+
+
+def block(parts):
+    """Document text page by page: results documents first (short and the key to the winners), then PCAP, PPT, annexes."""
+    def grp(p):
+        if RX_RES.search(p["name"] or ""):
+            return 0
+        return 1 if p["code"].startswith("PCAP") else 2 if p["code"].startswith("PPT") else 3 if p["code"].startswith("ANX") else 4
+    out, left, cut, res_left = [], DOC_CHARS, [], RES_CHARS
+    for p in sorted(parts, key=grp):
+        g = grp(p)
+        out.append(f'\n\n===== DOCUMENTO {p["code"]}: {p["name"]} ({len(p["pages"])} páginas) =====\n')
+        for i, t in enumerate(p["pages"], 1):
+            t = re.sub(r"[ \t]{2,}", " ", t).strip()
+            if not t:
+                continue
+            if len(t) > left or (g == 0 and len(t) > res_left):
+                cut.append(f'{p["code"]} desde p.{i} de {len(p["pages"])}')
+                out.append(f"\n[… resto de {p['code']} no incluido por tamaño …]\n")
+                break
+            out.append(f"\n--- [{p['code']} p.{i}] ---\n{t}")
+            left -= len(t) + 20
+            if g == 0:
+                res_left -= len(t) + 20
+    return "".join(out), cut, sum(1 for p in parts if grp(p) == 0)
+
+
+def checks(d, official):
+    """Automatic checks against the official data; never change the AI data, only flag."""
+    out = []
+    crit = [c for c in d.get("criterios") or [] if isinstance(c, dict) and isinstance(c.get("peso"), (int, float))]
+    by_lot = {}
+    for c in crit:
+        by_lot.setdefault(c.get("lote") or "", 0)
+        by_lot[c.get("lote") or ""] += c["peso"]
+    for lot, s in by_lot.items():
+        if abs(s - 100) > 1.5:
+            out.append(f"pesos de criterios suman {s:g} (lote {lot or 'único'})")
+    for k in ("tecnologias", "perfiles", "criterios"):
+        sin = sum(1 for x in d.get(k) or [] if isinstance(x, dict) and not (x.get("cita") or {}).get("pag"))
+        if sin:
+            out.append(f"{sin} de {len(d.get(k) or [])} {k} sin cita")
+    for p in d.get("perfiles") or []:
+        t = p.get("tarifa_max_hora") if isinstance(p, dict) else None
+        if isinstance(t, (int, float)) and not 8 <= t <= 250:
+            out.append(f"tarifa extraña: {p.get('perfil')} {t} €/h")
+    lic = official.get("licitadores_oficial")
+    n_ai = len({(x.get("empresa") or "").lower() for x in (d.get("resultado") or {}).get("licitadores") or [] if isinstance(x, dict)})
+    if lic and n_ai and n_ai > lic + 1:
+        out.append(f"la IA ve {n_ai} licitadores; la Plataforma dice {lic} ofertas")
+    return out
+
+
+def official_of(cfs):
+    tot = 0
+    for r in [e for e in cfs if S.local(e.tag) == "TenderResult"]:
+        try:
+            tot = max(tot, int(float(S.first(r, "ReceivedTenderQuantity") or 0)))
+        except ValueError:
+            pass
+    return {"licitadores_oficial": tot or None}
+
+
+def one(eid, xml):
+    entry = ET.fromstring(xml)
+    cfs = next(e for e in entry if S.local(e.tag) == "ContractFolderStatus")
+    ds = S.docs_of(cfs)
+    t0 = time.time()
+    idx, parts = FA.fetch(eid, entry, cfs, ds)
+    text, cut, nres = block(parts)
+    usage = {}
+    rec = {"id": eid, "docs": [{k: d.get(k) for k in ("kind", "name", "file", "pages", "codes", "error")} for d in idx["docs"]],
+           "docs_resultado": nres, "no_incluido": cut, "caracteres": len(text)}
+    if not parts:
+        rec["error"] = "sin documentos legibles"
+        return rec
+    head = f"LICITACIÓN {eid}: {idx['title']}\nORGANISMO: {idx['buyer']}\n"
+    msgs = [{"role": "user", "content": head + text + "\n\nDevuelve ahora el JSON."}]
+    raw, stop = FA.call(None, PROMPT, msgs, usage)
+    t = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip())
+    a, b = t.find("{"), t.rfind("}")
+    try:
+        d = json.loads(t[a:b + 1])
+    except json.JSONDecodeError:
+        import json_repair
+        d = json_repair.loads(t[a:b + 1])
+        rec["reparado"] = True
+    rec["datos"] = d
+    rec["uso"] = dict(usage, usd=FA.price(usage), segundos=round(time.time() - t0))
+    rec["checks"] = checks(d, official_of(cfs)) if isinstance(d, dict) else ["respuesta no es un objeto JSON"]
+    return rec
+
+
+def run(entries, ids_file, shard, shards):
+    E = json.loads(gzip.decompress(Path(entries).read_bytes()))
+    ids = [i for k, i in enumerate(json.loads(Path(ids_file).read_text())) if k % shards == shard]
+    OUT.mkdir(parents=True, exist_ok=True)
+    pace = int(os.environ.get("BI_PACE_SECONDS", "60"))
+    for n, eid in enumerate(ids, 1):
+        f = OUT / f"{eid}.json"
+        if f.exists():
+            continue
+        t0 = time.time()
+        try:
+            rec = one(eid, E[eid]) if eid in E else {"id": eid, "error": "entrada no encontrada"}
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            rec = {"id": eid, "error": f"{type(e).__name__}: {str(e)[:300]}"}
+        f.write_text(json.dumps(rec, ensure_ascii=False, indent=1))
+        d = rec.get("datos") or {}
+        print(f"[{n}/{len(ids)}] {eid}: {rec.get('error') or 'ok'} tec={len(d.get('tecnologias') or [])} "
+              f"perf={len(d.get('perfiles') or [])} lic={len((d.get('resultado') or {}).get('licitadores') or [])} "
+              f"usd={(rec.get('uso') or {}).get('usd')} checks={rec.get('checks')}", flush=True)
+        time.sleep(max(0, pace - (time.time() - t0)))
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "pick":
+        pick(sys.argv[2], int(sys.argv[3]), sys.argv[4])
+    else:
+        run(sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5]))

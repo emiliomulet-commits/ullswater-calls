@@ -1,0 +1,80 @@
+name: BI - AI extraction test (DeepSeek via Fluence)
+
+# Reads the official documents of a sample of 2026 IT tenders and extracts the detailed BI data (tools/bi_extract.py).
+# Started by a push that changes tenders/bi/extract_run.json: {"entries_run": <run id of bi-ti-2026>, "n": 100, "shards": 3}
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["tenders/bi/extract_run.json"]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: bi-extract-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.p.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - id: p
+        run: python -c "import json;c=json.load(open('tenders/bi/extract_run.json'));print('shards='+json.dumps(list(range(c.get('shards',3)))))" >> "$GITHUB_OUTPUT"
+      - name: Pick the sample
+        run: |
+          if [ ! -f tenders/bi/extract_ids.json ]; then
+            N=$(python -c "import json;print(json.load(open('tenders/bi/extract_run.json')).get('n',100))")
+            python tools/bi_extract.py pick tenders/bi/data/licitaciones_ti_2026.sqlite "$N" tenders/bi/extract_ids.json
+            git config user.name "github-actions[bot]"
+            git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+            git add tenders/bi/extract_ids.json && git commit -qm "BI: muestra para la prueba de extracción" && git push -q
+          fi
+
+  extract:
+    needs: pick
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.pick.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git pull -q origin "${GITHUB_REF_NAME}"
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get install -y -q poppler-utils >/dev/null
+          pip install -q json_repair anthropic
+      - name: Entries of the 2026 database run
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          RUN=$(python -c "import json;print(json.load(open('tenders/bi/extract_run.json'))['entries_run'])")
+          gh run download "$RUN" -n entries-ti-2026 -D entries
+          ls -la entries
+      - name: Extract
+        env:
+          PYTHONUNBUFFERED: "1"
+          FLUENCE_API_KEY: ${{ secrets.FLUENCE_API_KEY }}
+          FICHA_MODEL: fluence:deepseek/deepseek-v4.1-flash
+          FLUENCE_PRICES: "0.0655,0.0179,0.0071"
+          FLUENCE_MAX_TOKENS: "32000"
+          BI_PACE_SECONDS: "60"
+        run: |
+          SH=$(python -c "import json;print(json.load(open('tenders/bi/extract_run.json')).get('shards',3))")
+          python tools/bi_extract.py run entries/entries_ti_2026.json.gz tenders/bi/extract_ids.json ${{ matrix.shard }} "$SH"
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add tenders/bi/extract
+          git commit -qm "BI: extracción IA, parte ${{ matrix.shard }}" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q && break; sleep $((RANDOM % 20 + 5)); done
