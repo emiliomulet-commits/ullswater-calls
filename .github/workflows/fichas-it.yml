@@ -46,6 +46,7 @@ jobs:
         env: { NODE_PATH: /tmp/pw/node_modules, IT_DOCS_PAR: "5" }
         run: node tools/it_docs.js /tmp/itdocs/jobs.json /tmp/itdocs
       - name: 3. Read everything and write the fichas
+        timeout-minutes: 290  # stop early so the next steps still save what is done
         env:
           PYTHONUNBUFFERED: "1"
           IT_STEP: fichas
