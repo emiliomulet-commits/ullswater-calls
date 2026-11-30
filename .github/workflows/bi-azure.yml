@@ -50,12 +50,20 @@ jobs:
       - name: IT catalogue
         if: steps.s.outputs.ok == '1'
         run: python tenders/bi/catalogo/contar.py tenders/bi/data/licitaciones_ti_2026.sqlite out
+      - name: Italian tenders read by the Italy thread (it-*.json on its branch)
+        if: steps.s.outputs.ok == '1'
+        run: |
+          git fetch -q origin claude/project-thread-arga36 || exit 0
+          git checkout FETCH_HEAD -- tenders/bi/extract 2>/dev/null || true
+          git restore --staged tenders/bi/extract 2>/dev/null || true
+          ls tenders/bi/extract | grep -c '^it-' || true
       - name: Full texts of the documents read (artifacts of the AI extraction runs)
         if: steps.s.outputs.ok == '1'
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           mkdir -p textos
-          for R in $(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/bi-extract-all.yml/runs?per_page=50" --jq '.workflow_runs[].id'); do
+          for R in $(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/bi-extract-all.yml/runs?per_page=50" --jq '.workflow_runs[].id') \
+                   $(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/fichas-it.yml/runs?per_page=30" --jq '.workflow_runs[].id' 2>/dev/null); do
             gh run download "$R" -p 'textos-*' -D "textos/$R" 2>/dev/null || true
           done
           find textos -name '*.json.gz' | wc -l

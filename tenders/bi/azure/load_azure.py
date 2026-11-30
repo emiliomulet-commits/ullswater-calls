@@ -88,7 +88,7 @@ def main(dbp, catp, extract, textos=None):
         d = j.get("datos") if isinstance(j.get("datos"), dict) else {}
         lid = j.get("id")
         u = j.get("uso") or {}
-        il.append([lid, j.get("error"), d.get("es_ti"), d.get("contiene_tecnologia"), d.get("sector_comprador"), d.get("resumen"),
+        il.append([lid, j.get("pais") or ("IT" if os.path.basename(f).startswith("it-") else "ES"), j.get("error"), d.get("es_ti"), d.get("contiene_tecnologia"), d.get("sector_comprador"), d.get("resumen"),
                    d.get("solvencia_economica"), d.get("solvencia_tecnica"), d.get("umbral_baja_anormal"), d.get("horario_servicio"),
                    d.get("ubicacion_datos"), d.get("normativa_exigida"), d.get("dudas"), j.get("checks"), u.get("usd"), u.get("segundos"), d])
         for x in d.get("tecnologias") or []:
@@ -123,7 +123,7 @@ def main(dbp, catp, extract, textos=None):
         for r in rows:
             for k in idx:
                 r[k] = num(r[k])
-    load(cur, "ia_licitacion", ["licitacion", "error", "es_ti", "contiene_tecnologia", "sector_comprador", "resumen", "solvencia_economica",
+    load(cur, "ia_licitacion", ["licitacion", "pais", "error", "es_ti", "contiene_tecnologia", "sector_comprador", "resumen", "solvencia_economica",
                                 "solvencia_tecnica", "umbral_baja_anormal", "horario_servicio", "ubicacion_datos", "normativa", "dudas", "avisos",
                                 "coste_usd", "segundos", "json_completo"], il)
     load(cur, "ia_tecnologia", ["licitacion", "familia", "subcategoria", "tecnologia", "texto_original", "fabricante", "producto", "modelo", "version",
