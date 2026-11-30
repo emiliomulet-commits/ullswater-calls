@@ -8,6 +8,11 @@ filtered in the browser) and <out>/detalle/<n>.json (criteria, documents, lots a
 With an extract dir (tenders/bi/extract, AI data), adds <out>/ia.json: technologies, profiles and bidders of the tenders read by the AI.
 """
 import json
+
+
+def dumps(o):
+    """Compact JSON, without the U+FFFD left by badly encoded source text."""
+    return json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("\ufffd", "")
 import sqlite3
 import sys
 from pathlib import Path
@@ -60,7 +65,7 @@ def main(db, out, extract=None):
             "dic": {k: v.v for k, v in D.items()}, "lic": lic, "res": res}
     meta = json.loads((Path(db).parent / "resumen.json").read_text()) if (Path(db).parent / "resumen.json").exists() else {}
     data["meta"] = {"generado": meta.get("generado", ""), "fuente": "Plataforma de Contratación del Sector Público (datos abiertos)"}
-    (out / "data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+    (out / "data.json").write_text(dumps(data))
     # details, sharded by id
     shards = [dict() for _ in range(SHARDS)]
     def put(table, cols):
@@ -80,7 +85,7 @@ def main(db, out, extract=None):
         pid = r["id"]
         shards[int(pid) % SHARDS if str(pid).isdigit() else 0].setdefault(pid, {})["ficha"] = {k: r[k] for k in lcols if k in r.keys() and r[k] not in (None, "")}
     for i, s in enumerate(shards):
-        (out / "detalle" / f"{i}.json").write_text(json.dumps(s, ensure_ascii=False, separators=(",", ":")))
+        (out / "detalle" / f"{i}.json").write_text(dumps(s))
     # AI data (test of the extraction)
     if extract and Path(extract).exists():
         ia = {}
@@ -92,7 +97,7 @@ def main(db, out, extract=None):
                                "lic": (d.get("resultado") or {}).get("licitadores") or [], "crit": d.get("criterios") or [],
                                "norm": d.get("normativa_exigida") or [], "sector": d.get("sector_comprador"), "resumen": d.get("resumen"),
                                "usd": (j.get("uso") or {}).get("usd"), "checks": j.get("checks") or []}
-        (out / "ia.json").write_text(json.dumps(ia, ensure_ascii=False, separators=(",", ":")))
+        (out / "ia.json").write_text(dumps(ia))
     (out / "index.html").write_text((HERE / "panel.html").read_text(encoding="utf-8"), encoding="utf-8")
     print(f"panel: {len(lic):,} licitaciones, {len(res):,} resultados -> {out}")
 
