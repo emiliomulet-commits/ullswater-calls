@@ -623,11 +623,15 @@ def price(usage):
         c = usage.get("cache_read_input_tokens", 0)
         return round(((usage.get("input_tokens", 0) + usage.get("cache_creation_input_tokens", 0)) * pin + c * pc + usage.get("output_tokens", 0) * pout) / 1e6, 4)
     if FLUENCE:  # Fluence prices vary by route: FLUENCE_PRICES="in,out,cache" ($/M) for the estimate; the real spend is on the Fluence panel (Uso)
-        if usage.get("usd_reported"):
-            return round(usage["usd_reported"], 4)
-        pin, pout, pc = (float(x) for x in os.environ.get("FLUENCE_PRICES", "0,0,0").split(","))
+        dflt = "0.30,1.20,0.03" if "deepseek" in MODEL else "0,0,0"  # DeepSeek V4.1 Flash list price, rough ($/M): a ceiling, Fluence is cheaper
+        pin, pout, pc = (float(x) for x in os.environ.get("FLUENCE_PRICES", dflt).split(","))
         c = usage.get("cache_read_input_tokens", 0)
-        return round(((usage.get("input_tokens", 0) - c) * pin + c * pc + usage.get("output_tokens", 0) * pout) / 1e6, 4)
+        est = round(((usage.get("input_tokens", 0) - c) * pin + c * pc + usage.get("output_tokens", 0) * pout) / 1e6, 4)
+        rep = usage.get("usd_reported")
+        if rep and est and rep > 3 * est + 0.05:  # 30-11: one ficha came back as 32.86 $ for 226k+43k DeepSeek tokens and stopped the queue
+            print(f"reported cost {rep} $ is not credible for these tokens (list price {est} $): using {est}", flush=True)
+            return est
+        return round(rep, 4) if rep else est
     if MODEL.startswith("kimi"):  # Moonshot list price, $ per million tokens (override with KIMI_PRICES="in,out,cache")
         pin, pout, pc = (float(x) for x in os.environ.get("KIMI_PRICES", "2.00,10.00,0.20").split(","))
         c = usage.get("cache_read_input_tokens", 0)
@@ -733,7 +737,7 @@ def call_kimi(system, messages, usage):
         req_body["thinking"] = {"type": "disabled"}  # Kimi K3 thinks by default and the thinking ate the whole answer (29-11 test: empty JSON, stop=length)
     req_body.update(json.loads(os.environ.get("OA_EXTRA") or "{}"))
     body = json.dumps(req_body).encode()
-    for attempt in range(4):
+    for attempt in range(8):
         try:
             req = urllib.request.Request(base + "/chat/completions", data=body, headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
             text, u, stop = [], {}, "end"
@@ -758,17 +762,18 @@ def call_kimi(system, messages, usage):
         except urllib.error.HTTPError as e:
             msg = e.read()[:300].decode("utf-8", "replace")
             print(name, "http", e.code, msg, flush=True)
-            if e.code == 400 and "protection_unavailable" in msg and attempt < 3:  # Fluence's security check timed out under load (29-11): wait and ask again
-                print(name, "protection_unavailable, retry", attempt + 1, flush=True)
+            if "protection_" in msg and attempt < 7:
+                # Fluence's security check timed out (400 protection_unavailable, 29-11) or was full (429 protection_capacity, 30-11): wait and ask again
+                print(name, "protection busy, retry", attempt + 1, flush=True)
                 usage["protection_retries"] = usage.get("protection_retries", 0) + 1
-                time.sleep(60 * (attempt + 1))
+                time.sleep(90 * (attempt + 1))
                 continue
-            if e.code in (400, 401, 402, 403, 404) or attempt == 3:
+            if e.code in (400, 401, 402, 403, 404) or attempt >= 3:
                 raise RuntimeError(f"{name} {e.code}: {msg}")
             time.sleep(30 * (attempt + 1))
         except Exception as e:  # noqa: BLE001
             print(name, "retry", attempt, type(e).__name__, str(e)[:200], flush=True)
-            if attempt == 3:
+            if attempt >= 3:
                 raise
             time.sleep(30 * (attempt + 1))
     usage["input_tokens"] = usage.get("input_tokens", 0) + (u.get("prompt_tokens") or 0)
@@ -1231,9 +1236,12 @@ def main():
             pr = entry.get("pricing") or {}
             if pr and not os.environ.get("FLUENCE_PRICES"):  # per-token prices (OpenRouter style) -> $ per million, so ai_usage.json shows a real estimate
                 try:
-                    def per_m(v):  # Fluence lists $ per million ("0.0654"); OpenRouter-style lists $ per token ("6.5e-08")
-                        v = float(v or 0)
-                        return v if v >= 1e-3 else v * 1e6
+                    # Fluence lists $ per million ("0.026"); OpenRouter-style lists $ per token ("2.6e-08"). One unit for the whole entry,
+                    # decided on the input price: 30-11 the cache price 0.00078 $/M was taken as per token (780 $/M) and one ficha "cost" 32.86 $
+                    f = 1e6 if 0 < float(pr.get("prompt") or pr.get("input") or 0) < 1e-5 else 1
+
+                    def per_m(v):
+                        return float(v or 0) * f
                     pin = per_m(pr.get("prompt") or pr.get("input"))
                     pout = per_m(pr.get("completion") or pr.get("output"))
                     pc = per_m(pr.get("input_cache_read") or pr.get("cache_read")) or pin
