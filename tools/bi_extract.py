@@ -6,6 +6,10 @@ solvency and, when the resolution / minutes are published, every bidder with its
 
   python tools/bi_extract.py pick <db.sqlite> <n> <out ids.json>      varied sample from the official 2026 database
   python tools/bi_extract.py run <entries.json.gz> <ids.json> <shard> <shards>
+  python tools/bi_extract.py pickall <db.sqlite> <out ids.json>   all 2026 tenders, awarded first, then by amount
+
+Full run guards (env): BI_MAX_MINUTES (stop cleanly before the job limit), BI_BUDGET_USD (spend cap for this shard),
+BI_COMMIT_EVERY (commit and push the results every N tenders, so a cancelled job loses little).
 
 Writes tenders/bi/extract/<id>.json ({"datos": …, "uso": tokens and $, "docs": what was read, "checks": automatic checks}).
 Reuses tools/ficha_ai.py for the document download (PLACSP WAF-proof), text by page and the Fluence call.
@@ -13,6 +17,7 @@ Reuses tools/ficha_ai.py for the document download (PLACSP WAF-proof), text by p
 import gzip
 import json
 import os
+import subprocess
 import random
 import re
 import sqlite3
@@ -58,6 +63,21 @@ def pick(db, n, out):
             pickd.append(r)
     Path(out).write_text(json.dumps([r[0] for r in pickd]))
     print(f"{len(pickd)} picked:", {k: sum(1 for r in pickd if r[1] == k) for k in ("PUB", "EV", "ADJ", "RES", "ANUL", "PRE")})
+
+
+def pickall(db, out):
+    c = sqlite3.connect(db)
+    rows = c.execute("SELECT id, estado_codigo, coalesce(presupuesto_sin_iva, valor_estimado, 0) FROM licitacion").fetchall()
+    order = {"RES": 0, "ADJ": 0, "EV": 1, "PUB": 2}
+    rows.sort(key=lambda r: (order.get(r[1], 3), -(r[2] or 0)))
+    Path(out).write_text(json.dumps([r[0] for r in rows]))
+    print(len(rows), "ids")
+
+
+def commit(msg):
+    """Commit and push tenders/bi/extract (GitHub Actions), retrying on concurrent pushes."""
+    cmds = 'git add tenders/bi/extract && (git commit -qm "%s" || true) && for i in 1 2 3 4 5 6; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q && break; sleep $((RANDOM %% 20 + 5)); done' % msg
+    subprocess.run(["bash", "-c", cmds], cwd=ROOT, check=False)
 
 
 def block(parts):
@@ -158,10 +178,17 @@ def run(entries, ids_file, shard, shards):
     ids = [i for k, i in enumerate(json.loads(Path(ids_file).read_text())) if k % shards == shard]
     OUT.mkdir(parents=True, exist_ok=True)
     pace = int(os.environ.get("BI_PACE_SECONDS", "60"))
+    stop_at = time.time() + 60 * float(os.environ.get("BI_MAX_MINUTES", "100000"))
+    budget = float(os.environ.get("BI_BUDGET_USD", "1e9"))
+    every = int(os.environ.get("BI_COMMIT_EVERY", "0"))
+    spent, done = 0.0, 0
     for n, eid in enumerate(ids, 1):
         f = OUT / f"{eid}.json"
         if f.exists():
             continue
+        if time.time() > stop_at or spent >= budget:
+            print(f"stop: {'time' if time.time() > stop_at else 'budget'} reached, spent {spent:.3f} $ on {done} tenders", flush=True)
+            break
         t0 = time.time()
         rec = None
         for attempt in range(3):  # Fluence's security check fails under load (protection_unavailable): wait and try again
@@ -176,7 +203,11 @@ def run(entries, ids_file, shard, shards):
         if rec.get("error") and "protection_unavailable" in rec["error"]:
             print(f"{eid}: Fluence did not answer, left for the next run", flush=True)
             continue
-        f.write_text(json.dumps(rec, ensure_ascii=False, indent=1))
+        f.write_text(json.dumps(rec, ensure_ascii=False, separators=(",", ":")))
+        spent += (rec.get("uso") or {}).get("usd") or 0
+        done += 1
+        if every and done % every == 0:
+            commit(f"BI: extracción IA, parte {shard} ({done})")
         d = rec.get("datos") if isinstance(rec.get("datos"), dict) else {}
         print(f"[{n}/{len(ids)}] {eid}: {rec.get('error') or 'ok'} tec={len(d.get('tecnologias') or [])} "
               f"perf={len(d.get('perfiles') or [])} lic={len((d.get('resultado') or {}).get('licitadores') or [])} "
@@ -187,5 +218,7 @@ def run(entries, ids_file, shard, shards):
 if __name__ == "__main__":
     if sys.argv[1] == "pick":
         pick(sys.argv[2], int(sys.argv[3]), sys.argv[4])
+    elif sys.argv[1] == "pickall":
+        pickall(sys.argv[2], sys.argv[3])
     else:
         run(sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5]))
