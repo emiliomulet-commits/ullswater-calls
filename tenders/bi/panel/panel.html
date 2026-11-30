@@ -1,0 +1,400 @@
+<meta charset="utf-8">
+<title>Observatorio TI 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+<style>
+/* Layout: sticky filter rail on the left (top on phones), tabs of views on the right; every view reads the same filtered set. */
+:root {
+  --bg: #f5f6f9; --panel: #ffffff; --ink: #14213d; --muted: #5d6680; --line: #dfe3ec;
+  --navy: #1b2a4e; --gold: #c99a2e; --accent: #2f5fd0; --accent-soft: #e6edfb;
+  --good: #23845a; --warn: #b7791f; --bad: #c2423b;
+  --f-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-data: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1424; --panel: #151d31; --ink: #e8ecf5; --muted: #9aa4bd; --line: #26304a;
+  --navy: #0a1020; --gold: #e0b450; --accent: #7aa2ff; --accent-soft: #1d2a4d;
+  --good: #4cc38a; --warn: #e3a945; --bad: #ef7a72; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0e1424; --panel: #151d31; --ink: #e8ecf5; --muted: #9aa4bd; --line: #26304a;
+  --navy: #0a1020; --gold: #e0b450; --accent: #7aa2ff; --accent-soft: #1d2a4d;
+  --good: #4cc38a; --warn: #e3a945; --bad: #ef7a72; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font: 14px/1.5 var(--f-body); }
+header.top { background: var(--navy); color: #fff; padding-block: 18px 14px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.top .wrap { max-width: 1440px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between }
+header.top h1 { font: 700 22px/1.2 var(--f-display); margin: 0; letter-spacing: -.01em; text-wrap: balance }
+header.top h1 span { color: var(--gold) }
+header.top p { margin: 0; color: #c9d1e6; font-size: 12.5px }
+.shell { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 20px;
+  padding-block: 18px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+@media (max-width: 900px) { .shell { grid-template-columns: minmax(0, 1fr) } }
+aside.filters { position: sticky; top: env(safe-area-inset-top, 0px); align-self: start; display: grid; gap: 12px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; max-height: calc(100vh - 20px); overflow: auto }
+@media (max-width: 900px) { aside.filters { position: static; max-height: none; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)) } }
+aside h2 { font: 600 12px var(--f-body); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0; grid-column: 1 / -1 }
+label.f { display: grid; gap: 4px; font-size: 12px; color: var(--muted) }
+label.f select, label.f input { font: 13px var(--f-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; width: 100% }
+button { font: 500 13px var(--f-body); cursor: pointer; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 6px 10px }
+button:hover { border-color: var(--accent) }
+button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible, tr:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; grid-column: 1 / -1 }
+.chip { background: var(--accent-soft); color: var(--accent); border: 0; border-radius: 99px; padding: 3px 10px; font-size: 12px }
+main { min-width: 0; display: grid; gap: 16px; align-content: start }
+.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px }
+.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px }
+.kpi b { display: block; font: 600 22px/1.1 var(--f-display); font-variant-numeric: tabular-nums; letter-spacing: -.01em }
+.kpi span { font-size: 12px; color: var(--muted) }
+nav.tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line) }
+nav.tabs a { padding: 8px 12px; color: var(--muted); text-decoration: none; font-weight: 500; border-bottom: 2px solid transparent; margin-bottom: -1px }
+nav.tabs a[aria-current="page"] { color: var(--ink); border-color: var(--gold) }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px }
+@media (max-width: 500px) { .grid2 { grid-template-columns: minmax(0, 1fr) } }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; min-width: 0 }
+.card h3 { font: 600 15px var(--f-display); margin: 0 0 2px }
+.card .sub { color: var(--muted); font-size: 12px; margin: 0 0 8px }
+.chart { width: 100%; height: 320px }
+.tbl { overflow-x: auto }
+table { border-collapse: collapse; width: 100%; font-size: 13px }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top }
+th { font-weight: 600; color: var(--muted); font-size: 12px; white-space: nowrap; cursor: pointer; user-select: none }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
+tbody tr { cursor: pointer }
+tbody tr:hover { background: var(--accent-soft) }
+.pill { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); white-space: nowrap }
+.pill.ok { background: color-mix(in srgb, var(--good) 15%, transparent); color: var(--good) }
+.pill.w { background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn) }
+.pill.b { background: color-mix(in srgb, var(--bad) 15%, transparent); color: var(--bad) }
+.mono { font-family: var(--f-data); font-size: 12px }
+.pager { display: flex; gap: 8px; align-items: center; justify-content: flex-end; margin-top: 8px; color: var(--muted); font-size: 12px }
+.note { color: var(--muted); font-size: 12px }
+dialog { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); width: min(900px, calc(100vw - 24px)); max-height: 88vh; padding: 0 }
+dialog::backdrop { background: rgb(10 16 32 / .55) }
+dialog .hd { position: sticky; top: 0; background: var(--panel); padding: 16px 18px 10px; border-bottom: 1px solid var(--line); display: flex; gap: 12px; justify-content: space-between; align-items: start }
+dialog .hd h3 { font: 600 17px/1.3 var(--f-display); margin: 0; text-wrap: balance }
+dialog .bd { padding: 14px 18px 20px; display: grid; gap: 14px }
+dl.kv { display: grid; grid-template-columns: minmax(130px, 200px) minmax(0, 1fr); gap: 4px 14px; margin: 0; font-size: 13px }
+dl.kv dt { color: var(--muted) }
+dl.kv dd { margin: 0; overflow-wrap: anywhere }
+h4 { font: 600 13px var(--f-body); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 6px 0 0 }
+a { color: var(--accent) }
+.empty { padding: 30px; text-align: center; color: var(--muted) }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }
+</style>
+
+<header class="top"><div class="wrap">
+  <h1>Observatorio de licitaciones <span>TI</span> · España 2026</h1>
+  <p id="src">Cargando datos…</p>
+</div></header>
+
+<div class="shell">
+  <aside class="filters" aria-label="Filtros">
+    <h2>Filtros</h2>
+    <label class="f">Buscar (título, organismo, empresa)<input id="q" type="search" placeholder="p. ej. ciberseguridad, Sevilla, Indra"></label>
+    <label class="f">Publicada desde<select id="mfrom"></select></label>
+    <label class="f">Publicada hasta<select id="mto"></select></label>
+    <label class="f">Familia de tecnología<select id="fam"></select></label>
+    <label class="f">Comunidad autónoma<select id="ccaa"></select></label>
+    <label class="f">Provincia<select id="prov"></select></label>
+    <label class="f">Nivel de administración<select id="nivel"></select></label>
+    <label class="f">Estado<select id="estado"></select></label>
+    <label class="f">Tipo de contrato<select id="tipo"></select></label>
+    <label class="f">Procedimiento<select id="proc"></select></label>
+    <label class="f">Peso de lo TI<select id="senal">
+      <option value="">Todas</option><option value="3">TI es lo principal (CPV principal)</option>
+      <option value="2">Mixtas (CPV TI secundario)</option><option value="1">Solo el título habla de TI</option></select></label>
+    <label class="f">Importe<select id="size">
+      <option value="">Todos</option><option value="0-15000">Menos de 15.000 €</option><option value="15000-100000">15.000 – 100.000 €</option>
+      <option value="100000-1000000">100.000 € – 1 M€</option><option value="1000000-5000000">1 – 5 M€</option><option value="5000000-1e15">Más de 5 M€</option></select></label>
+    <div class="chips" id="chips"></div>
+    <button id="reset" type="button">Quitar filtros</button>
+  </aside>
+
+  <main>
+    <section class="kpis" id="kpis" aria-label="Cifras clave"></section>
+    <nav class="tabs" id="tabs">
+      <a href="#resumen">Resumen</a><a href="#territorio">Territorio</a><a href="#organismos">Organismos</a>
+      <a href="#ganadores">Empresas ganadoras</a><a href="#competencia">Competencia</a><a href="#tecnologias">Tecnologías (IA)</a>
+      <a href="#licitaciones">Licitación a licitación</a>
+    </nav>
+    <section id="view"></section>
+  </main>
+</div>
+
+<dialog id="dlg"><div class="hd"><h3 id="dlgT"></h3><button id="dlgX" type="button" aria-label="Cerrar">Cerrar</button></div><div class="bd" id="dlgB"></div></dialog>
+
+<script>
+const $ = s => document.querySelector(s);
+const fmtN = n => (n ?? 0).toLocaleString("es-ES");
+const fmtE = n => { n = n || 0; if (n >= 1e9) return (n / 1e9).toLocaleString("es-ES", {maximumFractionDigits: 2}) + " mil M€";
+  if (n >= 1e6) return (n / 1e6).toLocaleString("es-ES", {maximumFractionDigits: 1}) + " M€";
+  if (n >= 1e3) return (n / 1e3).toLocaleString("es-ES", {maximumFractionDigits: 0}) + " mil €"; return Math.round(n).toLocaleString("es-ES") + " €"; };
+const pct = x => x == null || isNaN(x) ? "–" : x.toLocaleString("es-ES", {maximumFractionDigits: 1}) + " %";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const norm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const MES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+const mlabel = m => MES[+m.slice(5, 7) - 1] + " " + m.slice(2, 4);
+
+let D, L = [], R = [], IA = {}, F = [], byLic = new Map(), charts = [], state = {gan: ""};
+const SELECTS = ["fam", "ccaa", "prov", "nivel", "estado", "tipo", "proc"];
+
+async function load() {
+  const r = await fetch("data.json"); D = await r.json();
+  const C = D.cols_lic, CR = D.cols_res, d = D.dic;
+  L = D.lic.map(a => { const o = {}; C.forEach((c, i) => o[c] = a[i]); o.orgN = d.org[o.org]; o.k = norm(o.titulo + " " + o.orgN); o.res = []; return o; });
+  R = D.res.map(a => { const o = {}; CR.forEach((c, i) => o[c] = a[i]); o.ganN = d.gan[o.gan]; o.L = L[o.lic]; o.L.res.push(o); return o; });
+  for (const l of L) l.k += " " + norm(l.res.map(r => r.ganN).join(" "));
+  try { IA = await (await fetch("ia.json")).json(); } catch (e) { IA = {}; }
+  const months = [...new Set(L.map(l => l.pub.slice(0, 7)).filter(Boolean))].sort();
+  $("#mfrom").innerHTML = months.map(m => `<option value="${m}">${mlabel(m)}</option>`).join("");
+  $("#mto").innerHTML = months.map(m => `<option value="${m}">${mlabel(m)}</option>`).join("");
+  $("#mfrom").value = months[0]; $("#mto").value = months[months.length - 1];
+  const opts = (id, arr) => { const used = new Map(); for (const l of L) for (const v of [].concat(l[id])) used.set(v, (used.get(v) || 0) + 1);
+    $("#" + id).innerHTML = `<option value="">Todas</option>` + [...used.entries()].filter(([v]) => arr[v]).sort((a, b) => b[1] - a[1])
+      .map(([v, n]) => `<option value="${v}">${esc(arr[v])} (${fmtN(n)})</option>`).join(""); };
+  opts("fam", d.fam); opts("ccaa", d.ccaa); opts("prov", d.prov); opts("nivel", d.nivel); opts("estado", d.estado); opts("tipo", d.tipo); opts("proc", d.proc);
+  $("#src").textContent = `${fmtN(L.length)} licitaciones TI publicadas en 2026 · Fuente: ${D.meta.fuente}` + (D.meta.generado ? ` · actualizado ${D.meta.generado}` : "");
+  for (const id of ["q", "mfrom", "mto", "senal", "size", ...SELECTS]) $("#" + id).addEventListener(id === "q" ? "input" : "change", apply);
+  $("#reset").onclick = () => { for (const id of ["q", "senal", "size", ...SELECTS]) $("#" + id).value = ""; state.gan = "";
+    $("#mfrom").value = months[0]; $("#mto").value = months[months.length - 1]; apply(); };
+  apply();
+}
+
+function apply() {
+  const q = norm($("#q").value.trim()), f = {}; for (const id of SELECTS) f[id] = $("#" + id).value;
+  const mf = $("#mfrom").value, mt = $("#mto").value, sn = $("#senal").value, sz = $("#size").value.split("-").map(Number);
+  F = L.filter(l => {
+    const m = l.pub.slice(0, 7);
+    if (m < mf || m > mt) return false;
+    for (const id of SELECTS) if (f[id] !== "" && !(id === "fam" ? l.fam.includes(+f[id]) : l[id] === +f[id])) return false;
+    if (sn && l.senal !== +sn) return false;
+    if (sz.length === 2 && !(l.importe >= sz[0] && l.importe < sz[1])) return false;
+    if (state.gan && !l.res.some(r => r.gan_id === state.gan)) return false;
+    if (q && !q.split(/\s+/).every(w => l.k.includes(w))) return false;
+    return true; });
+  $("#chips").innerHTML = state.gan ? `<button class="chip" id="cg">Empresa: ${esc((R.find(r => r.gan_id === state.gan) || {}).ganN)} ✕</button>` : "";
+  if (state.gan) $("#cg").onclick = () => { state.gan = ""; apply(); };
+  kpis(); route();
+}
+
+function resOf(list) { return list.flatMap(l => l.res); }
+function kpis() {
+  const rs = resOf(F), adj = rs.filter(r => r.importe > 0), bajas = adj.map(r => r.baja).filter(b => b != null);
+  const ofs = rs.map(r => r.ofertas).filter(Boolean), unica = ofs.filter(n => n === 1).length;
+  const pymeK = adj.filter(r => r.pyme != null), pyme = pymeK.filter(r => r.pyme === 1).length;
+  const k = [["Licitaciones", fmtN(F.length)], ["Importe licitado (sin IVA)", fmtE(F.reduce((s, l) => s + l.importe, 0))],
+    ["Lotes adjudicados", fmtN(adj.length)], ["Importe adjudicado", fmtE(adj.reduce((s, r) => s + r.importe, 0))],
+    ["Baja media", pct(bajas.length ? bajas.reduce((a, b) => a + b, 0) / bajas.length : null)],
+    ["Ofertas por lote (media)", ofs.length ? (ofs.reduce((a, b) => a + b, 0) / ofs.length).toLocaleString("es-ES", {maximumFractionDigits: 1}) : "–"],
+    ["Lotes con una sola oferta", pct(ofs.length ? 100 * unica / ofs.length : null)], ["Ganados por pymes", pct(pymeK.length ? 100 * pyme / pymeK.length : null)]];
+  $("#kpis").innerHTML = k.map(([t, v]) => `<div class="kpi"><b>${v}</b><span>${t}</span></div>`).join("");
+}
+
+function route() {
+  const v = (location.hash || "#resumen").slice(1);
+  document.querySelectorAll("#tabs a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + v ? "page" : "false"));
+  charts.forEach(c => c.dispose()); charts = [];
+  ({resumen, territorio, organismos, ganadores, competencia, tecnologias, licitaciones}[v] || resumen)();
+}
+window.addEventListener("hashchange", route);
+
+function chart(el, opt) {
+  const c = echarts.init(el, null, {renderer: "svg"}); const ink = css("--muted"), line = css("--line");
+  const base = {textStyle: {fontFamily: "Inter, sans-serif", color: ink}, grid: {left: 8, right: 16, top: 24, bottom: 8, containLabel: true},
+    tooltip: {trigger: "axis", backgroundColor: css("--panel"), borderColor: line, textStyle: {color: css("--ink")}}};
+  for (const ax of ["xAxis", "yAxis"]) if (opt[ax]) opt[ax] = Object.assign({axisLine: {lineStyle: {color: line}}, splitLine: {lineStyle: {color: line}}, axisLabel: {color: ink}}, opt[ax]);
+  c.setOption(Object.assign(base, opt)); charts.push(c); return c;
+}
+window.addEventListener("resize", () => charts.forEach(c => c.resize()));
+const card = (t, sub, inner) => `<div class="card"><h3>${t}</h3><p class="sub">${sub}</p>${inner}</div>`;
+function group(list, key, val = () => 1) { const m = new Map(); for (const x of list) for (const k of [].concat(key(x))) m.set(k, (m.get(k) || 0) + val(x)); return m; }
+
+function resumen() {
+  $("#view").innerHTML = `<div class="grid2">${card("Licitaciones por mes", "Número y importe licitado sin IVA, por mes de publicación", `<div class="chart" id="c1"></div>`)}
+    ${card("Familias de tecnología", "Importe licitado; una licitación puede tener varias familias. Clic para filtrar", `<div class="chart" id="c2"></div>`)}
+    ${card("Estado", "Dónde está cada licitación hoy", `<div class="chart" id="c3"></div>`)}
+    ${card("Procedimiento", "Cómo se contrata", `<div class="chart" id="c4"></div>`)}</div>`;
+  const months = [...new Set(F.map(l => l.pub.slice(0, 7)))].sort(), n = group(F, l => l.pub.slice(0, 7)), e = group(F, l => l.pub.slice(0, 7), l => l.importe);
+  chart($("#c1"), {legend: {top: 0, textStyle: {color: css("--muted")}}, xAxis: {type: "category", data: months.map(mlabel)},
+    yAxis: [{type: "value", name: "nº"}, {type: "value", name: "M€", splitLine: {show: false}}],
+    series: [{name: "Licitaciones", type: "bar", data: months.map(m => n.get(m)), itemStyle: {color: css("--accent"), borderRadius: [3, 3, 0, 0]}},
+      {name: "Importe (M€)", type: "line", yAxisIndex: 1, data: months.map(m => +((e.get(m) || 0) / 1e6).toFixed(1)), itemStyle: {color: css("--gold")}, smooth: true}]});
+  hbar($("#c2"), [...group(F, l => l.fam, l => l.importe).entries()].sort((a, b) => b[1] - a[1]), k => D.dic.fam[k] || "Sin familia", "importe", k => { $("#fam").value = k; apply(); });
+  hbar($("#c3"), [...group(F, l => l.estado).entries()].sort((a, b) => b[1] - a[1]), k => D.dic.estado[k] || "?", "n", k => { $("#estado").value = k; apply(); });
+  hbar($("#c4"), [...group(F, l => l.proc).entries()].sort((a, b) => b[1] - a[1]).slice(0, 8), k => D.dic.proc[k] || "?", "n", k => { $("#proc").value = k; apply(); });
+}
+function hbar(el, rows, label, kind, onClick) {
+  rows = rows.slice(0, 15).reverse();
+  const c = chart(el, {tooltip: {trigger: "axis", axisPointer: {type: "shadow"}, valueFormatter: v => kind === "importe" ? fmtE(v) : fmtN(v)},
+    xAxis: {type: "value", axisLabel: {formatter: v => kind === "importe" ? fmtE(v) : fmtN(v), color: css("--muted")}},
+    yAxis: {type: "category", data: rows.map(r => label(r[0])), axisLabel: {width: 170, overflow: "truncate", color: css("--muted")}},
+    series: [{type: "bar", data: rows.map(r => r[1]), itemStyle: {color: css("--accent"), borderRadius: [0, 3, 3, 0]}}]});
+  if (onClick) c.on("click", p => onClick(rows[p.dataIndex][0]));
+}
+
+function territorio() {
+  $("#view").innerHTML = `<div class="grid2">${card("Comunidades autónomas", "Importe licitado. Clic para filtrar", `<div class="chart" id="c1" style="height:460px"></div>`)}
+    ${card("Provincias", "Las 15 con más importe licitado. Clic para filtrar", `<div class="chart" id="c2" style="height:460px"></div>`)}
+    ${card("Nivel de administración", "Quién compra", `<div class="chart" id="c3"></div>`)}
+    ${card("Fondos europeos", "Licitaciones con financiación de la UE", `<div class="chart" id="c4"></div>`)}</div>`;
+  hbar($("#c1"), [...group(F, l => l.ccaa, l => l.importe).entries()].sort((a, b) => b[1] - a[1]), k => D.dic.ccaa[k] || "Sin dato", "importe", k => { $("#ccaa").value = k; apply(); });
+  hbar($("#c2"), [...group(F, l => l.prov, l => l.importe).entries()].filter(r => D.dic.prov[r[0]]).sort((a, b) => b[1] - a[1]), k => D.dic.prov[k], "importe", k => { $("#prov").value = k; apply(); });
+  hbar($("#c3"), [...group(F, l => l.nivel, l => l.importe).entries()].sort((a, b) => b[1] - a[1]), k => D.dic.nivel[k] || "?", "importe", k => { $("#nivel").value = k; apply(); });
+  hbar($("#c4"), [...group(F, l => l.fondos || "Sin fondos UE").entries()].sort((a, b) => b[1] - a[1]), k => k, "n");
+}
+
+function table(rows, cols, onRow, page = 50) {
+  let sort = cols.findIndex(c => c.sort), dir = -1, p = 0; const id = "t" + Math.random().toString(36).slice(2, 7);
+  const draw = () => {
+    const s = [...rows].sort((a, b) => { const x = cols[sort].v(a), y = cols[sort].v(b); return (x > y ? 1 : x < y ? -1 : 0) * dir; });
+    const pg = s.slice(p * page, p * page + page);
+    document.getElementById(id).innerHTML = `<div class="tbl"><table><thead><tr>${cols.map((c, i) => `<th class="${c.n ? "n" : ""}" data-i="${i}">${c.t}${i === sort ? (dir < 0 ? " ↓" : " ↑") : ""}</th>`).join("")}</tr></thead>
+      <tbody>${pg.map((r, i) => `<tr tabindex="0" data-i="${p * page + i}">${cols.map(c => `<td class="${c.n ? "n" : ""}">${c.h ? c.h(r) : esc(c.v(r))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+      ${s.length ? `<div class="pager">${fmtN(p * page + 1)}–${fmtN(Math.min(s.length, p * page + page))} de ${fmtN(s.length)}
+      <button data-p="-1" ${p ? "" : "disabled"}>Anterior</button><button data-p="1" ${(p + 1) * page < s.length ? "" : "disabled"}>Siguiente</button></div>` : `<div class="empty">Ninguna fila con estos filtros.</div>`}`;
+    const el = document.getElementById(id);
+    el.querySelectorAll("th").forEach(th => th.onclick = () => { const i = +th.dataset.i; dir = i === sort ? -dir : -1; sort = i; p = 0; draw(); });
+    el.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { p += +b.dataset.p; draw(); });
+    el.querySelectorAll("tbody tr").forEach(tr => { const go = () => onRow && onRow(s[+tr.dataset.i]); tr.onclick = go; tr.onkeydown = e => e.key === "Enter" && go(); });
+  };
+  setTimeout(draw); return `<div id="${id}"></div>`;
+}
+
+function organismos() {
+  const m = new Map();
+  for (const l of F) { const o = m.get(l.org) || {org: l.org, n: 0, imp: 0, adj: 0, prov: new Map(), fams: new Map()};
+    o.n++; o.imp += l.importe; for (const r of l.res) if (r.importe) { o.adj += r.importe; if (r.ganN) o.prov.set(r.ganN, (o.prov.get(r.ganN) || 0) + r.importe); }
+    for (const f of l.fam) o.fams.set(f, (o.fams.get(f) || 0) + 1); m.set(l.org, o); }
+  const top = mp => { const e = [...mp.entries()].sort((a, b) => b[1] - a[1])[0]; return e ? e[0] : ""; };
+  $("#view").innerHTML = card("Organismos que más compran", "Clic en un organismo para ver solo sus licitaciones", table([...m.values()], [
+    {t: "Organismo", v: o => D.dic.org[o.org]}, {t: "Licitaciones", v: o => o.n, n: 1, h: o => fmtN(o.n)},
+    {t: "Importe licitado", v: o => o.imp, n: 1, sort: 1, h: o => fmtE(o.imp)}, {t: "Adjudicado", v: o => o.adj, n: 1, h: o => fmtE(o.adj)},
+    {t: "Familia principal", v: o => D.dic.fam[top(o.fams)] || ""}, {t: "Proveedor principal", v: o => top(o.prov)}],
+    o => { $("#q").value = D.dic.org[o.org]; location.hash = "#licitaciones"; apply(); }));
+}
+
+function ganadores() {
+  const m = new Map();
+  for (const r of resOf(F)) { if (!r.gan_id || !r.importe) continue;
+    const g = m.get(r.gan_id) || {id: r.gan_id, name: r.ganN, n: 0, imp: 0, orgs: new Set(), bajas: [], pyme: r.pyme, fams: new Map()};
+    g.n++; g.imp += r.importe; g.orgs.add(r.L.org); if (r.baja != null) g.bajas.push(r.baja); for (const f of r.L.fam) g.fams.set(f, (g.fams.get(f) || 0) + r.importe); m.set(r.gan_id, g); }
+  const tot = [...m.values()].reduce((s, g) => s + g.imp, 0), list = [...m.values()];
+  const top = mp => { const e = [...mp.entries()].sort((a, b) => b[1] - a[1])[0]; return e ? D.dic.fam[e[0]] : ""; };
+  $("#view").innerHTML = `<div class="grid2">${card("Cuota de mercado", "Las 12 empresas con más importe adjudicado", `<div class="chart" id="c1" style="height:400px"></div>`)}
+    ${card("Pymes frente a grandes", "Lotes adjudicados con dato de pyme", `<div class="chart" id="c2" style="height:400px"></div>`)}</div>` +
+    card("Ranking de empresas adjudicatarias", "Clic en una empresa para filtrar todo el panel por ella", table(list, [
+      {t: "Empresa", v: g => g.name}, {t: "Lotes ganados", v: g => g.n, n: 1, h: g => fmtN(g.n)},
+      {t: "Importe adjudicado", v: g => g.imp, n: 1, sort: 1, h: g => fmtE(g.imp)}, {t: "Cuota", v: g => g.imp / tot, n: 1, h: g => pct(100 * g.imp / tot)},
+      {t: "Organismos", v: g => g.orgs.size, n: 1}, {t: "Baja media", v: g => g.bajas.length ? g.bajas.reduce((a, b) => a + b, 0) / g.bajas.length : -1, n: 1,
+        h: g => g.bajas.length ? pct(g.bajas.reduce((a, b) => a + b, 0) / g.bajas.length) : "–"},
+      {t: "Pyme", v: g => g.pyme, h: g => g.pyme === 1 ? `<span class="pill ok">Pyme</span>` : g.pyme === 0 ? `<span class="pill">Grande</span>` : ""},
+      {t: "Fuerte en", v: g => top(g.fams)}], g => { state.gan = g.id; apply(); }));
+  const t12 = list.sort((a, b) => b.imp - a.imp).slice(0, 12);
+  hbar($("#c1"), t12.map(g => [g.name, g.imp]), k => k, "importe");
+  const rs = resOf(F).filter(r => r.importe && r.pyme != null);
+  chart($("#c2"), {tooltip: {trigger: "item", valueFormatter: v => fmtN(v)}, legend: {bottom: 0, textStyle: {color: css("--muted")}},
+    series: [{type: "pie", radius: ["45%", "70%"], label: {color: css("--ink"), formatter: "{b}: {d} %", overflow: "none"},
+      data: [{name: "Pymes", value: rs.filter(r => r.pyme === 1).length, itemStyle: {color: css("--accent")}},
+             {name: "Grandes", value: rs.filter(r => r.pyme === 0).length, itemStyle: {color: css("--gold")}}]}]});
+}
+
+function competencia() {
+  const rs = resOf(F), ofs = rs.filter(r => r.ofertas);
+  const buckets = ["1", "2", "3", "4", "5", "6-10", "11-20", "más de 20"], b = n => n <= 5 ? String(n) : n <= 10 ? "6-10" : n <= 20 ? "11-20" : "más de 20";
+  const hb = group(ofs, r => b(r.ofertas));
+  const bj = rs.filter(r => r.baja != null), bb = ["0-5", "5-10", "10-20", "20-30", "30-40", "40+"], bf = x => x < 5 ? "0-5" : x < 10 ? "5-10" : x < 20 ? "10-20" : x < 30 ? "20-30" : x < 40 ? "30-40" : "40+";
+  const hbj = group(bj, r => bf(r.baja));
+  const fam = new Map(); for (const r of rs) for (const f of r.L.fam) { const o = fam.get(f) || {o: [], b: []}; if (r.ofertas) o.o.push(r.ofertas); if (r.baja != null) o.b.push(r.baja); fam.set(f, o); }
+  const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+  $("#view").innerHTML = `<div class="grid2">${card("Ofertas recibidas por lote", "Cuántas empresas compiten. Fuente: dato oficial de cada adjudicación", `<div class="chart" id="c1"></div>`)}
+    ${card("Baja de adjudicación", "% de rebaja del ganador sobre el presupuesto del lote", `<div class="chart" id="c2"></div>`)}</div>` +
+    card("Competencia por familia", "Media de ofertas y de baja en los lotes adjudicados", table([...fam.entries()].map(([f, o]) => ({f, o: avg(o.o), b: avg(o.b), n: o.o.length, u: o.o.filter(x => x === 1).length})), [
+      {t: "Familia", v: x => D.dic.fam[x.f] || "?"}, {t: "Lotes con dato", v: x => x.n, n: 1, sort: 1, h: x => fmtN(x.n)},
+      {t: "Ofertas por lote", v: x => x.o ?? -1, n: 1, h: x => x.o == null ? "–" : x.o.toLocaleString("es-ES", {maximumFractionDigits: 1})},
+      {t: "Con una sola oferta", v: x => x.n ? x.u / x.n : 0, n: 1, h: x => x.n ? pct(100 * x.u / x.n) : "–"},
+      {t: "Baja media", v: x => x.b ?? -1, n: 1, h: x => pct(x.b)}]));
+  chart($("#c1"), {xAxis: {type: "category", data: buckets}, yAxis: {type: "value"}, tooltip: {trigger: "axis", valueFormatter: v => fmtN(v) + " lotes"},
+    series: [{type: "bar", data: buckets.map(k => hb.get(k) || 0), itemStyle: {color: css("--accent"), borderRadius: [3, 3, 0, 0]}}]});
+  chart($("#c2"), {xAxis: {type: "category", data: bb.map(x => x + " %")}, yAxis: {type: "value"}, tooltip: {trigger: "axis", valueFormatter: v => fmtN(v) + " lotes"},
+    series: [{type: "bar", data: bb.map(k => hbj.get(k) || 0), itemStyle: {color: css("--gold"), borderRadius: [3, 3, 0, 0]}}]});
+}
+
+function tecnologias() {
+  const ids = new Set(F.map(l => l.id)), rows = [];
+  for (const [id, x] of Object.entries(IA)) if (ids.has(id)) for (const t of x.tec || []) rows.push(Object.assign({lic: id}, t));
+  if (!Object.keys(IA).length) { $("#view").innerHTML = card("Tecnologías leídas por la IA", "", `<p class="empty">La prueba de lectura con IA de 100 licitaciones está en marcha. Aquí aparecerán los productos, marcas, cantidades, perfiles y licitadores que DeepSeek saque de los pliegos y las actas.</p>`); return; }
+  const fab = group(rows.filter(r => r.fabricante), r => r.fabricante), fam = group(rows, r => r.familia || "otros");
+  const perfs = []; for (const [id, x] of Object.entries(IA)) if (ids.has(id)) for (const p of x.perf || []) perfs.push(Object.assign({lic: id}, p));
+  const lics = []; for (const [id, x] of Object.entries(IA)) if (ids.has(id)) for (const p of x.lic || []) lics.push(Object.assign({lic: id}, p));
+  const L1 = new Map(L.map(l => [l.id, l]));
+  $("#view").innerHTML = `<p class="note">Prueba: ${fmtN(Object.keys(IA).length)} licitaciones leídas por la IA (DeepSeek). Cada dato lleva documento y página.</p>
+    <div class="grid2">${card("Fabricantes más citados", "Nº de menciones en pliegos", `<div class="chart" id="c1" style="height:420px"></div>`)}
+    ${card("Tecnologías por familia", "Nº de productos o tecnologías distintas", `<div class="chart" id="c2" style="height:420px"></div>`)}</div>` +
+    card("Producto a producto", "Cada software, equipo o servicio citado en los pliegos", table(rows, [
+      {t: "Tecnología", v: r => r.tecnologia || r.texto_original}, {t: "Fabricante", v: r => r.fabricante || ""}, {t: "Producto / versión", v: r => [r.producto, r.modelo, r.version].filter(Boolean).join(" ")},
+      {t: "Familia", v: r => (r.familia || "") + " › " + (r.subcategoria || "")}, {t: "Cantidad", v: r => r.cantidad ?? -1, n: 1, sort: 1, h: r => r.cantidad == null ? "" : fmtN(r.cantidad) + " " + esc(r.unidad || "")},
+      {t: "Compra", v: r => r.tipo_compra || ""}, {t: "Momento", v: r => r.momento || ""},
+      {t: "Cita", v: r => r.cita ? `${r.cita.doc} p.${r.cita.pag}` : "", h: r => `<span class="mono">${esc(r.cita ? `${r.cita.doc} p.${r.cita.pag}` : "")}</span>`}],
+      r => openLic(L1.get(r.lic)))) +
+    card("Perfiles profesionales y tarifas", "Tarifa máxima por hora cuando el pliego la fija", table(perfs, [
+      {t: "Perfil", v: p => p.perfil}, {t: "Personas", v: p => p.num_personas ?? -1, n: 1, h: p => p.num_personas ?? ""},
+      {t: "Horas", v: p => p.horas ?? -1, n: 1, h: p => p.horas == null ? "" : fmtN(p.horas)}, {t: "€/hora máx.", v: p => p.tarifa_max_hora ?? -1, n: 1, sort: 1, h: p => p.tarifa_max_hora ?? ""},
+      {t: "Experiencia (años)", v: p => p.experiencia_anios ?? -1, n: 1, h: p => p.experiencia_anios ?? ""}, {t: "Certificaciones", v: p => (p.certificaciones || []).join(", ")}],
+      p => openLic(L1.get(p.lic)))) +
+    card("Todos los licitadores (actas y resoluciones)", "Incluye las empresas que no ganaron y las excluidas", table(lics, [
+      {t: "Empresa", v: x => x.empresa}, {t: "Lote", v: x => x.lote || ""}, {t: "Admitida", v: x => x.admitida, h: x => x.admitida === false ? `<span class="pill b">Excluida</span>` : `<span class="pill ok">Sí</span>`},
+      {t: "Técnica", v: x => x.puntos_tecnicos ?? -1, n: 1, h: x => x.puntos_tecnicos ?? ""}, {t: "Económica", v: x => x.puntos_economicos ?? -1, n: 1, h: x => x.puntos_economicos ?? ""},
+      {t: "Total", v: x => x.puntos_total ?? -1, n: 1, sort: 1, h: x => x.puntos_total ?? ""}, {t: "Puesto", v: x => x.posicion ?? 99, n: 1, h: x => x.posicion ?? ""},
+      {t: "Oferta", v: x => x.oferta ?? -1, n: 1, h: x => x.oferta == null ? "" : fmtE(x.oferta)}, {t: "Motivo exclusión", v: x => x.motivo_exclusion || ""}],
+      x => openLic(L1.get(x.lic))));
+  hbar($("#c1"), [...fab.entries()].sort((a, b) => b[1] - a[1]), k => k, "n");
+  hbar($("#c2"), [...fam.entries()].sort((a, b) => b[1] - a[1]), k => k.replace(/_/g, " "), "n");
+}
+
+function licitaciones() {
+  $("#view").innerHTML = card("Licitación a licitación", `${fmtN(F.length)} licitaciones con los filtros actuales. Clic en una fila para ver el detalle`, table(F, [
+    {t: "Publicada", v: l => l.pub, sort: 1, h: l => `<span class="mono">${esc(l.pub)}</span>`}, {t: "Título", v: l => l.titulo},
+    {t: "Organismo", v: l => l.orgN}, {t: "Provincia", v: l => D.dic.prov[l.prov] || D.dic.ccaa[l.ccaa] || ""},
+    {t: "Importe", v: l => l.importe, n: 1, h: l => fmtE(l.importe)},
+    {t: "Estado", v: l => D.dic.estado[l.estado], h: l => { const s = D.dic.estado[l.estado] || ""; return `<span class="pill ${/Adjud|Resuelta/.test(s) ? "ok" : /Anulada/.test(s) ? "b" : /Pendiente/.test(s) ? "w" : ""}">${esc(s)}</span>`; }},
+    {t: "Ganador", v: l => (l.res.find(r => r.ganN) || {}).ganN || "", h: l => { const g = [...new Set(l.res.map(r => r.ganN).filter(Boolean))]; return esc(g.slice(0, 2).join(", ")) + (g.length > 2 ? ` y ${g.length - 2} más` : ""); }},
+    {t: "Ofertas", v: l => Math.max(0, ...l.res.map(r => r.ofertas || 0)), n: 1, h: l => { const o = Math.max(0, ...l.res.map(r => r.ofertas || 0)); return o || ""; }},
+    {t: "IA", v: l => IA[l.id] ? 1 : 0, h: l => IA[l.id] ? `<span class="pill">Leída</span>` : ""}], openLic));
+}
+
+const shard = {};
+async function openLic(l) {
+  if (!l) return;
+  $("#dlgT").textContent = l.titulo; $("#dlgB").innerHTML = `<p class="note">Cargando…</p>`; $("#dlg").showModal();
+  const s = /^\d+$/.test(l.id) ? +l.id % 20 : 0;
+  try { shard[s] = shard[s] || await (await fetch(`detalle/${s}.json`)).json(); } catch (e) { shard[s] = {}; }
+  const d = shard[s][l.id] || {}, f = d.ficha || {}, ia = IA[l.id];
+  const kv = (o) => `<dl class="kv">${o.filter(([, v]) => v !== undefined && v !== null && v !== "").map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
+  let h = kv([["Organismo", esc(f.organismo || l.orgN)], ["Depende de", esc(f.organismo_superior)], ["Lugar", esc([f.municipio, D.dic.prov[l.prov], D.dic.ccaa[l.ccaa]].filter(Boolean).join(", "))],
+    ["Expediente", `<span class="mono">${esc(f.expediente)}</span>`], ["Estado", esc(D.dic.estado[l.estado])], ["Publicada", esc(l.pub)], ["Fin de plazo", esc(f.fecha_limite)],
+    ["Tipo", esc(D.dic.tipo[l.tipo])], ["Procedimiento", esc([f.procedimiento, f.tramitacion, f.sistema_contratacion].filter(Boolean).join(" · "))],
+    ["Presupuesto sin IVA", f.presupuesto_sin_iva ? fmtE(f.presupuesto_sin_iva) : ""], ["Valor estimado", f.valor_estimado ? fmtE(f.valor_estimado) : ""],
+    ["Duración", f.duracion ? `${f.duracion} ${esc(f.duracion_unidad || "")}` : ""], ["Prórrogas", esc(f.prorrogas)], ["CPV", `<span class="mono">${esc(f.cpvs)}</span>`],
+    ["Familias TI", esc(l.fam.map(x => D.dic.fam[x]).join(", "))], ["Fondos UE", esc(f.fondos_ue)], ["Clasificación exigida", esc(f.clasificacion_exigida)],
+    ["En la Plataforma", l.url ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">Abrir la licitación oficial</a>` : ""]]);
+  if (d.resultado?.length) h += `<h4>Resultado por lote</h4><div class="tbl"><table><thead><tr><th>Lote</th><th>Resultado</th><th>Ganador</th><th class="n">Adjudicado</th><th class="n">Baja</th><th class="n">Ofertas</th><th class="n">Más baja / más alta</th></tr></thead><tbody>${
+    d.resultado.map(r => `<tr><td>${esc(r.lote)}</td><td>${esc(r.resultado)}</td><td>${esc(r.ganador)}${r.ganador_pyme === 1 ? ` <span class="pill ok">Pyme</span>` : ""}</td><td class="n">${r.importe_sin_iva ? fmtE(r.importe_sin_iva) : ""}</td><td class="n">${pct(r.baja_pct)}</td><td class="n">${r.num_ofertas ?? ""}</td><td class="n">${r.oferta_mas_baja ? fmtE(r.oferta_mas_baja) : ""} / ${r.oferta_mas_alta ? fmtE(r.oferta_mas_alta) : ""}</td></tr>`).join("")}</tbody></table></div>`;
+  if (d.lote?.length) h += `<h4>Lotes</h4><div class="tbl"><table><tbody>${d.lote.map(x => `<tr><td>${esc(x.lote)}</td><td>${esc(x.nombre)}</td><td class="n">${x.presupuesto_sin_iva ? fmtE(x.presupuesto_sin_iva) : ""}</td></tr>`).join("")}</tbody></table></div>`;
+  if (d.criterio?.length) h += `<h4>Criterios de adjudicación</h4><div class="tbl"><table><tbody>${d.criterio.map(x => `<tr><td>${esc(x.lote)}</td><td>${esc(x.criterio)}</td><td>${esc(x.tipo)}</td><td class="n">${x.peso ?? ""}</td></tr>`).join("")}</tbody></table></div>`;
+  if (ia) {
+    h += `<h4>Leído por la IA</h4><p>${esc(ia.resumen)}</p>`;
+    if (ia.tec.length) h += `<div class="tbl"><table><thead><tr><th>Tecnología</th><th>Fabricante / producto</th><th class="n">Cantidad</th><th>Compra</th><th>Cita</th></tr></thead><tbody>${ia.tec.map(t => `<tr><td>${esc(t.tecnologia || t.texto_original)}</td><td>${esc([t.fabricante, t.producto, t.modelo, t.version].filter(Boolean).join(" "))}</td><td class="n">${t.cantidad == null ? "" : fmtN(t.cantidad) + " " + esc(t.unidad || "")}</td><td>${esc(t.tipo_compra || "")}</td><td class="mono">${esc(t.cita ? t.cita.doc + " p." + t.cita.pag : "")}</td></tr>`).join("")}</tbody></table></div>`;
+    if (ia.lic.length) h += `<h4>Licitadores según el acta</h4><div class="tbl"><table><tbody>${ia.lic.map(x => `<tr><td>${esc(x.empresa)}</td><td>${esc(x.lote || "")}</td><td class="n">${x.puntos_total ?? ""}</td><td class="n">${x.posicion ?? ""}</td><td>${x.admitida === false ? "Excluida: " + esc(x.motivo_exclusion || "") : ""}</td></tr>`).join("")}</tbody></table></div>`;
+    if (ia.checks?.length) h += `<p class="note">Avisos de calidad: ${esc(ia.checks.join("; "))}</p>`;
+  }
+  if (d.documento?.length) h += `<h4>Documentos oficiales</h4><ul>${d.documento.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.tipo)}: ${esc(x.nombre || "documento")}</a></li>`).join("")}</ul>`;
+  $("#dlgB").innerHTML = h;
+}
+$("#dlgX").onclick = () => $("#dlg").close();
+load().catch(e => { $("#view").innerHTML = `<p class="empty">No se han podido cargar los datos (${esc(e.message)}).</p>`; });
+</script>

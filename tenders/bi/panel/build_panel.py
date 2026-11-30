@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Panel BI de licitaciones TI 2026 (v1): a static, interactive dashboard built from tenders/bi/data/licitaciones_ti_2026.sqlite.
+
+  python tenders/bi/build_panel.py <db.sqlite> <out dir> [extract dir]
+
+Writes <out>/index.html (the page, tenders/bi/panel/panel.html), <out>/data.json (one compact row per tender and per lot result,
+filtered in the browser) and <out>/detalle/<n>.json (criteria, documents, lots and notices, loaded when a tender is opened).
+With an extract dir (tenders/bi/extract, AI data), adds <out>/ia.json: technologies, profiles and bidders of the tenders read by the AI.
+"""
+import json
+import sqlite3
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SHARDS = 20
+TIPO = {"supplies": "Suministro", "services": "Servicios", "works": "Obras"}
+FAM = {"cloud": "Nube y centro de datos", "hw": "Servidores, almacenamiento y puestos", "net": "Redes y comunicaciones",
+       "sec": "Ciberseguridad", "data": "Datos, analítica e IA", "sw": "Software y licencias", "dev": "Desarrollo y servicios digitales",
+       "ops": "Soporte y outsourcing TI", "cctv": "Videovigilancia y seguridad IP"}
+
+
+class Dict:
+    def __init__(self):
+        self.v, self.i = [], {}
+
+    def __call__(self, s):
+        s = s or ""
+        if s not in self.i:
+            self.i[s] = len(self.v)
+            self.v.append(s)
+        return self.i[s]
+
+
+def main(db, out, extract=None):
+    out = Path(out)
+    (out / "detalle").mkdir(parents=True, exist_ok=True)
+    c = sqlite3.connect(db)
+    c.row_factory = sqlite3.Row
+    D = {k: Dict() for k in ("org", "nivel", "ccaa", "prov", "estado", "tipo", "proc", "fam", "gan", "res", "sist")}
+    lic, idx = [], {}
+    for r in c.execute("SELECT * FROM licitacion ORDER BY fecha_publicacion"):
+        fams = [f for f in (r["ti_familias"] or "").split(",") if f]
+        idx[r["id"]] = len(lic)
+        lic.append([r["id"], (r["titulo"] or "")[:220], D["org"](r["organismo"]), D["nivel"](r["nivel"]), D["ccaa"](r["comunidad"]),
+                    D["prov"](r["provincia"]), D["estado"](r["estado"]), D["tipo"](TIPO.get(r["tipo_contrato"], r["tipo_contrato"])), D["proc"](r["procedimiento"]),
+                    [D["fam"](FAM.get(f, f)) for f in fams], r["ti_senal"], r["presupuesto_sin_iva"] or r["valor_estimado"] or 0,
+                    r["fecha_publicacion"] or "", r["num_lotes"] or 0, r["cpv_principal"] or "", r["url"] or "", D["sist"](r["sistema_contratacion"]),
+                    r["fondos_ue"] or ""])
+    res = []
+    for r in c.execute("SELECT * FROM resultado"):
+        if r["licitacion"] not in idx:
+            continue
+        res.append([idx[r["licitacion"]], r["lote"] or "", D["res"](r["resultado"]), D["gan"](r["ganador"]), r["ganador_id"] or "",
+                    r["ganador_pyme"], r["importe_sin_iva"] or 0, r["baja_pct"], r["num_ofertas"], r["fecha_adjudicacion"] or "",
+                    r["presupuesto_lote"] or 0])
+    data = {"cols_lic": ["id", "titulo", "org", "nivel", "ccaa", "prov", "estado", "tipo", "proc", "fam", "senal", "importe", "pub",
+                         "lotes", "cpv", "url", "sist", "fondos"],
+            "cols_res": ["lic", "lote", "res", "gan", "gan_id", "pyme", "importe", "baja", "ofertas", "fecha", "presupuesto"],
+            "dic": {k: v.v for k, v in D.items()}, "lic": lic, "res": res}
+    meta = json.loads((Path(db).parent / "resumen.json").read_text()) if (Path(db).parent / "resumen.json").exists() else {}
+    data["meta"] = {"generado": meta.get("generado", ""), "fuente": "Plataforma de Contratación del Sector Público (datos abiertos)"}
+    (out / "data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+    # details, sharded by id
+    shards = [dict() for _ in range(SHARDS)]
+    def put(table, cols):
+        for r in c.execute(f"SELECT * FROM {table}"):
+            pid = r["licitacion"]
+            if pid in idx:
+                shards[int(pid) % SHARDS if str(pid).isdigit() else 0].setdefault(pid, {}).setdefault(table, []).append({k: r[k] for k in cols if k in r.keys()})
+    put("lote", ["lote", "nombre", "presupuesto_sin_iva", "cpvs"])
+    put("criterio", ["lote", "criterio", "tipo", "peso"])
+    put("documento", ["tipo", "nombre", "url"])
+    put("resultado", ["lote", "resultado", "ganador", "ganador_pyme", "importe_sin_iva", "presupuesto_lote", "baja_pct", "num_ofertas",
+                      "oferta_mas_baja", "oferta_mas_alta", "fecha_adjudicacion", "fecha_formalizacion"])
+    lcols = ["expediente", "organismo", "organismo_superior", "municipio", "procedimiento", "tramitacion", "sistema_contratacion",
+             "presentacion", "cpvs", "valor_estimado", "presupuesto_sin_iva", "presupuesto_con_iva", "duracion", "duracion_unidad",
+             "prorrogas", "fecha_limite", "criterio_adjudicacion", "fondos_ue", "clasificacion_exigida", "resumen"]
+    for r in c.execute("SELECT * FROM licitacion"):
+        pid = r["id"]
+        shards[int(pid) % SHARDS if str(pid).isdigit() else 0].setdefault(pid, {})["ficha"] = {k: r[k] for k in lcols if k in r.keys() and r[k] not in (None, "")}
+    for i, s in enumerate(shards):
+        (out / "detalle" / f"{i}.json").write_text(json.dumps(s, ensure_ascii=False, separators=(",", ":")))
+    # AI data (test of the extraction)
+    if extract and Path(extract).exists():
+        ia = {}
+        for f in sorted(Path(extract).glob("*.json")):
+            j = json.loads(f.read_text())
+            d = j.get("datos")
+            if isinstance(d, dict) and j["id"] in idx:
+                ia[j["id"]] = {"tec": d.get("tecnologias") or [], "perf": d.get("perfiles") or [], "sla": d.get("sla") or [],
+                               "lic": (d.get("resultado") or {}).get("licitadores") or [], "crit": d.get("criterios") or [],
+                               "norm": d.get("normativa_exigida") or [], "sector": d.get("sector_comprador"), "resumen": d.get("resumen"),
+                               "usd": (j.get("uso") or {}).get("usd"), "checks": j.get("checks") or []}
+        (out / "ia.json").write_text(json.dumps(ia, ensure_ascii=False, separators=(",", ":")))
+    (out / "index.html").write_text((HERE / "panel.html").read_text(encoding="utf-8"), encoding="utf-8")
+    print(f"panel: {len(lic):,} licitaciones, {len(res):,} resultados -> {out}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None)
