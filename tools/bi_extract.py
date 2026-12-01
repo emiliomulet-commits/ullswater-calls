@@ -65,6 +65,8 @@ def get_follow(url, *a, **k):
         if len(body) > 4000 or b"<" not in body[:200] or body[:4] == b"%PDF":
             break
         txt = body.decode("utf-8", "replace")
+        if "Request Rejected" in txt:  # PLACSP's firewall refuses the document: nothing to follow
+            raise RuntimeError("PLACSP rechaza el documento")
         if len(_shown) < 3:
             _shown.append(1)
             print("short html:", url[-90:], "->", txt[:300].replace("\n", " "), flush=True)
@@ -222,7 +224,8 @@ def one(eid, xml):
            "docs_resultado": nres, "no_incluido": cut, "caracteres": len(text),
            "caracteres_originales": sum(len(t) for p in parts for t in p["pages"])}
     if not parts:
-        rec["error"] = "sin documentos legibles"
+        rec["error"] = ("documentos rechazados por PLACSP" if idx["docs"] and all(d.get("error") for d in idx["docs"])
+                        else "sin documentos legibles")
         return rec
     head = f"LICITACIÓN {eid}: {idx['title']}\nORGANISMO: {idx['buyer']}\n"
     msgs = [{"role": "user", "content": head + text + "\n\nDevuelve ahora el JSON."}]
