@@ -138,6 +138,21 @@ def main(dbp, catp, extract, textos=None):
     load(cur, "ia_sla", ["licitacion", "indicador", "valor", "penalizacion"], isla)
     load(cur, "ia_otros_datos", ["licitacion", "dato", "valor"], io)
     con.commit()
+    # Views for Power BI: one flat table per question, buyer data already joined
+    L = ("l.titulo, l.organismo, l.nivel, l.comunidad, l.provincia, l.estado, l.tipo_contrato, l.procedimiento, l.fecha_publicacion, "
+         "COALESCE(l.valor_estimado, l.presupuesto_sin_iva) AS importe_licitacion, l.url")
+    for v, q in (
+        ("v_adjudicaciones", f"SELECT r.*, {L} FROM dbo.resultado r JOIN dbo.licitacion l ON l.id = r.licitacion"),
+        ("v_tecnologias_ia", f"SELECT t.*, {L} FROM dbo.ia_tecnologia t JOIN dbo.licitacion l ON l.id = t.licitacion"),
+        ("v_licitadores_ia", f"SELECT t.*, {L} FROM dbo.ia_licitador t JOIN dbo.licitacion l ON l.id = t.licitacion"),
+        ("v_perfiles_ia", f"SELECT t.*, {L} FROM dbo.ia_perfil t JOIN dbo.licitacion l ON l.id = t.licitacion"),
+        ("v_precios_ganador_ia", f"SELECT t.*, {L} FROM dbo.ia_precio_ganador t JOIN dbo.licitacion l ON l.id = t.licitacion"),
+    ):
+        try:
+            cur.execute(f"CREATE OR ALTER VIEW dbo.{v} AS {q}")
+            con.commit()
+        except Exception as e:  # noqa: BLE001  a view never stops the load
+            print(f"vista {v}: {str(e)[:200]}", flush=True)
     if catp and os.path.exists(catp):
         cur.execute("CREATE OR ALTER VIEW dbo.v_ventas AS SELECT r.empresa, r.empresa_id, r.organismo, c.familia_nombre AS familia, c.subcategoria, "
                     "c.nombre AS tecnologia, c.clase, r.licitacion, r.lote, r.importe FROM dbo.resultado_tecnologia r JOIN dbo.catalogo c ON c.entrada = r.entrada")

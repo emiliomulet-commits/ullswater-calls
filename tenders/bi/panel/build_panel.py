@@ -77,7 +77,7 @@ def main(db, out, extract=None, catalogo=None):
             row.append(lotmap.get((lid, row[1]), pl.get(lid, [])))
         data["cols_res"].append("tec")
     meta = json.loads((Path(db).parent / "resumen.json").read_text()) if (Path(db).parent / "resumen.json").exists() else {}
-    data["meta"] = {"generado": meta.get("generado", ""), "fuente": "Plataforma de Contratación del Sector Público (datos abiertos)"}
+    data["meta"] = {"generado": meta.get("generado") or __import__("datetime").date.today().strftime("%d-%m-%Y"), "fuente": "Plataforma de Contratación del Sector Público (datos abiertos)"}
     (out / "data.json").write_text(dumps(data))
     # details, sharded by id
     shards = [dict() for _ in range(SHARDS)]

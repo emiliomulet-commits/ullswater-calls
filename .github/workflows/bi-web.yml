@@ -1,0 +1,58 @@
+name: BI - Web panel (Static Web Apps) and search index (AI Search)
+
+# Publishes the IT tenders panel to Azure Static Web Apps (free plan, sign-in required, role "cliente" or "admin")
+# and refreshes the Azure AI Search index (free plan) with one summary per tender read by the AI.
+# Needs AZURE_SWA_TOKEN for the panel and AZURE_SEARCH_ENDPOINT + AZURE_SEARCH_KEY for the index; each part skips without them.
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["BI - AI extraction of all 2026 IT tenders (DeepSeek via Fluence)"]
+    types: [completed]
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/bi-web.yml", "tenders/bi/web/**", "tenders/bi/search/**", "tenders/bi/panel/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bi-web
+  cancel-in-progress: false
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SWA: ${{ secrets.AZURE_SWA_TOKEN }}
+      AZURE_SEARCH_ENDPOINT: ${{ secrets.AZURE_SEARCH_ENDPOINT }}
+      AZURE_SEARCH_KEY: ${{ secrets.AZURE_SEARCH_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "claude/project-thread-1a26ha" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Search index (AI Search)
+        if: env.AZURE_SEARCH_ENDPOINT != '' && env.AZURE_SEARCH_KEY != ''
+        run: python tenders/bi/search/push_search.py tenders/bi/data/licitaciones_ti_2026.sqlite tenders/bi/extract
+      - name: Build the panel
+        if: env.SWA != ''
+        run: |
+          pip install -q openpyxl
+          python tenders/bi/catalogo/contar.py tenders/bi/data/licitaciones_ti_2026.sqlite out
+          python tenders/bi/panel/build_panel.py tenders/bi/data/licitaciones_ti_2026.sqlite site tenders/bi/extract out/catalogo_ti_2026.json
+          cp tenders/bi/panel/panel.html site/index.html
+          cp tenders/bi/web/staticwebapp.config.json tenders/bi/web/sin-acceso.html site/
+          du -sh site
+      - name: Publish to Static Web Apps
+        if: env.SWA != ''
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_SWA_TOKEN }}
+          action: upload
+          app_location: site
+          skip_app_build: true
+          skip_api_build: true
+      - name: Nothing configured
+        if: env.SWA == '' && env.AZURE_SEARCH_KEY == ''
+        run: echo "Faltan AZURE_SWA_TOKEN y AZURE_SEARCH_ENDPOINT/AZURE_SEARCH_KEY; no se publica nada."
