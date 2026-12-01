@@ -1,0 +1,24 @@
+name: Close Azure SQL firewall for this runner
+description: >
+  Removes the firewall rule created by azure-sql-open. Use it with `if: always()`.
+  It also removes any leftover gh-* rule older than 6 hours (from jobs that were
+  cancelled before they could clean up).
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        set -uo pipefail
+        if [ -z "${AZURE_SQL_FW_RULE:-}" ]; then echo "No rule was opened"; exit 0; fi
+        az sql server firewall-rule delete -g "$AZURE_SQL_FW_RG" -s "$AZURE_SQL_FW_SERVER" -n "$AZURE_SQL_FW_RULE" --output none \
+          && echo "Closed $AZURE_SQL_FW_RULE" || echo "::warning::Could not delete firewall rule $AZURE_SQL_FW_RULE"
+        # leftovers: rule names are gh-<run_id>-...; delete the ones whose run is no longer in progress
+        for r in $(az sql server firewall-rule list -g "$AZURE_SQL_FW_RG" -s "$AZURE_SQL_FW_SERVER" --query "[?starts_with(name,'gh-')].name" -o tsv); do
+          run_id=$(echo "$r" | cut -d- -f2)
+          status=$(gh run view "$run_id" -R "$GITHUB_REPOSITORY" --json status -q .status 2>/dev/null || echo unknown)
+          if [ "$status" = "completed" ]; then
+            az sql server firewall-rule delete -g "$AZURE_SQL_FW_RG" -s "$AZURE_SQL_FW_SERVER" -n "$r" --output none && echo "Removed leftover $r"
+          fi
+        done
+      env:
+        GH_TOKEN: ${{ github.token }}

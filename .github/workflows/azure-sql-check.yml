@@ -1,0 +1,67 @@
+name: Azure SQL connection check (open firewall, query, close)
+
+# Run it by hand to check that GitHub can reach licitaciones_ti.
+# Any workflow that loads data into Azure SQL should copy the three marked steps:
+#   1. azure-sql-open   (before touching the database)
+#   2. your load step   (uses AZURE_SQL_SERVER / AZURE_SQL_USER / AZURE_SQL_PASSWORD)
+#   3. azure-sql-close  (with `if: always()`)
+# and needs `permissions: id-token: write` and to run from the main branch.
+
+on:
+  workflow_dispatch:
+    inputs:
+      database: { description: "Database name", required: false, default: "licitaciones_ti" }
+
+permissions:
+  contents: read
+  id-token: write
+  actions: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 1. Open the firewall for this runner
+        uses: ./.github/actions/azure-sql-open
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          server: ${{ secrets.AZURE_SQL_SERVER }}
+
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+
+      - name: 2. Connect with the SQL user and run a test query
+        env:
+          AZURE_SQL_SERVER: ${{ secrets.AZURE_SQL_SERVER }}
+          AZURE_SQL_USER: ${{ secrets.AZURE_SQL_USER }}
+          AZURE_SQL_PASSWORD: ${{ secrets.AZURE_SQL_PASSWORD }}
+          DB: ${{ github.event.inputs.database }}
+        run: |
+          pip install --quiet pymssql
+          python - <<'EOF'
+          import os, time, pymssql
+          # free serverless databases may be paused: the first connection wakes them up (up to ~1 min)
+          for attempt in range(6):
+              try:
+                  c = pymssql.connect(server=os.environ["AZURE_SQL_SERVER"], user=os.environ["AZURE_SQL_USER"],
+                                      password=os.environ["AZURE_SQL_PASSWORD"], database=os.environ["DB"],
+                                      login_timeout=30, tds_version="7.4")
+                  break
+              except pymssql.OperationalError as e:
+                  print(f"attempt {attempt + 1}: {str(e)[:200]}")
+                  time.sleep(15)
+          else:
+              raise SystemExit("Could not connect to Azure SQL")
+          cur = c.cursor()
+          cur.execute("SELECT DB_NAME(), @@VERSION, COUNT(*) FROM sys.tables")
+          db, ver, n = cur.fetchone()
+          print(f"OK: connected to {db}; {n} tables; {ver.splitlines()[0]}")
+          EOF
+
+      - name: 3. Close the firewall (always)
+        if: always()
+        uses: ./.github/actions/azure-sql-close
