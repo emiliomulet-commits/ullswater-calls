@@ -255,6 +255,53 @@ def finish(f, eid, rec, idx, parts, cut):
     return f
 
 
+BI_PROMPT = ROOT / "tenders" / "bi" / "prompt_extract.md"  # same data schema as the IT panel of Spain (thread «panel BI»)
+BI_OUT = ROOT / "tenders" / "bi" / "extract"
+BI_IT_NOTE = """
+CONTEXTO ITALIA: esta licitación es italiana (d.lgs. 36/2023, Codice dei contratti pubblici). Los documentos están en italiano:
+disciplinare = pliego administrativo, capitolato = pliego técnico, CIG/CUP = códigos del contrato y del proyecto, MePA/Consip =
+mercado electrónico estatal. Devuelve los valores en español y los nombres (productos, perfiles, criterios) tal como aparecen.
+Los códigos de documento de las citas son los de este mensaje (ANU, TED, PIAT, DISC, CAP, BANDO, CONTR, ANX…).
+"""
+
+
+def bi_extract(client, system, msgs, out, eid, rec, parts, cut, usage_f):
+    """Same conversation as the ficha, so the documents come from the model's cache (Emilio 30-11: one reading for
+    the ficha and for the BI data): datos for the BI database, the full AI answer and the text read."""
+    if os.environ.get("IT_BI", "yes") != "yes" or not BI_PROMPT.exists():
+        return
+    usage, t0 = {"model": A.MODEL}, time.time()
+    ask = msgs[:1] + [{"role": "assistant", "content": out},
+                      {"role": "user", "content": "Ahora, con LOS MISMOS DOCUMENTOS OFICIALES de arriba, olvida el formato de ficha y "
+                       "sigue estas instrucciones nuevas:\n\n" + BI_PROMPT.read_text(encoding="utf-8") + BI_IT_NOTE + "\nDevuelve ahora el JSON."}]
+    r = {"id": "it-" + eid, "pais": "IT", "id_origen": eid, "cig": rec.get("ref"), "titulo": rec.get("title"), "organismo": rec.get("buyer"),
+         "docs": [{"code": p["code"], "name": p["name"], "pages": len(p["pages"])} for p in parts], "no_incluido": cut}
+    try:
+        raw, stop = A.call(client, system, ask, usage)
+        t = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip())
+        a, b = t.find("{"), t.rfind("}")
+        try:
+            d = json.loads(t[a:b + 1])
+        except json.JSONDecodeError:
+            import json_repair
+            d = json_repair.loads(t[a:b + 1])
+            r["reparado"] = True
+        if isinstance(d, list):
+            d = next((x for x in d if isinstance(x, dict)), {})
+        r.update(datos=d, respuesta_bruta=raw, uso=dict(usage, usd=A.price(usage), segundos=round(time.time() - t0)))
+    except Exception as e:  # noqa: BLE001
+        r["error"] = f"{type(e).__name__}: {str(e)[:300]}"
+    BI_OUT.mkdir(parents=True, exist_ok=True)
+    (BI_OUT / f"it-{eid}.json").write_text(json.dumps(r, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    import gzip  # full text read, for the database (run artifact, not in git)
+    tx = WORK / "bi_textos"
+    tx.mkdir(exist_ok=True)
+    (tx / f"it-{eid}.json.gz").write_bytes(gzip.compress(json.dumps(
+        {"id": "it-" + eid, "pais": "IT", "docs": [{"code": p["code"], "name": p["name"], "pages": p["pages"]} for p in parts]}, ensure_ascii=False).encode()))
+    usage_f["bi_usd"] = (r.get("uso") or {}).get("usd")
+    print(eid, "BI", r.get("error") or "ok", usage_f["bi_usd"], "$", flush=True)
+
+
 def process(client, system, eid):
     t0 = time.time()
     usage = {"model": A.MODEL, "effort": A.EFFORT}
@@ -277,7 +324,14 @@ def process(client, system, eid):
         f, problems = None, []
         for rnd in range(2):
             try:
-                f = A.parse(out)["ficha"]
+                try:
+                    f = A.parse(out)["ficha"]
+                except (ValueError, KeyError):  # DeepSeek sometimes drops a comma in long answers: mend it before asking again
+                    import json_repair
+                    t = re.sub(r"^```(?:json)?\s*|\s*```$", "", out.strip())
+                    j = json_repair.loads(t[t.find("{"):t.rfind("}") + 1])
+                    j = next((x for x in j if isinstance(x, dict)), {}) if isinstance(j, list) else j
+                    f = j["ficha"] if isinstance(j, dict) and "ficha" in j else j
                 f = finish(f, eid, rec, idx, parts, cut)
                 problems = A.check_ficha(f, idx)
             except Exception as e:  # noqa: BLE001
@@ -289,6 +343,7 @@ def process(client, system, eid):
                                {"role": "user", "content": "Corrige estos problemas y devuelve el JSON completo otra vez, igual de detallado:\n- " + "\n- ".join(problems)}]
             out, stop = A.call(client, system, msgs, usage)
         status = "ok" if f is not None and not problems else "error: " + "; ".join(problems)[:300]
+        bi_extract(client, system, msgs[:1], out, eid, rec, parts, cut, usage)
         if status == "ok":
             d.mkdir(parents=True, exist_ok=True)
             (d / "ficha.json").write_text(json.dumps(f, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -297,7 +352,7 @@ def process(client, system, eid):
             (d / "ficha.html").unlink(missing_ok=True)
             if f.get("only_notice"):
                 status = "ok (solo anuncio)"
-        usage.update(cost_usd=A.price(usage), seconds=round(time.time() - t0), status=status, problems=problems, not_read=cut)
+        usage.update(cost_usd=round(A.price(usage) + (usage.get("bi_usd") or 0), 4), seconds=round(time.time() - t0), status=status, problems=problems, not_read=cut)
         usage["cost_eur"] = round(usage["cost_usd"] * A.EUR_PER_USD, 4)
         if d.exists():
             (d / "ai_usage.json").write_text(json.dumps(usage, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -311,16 +366,52 @@ def process(client, system, eid):
         return usage
 
 
-def fichas():
+def client_for_model():
+    """Same checks as tools/ficha_ai.py main, for the three kinds of model id."""
+    if A.FLUENCE:
+        if not os.environ.get("FLUENCE_API_KEY", "").strip():
+            sys.exit("FLUENCE_API_KEY is empty: add it in GitHub › Settings › Secrets › Actions")
+        _, key, base, model_id, _ = A.oa_conf()
+        req = urllib.request.Request(base + "/models", headers={"Authorization": "Bearer " + key})
+        data = json.load(urllib.request.urlopen(req, timeout=60)).get("data", [])
+        entry = next((m for m in data if m.get("id") == model_id), None)
+        if not entry:
+            sys.exit(f"Fluence does not list {model_id} for this key")
+        pr = entry.get("pricing") or {}
+        if pr and not os.environ.get("FLUENCE_PRICES"):
+            per_m = lambda v: (lambda x: x if x >= 1e-3 else x * 1e6)(float(v or 0))  # noqa: E731
+            pin, pout = per_m(pr.get("prompt") or pr.get("input")), per_m(pr.get("completion") or pr.get("output"))
+            os.environ["FLUENCE_PRICES"] = f"{pin},{pout},{per_m(pr.get('input_cache_read') or pr.get('cache_read')) or pin}"
+        print("fluence:", model_id, "prices $/M", os.environ.get("FLUENCE_PRICES"), flush=True)
+        A.MAX_CHARS = min(A.MAX_CHARS, int(os.environ.get("FICHA_FLUENCE_MAX_CHARS", "520000")))
+        return None
     import anthropic
+    if A.FLUENCE_A:
+        return anthropic.Anthropic(api_key=os.environ["FLUENCE_API_KEY"].strip(), base_url=os.environ.get("FLUENCE_BASE_URL", "https://api.fluence.cloud"),
+                                   max_retries=4, timeout=1800)
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
     if not key:
         sys.exit("ANTHROPIC_API_KEY is empty")
-    client = anthropic.Anthropic(api_key=key, max_retries=4, timeout=1800)
+    return anthropic.Anthropic(api_key=key, max_retries=4, timeout=1800)
+
+
+def fichas():
     ids = [j["id"] for j in json.loads((WORK / "jobs.json").read_text(encoding="utf-8"))]
+    client = client_for_model()
     system = system_prompt()
     with ThreadPoolExecutor(int(os.environ.get("FICHA_WORKERS", "4"))) as ex:
         res = list(ex.map(lambda i: process(client, system, i), ids))
+    # Fluence limits how many requests the whole account runs at once (other jobs share it): 429 «protection_capacity».
+    # Those tenders are tried again one by one, waiting between rounds, instead of being lost.
+    busy = lambda r: any(k in str(r.get("status", "")) for k in ("429", "protection", "capacity"))  # noqa: E731
+    for rnd in range(int(os.environ.get("IT_BUSY_ROUNDS", "6"))):
+        again = [i for i, r in enumerate(res) if busy(r)]
+        if not again:
+            break
+        print(f"Fluence busy: {len(again)} tenders again in 5 min (round {rnd + 1})", flush=True)
+        time.sleep(300)
+        for i in again:
+            res[i] = process(client, system, ids[i])
     tot = sum(r.get("cost_usd") or 0 for r in res)
     ok = [r for r in res if str(r.get("status", "")).startswith("ok")]
     rep = {"date": date.today().isoformat(), "country": "it", "model": A.MODEL, "batch": A.BATCH, "tenders": len(res), "ok": len(ok),
@@ -328,7 +419,7 @@ def fichas():
            "avg_cost_eur_per_ok": round(tot * A.EUR_PER_USD / max(len(ok), 1), 3), "results": res}
     out = ROOT / "tenders" / "fichas_batches"
     out.mkdir(exist_ok=True)
-    (out / f"{date.today().isoformat()}_italia_{A.MODEL}_{int(time.time())}.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / f"{date.today().isoformat()}_italia_{re.sub(r"[^A-Za-z0-9.-]+", "-", A.MODEL)}_{int(time.time())}.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
     lines = [f"## Fichas IA Italia: {len(ok)} de {len(res)} hechas ({rep['only_notice']} solo con el anuncio) · {A.MODEL}", "",
              f"Coste total: **{rep['cost_eur']} €** · media por ficha: **{rep['avg_cost_eur_per_ok']} €**", "",
              "| id | órgano | docs | págs. | € | estado |", "|---|---|---|---|---|---|"]

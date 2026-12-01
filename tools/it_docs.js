@@ -10,8 +10,8 @@ const path = require('path');
 
 const [, , JOBS, OUT] = process.argv;
 const jobs = JSON.parse(fs.readFileSync(JOBS, 'utf8'));
-const MAX_FILES = 25, MAX_BYTES = 45e6, MAX_TOTAL = 160e6, PAR = +(process.env.IT_DOCS_PAR || 4);
-const DOCLIKE = /\.(pdf|p7m|zip|docx?|odt|rtf)(\b|$)|download|alleg|scarica|getdoc|attach|displayattach|documento|fileid|open\.php/i;
+const MAX_FILES = 60, MAX_BYTES = 60e6, MAX_TOTAL = 300e6, PAR = +(process.env.IT_DOCS_PAR || 4);
+const DOCLIKE = /\.(pdf|p7m|zip|rar|7z|docx?|xlsx?|odt|ods|rtf)(\b|$)|download|alleg|scarica|getdoc|attach|displayattach|documento|fileid|open\.php/i;
 // site-wide papers, guides and forms nobody needs to understand the tender
 const SKIP = /codice[ _-]?etico|i valori di|modello di organizzazione|privacy|cookie|manual|guida|istruzion|accessibil|231|politica|informativa|regolamento[ _-]?(albo|piattaforma)|norme[ _-]?tecniche|condizioni[ _-]?generali[ _-]?d.uso|verifica[ _-]?hash|faq\b|logo|brochure|carta[ _-]?dei[ _-]?servizi|bilancio|organigramma/i;
 const RANK = [/disciplinar/i, /capitolat/i, /lettera[ _-]?(d.)?invito/i, /\bbando\b|avviso/i, /progett|relazione|tecnic|specific/i, /contratt|accordo/i, /criteri|offerta[ _-]?tecnica|griglia/i, /allegat/i];
@@ -20,7 +20,11 @@ const SUBPAGE = /documentazion|documenti|allegati|atti di gara|dettaglio/i;
 const EXPAND = /document|allegat|atti di gara|da compilare|da sottoscrivere/i;
 
 const rank = (s) => { if (FORMS.test(s)) return 50; const i = RANK.findIndex(r => r.test(s)); return i < 0 ? 30 : i; };
-const kind = (b) => b.slice(0, 4).toString('latin1') === '%PDF' ? 'pdf' : b.slice(0, 2).toString('latin1') === 'PK' ? 'zip'
+// old Office files (.doc/.xls) start with the OLE signature D0 CF 11 E0; Word 2007+ / ODF are zips
+const kind = (b, name = '') => b.slice(0, 4).toString('latin1') === '%PDF' ? 'pdf'
+  : b.slice(0, 2).toString('latin1') === 'PK' ? (/\.(docx|xlsx|odt|ods|pptx)$/i.exec(name) || ['', 'zip'])[1].toLowerCase()
+  : b.slice(0, 4).toString('hex') === 'd0cf11e0' ? (/\.xlsx?$/i.test(name) ? 'xls' : 'doc')
+  : b.slice(0, 4).toString('latin1') === 'Rar!' ? 'rar' : b.slice(0, 2).toString('latin1') === '7z' ? '7z'
   : (b[0] === 0x30 && (b[1] & 0x80)) ? 'p7m' : /^MI[IG]/.test(b.slice(0, 4).toString('latin1')) ? 'p7m' : b.slice(0, 5).toString('latin1') === '{\\rtf' ? 'rtf' : null;
 const wait = (ms) => new Promise(r => setTimeout(() => r(null), ms));
 
@@ -133,10 +137,10 @@ async function one(ctx, job) {
     await page.close();
   }
   fs.writeFileSync(path.join(dir, 'page.txt'), text);
-  const list = [...cand.values()].sort((a, b) => a.rank - b.rank).slice(0, 80);
+  const list = [...cand.values()].sort((a, b) => a.rank - b.rank).slice(0, 150);
   let total = 0, n = 0;
   const keep = (b, name, label, url) => {
-    const k = kind(b);
+    const k = kind(b, name || label || '');
     if (!k || b.length > MAX_BYTES || b.length < 800) return;
     const file = `${String(++n).padStart(2, '0')}.${k}`;
     fs.writeFileSync(path.join(dir, file), b);
