@@ -51,6 +51,36 @@ def read_doc_html(body):
 
 
 FA.read_doc = read_doc_html
+_get = S.get
+_shown = []
+
+
+def get_follow(url, *a, **k):
+    """Many GeneralDocument links answer with a tiny HTML page (~244 bytes) that only redirects to the real file:
+    follow meta refresh / JavaScript location / single link, up to 2 hops."""
+    from urllib.parse import urljoin
+    import html as H
+    body, ctype, disp = _get(url, *a, **k)
+    for _ in range(2):
+        if len(body) > 4000 or b"<" not in body[:200] or body[:4] == b"%PDF":
+            break
+        txt = body.decode("utf-8", "replace")
+        if len(_shown) < 3:
+            _shown.append(1)
+            print("short html:", url[-90:], "->", txt[:300].replace("\n", " "), flush=True)
+        m = (re.search(r"(?i)url\s*=\s*['\"]?([^'\" >]+)", txt) or re.search(r"(?i)location(?:\.href)?\s*=\s*['\"]([^'\"]+)", txt)
+             or re.search(r"(?i)href\s*=\s*['\"]([^'\"#]+)", txt))
+        if not m:
+            break
+        nxt = urljoin(url, H.unescape(m.group(1)))
+        if nxt == url:
+            break
+        url = nxt
+        body, ctype, disp = _get(url, *a, **k)
+    return body, ctype, disp
+
+
+S.get = get_follow
 
 OUT = ROOT / "tenders" / "bi" / "extract"
 PROMPT = (ROOT / "tenders" / "bi" / "prompt_extract.md").read_text(encoding="utf-8")
