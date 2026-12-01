@@ -76,3 +76,15 @@ jobs:
             sleep 20
           done
           gh workflow run update-tenders.yml --repo "${{ github.repository }}" --ref "${GITHUB_REF_NAME}"
+      - name: Next batch right away (GitHub often skips the 6-hour schedule)
+        if: ${{ !cancelled() && env.FICHA_IDS != '' && github.ref_name == 'main' }}
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          # stop chaining when the month's limit is reached (same check as ficha_ai.py)
+          python - <<'PY' || exit 0
+          import json, datetime, os, sys
+          m = json.load(open("tenders/obras/cola_gasto.json")).get(datetime.date.today().strftime("%Y-%m"), {})
+          if m.get("usd", 0) >= float("${{ github.event.inputs.month_usd || '15' }}") or m.get("fichas", 0) >= int("${{ github.event.inputs.month_max || '1300' }}"):
+              sys.exit(1)
+          PY
+          gh workflow run fichas-obras-cola.yml --repo "${{ github.repository }}" --ref main
