@@ -193,7 +193,11 @@ async function load() {
   L = D.lic.map(a => { const o = {}; C.forEach((c, i) => o[c] = a[i]); o.orgN = d.org[o.org]; o.k = norm(o.titulo + " " + o.orgN); o.res = []; return o; });
   R = D.res.map(a => { const o = {}; CR.forEach((c, i) => o[c] = a[i]); o.ganN = d.gan[o.gan]; o.L = L[o.lic]; o.L.res.push(o); return o; });
   for (const l of L) l.k += " " + norm(l.res.map(r => r.ganN).join(" "));
-  try { IA = await (await fetch("ia.json")).json(); } catch (e) { IA = {}; }
+  try {
+    const ix = await (await fetch("ia/index.json")).json();
+    const parts = await Promise.all([...Array(ix.partes).keys()].map(i => fetch(`ia/${i}.json`).then(r => r.json())));
+    IA = Object.assign({}, ...parts);
+  } catch (e) { try { IA = await (await fetch("ia.json")).json(); } catch (e2) { IA = {}; } }
   CAT = (D.cat || []).map(([fam, famN, sub, cl, nombre], i) => ({i, fam, famN, sub, cl, nombre, n: 0}));
   for (const l of L) { l.tec = l.tec || []; for (const i of l.tec) if (CAT[i]) CAT[i].n++; }
   for (const r of R) r.tec = r.tec || [];

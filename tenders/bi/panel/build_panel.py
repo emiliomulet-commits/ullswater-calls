@@ -110,7 +110,16 @@ def main(db, out, extract=None, catalogo=None):
                                "lic": (d.get("resultado") or {}).get("licitadores") or [], "crit": d.get("criterios") or [],
                                "norm": d.get("normativa_exigida") or [], "sector": d.get("sector_comprador"), "resumen": d.get("resumen"),
                                "usd": (j.get("uso") or {}).get("usd"), "checks": j.get("checks") or []}
-        (out / "ia.json").write_text(dumps(ia))
+        # in parts of ~400 tenders: a single file outgrows the 16 MB per-file limit of the hosting
+        (out / "ia").mkdir(exist_ok=True)
+        for f in (out / "ia").glob("*.json"):
+            f.unlink()
+        keys, parts = sorted(ia), 0
+        for i in range(0, len(keys), 400):
+            (out / "ia" / f"{parts}.json").write_text(dumps({k: ia[k] for k in keys[i:i + 400]}))
+            parts += 1
+        (out / "ia" / "index.json").write_text(dumps({"partes": parts, "licitaciones": len(ia)}))
+        (out / "ia.json").unlink(missing_ok=True)
     (out / "index.html").write_text((HERE / "panel.html").read_text(encoding="utf-8"), encoding="utf-8")
     print(f"panel: {len(lic):,} licitaciones, {len(res):,} resultados -> {out}")
 
