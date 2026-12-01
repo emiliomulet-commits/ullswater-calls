@@ -1,8 +1,8 @@
 name: BI - Web panel (Static Web Apps) and search index (AI Search)
 
-# Publishes the IT tenders panel to Azure Static Web Apps (free plan, sign-in required, role "cliente" or "admin")
+# Publishes the BI panel of IT tenders to its own Azure Static Web App «panel-bi-ti» (free plan; «panel-ti» is the client panel of open tenders, deployed from main, sign-in required, role "cliente" or "admin")
 # and refreshes the Azure AI Search index (free plan) with one summary per tender read by the AI.
-# Needs AZURE_SWA_TOKEN for the panel and AZURE_SEARCH_ENDPOINT + AZURE_SEARCH_KEY for the index; each part skips without them.
+# Needs AZURE_SWA_BI_TOKEN for the panel and AZURE_SEARCH_ENDPOINT + AZURE_SEARCH_KEY for the index; each part skips without them.
 on:
   workflow_dispatch:
   workflow_run:
@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      SWA: ${{ secrets.AZURE_SWA_TOKEN }}
+      SWA: ${{ secrets.AZURE_SWA_BI_TOKEN }}
       AZURE_SEARCH_ENDPOINT: ${{ secrets.AZURE_SEARCH_ENDPOINT }}
       AZURE_SEARCH_KEY: ${{ secrets.AZURE_SEARCH_KEY }}
     steps:
@@ -48,11 +48,11 @@ jobs:
         if: env.SWA != ''
         uses: Azure/static-web-apps-deploy@v1
         with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_SWA_TOKEN }}
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_SWA_BI_TOKEN }}
           action: upload
           app_location: site
           skip_app_build: true
           skip_api_build: true
       - name: Nothing configured
         if: env.SWA == '' && env.AZURE_SEARCH_KEY == ''
-        run: echo "Faltan AZURE_SWA_TOKEN y AZURE_SEARCH_ENDPOINT/AZURE_SEARCH_KEY; no se publica nada."
+        run: echo "Faltan AZURE_SWA_BI_TOKEN y AZURE_SEARCH_ENDPOINT/AZURE_SEARCH_KEY; no se publica nada."
