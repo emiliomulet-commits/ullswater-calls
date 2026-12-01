@@ -324,7 +324,14 @@ def process(client, system, eid):
         f, problems = None, []
         for rnd in range(2):
             try:
-                f = A.parse(out)["ficha"]
+                try:
+                    f = A.parse(out)["ficha"]
+                except (ValueError, KeyError):  # DeepSeek sometimes drops a comma in long answers: mend it before asking again
+                    import json_repair
+                    t = re.sub(r"^```(?:json)?\s*|\s*```$", "", out.strip())
+                    j = json_repair.loads(t[t.find("{"):t.rfind("}") + 1])
+                    j = next((x for x in j if isinstance(x, dict)), {}) if isinstance(j, list) else j
+                    f = j["ficha"] if isinstance(j, dict) and "ficha" in j else j
                 f = finish(f, eid, rec, idx, parts, cut)
                 problems = A.check_ficha(f, idx)
             except Exception as e:  # noqa: BLE001
