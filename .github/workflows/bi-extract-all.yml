@@ -12,7 +12,7 @@ on:
 
 permissions:
   contents: write
-  actions: read
+  actions: write   # read artifacts and, at the end, start the Azure load and the web publication
 
 concurrency:
   group: bi-extract-all-${{ github.ref }}
@@ -83,3 +83,14 @@ jobs:
           git add tenders/bi/extract
           git commit -qm "BI: extracción IA, parte ${{ matrix.shard }} (final de ronda)" || exit 0
           for i in 1 2 3 4 5 6; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q && break; sleep $((RANDOM % 20 + 5)); done
+
+  after:
+    # workflow_run triggers only fire for workflows on the default branch, so start the follow-ups by hand
+    needs: extract
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh workflow run bi-azure.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" || true
+          gh workflow run bi-web.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" || true
