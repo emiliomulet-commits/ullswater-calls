@@ -1,0 +1,18 @@
+{
+  "routes": [
+    { "route": "/.auth/login/github", "statusCode": 404 },
+    { "route": "/.auth/login/twitter", "statusCode": 404 },
+    { "route": "/login", "redirect": "/.auth/login/aad?post_login_redirect_uri=/" },
+    { "route": "/logout", "redirect": "/.auth/logout?post_logout_redirect_uri=/" },
+    { "route": "/sin-acceso.html", "allowedRoles": ["anonymous", "authenticated"] },
+    { "route": "/*", "allowedRoles": ["cliente"] }
+  ],
+  "responseOverrides": {
+    "401": { "redirect": "/.auth/login/aad?post_login_redirect_uri=.referrer", "statusCode": 302 },
+    "403": { "rewrite": "/sin-acceso.html", "statusCode": 403 }
+  },
+  "globalHeaders": {
+    "X-Robots-Tag": "noindex, nofollow",
+    "Cache-Control": "no-store"
+  }
+}

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel de licitaciones TI · Ullswater Investments</title>
+<style>
+  :root { --navy: #0b2545; --blue: #13608f; --line: #dde3ea; --muted: #5b6b7c; --bg: #f5f7fa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: #1b2a3a; font-size: 14px; }
+  header { background: var(--navy); color: #fff; padding: 14px 24px; display: flex; align-items: center; gap: 16px; }
+  header h1 { font-size: 17px; margin: 0; font-weight: 600; }
+  header .sub { opacity: .7; font-size: 13px; }
+  header .user { margin-left: auto; font-size: 13px; display: flex; gap: 12px; align-items: center; }
+  header a { color: #cfe3f2; }
+  main { padding: 20px 24px 40px; max-width: 1400px; margin: 0 auto; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .kpi { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .kpi b { display: block; font-size: 22px; color: var(--navy); }
+  .kpi span { color: var(--muted); font-size: 12px; }
+  .filters { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .filters input, .filters select { padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; font: inherit; background: #fff; }
+  .filters input[type=search] { flex: 1 1 260px; }
+  .count { color: var(--muted); margin: 6px 2px 8px; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { background: #eef2f6; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); cursor: pointer; user-select: none; white-space: nowrap; }
+  th.num, td.num { text-align: right; white-space: nowrap; }
+  td .t { color: var(--navy); font-weight: 500; text-decoration: none; }
+  td .t:hover { text-decoration: underline; }
+  td .m { color: var(--muted); font-size: 12px; margin-top: 3px; }
+  .tag { display: inline-block; background: #e7f0f7; color: var(--blue); border-radius: 10px; padding: 1px 8px; font-size: 11px; margin: 2px 3px 0 0; }
+  .sig { font-weight: 600; }
+  .sig.s3 { color: #1b7a3d; } .sig.s2 { color: #a26a00; } .sig.s1 { color: var(--muted); }
+  .soon { color: #b3261e; font-weight: 600; }
+  .more { display: block; margin: 14px auto 0; padding: 8px 18px; border: 1px solid var(--line); background: #fff; border-radius: 6px; cursor: pointer; font: inherit; }
+  footer { color: var(--muted); font-size: 12px; text-align: center; padding: 20px; }
+  @media (max-width: 760px) { .hide-m { display: none; } main { padding: 12px; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Licitaciones TI abiertas en España</h1>
+    <div class="sub">Ullswater Investments · <span id="updated"></span></div>
+  </div>
+  <div class="user"><span id="who"></span><a href="/logout">Cerrar sesión</a></div>
+</header>
+<main>
+  <div class="kpis" id="kpis"></div>
+  <div class="filters">
+    <input type="search" id="q" placeholder="Buscar en título, órgano o expediente…">
+    <select id="cat"><option value="">Todas las categorías</option></select>
+    <select id="level"><option value="">Todas las administraciones</option></select>
+    <select id="region"><option value="">Todas las regiones</option></select>
+    <select id="sig">
+      <option value="">Cualquier señal TI</option>
+      <option value="3">TI principal (CPV principal)</option>
+      <option value="2">TI principal o parcial</option>
+    </select>
+    <select id="min">
+      <option value="0">Cualquier importe</option>
+      <option value="100000">≥ 100.000 €</option>
+      <option value="1000000">≥ 1 M€</option>
+      <option value="5000000">≥ 5 M€</option>
+    </select>
+  </div>
+  <div class="count" id="count"></div>
+  <table>
+    <thead><tr>
+      <th data-k="title">Licitación</th>
+      <th data-k="cats" class="hide-m">Categorías</th>
+      <th data-k="score" class="hide-m">Señal</th>
+      <th data-k="value" class="num">Importe</th>
+      <th data-k="deadline" class="num">Plazo</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <button class="more" id="more" hidden>Ver más</button>
+</main>
+<footer>Datos de las plataformas de contratación pública. La señal TI se calcula con los códigos CPV y el título; revisa siempre los pliegos.</footer>
+<script>
+(async () => {
+  const $ = id => document.getElementById(id);
+  const eur = v => v ? new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(v) : '—';
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const LEVEL = { estatal: 'Estatal', autonomico: 'Autonómica', local: 'Local', otros: 'Otros' };
+  const SIG = { 3: 'Principal', 2: 'Parcial', 1: 'Título' };
+
+  try {
+    const me = await fetch('/.auth/me').then(r => r.json());
+    if (me.clientPrincipal) $('who').textContent = me.clientPrincipal.userDetails;
+  } catch (e) {}
+
+  let data;
+  try { data = await fetch('data/ti.json', { cache: 'no-store' }).then(r => r.json()); }
+  catch (e) { $('count').textContent = 'No se han podido cargar los datos.'; return; }
+  const T = data.tenders, CATS = data.cats;
+  $('updated').textContent = 'actualizado el ' + new Date(data.updated).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+
+  const fill = (sel, vals, label = v => v) => vals.forEach(v => sel.insertAdjacentHTML('beforeend', `<option value="${esc(v)}">${esc(label(v))}</option>`));
+  fill($('cat'), Object.keys(CATS), k => CATS[k]);
+  fill($('level'), [...new Set(T.map(t => t.level).filter(Boolean))].sort(), v => LEVEL[v] || v);
+  fill($('region'), [...new Set(T.map(t => t.region).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es')));
+
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const days = d => d ? Math.round((new Date(d) - today) / 864e5) : null;
+  let sortK = 'deadline', sortDir = 1, shown = 100;
+
+  function filtered() {
+    const q = norm($('q').value).trim(), cat = $('cat').value, lv = $('level').value, rg = $('region').value;
+    const sg = +$('sig').value || 0, mn = +$('min').value || 0;
+    return T.filter(t =>
+      (!q || norm(`${t.title} ${t.buyer} ${t.ref}`).includes(q)) && (!cat || t.cats.includes(cat)) &&
+      (!lv || t.level === lv) && (!rg || t.region === rg) && (!sg || t.score >= sg) && (t.value || 0) >= mn
+    ).sort((a, b) => {
+      let x = a[sortK], y = b[sortK];
+      if (sortK === 'cats') { x = a.cats.length; y = b.cats.length; }
+      if (x == null) return 1; if (y == null) return -1;
+      return (x > y ? 1 : x < y ? -1 : 0) * sortDir;
+    });
+  }
+
+  function render() {
+    const R = filtered();
+    const total = R.reduce((s, t) => s + (t.value || 0), 0);
+    const week = R.filter(t => { const d = days(t.deadline); return d != null && d <= 7; }).length;
+    $('kpis').innerHTML = [
+      [R.length.toLocaleString('es-ES'), 'licitaciones abiertas'],
+      [eur(total), 'importe total'],
+      [R.filter(t => t.score === 3).length.toLocaleString('es-ES'), 'con TI como objeto principal'],
+      [week.toLocaleString('es-ES'), 'cierran en 7 días'],
+    ].map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+    $('count').textContent = `${R.length.toLocaleString('es-ES')} de ${T.length.toLocaleString('es-ES')} licitaciones`;
+    $('rows').innerHTML = R.slice(0, shown).map(t => {
+      const d = days(t.deadline);
+      return `<tr>
+        <td><a class="t" href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.title)}</a>
+          <div class="m">${esc(t.buyer)}${t.region ? ' · ' + esc(t.region) : ''}${t.ref ? ' · Exp. ' + esc(t.ref) : ''}${t.procedure ? ' · ' + esc(t.procedure) : ''}</div></td>
+        <td class="hide-m">${t.cats.map(c => `<span class="tag">${esc(CATS[c] || c)}</span>`).join('')}</td>
+        <td class="hide-m"><span class="sig s${t.score}">${SIG[t.score] || ''}</span></td>
+        <td class="num">${eur(t.value)}</td>
+        <td class="num"><span class="${d != null && d <= 7 ? 'soon' : ''}">${t.deadline ? new Date(t.deadline).toLocaleDateString('es-ES') : '—'}</span>
+          ${d != null ? `<div class="m">${d === 0 ? 'hoy' : d === 1 ? 'mañana' : 'en ' + d + ' días'}</div>` : ''}</td>
+      </tr>`;
+    }).join('');
+    $('more').hidden = R.length <= shown;
+  }
+
+  ['q', 'cat', 'level', 'region', 'sig', 'min'].forEach(id => $(id).addEventListener('input', () => { shown = 100; render(); }));
+  document.querySelectorAll('th[data-k]').forEach(th => th.addEventListener('click', () => {
+    const k = th.dataset.k; sortDir = sortK === k ? -sortDir : (k === 'value' || k === 'score' ? -1 : 1); sortK = k; render();
+  }));
+  $('more').addEventListener('click', () => { shown += 100; render(); });
+  render();
+})();
+</script>
+</body>
+</html>
