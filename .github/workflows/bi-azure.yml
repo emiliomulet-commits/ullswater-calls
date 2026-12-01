@@ -14,6 +14,8 @@ on:
 
 permissions:
   contents: read
+  actions: read     # download the text artifacts and clean up leftover firewall rules
+  id-token: write   # OIDC sign-in to Azure, to open the SQL firewall only during the load
 
 concurrency:
   group: bi-azure
@@ -67,6 +69,17 @@ jobs:
             gh run download "$R" -p 'textos-*' -D "textos/$R" 2>/dev/null || true
           done
           find textos -name '*.json.gz' | wc -l
+      - name: Open the Azure SQL firewall for this runner only
+        if: steps.s.outputs.ok == '1'
+        uses: emiliomulet-commits/ullswater-calls/.github/actions/azure-sql-open@main
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          server: ${{ secrets.AZURE_SQL_SERVER }}
       - name: Load
         if: steps.s.outputs.ok == '1'
         run: python tenders/bi/azure/load_azure.py tenders/bi/data/licitaciones_ti_2026.sqlite out/catalogo_ti_2026.json tenders/bi/extract textos
+      - name: Close the Azure SQL firewall (always)
+        if: always() && steps.s.outputs.ok == '1'
+        uses: emiliomulet-commits/ullswater-calls/.github/actions/azure-sql-close@main
