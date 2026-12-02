@@ -55,9 +55,12 @@ jobs:
       - name: Italian tenders read by the Italy thread (it-*.json on its branch)
         if: steps.s.outputs.ok == '1'
         run: |
-          git fetch -q origin claude/project-thread-arga36 || exit 0
-          git checkout FETCH_HEAD -- tenders/bi/extract 2>/dev/null || true
-          git restore --staged tenders/bi/extract 2>/dev/null || true
+          for B in main claude/project-thread-arga36; do
+            git fetch -q origin "$B" || continue
+            for f in $(git ls-tree --name-only FETCH_HEAD tenders/bi/extract/ | grep '/it-'); do
+              [ -f "$f" ] || git show "FETCH_HEAD:$f" > "$f"
+            done
+          done
           ls tenders/bi/extract | grep -c '^it-' || true
       - name: Full texts of the documents read (artifacts of the AI extraction runs)
         if: steps.s.outputs.ok == '1'
