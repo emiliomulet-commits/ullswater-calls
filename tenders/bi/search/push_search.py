@@ -20,7 +20,7 @@ EP = os.environ["AZURE_SEARCH_ENDPOINT"].rstrip("/")
 KEY = os.environ["AZURE_SEARCH_KEY"]
 API = "2024-07-01"
 INDEX = "licitaciones-ti"
-MAX_TEXT = 2500  # characters per text block: ~4 KB per tender, ~20 MB of text for 4,759 (free tier: 50 MB with index overhead)
+MAX_TEXT = 2000  # characters per text block: ~4 KB per tender, ~20 MB of text for 4,759 (free tier: 50 MB with index overhead)
 
 
 def call(method, path, body=None):
@@ -117,11 +117,13 @@ def main(dbp, extract):
     win = {}
     for r in con.execute("SELECT licitacion, ganador FROM resultado WHERE ganador IS NOT NULL AND persona_fisica = 0"):
         win.setdefault(r[0], []).append(r[1])
+    # Free tier (50 MB): re-sending documents leaves the old copies counted until a merge, which overflows the quota,
+    # so the index is rebuilt from scratch each time (search is empty for the minute this takes)
     try:
-        call("PUT", f"indexes/{INDEX}", SCHEMA)
-    except RuntimeError as e:  # a changed field cannot be altered in place: recreate the index
-        print("recreating index:", str(e)[:200])
-        call("DELETE", f"indexes/{INDEX}"); call("PUT", f"indexes/{INDEX}", SCHEMA)
+        call("DELETE", f"indexes/{INDEX}")
+    except RuntimeError as e:
+        print("no previous index:", str(e)[:120])
+    call("PUT", f"indexes/{INDEX}", SCHEMA)
     docs = []
     for f in sorted(Path(extract).glob("*.json")):
         j = json.loads(f.read_text())
