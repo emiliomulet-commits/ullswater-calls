@@ -1,0 +1,234 @@
+{
+ "schema": 1,
+ "id": "21017699",
+ "reviewed": "2026-12-02",
+ "title": "Urbanización de Barranquets 28A y Gironets 11A en Els Poblets",
+ "buyer": "Ayuntamiento de Els Poblets",
+ "buyer_key": "Junta de Gobierno del Ayuntamiento de Els Poblets",
+ "province": "Alicante",
+ "cpv": "45200000",
+ "ref": "URBANITZACIÓ PDA. BARRANQUETS C/28 A, PDA. GIRONETS C/11 A I ALTRES (IFS)",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=QF%2FowmG%2Fq0TE6P%2FuLemXRw%3D%3D",
+ "deadline": "2026-12-28",
+ "deadline_time": "08:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.3",
+ "opening_days": null,
+ "opening_cite": "El pliego no indica la fecha de apertura; la Mesa abre primero los sobres 1 y luego los 2 (PCAP p.10–11)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Urbanización completa: Barranquets 28A, Gironets 11A y otras",
+   "budget": 104489.14,
+   "months": 4
+  }
+ ],
+ "lots_cite": "PCAP p.1",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios en el mejor de los tres últimos ejercicios de al menos 1,5 veces el valor estimado (156.733,71 €)",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil o inscripción en el ROLECE"
+  },
+  {
+   "id": "similar",
+   "kind": "yesno",
+   "label": "Solvencia técnica",
+   "rule": "Relación firmada de obras de igual o similar naturaleza ejecutadas en los últimos 3 años, con certificados de buena ejecución (importe, fechas y lugar) o declaración responsable con documentos justificativos",
+   "question": "¿Puedes acreditar obras de urbanización o similares ejecutadas en los últimos 3 años con certificados de buena ejecución?",
+   "cite": "PCAP p.5",
+   "proof": "Certificados de buena ejecución o declaración responsable con documentos"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguros",
+   "rule": "Mantener una póliza de todo riesgo a la construcción y de responsabilidad frente a terceros hasta la recepción provisional",
+   "question": "¿Puedes contratar un seguro todo riesgo a la construcción y de responsabilidad frente a terceros por el importe de la obra?",
+   "cite": "ANX6 p.144 · PPT p.7",
+   "proof": "Pólizas y recibos"
+  }
+ ],
+ "classification": {
+  "group": "G",
+  "subgroup": "6",
+  "category": "",
+  "old_category": "",
+  "required": false,
+  "cite": "PCAP p.4"
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Mejor oferta económica",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "100 puntos a la oferta más baja; el resto: 100 × oferta más baja / oferta presentada",
+   "cite": "PCAP p.8"
+  }
+ ],
+ "judgement_threshold": null,
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.8–9",
+  "note": "Con un solo licitador: oferta inferior al 75 % del presupuesto base (más de 25 puntos porcentuales). Con dos: la más baja inferior en más del 20 % a la otra (O1 < 0,8 × O2). Con tres o más: inferiores en más de 10 puntos porcentuales a la media, con exclusión de la oferta más alta si supera en más de 10 puntos la media, y se considera desproporcionada la baja superior a 25 puntos porcentuales. Hay 5 días hábiles para justificar."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 60,
+  "note": "Estimación: visita a la obra, petición de precios a subcontratas y preparación del DEUC y anexos"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.7 · PCAP p.12"
+ },
+ "risk_flags": [
+  {
+   "id": "deadline",
+   "label": "Plazo de 4 meses con penalidad de 0,60 € por cada 1.000 € y día",
+   "cite": "PCAP p.2 · PCAP p.19",
+   "weight": 3
+  },
+  {
+   "id": "no_review",
+   "label": "Sin revisión de precios: el betún y el cemento van a cargo del contratista",
+   "cite": "PCAP p.2",
+   "weight": 3
+  },
+  {
+   "id": "abnormal",
+   "label": "Una baja superior al 25 % se considera desproporcionada",
+   "cite": "PCAP p.8–9",
+   "weight": 2
+  },
+  {
+   "id": "special_conditions",
+   "label": "Condiciones especiales con penalidad de hasta el 3 % del precio por infracción",
+   "cite": "PCAP p.19–20",
+   "weight": 2
+  },
+  {
+   "id": "safety_plan",
+   "label": "Plan de seguridad y salud en 15 días y sin poder empezar hasta su aprobación",
+   "cite": "PCAP p.14",
+   "weight": 1
+  },
+  {
+   "id": "subcontract_payments",
+   "label": "Pagos a subcontratistas como condición especial con penalidad",
+   "cite": "PCAP p.14 · PCAP p.19",
+   "weight": 1
+  },
+  {
+   "id": "costs",
+   "label": "Anuncios, formalización y escritura pública a cargo del contratista",
+   "cite": "PCAP p.12 · PCAP p.17",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite: compromiso escrito de las entidades y justificación de disponibilidad de los medios",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.4–5 · PCAP p.11 · PCAP p.17–18"
+ },
+ "specific_checks": [
+  {
+   "text": "Nadie puede presentar más de una oferta ni figurar en más de una UTE; si lo hace, se inadmiten todas",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "El modelo de oferta exige precio sin IVA, IVA (21 %) y precio de ejecución; no se admiten variantes",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "La oferta no puede superar el presupuesto base de licitación",
+   "cite": "PCAP p.2"
+  },
+  {
+   "text": "En UTE, cada empresa presenta su propio DEUC y el compromiso de constituirse",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "La declaración del Anexo I incluye el 2 % de trabajadores con discapacidad para empresas de 50 o más trabajadores y el plan de igualdad según tamaño",
+   "cite": "PCAP p.23"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -20,
+   "task": "Comprueba la solvencia económica (156.733,71 €) y reúne los certificados de obras similares",
+   "cite": "PCAP p.5",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -15,
+   "task": "Pide precios a firme, alumbrado LED, saneamiento, telecomunicaciones y jardinería",
+   "cite": "PCAP p.1",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -10,
+   "task": "Rellena el DEUC y los anexos I, II y V (sobre 1)",
+   "cite": "PCAP p.6–7 · PCAP p.23",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Confirma con el banco la garantía definitiva del 5 % y el seguro todo riesgo",
+   "cite": "PCAP p.12 · ANX6 p.144",
+   "help": "Importe de la garantía"
+  },
+  {
+   "when": -2,
+   "task": "Rellena el modelo de oferta con precio sin IVA, IVA (21 %) y precio de ejecución (sobre 2)",
+   "cite": "PCAP p.7",
+   "help": "Baja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP pide Grupo G subgrupo 6 y Grupo E subgrupo 1 cuando se acredita por clasificación, pero la clasificación no es exigible y habla de «contractista de serveis» en un contrato de obras",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "La cláusula VINT-I-QUATRE aparece dos veces: una para el plan de seguridad y salud y otra para el programa de trabajos",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "La cláusula 26 remite a la «cláusula 21» para las condiciones especiales de ejecución, pero están en la cláusula 22",
+   "cite": "PCAP p.18 · PCAP p.13"
+  },
+  {
+   "text": "No están entre los documentos revisados los Anexos I, III y V completos ni el modelo de oferta del Anexo V",
+   "cite": "PCAP p.23–28"
+  },
+  {
+   "text": "El proyecto menciona alumbrado LED y telecomunicaciones, pero en las páginas revisadas no aparecen sus capítulos de presupuesto desglosados",
+   "cite": "PCAP p.1 · ANX6 p.286"
+  }
+ ]
+}
