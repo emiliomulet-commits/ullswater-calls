@@ -135,6 +135,7 @@ def main(dbp, extract):
         r = call("POST", f"indexes/{INDEX}/docs/index", {"value": docs[i:i + 500]})
         bad = [x for x in r.get("value", []) if not x.get("status")]
         print(f"lote {i // 500 + 1}: {len(docs[i:i + 500])} documentos, {len(bad)} errores", flush=True)
+    time.sleep(45)  # the statistics lag a little behind a fresh upload
     st = call("GET", f"indexes/{INDEX}/stats")
     print(f"índice {INDEX}: {st.get('documentCount')} documentos, {round((st.get('storageSize') or 0) / 1e6, 1)} MB", flush=True)
 
