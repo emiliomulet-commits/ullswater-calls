@@ -4,7 +4,7 @@ name: BI - AI reading of historic IT tenders 2019-2025 (DeepSeek via Fluence, ha
 # more than 200,000 EUR; awarded first, then by amount) with tools/bi_extract.py. Results in tenders/bi/extract_hist/.
 # HARD SPENDING CAP (Emilio, 2-dic-2026): 120 EUR in total for all rounds. Each shard only gets its share of what is left;
 # when the cap is reached tenders/bi/tope_alcanzado.json is written and no more rounds start.
-# Same concurrency group as bi-extract-all, so it never shares Fluence with the 2026 reading.
+# Own concurrency group: runs at the same time as the 2026 reading (2 + 3 shards = 5 requests at once, Fluence's comfortable limit).
 on:
   workflow_dispatch:
   push:
@@ -16,7 +16,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: bi-extract-all-${{ github.ref }}
+  group: bi-extract-hist-${{ github.ref }}
   cancel-in-progress: false
 
 env:

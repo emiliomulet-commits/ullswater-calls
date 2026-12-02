@@ -42,7 +42,7 @@ def main(folder):
                 continue
             body = zipfile.ZipFile(z).read(n)
             kind = kinds[nn - 1] if 0 < nn <= len(kinds) else ""
-            base = CODE.get(kind, "ANX")
+            base = FA.CODE.get(kind.replace("Document", ""), "ANU" if kind.startswith("General") else "ANX")
             try:
                 docs = FA.read_doc(body)
             except Exception as e:  # noqa: BLE001
