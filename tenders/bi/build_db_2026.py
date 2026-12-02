@@ -19,6 +19,7 @@ Two steps (so GitHub Actions can read the monthly zips in parallel):
 Winners that are natural persons (NIF of a person: DNI/NIE) are never stored by name: «Persona física» + hash.
 """
 import gzip
+import os
 import hashlib
 import json
 import re
@@ -39,6 +40,12 @@ import fetch_spain as F  # noqa: E402
 import ti_rules  # noqa: E402
 
 YEAR = "2026"
+# Historic loads (bi-hist.yml): BI_YEARS="2019-2025" keeps tenders first published in those years, BI_TAG names the outputs,
+# BI_LIGHT=1 skips the raw Atom entries, the xlsx and the csv (too big for the whole history).
+_Y = os.environ.get("BI_YEARS", YEAR).split("-")
+YEARS = tuple(str(y) for y in range(int(_Y[0]), int(_Y[-1]) + 1))
+TAG = os.environ.get("BI_TAG", "ti_2026")
+LIGHT = os.environ.get("BI_LIGHT") == "1"
 STATUS = {"PRE": "Anuncio previo", "PUB": "En plazo", "EV": "Pendiente de adjudicación", "ADJ": "Adjudicada",
           "RES": "Resuelta", "ANUL": "Anulada"}
 RESULT = {"1": "Adjudicado provisionalmente", "2": "Adjudicado definitivamente", "3": "Desierto", "4": "Desistimiento",
@@ -148,7 +155,7 @@ def record(entry):
             if c not in cpvs:
                 cpvs.append(c)
     pub = first_pub(cfs, upd)
-    if not pub.startswith(YEAR):
+    if pub[:4] not in YEARS:
         return eid, upd, None
     s, cats = ti_rules.signal(title, cpvs)
     if s < 1:
@@ -288,9 +295,11 @@ def month(feed, ym, out):
             if attempt == 2:
                 raise
             time.sleep(120)
-    print(f"{feed} {ym}: {size / 1e6:.0f} MB, {n:,} entries, {len(best):,} IT tenders of {YEAR}, {bad} errors, {time.time() - t0:.0f}s")
+    print(f"{feed} {ym}: {size / 1e6:.0f} MB, {n:,} entries, {len(best):,} IT tenders of {YEARS[0]}-{YEARS[-1]}, {bad} errors, {time.time() - t0:.0f}s")
     Path(out).write_bytes(gzip.compress(json.dumps({k: [u, r] for k, (u, r, _) in best.items()}, ensure_ascii=False).encode()))
     # the full Atom entry of each tender (documents and all), for the AI extraction (tools/bi_extract.py)
+    if LIGHT:
+        return
     Path(out.replace("m-", "e-", 1)).write_bytes(gzip.compress(json.dumps({k: [u, x] for k, (u, _, x) in best.items()}, ensure_ascii=False).encode()))
 
 
@@ -306,7 +315,7 @@ def merge(src, outdir):
                 raw[k] = (u, x)
     if raw:
         (Path(outdir).parent / "entries").mkdir(parents=True, exist_ok=True)
-        (Path(outdir).parent / "entries" / "entries_ti_2026.json.gz").write_bytes(
+        (Path(outdir).parent / "entries" / f"entries_{TAG}.json.gz").write_bytes(
             gzip.compress(json.dumps({k.rsplit("/", 1)[-1]: x for k, (u, x) in raw.items()}, ensure_ascii=False).encode()))
     for f in sorted(Path(src).rglob("m-*.json.gz")):
         for k, (u, r) in json.loads(gzip.decompress(f.read_bytes())).items():
@@ -323,7 +332,7 @@ def merge(src, outdir):
         seen.add(pid)
         for k in tables:
             tables[k] += r[k] if isinstance(r[k], list) else [r[k]]
-    dbf = out / "licitaciones_ti_2026.sqlite"
+    dbf = out / f"licitaciones_{TAG}.sqlite"
     dbf.unlink(missing_ok=True)
     db = sqlite3.connect(dbf)
     (out / "csv").mkdir(exist_ok=True)
@@ -332,6 +341,9 @@ def merge(src, outdir):
         cols = list(dict.fromkeys(c for r in rows for c in r)) or ["licitacion"]
         db.execute(f'CREATE TABLE {k} ({", ".join(f"[{c}]" for c in cols)})')
         db.executemany(f'INSERT INTO {k} VALUES ({",".join("?" * len(cols))})', [[r.get(c) for c in cols] for r in rows])
+        if LIGHT:
+            COLS[k] = cols
+            continue
         with open(out / "csv" / f"{k}.csv", "w", newline="", encoding="utf-8-sig") as fh:
             w = csv.writer(fh)
             w.writerow(cols)
@@ -343,6 +355,8 @@ def merge(src, outdir):
         db.execute(f"CREATE INDEX i_{name} ON {idx}")
     db.commit()
     try:
+        if LIGHT:
+            raise ImportError
         from openpyxl import Workbook
         wb = Workbook(write_only=True)
         for k, rows in tables.items():
@@ -350,7 +364,7 @@ def merge(src, outdir):
             ws.append(COLS[k])
             for r in rows:
                 ws.append([r.get(c) for c in COLS[k]])
-        wb.save(out / "licitaciones_ti_2026.xlsx")
+        wb.save(out / f"licitaciones_{TAG}.xlsx")
     except ImportError:
         print("openpyxl missing: no xlsx")
     L, R = tables["licitacion"], tables["resultado"]

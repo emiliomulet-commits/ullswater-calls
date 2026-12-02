@@ -1,0 +1,89 @@
+name: BI - historic IT tenders 2019-2025 (PLACSP, no AI) into Azure
+
+# Reads every monthly PLACSP zip from 2019-01 to the last closed month (state + regional platforms), keeps the IT tenders
+# first published 2019-2025 at their latest state (results included), builds a sqlite (artifact, too big for git) and loads it
+# into Azure SQL as h_* tables + views joined with 2026. No AI, no cost. Started by a push that changes tenders/bi/hist.json.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["tenders/bi/hist.json"]
+
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+
+concurrency:
+  group: bi-hist
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      ym: ${{ steps.p.outputs.ym }}
+    steps:
+      - id: p
+        run: python3 -c "import datetime as d;t=d.date.today();print('ym='+str([f'{y}{m:02d}' for y in range(2019,t.year+1) for m in range(1,13) if (y,m)<(t.year,t.month)]).replace(\"'\",'\"'))" >> "$GITHUB_OUTPUT"
+
+  month:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        feed: [placsp, agregadas]
+        ym: ${{ fromJSON(needs.plan.outputs.ym) }}
+    env: { BI_YEARS: "2019-2025", BI_LIGHT: "1" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python tenders/bi/build_db_2026.py month ${{ matrix.feed }} ${{ matrix.ym }} m-${{ matrix.feed }}-${{ matrix.ym }}.json.gz
+      - uses: actions/upload-artifact@v4
+        with: { name: "h-${{ matrix.feed }}-${{ matrix.ym }}", path: "m-*.json.gz", retention-days: 14 }
+
+  merge:
+    needs: month
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      BI_YEARS: "2019-2025"
+      BI_LIGHT: "1"
+      BI_TAG: "ti_hist"
+      AZURE_SQL_SERVER: ${{ secrets.AZURE_SQL_SERVER }}
+      AZURE_SQL_USER: ${{ secrets.AZURE_SQL_USER }}
+      AZURE_SQL_PASSWORD: ${{ secrets.AZURE_SQL_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v4
+        with: { path: months, pattern: "h-*" }
+      - run: ls months | wc -l; python tenders/bi/build_db_2026.py merge months hist; ls -la hist
+      - uses: actions/upload-artifact@v4
+        with: { name: "licitaciones-ti-hist", path: "hist/", retention-days: 90 }
+      - name: ODBC driver and libraries
+        run: |
+          if ! odbcinst -q -d 2>/dev/null | grep -q "ODBC Driver 18"; then
+            curl -sSL https://packages.microsoft.com/keys/microsoft.asc | sudo tee /etc/apt/trusted.gpg.d/microsoft.asc >/dev/null
+            curl -sSL "https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/prod.list" | sudo tee /etc/apt/sources.list.d/mssql-release.list >/dev/null
+            sudo apt-get update -q && sudo ACCEPT_EULA=Y apt-get install -y -q msodbcsql18 unixodbc-dev >/dev/null
+          fi
+          pip install -q pyodbc
+      - name: Open the Azure SQL firewall for this runner only
+        uses: emiliomulet-commits/ullswater-calls/.github/actions/azure-sql-open@main
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          server: ${{ secrets.AZURE_SQL_SERVER }}
+      - name: Load
+        run: python tenders/bi/azure/load_hist.py hist/licitaciones_ti_hist.sqlite
+      - name: Close the Azure SQL firewall (always)
+        if: always()
+        uses: emiliomulet-commits/ullswater-calls/.github/actions/azure-sql-close@main
