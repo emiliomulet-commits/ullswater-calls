@@ -1,0 +1,118 @@
+name: BI - AI reading of historic IT tenders 2019-2025 (DeepSeek via Fluence, hard cap 120 EUR)
+
+# Reads the official documents of the 2019-2025 IT tenders listed in tenders/bi/extract_hist_ids.json (main CPV is IT,
+# more than 200,000 EUR; awarded first, then by amount) with tools/bi_extract.py. Results in tenders/bi/extract_hist/.
+# HARD SPENDING CAP (Emilio, 2-dic-2026): 120 EUR in total for all rounds. Each shard only gets its share of what is left;
+# when the cap is reached tenders/bi/tope_alcanzado.json is written and no more rounds start.
+# Same concurrency group as bi-extract-all, so it never shares Fluence with the 2026 reading.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["tenders/bi/extract_hist.json"]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: bi-extract-all-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  BI_CAP_EUR: "120"
+  BI_EUR_USD: "1.04"
+  BI_OUT: tenders/bi/extract_hist
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.p.outputs.shards }}
+      go: ${{ steps.p.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 -c "import json;c=json.load(open('tenders/bi/extract_hist.json'));print('shards='+json.dumps(list(range(c.get('shards',5)))))" >> "$GITHUB_OUTPUT"
+          if [ ! -f tenders/bi/extract_hist_ids.json ]; then echo "go=no" >> "$GITHUB_OUTPUT"; echo "todavía no hay lista (bi-hist-raw.yml)";
+          elif [ -f tenders/bi/tope_alcanzado.json ]; then echo "go=no" >> "$GITHUB_OUTPUT"; cat tenders/bi/tope_alcanzado.json; else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+
+  extract:
+    needs: plan
+    if: needs.plan.outputs.go == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git pull -q origin "${GITHUB_REF_NAME}"
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get install -y -q poppler-utils tesseract-ocr tesseract-ocr-spa tesseract-ocr-cat >/dev/null
+          pip install -q json_repair anthropic
+      - name: Entries
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p entries
+          RUN=$(python -c "import json;print(json.load(open('tenders/bi/extract_hist.json'))['entries_run'])")
+          gh run download "$RUN" -n entries-ti-hist -D entries
+      - name: Extract
+        env:
+          PYTHONUNBUFFERED: "1"
+          FLUENCE_API_KEY: ${{ secrets.FLUENCE_API_KEY }}
+          FICHA_MODEL: fluence:deepseek/deepseek-v4.1-flash
+          FLUENCE_PRICES: "0.0655,0.0179,0.0071"
+          FLUENCE_MAX_TOKENS: "32000"
+          BI_PACE_SECONDS: "20"
+          BI_MAX_MINUTES: "320"
+          BI_COMMIT_EVERY: "20"
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          SH=$(python -c "import json;print(json.load(open('tenders/bi/extract_hist.json')).get('shards',5))")
+          python tools/bi_extract.py run entries/entries_ti_hist.json.gz tenders/bi/extract_hist_ids.json ${{ matrix.shard }} "$SH"
+      - name: Full texts read (kept 90 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: textos-hist-${{ github.run_id }}-${{ matrix.shard }}
+          path: tenders/bi/textos/
+          retention-days: 90
+          if-no-files-found: ignore
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add tenders/bi/extract_hist; git add tenders/bi/tope_alcanzado.json 2>/dev/null || true
+          git commit -qm "BI histórico: lectura IA, parte ${{ matrix.shard }} (final de ronda)" || exit 0
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q && break; sleep $((RANDOM % 20 + 5)); done
+
+  after:
+    needs: [plan, extract]
+    if: always() && needs.plan.outputs.go == 'yes'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.ref_name }}" }
+      - name: Spend so far, and the next round while tenders and budget remain (at most 12 automatic rounds in 72 hours)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git pull -q origin "$GITHUB_REF_NAME" || true
+          python - <<'PY'
+          import json, os, glob
+          ids = json.load(open("tenders/bi/extract_hist_ids.json"))
+          usd = sum((json.load(open(f)).get("uso") or {}).get("usd") or 0 for f in glob.glob("tenders/bi/extract_hist/*.json"))
+          left = sum(1 for i in ids if not os.path.exists(f"tenders/bi/extract_hist/{i}.json"))
+          print(f"leídas {len(ids) - left} de {len(ids)}; gasto {usd:.2f} $ (~{usd / 1.04:.2f} EUR como máximo); tope 120 EUR")
+          open(os.environ["GITHUB_ENV"], "a").write(f"LEFT={left}\n")
+          PY
+          if [ ! -f tenders/bi/extract_hist_ids.json ]; then echo "go=no" >> "$GITHUB_OUTPUT"; echo "todavía no hay lista (bi-hist-raw.yml)";
+          elif [ -f tenders/bi/tope_alcanzado.json ]; then echo "tope alcanzado: no se lanzan más rondas"; exit 0; fi
+          AUTO=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/bi-extract-hist.yml/runs?created=>=$(date -u -d '72 hours ago' +%Y-%m-%dT%H:%M:%SZ)&per_page=100" --jq '.total_count')
+          if [ "$LEFT" -gt 0 ] && [ "$AUTO" -lt 12 ]; then gh workflow run bi-extract-hist.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"; fi

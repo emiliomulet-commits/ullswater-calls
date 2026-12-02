@@ -9,7 +9,11 @@ solvency and, when the resolution / minutes are published, every bidder with its
   python tools/bi_extract.py pickall <db.sqlite> <out ids.json>   all 2026 tenders, awarded first, then by amount
 
 Full run guards (env): BI_MAX_MINUTES (stop cleanly before the job limit), BI_BUDGET_USD (spend cap for this shard),
-BI_COMMIT_EVERY (commit and push the results every N tenders, so a cancelled job loses little).
+BI_COMMIT_EVERY (commit and push the results every N tenders, so a cancelled job loses little),
+BI_CAP_EUR (hard cap on the TOTAL spend of the whole job, all rounds and shards, in euros; Emilio's rule for the
+history reading: stop at 120 EUR). The $ to EUR conversion uses BI_EUR_USD (default 1.04, deliberately low so the
+cap in $ is never above the cap in EUR). Each shard gets an equal slice of what is left, so all shards together
+can never pass the cap; when it is reached the shard writes tenders/bi/tope_alcanzado.json and stops.
 
 Writes tenders/bi/extract/<id>.json ({"datos": …, "uso": tokens and $, "docs": what was read, "checks": automatic checks}).
 Reuses tools/ficha_ai.py for the document download (PLACSP WAF-proof), text by page and the Fluence call.
@@ -106,7 +110,7 @@ def get_follow(url, *a, **k):
 
 S.get = get_follow
 
-OUT = ROOT / "tenders" / "bi" / "extract"
+OUT = ROOT / os.environ.get("BI_OUT", "tenders/bi/extract")  # BI_OUT=tenders/bi/extract_hist for the 2019-2025 history
 PROMPT = (ROOT / "tenders" / "bi" / "prompt_extract.md").read_text(encoding="utf-8")
 DOC_CHARS = int(os.environ.get("BI_DOC_CHARS", "230000"))  # ~100k tokens of documents
 RES_CHARS = int(os.environ.get("BI_RES_CHARS", "70000"))    # of which results documents first
@@ -151,9 +155,29 @@ def pickall(db, out):
     print(len(rows), "ids")
 
 
+def prephist(months, out_entries, out_ids):
+    """History reading: join the raw entries kept by bi-hist-raw.yml (e-*.json.gz, only AI candidates) into one entries file
+    and list their ids, awarded first, then by amount (so if the spending cap stops the reading, the most useful are done)."""
+    raw, meta = {}, {}
+    for f in sorted(Path(months).rglob("e-*.json.gz")):
+        for k, (u, x) in json.loads(gzip.decompress(f.read_bytes())).items():
+            if u >= raw.get(k, ("", None))[0]:
+                raw[k] = (u, x)
+    for f in sorted(Path(months).rglob("m-*.json.gz")):
+        for k, (u, r) in json.loads(gzip.decompress(f.read_bytes())).items():
+            if k in raw and u >= meta.get(k, ("", None))[0]:
+                lic = r["licitacion"]
+                meta[k] = (u, lic.get("estado_codigo"), max(lic.get("presupuesto_sin_iva") or 0, lic.get("valor_estimado") or 0))
+    order = {"RES": 0, "ADJ": 0, "EV": 1, "PUB": 2}
+    keys = sorted(raw, key=lambda k: (order.get((meta.get(k) or ("", "", 0))[1], 3), -((meta.get(k) or ("", "", 0))[2] or 0)))
+    Path(out_entries).write_bytes(gzip.compress(json.dumps({k.rsplit("/", 1)[-1]: raw[k][1] for k in keys}, ensure_ascii=False).encode()))
+    Path(out_ids).write_text(json.dumps([k.rsplit("/", 1)[-1] for k in keys]))
+    print(len(keys), "tenders for the AI reading")
+
+
 def commit(msg):
     """Commit and push tenders/bi/extract (GitHub Actions), retrying on concurrent pushes."""
-    cmds = 'git add tenders/bi/extract && (git commit -qm "%s" || true) && for i in 1 2 3 4 5 6; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q && break; sleep $((RANDOM %% 20 + 5)); done' % msg
+    cmds = 'git add %s; git add tenders/bi/tope_alcanzado.json 2>/dev/null; (git commit -qm "%s" || true) && for i in 1 2 3 4 5 6; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q && break; sleep $((RANDOM %% 20 + 5)); done' % (OUT.relative_to(ROOT), msg)
     subprocess.run(["bash", "-c", cmds], cwd=ROOT, check=False)
 
 
@@ -275,6 +299,25 @@ def one(eid, xml):
     return rec
 
 
+def spent_total(ids_file):
+    """$ already spent on the tenders of this list (every round and shard), from the saved results."""
+    tot = 0.0
+    for eid in json.loads(Path(ids_file).read_text()):
+        f = OUT / f"{eid}.json"
+        if f.exists():
+            try:
+                tot += (json.loads(f.read_text()).get("uso") or {}).get("usd") or 0
+            except Exception:  # noqa: BLE001
+                pass
+    return tot
+
+
+def stop_flag(cap_eur, total):
+    f = ROOT / "tenders" / "bi" / "tope_alcanzado.json"
+    f.write_text(json.dumps({"tope_eur": cap_eur, "gastado_usd": round(total, 3),
+                             "fecha": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}))
+
+
 def run(entries, ids_file, shard, shards):
     E = json.loads(gzip.decompress(Path(entries).read_bytes()))
     ids = [i for k, i in enumerate(json.loads(Path(ids_file).read_text())) if k % shards == shard]
@@ -283,11 +326,26 @@ def run(entries, ids_file, shard, shards):
     stop_at = time.time() + 60 * float(os.environ.get("BI_MAX_MINUTES", "100000"))
     budget = float(os.environ.get("BI_BUDGET_USD", "1e9"))
     every = int(os.environ.get("BI_COMMIT_EVERY", "0"))
-    spent, done = 0.0, 0
+    cap_eur = float(os.environ.get("BI_CAP_EUR", "0") or 0)
+    if cap_eur:
+        cap_usd = cap_eur * float(os.environ.get("BI_EUR_USD", "1.04"))
+        total = spent_total(ids_file)
+        left = cap_usd - total
+        budget = min(budget, max(0.0, left) / shards)
+        print(f"tope total {cap_eur:.0f} EUR = {cap_usd:.2f} $; gastado hasta ahora {total:.3f} $; "
+              f"queda {left:.3f} $; esta parte puede gastar {budget:.3f} $", flush=True)
+        if left <= 0:
+            stop_flag(cap_eur, total)
+            return
+    spent, done, worst = 0.0, 0, 0.05
     for n, eid in enumerate(ids, 1):
         f = OUT / f"{eid}.json"
         if f.exists():
             continue
+        if cap_eur and spent + worst > budget:  # the next tender could pass the slice: stop before, never after
+            stop_flag(cap_eur, spent_total(ids_file))
+            print(f"stop: tope de gasto, spent {spent:.3f} $ on {done} tenders", flush=True)
+            break
         if time.time() > stop_at or spent >= budget:
             print(f"stop: {'time' if time.time() > stop_at else 'budget'} reached, spent {spent:.3f} $ on {done} tenders", flush=True)
             break
@@ -306,7 +364,9 @@ def run(entries, ids_file, shard, shards):
             print(f"{eid}: Fluence did not answer, left for the next run", flush=True)
             continue
         f.write_text(json.dumps(rec, ensure_ascii=False, separators=(",", ":")))
-        spent += (rec.get("uso") or {}).get("usd") or 0
+        cost = (rec.get("uso") or {}).get("usd") or 0
+        spent += cost
+        worst = max(worst, cost)
         done += 1
         if every and done % every == 0:
             commit(f"BI: extracción IA, parte {shard} ({done})")
@@ -322,5 +382,7 @@ if __name__ == "__main__":
         pick(sys.argv[2], int(sys.argv[3]), sys.argv[4])
     elif sys.argv[1] == "pickall":
         pickall(sys.argv[2], sys.argv[3])
+    elif sys.argv[1] == "prephist":
+        prephist(sys.argv[2], sys.argv[3], sys.argv[4])
     else:
         run(sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5]))

@@ -1,0 +1,81 @@
+name: BI - prepare the AI reading of historic IT tenders 2019-2025
+
+# Reads every monthly PLACSP zip again (2019-01 to the last closed month) and keeps the full Atom entry only of the tenders
+# the AI will read: first published 2019-2025, main CPV is IT, more than 200,000 EUR. Joins them into the artifact
+# entries-ti-hist, writes the ordered id list (tenders/bi/extract_hist_ids.json) and starts bi-extract-hist.yml.
+# No AI, no cost. Started by a push that changes tenders/bi/hist_raw.json.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["tenders/bi/hist_raw.json"]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: bi-hist-raw
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      ym: ${{ steps.p.outputs.ym }}
+    steps:
+      - id: p
+        run: python3 -c "import datetime as d;t=d.date.today();print('ym='+str([f'{y}{m:02d}' for y in range(2019,t.year+1) for m in range(1,13) if (y,m)<(t.year,t.month)]).replace(\"'\",'\"'))" >> "$GITHUB_OUTPUT"
+
+  month:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        feed: [placsp, agregadas]
+        ym: ${{ fromJSON(needs.plan.outputs.ym) }}
+    env: { BI_YEARS: "2019-2025", BI_LIGHT: "1", BI_RAW: "ai" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python tenders/bi/build_db_2026.py month ${{ matrix.feed }} ${{ matrix.ym }} m-${{ matrix.feed }}-${{ matrix.ym }}.json.gz
+      - uses: actions/upload-artifact@v4
+        with: { name: "hr-${{ matrix.feed }}-${{ matrix.ym }}", path: "*-*.json.gz", retention-days: 14 }
+
+  prepare:
+    needs: month
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v4
+        with: { path: months, pattern: "hr-*" }
+      - run: |
+          mkdir -p entries
+          python tools/bi_extract.py prephist months entries/entries_ti_hist.json.gz tenders/bi/extract_hist_ids.json
+          ls -la entries
+      - uses: actions/upload-artifact@v4
+        with: { name: "entries-ti-hist", path: "entries/", retention-days: 90 }
+      - name: Save the id list and start the AI reading
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          python - <<'PY'
+          import json, os
+          f = "tenders/bi/extract_hist.json"
+          c = json.load(open(f)) if os.path.exists(f) else {"shards": 5, "ronda": 0}
+          c["entries_run"] = int(os.environ["GITHUB_RUN_ID"])
+          json.dump(c, open(f, "w"), ensure_ascii=False, indent=1)
+          PY
+          git add tenders/bi/extract_hist_ids.json tenders/bi/extract_hist.json
+          git commit -qm "BI histórico: lista de licitaciones TI 2019-2025 para la lectura IA" || true
+          for i in 1 2 3 4 5 6; do git pull -q --no-rebase origin "$GITHUB_REF_NAME" && git push -q && break; sleep $((RANDOM % 20 + 5)); done
+          gh workflow run bi-extract-hist.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"

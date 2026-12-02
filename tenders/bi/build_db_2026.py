@@ -46,6 +46,13 @@ _Y = os.environ.get("BI_YEARS", YEAR).split("-")
 YEARS = tuple(str(y) for y in range(int(_Y[0]), int(_Y[-1]) + 1))
 TAG = os.environ.get("BI_TAG", "ti_2026")
 LIGHT = os.environ.get("BI_LIGHT") == "1"
+# BI_RAW=ai (with BI_LIGHT): keep the raw Atom entry only of the tenders the AI will read (main CPV is IT, more than 200,000 EUR)
+RAW_AI = os.environ.get("BI_RAW") == "ai"
+
+
+def ai_candidate(rec):
+    lic = rec["licitacion"]
+    return lic.get("ti_senal") == 3 and max(lic.get("presupuesto_sin_iva") or 0, lic.get("valor_estimado") or 0) > 200000
 STATUS = {"PRE": "Anuncio previo", "PUB": "En plazo", "EV": "Pendiente de adjudicación", "ADJ": "Adjudicada",
           "RES": "Resuelta", "ANUL": "Anulada"}
 RESULT = {"1": "Adjudicado provisionalmente", "2": "Adjudicado definitivamente", "3": "Desierto", "4": "Desistimiento",
@@ -298,7 +305,9 @@ def month(feed, ym, out):
     print(f"{feed} {ym}: {size / 1e6:.0f} MB, {n:,} entries, {len(best):,} IT tenders of {YEARS[0]}-{YEARS[-1]}, {bad} errors, {time.time() - t0:.0f}s")
     Path(out).write_bytes(gzip.compress(json.dumps({k: [u, r] for k, (u, r, _) in best.items()}, ensure_ascii=False).encode()))
     # the full Atom entry of each tender (documents and all), for the AI extraction (tools/bi_extract.py)
-    if LIGHT:
+    if LIGHT and RAW_AI:
+        best = {k: v for k, v in best.items() if ai_candidate(v[1])}
+    elif LIGHT:
         return
     Path(out.replace("m-", "e-", 1)).write_bytes(gzip.compress(json.dumps({k: [u, x] for k, (u, _, x) in best.items()}, ensure_ascii=False).encode()))
 
