@@ -1,0 +1,300 @@
+{
+ "schema": 1,
+ "id": "21027165",
+ "reviewed": "2026-12-02",
+ "title": "Consolidación y estabilización del terreno en la calle Capallón, Zújar",
+ "buyer": "Ayuntamiento de Zújar",
+ "buyer_key": "Alcaldía del Ayuntamiento de Zújar",
+ "province": "Granada",
+ "cpv": "45200000",
+ "ref": "131/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=66X%2B8Frq9nNPpzdqOdhuWg%3D%3D",
+ "deadline": "2026-12-20",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-08",
+ "questions_cite": "PCAP p.31",
+ "opening_days": null,
+ "opening_cite": "El pliego no indica fecha de apertura; la Mesa de Contratación valora las ofertas (PCAP p.32)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Consolidación y estabilización del terreno en la calle Capallón, Barrio Capallón Tercero",
+   "budget": 101515.51,
+   "months": 3
+  }
+ ],
+ "lots_cite": "PCAP p.2 · PCAP p.7 · ANX p.98",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.2 · PCAP p.7",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años ≥ 1,5 × 101.515,51 € = 152.273,27 €",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.18",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Obras similares en los últimos 5 años ≥ 70 % del valor estimado = 71.060,86 €",
+   "question": "¿Cuánto has facturado en obras similares en los últimos 5 años?",
+   "unit": "€",
+   "cite": "PCAP p.19",
+   "proof": "Certificados de buena ejecución con importe, fechas y lugar"
+  },
+  {
+   "id": "similar_count",
+   "kind": "number_min",
+   "min": 2,
+   "label": "Número de obras similares",
+   "rule": "Al menos 2 obras similares en los últimos 5 años",
+   "question": "¿Cuántas obras similares has ejecutado en los últimos 5 años?",
+   "unit": "",
+   "cite": "PCAP p.19",
+   "proof": "Certificados de buena ejecución"
+  },
+  {
+   "id": "rolece",
+   "kind": "yesno",
+   "label": "Registro ROLECE",
+   "rule": "Inscripción en ROLECE en la fecha final de presentación",
+   "question": "¿Está tu empresa inscrita en ROLECE y con los datos actualizados?",
+   "cite": "PCAP p.17",
+   "proof": "Certificado de inscripción"
+  }
+ ],
+ "classification": {
+  "group": "A",
+  "subgroup": "",
+  "category": "1",
+  "required": false,
+  "cite": "PCAP p.18",
+  "note": "No es obligatoria por valor < 500.000 €; se admite como sustitutiva de la solvencia"
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 70,
+   "formula": "linear_min",
+   "how": "Máximo para la oferta más baja no anormal y 0 para la que iguale el presupuesto. La fórmula escrita es Pi = (Plic × OFi)/(Plic × OFmin), que no da 70 puntos; el texto además habla de 94 y 95. Hay que preguntar.",
+   "cite": "PCAP p.21"
+  },
+  {
+   "id": "guarantee",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 10,
+   "question": "¿Cuántos años de garantía ofreces?",
+   "options": [
+    {
+     "label": "1 año (mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "2 años",
+     "pts": 5
+    },
+    {
+     "label": "3 años",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.21–22"
+  },
+  {
+   "id": "deadline",
+   "kind": "choice",
+   "name": "Reducción del plazo de ejecución",
+   "pts": 20,
+   "question": "¿Cuánto reduces el plazo de ejecución?",
+   "options": [
+    {
+     "label": "3 meses (sin reducción)",
+     "pts": 0
+    },
+    {
+     "label": "1 mes menos",
+     "pts": 10
+    },
+    {
+     "label": "2 meses menos",
+     "pts": 20
+    }
+   ],
+   "cite": "PCAP p.22"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.23",
+  "note": "Con 1 oferta, más de 25 puntos porcentuales bajo el presupuesto; con 2, más de 20; con 3 o más, más de 10 bajo la media; y siempre más de 25. Justificación en 5 días hábiles."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 60,
+  "note": "Estimación: visita, mediciones, precios de escollera y redes, y preparación del sobre único"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.4 · PCAP p.24",
+  "note": "El pliego dice 5 % del presupuesto base sin IVA en la p. 4 y 5 % del precio final ofertado en la p. 24. Es una contradicción."
+ },
+ "risk_flags": [
+  {
+   "id": "subrogation",
+   "label": "Subrogación de personal sin número ni coste en las páginas recibidas",
+   "cite": "PCAP p.4",
+   "weight": 3
+  },
+  {
+   "id": "penalty",
+   "label": "Penalidades por demora e indemnización por pérdida de subvención",
+   "cite": "PCAP p.4",
+   "weight": 3
+  },
+  {
+   "id": "formula",
+   "label": "Fórmula del precio mal escrita (70 frente a 94/95)",
+   "cite": "PCAP p.21",
+   "weight": 3
+  },
+  {
+   "id": "guarantee",
+   "label": "Garantía definitiva con dos bases de cálculo distintas",
+   "cite": "PCAP p.4 · PCAP p.24",
+   "weight": 2
+  },
+  {
+   "id": "deadline",
+   "label": "Plazo de 3 meses y ampliación limitada por la subvención al 30/09/2027",
+   "cite": "PCAP p.3 · PCAP p.11",
+   "weight": 2
+  },
+  {
+   "id": "quality",
+   "label": "Control de calidad de producción a cargo del contratista, con laboratorio acreditado",
+   "cite": "ANX4 p.96",
+   "weight": 1
+  },
+  {
+   "id": "land",
+   "label": "Afección a tres parcelas privadas, una con trámite edictal",
+   "cite": "PCAP p.7",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Artículo 75 LCSP; el tercero responde solidariamente de la solvencia económica y financiera",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.17 · PCAP p.19–20 · PCAP p.4"
+ },
+ "specific_checks": [
+  {
+   "text": "El sobre único no puede incluir documentación que no se pida; la proposición económica debe seguir el Anexo II",
+   "cite": "PCAP p.29"
+  },
+  {
+   "text": "Si tu oferta es anormal, tienes 5 días hábiles para justificarla",
+   "cite": "PCAP p.23"
+  },
+  {
+   "text": "La subrogación de personal es obligación; pide el anexo antes de ofertar",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "La garantía definitiva se constituye en 7 días hábiles desde la notificación",
+   "cite": "PCAP p.24"
+  },
+  {
+   "text": "El plazo de ejecución empieza el día siguiente al acta de replanteo, que se firma en 15 días desde el contrato",
+   "cite": "PCAP p.13"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Pregunta por la fórmula del precio, la garantía definitiva y la subrogación",
+   "cite": "PCAP p.21 · PCAP p.24 · PCAP p.4",
+   "help": "Preguntas del diagnóstico"
+  },
+  {
+   "when": -10,
+   "task": "Comprueba ROLECE, facturación de 152.273,27 € y 2 obras similares por 71.060,86 €",
+   "cite": "PCAP p.17–19",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -8,
+   "task": "Pide precios de escollera, transporte, redes y laboratorio",
+   "cite": "ANX p.98",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -5,
+   "task": "Rellena Anexo I, Anexo II, Anexo III y Anexo IV",
+   "cite": "PCAP p.29–30",
+   "help": "Checklist de la oferta"
+  },
+  {
+   "when": -2,
+   "task": "Firma electrónicamente y sube el sobre único a la PLACSP",
+   "cite": "PCAP p.29",
+   "help": "Checklist de la oferta"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El criterio de precio dice 70 puntos, pero el texto habla de 94 y 95 puntos y la fórmula Pi = (Plic × OFi)/(Plic × OFmin) no da 70 puntos",
+   "cite": "PCAP p.21"
+  },
+  {
+   "text": "La garantía definitiva se calcula en la p. 4 sobre el presupuesto base sin IVA y en la p. 24 sobre el precio final ofertado",
+   "cite": "PCAP p.4 · PCAP p.24"
+  },
+  {
+   "text": "La p. 3 habla de «plazo inicial de 2 meses y medio», pero el plazo es de 3 meses",
+   "cite": "PCAP p.3 · PCAP p.11"
+  },
+  {
+   "text": "La p. 22 dice «hasta un total de 95 puntos», aunque el total es 100",
+   "cite": "PCAP p.22"
+  },
+  {
+   "text": "El cuadro de características dice que hay subrogación, pero no se incluye el anexo con trabajadores y coste",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "Las condiciones especiales de ejecución se remiten a la cláusula 43, que no está incluida",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "El PPT dice que la clasificación «NO PROCEDE», pero el PCAP admite el Grupo A categoría 1 como sustitutiva de la solvencia",
+   "cite": "PPT p.2 · PCAP p.18"
+  }
+ ]
+}
