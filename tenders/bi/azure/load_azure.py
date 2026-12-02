@@ -216,7 +216,16 @@ def load_dgrcc(con, folder):
         load(cur, "cb_catalogo", ["acuerdo_id", "acuerdo", "referencia", "lote", "descripcion", "precio_sin_iva", "empresa", "excluida"], rows)
     H = rd("detalle_hist.json.gz")  # 2019-2026 IT second tenders: invited and bidding companies (DGRCC research thread)
     if H:
-        num = lambda x: float(x) if x not in (None, "") else None
+        def num(x):  # some values are "1.234,56", "1234.56" or junk like ",\r\n   "
+            t = re.sub(r"[^\d,.\-]", "", str(x or ""))
+            if "," in t and "." in t:
+                t = t.replace(".", "").replace(",", ".") if t.rfind(",") > t.rfind(".") else t.replace(",", "")
+            elif "," in t:
+                t = t.replace(",", ".")
+            try:
+                return float(t)
+            except ValueError:
+                return None
         rows, ofs = [], []
         for i, d in H.items():
             inv, ofe = d.get("inv") or [], d.get("ofe") or []
