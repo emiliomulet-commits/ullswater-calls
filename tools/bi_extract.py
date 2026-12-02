@@ -261,8 +261,13 @@ def one(eid, xml):
     cfs = next(e for e in entry if S.local(e.tag) == "ContractFolderStatus")
     ds = S.docs_of(cfs)
     t0 = time.time()
-    idx, parts = FA.fetch(eid, entry, cfs, ds)
     reg = REGIONAL / f"{eid}.json.gz"
+    pc = reg.exists() and json.loads(gzip.decompress(reg.read_bytes())).get("origen", "").startswith("PC")
+    if pc:  # PLACSP rejects these from the cloud: the documents were downloaded from Emilio's PC (tools/bi_bloqueadas.py)
+        pp = next((e for e in cfs if S.local(e.tag) == "ProcurementProject"), cfs)
+        idx, parts = {"id": eid, "title": S.first(pp, "Name"), "buyer": S.buyer_of(cfs), "docs": []}, []
+    else:
+        idx, parts = FA.fetch(eid, entry, cfs, ds)
     if not parts and reg.exists():  # no documents on PLACSP: the regional platform's page and documents, read beforehand
         parts = json.loads(gzip.decompress(reg.read_bytes()))["docs"]
         idx["docs"] = [{"kind": "Regional", "name": p["name"], "file": None, "pages": len(p["pages"]), "codes": [p["code"]]} for p in parts]
