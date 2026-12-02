@@ -1,0 +1,365 @@
+{
+ "schema": 1,
+ "id": "21026972",
+ "reviewed": "2026-12-02",
+ "title": "Obra de la Oficina de Información Turística de Fañabé, Costa Adeje",
+ "buyer": "Consejería Insular de Turismo, Acción Exterior y Relaciones Institucionales del Cabildo Insular de Tenerife",
+ "buyer_key": "Consejería Insular de Turismo, Acción Exterior y Relaciones Institucionales del Cabildo Insular de Tenerife",
+ "province": "Santa Cruz de Tenerife",
+ "cpv": "45000000",
+ "ref": "E[PHONE_3_FLUENCE_REDACTED]",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=7z%2BAkqVeJ2o4NavIWzMcHA%3D%3D",
+ "deadline": "2026-12-28",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "PCAP p.10",
+ "opening_days": null,
+ "opening_cite": "PCAP p.9 (no se fija fecha; si no se alcanzan 8 puntos no se abre el archivo 3)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 35,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Oficina de Información Turística de Fañabé, Costa Adeje",
+   "budget": 578485.93,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.3 · PCAP p.15 · PCAP p.25",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.15",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación",
+   "rule": "Grupo C, subgrupo 3, categoría 3 (R.D. 773/2015), obligatoria",
+   "question": "¿Tiene tu empresa la clasificación C3 categoría 3 en vigor?",
+   "cite": "PCAP p.4 · PCAP p.19",
+   "proof": "Certificado de clasificación del Registro Oficial de Licitadores (ROLECE)"
+  },
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos el 70 % del presupuesto del lote: 404.940,15 €",
+   "question": "¿Cuál fue tu volumen de negocio en tu mejor año de los 3 últimos?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Obras del mismo grupo o subgrupo por al menos el 70 % del presupuesto del lote en el mejor año de los últimos 5: 404.940,15 €",
+   "question": "¿Cuánto has facturado en obras similares en tu mejor año de los últimos 5?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Certificados de buena ejecución de los clientes (Anexo V)"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Ingeniero de Caminos, Canales y Puertos, Civil o Técnico de Obras Públicas con 3 años como jefe de obra y 50 % de dedicación; encargado con 5 años y 100 %; no puede ser la misma persona",
+   "question": "¿Tienes un ingeniero con 3 años como jefe de obra y un encargado con 5 años, con dedicación del 50 % y 100 % respectivamente?",
+   "cite": "PCAP p.7 · PCAP p.22",
+   "proof": "Títulos, currículos y declaración responsable"
+  },
+  {
+   "id": "attention",
+   "kind": "yesno",
+   "label": "Atención al público",
+   "rule": "Una persona del equipo técnico atenderá al público y a los comerciantes y hoteleros de la zona",
+   "question": "¿Puedes designar a una persona del equipo para atender al público y a los comerciantes?",
+   "cite": "PCAP p.7 · PCAP p.23",
+   "proof": "Declaración responsable y organigrama"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguros",
+   "rule": "El pliego no lo indica en las páginas recibidas",
+   "question": "¿Puedes aportar los seguros que exija el pliego?",
+   "cite": "PCAP p.22",
+   "proof": "Pólizas y recibos"
+  }
+ ],
+ "classification": {
+  "group": "C",
+  "subgroup": "3",
+  "category": "3",
+  "required": true,
+  "cite": "PCAP p.19"
+ },
+ "roles": [
+  {
+   "id": "engineer",
+   "label": "Ingeniero de Caminos, Canales y Puertos, Civil o Técnico de Obras Públicas",
+   "short": "jefe de obra"
+  },
+  {
+   "id": "foreman",
+   "label": "Encargado de obras",
+   "short": "encargado"
+  }
+ ],
+ "roles_question": "¿Cuántos años de experiencia acredita cada técnico en obras de igual naturaleza?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Precio",
+   "pts": 40,
+   "formula": "cube_root",
+   "how": "40 puntos a la oferta más baja admitida y 0 a la que iguale el presupuesto de licitación; el resto con una fórmula no lineal de raíz cúbica",
+   "cite": "PCAP p.26–27"
+  },
+  {
+   "id": "improvement",
+   "kind": "choice",
+   "name": "Mejora a la actuación",
+   "pts": 20,
+   "question": "¿Ofertas la mejora sin coste para la Administración?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí, ejecuto la mejora sin coste",
+     "pts": 20
+    }
+   ],
+   "cite": "PCAP p.27",
+   "note": "El contenido de la mejora no está incluido en las páginas recibidas."
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Mayor plazo de garantía",
+   "pts": 5,
+   "question": "¿Amplías el plazo de garantía?",
+   "options": [
+    {
+     "label": "No amplío",
+     "pts": 0
+    },
+    {
+     "label": "Amplío hasta 2 años",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.26 · PCAP p.100",
+   "note": "El Anexo XIV permite indicar entre 1 y 2 años; el reparto de puntos no está detallado."
+  },
+  {
+   "id": "technical",
+   "kind": "judgement",
+   "name": "Estudio técnico del proyecto y programa de trabajo",
+   "pts": 30,
+   "how": "30 puntos; sin límite de páginas en las páginas recibidas",
+   "cite": "PCAP p.26"
+  },
+  {
+   "id": "environment",
+   "kind": "judgement",
+   "name": "Programación y planificación previa de eficiencia energética y gestión de residuos",
+   "pts": 5,
+   "how": "5 puntos; criterio medioambiental",
+   "cite": "PCAP p.26"
+  }
+ ],
+ "judgement_threshold": {
+  "pct": 22.86,
+  "pts": 8,
+  "note": "Si no se alcanzan 8 puntos en los criterios no evaluables por fórmula, la oferta se excluye y no se abre el archivo 3.",
+  "cite": "PCAP p.9"
+ },
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.9",
+  "note": "Remite a la cláusula 16, que no está incluida en las páginas recibidas."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 200,
+  "note": "Estimación: estudio del proyecto, memoria técnica, programa de trabajo y documentación administrativa"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "provisional_pct": 0,
+  "cite": "PCAP p.4"
+ },
+ "risk_flags": [
+  {
+   "id": "threshold",
+   "label": "Exclusión si no se alcanzan 8 puntos en los criterios no evaluables por fórmula",
+   "cite": "PCAP p.9",
+   "weight": 3
+  },
+  {
+   "id": "improvement",
+   "label": "Mejora de 20 puntos sin detalle en las páginas recibidas",
+   "cite": "PCAP p.27",
+   "weight": 3
+  },
+  {
+   "id": "classification",
+   "label": "Clasificación C3 categoría 3 obligatoria",
+   "cite": "PCAP p.4 · PCAP p.19",
+   "weight": 3
+  },
+  {
+   "id": "no_revision",
+   "label": "Sin revisión de precios: riesgo a ventura",
+   "cite": "PCAP p.11 · PCAP p.25",
+   "weight": 2
+  },
+  {
+   "id": "site",
+   "label": "Obra en paseo marítimo con ruido, accesos y carteles",
+   "cite": "PPT p.3",
+   "weight": 2
+  },
+  {
+   "id": "formula",
+   "label": "Fórmula de precio no incluida (imagen)",
+   "cite": "PCAP p.27",
+   "weight": 1
+  },
+  {
+   "id": "guarantee",
+   "label": "Garantía complementaria contradictoria",
+   "cite": "PCAP p.4",
+   "weight": 1
+  },
+  {
+   "id": "missing",
+   "label": "Faltan cláusulas 16, 28, 29, 30 y 36",
+   "cite": "PCAP p.9 · PCAP p.11 · PCAP p.12",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admiten medios externos con compromiso escrito y responsabilidad solidaria",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.5–6 · PCAP p.19 · PCAP p.11"
+ },
+ "specific_checks": [
+  {
+   "text": "El archivo 2 no puede contener ningún dato de precio: la exclusión es automática",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "Si no se alcanzan 8 puntos en los criterios no evaluables por fórmula, no se abre el archivo 3",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "En UTE, todos los miembros deben estar clasificados como empresas de obras",
+   "cite": "PCAP p.4 · PCAP p.19"
+  },
+  {
+   "text": "La adscripción de medios es obligación esencial; incumplirla puede resolver el contrato",
+   "cite": "PCAP p.8 · PCAP p.23"
+  },
+  {
+   "text": "El IGIC se factura como inversión del sujeto pasivo: el contratista no lo percibe",
+   "cite": "PCAP p.24"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -25,
+   "task": "Comprueba la clasificación C3 categoría 3 y pide el certificado del ROLECE",
+   "cite": "PCAP p.4 · PCAP p.19",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -20,
+   "task": "Decide si vas solo o en UTE y prepara el DEUC y el Anexo I",
+   "cite": "ANX p.1 · PCAP p.14",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -15,
+   "task": "Cierra la memoria técnica y el programa de trabajo (archivo 2)",
+   "cite": "PCAP p.9",
+   "help": "Guía de la memoria técnica"
+  },
+  {
+   "when": -10,
+   "task": "Prepara la proposición económica y los Anexos XIII y XIV (archivo 3)",
+   "cite": "PCAP p.9 · PCAP p.99–100",
+   "help": "Baja recomendada"
+  },
+  {
+   "when": -3,
+   "task": "Revisa que el archivo 2 no lleva precio y firma electrónicamente",
+   "cite": "PCAP p.9",
+   "help": "Checklist de la oferta"
+  },
+  {
+   "when": -1,
+   "task": "Presenta los 3 archivos por la Plataforma antes de las 23:59",
+   "cite": "PCAP p.10",
+   "help": "Plataforma de Contratación"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP dice BOP nº 100 en la p.1 y BOP nº 101 en la p.5; el PPT dice BOP nº 100",
+   "cite": "PCAP p.1 · PCAP p.5 · PPT p.2"
+  },
+  {
+   "text": "El PCAP habla de proyecto de 27 de junio de 2025 y actualización de julio de 2026; el PPT dice enero de 2024 y actualización de julio de 2025",
+   "cite": "PCAP p.1 · PPT p.1"
+  },
+  {
+   "text": "La garantía complementaria se marca «NO» y a la vez «5 % del precio final»",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "El umbral mínimo se marca «No se establece» y «Sí se establece un umbral de 8 puntos»",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "La fórmula del precio aparece como imagen y no se puede copiar; solo se describe como raíz cúbica",
+   "cite": "PCAP p.27"
+  },
+  {
+   "text": "La mejora de 20 puntos y el reparto del plazo de garantía no están detallados",
+   "cite": "PCAP p.26–27 · PCAP p.100"
+  },
+  {
+   "text": "Faltan las cláusulas 16 (baja anormal), 28 (penalidades), 29 (condiciones especiales), 30 (subcontratación) y 36 (garantía)",
+   "cite": "PCAP p.9 · PCAP p.11 · PCAP p.12 · PCAP p.13"
+  },
+  {
+   "text": "El sistema de precio ofrece precios unitarios, tanto alzado o combinación sin marcar",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "Variantes y mejoras aparecen con «No» y «Sí» a la vez",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "La tramitación enumera anticipada, ordinaria y urgente sin marcar",
+   "cite": "PCAP p.2"
+  }
+ ]
+}

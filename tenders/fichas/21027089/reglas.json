@@ -1,0 +1,274 @@
+{
+ "schema": 1,
+ "id": "21027089",
+ "reviewed": "2026-12-02",
+ "title": "Plan de Asfaltado 2027 en Los Barrios (Cádiz)",
+ "buyer": "Ayuntamiento de Los Barrios",
+ "buyer_key": "Alcaldía del Ayuntamiento de Los Barrios",
+ "province": "Cádiz",
+ "cpv": "45233222",
+ "ref": "95/2026; 2026/ICO_01/000100",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=%2BU576mWmON1LAIVZdUs8KA%3D%3D",
+ "deadline": "2026-12-27",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-15",
+ "questions_cite": "PCAP p.52",
+ "opening_days": null,
+ "opening_cite": "PCAP p.10 (no se celebra acto público de apertura; valoración automática)",
+ "platform": "Perfil del Contratante del Ayuntamiento de Los Barrios (sede electrónica) y Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Plan de Asfaltado 2027 en Los Barrios (obra completa)",
+   "budget": 2460809.08,
+   "months": 2
+  }
+ ],
+ "lots_cite": "PCAP p.4 · PCAP p.43 · PCAP p.45",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.4",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación",
+   "rule": "Grupo G, subgrupo 4 (viales y pistas con firmes de mezclas bituminosas), categoría 5, en vigor",
+   "question": "¿Tiene tu empresa la clasificación G-4 categoría 5 o superior, en vigor?",
+   "cite": "PCAP p.62 · PCAP p.43",
+   "proof": "Certificación de clasificación de contratista (ROLECE o registro de contratistas)"
+  },
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 3691213.62,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor de los tres últimos ejercicios cerrados de al menos 1,5 veces el valor estimado: 3.691.213,62 €",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los tres últimos ejercicios cerrados?",
+   "unit": "€",
+   "cite": "PCAP p.46",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil o registro equivalente"
+  },
+  {
+   "id": "adscription",
+   "kind": "yesno",
+   "label": "Adscripción de medios",
+   "rule": "El Sobre A incluye una declaración responsable de compromiso de adscripción de medios y hay penalidad por incumplirla, aunque el cuadro marque «NO»",
+   "question": "¿Puedes firmar el compromiso de adscripción de medios que pide el Sobre A?",
+   "cite": "PCAP p.9 · PCAP p.53 · PCAP p.60",
+   "proof": "Declaración responsable firmada"
+  }
+ ],
+ "classification": {
+  "group": "G",
+  "subgroup": "4",
+  "category": "5",
+  "required": true,
+  "cite": "PCAP p.62"
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 80,
+   "formula": "proportional",
+   "how": "Px = 80 × (oferta más baja ÷ tu oferta): la más barata se lleva los 80 puntos y el resto baja en proporción inversa a su precio",
+   "cite": "PCAP p.48–49"
+  },
+  {
+   "id": "plazo",
+   "kind": "choice",
+   "name": "Reducción del plazo de ejecución",
+   "pts": 20,
+   "question": "¿Qué plazo de ejecución ofreces, sabiendo que el pliego fija 2 meses y que el plazo ofertado se convierte en obligación?",
+   "options": [
+    {
+     "label": "2 meses (sin reducción)",
+     "pts": 10
+    },
+    {
+     "label": "1,5 meses",
+     "pts": 13
+    },
+    {
+     "label": "1 mes",
+     "pts": 20
+    }
+   ],
+   "how": "Puntos = 20 × (menor plazo ofertado ÷ tu plazo). Los valores de las opciones suponen que la mejor oferta reduce a 1 mes; si nadie reduce, todos se llevan los 20.",
+   "note": "Los puntos dependen de las demás ofertas. El pliego considera anormal un plazo «menor de 1 mes».",
+   "cite": "PCAP p.48–50"
+  }
+ ],
+ "judgement_threshold": null,
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 25,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.49–50",
+  "note": "El pliego no fija cifras propias: remite al artículo 85 del RGLCAP (25 puntos porcentuales por debajo de la media, interpretación nuestra) y añade, para el criterio de plazo, el límite «menor de 1 mes». Conviene confirmarlo con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 90,
+  "note": "Estimación: medición de calles, precios de aglomerado y subcontratas y preparación de los dos sobres (no hay memoria técnica)"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.7 · PCAP p.48"
+ },
+ "risk_flags": [
+  {
+   "id": "plazo",
+   "label": "Solo 2 meses para 2,46 M€ de asfalto, con penalidad por demora",
+   "cite": "PCAP p.55 · PCAP p.60",
+   "weight": 3
+  },
+  {
+   "id": "anticipada",
+   "label": "Tramitación anticipada: la adjudicación depende de que exista crédito en 2027",
+   "cite": "PCAP p.4 · PCAP p.45",
+   "weight": 2
+  },
+  {
+   "id": "anormal_plazo",
+   "label": "Un plazo ofertado «menor de 1 mes» se considera anormalmente bajo",
+   "cite": "PCAP p.49–50",
+   "weight": 2
+  },
+  {
+   "id": "penalidades",
+   "label": "0,60 € por cada 1.000 € del precio por cinco incumplimientos distintos",
+   "cite": "PCAP p.60–61",
+   "weight": 2
+  },
+  {
+   "id": "cobro",
+   "label": "Certificaciones mensuales con 30 días para aprobar y 30 para pagar, y tope de la anualidad de 2027",
+   "cite": "PCAP p.15–16",
+   "weight": 2
+  },
+  {
+   "id": "adscripcion",
+   "label": "Adscripción de medios: el cuadro dice que no, pero el Sobre A la pide y hay penalidad",
+   "cite": "PCAP p.53 · PCAP p.9 · PCAP p.60",
+   "weight": 1
+  },
+  {
+   "id": "sin_revision",
+   "label": "Sin revisión de precios en un plazo de ejecución tan corto",
+   "cite": "PCAP p.58",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite: el Sobre A pide el compromiso escrito de las entidades cuyas capacidades se usen (integración de solvencia)",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.9 · PCAP p.6 · PCAP p.59"
+ },
+ "specific_checks": [
+  {
+   "text": "La oferta económica y el plazo van en el Sobre B; el Sobre A es solo documentación administrativa",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "El plazo que ofertes sustituye al del pliego y su incumplimiento se penaliza con 0,60 € por cada 1.000 € del precio",
+   "cite": "PCAP p.4 · PCAP p.60"
+  },
+  {
+   "text": "El programa de trabajo se presenta en 10 días desde la formalización; si no está, el Ayuntamiento puede no dar curso a las certificaciones sin intereses de demora",
+   "cite": "PPT p.7"
+  },
+  {
+   "text": "Los permisos, boletines y legalizaciones son a tu costa y hay que entregarlos antes de la recepción",
+   "cite": "PPT p.4"
+  },
+  {
+   "text": "La oferta no puede superar el presupuesto base de 2.460.809,08 € sin IVA",
+   "cite": "PCAP p.45"
+  },
+  {
+   "text": "Las omisiones, errores o tachaduras que impidan conocer la oferta la excluyen",
+   "cite": "PCAP p.9"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -24,
+   "task": "Comprueba la clasificación G-4 categoría 5 y la facturación de 3.691.213,62 €",
+   "cite": "PCAP p.62 · PCAP p.46",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -18,
+   "task": "Recorre las calles y pide precios de mezcla bituminosa, fresado, señalización y pluviales",
+   "cite": "PPT p.3 · PCAP p.42",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -15,
+   "task": "Último día para enviar preguntas (adscripción de medios y umbral de anormalidad del plazo)",
+   "cite": "PCAP p.52",
+   "help": "Plantilla de preguntas"
+  },
+  {
+   "when": -6,
+   "task": "Firma el DEUC (Anexo I), el Anexo VII y la declaración de adscripción de medios (sobre A)",
+   "cite": "PCAP p.9 · PCAP p.62",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Cierra el Anexo II/III con el precio y el plazo ofertado (sobre B)",
+   "cite": "PCAP p.62 · PCAP p.48–49",
+   "help": "Baja y plazo recomendados"
+  },
+  {
+   "when": -1,
+   "task": "Presenta por la sede electrónica y guarda el justificante",
+   "cite": "PCAP p.51",
+   "help": "Checklist de la oferta"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El Sobre A pide declaración responsable de adscripción de medios y el cuadro de penalidades la castiga, pero el cuadro marca «COMPROMISO DE ADSCRIPCIÓN: NO»",
+   "cite": "PCAP p.9 · PCAP p.53 · PCAP p.60"
+  },
+  {
+   "text": "La solvencia técnica no aparece detallada: el cuadro solo recoge la económica y la página 47 no está entre los documentos",
+   "cite": "PCAP p.46 · PCAP p.62"
+  },
+  {
+   "text": "El umbral de baja anormal se remite al artículo 85 del RGLCAP sin cifras propias y añade un límite para el plazo («menor de 1 mes») sin explicarlo",
+   "cite": "PCAP p.49–50"
+  },
+  {
+   "text": "El pliego técnico da el presupuesto máximo «mejorable» con IVA (2.977.578,99 €) y el PCAP licita 2.460.809,08 € sin IVA",
+   "cite": "PPT p.8 · PCAP p.45"
+  },
+  {
+   "text": "El PPT habla de «plazo parcial» al inicio de las obras y el cuadro dice «Plazos parciales: NO PROCEDE»",
+   "cite": "PPT p.4 · PCAP p.55"
+  },
+  {
+   "text": "La penalidad de demora se fija en 0,60 € por cada 1.000 € del precio sin indicar si es por día",
+   "cite": "PCAP p.60"
+  },
+  {
+   "text": "La casilla de fondos propios del Ayuntamiento aparece sin marcar el SÍ ni el NO",
+   "cite": "PCAP p.45"
+  }
+ ]
+}
