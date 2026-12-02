@@ -160,7 +160,7 @@ const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).
 const MES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 const mlabel = m => MES[+m.slice(5, 7) - 1] + " " + m.slice(2, 4);
 
-let D, L = [], R = [], IA = {}, F = [], byLic = new Map(), charts = [], state = {gan: "", tec: -1, cf: "", cs: "", vg: "sub"}, CAT = [], CATK = new Map();
+let FAMS = [], D, L = [], R = [], IA = {}, F = [], byLic = new Map(), charts = [], state = {gan: "", tec: -1, cf: "", cs: "", vg: "sub"}, CAT = [], CATK = new Map();
 const SUBN = {portatiles: "Portátiles", sobremesa: "Sobremesa", cliente_ligero: "Cliente ligero y VDI", tabletas: "Tabletas y terminales", monitores: "Monitores y pantallas", perifericos: "Periféricos",
   impresion: "Impresión", gestion_dispositivos: "Gestión de dispositivos", servidores: "Servidores", almacenamiento: "Almacenamiento", backup: "Copias de seguridad", virtualizacion: "Virtualización",
   hiperconvergencia: "Hiperconvergencia", cpd_fisico: "CPD físico y monitorización", iaas: "IaaS y hosting", paas: "PaaS", saas: "SaaS", nube_hibrida: "Nube híbrida", nube_soberana: "Nube soberana",
@@ -203,9 +203,7 @@ async function load() {
   for (const r of R) r.tec = r.tec || [];
   CAT.forEach(c => CATK.set(norm(c.nombre), c.i));
   $("#tecl").innerHTML = CAT.filter(c => c.n).sort((a, b) => b.n - a.n).map(c => `<option value="${esc(c.nombre)}">${esc(c.famN)} · ${fmtN(c.n)} licitaciones</option>`).join("");
-  const fams = [...new Map(CAT.map(c => [c.fam, c.famN])).entries()];
-  $("#csub").innerHTML = `<option value="">Todas</option>` + fams.map(([f, fn]) => `<optgroup label="${esc(fn)}"><option value="f:${f}">${esc(fn)} (toda la familia)</option>${
-    [...new Set(CAT.filter(c => c.fam === f).map(c => c.sub))].map(sb => `<option value="s:${f}|${sb}">${esc(subLabel(sb))}</option>`).join("")}</optgroup>`).join("");
+  FAMS = [...new Map(CAT.map(c => [c.fam, c.famN])).entries()].map(([f, fn]) => [f, fn, [...new Set(CAT.filter(c => c.fam === f).map(c => c.sub))]]);
   if (!CAT.length) { $("#tec").closest("label").hidden = true; $("#csub").closest("label").hidden = true; }
   const months = [...new Set(L.map(l => l.pub.slice(0, 7)).filter(Boolean))].sort();
   $("#mfrom").innerHTML = months.map(m => `<option value="${m}">${mlabel(m)}</option>`).join("");
@@ -228,7 +226,7 @@ function apply() {
   const q = norm($("#q").value.trim()), f = {}; for (const id of SELECTS) f[id] = $("#" + id).value;
   const cs = $("#csub").value;
   const mf = $("#mfrom").value, mt = $("#mto").value, sn = $("#senal").value, sz = $("#size").value.split("-").map(Number);
-  F = L.filter(l => {
+  const base = L.filter(l => { // every filter but the catalogue category: it also counts the category options
     const m = l.pub.slice(0, 7);
     if (m < mf || m > mt) return false;
     for (const id of SELECTS) if (f[id] !== "" && !(id === "fam" ? l.fam.includes(+f[id]) : l[id] === +f[id])) return false;
@@ -236,14 +234,28 @@ function apply() {
     if (sz.length === 2 && !(l.importe >= sz[0] && l.importe < sz[1])) return false;
     if (state.gan && !l.res.some(r => r.gan_id === state.gan)) return false;
     if (state.tec >= 0 && !l.tec.includes(state.tec)) return false;
-    if (cs && !l.tec.some(i => inCs(i, cs))) return false;
     if (q && !q.split(/\s+/).every(w => l.k.includes(w))) return false;
     return true; });
+  F = cs ? base.filter(l => l.tec.some(i => inCs(i, cs))) : base;
+  csubOptions(base, cs);
   $("#chips").innerHTML = (state.gan ? `<button class="chip" id="cg">Empresa: ${esc((R.find(r => r.gan_id === state.gan) || {}).ganN)} ✕</button>` : "") +
     (state.tec >= 0 ? `<button class="chip" id="ct">Tecnología: ${esc(catLabel(state.tec))} ✕</button>` : "");
   if (state.gan) $("#cg").onclick = () => { state.gan = ""; apply(); };
   if (state.tec >= 0) $("#ct").onclick = () => { state.tec = -1; $("#tec").value = ""; apply(); };
   kpis(); route();
+}
+
+// Category dropdown: only the families and categories that have tenders with the other filters (product, place, dates...),
+// each with its count, so "Fortinet / FortiGate" lists the categories it is bought with. The selected one always stays.
+function csubOptions(base, cs) {
+  const n = new Map();
+  for (const l of base) { const ks = new Set(); for (const i of l.tec) { const c = CAT[i]; if (c) { ks.add("f:" + c.fam); ks.add("s:" + c.fam + "|" + c.sub); } } for (const k of ks) n.set(k, (n.get(k) || 0) + 1); }
+  const opt = (v, label) => (n.get(v) || v === cs) ? `<option value="${esc(v)}">${esc(label)} (${fmtN(n.get(v) || 0)})</option>` : "";
+  $("#csub").innerHTML = `<option value="">Todas</option>` + FAMS.map(([f, fn, subs]) => {
+    const o = subs.map(sb => ["s:" + f + "|" + sb, sb]).filter(([v]) => n.get(v) || v === cs).sort((a, b) => (n.get(b[0]) || 0) - (n.get(a[0]) || 0))
+      .map(([v, sb]) => opt(v, subLabel(sb))).join("");
+    return (n.get("f:" + f) || "f:" + f === cs || o) ? `<optgroup label="${esc(fn)}">${opt("f:" + f, fn + " (toda la familia)")}${o}</optgroup>` : ""; }).join("");
+  $("#csub").value = cs;
 }
 
 function resOf(list) { return list.flatMap(l => l.res); }
