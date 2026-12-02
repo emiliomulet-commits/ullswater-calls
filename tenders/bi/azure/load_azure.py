@@ -159,7 +159,75 @@ def main(dbp, catp, extract, textos=None):
         con.commit()
     if textos and os.path.isdir(textos):
         load_texts(con, textos)
+    if os.path.isdir(DGRCC):
+        load_dgrcc(con, DGRCC)
     print("carga en Azure terminada", flush=True)
+
+
+DGRCC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "dgrcc")
+
+
+def load_dgrcc(con, folder):
+    """Hacienda's central purchasing (tools/dgrcc_collect.py): register of based contracts, monthly open data with the
+    invited companies and the companies that bid, and the catalogue (unit prices / admitted companies)."""
+    import gzip
+    import re
+    rd = lambda n: json.loads(gzip.decompress(open(os.path.join(folder, n), "rb").read())) if os.path.exists(os.path.join(folder, n)) else None
+    cur = con.cursor()
+    R = rd("registro.json.gz")
+    if R:
+        cols = ["id", "tipo_registro", "nivel", "organo", "comprador", "am_sda", "fecha_adjudicacion", "fecha_modificacion", "fecha_resolucion",
+                "invitadas", "adjudicataria", "importe_sin_iva", "titulo"]
+        load(cur, "cb_registro", cols + ["anio"], [[r.get(c) for c in cols] + [int(str(r.get("fecha_adjudicacion") or "0")[:4] or 0) or None] for r in R])
+    A = rd("atom.json.gz")
+    if A:
+        rows, ofs = [], []
+        for a in A:
+            for res in a["resultados"] or [{}]:
+                g = res.get("ganador") or {}
+                rows.append([a["id"], a["mes"], a["titulo"], a["expediente"], a["estado"], a["am_sda"], a["presupuesto"],
+                             (a["comprador"] or {}).get("nombre"), (a["comprador"] or {}).get("cif"), a["comprador_dir3"],
+                             len(a["invitadas"]), len(a["ofertantes"]), res.get("lote"), res.get("fecha"), g.get("nombre"), g.get("cif"), res.get("importe")])
+            win = {(r.get("ganador") or {}).get("cif") for r in a["resultados"]}
+            of = {p["cif"] or p["nombre"] for p in a["ofertantes"]}
+            seen = {}
+            for p in a["invitadas"] + a["ofertantes"]:
+                k = p["cif"] or p["nombre"]
+                if k in seen:
+                    continue
+                seen[k] = 1
+                ofs.append([a["id"], p["nombre"], p["cif"], True, k in of, p["cif"] in win if p["cif"] else False])
+        load(cur, "cb_contrato", ["id", "mes", "titulo", "expediente", "estado", "am_sda", "presupuesto", "comprador", "comprador_cif",
+                                  "comprador_dir3", "n_invitadas", "n_ofertantes", "lote", "fecha_adjudicacion", "ganador", "ganador_cif", "importe"], rows)
+        load(cur, "cb_oferta", ["contrato", "empresa", "cif", "invitada", "oferto", "gano"], ofs)
+    C = rd("catalogo.json.gz")
+    if C:
+        rows = []
+        for ac, v in C.items():
+            for f in v["filas"]:
+                f = f + [None] * (5 - len(f))
+                ref, desc, precio, emp = f[0], f[1], f[-2], f[-1]
+                try:
+                    pr = float(str(precio).replace(",", "").replace("€", "").strip())  # "1234.56"
+                except ValueError:
+                    pr = None
+                m = re.match(r"\d+\.(\d+)", ref or "")
+                rows.append([ac, v["acuerdo"], ref, int(m.group(1)) if m else None, desc, pr, emp, "Excluído" in (desc or "")])
+        load(cur, "cb_catalogo", ["acuerdo_id", "acuerdo", "referencia", "lote", "descripcion", "precio_sin_iva", "empresa", "excluida"], rows)
+    con.commit()
+    for v, q in (
+        ("v_cb_competencia", "SELECT o.*, c.mes, c.titulo, c.am_sda, c.presupuesto, c.comprador, c.importe, c.ganador FROM dbo.cb_oferta o "
+                             "JOIN (SELECT id, MIN(mes) mes, MIN(titulo) titulo, MIN(am_sda) am_sda, MIN(presupuesto) presupuesto, MIN(comprador) comprador, "
+                             "SUM(importe) importe, MIN(ganador) ganador FROM dbo.cb_contrato GROUP BY id) c ON c.id = o.contrato"),
+        ("v_cb_en_placsp", "SELECT r.*, l.id AS licitacion_placsp FROM dbo.cb_registro r LEFT JOIN dbo.licitacion l "
+                           "ON (CASE WHEN LEFT(l.expediente, 2) IN ('CE', 'CB') THEN SUBSTRING(l.expediente, 3, 64) ELSE l.expediente END) = r.id"),
+    ):
+        try:
+            cur.execute(f"CREATE OR ALTER VIEW dbo.{v} AS {q}")
+            con.commit()
+        except Exception as e:  # noqa: BLE001
+            print(f"vista {v}: {str(e)[:200]}", flush=True)
+    print("compra centralizada cargada", flush=True)
 
 
 def load_texts(con, folder):

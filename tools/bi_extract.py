@@ -19,6 +19,7 @@ import json
 import os
 import subprocess
 import random
+import shutil
 import re
 import sqlite3
 import sys
@@ -51,6 +52,27 @@ def read_doc_html(body):
 
 
 FA.read_doc = read_doc_html
+_pdf_pages = FA.pdf_pages
+
+
+def pdf_pages_ocr(data):
+    """Scanned PDFs (pages as images, no text layer): read them with OCR (tesseract, Spanish), first 40 pages."""
+    pages = _pdf_pages(data)
+    if sum(len(p.strip()) for p in pages) >= 60 * max(1, len(pages)) or not shutil.which("tesseract"):
+        return pages
+    import tempfile
+    with tempfile.TemporaryDirectory() as t:
+        (Path(t) / "d.pdf").write_bytes(data)
+        subprocess.run(["pdftoppm", "-r", "200", "-l", "40", "-gray", "-png", str(Path(t) / "d.pdf"), str(Path(t) / "p")], capture_output=True)
+        out = []
+        for img in sorted(Path(t).glob("p-*.png")):
+            r = subprocess.run(["tesseract", str(img), "-", "-l", "spa+cat+eng"], capture_output=True)
+            out.append(r.stdout.decode("utf-8", "replace"))
+    print("OCR:", len(out), "pages", sum(len(x) for x in out), "chars", flush=True)
+    return out if sum(len(x.strip()) for x in out) > sum(len(x.strip()) for x in pages) else pages
+
+
+FA.pdf_pages = pdf_pages_ocr
 _get = S.get
 _shown = []
 
@@ -88,6 +110,7 @@ OUT = ROOT / "tenders" / "bi" / "extract"
 PROMPT = (ROOT / "tenders" / "bi" / "prompt_extract.md").read_text(encoding="utf-8")
 DOC_CHARS = int(os.environ.get("BI_DOC_CHARS", "230000"))  # ~100k tokens of documents
 RES_CHARS = int(os.environ.get("BI_RES_CHARS", "70000"))    # of which results documents first
+REGIONAL = ROOT / "tenders" / "bi" / "regional"  # page text + documents of tenders published on a regional platform (tools/bi_regional)
 TEXTS = ROOT / "tenders" / "bi" / "textos"  # full text of every document read (gz, not in git: uploaded as a run artifact, then to Azure)
 RX_TOC = re.compile(r"(\.{4,}|…{2,}|_{4,})\s*\d{1,3}\s*$")  # table of contents line: "3. Objeto ........ 12"
 RX_PAGE = re.compile(r"^(p[aá]g(ina)?\.?\s*)?\d{1,4}(\s*(de|/)\s*\d{1,4})?$", re.I)
@@ -214,6 +237,11 @@ def one(eid, xml):
     ds = S.docs_of(cfs)
     t0 = time.time()
     idx, parts = FA.fetch(eid, entry, cfs, ds)
+    reg = REGIONAL / f"{eid}.json.gz"
+    if not parts and reg.exists():  # no documents on PLACSP: the regional platform's page and documents, read beforehand
+        parts = json.loads(gzip.decompress(reg.read_bytes()))["docs"]
+        idx["docs"] = [{"kind": "Regional", "name": p["name"], "file": None, "pages": len(p["pages"]), "codes": [p["code"]]} for p in parts]
+        print(eid, "regional platform:", len(parts), "parts", flush=True)
     if parts:  # keep everything that was read, so nothing has to be downloaded or read again
         TEXTS.mkdir(parents=True, exist_ok=True)
         (TEXTS / f"{eid}.json.gz").write_bytes(gzip.compress(json.dumps(
