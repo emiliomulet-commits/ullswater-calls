@@ -1,0 +1,272 @@
+{
+ "schema": 1,
+ "id": "21027468",
+ "reviewed": "2026-12-02",
+ "title": "Instalación de transformadores de aislamiento para electrobisturí en 24 centros de salud de Murcia",
+ "buyer": "Servicio Murciano de Salud",
+ "buyer_key": "Servicio Murciano de Salud - Gerencia",
+ "province": "Murcia",
+ "cpv": "45315600",
+ "ref": "CO/9900/1101241489/26/PAS",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=JewnC5SsIWXIGlsa0Wad%2Bw%3D%3D",
+ "deadline": "2026-12-21",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.12",
+ "opening_days": null,
+ "opening_cite": "La apertura no es pública salvo aviso y el pliego no fija fecha (PCAP p.16)",
+ "platform": "Plataforma de Contratación Electrónica del Servicio Murciano de Salud (sede.carm.es/sms/licitacion)",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "24 centros de salud de la Región de Murcia",
+   "budget": 326895.77,
+   "months": 3
+  }
+ ],
+ "lots_cite": "PCAP p.3–5",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: una sola oferta para el conjunto de los 24 centros.",
+ "lots_rule_cite": "PCAP p.3 · PCAP p.13",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los tres últimos ejercicios igual o superior al presupuesto base sin IVA (326.895,77 €)",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.9",
+   "proof": "Declaración del volumen anual de negocios o la inscripción en el ROLECSP"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 915308.16,
+   "label": "Solvencia técnica",
+   "rule": "Obras del grupo I-9 ejecutadas en los últimos 5 años: en el año de mayor ejecución, al menos 915.308,16 € sin IVA",
+   "question": "¿Cuánto has facturado en obras de instalaciones eléctricas (grupo I-9) en tu mejor año de los últimos cinco?",
+   "unit": "€",
+   "cite": "PCAP p.9",
+   "proof": "Relación de obras con certificados de buena ejecución"
+  },
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación (alternativa a la solvencia)",
+   "rule": "Grupo I, subgrupo 9, categoría 3 o superior: si la tienes, no hacen falta las cifras de facturación ni de obras",
+   "question": "¿Tienes clasificación I-9 categoría 3 o superior en vigor?",
+   "cite": "PCAP p.9",
+   "proof": "Certificado del ROLECSP o del Registro de Licitadores de la Región de Murcia"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Jefe de obra y encargado",
+   "rule": "Jefe de obra (arquitecto, arquitecto técnico, ingeniero o ingeniero técnico) y encargado, ambos a tiempo completo, con una obra sanitaria de al menos 100.000 € más IVA en los últimos 10 años",
+   "question": "¿Tienes un jefe de obra titulado y un encargado, ambos a tiempo completo, con al menos una obra en un centro sanitario de más de 100.000 € en los últimos 10 años?",
+   "cite": "PCAP p.24–25",
+   "proof": "Titulación y certificados de las obras"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Póliza con límite mínimo de indemnización de 250.000,00 €",
+   "question": "¿Tienes un seguro de responsabilidad civil de al menos 250.000 €?",
+   "cite": "PCAP p.24",
+   "proof": "Póliza y recibo"
+  },
+  {
+   "id": "registry",
+   "kind": "yesno",
+   "label": "Registro de licitadores",
+   "rule": "Inscripción en el ROLECSP o en el Registro de Licitadores de la Región de Murcia, o acuse de haberla solicitado antes del cierre",
+   "question": "¿Estás inscrito, o has solicitado la inscripción, en el ROLECSP o en el Registro de Licitadores de la Región de Murcia?",
+   "cite": "PCAP p.13 · PCAP p.16",
+   "proof": "Certificación de inscripción o acuse de la solicitud"
+  }
+ ],
+ "classification": {
+  "group": "I",
+  "subgroup": "9",
+  "category": "3",
+  "required": false,
+  "cite": "PCAP p.9"
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "linear_min",
+   "how": "P = 100 × (Pl − Of)/(Pl − Omax): 0 puntos si ofreces el presupuesto base y 100 para la oferta más barata, con reparto lineal. Si la oferta más baja queda un 8 % por debajo del presupuesto, cada 1.000 € de más resta unos 3,8 puntos",
+   "cite": "PCAP p.11"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.14",
+  "note": "El PCAP no fija cifras: remite al artículo 85 del Reglamento General de la LCSP, que en obras habla de 10 puntos porcentuales por debajo de la media de las ofertas admitidas y del 25 % por debajo del presupuesto cuando hay una sola oferta. Es nuestra lectura y conviene confirmarla. Hay 5 días hábiles para justificar con medición y presupuesto comparativo; no aportarlos es motivo de exclusión."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 90,
+  "note": "Estimación: estudio del proyecto de 24 centros, petición de precios, visitas y preparación de los dos sobres"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.8",
+  "note": "La garantía definitiva es el 5 % del presupuesto base sin IVA (16.344,79 €), no del precio adjudicado. No se admite como retención en el precio ni se devuelve por partes en recepciones parciales."
+ },
+ "risk_flags": [
+  {
+   "id": "solvency",
+   "label": "Sin clasificación I-9 categoría 3 hay que acreditar 915.308,16 € de obras similares en un año (2,8 veces el presupuesto)",
+   "cite": "PCAP p.9",
+   "weight": 3
+  },
+  {
+   "id": "team",
+   "label": "Jefe de obra y encargado a tiempo completo con experiencia sanitaria: obligación esencial (artículo 211 LCSP)",
+   "cite": "PCAP p.24–25",
+   "weight": 3
+  },
+  {
+   "id": "shifts",
+   "label": "Turnos de tarde, noche y fines de semana y posibles suspensiones sin indemnización en 24 centros",
+   "cite": "PCAP p.4 · PCAP p.23",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades: 10 % por cumplimiento defectuoso (hasta el 50 %), 5 % por incumplimiento parcial y 0,60 € por cada 1.000 € y día de retraso",
+   "cite": "PCAP p.26",
+   "weight": 2
+  },
+  {
+   "id": "guarantee",
+   "label": "Garantía definitiva del 5 % sobre el presupuesto base aunque ofertes con baja",
+   "cite": "PCAP p.8",
+   "weight": 1
+  },
+  {
+   "id": "no_review",
+   "label": "Sin revisión de precios en un contrato de 3 meses",
+   "cite": "PCAP p.7",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "El Anexo I obliga a declarar si se recurre a las capacidades de otras entidades (artículo 75 LCSP). La clasificación, si se usa en lugar de la solvencia, no se puede integrar",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.9–10 · PCAP p.32 · PCAP p.27"
+ },
+ "specific_checks": [
+  {
+   "text": "La oferta económica se teclea en la Plataforma y va SIN IVA",
+   "cite": "PCAP p.13"
+  },
+  {
+   "text": "Solo una proposición por licitador: no puedes presentarte individualmente y en UTE a la vez, ni en dos UTEs",
+   "cite": "PCAP p.13"
+  },
+  {
+   "text": "No se admiten variantes",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "Si tu oferta se presume anormalmente baja, hay que presentar medición y presupuesto comparativo por capítulos en 5 días hábiles; no aportarlos es motivo de exclusión",
+   "cite": "PCAP p.14 · PCAP p.17"
+  },
+  {
+   "text": "El jefe de obra y el encargado propuestos son obligación esencial: cambiarlos sin autorización puede resolver el contrato",
+   "cite": "PCAP p.25"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Comprueba la clasificación I-9 categoría 3 o reúne los certificados de obras eléctricas similares por 915.308,16 €",
+   "cite": "PCAP p.9",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -10,
+   "task": "Descarga el proyecto del enlace del PPT y revisa las mediciones de los 24 centros",
+   "cite": "PPT p.1",
+   "help": "Lista de oficios estimados"
+  },
+  {
+   "when": -8,
+   "task": "Pide precios de transformadores de aislamiento, montaje eléctrico y remates de albañilería y pintura",
+   "cite": "PCAP p.6",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -6,
+   "task": "Envía las consultas sobre la cifra de solvencia técnica, el umbral de baja anormal y el plazo de garantía",
+   "cite": "PCAP p.12 · PCAP p.14",
+   "help": ""
+  },
+  {
+   "when": -4,
+   "task": "Confirma el seguro de 250.000 € y la disponibilidad de jefe de obra y encargado durante los 3 meses",
+   "cite": "PCAP p.24",
+   "help": ""
+  },
+  {
+   "when": -2,
+   "task": "Prepara el sobre A: inscripción en el ROLECSP o en el Registro de Licitadores y declaración responsable del Anexo I",
+   "cite": "PCAP p.13 · PCAP p.32–33",
+   "help": "Borrador del Anexo I"
+  },
+  {
+   "when": -1,
+   "task": "Introduce la oferta sin IVA en el campo de la Plataforma y firma los dos sobres",
+   "cite": "PCAP p.13",
+   "help": "Baja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El valor estimado es 359.585,35 € en el PCAP y 359.594,35 € en el anuncio de la Plataforma",
+   "cite": "PCAP p.5–6 · PPT p.1"
+  },
+  {
+   "text": "La solvencia técnica exige 915.308,16 € en el mejor año, 2,8 veces el presupuesto base; parece el cálculo anualizado de un contrato de 3 meses",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "Se fija un umbral del 50 % sobre los criterios cualitativos del apartado 8.2, que no existe: solo hay el 8.1, el precio",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "El plazo de garantía es de 1 año «salvo que el adjudicatario ofreciera un plazo superior», pero no hay ningún criterio que valore ofrecer más",
+   "cite": "PCAP p.20"
+  },
+  {
+   "text": "El PPT no contiene el proyecto: solo un enlace y un teléfono para consultarlo",
+   "cite": "PPT p.1"
+  },
+  {
+   "text": "El Anexo I pide indicar los lotes a los que se concurre cuando la licitación no tiene lotes",
+   "cite": "PCAP p.32"
+  }
+ ]
+}
