@@ -13,7 +13,13 @@ REGLAS
 6. "familia" y "subcategoria": usa SOLO las claves de la lista CLASIFICACIÓN. Si nada encaja: familia "otros".
 7. "fabricante": nombre comercial normalizado (Microsoft, no «Microsoft Ibérica S.R.L.»). null si no se nombra marca.
 8. "resultado": rellénalo solo si hay resolución, acta o informe de valoración entre los documentos. Una fila por empresa y
-   lote en "licitadores", incluidas las excluidas y las que perdieron.
+   lote en "licitadores", incluidas las excluidas y las que perdieron. De cada empresa recoge su oferta económica, los
+   puntos de CADA criterio, la solución y los productos que propuso, y lo que el órgano evaluador dijo de ella: puntos
+   fuertes, puntos débiles y valoración, resumidos con sus palabras. En "motivo_adjudicacion" explica, según el informe,
+   por qué el ganador sacó más puntos que los demás. Los informes de valoración y las actas van al principio del texto:
+   léelos con cuidado, son lo más importante.
+12. "necesidad" y "solucion_pedida": el problema que quiere resolver el organismo, su situación actual, el enfoque que pide
+   y los motivos que da para elegir esas tecnologías, tal como lo dicen los pliegos o la memoria justificativa.
 9. "otros_datos": cualquier dato útil para vender o competir que no encaje en otro campo (p. ej. sistemas actuales que se
    sustituyen, proveedor saliente, plazos de implantación, volúmenes de usuarios o tickets, penalizaciones, condiciones de pago).
    Máximo 20, valor corto, sin repetir lo ya puesto en otros campos.
@@ -45,6 +51,10 @@ JSON (devuelve exactamente estas claves)
  "contiene_tecnologia": true,
  "sector_comprador": "sanidad|educacion|justicia|defensa|interior|hacienda|administracion_general|ayuntamiento|diputacion|universidad|transporte|empleo|cultura|medio_ambiente|empresa_publica|otros",
  "resumen": "qué se compra, en una frase",
+ "necesidad": {"problema": null, "situacion_actual": null, "objetivos": [], "enfoque": null, "cita": {}},
+ "solucion_pedida": {"descripcion": null, "arquitectura": null, "motivos_tecnologia": [], "cita": {}},
+ "fechas": {"publicacion": null, "limite_ofertas": null, "apertura": null, "adjudicacion": null, "formalizacion": null,
+   "inicio": null, "fin": null},
  "presupuesto_desglose": [{"concepto": "", "tipo": "licencias|equipos|servicios|mantenimiento|formacion|personal|otros", "importe": 0, "cita": {}}],
  "anualidades": [{"anio": 2026, "importe": 0}],
  "revision_precios": null,
@@ -87,7 +97,13 @@ JSON (devuelve exactamente estas claves)
    "documentos_resultado": [],
    "licitadores": [{"lote": null, "empresa": "", "nif": null, "admitida": true, "motivo_exclusion": null,
      "puntos_tecnicos": null, "puntos_economicos": null, "puntos_total": null, "posicion": null, "oferta": null,
-     "anormalmente_baja": null, "justificada": null, "cita": {}}],
+     "baja_pct": null, "anormalmente_baja": null, "justificada": null,
+     "puntos_por_criterio": [{"criterio": "", "puntos": null, "maximo": null}],
+     "solucion_propuesta": null, "productos": [], "puntos_fuertes": [], "puntos_debiles": [], "valoracion": null,
+     "cita": {}}],
+   "motivo_adjudicacion": null,
+   "comparativa_precios": {"presupuesto": null, "oferta_ganadora": null, "oferta_mas_baja": null, "oferta_mas_alta": null,
+     "oferta_media": null},
    "ute_miembros": [],
    "precios_ganador": [{"concepto": "", "precio": null, "unidad": null, "cita": {}}],
    "productos_ofertados": [{"fabricante": null, "producto": null, "cita": {}}],

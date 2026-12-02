@@ -1,0 +1,40 @@
+name: BI - read the documents PLACSP blocks from the cloud (downloaded from Emilio's PC)
+
+# Downloads the zips of release bi-bloqueadas-es, extracts the text (OCR for scans) into tenders/bi/regional/<id>.json.gz,
+# deletes the failed extractions of those tenders and starts a new round of bi-extract-all. No AI here.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["tenders/bi/bloqueadas.json"]
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get install -y -q poppler-utils tesseract-ocr tesseract-ocr-spa tesseract-ocr-cat >/dev/null
+          pip install -q json_repair anthropic
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p /tmp/bloq
+          gh release download bi-bloqueadas-es -R "$GITHUB_REPOSITORY" -p "bloq_*.zip" -D /tmp/bloq
+          ls -la /tmp/bloq
+      - run: python tools/bi_bloqueadas.py /tmp/bloq
+      - name: Commit and start the reading round
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add -A tenders/bi/regional tenders/bi/extract
+          git commit -qm "BI: textos de los pliegos bloqueados (descargados desde el PC)" || exit 0
+          for i in 1 2 3 4 5 6; do git pull -q --no-rebase origin "$GITHUB_REF_NAME" && git push -q && break; sleep $((RANDOM % 20 + 5)); done
+          gh workflow run bi-extract-all.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
