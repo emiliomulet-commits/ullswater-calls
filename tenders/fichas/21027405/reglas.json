@@ -1,0 +1,231 @@
+{
+ "schema": 1,
+ "id": "21027405",
+ "reviewed": "2026-12-02",
+ "title": "Reparación de cubiertas del Cine y la Guardería de Coto de Bornos",
+ "buyer": "Ayuntamiento de Bornos",
+ "buyer_key": "Alcaldía del Ayuntamiento de Bornos",
+ "province": "Cádiz",
+ "cpv": "45261910",
+ "ref": "2026_11010_FCMSER_00006",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=30ZpzWVhxkt%2FP7lJ7Fu0SA%3D%3D",
+ "deadline": "2026-12-21",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "PCAP p.1",
+ "opening_days": null,
+ "opening_cite": "El PCAP no lo indica",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 40,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Cubiertas del Cine y la Guardería, cornisas, frentes de forjado y pintura de fachadas",
+   "budget": 129424.48,
+   "months": 3
+  }
+ ],
+ "lots_cite": "PCAP p.1 · PPT p.40",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos el presupuesto base",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.1",
+   "proof": "Cuentas anuales depositadas"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Obras similares de cubiertas, impermeabilización o rehabilitación en los últimos 5 años por al menos el 70 % del presupuesto",
+   "question": "¿Cuánto has facturado en obras similares en los últimos 5 años?",
+   "unit": "€",
+   "cite": "PCAP p.1",
+   "proof": "Certificados de buena ejecución"
+  },
+  {
+   "id": "amianto",
+   "kind": "yesno",
+   "label": "Empresa RERA",
+   "rule": "Empresa inscrita en el Registro de Empresas con Riesgo de Amianto (RERA) y plan de trabajo aprobado para retirar el fibrocemento con amianto",
+   "question": "¿Tienes inscripción en RERA y un plan de trabajo aprobado para retirar amianto?",
+   "cite": "PPT p.9",
+   "proof": "Inscripción en RERA y plan aprobado"
+  },
+  {
+   "id": "safety",
+   "kind": "yesno",
+   "label": "Plan de Seguridad y Salud",
+   "rule": "El contratista redacta el Plan de Seguridad y Salud antes de abrir el centro de trabajo",
+   "question": "¿Puedes redactar y aprobar el Plan de Seguridad y Salud antes de empezar?",
+   "cite": "PPT p.15",
+   "proof": "Plan redactado y aprobado"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 60,
+   "formula": "linear_min",
+   "how": "El PCAP no detalla la fórmula; se puntúa la baja sobre el presupuesto base",
+   "cite": "PCAP p.1"
+  },
+  {
+   "id": "memoria",
+   "kind": "judgement",
+   "name": "Memoria técnica",
+   "pts": 40,
+   "how": "Organización, seguridad y salud, residuos y calidad; umbral mínimo del 50 % de la nota técnica (20 puntos)",
+   "cite": "PCAP p.1"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.1",
+  "note": "El PCAP no fija umbral de baja anormal en los documentos revisados."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 60,
+  "note": "Estimación: estudio del proyecto, visita y memoria técnica"
+ },
+ "guarantee": {
+  "definitive_pct": null,
+  "abnormal_extra_pct": null,
+  "provisional_pct": null,
+  "cite": "PCAP p.1",
+  "note": "El PCAP no lo indica en los documentos revisados."
+ },
+ "risk_flags": [
+  {
+   "id": "amianto",
+   "label": "Retirada de amianto con empresa RERA y plan aprobado",
+   "cite": "PPT p.9",
+   "weight": 3
+  },
+  {
+   "id": "plazo",
+   "label": "Plazo de 12 semanas que puede verse afectado por lluvia y por la aprobación del plan RERA",
+   "cite": "PPT p.16",
+   "weight": 2
+  },
+  {
+   "id": "soporte",
+   "label": "Soporte incierto: si aparecen deformaciones o fisuras activas hay que parar el tajo",
+   "cite": "PPT p.6",
+   "weight": 2
+  },
+  {
+   "id": "residuos",
+   "label": "Residuo 17 06 05* con circuito exclusivo y gestor autorizado",
+   "cite": "PPT p.18",
+   "weight": 1
+  },
+  {
+   "id": "estanqueidad",
+   "label": "Prueba de estanqueidad por aspersión y repetición si hay filtraciones",
+   "cite": "PPT p.18",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El PCAP no lo indica",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.1 · PPT p.9"
+ },
+ "specific_checks": [
+  {
+   "text": "La retirada de amianto exige empresa RERA y plan de trabajo aprobado",
+   "cite": "PPT p.9"
+  },
+  {
+   "text": "El residuo 17 06 05* no se mezcla con otros residuos y exige gestor autorizado",
+   "cite": "PPT p.18"
+  },
+  {
+   "text": "No adelantar el precio en la memoria técnica",
+   "cite": "PCAP p.1"
+  },
+  {
+   "text": "La oferta no puede superar el presupuesto base",
+   "cite": "PCAP p.1"
+  },
+  {
+   "text": "El contratista redacta el Plan de Seguridad y Salud antes de abrir el centro de trabajo",
+   "cite": "PPT p.15"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Comprueba la solvencia y la inscripción en RERA",
+   "cite": "PCAP p.1 · PPT p.9",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -7,
+   "task": "Visita la obra y haz fotos del soporte y de las cornisas",
+   "cite": "PPT p.6",
+   "help": "Lista de comprobación"
+  },
+  {
+   "when": -5,
+   "task": "Pide precios a la empresa RERA, al andamio y al suministrador de teja",
+   "cite": "PPT p.9",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -3,
+   "task": "Cierra la memoria técnica y la documentación de solvencia",
+   "cite": "PCAP p.1",
+   "help": "Guía de la memoria técnica"
+  },
+  {
+   "when": -1,
+   "task": "Firma y presenta la oferta por la Plataforma",
+   "cite": "PCAP p.1",
+   "help": "Checklist de la oferta"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP solo contiene las páginas de firma; no se han podido leer las cláusulas de solvencia, criterios ni garantías",
+   "cite": "PCAP p.1–29"
+  },
+  {
+   "text": "El PCAP no fija fórmula de precio ni umbral de baja anormal",
+   "cite": "PCAP p.1"
+  },
+  {
+   "text": "El PCAP no indica plazo de preguntas ni garantía provisional o definitiva",
+   "cite": "PCAP p.1"
+  },
+  {
+   "text": "El proyecto da el presupuesto de contrata con IVA (156.603,62 €) y el anuncio el importe sin IVA (129.424,48 €)",
+   "cite": "PPT p.40"
+  }
+ ]
+}
