@@ -1,0 +1,249 @@
+{
+ "schema": 1,
+ "id": "21026799",
+ "reviewed": "2026-12-02",
+ "title": "Accesibilidad y pavimentación en las calles Salamanca y Salesianos, Algeciras",
+ "buyer": "Ayuntamiento de Algeciras",
+ "buyer_key": "Alcaldía del Ayuntamiento de Algeciras",
+ "province": "Cádiz",
+ "cpv": "45233140",
+ "ref": "50085/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=IL1DZ3ouKfG2gkLQ8TeYKA%3D%3D",
+ "deadline": "2026-12-21",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-09",
+ "questions_cite": "PCAP p.11–12",
+ "opening_days": null,
+ "opening_cite": "PCAP p.22: acto público sin fecha fijada",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Calles Salamanca y Salesianos: accesibilidad, pavimentación, pluviales, abastecimiento y alumbrado",
+   "budget": 444766.69,
+   "months": 9
+  }
+ ],
+ "lots_cite": "PCAP p.3–5 · PPT p.11",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los tres últimos ejercicios de al menos el importe del contrato (444.766,69 €). Se admite sustituirla por un seguro de responsabilidad civil del mismo importe o por patrimonio neto.",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.7–8",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Seguro de responsabilidad civil vigente hasta el fin del plazo de presentación por 750.000,00 € como mínimo, con compromiso de renovación durante toda la ejecución",
+   "question": "¿Tienes (o puedes comprometerte a contratar antes de presentar) un seguro de responsabilidad civil de al menos 750.000 € con renovación durante la obra?",
+   "cite": "PCAP p.8–9",
+   "proof": "Certificado de la aseguradora con importes, riesgos y vencimiento, y compromiso de renovación"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Solvencia técnica",
+   "rule": "Al menos 3 obras de viales en los últimos 5 años, cada una con un PEM igual o superior a 75.000,00 €, con certificado que indique obra, fecha y PEM",
+   "question": "¿Cuántas obras de viales de 75.000 € o más has ejecutado en los últimos cinco años?",
+   "unit": "obras",
+   "cite": "PCAP p.10",
+   "proof": "Certificados de buena ejecución de la Administración, colegio profesional o entidad privada"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Precio",
+   "pts": 65,
+   "formula": "proportional",
+   "how": "PO = 65 × (oferta más baja / tu oferta). La oferta al presupuesto base recibe 0 puntos por decisión expresa del pliego, aunque la fórmula le daría alguno.",
+   "cite": "PCAP p.19"
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 35,
+   "question": "¿Cuántos meses de garantía ofreces sobre los 15 exigidos?",
+   "options": [
+    {
+     "label": "15 meses (el mínimo, sin ampliación)",
+     "pts": 0
+    },
+    {
+     "label": "30 meses",
+     "pts": 6.5
+    },
+    {
+     "label": "48 meses",
+     "pts": 14.3
+    },
+    {
+     "label": "96 meses o más (tope que puntúa)",
+     "pts": 35
+    }
+   ],
+   "how": "PO = 35 × (tu plazo de garantía − 15) / (plazo más alto ofertado − 15). Los puntos de las opciones son una aproximación suponiendo que el plazo más alto ofertado sea 96 meses; lo que se oferte por encima de 96 no puntúa pero vincula.",
+   "cite": "PCAP p.19–20"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 6.67,
+  "single_pct": 16.67,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.20–21",
+  "note": "Umbrales reducidos en un tercio respecto al Reglamento. Con dos licitadores el umbral es 13,33 puntos porcentuales respecto a la otra oferta; con tres o más, 6,67 puntos porcentuales respecto a la media (excluyendo la oferta más alta si supera la media en más de 6,67 y dejando al menos tres ofertas). En todo caso se considera desproporcionada una baja superior a 16,67 puntos porcentuales."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 110,
+  "note": "Estimación: mediciones y precios de 9 capítulos, visita a las calles, oferta económica y documentación administrativa; no hay memoria técnica"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "provisional_pct": 0,
+  "cite": "PCAP p.22–25"
+ },
+ "risk_flags": [
+  {
+   "id": "long_warranty",
+   "label": "Ofertar 96 meses ata la garantía 8 años y la fianza del 5 % no se devuelve hasta entonces",
+   "cite": "PCAP p.19 · PCAP p.25",
+   "weight": 3
+  },
+  {
+   "id": "abnormal",
+   "label": "Umbral de baja anormal reducido a 6,67 puntos porcentuales sobre la media",
+   "cite": "PCAP p.20–21",
+   "weight": 3
+  },
+  {
+   "id": "asbestos",
+   "label": "50 ml de fibrocemento con amianto con plan aprobado y empresa RERA",
+   "cite": "PPT p.511",
+   "weight": 2
+  },
+  {
+   "id": "services",
+   "label": "Solo 4.028 € para servicios afectados no identificados y desvíos de tráfico",
+   "cite": "PPT p.521",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Cobro a 60 días y posible bloqueo de certificaciones sin programa de trabajo",
+   "cite": "PCAP p.33 · PCAP p.42",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Unos 89 € al día de penalidad si el Plan de Seguridad y Salud llega tarde",
+   "cite": "PCAP p.29",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite el compromiso de medios del artículo 75.2 de la LCSP",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.7 · PCAP p.22 · PCAP p.38–39"
+ },
+ "specific_checks": [
+  {
+   "text": "La declaración responsable debe seguir literalmente el modelo del pliego; si no se ajusta, la oferta se inadmite",
+   "cite": "PCAP p.14–16"
+  },
+  {
+   "text": "Todo va en un único archivo electrónico: no hay sobres separados para el precio",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "No se admiten variantes ni mejoras distintas de las del pliego",
+   "cite": "PCAP p.20"
+  },
+  {
+   "text": "Hay que presentar con la oferta una declaración responsable DNSH firmada",
+   "cite": "PPT p.9"
+  },
+  {
+   "text": "Anuncios, licencias, tasas y hasta un 1 % del PEM de liquidación y otro 1 % de vigilancia van a cargo del contratista",
+   "cite": "PCAP p.30 · PCAP p.38 · PPT p.403 · PPT p.451"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Comprueba facturación de 444.766,69 €, las tres obras de viales de 75.000 € y el seguro de responsabilidad civil de 750.000 €",
+   "cite": "PCAP p.7–10",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -8,
+   "task": "Visita las calles y pide precios a pavimentos, pluviales, alumbrado, mobiliario y a la empresa RERA",
+   "cite": "PPT p.511–523",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -6,
+   "task": "Firma la declaración DNSH y prepara los Anexos I y II",
+   "cite": "PPT p.9 · PCAP p.17",
+   "help": "Checklist de la oferta"
+  },
+  {
+   "when": -3,
+   "task": "Cierra mediciones, costes, baja y los meses de garantía que se ofertan",
+   "cite": "PCAP p.19",
+   "help": "Baja recomendada por la competencia histórica"
+  },
+  {
+   "when": -1,
+   "task": "Firma electrónicamente y presenta el archivo único por la Plataforma",
+   "cite": "PCAP p.13–14",
+   "help": "Recordatorio de presentación"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La cláusula 1.6 dice que el plazo de ejecución puede ser inferior como criterio de adjudicación, pero el plazo de ejecución no puntúa",
+   "cite": "PCAP p.5 · PCAP p.18–19"
+  },
+  {
+   "text": "La fórmula del plazo de garantía usa un plazo base que el PCAP no fija; los 15 meses están en el proyecto, y si todos ofertan el mínimo el denominador es cero",
+   "cite": "PCAP p.20 · PPT p.12"
+  },
+  {
+   "text": "Las tareas críticas no subcontratables están copiadas de un contrato de servicios y no encajan en una obra de viales",
+   "cite": "PCAP p.39"
+  },
+  {
+   "text": "La fórmula del precio daría puntos a la oferta al presupuesto base, pero el pliego le asigna 0",
+   "cite": "PCAP p.19"
+  },
+  {
+   "text": "Se cita un «RD Legislativo 7/2017» que no existe para justificar que no hay revisión de precios",
+   "cite": "PPT p.12"
+  }
+ ]
+}
