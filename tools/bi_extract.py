@@ -118,7 +118,8 @@ REGIONAL = ROOT / "tenders" / "bi" / "regional"  # page text + documents of tend
 TEXTS = ROOT / "tenders" / "bi" / "textos"  # full text of every document read (gz, not in git: uploaded as a run artifact, then to Azure)
 RX_TOC = re.compile(r"(\.{4,}|…{2,}|_{4,})\s*\d{1,3}\s*$")  # table of contents line: "3. Objeto ........ 12"
 RX_PAGE = re.compile(r"^(p[aá]g(ina)?\.?\s*)?\d{1,4}(\s*(de|/)\s*\d{1,4})?$", re.I)
-RX_RES = re.compile(r"acta|resoluci|adjudicaci|valoraci|formaliz|propuesta de adj|requerimiento|clasificaci[oó]n de (las )?ofertas", re.I)
+RX_RES = re.compile(r"acta|resoluci|adjudicaci|valoraci|evaluaci|informe t[eé]cnico|puntuaci|mesa de contrataci|formaliz|propuesta de adj|"
+                    r"requerimiento|clasificaci[oó]n de (las )?ofertas", re.I)
 
 
 def pick(db, n, out):
