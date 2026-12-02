@@ -214,8 +214,23 @@ def load_dgrcc(con, folder):
                 m = re.match(r"\d+\.(\d+)", ref or "")
                 rows.append([ac, v["acuerdo"], ref, int(m.group(1)) if m else None, desc, pr, emp, "Excluído" in (desc or "")])
         load(cur, "cb_catalogo", ["acuerdo_id", "acuerdo", "referencia", "lote", "descripcion", "precio_sin_iva", "empresa", "excluida"], rows)
+    H = rd("detalle_hist.json.gz")  # 2019-2026 IT second tenders: invited and bidding companies (DGRCC research thread)
+    if H:
+        num = lambda x: float(x) if x not in (None, "") else None
+        rows, ofs = [], []
+        for i, d in H.items():
+            inv, ofe = d.get("inv") or [], d.get("ofe") or []
+            rows.append([i, int(i.split("/")[-1]) if i.split("/")[-1].isdigit() else None, d.get("am"), d.get("comprador"), d.get("titulo"),
+                         num(d.get("pres")), num(d.get("imp")), d.get("adj"), len(inv), len(ofe)])
+            for e in dict.fromkeys(inv + ofe):
+                ofs.append([i, e, e in inv, e in ofe, e == d.get("adj")])
+        load(cur, "cb_hist_contrato", ["id", "anio", "am_sda", "comprador", "titulo", "presupuesto", "importe", "ganador", "n_invitadas", "n_ofertantes"], rows)
+        load(cur, "cb_hist_oferta", ["contrato", "empresa", "invitada", "oferto", "gano"], ofs)
     con.commit()
     for v, q in (
+        ("v_cb_hist_empresas", "SELECT c.anio, c.am_sda, o.empresa, SUM(CAST(o.oferto AS INT)) AS oferto, SUM(CAST(o.gano AS INT)) AS gano, "
+                               "SUM(CASE WHEN o.gano = 1 THEN c.importe ELSE 0 END) AS importe_ganado FROM dbo.cb_hist_oferta o "
+                               "JOIN dbo.cb_hist_contrato c ON c.id = o.contrato GROUP BY c.anio, c.am_sda, o.empresa"),
         ("v_cb_competencia", "SELECT o.*, c.mes, c.titulo, c.am_sda, c.presupuesto, c.comprador, c.importe, c.ganador FROM dbo.cb_oferta o "
                              "JOIN (SELECT id, MIN(mes) mes, MIN(titulo) titulo, MIN(am_sda) am_sda, MIN(presupuesto) presupuesto, MIN(comprador) comprador, "
                              "SUM(importe) importe, MIN(ganador) ganador FROM dbo.cb_contrato GROUP BY id) c ON c.id = o.contrato"),
