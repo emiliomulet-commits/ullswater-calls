@@ -1,0 +1,284 @@
+{
+ "schema": 1,
+ "id": "20967545",
+ "reviewed": "2026-12-02",
+ "title": "Escalera de emergencia del Llatzeret de Maó",
+ "buyer": "Consell Insular de Menorca",
+ "buyer_key": "Consell Executiu del Consell Insular de Menorca",
+ "province": "Islas Baleares",
+ "cpv": "45200000",
+ "ref": "C4301/2026/000022",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=YvZtfKPgYXTua%2Fi14w%2FPLA%3D%3D",
+ "deadline": "2026-12-10",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "PCAP p.14",
+ "opening_days": null,
+ "opening_cite": "El pliego no anuncia apertura pública; la adjudicación se hace en los 5 días siguientes a la presentación de la garantía (PCAP p.15)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Escalera de emergencia del edificio de congresos y aulas del Llatzeret",
+   "budget": 161930.0
+  }
+ ],
+ "lots_cite": "PCAP p.7–8",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.7",
+ "requirements": [
+  {
+   "id": "rolece",
+   "kind": "yesno",
+   "label": "Inscripción en el ROLECE",
+   "rule": "Inscripción en el Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público (o en el registro autonómico) en la fecha de cierre, o solicitud presentada antes",
+   "question": "¿Está tu empresa inscrita en el ROLECE o has presentado la solicitud antes de la fecha de cierre?",
+   "cite": "PCAP p.9–10 · PCAP p.14–15",
+   "proof": "Justificante de inscripción o aviso de recepción de la solicitud"
+  },
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.8,
+   "label": "Solvencia económica",
+   "rule": "Volumen de negocio del mejor de los últimos 3 años de al menos 291.474,00 € (1,8 veces el presupuesto del lote)",
+   "question": "¿Cuál fue tu volumen de negocio en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.10",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil y Anexo XIV"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.84,
+   "label": "Solvencia técnica",
+   "rule": "Obras del CPV 452 de los últimos 5 años; en el mejor año, al menos 136.021,20 € (0,84 veces el presupuesto del lote)",
+   "question": "¿Cuánto has facturado en obras generales de construcción (CPV 452) en tu mejor año de los últimos cinco?",
+   "unit": "€",
+   "cite": "PCAP p.10–11",
+   "proof": "Certificados de buena ejecución de los clientes (Anexo VI)"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Medios personales mínimos",
+   "rule": "Jefe de obra (arquitecto técnico o titulación habilitante, 3 años), encargado general (oficial de 1ª, 3 años) y arqueólogo o historiador con 10 intervenciones arqueológicas dirigidas o codirigidas",
+   "question": "¿Puedes adscribir un jefe de obra, un encargado oficial de 1ª y un arqueólogo con esa experiencia?",
+   "cite": "PCAP p.12–13",
+   "proof": "Títulos, certificados de empresa y currículums"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Póliza de 161.930,00 € (el 100 % del precio sin IVA) durante todo el contrato",
+   "question": "¿Puedes contratar una póliza de responsabilidad civil de al menos 161.930,00 €?",
+   "cite": "PCAP p.17–18",
+   "proof": "Certificado de la aseguradora y recibo"
+  }
+ ],
+ "classification": {
+  "group": "C",
+  "subgroup": "3",
+  "category": "2",
+  "old_category": null,
+  "required": false,
+  "cite": "PCAP p.10"
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 64,
+   "formula": "proportional",
+   "how": "P = 64 × (oferta más baja) / tu oferta: la más baja se lleva 64 puntos y el resto baja proporcionalmente, con redondeo a dos decimales",
+   "cite": "PCAP p.30"
+  },
+  {
+   "id": "guarantee",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 36,
+   "question": "¿Cuántos meses amplías el plazo de garantía por encima de los 2 años?",
+   "options": [
+    {
+     "label": "Sin ampliación (2 años)",
+     "pts": 0
+    },
+    {
+     "label": "6 meses más",
+     "pts": 18
+    },
+    {
+     "label": "12 meses más (máximo)",
+     "pts": 36
+    }
+   ],
+   "how": "3 puntos por cada mes adicional, con un máximo de 12 meses; solo vale un plazo global, las garantías por partes puntúan 0",
+   "cite": "PCAP p.30–31"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.15",
+  "note": "El pliego se remite a los parámetros objetivos del artículo 85 del Reglamento General de la LCSP, referidos solo al precio (64 % de la nota). Interpretamos 10 puntos porcentuales por debajo de la media de las ofertas y, con una sola oferta, un 20 % por debajo del presupuesto; conviene confirmarlo con el órgano."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 120,
+  "note": "Estimación: estudio de costes del acero inoxidable y del transporte en barcaza, viaje y visita a la isla, y preparación del sobre único (no hay memoria técnica)"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 1,
+  "provisional_pct": 0,
+  "cite": "PCAP p.13–14"
+ },
+ "risk_flags": [
+  {
+   "id": "guarantee36",
+   "label": "36 de los 100 puntos van por ampliar la garantía: sin ofrecer 12 meses más el precio no lo compensa",
+   "cite": "PCAP p.30–31",
+   "weight": 3
+  },
+  {
+   "id": "staff",
+   "label": "Adscripción de jefe de obra, encargado y arqueólogo como obligación esencial: el incumplimiento puede resolver el contrato",
+   "cite": "PCAP p.11–13 · PCAP p.25",
+   "weight": 3
+  },
+  {
+   "id": "barge",
+   "label": "17.684,50 € de transporte en barcaza (10 portes de 4.000 kg) con precio cerrado y sin revisión",
+   "cite": "ANX4 p.13 · PCAP p.13",
+   "weight": 2
+  },
+  {
+   "id": "steel",
+   "label": "El 71,33 % del PEM es estructura y acero inoxidable, sin revisión de precios",
+   "cite": "PCAP p.6 · PCAP p.13",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 10 % del precio y resolución al tercer requerimiento",
+   "cite": "PCAP p.21–23",
+   "weight": 2
+  },
+  {
+   "id": "rol",
+   "label": "Inscripción previa en el ROLECE obligatoria: sin ella la oferta no se admite",
+   "cite": "PCAP p.9–10 · PCAP p.14–15",
+   "weight": 2
+  },
+  {
+   "id": "credit",
+   "label": "Gasto anticipado: la adjudicación depende de que exista crédito en 2027",
+   "cite": "PCAP p.7",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "El PCAP incluye el Anexo XII para integrar la solvencia con medios externos; no lo prohíbe",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.20 · PCAP p.34"
+ },
+ "specific_checks": [
+  {
+   "text": "La herramienta de presentación se cierra a la hora límite y no admite envíos posteriores: no dejes la firma para el final",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "La ampliación de garantía solo puntúa si presentas el Anexo X firmado; sin él, 0 puntos",
+   "cite": "PCAP p.31"
+  },
+  {
+   "text": "No se admiten garantías parciales o diferenciales: si las presentas, 0 puntos",
+   "cite": "PCAP p.31"
+  },
+  {
+   "text": "El compromiso de adscripción obliga a las tres personas (jefe de obra, encargado y arqueólogo); el Anexo VII es obligación esencial",
+   "cite": "PCAP p.12–13 · PCAP p.25"
+  },
+  {
+   "text": "Los ensayos hasta el 1 % del PEM (1.316,50 €) van a tu cargo",
+   "cite": "PCAP p.27"
+  },
+  {
+   "text": "La oferta no puede superar el presupuesto base de 161.930,00 € sin IVA",
+   "cite": "PCAP p.5"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -8,
+   "task": "Comprueba la inscripción en el ROLECE y la facturación de 291.474,00 € en el mejor año",
+   "cite": "PCAP p.9–10",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -6,
+   "task": "Pide precio al taller de acero inoxidable y al transporte en barcaza, y visita la isla",
+   "cite": "ANX4 p.13",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -4,
+   "task": "Confirma la póliza de responsabilidad civil de 161.930,00 € y la garantía definitiva del 5 %",
+   "cite": "PCAP p.13–14 · PCAP p.17–18",
+   "help": "Avales y seguros"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el Anexo V (oferta económica) y el Anexo X (ampliación de garantía)",
+   "cite": "PCAP p.31",
+   "help": "Baja recomendada"
+  },
+  {
+   "when": -1,
+   "task": "Firma electrónicamente y presenta el sobre único antes de las 23:59",
+   "cite": "PCAP p.14",
+   "help": "Checklist del sobre"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El criterio de la garantía se titula «nombre d'anys» pero se reparte en 3 puntos por mes, con máximo de 12 meses",
+   "cite": "PCAP p.30–31"
+  },
+  {
+   "text": "La garantía complementaria se anuncia con un máximo del 5 % pero el porcentaje fijado es del 1 %",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "El apartado de criterios de desempate del cuadro de criterios está vacío",
+   "cite": "PCAP p.31"
+  },
+  {
+   "text": "El plazo de ejecución es de 20 semanas en el cuadro y en el estudio de seguridad, pero de 3 meses en la versión incluida en la memoria del proyecto",
+   "cite": "PCAP p.8 · ANX2 p.2 · PPT p.73"
+  },
+  {
+   "text": "Los visados del proyecto no coinciden entre el apartado 1 (12/01547/24 y 12/00552/25) y la portada (12/00912/26 de 12/06/2026)",
+   "cite": "PCAP p.1–3"
+  },
+  {
+   "text": "La cláusula de garantía habla de trasladar personal «a la Torre de les 4 Portes», no al edificio de congresos",
+   "cite": "PCAP p.29"
+  }
+ ]
+}

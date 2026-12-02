@@ -1,0 +1,256 @@
+{
+ "schema": 1,
+ "id": "21025906",
+ "reviewed": "2026-12-02",
+ "title": "Arreglo de las aceras de La Seu d'Urgell, fase 2",
+ "buyer": "Ajuntament de La Seu d'Urgell",
+ "buyer_key": "Junta de Govern Local de l'Ajuntament de la Seu d'Urgell",
+ "province": "Lleida",
+ "cpv": "45233200",
+ "ref": "4602/2026",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/88cd1184-e417-4443-b012-7f25b00d1ec8/300954563",
+ "deadline": "2026-12-21",
+ "deadline_time": "15:00",
+ "questions_until": null,
+ "questions_cite": "El plec no fixa termini per a preguntes (PCAP p.13)",
+ "opening_days": 11,
+ "opening_cite": "PCAP p.17: 24 h per a la contrasenya + fins a 10 dies naturals per a l'obertura",
+ "platform": "Plataforma de Serveis de Contractació Pública de la Generalitat (Sobre Digital)",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Arranjament de paviments de voreres de La Seu d'Urgell, fase 2 (16 preus unitaris)",
+   "budget": 150000,
+   "months": 3
+  }
+ ],
+ "lots_cite": "PCAP p.3 · PPT p.11",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hi ha lots: una sola oferta per a tota l'obra.",
+ "lots_rule_cite": "PCAP p.3 · PPT p.11",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvència econòmica",
+   "rule": "Facturació del millor dels 3 últims anys d'almenys l'import del contracte",
+   "question": "Quina va ser la teva facturació en el teu millor any dels tres últims?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Comptes anuals dipositats al Registre Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.8,
+   "label": "Solvència tècnica",
+   "rule": "2 obres similars (vials, grup G-6) acabades en els últims 5 anys, amb un import acumulat d'almenys el 80 % del contracte",
+   "question": "Quant sumen les teves 2 obres vials més grans acabades en els últims 5 anys?",
+   "unit": "€",
+   "cite": "PCAP p.6–7",
+   "proof": "Certificats de bona execució dels clients"
+  },
+  {
+   "id": "registry",
+   "kind": "yesno",
+   "label": "Inscripció",
+   "rule": "Inscrit al RELI o al ROLECE, o sol·licitud presentada abans del tancament",
+   "question": "Estàs inscrit al RELI o al ROLECE (o has presentat la sol·licitud)?",
+   "cite": "PCAP p.14",
+   "proof": "Justificant de presentació de la sol·licitud"
+  },
+  {
+   "id": "own_means",
+   "kind": "yesno",
+   "label": "Mitjans propis",
+   "rule": "La paleteria i la pavimentació urbana (demolicions, bases, vorades, panots i guals) s'han d'executar directament amb mitjans propis",
+   "question": "Tens colles pròpies per fer la demolició, les bases de formigó, les vorades i els panots?",
+   "cite": "PCAP p.9 · PCAP p.32",
+   "proof": "Relació de personal i mitjans propis"
+  }
+ ],
+ "classification": {
+  "group": "G",
+  "subgroup": "6",
+  "category": "4",
+  "required": false,
+  "cite": "PCAP p.6–7"
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta econòmica",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "100 × (oferta més baixa ÷ la teva oferta). L'«oferta» és la suma dels 16 preus unitaris de l'Annex 2, no l'import total",
+   "cite": "PCAP p.19 · PCAP p.39–41"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.19",
+  "note": "El plec no fixa cap llindar: remet a l'article 85 del RGLCAP. Fem servir el 20 % per sota de la mitjana com a valor orientatiu; cal confirmar-ho amb l'Ajuntament abans de fixar la baixa. Hi ha 5 dies naturals per justificar l'oferta."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 60,
+  "note": "Estimació: estudi dels 16 preus unitaris, càlcul de costos amb proveïdors i preparació del DEUC i dels annexos 1 i 2; no hi ha memòria tècnica."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.8 · PCAP p.20"
+ },
+ "risk_flags": [
+  {
+   "id": "unit_prices",
+   "label": "Els 16 preus unitaris queden tancats i la puntuació en suma 16 de diferents unitats sense ponderar",
+   "cite": "PCAP p.12 · PCAP p.19",
+   "weight": 3
+  },
+  {
+   "id": "core_task",
+   "label": "El nucli de paleteria i pavimentació no es pot subcontractar: calen mitjans propis",
+   "cite": "PCAP p.9 · PCAP p.32",
+   "weight": 3
+  },
+  {
+   "id": "no_quantities",
+   "label": "No hi ha medicions: el volum executat i l'ordre de carrers els decideix l'Ajuntament",
+   "cite": "PPT p.10 · PCAP p.23",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalitats de 100–200 €/dia i resolució si arriben al 5 % del pressupost",
+   "cite": "PCAP p.30",
+   "weight": 2
+  },
+  {
+   "id": "special_conditions",
+   "label": "Condicions especials d'execució (etiqueta ecològica, fase V, residus) amb penalitat del 10 %",
+   "cite": "PCAP p.9 · PCAP p.28",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Certificació mensual, 30 dies d'aprovació i 30 dies de factura: cobrament lent",
+   "cite": "PCAP p.25",
+   "weight": 1
+  },
+  {
+   "id": "suspensive",
+   "label": "Adjudicació condicionada a crèdit i a la confirmació de les subvencions sol·licitades",
+   "cite": "PCAP p.11",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "La classificació G-6-4 es pot acreditar amb l'adjudicatari o amb empreses que es proposi subcontractar, com a alternativa a la solvència",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.6 · PCAP p.15 · PCAP p.32"
+ },
+ "specific_checks": [
+  {
+   "text": "El nucli de l'obra (demolicions, bases, vorades, panots i guals) s'ha de fer amb mitjans propis: no es pot subcontractar",
+   "cite": "PCAP p.9 · PCAP p.32"
+  },
+  {
+   "text": "Els preus unitaris que presentis són els que cobraràs: no es poden incrementar els del projecte",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "Cal estar inscrit al RELI o al ROLECE, o haver presentat la sol·licitud abans del tancament",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "Cal signatura electrònica avançada amb signatura visible inserida als models",
+   "cite": "PCAP p.17"
+  },
+  {
+   "text": "Cal introduir la contrasenya a la plataforma abans de l'obertura o l'oferta es té per retirada",
+   "cite": "PCAP p.17"
+  },
+  {
+   "text": "La oferta no pot superar el pressupost base de licitació",
+   "cite": "PCAP p.18"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Comprova la solvència (150.000 € de facturació i 2 obres vials per 120.000 €) i la inscripció al RELI o al ROLECE",
+   "cite": "PCAP p.6 · PCAP p.14",
+   "help": "Requisits d'aquest diagnòstic"
+  },
+  {
+   "when": -9,
+   "task": "Demana preus de panot, vorades, formigó, aglomerat i cànon d'abocador",
+   "cite": "PCAP p.39–41",
+   "help": "Llista de socis suggerits"
+  },
+  {
+   "when": -6,
+   "task": "Fixa els 16 preus unitaris de l'Annex 2 i comprova la suma que es presenta",
+   "cite": "PCAP p.39–41",
+   "help": "Baixa recomanada"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el DEUC i la declaració responsable de l'Annex 1",
+   "cite": "PCAP p.36–38",
+   "help": "Borrador del DEUC (properament)"
+  },
+  {
+   "when": -1,
+   "task": "Signa electrònicament i puja el sobre únic a Sobre Digital",
+   "cite": "PCAP p.17",
+   "help": "Checklist de l'oferta"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP i el PPT fixen 150.000 € com a pressupost d'execució material i alhora com a preu de contracte, mentre el model d'Annex 2 afegeix un 19 % de despeses generals i benefici industrial i l'IVA sobre A",
+   "cite": "PCAP p.4 · PCAP p.41 · PPT p.1"
+  },
+  {
+   "text": "El plec diu que l'import «no podrà ser rebaixat pels licitadors», però el criteri únic són 100 punts a l'oferta més baixa",
+   "cite": "PCAP p.4 · PCAP p.19"
+  },
+  {
+   "text": "El llindar de baixa anormal no té xifres: només remet a l'article 85 del RGLCAP",
+   "cite": "PCAP p.19"
+  },
+  {
+   "text": "L'estudi de gestió de residus porta per títol «Projecte de senyalització horitzontal dels carrers de La Seu d'Urgell», que no és aquesta obra",
+   "cite": "PPT p.50"
+  },
+  {
+   "text": "El projecte justifica que no cal classificació amb el Reial Decret Legislatiu 2/2000, ja derogat, en lloc de la LCSP 9/2017",
+   "cite": "PPT p.11"
+  },
+  {
+   "text": "El PCAP preveu tornar la garantia als 12 mesos i el projecte diu que als 6 mesos el tècnic director informarà sobre la conveniència de retornar la fiança",
+   "cite": "PCAP p.33 · PPT p.11"
+  },
+  {
+   "text": "La financiació és 100 % municipal i no hi ha tramitació anticipada, però l'adjudicació es condiciona a la confirmació de subvencions sol·licitades",
+   "cite": "PCAP p.5 · PCAP p.11"
+  }
+ ]
+}
