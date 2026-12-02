@@ -83,7 +83,9 @@ def main(dbp, catp, extract, textos=None):
              [[v[0], v[1], v[2], v[3], v[4], v[5], i] for v in cj["ventas"] for i in v[6]])
         con.commit()
     il, it, ip, ilic, ic, isla, ipg, io = [], [], [], [], [], [], [], []
-    for f in sorted(glob.glob(os.path.join(extract, "*.json"))):
+    ipc, inec = [], []  # extended format (2-dic): points per criterion of each bidder; need, solution, dates, why the winner won
+    hist = os.path.join(os.path.dirname(extract.rstrip("/")), "extract_hist")  # 2019-2025 history read by the AI
+    for f in sorted(glob.glob(os.path.join(extract, "*.json")) + glob.glob(os.path.join(hist, "*.json"))):
         j = json.load(open(f, encoding="utf-8"))
         d = j.get("datos") if isinstance(j.get("datos"), dict) else {}
         lid = j.get("id")
@@ -105,7 +107,18 @@ def main(dbp, catp, extract, textos=None):
         for x in res.get("licitadores") or []:
             if isinstance(x, dict):
                 ilic.append([lid] + [x.get(k) for k in ("lote", "empresa", "nif", "admitida", "motivo_exclusion", "puntos_tecnicos",
-                             "puntos_economicos", "puntos_total", "posicion", "oferta", "anormalmente_baja", "justificada")])
+                             "puntos_economicos", "puntos_total", "posicion", "oferta", "anormalmente_baja", "justificada",
+                             "baja_pct", "solucion_propuesta", "productos", "puntos_fuertes", "puntos_debiles", "valoracion")])
+                for pc in x.get("puntos_por_criterio") or []:
+                    if isinstance(pc, dict):
+                        ipc.append([lid, x.get("lote"), x.get("empresa"), pc.get("criterio"), pc.get("puntos"), pc.get("maximo")])
+        nec, sol, fe = d.get("necesidad") or {}, d.get("solucion_pedida") or {}, d.get("fechas") or {}
+        cp = res.get("comparativa_precios") or {}
+        if nec or sol or fe or res.get("motivo_adjudicacion"):
+            inec.append([lid, nec.get("problema"), nec.get("situacion_actual"), nec.get("objetivos"), nec.get("enfoque"),
+                         sol.get("descripcion"), sol.get("arquitectura"), sol.get("motivos_tecnologia"), res.get("motivo_adjudicacion")]
+                        + [fe.get(k) for k in ("publicacion", "limite_ofertas", "apertura", "adjudicacion", "formalizacion", "inicio", "fin")]
+                        + [cp.get(k) for k in ("presupuesto", "oferta_ganadora", "oferta_mas_baja", "oferta_mas_alta", "oferta_media")])
         for x in res.get("precios_ganador") or []:
             if isinstance(x, dict):
                 ipg.append([lid, x.get("concepto"), x.get("precio"), x.get("unidad")])
@@ -119,7 +132,8 @@ def main(dbp, catp, extract, textos=None):
             if isinstance(x, dict):
                 isla.append([lid, x.get("indicador"), x.get("valor"), x.get("penalizacion")])
     num = lambda v: v if isinstance(v, (int, float)) and not isinstance(v, bool) else None
-    for rows, idx in ((it, (13, 15, 16)), (ip, (2, 3, 4, 5, 7)), (ilic, (6, 7, 8, 9, 10)), (ipg, (2,)), (ic, (5,))):
+    for rows, idx in ((it, (13, 15, 16)), (ip, (2, 3, 4, 5, 7)), (ilic, (6, 7, 8, 9, 10, 13)), (ipg, (2,)), (ic, (5,)),
+                      (ipc, (4, 5)), (inec, (16, 17, 18, 19, 20))):
         for r in rows:
             for k in idx:
                 r[k] = num(r[k])
@@ -132,7 +146,13 @@ def main(dbp, catp, extract, textos=None):
     load(cur, "ia_perfil", ["licitacion", "perfil", "num_personas", "dedicacion_pct", "horas", "tarifa_max_hora", "titulacion", "experiencia_anios",
                             "certificaciones", "modalidad", "lugar"], ip)
     load(cur, "ia_licitador", ["licitacion", "lote", "empresa", "nif", "admitida", "motivo_exclusion", "puntos_tecnicos", "puntos_economicos",
-                               "puntos_total", "posicion", "oferta", "anormalmente_baja", "justificada"], ilic)
+                               "puntos_total", "posicion", "oferta", "anormalmente_baja", "justificada", "baja_pct", "solucion_propuesta",
+                               "productos", "puntos_fuertes", "puntos_debiles", "valoracion"], ilic)
+    load(cur, "ia_puntos_criterio", ["licitacion", "lote", "empresa", "criterio", "puntos", "maximo"], ipc)
+    load(cur, "ia_necesidad", ["licitacion", "problema", "situacion_actual", "objetivos", "enfoque", "solucion", "arquitectura",
+                               "motivos_tecnologia", "motivo_adjudicacion", "fecha_publicacion", "fecha_limite_ofertas", "fecha_apertura",
+                               "fecha_adjudicacion", "fecha_formalizacion", "fecha_inicio", "fecha_fin", "presupuesto", "oferta_ganadora",
+                               "oferta_mas_baja", "oferta_mas_alta", "oferta_media"], inec)
     load(cur, "ia_precio_ganador", ["licitacion", "concepto", "precio", "unidad"], ipg)
     load(cur, "ia_criterio", ["licitacion", "lote", "criterio", "tipo", "subtipo", "peso", "formula_precio"], ic)
     load(cur, "ia_sla", ["licitacion", "indicador", "valor", "penalizacion"], isla)
@@ -147,6 +167,17 @@ def main(dbp, catp, extract, textos=None):
         ("v_licitadores_ia", f"SELECT t.*, {L} FROM dbo.ia_licitador t JOIN dbo.licitacion l ON l.id = t.licitacion"),
         ("v_perfiles_ia", f"SELECT t.*, {L} FROM dbo.ia_perfil t JOIN dbo.licitacion l ON l.id = t.licitacion"),
         ("v_precios_ganador_ia", f"SELECT t.*, {L} FROM dbo.ia_precio_ganador t JOIN dbo.licitacion l ON l.id = t.licitacion"),
+        ("v_puntos_criterio_ia", f"SELECT t.*, {L} FROM dbo.ia_puntos_criterio t JOIN dbo.licitacion l ON l.id = t.licitacion"),
+        ("v_necesidad_ia", f"SELECT t.*, {L} FROM dbo.ia_necesidad t JOIN dbo.licitacion l ON l.id = t.licitacion"),
+        # 2019-2026 together (history tables h_* from load_hist.py; skipped with a message if they are not there yet)
+        ("v_licitadores_ia_todas", "SELECT t.*, l.titulo, l.organismo, l.comunidad, l.fecha_publicacion, l.origen FROM dbo.ia_licitador t "
+                                   "JOIN dbo.v_licitacion_todas l ON l.id = t.licitacion"),
+        ("v_tecnologias_ia_todas", "SELECT t.*, l.titulo, l.organismo, l.comunidad, l.fecha_publicacion, l.origen FROM dbo.ia_tecnologia t "
+                                   "JOIN dbo.v_licitacion_todas l ON l.id = t.licitacion"),
+        ("v_puntos_criterio_ia_todas", "SELECT t.*, l.titulo, l.organismo, l.fecha_publicacion, l.origen FROM dbo.ia_puntos_criterio t "
+                                       "JOIN dbo.v_licitacion_todas l ON l.id = t.licitacion"),
+        ("v_necesidad_ia_todas", "SELECT t.*, l.titulo, l.organismo, l.comunidad, l.origen FROM dbo.ia_necesidad t "
+                                 "JOIN dbo.v_licitacion_todas l ON l.id = t.licitacion"),
     ):
         try:
             cur.execute(f"CREATE OR ALTER VIEW dbo.{v} AS {q}")

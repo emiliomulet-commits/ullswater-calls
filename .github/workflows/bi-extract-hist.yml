@@ -105,6 +105,7 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           git pull -q origin "$GITHUB_REF_NAME" || true
+          gh workflow run bi-azure.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" || true
           python - <<'PY'
           import json, os, glob
           ids = json.load(open("tenders/bi/extract_hist_ids.json"))
