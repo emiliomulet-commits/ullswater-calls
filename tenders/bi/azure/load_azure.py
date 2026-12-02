@@ -219,6 +219,15 @@ def load_dgrcc(con, folder):
         ("v_cb_competencia", "SELECT o.*, c.mes, c.titulo, c.am_sda, c.presupuesto, c.comprador, c.importe, c.ganador FROM dbo.cb_oferta o "
                              "JOIN (SELECT id, MIN(mes) mes, MIN(titulo) titulo, MIN(am_sda) am_sda, MIN(presupuesto) presupuesto, MIN(comprador) comprador, "
                              "SUM(importe) importe, MIN(ganador) ganador FROM dbo.cb_contrato GROUP BY id) c ON c.id = o.contrato"),
+        ("v_cb_empresas", "SELECT c.am_sda, o.empresa, MAX(o.cif) AS cif, COUNT(*) AS invitada, SUM(CAST(o.oferto AS INT)) AS oferto, "
+                          "SUM(CAST(o.gano AS INT)) AS gano, CAST(SUM(CAST(o.gano AS INT)) AS FLOAT) / NULLIF(SUM(CAST(o.oferto AS INT)), 0) AS tasa_exito "
+                          "FROM dbo.cb_oferta o JOIN (SELECT DISTINCT id, am_sda FROM dbo.cb_contrato) c ON c.id = o.contrato GROUP BY c.am_sda, o.empresa"),
+        ("v_cb_ganado", "SELECT am_sda, ganador, ganador_cif, comprador, LEFT(mes, 7) AS mes, COUNT(*) AS contratos, SUM(importe) AS importe, "
+                        "SUM(presupuesto) AS presupuesto FROM dbo.cb_contrato GROUP BY am_sda, ganador, ganador_cif, comprador, LEFT(mes, 7)"),
+        ("v_cb_historico", "SELECT anio, am_sda, tipo_registro, nivel, COUNT(*) AS contratos, SUM(importe_sin_iva) AS importe FROM dbo.cb_registro "
+                           "GROUP BY anio, am_sda, tipo_registro, nivel"),
+        ("v_cb_precios", "SELECT acuerdo, lote, referencia, descripcion, empresa, precio_sin_iva FROM dbo.cb_catalogo WHERE precio_sin_iva > 0"),
+        ("v_cb_admitidas", "SELECT acuerdo, lote, empresa, MAX(CAST(excluida AS INT)) AS excluida FROM dbo.cb_catalogo GROUP BY acuerdo, lote, empresa"),
         ("v_cb_en_placsp", "SELECT r.*, l.id AS licitacion_placsp FROM dbo.cb_registro r LEFT JOIN dbo.licitacion l "
                            "ON (CASE WHEN LEFT(l.expediente, 2) IN ('CE', 'CB') THEN SUBSTRING(l.expediente, 3, 64) ELSE l.expediente END) = r.id"),
     ):

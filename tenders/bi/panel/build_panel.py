@@ -120,8 +120,59 @@ def main(db, out, extract=None, catalogo=None):
             parts += 1
         (out / "ia" / "index.json").write_text(dumps({"partes": parts, "licitaciones": len(ia)}))
         (out / "ia.json").unlink(missing_ok=True)
+    compra_centralizada(out)
     (out / "index.html").write_text((HERE / "panel.html").read_text(encoding="utf-8"), encoding="utf-8")
     print(f"panel: {len(lic):,} licitaciones, {len(res):,} resultados -> {out}")
+
+
+RX_TI = __import__("re").compile(r"ordenador|software|impresora|multifunci|comunicaciones|servidor|desarrollo de sistemas|audiovisual|inform[aá]tic|puesto de trabajo", 2)
+
+
+def compra_centralizada(out):
+    """Hacienda's central purchasing (tools/dgrcc_collect.py) -> <out>/cb.json: 2026 contracts with who was invited and who bid,
+    yearly history per agreement since 2005, and the catalogue (unit prices, admitted companies)."""
+    import gzip
+    import re
+    src = HERE.parent / "dgrcc"
+    if not (src / "atom.json.gz").exists():
+        return
+    rd = lambda n: json.loads(gzip.decompress((src / n).read_bytes())) if (src / n).exists() else []
+    emp, comp, am = Dict(), Dict(), Dict()
+    short = lambda t: re.sub(r"\s+", " ", re.sub(r"^(AM|SDA):\s*", "", t or "")).strip()[:90]
+    con = []
+    for a in rd("atom.json.gz"):
+        res = a["resultados"] or [{}]
+        g = [(r.get("ganador") or {}).get("nombre") for r in res if r.get("ganador")]
+        of = {p["cif"] or p["nombre"]: p["nombre"] for p in a["ofertantes"]}
+        con.append([a["id"], a["mes"], am(short(a["am_sda"])), a["titulo"] or "", comp((a["comprador"] or {}).get("nombre") or ""),
+                    a["presupuesto"] or 0, sum(r.get("importe") or 0 for r in res), [emp(x) for x in dict.fromkeys(g)],
+                    len(a["invitadas"]), [emp(x) for x in of.values()]])
+    hist = {}
+    for r in rd("registro.json.gz"):
+        y = str(r.get("fecha_adjudicacion") or "")[:4]
+        if not y.isdigit() or r.get("tipo_registro") != "adjudicación":
+            continue
+        k = (y, short(str(r.get("am_sda") or "")))
+        h = hist.setdefault(k, [0, 0.0])
+        h[0] += 1
+        h[1] += r.get("importe_sin_iva") or 0
+    cat = []
+    for ac, v in (rd("catalogo.json.gz") or {}).items():
+        for f in v["filas"]:
+            f = f + [None] * (5 - len(f))
+            try:
+                pr = float(str(f[-2]).replace(",", ""))
+            except ValueError:
+                pr = None
+            m = re.match(r"\d+\.(\d+)", f[0] or "")
+            cat.append([v["acuerdo"], f[0], int(m.group(1)) if m else None, f[1], pr, f[-1], "Excluído" in (f[1] or "")])
+    (out / "cb.json").write_text(dumps({"cols": ["id", "mes", "am", "titulo", "comprador", "presupuesto", "importe", "ganadores", "n_invitadas", "ofertantes"],
+                                        "con": con, "emp": emp.v, "comp": comp.v, "am": am.v,
+                                        "ti": [i for i, t in enumerate(am.v) if RX_TI.search(t)],
+                                        "hist": [[y, a, n, round(e)] for (y, a), (n, e) in sorted(hist.items())],
+                                        "hist_ti": sorted({a for (y, a) in hist if RX_TI.search(a)}),
+                                        "cat": cat, "generado": __import__("datetime").date.today().isoformat()}))
+    print(f"compra centralizada: {len(con):,} contratos 2026, {len(cat):,} líneas de catálogo")
 
 
 if __name__ == "__main__":

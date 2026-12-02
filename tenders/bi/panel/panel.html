@@ -139,7 +139,7 @@ a { color: var(--accent) }
     <nav class="tabs" id="tabs">
       <a href="#resumen">Resumen</a><a href="#territorio">Territorio</a><a href="#organismos">Organismos</a>
       <a href="#ganadores">Empresas ganadoras</a><a href="#competencia">Competencia</a><a href="#catalogo">Catálogo TI</a><a href="#ventas">Quién vende qué</a><a href="#tecnologias">Detalle IA (muestra)</a>
-      <a href="#licitaciones">Licitación a licitación</a>
+      <a href="#licitaciones">Licitación a licitación</a><a href="#compra">Compra centralizada</a>
     </nav>
     <section id="view"></section>
   </main>
@@ -275,9 +275,59 @@ function route() {
   const v = (location.hash || "#resumen").slice(1);
   document.querySelectorAll("#tabs a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + v ? "page" : "false"));
   charts.forEach(c => c.dispose()); charts = [];
-  ({resumen, territorio, organismos, ganadores, competencia, catalogo, ventas, tecnologias, licitaciones}[v] || resumen)();
+  ({resumen, territorio, organismos, ganadores, competencia, catalogo, ventas, tecnologias, licitaciones, compra}[v] || resumen)();
 }
 window.addEventListener("hashchange", route);
+// Compra centralizada de Hacienda (DGRCC): contratos basados 2026 con invitadas y ofertantes, histórico y catálogo (cb.json)
+let CB = null, cbState = {am: "ti", q: "", cq: ""};
+async function compra() {
+  if (!CB) { $("#view").innerHTML = `<div class="empty">Cargando compra centralizada…</div>`;
+    try { const d = await (await fetch("cb.json")).json(); CB = d;
+      CB.C = d.con.map(a => { const o = {}; d.cols.forEach((c, i) => o[c] = a[i]); o.amN = d.am[o.am]; o.compN = d.comp[o.comprador];
+        o.ganN = o.ganadores.map(i => d.emp[i]); o.ofN = o.ofertantes.map(i => d.emp[i]); o.k = norm(o.titulo + " " + o.compN + " " + o.ganN.join(" ")); return o; });
+    } catch (e) { $("#view").innerHTML = `<div class="empty">No hay datos de compra centralizada.</div>`; return; } }
+  if (location.hash !== "#compra") return;
+  const ti = new Set(CB.ti), sel = cbState.am, q = norm(cbState.q);
+  const C = CB.C.filter(c => (sel === "" || (sel === "ti" ? ti.has(c.am) : c.am === +sel)) && (!q || c.k.includes(q)));
+  const imp = C.reduce((a, c) => a + c.importe, 0), conOf = C.filter(c => c.ofN.length), uno = conOf.filter(c => c.ofN.length === 1).length;
+  const m = new Map(), E = i => m.get(i) || {e: CB.emp[i], gan: 0, imp: 0, of: 0, inv: 0};
+  for (const c of C) { for (const i of c.ofertantes) { const o = E(i); o.of++; m.set(i, o); }
+    for (const i of c.ganadores) { const o = E(i); o.gan++; o.imp += c.importe / c.ganadores.length; m.set(i, o); } }
+  const opts = `<option value="ti">Solo TI</option><option value="">Todos los acuerdos</option>` + CB.am.map((a, i) => [a, i]).sort().map(([a, i]) => `<option value="${i}">${esc(a)}</option>`).join("");
+  $("#view").innerHTML = `<div class="card"><h3>Compra centralizada de Hacienda (2026)</h3><p class="sub">Contratos basados en acuerdos marco y sistemas dinámicos de la Dirección General de Racionalización y Centralización de la Contratación. Incluye ministerios, comunidades, ayuntamientos y universidades adheridos. Fuente: datos abiertos de contratacioncentralizada.gob.es (enero a noviembre). Los filtros de la izquierda no se aplican aquí.</p>
+    <div class="row" style="display:flex;gap:12px;flex-wrap:wrap;margin:8px 0"><label class="f">Acuerdo<select id="cbAm">${opts}</select></label>
+    <label class="f">Buscar<input id="cbQ" type="search" placeholder="Empresa, comprador o título" value="${esc(cbState.q)}"></label></div>
+    <div class="kpis">${[["Contratos", fmtN(C.length)], ["Importe adjudicado", fmtE(imp)], ["Empresas que ganan", fmtN([...m.values()].filter(o => o.gan).length)],
+      ["Ofertas por contrato (media)", conOf.length ? (conOf.reduce((a, c) => a + c.ofN.length, 0) / conOf.length).toLocaleString("es-ES", {maximumFractionDigits: 1}) : "–"],
+      ["Con una sola oferta", pct(conOf.length ? 100 * uno / conOf.length : null)]].map(([t, v]) => `<div class="kpi"><b>${v}</b><span>${t}</span></div>`).join("")}</div></div>
+    <div class="grid2">${card("Empresas que más ganan", "Importe adjudicado. Clic para ver sus contratos", `<div class="chart" id="cb1"></div>`)}
+    ${card("Quién compra", "Organismos compradores por importe", `<div class="chart" id="cb2"></div>`)}
+    ${card("Por acuerdo", "Importe adjudicado en 2026", `<div class="chart" id="cb3"></div>`)}
+    ${card("Histórico de los acuerdos de TI", "Importe adjudicado por año desde 2005 (registro oficial)", `<div class="chart" id="cb4"></div>`)}</div>
+    ${card("Competencia por empresa", "Cuántas veces ofertó y cuántas ganó. Tasa de éxito = ganados / ofertados", table([...m.values()].filter(o => o.of || o.gan), [
+      {t: "Empresa", v: o => o.e}, {t: "Ofertó", v: o => o.of, n: 1, h: o => fmtN(o.of)}, {t: "Ganó", v: o => o.gan, n: 1, h: o => fmtN(o.gan)},
+      {t: "Tasa de éxito", v: o => o.of ? o.gan / o.of : 0, n: 1, h: o => o.of ? pct(100 * o.gan / o.of) : "–"}, {t: "Importe ganado", v: o => o.imp, n: 1, sort: 1, h: o => fmtE(o.imp)}],
+      o => { cbState.q = o.e; compra(); }, 25))}
+    ${card("Contratos", "Clic para ver quién fue invitado y quién ofertó", table(C, [
+      {t: "Id", v: c => c.id}, {t: "Mes", v: c => c.mes, sort: 1}, {t: "Título", v: c => c.titulo}, {t: "Comprador", v: c => c.compN},
+      {t: "Acuerdo", v: c => c.amN.slice(0, 7)}, {t: "Presupuesto", v: c => c.presupuesto, n: 1, h: c => c.presupuesto ? fmtE(c.presupuesto) : "–"},
+      {t: "Adjudicado", v: c => c.importe, n: 1, h: c => fmtE(c.importe)}, {t: "Ofertas", v: c => c.ofN.length, n: 1}, {t: "Ganador", v: c => c.ganN.join(", ")}],
+      c => { $("#dlgT").textContent = c.id + " · " + c.titulo; $("#dlgB").innerHTML = `<p><b>Comprador:</b> ${esc(c.compN)}<br><b>Acuerdo:</b> ${esc(c.amN)}<br><b>Presupuesto:</b> ${c.presupuesto ? fmtE(c.presupuesto) : "–"} · <b>Adjudicado:</b> ${fmtE(c.importe)} · <b>Invitadas:</b> ${fmtN(c.n_invitadas)}</p>
+        <h4>Empresas que ofertaron (${c.ofN.length})</h4><ul>${c.ofN.map(e => `<li>${esc(e)}${c.ganN.includes(e) ? " <b>· ganadora</b>" : ""}</li>`).join("") || "<li>Sin dato (compra de catálogo)</li>"}</ul>`; $("#dlg").showModal(); }, 25))}
+    ${card("Catálogo: precios y empresas admitidas", "Precio unitario sin IVA por artículo y empresa en los acuerdos marco. En los sistemas dinámicos, empresas admitidas por lote", `<label class="f">Buscar en el catálogo<input id="cbCq" type="search" placeholder="Producto, referencia o empresa" value="${esc(cbState.cq)}"></label>` +
+      table(CB.cat.filter(r => !cbState.cq || norm(r.join(" ")).includes(norm(cbState.cq))), [
+      {t: "Acuerdo", v: r => r[0]}, {t: "Lote", v: r => r[2] ?? "", n: 1}, {t: "Referencia", v: r => r[1]}, {t: "Descripción", v: r => r[3]},
+      {t: "Empresa", v: r => r[5]}, {t: "Precio sin IVA", v: r => r[4] || 0, n: 1, sort: 1, h: r => r[4] ? fmtE(r[4]) : "–"}], null, 25))}`;
+  $("#cbAm").value = sel; $("#cbAm").onchange = e => { cbState.am = e.target.value; compra(); };
+  $("#cbQ").onchange = e => { cbState.q = e.target.value; compra(); }; $("#cbCq").onchange = e => { cbState.cq = e.target.value; compra(); };
+  hbar($("#cb1"), [...m.values()].filter(o => o.imp).sort((a, b) => b.imp - a.imp).map(o => [o.e, o.imp]), k => k, "importe", k => { cbState.q = k; compra(); });
+  hbar($("#cb2"), [...group(C, c => c.compN, c => c.importe).entries()].sort((a, b) => b[1] - a[1]), k => k, "importe", k => { cbState.q = k; compra(); });
+  hbar($("#cb3"), [...group(C, c => c.amN, c => c.importe).entries()].sort((a, b) => b[1] - a[1]), k => k, "importe");
+  const H = CB.hist.filter(h => CB.hist_ti.includes(h[1])), ys = [...new Set(H.map(h => h[0]))].sort();
+  chart($("#cb4"), {tooltip: {trigger: "axis", valueFormatter: v => fmtE(v)}, xAxis: {type: "category", data: ys},
+    yAxis: {type: "value", axisLabel: {formatter: v => fmtE(v)}}, series: [{type: "bar", data: ys.map(y => H.filter(h => h[0] === y).reduce((a, h) => a + h[3], 0)), itemStyle: {color: css("--accent")}}]});
+}
+
 
 function chart(el, opt) {
   const c = echarts.init(el, null, {renderer: "svg"}); const ink = css("--muted"), line = css("--line");
