@@ -94,3 +94,13 @@ jobs:
         run: |
           gh workflow run bi-azure.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" || true
           gh workflow run bi-web.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" || true
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.ref_name }}" }
+      - name: Next round while tenders remain (at most 8 automatic rounds in 48 hours)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git pull -q origin "$GITHUB_REF_NAME" || true
+          LEFT=$(python -c "import json,os;ids=json.load(open('tenders/bi/extract_all_ids.json'));print(sum(1 for i in ids if not os.path.exists(f'tenders/bi/extract/{i}.json')))")
+          AUTO=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/bi-extract-all.yml/runs?event=workflow_dispatch&created=>=$(date -u -d '48 hours ago' +%Y-%m-%dT%H:%M:%SZ)&per_page=100" --jq '.total_count')
+          echo "quedan $LEFT licitaciones; rondas automáticas en 48 h: $AUTO"
+          if [ "$LEFT" -gt 0 ] && [ "$AUTO" -lt 8 ]; then gh workflow run bi-extract-all.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"; fi
