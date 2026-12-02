@@ -1,0 +1,416 @@
+{
+ "schema": 1,
+ "id": "21030571",
+ "reviewed": "2026-12-02",
+ "title": "Balcones y terrazas en el bloque E5 de Badia del Vallès (AHC)",
+ "buyer": "Agència de l'Habitatge de Catalunya",
+ "buyer_key": "Agència de l'Habitatge de Catalunya",
+ "province": "Barcelona",
+ "cpv": "45000000",
+ "ref": "AHC-2027-12",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/b96bb8e6-1f74-434b-96e1-1c3548de9bd6/300954783",
+ "deadline": "2027-01-11",
+ "deadline_time": "14:00",
+ "questions_until": "2027-01-05",
+ "questions_cite": "PCAP p.27",
+ "opening_days": null,
+ "opening_cite": "El pliego no indica fecha de apertura; el procedimiento dura como máximo 3 meses (PCAP p.27)",
+ "platform": "Plataforma de Serveis de Contractació Pública de la Generalitat (Sobre Digital)",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Balcones, terrazas e instalaciones del bloque E5, Av. del Cantàbric 13",
+   "budget": 695152.81,
+   "months": 17
+  }
+ ],
+ "lots_cite": "PCAP p.5–6 · PCAP p.8",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.5",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación",
+   "rule": "Grupo C, subgrupos 3, 4 y 9, categoría 2, obligatoria porque el valor estimado supera 500.000 €",
+   "question": "¿Tiene tu empresa la clasificación C3, C4 y C9 en categoría 2 o superior, en vigor?",
+   "cite": "PCAP p.8–9 · PCAP p.33",
+   "proof": "Certificado de clasificación del RELIC o del ROLECE"
+  },
+  {
+   "id": "registry",
+   "kind": "yesno",
+   "label": "Registro de licitadores",
+   "rule": "Inscripción vigente en el RELIC o en el ROLECE a la fecha de cierre, o solicitud presentada con la documentación y sin requerimiento de enmienda",
+   "question": "¿Está tu empresa inscrita y al día en el RELIC o en el ROLECE a la fecha de cierre?",
+   "cite": "PCAP p.8 · PCAP p.25",
+   "proof": "Certificado o nota registral, o acuse de recibo de la solicitud"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo de obra",
+   "rule": "Cap d'obra con titulación de técnico de grado medio o superior en ingeniería o arquitectura, encarregado de obra y recurso preventivo, que es obligatorio durante toda la obra",
+   "question": "¿Puedes asignar a la obra un cap d'obra titulado, un encarregado y un recurso preventivo con dedicación durante toda la ejecución?",
+   "cite": "PPT p.4",
+   "proof": "Títulos, nombramientos y certificados de formación preventiva"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguros",
+   "rule": "Responsabilidad civil de 300.000 € y seguro contra el riesgo de construcción por el 100 % del precio del contrato",
+   "question": "¿Puedes contratar una responsabilidad civil de 300.000 € y un todo riesgo de construcción por 695.152,81 € antes de firmar?",
+   "cite": "PCAP p.25",
+   "proof": "Pólizas y último recibo"
+  }
+ ],
+ "classification": {
+  "group": "C",
+  "subgroup": "3, 4 y 9",
+  "category": "2",
+  "old_category": null,
+  "required": true,
+  "cite": "PCAP p.8–9 · PCAP p.33"
+ },
+ "roles": [
+  {
+   "id": "cap",
+   "label": "Cap d'obra",
+   "short": "cap d'obra"
+  },
+  {
+   "id": "enc",
+   "label": "Encarregat d'obra",
+   "short": "encarregat"
+  },
+  {
+   "id": "prev",
+   "label": "Recurs preventiu",
+   "short": "recurs preventiu"
+  }
+ ],
+ "roles_question": "¿Qué importe de obras de estructura metálica para exteriores, sin IVA, ha dirigido o ejecutado cada técnico, y con qué porcentaje de dedicación?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Proposta econòmica",
+   "pts": 73,
+   "formula": "proportional",
+   "k_pct": null,
+   "single_k_pct": null,
+   "how": "La oferta más barata se lleva los 73 puntos; el resto, según la fórmula del pliego, que pondera el precio con un factor VP de 1,73 (1 + 0,73). Queda excluida la oferta que supere el presupuesto o los precios unitarios.",
+   "cite": "PCAP p.13–14"
+  },
+  {
+   "id": "exp_cap",
+   "kind": "choice",
+   "name": "Experiencia del cap d'obra",
+   "pts": 4,
+   "question": "¿Cuánta obra de estructura metálica exterior acumula el cap d'obra, ponderada por su dedicación, respecto al importe de este contrato?",
+   "options": [
+    {
+     "label": "Menos del importe del contrato",
+     "pts": 0
+    },
+    {
+     "label": "Entre una y tres veces el importe del contrato",
+     "pts": 2
+    },
+    {
+     "label": "Tres veces o más el importe del contrato",
+     "pts": 3
+    },
+    {
+     "label": "Tres veces o más y además 3 obras con la «singularitat» acreditada",
+     "pts": 4
+    }
+   ],
+   "cite": "PCAP p.9–10"
+  },
+  {
+   "id": "exp_enc",
+   "kind": "choice",
+   "name": "Experiencia del encarregado de obra",
+   "pts": 3,
+   "question": "¿Cuánta obra de estructura metálica exterior acumula el encarregado, ponderada por su dedicación?",
+   "options": [
+    {
+     "label": "Menos del importe del contrato",
+     "pts": 0
+    },
+    {
+     "label": "Al menos el importe del contrato",
+     "pts": 2
+    },
+    {
+     "label": "Al menos el importe del contrato y 3 obras con la «singularitat»",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "exp_prev",
+   "kind": "choice",
+   "name": "Experiencia del recurso preventivo",
+   "pts": 2,
+   "question": "¿Cuánta obra de estructura metálica exterior acumula el recurso preventivo, ponderada por su dedicación?",
+   "options": [
+    {
+     "label": "Menos del importe del contrato",
+     "pts": 0
+    },
+    {
+     "label": "Al menos el importe del contrato",
+     "pts": 1
+    },
+    {
+     "label": "Al menos el importe del contrato y 3 obras con la «singularitat»",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "training",
+   "kind": "choice",
+   "name": "Formación en buenas prácticas ambientales",
+   "pts": 6,
+   "question": "¿Te comprometes a formar a la plantilla de la obra en buenas prácticas ambientales y gestión de residuos y a aportar los registros?",
+   "options": [
+    {
+     "label": "No presento la declaración o no aporto los registros",
+     "pts": 0
+    },
+    {
+     "label": "Sí, con declaración responsable (Anexo 2.c) y registros",
+     "pts": 6
+    }
+   ],
+   "cite": "PCAP p.10–11 · PCAP p.78"
+  },
+  {
+   "id": "circular",
+   "kind": "choice",
+   "name": "Medidas de economía circular",
+   "pts": 9,
+   "question": "¿Cuántos productos o soluciones con ecoetiqueta tipo I o III puedes aportar, con certificado vigente y la partida del presupuesto donde se aplican?",
+   "options": [
+    {
+     "label": "Menos de 2 productos",
+     "pts": 0
+    },
+    {
+     "label": "2 productos",
+     "pts": 4
+    },
+    {
+     "label": "3 o más productos de familias distintas",
+     "pts": 7
+    },
+    {
+     "label": "3 o más productos y además acero estructural con declaración ambiental verificada (horno de arco eléctrico, reciclado y electricidad renovable)",
+     "pts": 9
+    }
+   ],
+   "cite": "PCAP p.11–12"
+  },
+  {
+   "id": "vehicles",
+   "kind": "choice",
+   "name": "Vehículos de bajas emisiones",
+   "pts": 3,
+   "question": "¿Qué porcentaje de los vehículos destinados a la obra tiene distintivo ECO o 0 emisiones?",
+   "options": [
+    {
+     "label": "Menos del 100 %",
+     "pts": 0
+    },
+    {
+     "label": "El 100 % son ECO o 0 emisiones",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.12"
+  }
+ ],
+ "judgement_threshold": null,
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 2,
+  "pp_formula": "BLIM = BR + 2 (n>10, n'>=5) o BM + 2; con 3 a 10 ofertas, el mayor de BR+2 o BM+2, 15,00 y BM + sigma; con 2 ofertas, el mayor de BM+2 y 15,00",
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.14–16",
+  "note": "Además del umbral, el pliego rebaja el límite según la nota final: BLIMi = BLIM + 0,3 × (PM − Pi). Si la oferta final queda por debajo de la media, se le exige más baja para ser anormal. Con una sola oferta se presume anormal por debajo de 25 puntos porcentuales del presupuesto."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 120,
+  "note": "Estimación: no hay memoria técnica; el trabajo es estudiar el proyecto, medir desamiantado e instalaciones y rellenar los nueve anexos del sobre único"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "provisional_pct": 0,
+  "cite": "PCAP p.16–17 · PCAP p.52",
+  "note": "El cuadro de características dice que NO procede garantía complementaria, pero la cláusula 15.9 permite exigir hasta un 5 % del precio si la oferta es anormalmente baja."
+ },
+ "risk_flags": [
+  {
+   "id": "no_revision",
+   "label": "Sin revisión de precios en 17 meses, con la estructura metálica como partida principal",
+   "cite": "PCAP p.20",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Faltas muy graves: 10 % del importe a facturar mensual; el total de penalidades puede llegar al 50 % del precio",
+   "cite": "PCAP p.21–22",
+   "weight": 3
+  },
+  {
+   "id": "licence",
+   "label": "No se puede empezar hasta obtener la licencia municipal y ese tiempo no genera derecho a reclamar",
+   "cite": "PPT p.3",
+   "weight": 2
+  },
+  {
+   "id": "subcontract",
+   "label": "Subcontratación limitada a andamios, estructura metálica, impermeabilizaciones y desamiantado; usar otras partes es falta muy grave",
+   "cite": "PCAP p.20 · PCAP p.22",
+   "weight": 2
+  },
+  {
+   "id": "asbestos",
+   "label": "Retirada de placas y lamelas de fibrocemento antes de construir los balcones",
+   "cite": "PPT p.1 · PCAP p.20",
+   "weight": 2
+  },
+  {
+   "id": "credit",
+   "label": "Tramitación anticipada: la adjudicación queda condicionada a que exista crédito",
+   "cite": "PCAP p.7–8",
+   "weight": 1
+  },
+  {
+   "id": "language",
+   "label": "El catalán es obligación esencial en la documentación de obra, con penalidades y posible resolución",
+   "cite": "PCAP p.17–19",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la integración de solvencia con medios de otras empresas del artículo 75 de la LCSP, con compromiso de disposición",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.20 · PCAP p.33–34"
+ },
+ "specific_checks": [
+  {
+   "text": "Cada empresa solo puede presentar una proposición y no puede estar a la vez en solitario y en UTE",
+   "cite": "PCAP p.38"
+  },
+  {
+   "text": "Hay que estar inscrito en el RELIC o en el ROLECE a la fecha de cierre, o acreditar la solicitud sin requerimiento de enmienda",
+   "cite": "PCAP p.8 · PCAP p.25"
+  },
+  {
+   "text": "Cualquier cambio de los perfiles profesionales requiere autorización previa y experiencia igual o superior a la de la oferta",
+   "cite": "PPT p.4"
+  },
+  {
+   "text": "El adjudicatario tiene 15 días hábiles para presentar seguros, plan de seguridad, plan de trabajos, plan de residuos, tres empresas de control de calidad y relación del personal",
+   "cite": "PCAP p.25–26"
+  },
+  {
+   "text": "Los vehículos de la obra deben tener como mínimo distintivo C; no se admiten sin distintivo o con B",
+   "cite": "PCAP p.18"
+  },
+  {
+   "text": "Los archivos de la oferta no pueden superar 25 MB ni llevar contraseña ni compresión automática",
+   "cite": "PCAP p.37"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -20,
+   "task": "Comprueba que la clasificación C3, C4 y C9 categoría 2 está en vigor y que la inscripción en el RELIC o ROLECE está al día",
+   "cite": "PCAP p.8–9 · PCAP p.25",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -14,
+   "task": "Pide precio a desamiantado, estructura metálica, impermeabilización y andamios",
+   "cite": "PCAP p.20",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -7,
+   "task": "Cierra el Anexo 2.b con las obras y la dedicación del cap d'obra, encarregado y recurso preventivo",
+   "cite": "PCAP p.75–77",
+   "help": "Cálculo de los 9 puntos de experiencia"
+  },
+  {
+   "when": -6,
+   "task": "Envía las preguntas por el perfil del contratante (último día el 5 de enero)",
+   "cite": "PCAP p.27",
+   "help": "Borrador de preguntas"
+  },
+  {
+   "when": -5,
+   "task": "Reúne los certificados de ecoetiqueta tipo I o III y, si procede, la declaración ambiental del acero (Anexo 11) y el listado de vehículos (Anexo 12)",
+   "cite": "PCAP p.92–94",
+   "help": "Documentos que puntúan"
+  },
+  {
+   "when": -2,
+   "task": "Firma el Anexo 1, el Anexo 2.a con la baja, el Anexo 2.c, el Anexo 3 y el Anexo 7",
+   "cite": "PCAP p.73–79 · PCAP p.87–88",
+   "help": "Baja recomendada"
+  },
+  {
+   "when": -1,
+   "task": "Presenta el sobre único en Sobre Digital antes de las 14:00 y guarda la contraseña de desencriptado",
+   "cite": "PCAP p.35–36",
+   "help": "Comprobación final del sobre"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El cuadro de características dice que no hay garantía complementaria, pero la cláusula 15.9 permite exigir hasta un 5 % si la oferta es anormalmente baja",
+   "cite": "PCAP p.17 · PCAP p.52"
+  },
+  {
+   "text": "El criterio de formación ambiental habla de 30 días desde la adjudicación y el Anexo 2.c, de 30 días desde el acta de replanteo",
+   "cite": "PCAP p.10 · PCAP p.78"
+  },
+  {
+   "text": "El apartado 25 pide un sobre único, pero la cláusula 11.12 plantea dos opciones y una de ellas separa un sobre de juicio de valor que en esta licitación no existe",
+   "cite": "PCAP p.24 · PCAP p.38"
+  },
+  {
+   "text": "El criterio de economía circular anuncia hasta 9 puntos, pero el desglose da 7, 4 o 0 y luego suma 2: solo se llega a 9 con el acero con declaración ambiental",
+   "cite": "PCAP p.11–12"
+  },
+  {
+   "text": "El PPT no describe qué instalaciones se renuevan ni su alcance, aunque el título del contrato las incluye",
+   "cite": "PPT p.1"
+  },
+  {
+   "text": "Las fórmulas del precio y del reescalado de la Directriu 1/2020 aparecen como imágenes ilegibles en el PDF",
+   "cite": "PCAP p.13–14"
+  },
+  {
+   "text": "El presupuesto por capítulos del proyecto P04109 no está entre los documentos revisados; solo consta el PEM total",
+   "cite": "PCAP p.6 · PPT p.1"
+  }
+ ]
+}
