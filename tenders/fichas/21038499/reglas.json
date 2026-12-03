@@ -1,0 +1,247 @@
+{
+ "schema": 1,
+ "id": "21038499",
+ "reviewed": "2026-12-03",
+ "title": "Pintura interior de tres escuelas de Tarragona (César August, Mediterrani y Saavedra)",
+ "buyer": "Ajuntament de Tarragona",
+ "buyer_key": "Ajuntament de Tarragona",
+ "province": "Tarragona",
+ "cpv": "45442110",
+ "ref": "710/26 G626",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/3893f7ca-72ae-4ea6-b352-934712be0ae3/300956340",
+ "deadline": "2026-12-24",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "El PCAP no fija fecha límite para preguntar; el plazo de presentación no puede ser inferior a 20 días naturales desde el anuncio (PCAP p.11)",
+ "opening_days": 7,
+ "opening_cite": "PCAP p.13",
+ "platform": "Plataforma de Contractació Pública de la Generalitat de Catalunya",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Pintura interior de las escuelas César August, Mediterrani y Saavedra",
+   "budget": 248309.41
+  }
+ ],
+ "lots_cite": "PCAP p.5–7 · PPT p.165 · PLACSP",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Sin lotes: se oferta la totalidad del contrato.",
+ "lots_rule_cite": "PCAP p.5",
+ "requirements": [
+  {
+   "id": "rolece",
+   "kind": "yesno",
+   "label": "Inscripción en registro",
+   "rule": "Inscripción en el ROLECE o en el RELI a la fecha de cierre, o solicitud presentada antes con la documentación preceptiva",
+   "question": "¿Está tu empresa inscrita en el ROLECE o en el RELI (o ha presentado la solicitud) antes de la fecha de cierre?",
+   "cite": "PCAP p.10–11",
+   "proof": "Certificado de inscripción o justificante de la solicitud con la documentación"
+  },
+  {
+   "id": "solvency",
+   "kind": "yesno",
+   "label": "Solvencia económica y técnica",
+   "rule": "Los mínimos concretos están en el anuncio y en el Anexo 1, que no están entre los documentos recibidos",
+   "question": "¿Puedes acreditar la solvencia económica y técnica que fija el Anexo 1 (no incluido en los documentos)?",
+   "cite": "PCAP p.10",
+   "proof": "Declaración responsable del Anexo 2; el registro la acredita si estás inscrito"
+  },
+  {
+   "id": "asbestos",
+   "kind": "yesno",
+   "label": "Formación en amianto",
+   "rule": "Formación específica, equipos de protección individual y protocolos de vigilancia de la salud para el personal expuesto, acreditados antes del inicio",
+   "question": "¿Tu personal tiene formación específica en riesgo de amianto y puedes acreditarla antes de empezar la obra?",
+   "cite": "PCAP p.20",
+   "proof": "Certificados de formación y protocolos preventivos"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguros",
+   "rule": "Seguros obligatorios y una póliza que cubra las responsabilidades derivadas de la ejecución del contrato",
+   "question": "¿Tienes los seguros obligatorios y una póliza que cubra la responsabilidad de la ejecución de la obra?",
+   "cite": "PCAP p.23",
+   "proof": "Pólizas y recibos"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Precio",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "El PCAP remite los criterios al Anexo 1, que no está entre los documentos. Modelamos 100 puntos de precio a falta de confirmarlo: máximo para la oferta más baja y reparto proporcional al resto",
+   "cite": "PCAP p.15 · PCAP p.12",
+   "note": "Al superar los 80.000 € de valor estimado podrían valorarse criterios no automáticos hasta el 25 % del total (PCAP p.15). Hay que leer el Anexo 1 antes de fijar la baja."
+  }
+ ],
+ "judgement_threshold": null,
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 15,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.14 · art. 85 RGLCAP",
+  "note": "El PCAP remite a la fórmula del Anexo 1 (no incluido) y, cuando el precio es el único criterio, al art. 85 RGLCAP: 25 % por debajo del presupuesto si hay una sola oferta, 20 % respecto a la otra si hay dos y 15 % respecto a la media si hay tres o más. Hay 5 días hábiles para justificar."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 40,
+  "note": "Estimación: medir las tres escuelas, visitarlas, pedir precios de pintura con etiqueta ecológica y preparar la declaración responsable y la proposición"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "provisional_pct": 0,
+  "cite": "PCAP p.14–15"
+ },
+ "risk_flags": [
+  {
+   "id": "asbestos",
+   "label": "El amianto es obligación esencial: sin formación acreditada puede resolverse el contrato",
+   "cite": "PCAP p.20–21",
+   "weight": 3
+  },
+  {
+   "id": "annex1",
+   "label": "El Anexo 1 no está entre los documentos: criterios, plazo y solvencia sin confirmar",
+   "cite": "PCAP p.5–7 · PCAP p.15 · PCAP p.17",
+   "weight": 3
+  },
+  {
+   "id": "subcontract",
+   "label": "Las condiciones especiales se exigen a las subcontratas; hasta el 50 % del subcontrato de penalidad",
+   "cite": "PCAP p.19 · PCAP p.24",
+   "weight": 2
+  },
+  {
+   "id": "special_conditions",
+   "label": "Penalidades por incumplir condiciones especiales, hasta el 10 % del contrato por reiteración",
+   "cite": "PCAP p.20–21",
+   "weight": 2
+  },
+  {
+   "id": "closed_price",
+   "label": "Si el Anexo 1 marca precio cerrado, los errores del proyecto no se abonan",
+   "cite": "PCAP p.7",
+   "weight": 1
+  },
+  {
+   "id": "payment",
+   "label": "La cláusula de pago no está en las páginas recibidas y hay declaración mensual de salarios",
+   "cite": "PCAP p.23",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite apoyarse en medios de otra entidad con compromiso escrito y con la obligación de comunicar la subcontratación (art. 75 LCSP)",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.9–10 · PCAP p.24"
+ },
+ "specific_checks": [
+  {
+   "text": "Cualquier falsedad en la declaración responsable o en la oferta es motivo de exclusión",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "Retirar la proposición puede suponer prohibición de contratar (art. 71.2 LCSP)",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "Perder las claves del sobre electrónico es causa de exclusión",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "Si no presentas la documentación o no formalizas: penalidad del 3 % del presupuesto base (7.449,28 €)",
+   "cite": "PCAP p.15–16"
+  },
+  {
+   "text": "Las condiciones especiales de ejecución se exigen también a todas las subcontratas",
+   "cite": "PCAP p.19"
+  },
+  {
+   "text": "Si el Anexo 1 prevé criterios de juicio de valor, la oferta va en dos sobres y el precio solo puede ir en el B",
+   "cite": "PCAP p.12"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -20,
+   "task": "Comprobar la inscripción en ROLECE/RELI y decidir si se va",
+   "cite": "PCAP p.10–11",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -17,
+   "task": "Descargar el Anexo 1, el anuncio y el PCAP completo y confirmar criterios, plazo y solvencia",
+   "cite": "PCAP p.5–7 · PCAP p.15 · PCAP p.17",
+   "help": "Preguntas para el órgano de contratación"
+  },
+  {
+   "when": -14,
+   "task": "Visitar las tres escuelas, medir y pedir precio de pintura con etiqueta ecológica",
+   "cite": "PPT p.135–139",
+   "help": "Lista de socios y suministradores"
+  },
+  {
+   "when": -9,
+   "task": "Cerrar la planificación por escuela y el precio; decidir las subcontratas (amianto, andamios, residuos)",
+   "cite": "PCAP p.24 · PPT p.206",
+   "help": "Baja recomendada"
+  },
+  {
+   "when": -6,
+   "task": "Preparar la declaración responsable del Anexo 2 y la proposición del Anexo 4",
+   "cite": "PCAP p.12",
+   "help": "Borrador del DEUC / declaración (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Firmar electrónicamente y presentar por la plataforma",
+   "cite": "PCAP p.11",
+   "help": ""
+  },
+  {
+   "when": -1,
+   "task": "Guardar el justificante de presentación y comprobar que los archivos están completos",
+   "cite": "PCAP p.12",
+   "help": ""
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PPT pone un subtotal de 248.663,37 € que no cuadra: PEM + 13 % + 6 % son 248.309,41 €, que es la cifra del anuncio y la que da el IVA de 52.144,98 € y el total de 300.454,39 €",
+   "cite": "PPT p.9 · PLACSP"
+  },
+  {
+   "text": "El resumen de César August salta del capítulo 01.03 al 01.07: faltan los capítulos 01.04, 01.05 y 01.06",
+   "cite": "PPT p.165"
+  },
+  {
+   "text": "La memoria habla de sustituir 9 cerraduras, pero los amidamentos solo recogen desmontaje y reposición de herrajes: 10 ud en César August y 1 ud en Saavedra",
+   "cite": "PPT p.9 · PPT p.139 · PPT p.206"
+  },
+  {
+   "text": "El plec de condicions del proyecto incluye partidas genéricas de carreteras (cal para estabilización de tierras) ajenas a la pintura",
+   "cite": "PPT p.91"
+  },
+  {
+   "text": "No se han recibido el Anexo 1 (cuadro de características), las cláusulas 26 a 35 del PCAP ni los anexos 3, 4 y 5",
+   "cite": "PCAP p.1–2"
+  },
+  {
+   "text": "El pliego impone obligaciones por amianto pero el proyecto no incluye un estudio de presencia de amianto entre las páginas recibidas",
+   "cite": "PCAP p.20–21 · PPT p.3"
+  }
+ ]
+}
