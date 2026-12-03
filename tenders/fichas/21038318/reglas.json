@@ -1,0 +1,456 @@
+{
+ "schema": 1,
+ "id": "21038318",
+ "reviewed": "2026-12-02",
+ "title": "Urbanización de los espacios libres interiores de la isla Juan de Mena – Pare Mariana – Pg. Vall d'Hebron, fase 1, Barcelona",
+ "buyer": "Barcelona d'Infraestructures Municipals, S.A. (BIMSA)",
+ "buyer_key": "Barcelona d'Infraestructures Municipals, SA",
+ "province": "Barcelona",
+ "cpv": "45233140",
+ "ref": "607.2026.080",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/4ca8ea78-9fdc-4f94-9594-1ce2b2158b06/300957553",
+ "deadline": "2027-01-05",
+ "deadline_time": "13:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.7–8",
+ "opening_days": null,
+ "opening_cite": "No hay acto público; apertura privada del sobre B y después del sobre C (PCAP p.7)",
+ "platform": "Portal de Contractació Electrònica de l'Ajuntament de Barcelona",
+ "envelopes": 3,
+ "judgement_pts": 40,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Urbanización de los espacios libres interiores de la isla Juan de Mena – Pare Mariana – Pg. Vall d'Hebron, fase 1",
+   "budget": 2525147.87,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.5 · PCAP p.9",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.5",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación",
+   "rule": "Grupo G, subgrupo 6, categoría 5, obligatoria para licitadores españoles",
+   "question": "¿Tiene tu empresa la clasificación G6 categoría 5 en vigor?",
+   "cite": "PCAP p.6 · PCAP p.18",
+   "proof": "Certificado de clasificación del Registro Oficial de Licitadores y Empresas Clasificadas (ROLECE) o de la Junta Consultiva de Cataluña"
+  },
+  {
+   "id": "turnover_non_eu",
+   "kind": "number_min",
+   "min": 2121124.21,
+   "label": "Solvencia económica (no españoles UE)",
+   "rule": "Volumen anual de negocios de al menos 2.121.124,21 € en alguno de los tres últimos años",
+   "question": "Si eres una empresa de otro país de la UE, ¿facturaste al menos 2.121.124,21 € en alguno de los tres últimos años?",
+   "unit": "€",
+   "cite": "PCAP p.19",
+   "proof": "Cuentas anuales depositadas"
+  },
+  {
+   "id": "similar_non_eu",
+   "kind": "number_min",
+   "min": 1515088.72,
+   "label": "Solvencia técnica (no españoles UE)",
+   "rule": "Obras del mismo grupo o subgrupo por al menos 1.515.088,72 € en el mejor año de los últimos cinco",
+   "question": "Si eres una empresa de otro país de la UE, ¿ejecutaste al menos 1.515.088,72 € en obras similares en tu mejor año de los últimos cinco?",
+   "unit": "€",
+   "cite": "PCAP p.20",
+   "proof": "Relación de obras y certificados de buena ejecución"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo adscrito",
+   "rule": "Responsable de implantación, Delegado de Obra, Responsable de ambientalización, Cap d'Obra, Encarregat/da y Técnico/a de Prevención; obligación esencial",
+   "question": "¿Puedes adscribir a la obra las seis posiciones exigidas (responsable de implantación, delegado, responsable de ambientalización, cap d'obra, encarregat/da y técnico/a de prevención)?",
+   "cite": "PCAP p.18–19",
+   "proof": "Titulaciones, perfiles y compromiso de adscripción en el Annex 1-A"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguros",
+   "rule": "Todo riesgo construcción por el importe de adjudicación y responsabilidad civil de 2.000.000 €",
+   "question": "¿Puedes contratar un todo riesgo construcción por el importe de la obra y una responsabilidad civil de 2.000.000 €?",
+   "cite": "PCAP p.6",
+   "proof": "Pólizas y recibos"
+  }
+ ],
+ "classification": {
+  "group": "G",
+  "subgroup": "6",
+  "category": "5",
+  "required": true,
+  "cite": "PCAP p.18"
+ },
+ "roles": [
+  {
+   "id": "cap",
+   "label": "Cap d'Obra",
+   "short": "cap d'obra"
+  },
+  {
+   "id": "enc",
+   "label": "Encarregat/da d'Obra",
+   "short": "encarregat/da"
+  },
+  {
+   "id": "prev",
+   "label": "Tècnic/a de Prevenció",
+   "short": "prevenció"
+  }
+ ],
+ "roles_question": "¿Cuánta obra de urbanización en entorno urbano (PEC sin IVA) ha dirigido cada técnico en los últimos 20 años? (El PCAP p.7 dice 15 años; el Annex 4.A.1 p.82 dice 20).",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 30,
+   "formula": "linear_min",
+   "how": "0 puntos si ofreces el presupuesto base; 30 para la oferta más baja. Fórmula con raíz cuadrada: Pi = [(Oi - OT) / (Omin - OT)]^(1/2) × 30",
+   "cite": "PCAP p.95"
+  },
+  {
+   "id": "baixa_preus",
+   "kind": "price",
+   "name": "Baja sobre precios contradictorios",
+   "pts": 5,
+   "formula": "proportional",
+   "how": "0 si no ofreces baja; 5 para la baixa máxima. Fórmula: (Bi / Bmax)^(1/2) × 5",
+   "cite": "PCAP p.95–96"
+  },
+  {
+   "id": "personal_propi",
+   "kind": "choice",
+   "name": "Porcentaje de personal propio con contrato laboral",
+   "pts": 5,
+   "question": "¿Qué porcentaje de las horas de la taula de mà d'obra (Annex 8) harás con personal propio con contrato laboral?",
+   "options": [
+    {
+     "label": "0 %",
+     "pts": 0
+    },
+    {
+     "label": "50 %",
+     "pts": 3.5
+    },
+    {
+     "label": "100 %",
+     "pts": 5
+    }
+   ],
+   "how": "Fórmula con raíz cuadrada: (PCi / PCmax)^(1/2) × 5. No puede superar el 100 %. Las opciones son orientativas.",
+   "cite": "PCAP p.96"
+  },
+  {
+   "id": "garantia",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 5,
+   "question": "¿Cuántos meses adicionales de garantía ofreces sobre los 24 meses mínimos?",
+   "options": [
+    {
+     "label": "0 meses",
+     "pts": 0
+    },
+    {
+     "label": "12 meses",
+     "pts": 3.5
+    },
+    {
+     "label": "24 meses",
+     "pts": 5
+    }
+   ],
+   "how": "Fórmula con raíz cuadrada: (AGi / AGmax)^(1/2) × 5. El máximo es doblar el plazo, es decir, 24 meses adicionales. Las opciones son orientativas.",
+   "cite": "PCAP p.97"
+  },
+  {
+   "id": "exp_cap",
+   "kind": "role_excess",
+   "role": "cap",
+   "basis": "works",
+   "name": "Experiencia extra del Cap d'Obra",
+   "pts": 7,
+   "steps": [
+    [
+     1.0,
+     0.6
+    ],
+    [
+     1.5,
+     1.2
+    ],
+    [
+     2.0,
+     1.8
+    ],
+    [
+     2.5,
+     2.4
+    ],
+    [
+     3.0,
+     3.0
+    ]
+   ],
+   "how": "ACUM: 0,6 puntos con 1×IR; 1,2 con 1,5×IR; 1,8 con 2×IR; 2,4 con 2,5×IR; 3 con 3×IR. Además TOTPART hasta 3 puntos y DEDICA hasta 1 punto. IR = 1.500.000 €.",
+   "cite": "PCAP p.98"
+  },
+  {
+   "id": "exp_enc",
+   "kind": "role_excess",
+   "role": "enc",
+   "basis": "works",
+   "name": "Experiencia extra del Encarregat/da",
+   "pts": 5,
+   "steps": [
+    [
+     1.0,
+     0.4
+    ],
+    [
+     1.5,
+     0.8
+    ],
+    [
+     2.0,
+     1.2
+    ],
+    [
+     2.5,
+     1.6
+    ],
+    [
+     3.0,
+     2.0
+    ]
+   ],
+   "how": "ACUM: 0,4 puntos con 1×IR; 0,8 con 1,5×IR; 1,2 con 2×IR; 1,6 con 2,5×IR; 2 con 3×IR. Además TOTPART hasta 2 puntos y DEDICA hasta 1 punto. IR = 1.500.000 €.",
+   "cite": "PCAP p.99"
+  },
+  {
+   "id": "exp_prev",
+   "kind": "role_excess",
+   "role": "prev",
+   "basis": "works",
+   "name": "Experiencia extra del Técnico/a de Prevención",
+   "pts": 3,
+   "steps": [
+    [
+     1.0,
+     0.3
+    ],
+    [
+     1.5,
+     0.6
+    ],
+    [
+     2.0,
+     0.9
+    ],
+    [
+     2.5,
+     1.2
+    ],
+    [
+     3.0,
+     1.5
+    ]
+   ],
+   "how": "ACUM: 0,3 puntos con 1×IR; 0,6 con 1,5×IR; 0,9 con 2×IR; 1,2 con 2,5×IR; 1,5 con 3×IR. Además TOTPART hasta 1,5 puntos. IR = 1.500.000 €.",
+   "cite": "PCAP p.99"
+  },
+  {
+   "id": "pla_obres",
+   "kind": "judgement",
+   "name": "Plan de obras",
+   "pts": 10,
+   "how": "Incluye el plan de obras, la organización del personal (2 puntos) y la coherencia en la asignación de presupuestos (2 puntos).",
+   "cite": "PCAP p.99–102"
+  },
+  {
+   "id": "memoria_desc",
+   "kind": "judgement",
+   "name": "Memoria descriptiva del proceso de ejecución",
+   "pts": 22,
+   "how": "Proceso constructivo, interferencias de tráfico (2 puntos), cierres y señalización (2 puntos) y acciones para mejorar la imagen de las obras (4 puntos), entre otros.",
+   "cite": "PCAP p.102–106"
+  },
+  {
+   "id": "seguretat",
+   "kind": "judgement",
+   "name": "Memoria de seguridad y salud",
+   "pts": 4,
+   "how": "Análisis del estudio de seguridad y salud y propuestas de mejora.",
+   "cite": "PCAP p.106–107"
+  },
+  {
+   "id": "ambiental",
+   "kind": "judgement",
+   "name": "Ambientalización y gestión ambiental",
+   "pts": 4,
+   "how": "Medidas ambientales y propuesta para mejorar el plan de residuos (2 puntos).",
+   "cite": "PCAP p.108"
+  }
+ ],
+ "judgement_threshold": {
+  "pct": 50,
+  "pts": 20,
+  "note": "Si la propuesta técnica no alcanza 20 de 40 puntos, la oferta se excluye y no se abre el sobre C.",
+  "cite": "PCAP p.30 · PCAP p.108"
+ },
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 5,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.94",
+  "note": "Con 2–5 ofertas se considera anormal una desviación d > 0,05; con 6 o más, d > 0,02. Con una sola oferta no se aplica. El pliego no incluye la fórmula completa de d en las páginas revisadas."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 200,
+  "note": "Estimación: estudio de costes, memoria técnica de 40 páginas, certificados de equipo y homogeneización TCQ."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.6"
+ },
+ "risk_flags": [
+  {
+   "id": "threshold",
+   "label": "Exclusión si la memoria técnica no llega a 20/40",
+   "cite": "PCAP p.30 · PCAP p.108",
+   "weight": 3
+  },
+  {
+   "id": "abnormal",
+   "label": "Baja anormal con desviación >5 % (2–5 ofertas) o >2 % (6 o más)",
+   "cite": "PCAP p.94",
+   "weight": 3
+  },
+  {
+   "id": "price_ab",
+   "label": "Incluir precio en los sobres A o B es causa de exclusión",
+   "cite": "PCAP p.19 · PCAP p.25",
+   "weight": 3
+  },
+  {
+   "id": "no_revision",
+   "label": "Sin revisión de precios; el coste de materiales y mano de obra es a riesgo del contratista",
+   "cite": "PCAP p.6 · PCAP p.12",
+   "weight": 2
+  },
+  {
+   "id": "social",
+   "label": "Obligaciones de contractación social y personal propio con penalizaciones",
+   "cite": "PCAP p.28–29 · PCAP p.112–113",
+   "weight": 2
+  },
+  {
+   "id": "modifications",
+   "label": "Modificaciones previstas de hasta el 20 % sin revisión de precios",
+   "cite": "PCAP p.5 · PCAP p.7",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la integración de solvencia con medios externos (art. 75 LCSP), pero la clasificación G6 cat. 5 se exige directamente a los licitadores españoles; el plec no aclara si se puede integrar.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.16–17"
+ },
+ "specific_checks": [
+  {
+   "text": "No incluir información que permita deducir el precio en los sobres A o B",
+   "cite": "PCAP p.19 · PCAP p.25"
+  },
+  {
+   "text": "La memoria técnica no puede superar 40 páginas Arial 11; el exceso no se valora",
+   "cite": "PCAP p.30"
+  },
+  {
+   "text": "La oferta económica se presenta en TCQ, con certificado de validez y listado de incoherencias",
+   "cite": "PCAP p.109–110"
+  },
+  {
+   "text": "Si se subcontrata, identificar la parte y las empresas en el DEUC o Annex 1-A",
+   "cite": "PCAP p.17"
+  },
+  {
+   "text": "Declarar la opción de contractación social en el Annex 1-A",
+   "cite": "PCAP p.28–29"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Comprueba la clasificación G6 categoría 5 y pide los certificados",
+   "cite": "PCAP p.18",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -8,
+   "task": "Pide ofertas a subcontratas y proveedores de pavimentos, jardinería, iluminación y mobiliario",
+   "cite": "PCAP p.17",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -7,
+   "task": "Redacta la memoria técnica (máximo 40 páginas)",
+   "cite": "PCAP p.30",
+   "help": "Guía de la memoria técnica"
+  },
+  {
+   "when": -5,
+   "task": "Prepara los annexos 4.A.1, 4.A.2 y 4.A.3 del equipo",
+   "cite": "PCAP p.82–84",
+   "help": "Acreditación de la experiencia del equipo"
+  },
+  {
+   "when": -3,
+   "task": "Homogeneiza la oferta económica con TCQ2000",
+   "cite": "PCAP p.109–110",
+   "help": "Certificado de validez"
+  },
+  {
+   "when": -1,
+   "task": "Firma y presenta los tres sobres en el Portal",
+   "cite": "PCAP p.6",
+   "help": "Checklist de la oferta"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP p.7 habla de obras similares en los últimos 15 años; el Annex 4.A.1 p.82 dice 20 años",
+   "cite": "PCAP p.7 · PCAP p.82"
+  },
+  {
+   "text": "La contractación social del PCAP p.28–29 pide un 5 % de trabajadores y un 5 % de subcontratación; el Annex 1-A p.69–70 ofrece opciones de un 10 % total o de un 5 %",
+   "cite": "PCAP p.28–29 · PCAP p.69–70"
+  },
+  {
+   "text": "El pliego fija los umbrales 0,05 y 0,02 de baja anormal, pero no incluye la fórmula completa de la desviación d en las páginas revisadas",
+   "cite": "PCAP p.94"
+  },
+  {
+   "text": "El proyecto ejecutivo no está entre los documentos revisados; solo se puede descargar desde el enlace del pliego",
+   "cite": "PCAP p.8 · PCAP p.14 · PCAP p.114"
+  },
+  {
+   "text": "El PCAP dice que es un contrato privado, pero se rige por la LCSP en la preparación y adjudicación; conviene aclarar el régimen de recursos",
+   "cite": "PCAP p.10 · PCAP p.60"
+  }
+ ]
+}
