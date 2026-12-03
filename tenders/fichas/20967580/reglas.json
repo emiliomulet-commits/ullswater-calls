@@ -1,0 +1,257 @@
+{
+ "schema": 1,
+ "id": "20967580",
+ "reviewed": "2026-12-03",
+ "title": "Restauración de la Torre de las Cuatro Puertas (Lazareto de Mahón)",
+ "buyer": "Consell Insular de Menorca",
+ "buyer_key": "Consell Executiu del Consell Insular de Menorca",
+ "province": "Illes Balears",
+ "cpv": "45212314",
+ "ref": "C4301/2026/000020",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=vRJ%2FvbA0LlOqb7rCcv76BA%3D%3D",
+ "deadline": "2026-12-10",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "PCAP p.14",
+ "opening_days": null,
+ "opening_cite": "El pliego no indica la fecha de apertura",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 25,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Restauración de la torre 4",
+   "budget": 557312.0,
+   "months": 20
+  }
+ ],
+ "lots_cite": "PCAP p.5–6",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.8",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación",
+   "rule": "Grupo K, subgrupo 7, categoría 3, obligatoria",
+   "question": "¿Tiene tu empresa la clasificación K7 categoría 3 (restauración de inmuebles histórico-artísticos) en vigor?",
+   "cite": "PCAP p.9",
+   "proof": "Certificado de clasificación del ROLECE"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Cap d'obra (arquitecto técnico, 5 años), encargado (oficial 1ª, 3 años), arqueólogo (10 intervenciones) y restaurador de material petri (5 años)",
+   "question": "¿Cuentas con cap d'obra, encargado, arqueólogo y restaurador de piedra con la experiencia exigida?",
+   "cite": "PCAP p.10–12",
+   "proof": "Títulos, certificados de empresa y currículos"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Póliza de RC de 1.000.000 €",
+   "question": "¿Puedes contratar una póliza de responsabilidad civil de 1.000.000 €?",
+   "cite": "PCAP p.17",
+   "proof": "Póliza y recibo"
+  }
+ ],
+ "classification": {
+  "group": "K",
+  "subgroup": "7",
+  "category": "3",
+  "required": true,
+  "cite": "PCAP p.9"
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 60,
+   "formula": "proportional",
+   "how": "P = 60 × (oferta mínima / tu oferta)",
+   "cite": "PCAP p.30"
+  },
+  {
+   "id": "plan",
+   "kind": "judgement",
+   "name": "Planificación de las obras",
+   "pts": 25,
+   "how": "Estudio de plazos (13) y metodología (12). Mínimo 12,5 puntos. Máximo 10 páginas.",
+   "cite": "PCAP p.28–31"
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Ampliación de garantía",
+   "pts": 15,
+   "question": "¿Cuántos meses adicionales de garantía ofreces sobre los 2 años mínimos?",
+   "options": [
+    {
+     "label": "0 meses",
+     "pts": 0
+    },
+    {
+     "label": "5 meses",
+     "pts": 5
+    },
+    {
+     "label": "10 meses",
+     "pts": 10
+    },
+    {
+     "label": "15 meses",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.31"
+  }
+ ],
+ "judgement_threshold": {
+  "pct": 50,
+  "pts": 12.5,
+  "note": "Si no se alcanza el 50 % de la puntuación de la planificación (12,5 de 25), la oferta queda excluida.",
+  "cite": "PCAP p.28"
+ },
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 25,
+  "single_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.14",
+  "note": "El pliego remite a los parámetros objetivos reglamentarios (art. 85 RLCAP): 25 puntos porcentuales por debajo de la media, o 20 % si solo hay una oferta."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 200,
+  "note": "Estimación: estudio del proyecto, planificación y metodología (10 páginas), visita a la isla y cálculo de costes"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.13"
+ },
+ "risk_flags": [
+  {
+   "id": "threshold",
+   "label": "Exclusión si la planificación no llega a 12,5 puntos",
+   "cite": "PCAP p.28",
+   "weight": 3
+  },
+  {
+   "id": "price_leak",
+   "label": "Incluir el precio en el sobre B1 supone la exclusión",
+   "cite": "PCAP p.28",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 10 % por falta muy grave",
+   "cite": "PCAP p.20–23",
+   "weight": 2
+  },
+  {
+   "id": "modification",
+   "label": "Modificación prevista de hasta el 20 % del precio",
+   "cite": "PCAP p.23",
+   "weight": 1
+  },
+  {
+   "id": "island",
+   "label": "Traslados a la isla en barcaza encarecen la obra",
+   "cite": "ANX3 p.19",
+   "weight": 2
+  },
+  {
+   "id": "insurance",
+   "label": "Póliza de RC de 1.000.000 €",
+   "cite": "PCAP p.17",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se prevé el anexo XII para integrar la solvencia con medios externos",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.19 · PCAP p.34"
+ },
+ "specific_checks": [
+  {
+   "text": "No incluir ningún dato de precio en el sobre B1",
+   "cite": "PCAP p.28"
+  },
+  {
+   "text": "Hay que alcanzar 12,5 puntos en la planificación",
+   "cite": "PCAP p.28"
+  },
+  {
+   "text": "El cap d'obra y el encargado no se pueden subcontractar",
+   "cite": "PCAP p.19"
+  },
+  {
+   "text": "Presentar el programa de trabajo, el plan de seguridad y salud y el plan de gestión de residuos en 10 días",
+   "cite": "PCAP p.18 · PCAP p.25"
+  },
+  {
+   "text": "Acreditar la póliza de RC de 1.000.000 € antes del acta de replanteo",
+   "cite": "PCAP p.17"
+  },
+  {
+   "text": "Utilizar el catalán en los bienes y obras",
+   "cite": "PCAP p.81"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Preparar la planificación y metodología (sobre B1) en 10 páginas",
+   "cite": "PCAP p.28–31",
+   "help": "Guía de la memoria técnica"
+  },
+  {
+   "when": -5,
+   "task": "Preparar la oferta económica (anexo V) y la ampliación de garantía (anexo X)",
+   "cite": "PCAP p.31",
+   "help": "Baja recomendada"
+  },
+  {
+   "when": -2,
+   "task": "Revisar que el sobre B1 no contenga ningún dato de precio",
+   "cite": "PCAP p.28",
+   "help": "Lista de comprobación"
+  },
+  {
+   "when": -1,
+   "task": "Firmar y presentar los dos sobres",
+   "cite": "PCAP p.13–14",
+   "help": "Presentación electrónica"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El resumen de presupuesto (ANX3 p.20) indica 81.141,14 € para el capítulo 1, pero el detalle (ANX3 p.2) y la suma dan 82.141,14 €",
+   "cite": "ANX3 p.2 · ANX3 p.20"
+  },
+  {
+   "text": "El pliego no indica la fecha de publicación del anuncio; el plazo de 20 días naturales se cuenta desde la publicación",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "No se prevé plazo para preguntas",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "No se fijan criterios de desempate",
+   "cite": "PCAP p.32"
+  }
+ ]
+}
