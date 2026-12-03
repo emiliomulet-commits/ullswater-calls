@@ -1,0 +1,228 @@
+{
+ "schema": 1,
+ "id": "21027285",
+ "reviewed": "2026-12-03",
+ "title": "Prolongación del pavimento de la Vía Verde en La Barraca d'Aigües Vives",
+ "buyer": "Ajuntament de La Barraca d'Aigües Vives",
+ "buyer_key": "Junta Veïnal de l'Ajuntament de La Barraca d'Aigües Vives",
+ "province": "València",
+ "cpv": "45233253",
+ "ref": "3083828W",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=WJL35sh1yiHECtSnloz%2BZQ%3D%3D",
+ "deadline": "2026-12-07",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "PCAP p.13",
+ "opening_days": 5,
+ "opening_cite": "PCAP p.17",
+ "platform": "Plataforma de Contractació del Sector Públic",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Prolongació de paviment de la Via Verda entre el Parc de l'Estació i el Barranc de la Barcella",
+   "budget": 78956.21,
+   "months": 4
+  }
+ ],
+ "lots_cite": "PCAP p.6 · PCAP p.9",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.6",
+ "requirements": [
+  {
+   "id": "roce",
+   "kind": "yesno",
+   "label": "Inscripción en ROLECE",
+   "rule": "Inscripción en el Registro Oficial de Licitadores y Empresas Clasificadas del Sector Públic, o solicitud presentada antes del cierre",
+   "question": "¿Está tu empresa inscrita en ROLECE o ha presentado la solicitud antes del cierre?",
+   "cite": "PCAP p.11",
+   "proof": "Certificado de inscripción o justificante de solicitud"
+  },
+  {
+   "id": "adscripcion",
+   "kind": "yesno",
+   "label": "Adscripción de medios personales",
+   "rule": "Cap d'obra (Arquitecte Tècnic o equivalente, 3 años de experiencia en obras de edificación) y encarregat (3 años como encarregat en obras de edificación, acreditado con contratos laborales), en plantilla",
+   "question": "¿Tienes en plantilla un cap d'obra y un encarregat con 3 años de experiencia en obras de edificación?",
+   "cite": "PCAP p.12",
+   "proof": "Títulos, contratos laborales y certificados de experiencia"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 75,
+   "formula": "linear_min",
+   "how": "0 puntos si igualas el PBL; 75 puntos para la oferta más baja; el resto proporcional: P = [(PBL − OEn) × 75] / (PBL − OB)",
+   "cite": "PCAP p.16"
+  },
+  {
+   "id": "guarantee_extension",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 25,
+   "question": "¿Cuántos años adicionales de garantía ofreces sobre el año obligatorio?",
+   "options": [
+    {
+     "label": "Sin ampliación (1 año)",
+     "pts": 0
+    },
+    {
+     "label": "1 año adicional (2 años)",
+     "pts": 12.5
+    },
+    {
+     "label": "2 años adicionales (3 años)",
+     "pts": 25
+    }
+   ],
+   "cite": "PCAP p.16"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.18–19",
+  "note": "Umbral variable: con 1 oferta, más de 25 puntos porcentuales bajo el PBL; con 2, más de 20 pp bajo la otra; con 3, más de 10 pp bajo la media; con 4 o más, más de 10 pp bajo la media. Más de 25 pp siempre es desproporcionada. Hay 5 días hábiles para justificar."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 60,
+  "note": "Estimación: revisión del proyecto, petición de precios y preparación del sobre único; no hay memoria técnica."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.15 · PCAP p.19"
+ },
+ "risk_flags": [
+  {
+   "id": "adscripcion",
+   "label": "Exclusión si no acreditas cap d'obra y encarregat con 3 años en obras de edificación",
+   "cite": "PCAP p.12",
+   "weight": 3
+  },
+  {
+   "id": "annex_error",
+   "label": "El Anexo II publicado es de otro contrato (mejoras y expediente 3048071H); usar el modelo del PCAP p.33",
+   "cite": "PCAP p.33 · ANX p.1",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidad de 5 % del precio por infracción grave y 0,60 €/1.000 €/día de retraso",
+   "cite": "PCAP p.25–26",
+   "weight": 2
+  },
+  {
+   "id": "guarantee_ext",
+   "label": "Ampliar la garantía 2 años da 25 puntos pero obliga a mantener la obra 3 años a tu costa",
+   "cite": "PCAP p.16 · PCAP p.23",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Certificaciones mensuales; la Administración tiene 30 días para aprobar y 30 para pagar",
+   "cite": "PCAP p.22",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": false,
+  "integration_note": "La solvencia económica y técnica está eximida; la adscripción de medios personales exige equipo en plantilla, no se puede completar con medios externos.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.11–12 · PCAP p.24"
+ },
+ "specific_checks": [
+  {
+   "text": "No hay que presentar garantía provisional ni definitiva",
+   "cite": "PCAP p.15 · PCAP p.19"
+  },
+  {
+   "text": "El sobre único incluye la proposición económica; no hay sobre técnico separado",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "La inscripción en ROLECE es obligatoria; vale la solicitud presentada antes del cierre",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "El Anexo I del PCAP y el Anexo II publicado traen el expediente 3048071H; usa 3083828W",
+   "cite": "PCAP p.30 · ANX p.1"
+  },
+  {
+   "text": "La ampliación de garantía que marques es una obligación: 2 años adicionales = 3 años totales",
+   "cite": "PCAP p.16 · PCAP p.23"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -4,
+   "task": "Comprueba ROLECE y los perfiles de cap d'obra y encarregat",
+   "cite": "PCAP p.11–12",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -3,
+   "task": "Pide precios a subcontratas y revisa el proyecto",
+   "cite": "PPT p.10–11",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -2,
+   "task": "Rellena el Anexo I y el Anexo III",
+   "cite": "PCAP p.30 · PCAP p.34",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Rellena el Anexo II del PCAP p.33 con precio y garantía",
+   "cite": "PCAP p.33",
+   "help": "Modelo correcto de proposición"
+  },
+  {
+   "when": -1,
+   "task": "Firma y presenta el sobre único antes de las 23:59",
+   "cite": "PCAP p.13–14",
+   "help": "Checklist de la oferta"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El Anexo I (PCAP p.30) y el Anexo II publicado (ANX p.1) citan el expediente 3048071H, de otro contrato; el expediente correcto es 3083828W (PCAP p.1, p.9, p.33).",
+   "cite": "PCAP p.30 · ANX p.1 · PCAP p.1"
+  },
+  {
+   "text": "El Anexo II publicado (ANX p.1–2) es de otro contrato («CREACIÓ DE ZONA VERDA...») y puntúa mejoras (24,50) y garantía (0,50); el modelo correcto está en PCAP p.33 (75 precio + 25 garantía).",
+   "cite": "ANX p.1–2 · PCAP p.33"
+  },
+  {
+   "text": "El cuadro resumen marca «Solvència econòmica financera, tècnica i professional. Si» (PCAP p.5), pero la cláusula 11.1 exime de acreditar la solvencia en el procedimiento simplificado sumario (PCAP p.11).",
+   "cite": "PCAP p.5 · PCAP p.11"
+  },
+  {
+   "text": "La adscripción exige equipo «en plantilla» con 3 años en obras de edificación, aunque el PCAP permite acudir a medios externos del art. 75.2 LCSP; conviene aclarar si se admite integración.",
+   "cite": "PCAP p.12 · PCAP p.14"
+  },
+  {
+   "text": "El estudio de seguridad sitúa la obra en Alzira (Valencia) (PPT p.121), pero el promotor y el emplazamiento son La Barraca d'Aigües Vives (PCAP p.1).",
+   "cite": "PPT p.121 · PCAP p.1"
+  },
+  {
+   "text": "El desempate solo tiene tres criterios y no dice qué pasa si persiste el empate (PCAP p.16–17).",
+   "cite": "PCAP p.16–17"
+  }
+ ]
+}
