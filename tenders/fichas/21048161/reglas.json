@@ -1,0 +1,314 @@
+{
+ "schema": 1,
+ "id": "21048161",
+ "reviewed": "2026-12-03",
+ "title": "Construcción de los vestidores municipales de la pista de Puigdàlber",
+ "buyer": "Ajuntament de Puigdàlber",
+ "buyer_key": "Junta de Govern Local de l'Ajuntament de Puigdàlber",
+ "province": "Barcelona",
+ "cpv": "45210000",
+ "ref": "678",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/ed372aa7-8c7d-4a7c-8d8f-7a882e32098f/300959299",
+ "deadline": "2026-12-22",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-10",
+ "questions_cite": "PCAP p.9",
+ "opening_days": null,
+ "opening_cite": "Mesa el «dilluns hàbil següent» al cierre, a las 19:00 (PCAP p.13)",
+ "platform": "Plataforma de Serveis de Contractació Pública del consorci AOC (contractaciopublica.cat)",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Edificio de vestidores municipales (Fase 2)",
+   "budget": 228828.67,
+   "months": 6
+  }
+ ],
+ "lots_cite": "PCAP p.4 · PCAP p.6",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa, que el pliego considera un único elemento funcional.",
+ "lots_rule_cite": "PCAP p.4",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación",
+   "rule": "Grupo C subgrupo 2 categoría 1 (estructuras de fábrica u hormigón) y grupo C subgrupo 4 categoría 1 (albañilería, revocos y revestimientos); alternativa: acreditar la solvencia con cifras",
+   "question": "¿Tiene tu empresa la clasificación C2 y C4 categoría 1, o puede acreditar la solvencia con facturación y obras similares?",
+   "cite": "PCAP p.7–8",
+   "proof": "Certificado de clasificación del ROLECE o cuentas anuales y certificados de obras"
+  },
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.8,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor de los 3 últimos ejercicios de al menos 1,8 veces el presupuesto base (411.891,60 €)",
+   "question": "¿Cuál fue tu volumen de facturación en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.7",
+   "proof": "Cuentas anuales depositadas en el registro mercantil o en el registro oficial correspondiente"
+  },
+  {
+   "id": "similar",
+   "kind": "yesno",
+   "label": "Obras similares",
+   "rule": "Relación de obras ejecutadas en los últimos 5 años con certificados de buena ejecución (importe, fechas y lugar); el pliego no fija importe mínimo y solo se pide si no hay clasificación",
+   "question": "¿Puedes aportar certificados de obras similares ejecutadas en los últimos 5 años?",
+   "cite": "PCAP p.7–8",
+   "proof": "Certificados de buena ejecución de los clientes"
+  },
+  {
+   "id": "new_company",
+   "kind": "yesno",
+   "label": "Empresa de nueva creación",
+   "rule": "Con menos de 5 años de antigüedad, la solvencia técnica se acredita con una declaración de maquinaria, material y equipo técnico",
+   "question": "¿Tu empresa tiene menos de 5 años? En ese caso, ¿puedes declarar la maquinaria y el equipo que destinarás a la obra?",
+   "cite": "PCAP p.8",
+   "proof": "Declaración de medios y documentación acreditativa cuando se requiera"
+  }
+ ],
+ "classification": {
+  "group": "C",
+  "subgroup": "2",
+  "category": "1",
+  "required": false,
+  "note": "También exige el subgrupo C4 categoría 1. La clasificación es alternativa a la solvencia por cifras: si no estás clasificado, valen 411.891,60 € de facturación y obras similares.",
+  "cite": "PCAP p.7–8"
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 65,
+   "formula": "proportional",
+   "how": "Máximo para la oferta más baja; el resto, proporcional: (oferta más baja / tu oferta) × 65",
+   "cite": "PCAP p.11"
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 20,
+   "question": "¿Cuántos años quieres ampliar la garantía del año base?",
+   "options": [
+    {
+     "label": "Sin ampliación (1 año)",
+     "pts": 0
+    },
+    {
+     "label": "+1 año (2 años)",
+     "pts": 5
+    },
+    {
+     "label": "+2 años (3 años)",
+     "pts": 10
+    },
+    {
+     "label": "+3 años (4 años)",
+     "pts": 15
+    },
+    {
+     "label": "+4 años (5 años)",
+     "pts": 20
+    }
+   ],
+   "cite": "PCAP p.10–11"
+  },
+  {
+   "id": "deadline",
+   "kind": "choice",
+   "name": "Reducción del plazo de ejecución",
+   "pts": 15,
+   "question": "¿En cuántos meses te comprometes a ejecutar la obra?",
+   "options": [
+    {
+     "label": "6 meses (el plazo base)",
+     "pts": 0
+    },
+    {
+     "label": "5 meses",
+     "pts": 5
+    },
+    {
+     "label": "4 meses",
+     "pts": 10
+    },
+    {
+     "label": "3 meses",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.10–11"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 25,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.11–12",
+  "note": "El pliego no transcribe los umbrales: remite a los parámetros del artículo 85 del RD 1098/2001. Tomamos 25 puntos porcentuales por debajo de la media como referencia habitual de ese artículo; hay que confirmarlo con el órgano antes de fijar la baja. Se dan 5 días hábiles para justificar."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 60,
+  "note": "Estimación: medición y presupuesto sobre el proyecto (1.367 páginas, casi todas planos), visita a la zona y preparación del archivo único. No hay memoria técnica."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.14"
+ },
+ "risk_flags": [
+  {
+   "id": "warranty5",
+   "label": "Ampliar la garantía a 5 años (20 puntos) obliga a responder de reparaciones durante cinco años",
+   "cite": "PCAP p.10 · PCAP p.18",
+   "weight": 3
+  },
+  {
+   "id": "deadline3",
+   "label": "Reducir el plazo a 3 meses (15 puntos) es obligación esencial: incumplirlo permite resolver el contrato",
+   "cite": "PCAP p.10 · PCAP p.17",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "0,60 € por cada 1.000 € y día de retraso; a partir del 5 % del precio, el Ayuntamiento puede resolver",
+   "cite": "PCAP p.21",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Sin informe favorable trimestral de salarios y Seguridad Social no se tramita la factura",
+   "cite": "PCAP p.17–18",
+   "weight": 2
+  },
+  {
+   "id": "subcontract_pay",
+   "label": "Impago a subcontratas: 5 % del precio por mes, hasta el 50 %, con la garantía respondiendo",
+   "cite": "PCAP p.22",
+   "weight": 2
+  },
+  {
+   "id": "credit",
+   "label": "Tramitación anticipada: sin crédito en el ejercicio 2027 no hay adjudicación",
+   "cite": "PCAP p.6",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "El pliego cita el compromiso de medios del artículo 75.2 de la LCSP, aunque el cuadro resumen dice que no hay adscripción obligatoria de medios",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.9 · PCAP p.14 · PCAP p.19"
+ },
+ "specific_checks": [
+  {
+   "text": "La ampliación de garantía y la reducción de plazo que marques son obligaciones esenciales: si no las cumples, penalidad y posible resolución",
+   "cite": "PCAP p.17 · PCAP p.22"
+  },
+  {
+   "text": "Solo se puede presentar una proposición por empresa y no se puede ir a la vez por libre y en UTE",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "Todo va en un único archivo electrónico firmado: no hay segundo sobre para corregir errores",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "Si no formalizas el contrato en 15 días hábiles, penalidad del 3 % del presupuesto base sin IVA con cargo a la garantía",
+   "cite": "PCAP p.15"
+  },
+  {
+   "text": "El modelo de declaración responsable del anexo cita otro proyecto y otro importe: hay que adaptarlo a este expediente",
+   "cite": "PCAP p.26"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -18,
+   "task": "Comprueba la clasificación C2 y C4 categoría 1 o los 411.891,60 € de facturación y las obras similares de los últimos 5 años",
+   "cite": "PCAP p.7–8",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -13,
+   "task": "Visita la zona deportiva y repasa los planos y el resumen de presupuesto del proyecto",
+   "cite": "PCAP p.6 · PPT p.1342",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -11,
+   "task": "Envía las preguntas por la plataforma (último día con respuesta garantizada)",
+   "cite": "PCAP p.9",
+   "help": ""
+  },
+  {
+   "when": -7,
+   "task": "Cierra precios con estructura, instalaciones, solar térmica y cubiertas, y confirma el aval o seguro de caución del 5 %",
+   "cite": "PCAP p.14",
+   "help": ""
+  },
+  {
+   "when": -3,
+   "task": "Rellena la declaración responsable y la proposición económica, con las casillas de garantía y plazo (archivo único)",
+   "cite": "PCAP p.9–10 · PCAP p.26–27",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Firma electrónicamente y presenta el archivo único con la leyenda literal exigida",
+   "cite": "PCAP p.9",
+   "help": "Checklist de la oferta"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Valor estimado: 274.594,04 € en el cuadro resumen y 274.594,40 € en la cláusula cuarta",
+   "cite": "PCAP p.2 · PCAP p.6"
+  },
+  {
+   "text": "El modelo de declaración responsable del anexo se refiere a otro proyecto (estructura de la coberta) con 574.206,65 € y aprobación de 06/10/2025",
+   "cite": "PCAP p.26"
+  },
+  {
+   "text": "El presupuesto del proyecto global (851.233,33 €) no coincide con la suma de las dos fases (851.089,34 €): 143,99 € de diferencia",
+   "cite": "PCAP p.4 · PPT p.603 · PPT p.1342"
+  },
+  {
+   "text": "La cláusula 15 habla de abrir «Sobres 1» en plural, pero la cláusula 9.4 define un solo archivo electrónico que ya contiene el precio",
+   "cite": "PCAP p.9 · PCAP p.13"
+  },
+  {
+   "text": "La clasificación se redacta de forma confusa (C2 categoría 1 con texto de «superior a 150.000 euros») y la categoría 1 topa en 150.000 €/año, por debajo de los 228.828,67 € del contrato",
+   "cite": "PCAP p.7–8"
+  },
+  {
+   "text": "El cuadro resumen dice que no hay adscripción obligatoria de medios, pero la cláusula 16 pide el compromiso del artículo 76.2 de la LCSP",
+   "cite": "PCAP p.3 · PCAP p.14"
+  },
+  {
+   "text": "El cuadro y la cláusula 20 dicen que no hay condiciones especiales de ejecución, pero la cláusula 21.4 fija obligaciones esenciales con causa de resolución",
+   "cite": "PCAP p.3 · PCAP p.15 · PCAP p.17"
+  },
+  {
+   "text": "El cuadro marca la subrogación de personal como «posible» sin lista de trabajadores ni coste",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "El total de anualidades es 276.882,69 € y la aportación del Ayuntamiento figura como 276.882,67 €",
+   "cite": "PCAP p.3"
+  }
+ ]
+}

@@ -1,0 +1,275 @@
+{
+ "schema": 1,
+ "id": "21038554",
+ "reviewed": "2026-12-03",
+ "title": "Automatización y telecontrol de las minicentrales eléctricas de Canal de Isabel II",
+ "buyer": "Canal de Isabel II, S.A., M.P.",
+ "buyer_key": "Canal de Isabel II, S.A.",
+ "province": "Madrid",
+ "cpv": "45315100",
+ "ref": "18/2025",
+ "official_url": "https://contratos-publicos.comunidad.madrid/contrato-publico/obras-remodelacion-automatizacion-digitalizacion-e-integracion-sistema-telecontrol",
+ "deadline": "2026-12-21",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "PCAP p.11",
+ "opening_days": null,
+ "opening_cite": "PCAP p.20: la apertura del sobre 3 no es pública",
+ "platform": "Plataforma de Contratación de la Comunidad de Madrid",
+ "envelopes": 3,
+ "judgement_pts": 45,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Lote 1: minicentrales del grupo 1",
+   "budget": 1326179,
+   "months": 18
+  },
+  {
+   "n": 2,
+   "label": "Lote 2: minicentrales del grupo 2",
+   "budget": 1326179,
+   "months": 18
+  }
+ ],
+ "lots_cite": "PCAP p.3",
+ "max_lots_award": 2,
+ "max_lots_per_team": 2,
+ "lots_rule": "Se puede optar a uno o a ambos lotes; no se fija un máximo distinto del número de lotes.",
+ "lots_rule_cite": "PCAP p.7",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios en el mejor de los 3 últimos años de al menos el importe del lote (1.326.179 €)",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.9",
+   "proof": "Cuentas anuales o declaración del Impuesto de Sociedades"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Trabajos similares de automatización, telecontrol, SCADA o ciberseguridad OT en los últimos 5 años por al menos el 70 % del lote (928.325 €)",
+   "question": "¿Cuánto has facturado en trabajos de automatización o telecontrol en los últimos cinco años?",
+   "unit": "€",
+   "cite": "PCAP p.9",
+   "proof": "Certificados de buena ejecución"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "7 perfiles por lote: jefe de proyecto, jefe de obra, 2 técnicos de programación, 2 instaladores eléctricos y 1 delineante, con titulación y certificaciones",
+   "question": "¿Tienes los 7 perfiles exigidos, con titulación y certificación en automatización y baja tensión?",
+   "cite": "PCAP p.150–158",
+   "proof": "Titulaciones, certificados y currículos"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguros",
+   "rule": "Responsabilidad civil y todo riesgo de construcción según la cláusula 16",
+   "question": "¿Puedes contratar el seguro de responsabilidad civil y el todo riesgo de construcción que exige el pliego?",
+   "cite": "PCAP p.28",
+   "proof": "Pólizas y recibos"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "jp",
+   "label": "Jefe de proyecto",
+   "short": "jefe de proyecto"
+  },
+  {
+   "id": "jo",
+   "label": "Jefe de obra",
+   "short": "jefe de obra"
+  },
+  {
+   "id": "prog",
+   "label": "Técnico de programación y puesta en marcha",
+   "short": "programación"
+  },
+  {
+   "id": "inst",
+   "label": "Técnico instalador electrónico o eléctrico",
+   "short": "instalación"
+  }
+ ],
+ "roles_question": "¿Cuántos años de experiencia y qué certificaciones tienen los perfiles que vas a aportar?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 40,
+   "formula": "proportional",
+   "how": "0 puntos si ofreces el presupuesto; el máximo para la mayor baja admisible; reparto proporcional a la baja",
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "memory",
+   "kind": "judgement",
+   "name": "Memoria técnica",
+   "pts": 30,
+   "how": "Hasta 30 puntos por la calidad de la solución técnica; hay umbral mínimo.",
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "support",
+   "kind": "judgement",
+   "name": "Mejoras de soporte y mantenimiento",
+   "pts": 15,
+   "how": "Hasta 15 puntos por mejoras del SLA y del soporte post-proyecto",
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "team_excess",
+   "kind": "choice",
+   "name": "Equipo y experiencia adicional",
+   "pts": 15,
+   "question": "¿Qué experiencia y certificaciones adicionales aporta tu equipo sobre el mínimo?",
+   "options": [
+    {
+     "label": "Solo el mínimo exigido",
+     "pts": 0
+    },
+    {
+     "label": "Experiencia adicional moderada",
+     "pts": 8
+    },
+    {
+     "label": "Experiencia adicional alta y certificaciones",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.150–158"
+  }
+ ],
+ "judgement_threshold": {
+  "pct": 50,
+  "pts": 22.5,
+  "note": "Si no se supera la mitad de los puntos técnicos, la oferta queda excluida.",
+  "cite": "PCAP p.9"
+ },
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.9",
+  "note": "El PCAP remite al apartado 8.1 del Anexo I, que no viene detallado en las páginas recibidas. No se puede fijar el umbral exacto."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 200,
+  "note": "Estimación: estudio del PPT, memoria técnica y propuesta de SLA"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "provisional_pct": null,
+  "cite": "PCAP p.28 · PCAP p.9"
+ },
+ "risk_flags": [
+  {
+   "id": "threshold",
+   "label": "Exclusión si la memoria no supera el umbral técnico",
+   "cite": "PCAP p.9",
+   "weight": 3
+  },
+  {
+   "id": "service",
+   "label": "Obras en instalaciones en explotación con continuidad de servicio",
+   "cite": "PPT p.13",
+   "weight": 3
+  },
+  {
+   "id": "sla",
+   "label": "SLA de mantenimiento post-proyecto con tiempos máximos",
+   "cite": "PPT p.60",
+   "weight": 2
+  },
+  {
+   "id": "cyber",
+   "label": "Ciberseguridad OT obligatoria (IEC 62443 y ENS)",
+   "cite": "PPT p.45–46",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la integración de solvencia con otras entidades (art. 75 LCSP)",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.23 · PCAP p.15 · PCAP p.38"
+ },
+ "specific_checks": [
+  {
+   "text": "El sobre 2 no puede contener datos de precio ni de los criterios de fórmula",
+   "cite": "PCAP p.16"
+  },
+  {
+   "text": "Hay que aportar 7 perfiles por lote con titulación y certificaciones",
+   "cite": "PCAP p.150–158"
+  },
+  {
+   "text": "La oferta no puede superar el presupuesto base del lote",
+   "cite": "PCAP p.7"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Comprobar solvencia económica y técnica y el equipo mínimo de 7 perfiles",
+   "cite": "PCAP p.9 · PCAP p.150–158",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -7,
+   "task": "Rellenar el DEUC y las declaraciones del Anexo IV",
+   "cite": "PCAP p.12–15",
+   "help": "Borrador del DEUC"
+  },
+  {
+   "when": -5,
+   "task": "Cerrar la memoria técnica y la propuesta de SLA",
+   "cite": "PCAP p.9 · PPT p.60",
+   "help": "Guía de la memoria técnica"
+  },
+  {
+   "when": -2,
+   "task": "Rellenar el Anexo II y el Anexo II bis del lote elegido",
+   "cite": "PCAP p.101 · PCAP p.125",
+   "help": "Rebaja recomendada"
+  },
+  {
+   "when": -1,
+   "task": "Firmar y presentar los tres sobres por la Plataforma",
+   "cite": "PCAP p.10",
+   "help": "Checklist de la oferta"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El importe de la garantía provisional está en el apartado 10.7 del Anexo I, que no viene detallado en las páginas recibidas",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "Los parámetros de baja anormal están en el apartado 8.1 del Anexo I, que no viene detallado en las páginas recibidas",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "El PCAP está firmado el 30.11.2026 pero el expediente es de 2025; puede ser una reedición",
+   "cite": "PCAP p.1"
+  }
+ ]
+}
