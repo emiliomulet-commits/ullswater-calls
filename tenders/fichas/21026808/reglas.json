@@ -1,0 +1,286 @@
+{
+ "schema": 1,
+ "id": "21026808",
+ "reviewed": "2026-12-03",
+ "title": "Peatonalización de la parte norte de la Plaza Mayor de La Vid (Burgos)",
+ "buyer": "Ayuntamiento de La Vid y Barrios",
+ "buyer_key": "Pleno del Ayuntamiento de La Vid y Barrios",
+ "province": "Burgos",
+ "cpv": "45233252",
+ "ref": "158/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=zfY7SgYIxj8S7pcxhTeWOg%3D%3D",
+ "deadline": "2026-12-16",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "El pliego no fija plazo ni canal para preguntas (PCAP p.5)",
+ "opening_days": null,
+ "opening_cite": "No hay mesa; la Unidad Técnica abre el sobre único por vía electrónica, sin fecha publicada (PCAP p.5)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Peatonalización de la parte norte de la Plaza Mayor (Linares de la Vid)",
+   "budget": 62523.98,
+   "months": 2
+  }
+ ],
+ "lots_cite": "PCAP p.1–2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "solvency",
+   "kind": "yesno",
+   "label": "Solvencia y capacidad",
+   "rule": "El pliego no fija cifras: basta la declaración responsable de capacidad, solvencia, medios y no estar incurso en prohibición de contratar",
+   "question": "¿Puedes firmar la declaración responsable del Anexo I afirmando que tienes capacidad de obrar, solvencia y medios para ejecutar la obra y que no estás incurso en prohibición de contratar?",
+   "cite": "PCAP p.5 · PCAP p.7",
+   "proof": "Declaración responsable (Anexo I) y certificado del ROLECE o declaración de vigencia"
+  },
+  {
+   "id": "means",
+   "kind": "yesno",
+   "label": "Adscripción de medios",
+   "rule": "Compromiso de adscribir personal capacitado, maquinaria de obra civil y materiales con marcado CE",
+   "question": "¿Puedes comprometerte a adscribir a la obra el personal y la maquinaria que declares, con materiales de marcado CE?",
+   "cite": "PCAP p.2 · PCAP p.7",
+   "proof": "Declaración del Anexo I y relación de medios en el Anexo II"
+  },
+  {
+   "id": "insurance",
+   "kind": "number_min",
+   "min": 300000,
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Al menos 300.000 € de responsabilidad civil durante la obra y el año de garantía",
+   "question": "¿De cuánto es tu póliza de responsabilidad civil?",
+   "unit": "€",
+   "cite": "PCAP p.6 · PCAP p.7",
+   "proof": "Póliza y recibo"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 60,
+   "formula": "linear_min",
+   "how": "P = 60 × (A − C) / (A − B), con A = 62.523,98 € (presupuesto base sin IVA), B = la mejor oferta y C = tu oferta: 0 puntos si ofreces el presupuesto base y 60 para la oferta más baja",
+   "cite": "PCAP p.4"
+  },
+  {
+   "id": "reduction",
+   "kind": "choice",
+   "name": "Reducción del plazo de ejecución",
+   "pts": 20,
+   "question": "¿Cuántos días naturales puedes reducir el plazo de 2 meses (60 días)?",
+   "options": [
+    {
+     "label": "Sin reducción (60 días)",
+     "pts": 0
+    },
+    {
+     "label": "10 días menos (50 días)",
+     "pts": 10
+    },
+    {
+     "label": "20 días o más (40 días o menos)",
+     "pts": 20
+    }
+   ],
+   "cite": "PCAP p.4 · PCAP p.7"
+  },
+  {
+   "id": "proximity",
+   "kind": "choice",
+   "name": "Proximidad de la base o almacén",
+   "pts": 20,
+   "question": "¿Dónde está la base, el parque de vehículos o el almacén de acopio que adscribes a la obra?",
+   "options": [
+    {
+     "label": "Provincia de Burgos",
+     "pts": 20
+    },
+    {
+     "label": "Provincia limítrofe (Soria, Palencia, Álava, La Rioja, Segovia o Valladolid)",
+     "pts": 10
+    },
+    {
+     "label": "Otra provincia",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.4–5"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.5 (remite al art. 85 del RGLCAP)",
+  "note": "El pliego no fija parámetros propios: remite al artículo 85 del RGLCAP. Interpretamos sus parámetros supletorios (más de un 25 % por debajo del presupuesto base, o más de un 20 % por debajo de la media de las ofertas admitidas); conviene confirmarlo por la Plataforma. Hay 3 días hábiles para justificar."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 60,
+  "note": "Estimación: visita, mediciones, presupuesto y Anexo II de una obra de 2 meses"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.2 · PCAP p.5",
+  "note": "El 5 % se calcula sobre el valor estimado (3.126,20 €), no sobre el precio adjudicado."
+ },
+ "risk_flags": [
+  {
+   "id": "proximity",
+   "label": "20 de los 100 puntos dependen de tener base en la provincia de Burgos",
+   "cite": "PCAP p.4–5",
+   "weight": 3
+  },
+  {
+   "id": "term",
+   "label": "Plazo de 2 meses (60 días) con penalidad diaria",
+   "cite": "PCAP p.1 · PCAP p.6",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "0,60 € por cada 1.000 € y día de retraso y del 5 % al 10 % por cumplimiento defectuoso",
+   "cite": "PCAP p.6",
+   "weight": 2
+  },
+  {
+   "id": "guarantee",
+   "label": "Garantía definitiva del 5 % del valor estimado: 3.126,20 €",
+   "cite": "PCAP p.2 · PCAP p.5",
+   "weight": 1
+  },
+  {
+   "id": "payment",
+   "label": "Certificaciones mensuales aprobadas y pagadas a 30 días",
+   "cite": "PCAP p.6",
+   "weight": 1
+  },
+  {
+   "id": "charges",
+   "label": "Gastos de anuncios y todos los tributos, tasas y arbitrios a cargo del adjudicatario",
+   "cite": "PCAP p.5",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "No hay cifras de solvencia que integrar: basta la declaración responsable, y la UTE se admite con compromiso formal en el sobre único",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.5 · PCAP p.2 · PCAP p.6"
+ },
+ "specific_checks": [
+  {
+   "text": "Cualquier enmienda, raspadura o tachadura que haga dudoso el contenido de la oferta la excluye",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "La oferta se presenta solo por la Plataforma, con certificado digital y AutoFirma",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "Hay que aportar certificado del ROLECE en vigor o declaración responsable de vigencia de datos",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "El compromiso de UTE, si procede, va dentro del sobre único",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "Los materiales de pavimentación deben llevar marcado CE y declaración de prestaciones (DdP)",
+   "cite": "PCAP p.5 · PCAP p.7"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -13,
+   "task": "Comprobar que tienes base o almacén en la provincia de Burgos (20 puntos) y capacidad para ejecutar en 60 días",
+   "cite": "PCAP p.4–5",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -9,
+   "task": "Pedir precios de adoquín SILOS, baldosa PEGAMINO, bordillo A1 y zahorra ZA-25",
+   "cite": "PPT p.66 · PPT p.83",
+   "help": "Lista de materiales"
+  },
+  {
+   "when": -7,
+   "task": "Confirmar la póliza de responsabilidad civil de 300.000 € y el certificado del ROLECE",
+   "cite": "PCAP p.6 · PCAP p.5",
+   "help": "Documentación del sobre único"
+  },
+  {
+   "when": -4,
+   "task": "Cerrar el presupuesto, la baja económica y los días de reducción de plazo",
+   "cite": "PCAP p.4 · PCAP p.7",
+   "help": "Baja recomendada"
+  },
+  {
+   "when": -2,
+   "task": "Rellenar el Anexo I y el Anexo II y firmar con AutoFirma el sobre único",
+   "cite": "PCAP p.7–8",
+   "help": "Modelos del pliego"
+  },
+  {
+   "when": -1,
+   "task": "Presentar en la Plataforma de Contratación antes de las 14:00",
+   "cite": "PCAP p.5",
+   "help": "Checklist del sobre"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El plazo de ejecución es de 2 meses, pero el criterio de reducción de plazo habla de «4 meses» y el programa de trabajo del pliego técnico tiene cuatro columnas",
+   "cite": "PCAP p.1 · PCAP p.4 · PPT p.12"
+  },
+  {
+   "text": "El capítulo 02 y el total de mediciones (13.793,48 € y 52.230,39 €) no coinciden con el resumen de presupuesto (14.104,25 € y 52.541,16 €); 310,77 € de diferencia",
+   "cite": "PPT p.82 · PPT p.88–89"
+  },
+  {
+   "text": "El anuncio de la Plataforma da CPV 45000000 y el pliego 45233252-0 y 45233200-1",
+   "cite": "PCAP p.1"
+  },
+  {
+   "text": "El cuadro resumen dice que el órgano de contratación es el Pleno y el apartado 2 dice que es la Alcaldía-Presidencia",
+   "cite": "PCAP p.1–2"
+  },
+  {
+   "text": "El estudio básico de seguridad describe redes de agua, electricidad, telefonía y alumbrado público que no aparecen en el presupuesto",
+   "cite": "PPT p.24 · PPT p.89"
+  },
+  {
+   "text": "Los parámetros de baja anormal no están concretados: el pliego remite al artículo 85 del RGLCAP",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "El pliego técnico dice que no procede clasificación y a la vez que el contrato es tipo G",
+   "cite": "PPT p.12"
+  },
+  {
+   "text": "Los criterios se otorgan «conforme al modelo del pliego de instalaciones deportivas»: texto de otro expediente",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "La memoria sitúa la obra en la «zona de protección del cementerio», lo que no encaja con una Plaza Mayor",
+   "cite": "PPT p.10"
+  }
+ ]
+}
