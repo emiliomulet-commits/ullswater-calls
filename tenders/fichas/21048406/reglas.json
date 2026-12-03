@@ -1,0 +1,394 @@
+{
+ "schema": 1,
+ "id": "21048406",
+ "reviewed": "2026-12-03",
+ "title": "Mantenimiento del alumbrado público de Sant Jaume dels Domenys",
+ "buyer": "Ajuntament de Sant Jaume dels Domenys",
+ "buyer_key": "Ajuntament de Sant Jaume dels Domenys",
+ "province": "Tarragona",
+ "cpv": "50232100",
+ "ref": "PLACSP 21048406",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/4a659f86-2cb7-442d-b6e4-8d679d992033/300955041",
+ "deadline": "2030-03-01",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "PCAP p.13",
+ "opening_days": null,
+ "opening_cite": "PCAP p.16 (acto interno, fecha en el perfil) · PCAP p.22 (adjudicación en 2 meses)",
+ "platform": "Plataforma de servicios de contratación pública de la Generalitat de Cataluña (Sobre Digital)",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Mantenimiento de 22 cuadros y unos 2.700 puntos de luz del municipio",
+   "budget": 214683.36,
+   "months": 36
+  }
+ ],
+ "lots_cite": "PCAP p.3–5",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta el servicio completo.",
+ "lots_rule_cite": "PCAP p.7",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 107341.68,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 107.341,68 € en el mejor de los últimos 3 años (1,5 veces la anualidad media de 71.561,12 €)",
+   "question": "¿Cuál fue tu volumen de facturación en tu mejor año entre 2023 y 2025?",
+   "unit": "€",
+   "cite": "PCAP p.10",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil; empresas nuevas, modelo 390 o 303"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 50092.78,
+   "label": "Solvencia técnica",
+   "rule": "Servicios del mismo CPV (502, alumbrado público) en 2023-2025 por al menos 50.092,78 € en el mejor año (70 % de la anualidad media)",
+   "question": "¿Cuánto has facturado en mantenimiento de alumbrado público entre 2023 y 2025, en tu mejor año?",
+   "unit": "€",
+   "cite": "PCAP p.11",
+   "proof": "Relación de servicios con importe, fecha y destinatario, y certificados de buena ejecución"
+  },
+  {
+   "id": "means",
+   "kind": "yesno",
+   "label": "Medios adscritos",
+   "rule": "Técnico (ingeniero o ingeniero técnico, 3 años de experiencia), instalador de baja tensión (FP superior eléctrica, 2 años), camión cesta de 12 m, furgón, mini-excavadora en 24 h y local con capacidad suficiente",
+   "question": "¿Puedes adscribir un técnico con 3 años de experiencia, un instalador de baja tensión con 2 años, camión cesta de 12 m, furgón, mini-excavadora y un local con capacidad suficiente?",
+   "cite": "PCAP p.11–12",
+   "proof": "Titulaciones, contratos o compromisos de disponibilidad, permisos de circulación, ITV y seguros"
+  },
+  {
+   "id": "rasic",
+   "kind": "yesno",
+   "label": "Habilitación",
+   "rule": "Inscripción en el RASIC como empresa instaladora de electricidad en baja tensión",
+   "question": "¿Está tu empresa inscrita en el RASIC (o en el registro equivalente de tu comunidad) como empresa instaladora de baja tensión?",
+   "cite": "PCAP p.12",
+   "proof": "Certificado de inscripción en el RASIC"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro",
+   "rule": "Responsabilidad civil de 601.000,00 € por siniestro y seguros obligatorios de los vehículos",
+   "question": "¿Puedes contratar una responsabilidad civil de 601.000 € por siniestro y mantener los seguros de los vehículos adscritos?",
+   "cite": "PCAP p.29",
+   "proof": "Pólizas y recibo de la prima"
+  }
+ ],
+ "classification": {
+  "group": "P",
+  "subgroup": "1",
+  "category": "1",
+  "required": false,
+  "cite": "PCAP p.11"
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica de la P1",
+   "pts": 35,
+   "formula": "linear_min",
+   "how": "Puntuación = (% de baja sobre 44.082,36 € al año × 35) / % de baja más alta: la oferta sin baja saca 0 y la más baja, 35",
+   "cite": "PCAP p.17"
+  },
+  {
+   "id": "unit_discount",
+   "kind": "choice",
+   "name": "Baja única sobre los precios unitarios del anexo II",
+   "pts": 5,
+   "question": "¿Qué porcentaje único de baja puedes ofrecer sobre los precios unitarios del anexo II del PPT?",
+   "options": [
+    {
+     "label": "0 %",
+     "pts": 0
+    },
+    {
+     "label": "5 %",
+     "pts": 1.25
+    },
+    {
+     "label": "10 %",
+     "pts": 2.5
+    },
+    {
+     "label": "15 %",
+     "pts": 3.75
+    },
+    {
+     "label": "20 % o más",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.17"
+  },
+  {
+   "id": "inventory",
+   "kind": "choice",
+   "name": "Reducción del plazo del inventario informatizado",
+   "pts": 15,
+   "question": "¿En cuántos meses puedes entregar el inventario informatizado y actualizado de las instalaciones?",
+   "options": [
+    {
+     "label": "4 meses (el máximo del pliego)",
+     "pts": 0
+    },
+    {
+     "label": "3 meses",
+     "pts": 3.75
+    },
+    {
+     "label": "2 meses",
+     "pts": 7.5
+    },
+    {
+     "label": "1 mes",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.17–18"
+  },
+  {
+   "id": "telegestion",
+   "kind": "choice",
+   "name": "Reducción del plazo de implantación de la telegestión",
+   "pts": 20,
+   "question": "¿En cuántos meses puedes implantar la telegestión de los 22 cuadros de mando?",
+   "options": [
+    {
+     "label": "36 meses (el máximo del pliego)",
+     "pts": 0
+    },
+    {
+     "label": "30 meses",
+     "pts": 5
+    },
+    {
+     "label": "24 meses",
+     "pts": 10
+    },
+    {
+     "label": "18 meses",
+     "pts": 15
+    },
+    {
+     "label": "12 meses",
+     "pts": 20
+    }
+   ],
+   "cite": "PCAP p.18"
+  },
+  {
+   "id": "warehouse",
+   "kind": "choice",
+   "name": "Superficie del almacén adscrito",
+   "pts": 15,
+   "question": "¿Qué superficie útil de almacén puedes dedicar al servicio?",
+   "options": [
+    {
+     "label": "Menos de 50 m²",
+     "pts": 0
+    },
+    {
+     "label": "De 50 a 124 m²",
+     "pts": 3.75
+    },
+    {
+     "label": "De 125 a 209 m²",
+     "pts": 7.5
+    },
+    {
+     "label": "De 210 a 299 m²",
+     "pts": 11.25
+    },
+    {
+     "label": "300 m² o más",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.18–19"
+  },
+  {
+   "id": "festive",
+   "kind": "choice",
+   "name": "Montaje y desmontaje de motivos festivos",
+   "pts": 10,
+   "question": "¿Te comprometes a montar y desmontar hasta 30 motivos festivos al año sin coste para el Ayuntamiento?",
+   "options": [
+    {
+     "label": "No lo ofrezco",
+     "pts": 0
+    },
+    {
+     "label": "Sí, hasta 30 motivos al año sin coste",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.19"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.19–20",
+  "note": "Con dos ofertas se considera anormal la que sea inferior en más de 20 puntos porcentuales a la otra; con tres o más, las que estén más de 10 puntos por debajo de la media. Pasar de 25 puntos porcentuales siempre es anormal. Justificación en 5 días hábiles."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 40,
+  "note": "Estimación: no hay memoria técnica; el trabajo es acreditar el RASIC y los medios, cerrar el almacén y calcular la baja y los compromisos."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.21"
+ },
+ "risk_flags": [
+  {
+   "id": "norevision",
+   "label": "Cuatro años sin revisión de precios: el coste de material y convenio va a cargo de la empresa",
+   "cite": "PCAP p.7",
+   "weight": 3
+  },
+  {
+   "id": "commitments",
+   "label": "Los compromisos de los criterios 3 a 6 son obligación esencial, con penalidad del 1 % al 10 %",
+   "cite": "PCAP p.19 · PCAP p.26",
+   "weight": 3
+  },
+  {
+   "id": "means",
+   "label": "La adscripción de medios es obligación esencial: cambiarla sin autorización puede resolver el contrato",
+   "cite": "PCAP p.12",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "0,60 € por 1.000 € y día de retraso; cada 5 % acumulado permite resolver",
+   "cite": "PCAP p.25",
+   "weight": 2
+  },
+  {
+   "id": "ceiling",
+   "label": "La P2 y la P3 son un importe máximo: solo se cobra lo que se encarga",
+   "cite": "PCAP p.6 · PCAP p.28",
+   "weight": 2
+  },
+  {
+   "id": "staff",
+   "label": "Hay que mantener el 100 % de los efectivos y sustituir vacaciones y bajas de inmediato",
+   "cite": "PPT p.10",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite: si se recurre a capacidades de otras entidades hay que presentar el DEUC de cada una",
+  "ute": true,
+  "subcontracting": null,
+  "subcontracting_note": "Las páginas recibidas no incluyen la cláusula 40 del PCAP; las condiciones especiales se exigen también a las subcontratas",
+  "cite": "PCAP p.10 · PCAP p.14 · PCAP p.24"
+ },
+ "specific_checks": [
+  {
+   "text": "La oferta de la P1 no puede superar 44.082,36 € al año sin IVA; si lo supera, la empresa queda excluida",
+   "cite": "PCAP p.6 · PCAP p.17"
+  },
+  {
+   "text": "El sobre A no puede contener ningún dato que permita conocer la oferta del sobre B",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "Sin la documentación del criterio 5 y del criterio 6 en el sobre B se asignan 0 puntos en esos criterios",
+   "cite": "PCAP p.18–19"
+  },
+  {
+   "text": "La inscripción en el RASIC y el compromiso de adscripción de medios se comprueban antes de adjudicar",
+   "cite": "PCAP p.12 · PCAP p.21"
+  },
+  {
+   "text": "En el requerimiento previo hay que presentar el plan de seguridad y salud y el plan de gestión ambiental con el gestor autorizado de RAEE",
+   "cite": "PCAP p.21"
+  },
+  {
+   "text": "El sobre B debe incluir obligatoriamente la oferta económica de la P1; si falta, la empresa queda excluida",
+   "cite": "PCAP p.15"
+  },
+  {
+   "text": "Si se ofrece un valor intermedio entre los tramos de las tablas, se aplica la puntuación del tramo inferior",
+   "cite": "PCAP p.19"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -20,
+   "task": "Comprueba la inscripción en el RASIC y la facturación de 2023-2025 (107.341,68 € y 50.092,78 €)",
+   "cite": "PCAP p.10–12",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -15,
+   "task": "Cierra el alquiler del camión cesta de 12 m y la disponibilidad del almacén con su superficie",
+   "cite": "PCAP p.11–12 · PCAP p.18",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -10,
+   "task": "Rellena el DEUC y los anexos I, II y III del sobre A",
+   "cite": "PCAP p.14 · PCAP p.38–41",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Completa el anexo VI: importe anual de la P1, baja de precios unitarios y compromisos 3 a 6",
+   "cite": "PCAP p.46–47",
+   "help": "Baja recomendada"
+  },
+  {
+   "when": -3,
+   "task": "Reúne el título de disponibilidad del almacén y el compromiso firmado de motivos festivos",
+   "cite": "PCAP p.18–19 · PCAP p.47",
+   "help": "Documentación del sobre B"
+  },
+  {
+   "when": -1,
+   "task": "Firma electrónicamente y presenta los dos sobres por el Sobre Digital",
+   "cite": "PCAP p.13",
+   "help": "Checklist de la oferta"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El anuncio de la Plataforma fija el plazo en el 1 de marzo de 2030 a las 23:59, pero el PCAP dice 35 días naturales desde el envío del anuncio al DOUE",
+   "cite": "PCAP p.12–13"
+  },
+  {
+   "text": "El PCAP dice que el PPT fija un máximo de 4 meses para el inventario, pero el PPT dice 3 meses desde la adjudicación",
+   "cite": "PCAP p.17 · PPT p.8"
+  },
+  {
+   "text": "El anuncio da el CPV 45311000 como principal y el PCAP fija el 50232100-1 como principal",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "Faltan las páginas 33 y 34 del PCAP (cláusulas 38 a 41, sucesión, cesión y subcontratación) y 27 de las 39 páginas del PPT",
+   "cite": "PCAP p.32–35 · PPT p.1–39"
+  },
+  {
+   "text": "La cláusula 26 del PCAP dice que prevalece sobre la cláusula 21 del PPT, que no está entre las páginas recibidas",
+   "cite": "PCAP p.25"
+  }
+ ]
+}

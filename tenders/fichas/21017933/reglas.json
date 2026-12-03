@@ -1,0 +1,323 @@
+{
+ "schema": 1,
+ "id": "21017933",
+ "reviewed": "2026-12-03",
+ "title": "Construcción de 60 viviendas protegidas en Telde y Puerto del Rosario",
+ "buyer": "Instituto Canario de la Vivienda",
+ "buyer_key": "Instituto Canario de la Vivienda",
+ "province": "Las Palmas",
+ "cpv": "45211000",
+ "ref": "OBR-PAU-MRR.P6.C02.I02-03/26",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=olYLm%2BY3sYXua%2Fi14w%2FPLA%3D%3D",
+ "deadline": "2026-12-15",
+ "deadline_time": "15:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.33",
+ "opening_days": null,
+ "opening_cite": "El pliego regula la apertura en la cláusula 19 (PCAP p.42), no recibida",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 25,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Parcela 641, Telde (Gran Canaria): 36 viviendas y 36 plazas de garaje",
+   "budget": 7103452.5,
+   "months": 18
+  },
+  {
+   "n": 2,
+   "label": "Rosa Vila, Puerto del Rosario (Fuerteventura): 24 viviendas y 24 plazas de garaje",
+   "budget": 5415376.29,
+   "months": 14
+  }
+ ],
+ "lots_cite": "PCAP p.2 · PCAP p.8–9",
+ "max_lots_award": 2,
+ "max_lots_per_team": 2,
+ "lots_rule": "Se puede ofertar a uno, a varios o a los dos lotes, y ser adjudicatario de ambos.",
+ "lots_rule_cite": "PCAP p.9",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación (lote 2)",
+   "rule": "Grupo C, categoría 5, sin subgrupos. Obligatoria en el lote 2; en el lote 1 no se exige por haberse declarado desierto en 2025 (art. 77.4 LCSP)",
+   "question": "¿Tiene tu empresa el Grupo C categoría 5 en vigor?",
+   "cite": "PCAP p.16–17",
+   "proof": "Certificado del ROLECE o del Registro de Contratistas"
+  },
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.6667,
+   "label": "Volumen de negocio (solo lote 1)",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos dos tercios del presupuesto del lote: 4.735.635,00 € en el lote 1. Solo se exige en el lote 1",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos?",
+   "unit": "€",
+   "cite": "PCAP p.19",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.4667,
+   "label": "Obras similares (solo lote 1)",
+   "rule": "Obra nueva de edificación de vivienda u otros usos (no rehabilitación) del grupo C, por al menos el 70 % de la anualidad media en el mejor año de los últimos 5: 3.314.944,50 € en el lote 1",
+   "question": "¿Cuánto has ejecutado en obra nueva de edificación del grupo C en tu mejor año de los últimos 5?",
+   "unit": "€",
+   "cite": "PCAP p.20",
+   "proof": "Certificados de buena ejecución de los clientes"
+  },
+  {
+   "id": "external",
+   "kind": "yesno",
+   "label": "Medios externos",
+   "rule": "Se admite completar la solvencia con medios de otras empresas (art. 75 LCSP) con el modelo del Anexo I; hay que ejecutar el contrato con esos mismos medios",
+   "question": "¿Puedes aportar el Anexo I firmado por la empresa que te cede los medios?",
+   "cite": "PCAP p.21",
+   "proof": "Anexo I firmado por ambas empresas"
+  }
+ ],
+ "classification": {
+  "group": "C",
+  "subgroup": "",
+  "category": "5",
+  "required": true,
+  "cite": "PCAP p.17",
+  "note": "Obligatoria en el lote 2. En el lote 1 se puede sustituir por facturación (4.735.635,00 €) y obras similares (3.314.944,50 €)."
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 30,
+   "formula": "linear_min",
+   "how": "30 puntos al único criterio económico. El pliego no incluye la fórmula en las páginas recibidas (PCAP 30–33); lo habitual es dar el máximo a la oferta más baja y repartir el resto de forma proporcional",
+   "cite": "PCAP p.28–29"
+  },
+  {
+   "id": "plazo",
+   "kind": "choice",
+   "name": "Reducción del plazo de ejecución",
+   "pts": 25,
+   "question": "¿Cuántos meses puedes reducir el plazo máximo (18 meses en el lote 1 y 14 en el lote 2)?",
+   "options": [
+    {
+     "label": "Sin reducción",
+     "pts": 0
+    },
+    {
+     "label": "1 mes",
+     "pts": 15
+    },
+    {
+     "label": "2 meses o más",
+     "pts": 25
+    }
+   ],
+   "cite": "PCAP p.29"
+  },
+  {
+   "id": "garantia",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 20,
+   "question": "¿Cuántos años adicionales de garantía ofreces sobre el año mínimo?",
+   "options": [
+    {
+     "label": "Solo el año mínimo (no puntúa)",
+     "pts": 0
+    },
+    {
+     "label": "Ampliar al máximo valorado: 3 años adicionales (4 en total)",
+     "pts": 20
+    }
+   ],
+   "cite": "PCAP p.29",
+   "note": "El pliego solo dice que se valora lo que supere el año mínimo y hasta 3 años adicionales; la escala intermedia está en la página 30, no recibida."
+  },
+  {
+   "id": "calidad",
+   "kind": "judgement",
+   "name": "Control de calidad de la obra",
+   "pts": 15,
+   "how": "15 puntos. El contenido valorado está en la cláusula 12.2 (PCAP 30–33), no recibida; el capítulo 18 del presupuesto del lote 1 está a 0,00 €",
+   "cite": "PCAP p.28"
+  },
+  {
+   "id": "ambiental",
+   "kind": "judgement",
+   "name": "Criterio medioambiental",
+   "pts": 10,
+   "how": "10 puntos. El contenido valorado está en la cláusula 12.2 (PCAP 30–33), no recibida",
+   "cite": "PCAP p.28"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.30–33",
+  "note": "El pliego fija el umbral de baja anormal en la cláusula 12.2, que continúa en las páginas 30–33 y no se ha recibido. No se inventa el valor: hay que consultarlo en la Plataforma antes de fijar la baja."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 400,
+  "note": "Estimación: estudio de costes de dos promociones, memoria de los criterios cualitativos y visita a Gran Canaria y Fuerteventura"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "provisional_pct": null,
+  "cite": "PCAP p.36",
+  "note": "El pliego concreta las garantías en la cláusula 14 (PCAP p.36), no recibida. El 5 % del precio adjudicado es el mínimo legal de la definitiva (art. 107 LCSP)."
+ },
+ "risk_flags": [
+  {
+   "id": "no_revision",
+   "label": "Precio cerrado sin revisión de precios durante 18 y 14 meses",
+   "cite": "PCAP p.27",
+   "weight": 3
+  },
+  {
+   "id": "plazo_ofertado",
+   "label": "La reducción de plazo que ofertes pasa a ser el plazo contractual, con penalidades",
+   "cite": "PCAP p.29 · PCAP p.27",
+   "weight": 3
+  },
+  {
+   "id": "garantia4",
+   "label": "Ampliar la garantía hasta 4 años para conseguir 20 puntos",
+   "cite": "PCAP p.29",
+   "weight": 2
+  },
+  {
+   "id": "islas",
+   "label": "Dos obras en islas distintas: doble equipo y transporte marítimo",
+   "cite": "PCAP p.8–9",
+   "weight": 2
+  },
+  {
+   "id": "prtr",
+   "label": "Obligaciones de publicidad, verificación y control del PRTR, con reintegro si se incumplen",
+   "cite": "PCAP p.10–11 · PCAP p.99",
+   "weight": 2
+  },
+  {
+   "id": "cap11",
+   "label": "El capítulo 11 del lote 1 (973.918,55 €) no está desglosado",
+   "cite": "ANX3 p.185",
+   "weight": 1
+  },
+  {
+   "id": "urgente",
+   "label": "Tramitación urgente: plazos de licitación reducidos a la mitad",
+   "cite": "PCAP p.27–28",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la integración de solvencia de otras empresas (art. 75 LCSP) con el modelo del Anexo I; hay que ejecutar el contrato con esos mismos medios",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.18 · PCAP p.21 · PCAP p.71"
+ },
+ "specific_checks": [
+  {
+   "text": "El lote 1 no exige clasificación, pero sí 4.735.635,00 € de facturación o 3.314.944,50 € de obra nueva de edificación del grupo C",
+   "cite": "PCAP p.16–17 · PCAP p.19–20"
+  },
+  {
+   "text": "Las obras similares del lote 1 deben ser de obra nueva: la rehabilitación no vale",
+   "cite": "PCAP p.20"
+  },
+  {
+   "text": "La reducción de plazo que ofertes se convierte en plazo contractual y los retrasos se penalizan",
+   "cite": "PCAP p.29 · PCAP p.27"
+  },
+  {
+   "text": "Hay que comunicar por escrito la fecha de terminación con 45 días hábiles de antelación o se entra en mora automática",
+   "cite": "PCAP p.27"
+  },
+  {
+   "text": "El IGIC es 0 %: no lo incluyas como ingreso ni como coste en la oferta",
+   "cite": "PCAP p.21–22"
+  },
+  {
+   "text": "Las obligaciones del PRTR (publicidad, verificación, control) se extienden a la ejecución y su incumplimiento obliga a reintegrar",
+   "cite": "PCAP p.10–11 · PCAP p.99"
+  },
+  {
+   "text": "En UTE, todas las empresas deben estar clasificadas como empresas de obras, aunque la clasificación se acumule",
+   "cite": "PCAP p.18"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -11,
+   "task": "Comprobar la clasificación Grupo C categoría 5 o cerrar el socio de UTE, y la solvencia del lote 1",
+   "cite": "PCAP p.16–21",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -8,
+   "task": "Enviar consultas por la Plataforma: desglose del capítulo 11, escala de la ampliación de garantía y umbral de baja anormal",
+   "cite": "PCAP p.30–33",
+   "help": "Preguntas sugeridas"
+  },
+  {
+   "when": -6,
+   "task": "Pedir precios a estructura, instalaciones, carpintería, fotovoltaica y ascensor de las dos islas",
+   "cite": "ANX3 p.185 · ANX5 p.840",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -4,
+   "task": "Rellenar el DEUC, la declaración responsable y el Anexo I de medios externos si hace falta",
+   "cite": "PCAP p.84 · PCAP p.21",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Cerrar la memoria de control de calidad y medioambiental y la oferta de plazo y garantía",
+   "cite": "PCAP p.28–29",
+   "help": "Guía de la memoria técnica"
+  },
+  {
+   "when": 0,
+   "task": "Firmar y presentar por la Plataforma antes de las 15:00",
+   "cite": "PCAP p.33",
+   "help": "Checklist de la oferta"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El presupuesto del lote 1 suma 973.918,55 € en «Instalaciones», pero el proyecto de instalaciones separado suma 709.196,85 € (documentos de fechas distintas)",
+   "cite": "ANX3 p.185 · ANX3 p.4118"
+  },
+  {
+   "text": "No se han recibido las páginas 30–33 (escala de la ampliación de garantía, control de calidad, criterio medioambiental y baja anormal), la 36 (contenido de las proposiciones) ni las 69–71 (penalidades y subcontratación)",
+   "cite": "PCAP p.28–36"
+  },
+  {
+   "text": "El documento de mejoras de Rosa Vila dice que suman 33.956,19 €, pero las dos mejoras cuantificadas suman 49.668,91 €",
+   "cite": "ANX5 p.1516–1517"
+  },
+  {
+   "text": "En la misma página se dan dos cifras para el 2,5 % del PEM: 110.266,46 € y 110.970,82 €",
+   "cite": "ANX5 p.1516"
+  },
+  {
+   "text": "El anuncio no indica la fecha de publicación; el PCAP está firmado el 20/11/2026",
+   "cite": "PCAP p.1"
+  }
+ ]
+}
