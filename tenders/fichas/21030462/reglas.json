@@ -1,0 +1,369 @@
+{
+ "schema": 1,
+ "id": "21030462",
+ "reviewed": "2026-12-03",
+ "title": "Rehabilitación de los vestuarios de la pista polideportiva de Sedó",
+ "buyer": "Ajuntament de Torrefeta i Florejacs",
+ "buyer_key": "Ajuntament de Torrefeta i Florejacs",
+ "province": "Lleida",
+ "cpv": "45212290",
+ "ref": "83/2026",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/dd2fa9e6-7209-4da2-a7a7-af12b1082160/300955473",
+ "deadline": "2026-12-15",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "El PCAP no fixa termini de preguntes (PCAP p.7)",
+ "opening_days": 5,
+ "opening_cite": "PCAP p.14",
+ "platform": "Plataforma de Contractació Pública de la Generalitat de Catalunya",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Rehabilitación y acondicionamiento de los vestuarios de la pista polideportiva de Sedó",
+   "budget": 64319.5,
+   "months": 3
+  }
+ ],
+ "lots_cite": "PCAP p.1 · PCAP p.4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen de negocio del mejor de los tres últimos años de al menos 1,5 veces el presupuesto: 96.479,25 €",
+   "question": "¿Cuál fue tu volumen de facturación en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "insurance_rc",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil (alternativa)",
+   "rule": "Póliza de responsabilidad civil por riesgos profesionales de 200.000 € o más; sirve en lugar del volumen de negocio, no se suma",
+   "question": "¿Tienes una póliza de responsabilidad civil por riesgos profesionales de al menos 200.000 €?",
+   "cite": "PCAP p.6",
+   "proof": "Justificante de la póliza en vigor"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Obras similares",
+   "rule": "Al menos 3 obras de características similares en los últimos 5 años, con certificados de buena ejecución que indiquen importe, fechas y lugar",
+   "question": "¿Cuántas obras similares has ejecutado en los últimos 5 años con certificado de buena ejecución del cliente?",
+   "unit": "obras",
+   "cite": "PCAP p.6",
+   "proof": "Certificados de buena ejecución firmados por el cliente"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo técnico",
+   "rule": "Declaración de los técnicos o unidades técnicas disponibles: arquitectura o técnico superior, arquitectura técnica o grado, apoyo de ingeniería técnica y técnicos de seguridad y salud",
+   "question": "¿Puedes declarar un equipo con arquitecto o técnico superior, arquitecto técnico, apoyo de ingeniería y técnico de seguridad y salud?",
+   "cite": "PCAP p.6",
+   "proof": "Declaración firmada y titulaciones del equipo"
+  }
+ ],
+ "classification": {
+  "group": "C",
+  "subgroup": "4 y 7",
+  "category": "1",
+  "required": false,
+  "cite": "PCAP p.6",
+  "note": "Orientativa: quien acredite C4 y C7 categoría 1 (hasta 150.000 €) queda exento de acreditar la solvencia. No es obligatoria porque el valor estimado es inferior a 500.000 €."
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 55,
+   "formula": "linear_min",
+   "how": "La oferta más barata se lleva los 55 puntos; el resto se reparte con la fórmula PEi que el pliego anuncia pero no reproduce en el texto publicado",
+   "cite": "PCAP p.10–11"
+  },
+  {
+   "id": "guarantee_ext",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 10,
+   "question": "¿Cuántos meses de garantía puedes ofrecer por encima del año mínimo?",
+   "options": [
+    {
+     "label": "1 año (sin ampliación)",
+     "pts": 0
+    },
+    {
+     "label": "18 meses",
+     "pts": 1.25
+    },
+    {
+     "label": "24 meses",
+     "pts": 2.5
+    },
+    {
+     "label": "36 meses",
+     "pts": 5
+    },
+    {
+     "label": "48 meses",
+     "pts": 7.5
+    },
+    {
+     "label": "60 meses",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.11"
+  },
+  {
+   "id": "deadline_cut",
+   "kind": "choice",
+   "name": "Reducción del plazo de ejecución",
+   "pts": 10,
+   "question": "¿Cuántas semanas puedes reducir los 3 meses de plazo?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "1 semana",
+     "pts": 2.5
+    },
+    {
+     "label": "2 semanas",
+     "pts": 5
+    },
+    {
+     "label": "3 semanas",
+     "pts": 7.5
+    },
+    {
+     "label": "4 semanas",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.11"
+  },
+  {
+   "id": "experience",
+   "kind": "choice",
+   "name": "Experiencia profesional de la empresa",
+   "pts": 15,
+   "question": "¿Cuántas obras similares de los últimos 10 años puedes certificar?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "1 obra",
+     "pts": 3
+    },
+    {
+     "label": "2 obras",
+     "pts": 6
+    },
+    {
+     "label": "3 obras",
+     "pts": 9
+    },
+    {
+     "label": "4 obras",
+     "pts": 12
+    },
+    {
+     "label": "5 obras o más",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.11"
+  },
+  {
+   "id": "improvement",
+   "kind": "choice",
+   "name": "Mejora técnica: 6 ventanas exteriores",
+   "pts": 10,
+   "question": "¿Te comprometes a sustituir las 6 ventanas exteriores a coste cero?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí, las 6 ventanas",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.11",
+   "note": "La mejora está valorada en 6.050,24 € IVA incluido y se ejecuta sin cobrarla; la oferta económica no la incluye."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "pp_formula": "Bi = 100 × (1 − oferta / presupuesto); BM = media de las bajas admitidas",
+  "single_pct": null,
+  "accept_rate": 0,
+  "cite": "PCAP p.12",
+  "note": "El pliego define la baja de cada oferta y la media pero no fija el umbral: remite al artículo 85 del RGLCAP. Además, la oferta declarada anormal se elimina y no se puntúa, sin trámite de justificación, así que el riesgo de quedarse fuera por bajar demasiado es alto."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 70,
+  "note": "Estimación: visita a los vestuarios, estudio de costes, oferta económica y los cuatro compromisos del Anexo 3"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.15–16",
+  "note": "El pliego no prevé garantía complementaria para las ofertas anormalmente bajas porque las elimina directamente."
+ },
+ "risk_flags": [
+  {
+   "id": "improvement_free",
+   "label": "Mejora de 6 ventanas a coste cero (6.050,24 € IVA incluido) que no se descuenta del precio",
+   "cite": "PCAP p.10–11",
+   "weight": 3
+  },
+  {
+   "id": "abnormal_kill",
+   "label": "Las ofertas anormalmente bajas se eliminan sin trámite de justificación y el umbral no está fijado",
+   "cite": "PCAP p.12",
+   "weight": 3
+  },
+  {
+   "id": "penalty_10",
+   "label": "Penalidad del 10 % del precio por cada infracción o día en los incumplimientos muy graves",
+   "cite": "PCAP p.27",
+   "weight": 3
+  },
+  {
+   "id": "work_programme",
+   "label": "Sin programa de trabajo en 30 días no se tramitan las certificaciones y no hay intereses de demora",
+   "cite": "PCAP p.22",
+   "weight": 2
+  },
+  {
+   "id": "payroll_gate",
+   "label": "El pago depende de un informe favorable de salarios y Seguridad Social cada trimestre",
+   "cite": "PCAP p.21",
+   "weight": 2
+  },
+  {
+   "id": "warranty_60",
+   "label": "Ampliar la garantía hasta 60 meses puntúa y no se cobra",
+   "cite": "PCAP p.11 · PCAP p.23",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Admitida con declaración responsable del licitador y de cada medio externo adscrito a la ejecución",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.9 · PCAP p.24"
+ },
+ "specific_checks": [
+  {
+   "text": "La oferta económica debe ser el importe del proyecto base sin las mejoras, que son a coste cero",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "La declaración responsable del Anexo 1 no sustituye la solvencia: la documentación completa se presenta en 5 días hábiles si te proponen adjudicatario",
+   "cite": "PCAP p.9 · PCAP p.14–15"
+  },
+  {
+   "text": "Hay que presentar el programa de trabajo en 30 días desde la formalización, con el contenido del artículo 144.3 del RGLCAP",
+   "cite": "PCAP p.22"
+  },
+  {
+   "text": "El plan de seguridad y salud debe estar aprobado antes del inicio de la obra",
+   "cite": "PCAP p.20"
+  },
+  {
+   "text": "Si formalizas fuera de plazo por causas tuyas, la penalidad es del 3 % del presupuesto base sin IVA",
+   "cite": "PCAP p.17–18"
+  },
+  {
+   "text": "Los carteles que acreditan la subvención del Departament d'Esports van a tu cargo",
+   "cite": "PCAP p.24"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -9,
+   "task": "Comprueba que llegas a 96.479,25 € de facturación (o tienes el seguro de 200.000 €) y reúne los certificados de tres obras similares",
+   "cite": "PCAP p.6",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -7,
+   "task": "Pide precio a la fotovoltaica y agua caliente, cubiertas, cerrajería metálica y ventilación",
+   "cite": "PPT p.12",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -5,
+   "task": "Prepara la declaración responsable y la relación numerada de documentos (sobre 1)",
+   "cite": "PCAP p.9",
+   "help": "Borrador del Anexo 1 (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Decide los cuatro compromisos del Anexo 3: garantía, plazo, experiencia y seis ventanas (sobre 2)",
+   "cite": "PCAP p.9–11",
+   "help": "Puntos por compromiso y coste real"
+  },
+  {
+   "when": -1,
+   "task": "Cierra la oferta económica del Anexo 2, firma electrónicamente y presenta los dos sobres antes de las 23:59",
+   "cite": "PCAP p.8 · PCAP p.10",
+   "help": "Baja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La fórmula de puntuación económica aparece como «PEi =» y el texto publicado no la reproduce",
+   "cite": "PCAP p.10–11"
+  },
+  {
+   "text": "No se fija el umbral de baja anormal: solo se remite al artículo 85 del RGLCAP, y la oferta declarada anormal se elimina sin justificación",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "El pliego de condiciones del proyecto admite revisar los precios si el IPC supera el 3 %, pero el PCAP no incluye fórmula ni cláusula de revisión",
+   "cite": "PPT p.50"
+  },
+  {
+   "text": "Las penalidades remiten a las cláusulas 17, 19 y 21, pero las condiciones especiales están en la 19 y la subcontratación en la 21",
+   "cite": "PCAP p.26–27"
+  },
+  {
+   "text": "El pliego dice que no se admiten variantes y a la vez puntúa una mejora técnica (la sustitución de seis ventanas)",
+   "cite": "PCAP p.11–12"
+  },
+  {
+   "text": "El umbral de clasificación se escribe «500.00,00 €» en lugar de 500.000,00 €",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "El plazo son 10 días hábiles desde la publicación del anuncio, pero la fecha de publicación no consta; el anuncio da como límite el 15/12/2026",
+   "cite": "PCAP p.7"
+  }
+ ]
+}
