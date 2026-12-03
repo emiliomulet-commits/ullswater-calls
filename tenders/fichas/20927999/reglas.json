@@ -1,0 +1,323 @@
+{
+ "schema": 1,
+ "id": "20927999",
+ "reviewed": "2026-12-03",
+ "title": "Reurbanización del carrer Nou de Vilopriu",
+ "buyer": "Ajuntament de Vilopriu",
+ "buyer_key": "Ajuntament de Vilopriu",
+ "province": "Girona",
+ "cpv": "45233252",
+ "ref": "No consta",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/e4200833-52ed-4e1f-83f8-6185202ee3d2/300930215",
+ "deadline": "2027-07-11",
+ "deadline_time": "23:59",
+ "questions_until": "2027-07-08",
+ "questions_cite": "PCAP p.3",
+ "opening_days": 5,
+ "opening_cite": "PCAP p.5",
+ "platform": "Plataforma de Contractació Pública de Catalunya (eina Sobre Digital)",
+ "envelopes": 3,
+ "judgement_pts": 16,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Reurbanització del carrer Nou (2.200 m²)",
+   "budget": 407678.86,
+   "months": 6
+  }
+ ],
+ "lots_cite": "PCAP p.1",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hi ha lotes: una sola actuació.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1,
+   "label": "Solvència econòmica",
+   "rule": "Volum de negoci del millor dels 3 últims exercicis igual o superior a 407.678,86 €",
+   "question": "Quina va ser la teva facturació en el millor dels tres últims exercicis?",
+   "unit": "€",
+   "cite": "PCAP p.2",
+   "proof": "Comptes anuals dipositades o certificació del RELI/ROLECE"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.736,
+   "label": "Solvència tècnica",
+   "rule": "Obres similars executades en els 5 últims anys; en l'any de més execució, almenys 300.000 €",
+   "question": "Quanta obra similar (urbanització, pavimentació, xarxes) has executat en el teu millor any dels últims cinc?",
+   "unit": "€",
+   "cite": "PCAP p.2",
+   "proof": "Certificats de bona execució dels clients"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Tècnics interlocutors",
+   "rule": "Delegat o director d'obra arquitecte tècnic o aparellador, amb experiència en obres similars, i tècnic d'instal·lacions enginyer tècnic",
+   "question": "Tens un arquitecte tècnic o aparellador i un enginyer tècnic per dirigir l'obra i les instal·lacions?",
+   "cite": "PCAP p.14–15",
+   "proof": "Títols i nomenament acreditat abans de la formalització"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Assegurances",
+   "rule": "Tot risc construcció i responsabilitat civil vigents fins al final del termini de garantia",
+   "question": "Pots contractar un tot risc construcció per l'import de l'obra i una responsabilitat civil fins al final de la garantia?",
+   "cite": "PCAP p.14",
+   "proof": "Pòlisses i justificants de pagament"
+  }
+ ],
+ "classification": {
+  "group": "E",
+  "subgroup": "1",
+  "category": "1",
+  "required": false,
+  "cite": "PCAP p.3"
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta econòmica",
+   "pts": 69,
+   "formula": "mean_k",
+   "k_pct": 0.23,
+   "how": "Puntuació = 69 × B / (0,23 + B), amb B en punts percentuals de baixa sobre el pressupost base. Amb 0 % de baixa, 0 punts; amb l'1 %, 56; amb el 5 %, 67; el màxim tendeix a 69",
+   "cite": "PCAP p.6"
+  },
+  {
+   "id": "term",
+   "kind": "choice",
+   "name": "Reducció del termini d'execució",
+   "pts": 8,
+   "question": "Quants mesos sencers pots reduir els 6 mesos de termini?",
+   "options": [
+    {
+     "label": "Cap (6 mesos)",
+     "pts": 0
+    },
+    {
+     "label": "1 mes menys (5 mesos)",
+     "pts": 4
+    },
+    {
+     "label": "2 mesos menys (4 mesos)",
+     "pts": 8
+    }
+   ],
+   "cite": "PCAP p.6"
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Increment del termini de garantia",
+   "pts": 7,
+   "question": "Quants mesos sencers pots ampliar el termini de garantia d'1 any?",
+   "options": [
+    {
+     "label": "Cap (1 any)",
+     "pts": 0
+    },
+    {
+     "label": "+4 mesos",
+     "pts": 2
+    },
+    {
+     "label": "+8 mesos",
+     "pts": 4
+    },
+    {
+     "label": "+14 mesos o més",
+     "pts": 7
+    }
+   ],
+   "cite": "PCAP p.6"
+  },
+  {
+   "id": "improvements",
+   "kind": "judgement",
+   "name": "Millores",
+   "pts": 16,
+   "how": "Fins a 10 punts pel concepte (importància i transcendència) i fins a 6 pel cost si va a càrrec del licitador; el cost mai no supera el concepte. Màxim 4 pàgines en Arial 11 o superior",
+   "cite": "PCAP p.6–7"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.7",
+  "note": "El PCAP només diu que s'aplicarà l'article 85 del RD 1098/2001 i l'article 149 LCSP, sense fixar el percentatge. El valor de 10 punts percentuals per sota de la mitjana és orientatiu i cal confirmar-lo amb l'Ajuntament."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 140,
+  "note": "Estimació: medicions i pressupost, pla d'obra, visita al carrer i 4 pàgines de millores"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.4"
+ },
+ "risk_flags": [
+  {
+   "id": "no_review",
+   "label": "Sense revisió de preus en una obra de 6 mesos amb formigó, acer i fosa",
+   "cite": "PCAP p.8",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Multes de fins al 5 % (molt greus), 2 % (greus) i 1 % (lleus), amb incautació de la garantia per reiteració",
+   "cite": "PCAP p.13",
+   "weight": 2
+  },
+  {
+   "id": "replanteig",
+   "label": "Retard de més de 2 mesos en l'acta de replanteig: resolució amb pèrdua de la garantia",
+   "cite": "PCAP p.2",
+   "weight": 2
+  },
+  {
+   "id": "improvements_binding",
+   "label": "Les millores ofertades són obligatòries i es comproven a la recepció",
+   "cite": "PCAP p.9",
+   "weight": 1
+  },
+  {
+   "id": "lab",
+   "label": "Assaigs a càrrec del contractista fins a l'1 % del PEM",
+   "cite": "PCAP p.11",
+   "weight": 1
+  },
+  {
+   "id": "labour",
+   "label": "Condicions especials: màxim 25 % de temporalitat i 85 % de noves contractacions indefinides",
+   "cite": "PCAP p.11–12",
+   "weight": 1
+  },
+  {
+   "id": "insurance",
+   "label": "Tot risc construcció i responsabilitat civil a càrrec del contractista fins al final de la garantia",
+   "cite": "PCAP p.14",
+   "weight": 1
+  },
+  {
+   "id": "deadline",
+   "label": "La data de tancament de la Plataforma i els 13 dies naturals del PCAP no coincideixen",
+   "cite": "PCAP p.3",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El plec no diu res de la integració de solvència amb mitjans externs (art. 75 LCSP): cal preguntar-ho",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.2 · PCAP p.12"
+ },
+ "specific_checks": [
+  {
+   "text": "No pots presentar-te en solitari i en UTE alhora, ni figurar en dues UTEs: es desestimen totes les teves ofertes",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "Els sobres A i B no poden contenir cap dada que permeti conèixer el preu del sobre C",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "La memòria de millores té un màxim de 4 pàgines, inclosa la documentació annexa, en Arial 11 o superior",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "La reducció de termini i l'ampliació de garantia només es puntuen en mesos enters",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "Cal introduir la paraula clau de l'eina Sobre Digital 24 hores després del tancament; si no, no s'obre el sobre",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "Abans de la formalització has d'acreditar la titulació del delegat d'obra (arquitecte tècnic o aparellador) i del tècnic d'instal·lacions (enginyer tècnic)",
+   "cite": "PCAP p.14–15"
+  },
+  {
+   "text": "L'oferta no pot superar el pressupost base de 407.678,86 € sense IVA",
+   "cite": "PCAP p.1"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Comprovar la solvència (407.678,86 € de facturació i 300.000 € d'obra similar) i les pòlisses",
+   "cite": "PCAP p.2 · PCAP p.14",
+   "help": "Requisits d'aquest diagnòstic"
+  },
+  {
+   "when": -8,
+   "task": "Demanar preus de formigó, tubs de PE, fosa, lluminàries i canalització de fibra",
+   "cite": "PPT p.143 · PPT p.147",
+   "help": "Llista de socis suggerits"
+  },
+  {
+   "when": -5,
+   "task": "Redactar les 4 pàgines de millores i preparar l'Annex 1 (sobre B i sobre A)",
+   "cite": "PCAP p.7 · PCAP p.17",
+   "help": "Guia de la memòria de millores"
+  },
+  {
+   "when": -3,
+   "task": "Fixar la baixa, els mesos de reducció de termini i els mesos d'ampliació de garantia (sobre C)",
+   "cite": "PCAP p.6 · PCAP p.18",
+   "help": "Baixa recomanada"
+  },
+  {
+   "when": -1,
+   "task": "Signar i pujar els tres sobres a Sobre Digital en PDF",
+   "cite": "PCAP p.3–4",
+   "help": "Checklist de la oferta"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La Plataforma marca el tancament el 2027-07-11 a les 23:59, però el PCAP fixa 13 dies naturals des de la publicació de l'anunci: les dues dades no quadren",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "El CPV del PCAP és 44162500 (productes de tuberia) i el de l'anunci és 45233252 (pavimentació de carrers)",
+   "cite": "PCAP p.2"
+  },
+  {
+   "text": "El paràgraf del pressupost surt desordenat («407.678,86.700,22 €»); la suma correcta és 407.678,86 + 85.612,56 = 493.291,42 €",
+   "cite": "PCAP p.1"
+  },
+  {
+   "text": "No es fixa el llindar de baixa anormal: només es remet a l'article 85 del RD 1098/2001",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "El paràmetre 0,23 de la fórmula del preu fa que la puntuació s'apropi al màxim amb baixes molt petites; cal confirmar que no és 23",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "La classificació sustitutiva és E1 categoria 1 (fins a 150.000 € anuals), molt per sota dels 407.678,86 € de la obra",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "El PCAP no fixa criteris de desempat",
+   "cite": "PCAP p.7"
+  }
+ ]
+}
