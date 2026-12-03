@@ -1,0 +1,375 @@
+{
+ "schema": 1,
+ "id": "21038495",
+ "reviewed": "2026-12-03",
+ "title": "Trabajos forestales de prevención de incendios y mejora del hábitat de la perdiz gris en los Pirineos",
+ "buyer": "Forestal Catalana, SA",
+ "buyer_key": "Forestal Catalana, SA",
+ "province": "Barcelona",
+ "cpv": "45200000",
+ "ref": "ZCP-0533-22",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/07dc6576-4bf5-475f-a154-06f32479fbfb/300956448",
+ "deadline": "2026-12-31",
+ "deadline_time": "14:00",
+ "questions_until": "2026-12-19",
+ "questions_cite": "PCAP p.8",
+ "opening_days": null,
+ "opening_cite": "PCAP p.12; el anuncio fija día, lugar y hora",
+ "platform": "Sobre Digital de la Generalitat de Catalunya (Plataforma de Serveis de Contractació Pública)",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Trabajos silvícolas en RNC Cerdanya-Alt Urgell, RNC Vall de Boí y RNC Freser-Setcases",
+   "budget": 90909.08,
+   "months": 4
+  }
+ ],
+ "lots_cite": "PCAP p.3 · PCAP p.26",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia económica",
+   "rule": "Volumen de negocio en el mejor de los últimos 3 años igual o superior al 70 % del presupuesto de ejecución",
+   "question": "¿Cuál fue tu volumen de negocio en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.26",
+   "proof": "Cuentas anuales o declaración del DEUC; solo el propuesto como adjudicatario aporta la documentación"
+  },
+  {
+   "id": "similar",
+   "kind": "yesno",
+   "label": "Solvencia técnica",
+   "rule": "Relación de los principales trabajos de igual o similar naturaleza ejecutados en los últimos 3 años, con importe, fechas y destinatario; sin importe mínimo",
+   "question": "¿Puedes acreditar una relación de trabajos silvícolas o forestales similares ejecutados en los últimos 3 años?",
+   "cite": "PCAP p.26",
+   "proof": "Certificados de buena ejecución o declaraciones responsables"
+  },
+  {
+   "id": "officials",
+   "kind": "yesno",
+   "label": "Oficiales mínimos",
+   "rule": "Adscribir al menos 2 trabajadores con categoría de oficial a la ejecución directa del contrato",
+   "question": "¿Puedes adscribir al menos 2 oficiales a la ejecución directa de los trabajos?",
+   "cite": "PCAP p.32",
+   "proof": "Relación del personal adscrito y su categoría"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguros",
+   "rule": "Assegurança de béns i de responsabilitat civil durant les obres, amb els subcontractistes coberts; sense import fixat",
+   "question": "¿Puedes contratar un seguro de bienes y una responsabilidad civil que cubra también a los subcontratistas?",
+   "cite": "PCAP p.17",
+   "proof": "Pólizas y recibos"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 25,
+   "formula": "linear_min",
+   "how": "Hasta 25 puntos. El Anexo 5 usa Pv, P, Om, Ov, IL y M=2, pero la fórmula no se puede leer en el PDF.",
+   "note": "La fórmula exacta no está transcrita en el pliego; no se inventa.",
+   "cite": "PCAP p.32"
+  },
+  {
+   "id": "officials",
+   "kind": "choice",
+   "name": "Oficiales adscritos a la ejecución directa",
+   "pts": 20,
+   "question": "¿Cuántos oficiales puedes adscribir a la ejecución directa?",
+   "options": [
+    {
+     "label": "2 o menos (el mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "3 oficiales",
+     "pts": 5
+    },
+    {
+     "label": "4 oficiales",
+     "pts": 10
+    },
+    {
+     "label": "5 oficiales",
+     "pts": 15
+    },
+    {
+     "label": "6 o más oficiales",
+     "pts": 20
+    }
+   ],
+   "cite": "PCAP p.32"
+  },
+  {
+   "id": "biodegradable",
+   "kind": "choice",
+   "name": "Olis biodegradables",
+   "pts": 20,
+   "question": "¿Usarás olis biodegradables para lubricar las serres de cadenas y las motodesbrossadores de mà?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 20
+    }
+   ],
+   "cite": "PCAP p.30 · PCAP p.32"
+  },
+  {
+   "id": "subcontracting",
+   "kind": "choice",
+   "name": "Compromiso de subcontratación",
+   "pts": 15,
+   "question": "¿Qué parte de las unidades de obra vas a subcontratar?",
+   "options": [
+    {
+     "label": "Toda la obra con medios propios",
+     "pts": 15
+    },
+    {
+     "label": "Hasta el 10 % de las unidades",
+     "pts": 10
+    },
+    {
+     "label": "Hasta el 20 % de las unidades",
+     "pts": 5
+    },
+    {
+     "label": "Sin compromiso o más del 20 %",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.30 · PCAP p.32"
+  },
+  {
+   "id": "site_manager",
+   "kind": "choice",
+   "name": "Cap d'obra ingeniero forestal",
+   "pts": 10,
+   "question": "¿El cap d'obra será ingeniero forestal?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.30 · PCAP p.33"
+  },
+  {
+   "id": "foreman",
+   "kind": "choice",
+   "name": "Encarregat de gestión forestal",
+   "pts": 10,
+   "question": "¿El encarregado tendrá el ciclo formativo de gestión forestal y medio natural?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.30 · PCAP p.33"
+  }
+ ],
+ "judgement_threshold": null,
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.13",
+  "note": "El pliego no fija cifras: remite a los criterios de baja temeraria del RGLCAP (art. 85). No se puede calcular el umbral sin la fórmula y las ofertas."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 60,
+  "note": "Estimación: revisión de pliegos, visita a las tres zonas y preparación del DEUC y los anexos."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.27"
+ },
+ "risk_flags": [
+  {
+   "id": "fee_6",
+   "label": "Forestal Catalana factura el 6 % del precio de licitación por coordinación: 5.454,54 € en total",
+   "cite": "PCAP p.20",
+   "weight": 3
+  },
+  {
+   "id": "technical_75",
+   "label": "75 de los 100 puntos son técnicos y dependen de oficiales, olis biodegradables, medios propios y títulos forestales",
+   "cite": "PCAP p.32–33",
+   "weight": 3
+  },
+  {
+   "id": "subcontracting",
+   "label": "Subcontratar más del 20 % quita 15 puntos y exige autorización previa; penalidad de hasta el 50 % del subcontrato",
+   "cite": "PCAP p.24 · PCAP p.32",
+   "weight": 3
+  },
+  {
+   "id": "price_formula",
+   "label": "La fórmula del precio del Anexo 5 no se puede leer en el PDF",
+   "cite": "PCAP p.32",
+   "weight": 2
+  },
+  {
+   "id": "no_review",
+   "label": "Sin revisión de precios",
+   "cite": "PCAP p.27",
+   "weight": 1
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de condiciones especiales: 0,60 € por 1.000 €, máximo 10 % por penalidad y 50 % total",
+   "cite": "PCAP p.28",
+   "weight": 2
+  },
+  {
+   "id": "weather",
+   "label": "Trabajos de 4 meses en zonas altas del Pirineo, con riesgo meteorológico",
+   "cite": "PCAP p.3 · PCAP p.26",
+   "weight": 2
+  },
+  {
+   "id": "publicity",
+   "label": "Hasta 800 € de gastos de publicidad y garantía de obra de 1 año",
+   "cite": "PCAP p.27",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no menciona la integración de solvencia con medios externos (art. 75 LCSP).",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.5 · PCAP p.23–24"
+ },
+ "specific_checks": [
+  {
+   "text": "La oferta económica debe estar en el Sobre B; si falta, quedas excluido",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "No puedes superar el precio de licitación de 90.909,08 € sin IVA",
+   "cite": "PCAP p.33"
+  },
+  {
+   "text": "Debes introducir la contraseña de los sobres cifrados; si no, no se puede valorar la oferta",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "El resumen de la oferta debe ir firmado electrónicamente; en UTE firman todas las empresas",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "Debes usar al menos el catalán en las relaciones, rótulos y documentación técnica",
+   "cite": "PCAP p.21"
+  },
+  {
+   "text": "Parte de los trabajos están en Natura 2000 y AIFF; hay que extremar el cuidado ambiental",
+   "cite": "PPT p.12"
+  },
+  {
+   "text": "El plan de seguridad y salud debe presentarse en 21 días naturales desde la notificación de la adjudicación",
+   "cite": "PCAP p.18"
+  },
+  {
+   "text": "La subcontratación requiere autorización previa y comunicación al inicio",
+   "cite": "PCAP p.23–24"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -14,
+   "task": "Comprueba la facturación de 63.636,36 € y prepara la relación de trabajos similares",
+   "cite": "PCAP p.26",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -10,
+   "task": "Decide los oficiales, el cap d'obra ingeniero forestal y el encargado de gestión forestal",
+   "cite": "PCAP p.32–33",
+   "help": "Criterios que puntúan"
+  },
+  {
+   "when": -7,
+   "task": "Pide precios de olis biodegradables, EPI y maquinaria; decide el porcentaje de subcontratación",
+   "cite": "PCAP p.32",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el DEUC y las declaraciones responsables (Sobre A)",
+   "cite": "PCAP p.9–10",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el Anexo 2 (oferta económica) y el Anexo 3 (criterios no precio) (Sobre B)",
+   "cite": "PCAP p.29–30",
+   "help": "Baja recomendada"
+  },
+  {
+   "when": -1,
+   "task": "Firma y presenta por Sobre Digital; guarda la contraseña",
+   "cite": "PCAP p.6–8",
+   "help": "Checklist de la oferta"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La fórmula del precio del Anexo 5 no se puede leer en el PDF; el pliego solo identifica Pv, P, Om, Ov, IL y M=2",
+   "cite": "PCAP p.32"
+  },
+  {
+   "text": "El 70 % de solvencia se refiere al «pressupost d'execució per contracte», pero no se aclara si es el presupuesto de licitación o el PEM; usamos 90.909,08 €",
+   "cite": "PCAP p.26"
+  },
+  {
+   "text": "El PCAP da 90.909,08 € sin IVA y el PPT un total de 109.999,99 €; la diferencia coincide con el 21 % de IVA, pero el PCAP no escribe el tipo",
+   "cite": "PCAP p.26 · PPT p.63"
+  },
+  {
+   "text": "El estudio de seguridad y salud menciona arranjament i millora de vials, tubs de desguàs y girador, pero la memoria y los amidaments solo incluyen desbroces, tala y poda",
+   "cite": "PPT p.63 · PPT p.108"
+  },
+  {
+   "text": "La cláusula de subcontratación se remite al artículo 227 del TRLCSP, derogado; la LCSP vigente regula la subcontratación en el artículo 215",
+   "cite": "PCAP p.23–24"
+  },
+  {
+   "text": "El PCAP remite a la partida del cuadro de características, pero no la identifica en el texto",
+   "cite": "PCAP p.2"
+  }
+ ]
+}

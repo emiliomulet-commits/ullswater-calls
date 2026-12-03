@@ -1,0 +1,381 @@
+{
+ "schema": 1,
+ "id": "21038483",
+ "reviewed": "2026-12-03",
+ "title": "Trabajos silvícolas en cinco fincas públicas del Port",
+ "buyer": "Forestal Catalana, SA",
+ "buyer_key": "Forestal Catalana, SA",
+ "province": "Tarragona",
+ "cpv": "45200000",
+ "ref": "BEP-0505-22",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/74322c11-d40b-493c-8fbf-ede982bb3eb5/300956596",
+ "deadline": "2026-12-31",
+ "deadline_time": "14:00",
+ "questions_until": "2026-12-19",
+ "questions_cite": "PCAP p.8",
+ "opening_days": null,
+ "opening_cite": "PCAP p.12 (la fecha se fija en el anuncio; no consta en el pliego)",
+ "platform": "Plataforma de Serveis de Contractació Pública de la Generalitat (Sobre Digital)",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Trabajos silvícolas en las cinco fincas públicas del Port",
+   "budget": 401576.46,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.26 · PCAP p.3",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los últimos tres años de al menos el 70 % del presupuesto de ejecución por contrato",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.26",
+   "proof": "DEUC y, si te proponen, cuentas anuales o documentación acreditativa"
+  },
+  {
+   "id": "similar",
+   "kind": "yesno",
+   "label": "Trabajos similares",
+   "rule": "Relación de los principales trabajos de igual o similar naturaleza de los últimos tres años, con importe, fechas y destinatario; sin importe mínimo",
+   "question": "¿Puedes acreditar una relación de trabajos forestales o similares de los últimos tres años con importe, fechas y destinatario?",
+   "cite": "PCAP p.26",
+   "proof": "Certificados de buena ejecución o declaraciones responsables del destinatario"
+  },
+  {
+   "id": "new_company",
+   "kind": "yesno",
+   "label": "Empresa nueva",
+   "rule": "Si tiene menos de cinco años, puede acreditar la solvencia por los medios de las letras b) a i) del artículo 90.1 de la LCSP",
+   "question": "¿Tienes menos de cinco años y puedes acreditar la solvencia por medios alternativos (titulaciones, experiencia del personal, etc.)?",
+   "cite": "PCAP p.26",
+   "proof": "Títulos, currículos y declaraciones"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguros",
+   "rule": "Seguro de bienes y de responsabilidad civil que cubra también a los subcontratistas; sin importe mínimo",
+   "question": "¿Puedes suscribir un seguro de bienes y otro de responsabilidad civil que cubra a tus subcontratistas?",
+   "cite": "PCAP p.17",
+   "proof": "Pólizas y recibos"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "of",
+   "label": "Oficial forestal",
+   "short": "oficial"
+  },
+  {
+   "id": "cap",
+   "label": "Cap d'obra (ingeniero forestal)",
+   "short": "cap d'obra"
+  },
+  {
+   "id": "enc",
+   "label": "Encargado (técnico en gestión forestal)",
+   "short": "encargado"
+  }
+ ],
+ "roles_question": "¿Cuántos oficiales adscribirás a la obra y qué titulaciones tienen el cap d'obra y el encargado?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 25,
+   "formula": "proportional",
+   "how": "Fórmula del anexo 5 con M=2; la expresión completa no se puede leer en el texto extraído y hay que confirmarla. La oferta que supere el presupuesto base queda excluida.",
+   "cite": "PCAP p.32"
+  },
+  {
+   "id": "oficiales",
+   "kind": "choice",
+   "name": "Oficiales adscritos",
+   "pts": 20,
+   "question": "¿Cuántos oficiales vas a adscribir a la ejecución directa de la obra?",
+   "options": [
+    {
+     "label": "2 oficiales (mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "3 oficiales",
+     "pts": 5
+    },
+    {
+     "label": "4 oficiales",
+     "pts": 10
+    },
+    {
+     "label": "5 oficiales",
+     "pts": 15
+    },
+    {
+     "label": "6 o más oficiales",
+     "pts": 20
+    }
+   ],
+   "cite": "PCAP p.32"
+  },
+  {
+   "id": "biodegradable",
+   "kind": "choice",
+   "name": "Productos biodegradables",
+   "pts": 20,
+   "question": "¿Usarás aceites biodegradables para lubricar motosierras y desbrozadoras de mano?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 20
+    }
+   ],
+   "cite": "PCAP p.32"
+  },
+  {
+   "id": "subcontracting",
+   "kind": "choice",
+   "name": "Compromiso de subcontratación",
+   "pts": 15,
+   "question": "¿Qué porcentaje de las unidades de obra vas a subcontratar?",
+   "options": [
+    {
+     "label": "Todo con medios propios",
+     "pts": 15
+    },
+    {
+     "label": "Hasta el 10 % de las unidades",
+     "pts": 10
+    },
+    {
+     "label": "Hasta el 20 % de las unidades",
+     "pts": 5
+    },
+    {
+     "label": "Sin compromiso o más del 20 %",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.32–33"
+  },
+  {
+   "id": "cap",
+   "kind": "choice",
+   "name": "Cap d'obra con Ingeniería Forestal",
+   "pts": 10,
+   "question": "¿El cap d'obra es titulado en Ingeniería Forestal?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.33"
+  },
+  {
+   "id": "enc",
+   "kind": "choice",
+   "name": "Encargado con ciclo formativo forestal",
+   "pts": 10,
+   "question": "¿El encargado tiene titulación de ciclo formativo en gestión forestal y medio natural?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.33"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.13",
+  "note": "El pliego remite al RGLCAP: 25 % por debajo del presupuesto con una sola oferta, 20 % con dos, 15 % con tres y 10 % con cuatro o más. La calculadora usa el 10 % como referencia conservadora, pero no es una media."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 160,
+  "note": "Estimación: visita a cinco fincas, estudio de precios de madera, preparación del anexo 3 y del precio y revisión de la documentación"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.27"
+ },
+ "risk_flags": [
+  {
+   "id": "coordination_fee",
+   "label": "Forestal Catalana factura al contratista el 6 % del precio (24.094,59 €) en cuotas mensuales",
+   "cite": "PCAP p.20",
+   "weight": 3
+  },
+  {
+   "id": "subcontracting",
+   "label": "Subcontratar exige autorización previa y puede penalizarse hasta el 50 % del subcontrato",
+   "cite": "PCAP p.23–24",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Retraso: resolución con pérdida de la garantía o penalidades de los artículos 193 y 194 de la LCSP",
+   "cite": "PCAP p.19",
+   "weight": 2
+  },
+  {
+   "id": "formula",
+   "label": "La fórmula del precio no se puede leer completa en el anexo 5",
+   "cite": "PCAP p.32",
+   "weight": 2
+  },
+  {
+   "id": "budget",
+   "label": "Diferencia de 76,43 € entre el presupuesto del PCAP y el del estudio de seguridad",
+   "cite": "PCAP p.26 · PPT p.129",
+   "weight": 1
+  },
+  {
+   "id": "language",
+   "label": "Obligación de usar el catalán en la documentación técnica y en las comunicaciones",
+   "cite": "PCAP p.21",
+   "weight": 1
+  },
+  {
+   "id": "insurance",
+   "label": "Seguro de bienes y responsabilidad civil que cubra también a los subcontratistas",
+   "cite": "PCAP p.17",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no regula la integración de solvencia con medios externos del artículo 75 de la LCSP; en UTE se acumula la solvencia de los socios.",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.5–6 · PCAP p.23–24"
+ },
+ "specific_checks": [
+  {
+   "text": "El sobre A no se cifra; el sobre B sí, con una contraseña que custodia el licitador. Si no se introduce, la oferta no se puede valorar",
+   "cite": "PCAP p.7–8"
+  },
+  {
+   "text": "Hay que incluir la oferta económica en el sobre B; si falta, la oferta queda excluida",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "La documentación técnica y las comunicaciones con Forestal Catalana deben hacerse al menos en catalán",
+   "cite": "PCAP p.21"
+  },
+  {
+   "text": "El 6 % del precio de licitación se factura mensualmente al contratista por coordinación, supervisión y liquidación",
+   "cite": "PCAP p.20"
+  },
+  {
+   "text": "La oferta no puede superar el presupuesto base de licitación",
+   "cite": "PCAP p.33"
+  },
+  {
+   "text": "En UTE, todos los socios firman la oferta y el DEUC; la solvencia se acumula",
+   "cite": "PCAP p.5–6"
+  },
+  {
+   "text": "El licitador propuesto debe presentar la documentación justificativa en 10 días hábiles",
+   "cite": "PCAP p.14"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -27,
+   "task": "Decidir si se presenta: cuadrilla, facturación de 281.103,52 € y titulaciones del cap d'obra y del encargado",
+   "cite": "PCAP p.26 · PCAP p.32–33",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -22,
+   "task": "Visitar las cinco fincas y enviar preguntas por la Plataforma, sobre la fórmula del precio y la diferencia de presupuesto",
+   "cite": "PCAP p.8 · PCAP p.32",
+   "help": "Lista de comprobación"
+  },
+  {
+   "when": -20,
+   "task": "Reunir la relación de trabajos similares de los últimos tres años y la documentación de facturación",
+   "cite": "PCAP p.26",
+   "help": "Solvencia"
+  },
+  {
+   "when": -16,
+   "task": "Confirmar los oficiales, el cap d'obra, el encargado y los aceites biodegradables",
+   "cite": "PCAP p.32–33",
+   "help": "Criterios automáticos"
+  },
+  {
+   "when": -13,
+   "task": "Rellenar el DEUC y el anexo 3",
+   "cite": "PCAP p.9 · PCAP p.30",
+   "help": "Borrador del DEUC"
+  },
+  {
+   "when": -8,
+   "task": "Cerrar el anexo 2 con el precio y la contraseña del sobre B",
+   "cite": "PCAP p.29 · PCAP p.11",
+   "help": "Baja recomendada"
+  },
+  {
+   "when": -1,
+   "task": "Firmar electrónicamente y presentar por Sobre Digital",
+   "cite": "PCAP p.6–8",
+   "help": "Checklist de la oferta"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP fija 401.576,46 € sin IVA, pero el estudio de seguridad del PPT habla de 401.652,89 € de presupuesto de ejecución por contrato y 486.000 € con IVA",
+   "cite": "PCAP p.26 · PPT p.129"
+  },
+  {
+   "text": "La fórmula del precio del anexo 5 no se puede leer completa en el texto extraído",
+   "cite": "PCAP p.32"
+  },
+  {
+   "text": "El PCAP menciona la clasificación en cláusulas genéricas, pero el cuadro de características no la exige",
+   "cite": "PCAP p.5–6 · PCAP p.26"
+  },
+  {
+   "text": "La cláusula de subcontratación cita el artículo 227 del TRLCSP, que ya no está vigente; debería remitirse al artículo 215 de la LCSP",
+   "cite": "PCAP p.23"
+  },
+  {
+   "text": "El pliego no fija fecha de apertura; solo dice que se celebra el día, lugar y hora del anuncio",
+   "cite": "PCAP p.12"
+  }
+ ]
+}

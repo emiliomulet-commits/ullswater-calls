@@ -1,0 +1,197 @@
+{
+ "schema": 1,
+ "id": "21038496",
+ "reviewed": "2026-12-03",
+ "title": "Cambio de ventanas y puerta automática en el Ayuntamiento de Cassà de la Selva",
+ "buyer": "Ajuntament de Cassà de la Selva",
+ "buyer_key": "Ajuntament de Cassà de la Selva",
+ "province": "Girona",
+ "cpv": "45421100",
+ "ref": "X[PHONE_3_FLUENCE_REDACTED]",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/58f85796-35d7-4c27-b88c-4dadcc4975d5/300956439",
+ "deadline": "2026-12-16",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.29",
+ "opening_days": null,
+ "opening_cite": "Apertura sin acto público mediante dispositivo electrónico y acta en el perfil (PCAP p.33)",
+ "platform": "Plataforma de Contratación Pública de la Generalitat (eLicita/Sobre Digital)",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "25 ventanas de la primera y segunda planta (carpintería de madera y vidriería)",
+   "budget": 43539.03,
+   "months": 3
+  },
+  {
+   "n": 2,
+   "label": "Puerta corredera automática de la entrada principal",
+   "budget": 6003.68,
+   "months": 3
+  }
+ ],
+ "lots_cite": "PCAP p.2–4",
+ "max_lots_award": 2,
+ "max_lots_per_team": 2,
+ "lots_rule": "No se limita el número de lotes a los que se puede ofertar ni el número de lotes que se pueden adjudicar a un mismo licitador.",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos 1,5 veces el valor del lote: 65.308,55 € (lote 1) y 9.005,52 € (lote 2)",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.6–7",
+   "proof": "Certificado RELI o cuentas anuales depositadas"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Obras similares en los últimos 5 años por el 70 % del valor del lote en el año de mayor ejecución: 30.477,32 € (lote 1) y 4.202,57 € (lote 2)",
+   "question": "¿Cuánto has facturado en obras similares en tu mejor año de los últimos cinco?",
+   "unit": "€",
+   "cite": "PCAP p.7",
+   "proof": "Certificados de buena ejecución"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Póliza de responsabilidad civil de al menos 100.000 €, vigente antes de la adjudicación",
+   "question": "¿Tienes una póliza de responsabilidad civil de al menos 100.000 €?",
+   "cite": "PCAP p.16",
+   "proof": "Copia de la póliza y del recibo de pago"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "linear_min",
+   "how": "Hasta 100 puntos; la oferta más barata se lleva la puntuación máxima. Las ofertas por encima del presupuesto base son excluidas. Máximo 2 decimales.",
+   "cite": "PCAP p.8–9"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.9",
+  "note": "Con un solo licitador, baja superior al 25 %. Con dos, la que sea inferior en más del 20 % a la otra. Con tres o más, las que sean inferiores en más del 10 % a la media aritmética (excluyendo la oferta más alta si supera la media en más del 10 %). En todo caso, se considera desproporcionada una baja superior al 25 %. Plazo de justificación: 5 días hábiles."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 15,
+  "note": "Estimación: visita a la obra, medición, petición de precios y cumplimentación de los anexos"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "provisional_pct": 0,
+  "cite": "PCAP p.10–11"
+ },
+ "risk_flags": [
+  {
+   "id": "building_in_use",
+   "label": "Obras en un edificio municipal en funcionamiento: horarios, ruido y polvo",
+   "cite": "PCAP p.9–10",
+   "weight": 3
+  },
+  {
+   "id": "no_review",
+   "label": "Precio cerrado sin revisión de precios",
+   "cite": "PCAP p.12",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalizaciones del 5 %, 3 % o 1 % del importe por infracciones",
+   "cite": "PCAP p.15",
+   "weight": 2
+  },
+  {
+   "id": "waste",
+   "label": "Segregación de residuos en origen y entrega a gestor autorizado",
+   "cite": "PCAP p.10",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite el uso de medios de terceras empresas (art. 75 LCSP) con compromiso escrito",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.7 · PCAP p.27 · PCAP p.11–12"
+ },
+ "specific_checks": [
+  {
+   "text": "La oferta no puede superar el presupuesto base de licitación",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "Hay que firmar electrónicamente el resumen de la oferta con un certificado cualificado o reconocido",
+   "cite": "PCAP p.31–32"
+  },
+  {
+   "text": "El adjudicatario debe presentar el Anexo 4 de adhesión a las condiciones especiales de ejecución antes de la adjudicación",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "Es obligatorio tener la póliza de responsabilidad civil de 100.000 € antes de la adjudicación; su incumplimiento es causa de resolución",
+   "cite": "PCAP p.16"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Decidir si se oferta y visitar la obra por cuenta propia",
+   "cite": "PCAP p.2",
+   "help": "Datos de la ficha"
+  },
+  {
+   "when": -8,
+   "task": "Pedir precios a proveedores de madera, vidrio y automatismos, y a un albañil",
+   "cite": "PPT p.3–4",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -6,
+   "task": "Rellenar el Anexo 1 (declaración responsable) y el Anexo 2 (oferta económica)",
+   "cite": "PCAP p.30–31 · PCAP p.62",
+   "help": "Modelos del pliego"
+  },
+  {
+   "when": -3,
+   "task": "Comprobar la póliza de responsabilidad civil de 100.000 € y el certificado electrónico",
+   "cite": "PCAP p.16",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -1,
+   "task": "Presentar telemáticamente la oferta en Sobre Digital/eLicita antes de las 14:00",
+   "cite": "PCAP p.28–29",
+   "help": "Checklist de la oferta"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La justificación del desempate por discapacidad menciona un espacio municipal «intransitable» y un entorno verde que no tiene relación con el objeto (cambiar ventanas y una puerta)",
+   "cite": "PCAP p.35"
+  }
+ ]
+}
