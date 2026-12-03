@@ -112,8 +112,8 @@ jobs:
           usd = sum((json.load(open(f)).get("uso") or {}).get("usd") or 0 for f in glob.glob("tenders/bi/extract_hist/*.json"))
           left = sum(1 for i in ids if not os.path.exists(f"tenders/bi/extract_hist/{i}.json"))
           print(f"leídas {len(ids) - left} de {len(ids)}; gasto {usd:.2f} $ (~{usd / 1.04:.2f} EUR como máximo); tope 120 EUR")
-          open(os.environ["GITHUB_ENV"], "a").write(f"LEFT={left}\n")
           PY
+          LEFT=$(python -c "import json,os;print(sum(1 for i in json.load(open('tenders/bi/extract_hist_ids.json')) if not os.path.exists(f'tenders/bi/extract_hist/{i}.json')))")
           if [ ! -f tenders/bi/extract_hist_ids.json ]; then echo "go=no" >> "$GITHUB_OUTPUT"; echo "todavía no hay lista (bi-hist-raw.yml)";
           elif [ -f tenders/bi/tope_alcanzado.json ]; then echo "tope alcanzado: no se lanzan más rondas"; exit 0; fi
           AUTO=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/bi-extract-hist.yml/runs?created=>=$(date -u -d '72 hours ago' +%Y-%m-%dT%H:%M:%SZ)&per_page=100" --jq '.total_count')
