@@ -1,0 +1,251 @@
+{
+ "schema": 1,
+ "id": "21027501",
+ "reviewed": "2026-12-03",
+ "title": "Adecuación del entorno del lavadero de El Villar, en Chinchilla de Montearagón",
+ "buyer": "Ayuntamiento de Chinchilla de Montearagón",
+ "buyer_key": "Alcaldía del Ayuntamiento de Chinchilla de Montearagón",
+ "province": "Albacete",
+ "cpv": "45000000",
+ "ref": "1671863H",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=%2FSule1Go%2BTeqb7rCcv76BA%3D%3D",
+ "deadline": "2026-12-14",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "El pliego no fija plazo para preguntas (PCAP p.8)",
+ "opening_days": null,
+ "opening_cite": "PCAP p.12: el día y hora que se publique en la Plataforma; adjudicación en 2 meses (PCAP p.16)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Adecuación del entorno del lavadero de El Villar (6.120 m²)",
+   "budget": 41926.78,
+   "months": 3
+  }
+ ],
+ "lots_cite": "PCAP p.2 · PPT p.13",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "solvency",
+   "kind": "yesno",
+   "label": "Solvencia",
+   "rule": "No se exige acreditar solvencia económica ni técnica (art. 159.6 b LCSP)",
+   "question": "¿Tu empresa tiene actividad relacionada con estas obras y puede ejecutarlas con medios propios o subcontratados?",
+   "cite": "PCAP p.7",
+   "proof": "No se pide documentación: basta la declaración responsable"
+  },
+  {
+   "id": "habilitacion",
+   "kind": "yesno",
+   "label": "Habilitación",
+   "rule": "Empresa habilitada profesionalmente para ejecutar las obras, con actividad estatutaria relacionada con el objeto",
+   "question": "¿Tu actividad estatutaria cubre obras de albañilería, jardinería o restauración?",
+   "cite": "PCAP p.7",
+   "proof": "Escritura de constitución"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "150.000 € por siniestro, suscrito o con compromiso de suscribirlo",
+   "question": "¿Tienes, o puedes comprometerte a suscribir, un seguro de responsabilidad civil de 150.000 € por siniestro?",
+   "cite": "PCAP p.7 · PCAP p.9",
+   "proof": "Póliza y recibo, o compromiso firmado"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Precio",
+   "pts": 80,
+   "formula": "proportional",
+   "how": "P1 = 80 × (precio más bajo de todos los ofertados / tu precio): la oferta más barata se lleva los 80 puntos y el resto baja en proporción",
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "solar",
+   "kind": "choice",
+   "name": "Mejora voluntaria: iluminación solar",
+   "pts": 20,
+   "question": "¿Te comprometes a instalar al menos 6 puntos de luz con farola solar LED autónoma (360º, 150 W, 15.000 Lm, columna de unos 5 m) sin coste para el Ayuntamiento?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí, 6 puntos de luz",
+     "pts": 20
+    }
+   ],
+   "cite": "PCAP p.10 · PCAP p.26"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 25,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.15",
+  "note": "El pliego no fija un umbral: remite a los arts. 85 y concordantes del Reglamento General de la LCSP y da 5 días hábiles para justificar. Usamos 25 puntos porcentuales por debajo de la media como referencia hasta que se aclare (ver known_issues)."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 60,
+  "note": "Estimación: visita al ámbito, tres precios de farolas solares y madera tratada, seguro, DEUC y Anexo I"
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.15"
+ },
+ "risk_flags": [
+  {
+   "id": "mejora",
+   "label": "La mejora de 20 puntos (6 farolas solares) no tiene partida en el presupuesto y se paga con el precio",
+   "cite": "PCAP p.10 · PPT p.16",
+   "weight": 3
+  },
+  {
+   "id": "icio",
+   "label": "ICIO del 3,75 % del PEM (1.321,22 €) y carteles informativos a cargo del contratista",
+   "cite": "PCAP p.18",
+   "weight": 2
+  },
+  {
+   "id": "penalty",
+   "label": "Penalidad de 0,60 € por cada 1.000 € y día; resolución a partir del 5 % del precio",
+   "cite": "PCAP p.20",
+   "weight": 2
+  },
+  {
+   "id": "specials",
+   "label": "Incumplir las condiciones especiales (igualdad, salarios, residuos) cuesta el 10 % del presupuesto base",
+   "cite": "PCAP p.14 · PCAP p.20",
+   "weight": 2
+  },
+  {
+   "id": "plazo",
+   "label": "10-12 semanas sin prórroga y sin revisión de precios",
+   "cite": "PCAP p.3 · PCAP p.5",
+   "weight": 1
+  },
+  {
+   "id": "cubierta",
+   "label": "La cubierta se toca solo puntualmente: si hay daños generalizados queda fuera del alcance",
+   "cite": "PPT p.20",
+   "weight": 1
+  },
+  {
+   "id": "concurrencia",
+   "label": "Sin solvencia ni clasificación: concurrencia alta y precios muy ajustados",
+   "cite": "PCAP p.7–8",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": false,
+  "integration_note": "No hay solvencia que integrar: el procedimiento está exento (art. 159.6 b LCSP)",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.7 · PCAP p.9 · PCAP p.21"
+ },
+ "specific_checks": [
+  {
+   "text": "El Anexo I solo admite SI o NO en la mejora: no puedes ofertar menos de 6 farolas ni matizar el modelo",
+   "cite": "PCAP p.26"
+  },
+  {
+   "text": "Solo se admite una proposición por licitador; presentarse en solitario y en UTE a la vez excluye todas",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "El seguro de 150.000 € se puede aportar como compromiso, pero hay que presentarlo en el sobre",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "Todo va en un único sobre electrónico: no hay sobres separados de documentación y precio",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "Si el precio en letra y en número no coinciden, prevalece la letra",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "La oferta que supere el presupuesto base sin IVA se rechaza",
+   "cite": "PCAP p.4"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Visita el ámbito y comprueba cubierta, canal, accesos y zonas de acopio",
+   "cite": "PPT p.27",
+   "help": "Lista de comprobaciones del replanteo (PPT p.34)"
+  },
+  {
+   "when": -8,
+   "task": "Pide precio firme de las 6 farolas solares y decide si ofertas la mejora de 20 puntos",
+   "cite": "PCAP p.10 · PCAP p.26",
+   "help": "Socios sugeridos"
+  },
+  {
+   "when": -6,
+   "task": "Cierra precios de jardinería, madera tratada, albañilería y retejo",
+   "cite": "PPT p.15–16",
+   "help": "Reparto por capítulos de la ficha"
+  },
+  {
+   "when": -4,
+   "task": "Confirma el seguro de responsabilidad civil de 150.000 € y prepara el DEUC o declaración responsable",
+   "cite": "PCAP p.7 · PCAP p.9",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Rellena el Anexo I con precio en número y letra, IVA y SI/NO a la mejora",
+   "cite": "PCAP p.26",
+   "help": "Baja recomendada según el coste de la mejora"
+  },
+  {
+   "when": -1,
+   "task": "Firma y presenta el sobre único por la Plataforma antes de las 23:59",
+   "cite": "PCAP p.8",
+   "help": ""
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP pone 2.213,96 € de beneficio industrial, pero con esa cifra la suma no da 41.926,78 €; el proyecto dice 2.113,96 € y los gastos generales 4.580,23 € frente a 4.580,24 €",
+   "cite": "PCAP p.4 · PPT p.14"
+  },
+  {
+   "text": "El valor estimado se calcula «para los doce meses de duración máxima», pero el contrato dura de 10 a 12 semanas",
+   "cite": "PCAP p.4 · PCAP p.3"
+  },
+  {
+   "text": "El pliego no fija umbral de baja anormal: remite a los arts. 85 y concordantes del RGLCAP sin concretar cómo se aplica",
+   "cite": "PCAP p.15"
+  },
+  {
+   "text": "La mejora voluntaria vale 20 puntos, no tiene partida en el presupuesto y el pliego no explica cómo se abona ni cómo se valora su importe",
+   "cite": "PCAP p.10 · PCAP p.26 · PPT p.16"
+  },
+  {
+   "text": "El PCAP habla de «prestación del servicio» y de «faltas» con sanciones de 1 a 3.000 € en un contrato de obras",
+   "cite": "PCAP p.14 · PCAP p.21"
+  }
+ ]
+}
