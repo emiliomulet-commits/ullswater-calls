@@ -46,4 +46,11 @@ Unos criterios inventados son peores que unos criterios que faltan.
 - Si el pliego dice que el precio vale X puntos, usa X. No lo «redondees» a 60 ni a 100. En 6 de 18 fichas se puso un precio distinto del pliego (45 en vez de 32, 40 en vez de 55, 60 en vez de 90…).
 - Los criterios automáticos pequeños (plazo de garantía, reducción de plazo, visita, control de calidad) tienen exactamente los puntos del pliego. No inventes uno que no está, y no te dejes uno que está.
 - Las «mejoras» van como un solo criterio con sus puntos totales, salvo que el pliego puntúe cada mejora por separado.
-- Coste de preparar la oferta: en 16 de 18 fichas fue entre 1,5 y 3 veces más alto de lo razonable. Obras sin memoria técnica (solo precio y plazos): 300–1.500 €. Memoria de menos de 10 páginas: 1.000–3.000 €. De 10 a 30 páginas: 2.500–7.000 €. Más de 30 páginas o varias memorias: 5.000–20.000 €. Solo por encima de 5 M€ y con memoria larga se superan los 20.000 €.
+- Coste de preparar la oferta: en 16 de 18 fichas fue entre 1,5 y 3 veces más alto de lo razonable. Usa esta tabla según las páginas TOTALES de memoria que pide el pliego (si varios criterios comparten «dentro de las mismas X páginas», cuenta X una sola vez):
+  · sin memoria técnica (solo precio, plazos, garantía): 300–1.500 €
+  · hasta 10 páginas: 900–3.000 €
+  · de 11 a 30 páginas: 1.500–5.000 €
+  · más de 30 páginas: 3.000–10.000 €
+  · solo obras de más de 5 M€ con varias memorias largas pueden superar 10.000 €.
+- La suma de reglas.criteria debe dar exactamente 100 (o el total del pliego). Antes de responder, súmala.
+- reglas.criteria debe tener siempre un criterio con "kind": "price" (la oferta económica).

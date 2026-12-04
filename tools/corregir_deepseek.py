@@ -128,6 +128,25 @@ def main():
                         (d / "reglas.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
                         ok, chk = F.check_rules(eid)
                         log["rules_check"] = chk[-300:]
+                        if not ok:  # one more try with the control's message (4-12 test: «los criterios suman 120»)
+                            msgs2 = msgs + [{"role": "assistant", "content": text},
+                                            {"role": "user", "content": "El control automático rechaza tu corrección: " + chk[-400:]
+                                             + "\nArréglalo releyendo las páginas del pliego y devuelve el JSON completo otra vez."}]
+                            text2, _ = F.call(None, "Responde solo con JSON válido.", msgs2, usage)
+                            t2 = re.sub(r"^```(?:json)?\s*|\s*```$", "", text2.strip())
+                            try:
+                                import json_repair
+                                c2 = json_repair.loads(t2[t2.find("{"):t2.rfind("}") + 1])
+                            except Exception:  # noqa: BLE001
+                                c2 = {}
+                            if isinstance(c2, dict) and c2.get("criteria"):
+                                f, r = apply(json.loads(backup_f), json.loads(backup_r), c2)
+                                (d / "ficha.json").write_text(json.dumps(f, ensure_ascii=False, indent=1), encoding="utf-8")
+                                (d / "reglas.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
+                                ok, chk = F.check_rules(eid)
+                                log["rules_check"] = chk[-300:]
+                                log["segundo_intento"] = True
+                                log["diagnostico"] = c2.get("diagnostico", log["diagnostico"])
                         if not ok:  # corrected rules break the diagnosis: keep the old ficha untouched
                             (d / "ficha.json").write_text(json.dumps(json.loads(backup_f), ensure_ascii=False, indent=1), encoding="utf-8")
                             (d / "reglas.json").write_text(json.dumps(json.loads(backup_r), ensure_ascii=False, indent=1), encoding="utf-8")
