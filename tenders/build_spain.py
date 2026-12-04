@@ -487,7 +487,7 @@ def ti_showcase():
 
 TIS_CSS = """.tis{background:#fff;border-top:4px solid #c9a646;border-bottom:1px solid #efe6d2}.tis .wrap{padding:40px 20px 34px}
 .tis-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin:0 0 18px}
-.tis-k{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a8862f}
+.tis-k{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#86681f}
 .tis-k span{background:#0b1f3a;color:#e2c46b;border-radius:4px;padding:4px 9px;letter-spacing:.08em}
 .tis h2{font-size:32px;line-height:1.2;color:var(--navy);margin:0 0 8px}.tis-l{margin:0;color:var(--muted);font-size:17px;max-width:760px}
 .tis-all{background:#c9a646;color:#0b1f3a;font-weight:800;font-size:18px;border-radius:10px;padding:14px 24px;text-decoration:none;white-space:nowrap}.tis-all:hover,.tis-all:focus-visible{background:#0b1f3a;color:#fff}
@@ -535,7 +535,7 @@ TI_CSS = """.tip{background:linear-gradient(135deg,#0b1f3a 0%,#16305c 60%,#0b1f3
 
 
 CSS = """.call.es .more.fch{background:#c9a227;color:#0b1f3a;padding:5px 14px;border-radius:999px;text-decoration:none;font-weight:700}.call.es .more.fch:hover{background:#0b1f3a;color:#fff}.esp{background:#fbf8f1;border-bottom:1px solid #efe6d2}.esp .wrap{padding:44px 20px 34px}
-.esp-k{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a8862f;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.esp-k{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#86681f;margin:0 0 14px;display:flex;align-items:center;gap:10px}
 .esp-new{background:var(--navy);color:#fff;border-radius:4px;padding:4px 9px;letter-spacing:.08em}
 .esp-g{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:center}.esp h1,.esp h2{font-size:38px;line-height:1.18;color:var(--navy);margin:0 0 16px}
 .esp .sub{font-size:18px;color:var(--muted);margin:0 0 22px}.esp-st{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}

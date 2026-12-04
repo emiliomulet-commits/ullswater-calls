@@ -273,7 +273,8 @@ def page(lang, title, desc, path, body, alt=None, jsonld=None, robots=None):
         en_p, es_p = (path, alt) if lang == "en" else (alt, path)
         sw_www = (f'<nav class="lang" aria-label="{"Language" if lang == "en" else "Idioma"}"><a href="{en_p or T["en"]["home"]}" hreflang="en" lang="en"{" aria-current=\"true\"" if lang == "en" else ""}>EN</a>'
                   f'<a href="{es_p or T["es"]["home"]}" hreflang="es" lang="es"{" aria-current=\"true\"" if lang == "es" else ""}>ES</a></nav>')
-        top = '<div class="uw">' + sh[lang]["header"].replace("<!--LANG-->", sw_www) + "</div>"
+        # audit Dec 2026, item 12: «Ayudas España» is always gold on www; on tender pages it looked like the current section
+        top = '<div class="uw">' + sh[lang]["header"].replace("<!--LANG-->", sw_www).replace('<a class="nav-hl" ', '<a ') + "</div>"
         bottom = '<div class="uw">' + sh[lang]["footer"] + "</div>"
         shell_css, menu_js = SHELL_FIX + sh["css"], "<script>" + sh.get("js", "") + "</script>"
     else:
@@ -344,9 +345,10 @@ def card(x, lang):
     dla = f' data-deadline="{escape(x["deadline"][:10])}"' if x["status"] == "open" and x.get("deadline") else ""
     st = f'<span class="tag {"open" if x["status"] == "open" else "fc"}"{dla}>{t["open"] if x["status"] == "open" else t["fc"]}</span>'
     where = country(x["country"], lang) + (f' · {escape(x["city"])}' if x.get("city") else "")
+    summ = (x.get("summary_es") if lang == "es" else None) or x.get("summary")
     return (f'<article class="call">{dbox}<div><div class="meta">{st}<span class="src">{escape(where)}</span><span class="code">{escape(x.get("ref") or x["id"])}</span></div>'
             f'<h3><a href="{escape(href)}"{"" if x["src"] == "eu" else " target=_blank rel=noopener"}>{escape(title)}</a></h3>'
-            f'<p><b>{escape(x.get("buyer") or "")}</b>{(" — " + escape(x["summary"][:240])) if x.get("summary") else ""}</p>'
+            f'<p><b>{escape(x.get("buyer") or "")}</b>{(" — " + escape(summ[:240])) if summ else ""}</p>'
             + (f'<div class="facts">{"".join(facts)}</div>' if facts else "") + f'<div class="links">{links}</div></div></article>')
 
 
@@ -419,13 +421,13 @@ function card(x){var d=x.deadline?new Date(x.deadline+'T00:00:00'):null,n=days(x
   :'<a class="more" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+T.portal+'</a><a class="more ext" href="'+esc(SUPPORT.replace('CALL',encodeURIComponent('Tender: '+x.id)).replace('PAGE',encodeURIComponent(location.href)))+'" target="_blank" rel="noopener">'+T.help+'</a>';
  var where=(T.ctry[x.country]||x.country)+(x.city?' · '+x.city:'');
  return '<article class="call">'+db+'<div><div class="meta"><span class="tag '+(x.status==='open'?'open">'+T.open:'fc">'+T.fc)+'</span><span class="src">'+esc(where)+'</span><span class="code">'+esc(x.ref||x.id)+'</span></div>'
-  +'<h3><a href="'+esc(href)+'"'+ext+'>'+esc(title)+'</a></h3><p><b>'+esc(x.buyer)+'</b>'+(x.summary?' — '+esc(x.summary.slice(0,240)):'')+'</p>'
+  +'<h3><a href="'+esc(href)+'"'+ext+'>'+esc(title)+'</a></h3><p><b>'+esc(x.buyer)+'</b>'+((L==='es'&&x.summary_es||x.summary)?' — '+esc((L==='es'&&x.summary_es||x.summary).slice(0,240)):'')+'</p>'
   +(f.length?'<div class="facts">'+f.join('')+'</div>':'')+'<div class="links">'+links+'</div></div></article>';}
 function render(reset){if(reset){shown=0;list.innerHTML='';}var html='';for(var i=shown;i<Math.min(rows.length,shown+50);i++)html+=card(rows[i]);list.insertAdjacentHTML('beforeend',html);shown=Math.min(rows.length,shown+50);more.hidden=shown>=rows.length;}
 function apply(){var w=norm(q.value).split(/\s+/).filter(Boolean),n=nat.value,c=cpv.value,d=dl.value,v=+val.value||0;
  rows=data.filter(function(x){if(n&&x.nature!==n)return false;var cp=[].concat(x.cpv||[]);if(c&&!cp.some(function(k){return String(k).slice(0,2)===c}))return false;
   if(d){var k=days(x.deadline);if(k===null||k<0||k>+d)return false}if(v&&!(x.value>=v))return false;
-  if(w.length){var h=x._h||(x._h=norm([x.title,x.title_es,x.buyer,x.city,x.summary,x.ref,x.id,cp.join(' ')].join(' ')));if(!w.every(function(t){return h.indexOf(t)>-1}))return false}return true;});
+  if(w.length){var h=x._h||(x._h=norm([x.title,x.title_es,x.buyer,x.city,x.summary,x.summary_es,x.ref,x.id,cp.join(' ')].join(' ')));if(!w.every(function(t){return h.indexOf(t)>-1}))return false}return true;});
  count.textContent=rows.length.toLocaleString(L);empty.hidden=rows.length>0;render(true);
  var u=new URLSearchParams();if(src.value!==(src.getAttribute('data-default')||'EU'))u.set('country',src.value);if(q.value)u.set('q',q.value);if(n)u.set('contract',n);if(c)u.set('cpv',c);if(d)u.set('closing',d);if(v)u.set('value',v);
  history.replaceState(null,'',u.toString()?'?'+u:location.pathname);}
@@ -437,6 +439,29 @@ src.addEventListener('change',load);q.addEventListener('input',apply);[nat,cpv,d
 more.addEventListener('click',function(){render(false)});
 $('reset').addEventListener('click',function(){q.value='';nat.value='';cpv.value='';dl.value='';val.value='';apply()});
 load();})();"""
+
+
+PROC_ES = {  # audit Dec 2026, item 42: the F&T portal gives the procedure in English
+    "Open procedure": "Procedimiento abierto", "Restricted procedure": "Procedimiento restringido",
+    "Planned call for tenders": "Licitación prevista", "Negotiated procedure (middle/low value)": "Procedimiento negociado (valor medio o bajo)",
+    "Negotiated procedure": "Procedimiento negociado", "Negotiated procedure without prior publication": "Procedimiento negociado sin publicación previa",
+    "Dynamic purchasing system": "Sistema dinámico de adquisición", "Competitive procedure with negotiation": "Procedimiento de licitación con negociación",
+    "Call for expression of interest": "Convocatoria de manifestaciones de interés", "Competitive dialogue": "Diálogo competitivo",
+    "Call for expression of interest (vendor list)": "Manifestación de interés (lista de proveedores)", "Innovation partnership": "Asociación para la innovación",
+    "Design contest": "Concurso de proyectos",
+}
+
+
+def summary_block(x, lang):
+    """Description; in Spanish the translation (translate_eu.py), or the English original said as such (audit item 41)."""
+    t = T[lang]
+    if lang == "es" and x.get("summary_es"):
+        return (f'<section class="sec"><h2>{t["summary"]}</h2><p>{escape(x["summary_es"])}</p>'
+                f'<p class="disc">Traducción automática del anuncio original en inglés. El texto que vale es el del <a href="{escape(x["url"])}" target="_blank" rel="noopener">anuncio oficial ↗</a>.</p></section>')
+    if not x.get("summary"):
+        return ""
+    note = '<p class="disc">Descripción original en inglés, tal como la publica la institución europea.</p>' if lang == "es" else ""
+    return f'<section class="sec"><h2>{t["summary"]}</h2><p lang="{"en" if lang == "es" else lang}">{escape(x["summary"])}</p>{note}</section>'
 
 
 def tender_page(x, lang):
@@ -456,7 +481,7 @@ def tender_page(x, lang):
     if x.get("nature"):
         rows.append((t["nature"], NATURE[x["nature"]][1 if lang == "es" else 0]))
     if x.get("procedure"):
-        rows.append((t["proc"], escape(x["procedure"])))
+        rows.append((t["proc"], escape(PROC_ES.get(x["procedure"], x["procedure"]) if lang == "es" else x["procedure"])))
     if x.get("cpv"):
         rows.append((t["cpvl"], f'{escape(x["cpv"])} · {escape(cpv_label(x["cpv"], lang))}'))
     if x.get("value"):
@@ -466,20 +491,21 @@ def tender_page(x, lang):
     rows.append((t["source"], f'<a href="{escape(x["url"])}" target="_blank" rel="noopener">{t["b_eu"]} ↗</a>'))
     dl = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows)
     hu = help_url(x.get("ref") or x["id"], path)
+    etitle = (x.get("title_es") if lang == "es" else None) or x["title"]
     body = f"""<main><section class="hero"><div class="wrap"><div class="crumbs"><a href="{t['home']}">{t['crumbs_home']}</a> › <a href="{t['ctry']}eu/">{escape(country('EU', lang))}</a></div>
-<p class="kicker">{escape(x.get('buyer') or '')}</p><h1>{escape(x['title'])}</h1>
+<p class="kicker">{escape(x.get('buyer') or '')}</p><h1>{escape(etitle)}</h1>
 <div class="actions"><a class="btn" data-presentate href="{escape(hu)}" target="_blank" rel="noopener">{t['help']}</a><a class="btn ghost" href="{escape(x['url'])}" target="_blank" rel="noopener">{t['portal']}</a></div>
 <p class="help-next">{t['help_next']}</p></div></section>
-<div class="wrap"><dl class="dl">{dl}</dl>{f'<section class="sec"><h2>{t["summary"]}</h2><p>{escape(x["summary"])}</p></section>' if x.get('summary') else ''}
+<div class="wrap"><dl class="dl">{dl}</dl>{summary_block(x, lang)}
 {why_box(lang)}<p class="disc">{t['about']}</p></div></main>"""
-    desc = f'{x["title"][:120]} – {x.get("buyer") or ""}. ' + (f'{t["deadline"]}: {fdate(x["deadline"], lang)}.' if x.get("deadline") else "")
+    desc = f'{etitle[:120]} – {x.get("buyer") or ""}. ' + (f'{t["deadline"]}: {fdate(x["deadline"], lang)}.' if x.get("deadline") else "")
     ld = {"@context": "https://schema.org", "@type": "Demand", "name": x["title"], "description": x.get("summary") or x["title"], "url": BASE + path,
           "seeks": {"@type": "Service", "name": x["title"]}, "areaServed": "EU",
           "availabilityEnds": x.get("deadline"), "eligibleRegion": "EU", "sameAs": x["url"],
           "offeredBy": {"@type": "GovernmentOrganization", "name": x.get("buyer") or "European Union"}}
     if x.get("value"):
         ld["priceSpecification"] = {"@type": "PriceSpecification", "price": x["value"], "priceCurrency": x.get("currency") or "EUR"}
-    return path, alt, page(lang, f'{x["title"][:90]} | {t["brand"]} · Ullswater', desc, path, body, alt, ld)
+    return path, alt, page(lang, f'{etitle[:90]} | {t["brand"]} · Ullswater', desc, path, body, alt, ld)
 
 
 def list_page(lang, recs, h1, lead, path, alt, upd_s, src="EU", extra=""):
