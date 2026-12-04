@@ -1,0 +1,408 @@
+{
+ "schema": 1,
+ "id": "21055308",
+ "reviewed": "2026-12-04",
+ "title": "Remodelación de la escapatoria del curvón 12 del Circuit de Barcelona-Catalunya",
+ "buyer": "Circuits de Catalunya, SL",
+ "buyer_key": "Circuits de Catalunya, SL",
+ "province": "Barcelona",
+ "cpv": "45212290",
+ "ref": "CCSL 2026-11-25",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/eafd5d61-b202-41d9-98cc-c7b3533c8593/300960195",
+ "deadline": "2026-12-29",
+ "deadline_time": "12:00",
+ "questions_until": "2026-12-17",
+ "questions_cite": "PCAP p.24",
+ "opening_days": null,
+ "opening_cite": "El pliego no indica la fecha de apertura; adjudicación en 1 mes desde la apertura (PCAP p.34)",
+ "platform": "Plataforma de serveis de contractació pública de la Generalitat de Catalunya (Sobre Digital)",
+ "envelopes": 3,
+ "judgement_pts": 34,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Remodelación completa de la escapatoria del curvón 12",
+   "budget": 2223980.79,
+   "months": 5
+  }
+ ],
+ "lots_cite": "PCAP p.1 · PCAP p.14",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación",
+   "rule": "Grupo G, subgrupo 6, categoría 4 (antigua E), obligatoria",
+   "question": "¿Tiene tu empresa la clasificación G-6 categoría 4 (antigua E) o superior, en vigor?",
+   "cite": "PCAP p.3 · PCAP p.19–20",
+   "proof": "Certificado de clasificación del registro oficial o del ROLECE"
+  },
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos 1,5 veces el valor estimado: 3.335.971,19 €",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos ejercicios?",
+   "unit": "€",
+   "cite": "PCAP p.28",
+   "proof": "Cuentas anuales depositadas o seguro de indemnización por riesgos profesionales"
+  },
+  {
+   "id": "similar",
+   "kind": "yesno",
+   "label": "Solvencia técnica",
+   "rule": "Al menos un contrato de naturaleza igual o similar en los últimos 3 ejercicios, con certificado del cliente",
+   "question": "¿Has ejecutado al menos un contrato de obra de naturaleza igual o similar en los últimos 3 ejercicios?",
+   "cite": "PCAP p.28–29",
+   "proof": "Certificados de buena ejecución de los clientes"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Jefe de obra y encargado",
+   "rule": "Dos personas distintas, sin simultanear esta obra con otra, con dedicación declarada",
+   "question": "¿Tienes un jefe de obra y un encargado distintos entre sí y disponibles sin simultanear otra obra?",
+   "cite": "PCAP p.6",
+   "proof": "Annex 3 y certificados del promotor"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguros",
+   "rule": "El pliego no indica importe de responsabilidad civil ni de todo riesgo en las páginas recibidas",
+   "question": "¿Puedes contratar los seguros que exija el pliego completo antes de la firma?",
+   "cite": "PCAP p.1–36",
+   "proof": "Pólizas y recibos"
+  }
+ ],
+ "classification": {
+  "group": "G",
+  "subgroup": "6",
+  "category": "4",
+  "old_category": "E",
+  "required": true,
+  "cite": "PCAP p.19–20"
+ },
+ "roles": [
+  {
+   "id": "jefe",
+   "label": "Jefe de obra",
+   "short": "jefe de obra"
+  },
+  {
+   "id": "encargado",
+   "label": "Encargado de obra",
+   "short": "encargado"
+  }
+ ],
+ "roles_question": "¿Cuántas actuaciones similares (obras de urbanización, viarias o civiles de más de 1.100.000 €, con al menos 3 de las unidades del pliego) ha terminado cada uno en los últimos 5 años, y con qué dedicación?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 54,
+   "formula": "linear_min",
+   "how": "El máximo solo a la oferta más baja; el resto, 54 × (L − Oi) / (L − Omin). Ofertar el presupuesto da 0 puntos; superarlo excluye",
+   "cite": "PCAP p.4"
+  },
+  {
+   "id": "visit",
+   "kind": "choice",
+   "name": "Visita a las instalaciones",
+   "pts": 2,
+   "question": "¿Has asistido a la visita técnica del 18 de diciembre de 2026 a las 11:00?",
+   "options": [
+    {
+     "label": "No he asistido",
+     "pts": 0
+    },
+    {
+     "label": "He asistido y lo acredito con el registro del Circuit",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.4 · PCAP p.16"
+  },
+  {
+   "id": "exp_jefe",
+   "kind": "choice",
+   "name": "Experiencia del jefe de obra",
+   "pts": 5,
+   "question": "¿Cuántas actuaciones similares acredita tu jefe de obra y con qué dedicación?",
+   "options": [
+    {
+     "label": "Ninguna actuación similar acreditada",
+     "pts": 0
+    },
+    {
+     "label": "1 actuación similar y dedicación del 50 %",
+     "pts": 2
+    },
+    {
+     "label": "1 actuación similar y dedicación del 100 %",
+     "pts": 3
+    },
+    {
+     "label": "2 o más actuaciones similares y dedicación del 50 %",
+     "pts": 4
+    },
+    {
+     "label": "2 o más actuaciones similares y dedicación del 100 %",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.5–7"
+  },
+  {
+   "id": "exp_encargado",
+   "kind": "choice",
+   "name": "Experiencia del encargado",
+   "pts": 5,
+   "question": "¿Cuántas actuaciones similares acredita tu encargado y con qué dedicación?",
+   "options": [
+    {
+     "label": "Ninguna actuación similar acreditada",
+     "pts": 0
+    },
+    {
+     "label": "1 actuación similar y dedicación del 50 %",
+     "pts": 2
+    },
+    {
+     "label": "1 actuación similar y dedicación del 100 %",
+     "pts": 3
+    },
+    {
+     "label": "2 o más actuaciones similares y dedicación del 50 %",
+     "pts": 4
+    },
+    {
+     "label": "2 o más actuaciones similares y dedicación del 100 %",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.6–7"
+  },
+  {
+   "id": "planning",
+   "kind": "judgement",
+   "name": "Plan de obras: planificación",
+   "pts": 6,
+   "how": "De 0 a 6 según la tabla del pliego: 6 si la planificación es detallada y mejora la del proyecto con hitos correctos; 4 simple con hitos; 2 sin hitos; 1 falta de detalle; 0 incorrecta",
+   "cite": "PCAP p.7"
+  },
+  {
+   "id": "charts",
+   "kind": "judgement",
+   "name": "Gantt, PERT, histograma y rendimientos",
+   "pts": 6,
+   "how": "Gantt y PERT hasta 4; histograma de certificaciones en porcentaje hasta 1; justificación de rendimientos hasta 1. Los importes en el histograma suponen exclusión",
+   "cite": "PCAP p.7–8"
+  },
+  {
+   "id": "organisation",
+   "kind": "judgement",
+   "name": "Organización de los recursos",
+   "pts": 4,
+   "how": "Organigrama completo y relaciones correctas 4; completo con relaciones incompletas 2,5; incompleto con relaciones correctas 2; incorrecto 0,2; no aporta 0",
+   "cite": "PCAP p.8–9"
+  },
+  {
+   "id": "functions",
+   "kind": "judgement",
+   "name": "Funciones de los miembros del equipo",
+   "pts": 2,
+   "how": "Todas las figuras con funciones completas y exhaustivas 2; completas pero simples 1,5; incompletas 0,5; no aporta 0",
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "process",
+   "kind": "judgement",
+   "name": "Memoria: proceso constructivo",
+   "pts": 6,
+   "how": "Proceso bien detallado que mejora el del proyecto 6; correcto y coherente 4; básico o insuficiente 2; incompleto 1; no aporta 0",
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "deadline_guarantee",
+   "kind": "judgement",
+   "name": "Memoria: garantía de ejecución y plazo",
+   "pts": 4,
+   "how": "Garantiza el plazo con acreditación documental fehaciente 4; sin acreditación 2; puede garantizarlo sin acreditación 1; no lo garantiza 0,5; no aporta 0",
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "site_setup",
+   "kind": "judgement",
+   "name": "Memoria: propuesta de implantación en obra",
+   "pts": 6,
+   "how": "Identificación exhaustiva y coherente 6; correcta 2; faltan situaciones importantes 1; incongruente 0. Las mejoras adicionales no se abonan",
+   "cite": "PCAP p.11"
+  }
+ ],
+ "judgement_threshold": {
+  "pct": 58.82,
+  "pts": 20,
+  "note": "Si la memoria no alcanza 20 de los 34 puntos de juicio de valor, la oferta se excluye y no se abre el sobre 3.",
+  "cite": "PCAP p.11 · PCAP p.32"
+ },
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.11–12 · PCAP p.32",
+  "note": "Oferta inferior en más del 20 % a la media aritmética de todas las ofertas. Hay 3 días naturales para justificarla; si no se responde, se descarta automáticamente."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 180,
+  "note": "Estimación: estudio del proyecto, precios de subcontratas, visita al Circuit y 25 páginas de memoria con Gantt, PERT e histograma"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.12 · PCAP p.32"
+ },
+ "risk_flags": [
+  {
+   "id": "threshold",
+   "label": "Exclusión si la memoria no llega a 20 de los 34 puntos técnicos",
+   "cite": "PCAP p.11",
+   "weight": 3
+  },
+  {
+   "id": "price_secret",
+   "label": "Cualquier dato de precio en el sobre 2 supone la exclusión",
+   "cite": "PCAP p.21–22 · PCAP p.27",
+   "weight": 3
+  },
+  {
+   "id": "classification",
+   "label": "Sin G-6 categoría 4 acreditada en el sobre 1 quedas excluido",
+   "cite": "PCAP p.19–20 · PCAP p.27",
+   "weight": 3
+  },
+  {
+   "id": "no_review",
+   "label": "Cinco meses sin prórroga y sin revisión de precios: el riesgo de materiales es tuyo",
+   "cite": "PCAP p.3 · PCAP p.12",
+   "weight": 2
+  },
+  {
+   "id": "private",
+   "label": "Contrato privado: no cabe recurso especial en materia de contratación",
+   "cite": "PCAP p.16",
+   "weight": 2
+  },
+  {
+   "id": "ethics",
+   "label": "Penalidad de 0,60 € por cada 1.000 € del precio por incumplir la cláusula ética",
+   "cite": "PCAP p.36",
+   "weight": 1
+  },
+  {
+   "id": "staff",
+   "label": "Jefe de obra y encargado distintos y sin simultanear otra obra",
+   "cite": "PCAP p.6",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite recurrir a capacidades de otras entidades (art. 75 LCSP) acreditando disponibilidad durante toda la ejecución",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.12 · PCAP p.19 · PCAP p.29"
+ },
+ "specific_checks": [
+  {
+   "text": "El histograma de certificaciones se presenta en porcentaje sobre el total; poner importes es motivo de exclusión",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "La memoria técnica tiene un máximo de 25 páginas A4 a una cara, Arial 11, interlineado sencillo; lo que exceda no se valora",
+   "cite": "PCAP p.11 · PCAP p.21"
+  },
+  {
+   "text": "El jefe de obra y el encargado deben ser personas distintas y no pueden simultanear esta obra con otra",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "No valen declaraciones propias para acreditar la experiencia del jefe de obra y del encargado: hace falta certificado del promotor",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "La visita exige acreditación individual previa en el portal del Circuit; sin ella no se accede y se pierden 2 puntos",
+   "cite": "PCAP p.2 · PCAP p.16"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -20,
+   "task": "Comprueba la clasificación G-6 cat. 4 y la facturación de 3.335.971,19 € del mejor año",
+   "cite": "PCAP p.19–20 · PCAP p.28",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -18,
+   "task": "Pide precios a muro, firmes, drenaje y sistemas de contención, y compromisos de suministro por escrito",
+   "cite": "PPT p.99 · PPT p.159",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -12,
+   "task": "Solicita la acreditación para la visita y envía las preguntas por la Plataforma",
+   "cite": "PCAP p.2 · PCAP p.24",
+   "help": "Preguntas sugeridas"
+  },
+  {
+   "when": -7,
+   "task": "Rellena la declaración responsable y el DEUC (sobre 1)",
+   "cite": "PCAP p.26",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Cierra las 25 páginas de memoria con Gantt, PERT e histograma en porcentaje (sobre 2)",
+   "cite": "PCAP p.7–11 · PCAP p.21",
+   "help": "Guía de la memoria técnica"
+  },
+  {
+   "when": -1,
+   "task": "Fija el precio en el Anexo 2, adjunta el desglose Excel o BC3 y el Anexo 3, firma y presenta (sobre 3)",
+   "cite": "PCAP p.27–28",
+   "help": "Baja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PEM del cuadro de características es 1.868.891,42 €, pero la memoria del proyecto da 1.938.581,77 €",
+   "cite": "PCAP p.3 · PPT p.159"
+  },
+  {
+   "text": "El CPV 45212290 (reparación y mantenimiento de instalaciones deportivas) no describe una obra de viales, firmes y muro de contención",
+   "cite": "PCAP p.2 · PCAP p.15"
+  },
+  {
+   "text": "El proyecto propone la clasificación G-6 categoría 4 «sujeta a la determinación definitiva del órgano de contratación», cuando el PCAP ya la exige",
+   "cite": "PPT p.10 · PCAP p.19–20"
+  },
+  {
+   "text": "La cláusula de baja anormal mezcla en un mismo párrafo el umbral del 20 % y el umbral técnico de 20 puntos, lo que hace confusa la regla",
+   "cite": "PCAP p.11 · PCAP p.32"
+  },
+  {
+   "text": "No consta el importe de los seguros de responsabilidad civil ni de todo riesgo en las páginas recibidas",
+   "cite": "PCAP p.1–36"
+  }
+ ]
+}

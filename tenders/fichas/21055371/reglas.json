@@ -1,0 +1,213 @@
+{
+ "schema": 1,
+ "id": "21055371",
+ "reviewed": "2026-12-04",
+ "title": "Cambio de caldera en el colegio Gabriel Castellà de Igualada",
+ "buyer": "Ajuntament d'Igualada",
+ "buyer_key": "Ajuntament d'Igualada",
+ "province": "Barcelona",
+ "cpv": "45331110",
+ "ref": "99/2026",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/3b22de17-e998-4ccb-8a8b-56de38ce5a91/300960243",
+ "deadline": "2026-12-18",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-06",
+ "questions_cite": "PCAP p.12",
+ "opening_days": 1,
+ "opening_cite": "PCAP p.16",
+ "platform": "Plataforma de Contratación Pública de Cataluña (Sobre Digital)",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Cambio de caldera y modificación de la instalación de gas",
+   "budget": 54639.46,
+   "months": 1
+  }
+ ],
+ "lots_cite": "PCAP p.4–5",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.4",
+ "requirements": [
+  {
+   "id": "solvency_exempt",
+   "kind": "yesno",
+   "label": "Solvencia",
+   "rule": "El pliego exime de acreditar solvencia económica y técnica (art. 159.6.b LCSP)",
+   "question": "¿Tu empresa cumple los requisitos generales de capacidad y no está incursa en prohibición de contratar?",
+   "cite": "PCAP p.9",
+   "proof": "DEUC o declaración responsable (Anexo III)"
+  },
+  {
+   "id": "gas_auth",
+   "kind": "yesno",
+   "label": "Instalador de gas",
+   "rule": "La instalación de gas debe ejecutarse conforme al RDL 919/2006 y registrarse en el RITSIC; el pliego no exige una habilitación específica al licitador",
+   "question": "¿Tu empresa o tu subcontrata está habilitada como empresa instaladora de gas y puede inscribir la instalación en el RITSIC?",
+   "cite": "PPT p.25 · PPT p.107",
+   "proof": "Certificado de empresa instaladora de gas / inscripción RITSIC"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Póliza de RC con riesgo asegurado mínimo de 300.000 € por siniestro y año, antes de la formalización",
+   "question": "¿Tienes una póliza de responsabilidad civil de al menos 300.000 € por siniestro y año?",
+   "cite": "PCAP p.23",
+   "proof": "Póliza y recibo"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "linear_min",
+   "how": "El pliego asigna un máximo de 20 puntos; en el diagnóstico se normaliza a 100. La oferta más baja recibe los 20 puntos. El resto: PV = [1 - (Ov - Om) / IL] × 20, donde Ov es tu oferta, Om la más baja e IL el importe de licitación (54.639,46 €).",
+   "cite": "PCAP p.19–20"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.20",
+  "note": "Con dos ofertas, se considera anormal la que sea más barata que la otra en más del 20%. Con tres, la que baje más del 10% de la media, excluyendo la oferta más alta si supera la media en más del 10%; en todo caso, baja superior al 25%. Con más de tres, misma regla de media. Justificación en 5 días hábiles."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 40,
+  "note": "Estimación: visita, medición, presupuesto y DEUC; no hay memoria técnica."
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.14 · PCAP p.21"
+ },
+ "risk_flags": [
+  {
+   "id": "deadline",
+   "label": "Plazo de 1 mes: la caldera puede no llegar a tiempo",
+   "cite": "PCAP p.5",
+   "weight": 3
+  },
+  {
+   "id": "price_only",
+   "label": "Solo puntúa el precio; no hay memoria ni mejoras",
+   "cite": "PCAP p.19",
+   "weight": 2
+  },
+  {
+   "id": "gas_auth",
+   "label": "Habilitación de gas y RITSIC necesarias para ejecutar",
+   "cite": "PPT p.107",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "0,60 € por cada 1.000 € y día de retraso; resolución al 5%",
+   "cite": "PCAP p.24",
+   "weight": 2
+  },
+  {
+   "id": "contradiction",
+   "label": "El PCAP exime de solvencia, pero el proyecto pide justificarla",
+   "cite": "PCAP p.9 · PPT p.30",
+   "weight": 2
+  },
+  {
+   "id": "password",
+   "label": "Hay que introducir la contraseña de desencriptado antes de las 13:00",
+   "cite": "PCAP p.10",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "No se exige solvencia; no aplica.",
+  "ute": true,
+  "subcontracting": null,
+  "cite": "PCAP p.9 · PCAP p.22"
+ },
+ "specific_checks": [
+  {
+   "text": "No hay garantía provisional ni definitiva",
+   "cite": "PCAP p.14 · PCAP p.21"
+  },
+  {
+   "text": "La oferta económica va en el mismo sobre que la documentación administrativa",
+   "cite": "PCAP p.13–14"
+  },
+  {
+   "text": "No se puede superar el presupuesto base de 54.639,46 € sin IVA",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "Hay que presentar la oferta por Sobre Digital y custodiar la contraseña",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "Si no formalizas, penalidad del 3% del presupuesto base",
+   "cite": "PCAP p.22"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Comprueba la habilitación de gas y pide precio firme a la caldera",
+   "cite": "PPT p.107",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -7,
+   "task": "Visita el colegio y revisa la sala de calderas",
+   "cite": "PPT p.7",
+   "help": "Lista de comprobación"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el DEUC o Anexo III y el Anexo II",
+   "cite": "PCAP p.13",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Cierra la oferta económica del Anexo I",
+   "cite": "PCAP p.14",
+   "help": "Baja recomendada"
+  },
+  {
+   "when": -1,
+   "task": "Firma y presenta el sobre único; custodia la contraseña",
+   "cite": "PCAP p.10",
+   "help": "Checklist del sobre"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP exime de solvencia, pero el proyecto dice que hay que justificar la solvencia conforme a los artículos 86 a 88 LCSP",
+   "cite": "PCAP p.9 · PPT p.30"
+  },
+  {
+   "text": "Las cláusulas 34 (subcontratación) y 35 (revisión de precios) no vienen en el extracto",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "No se identifica el PEM ni el desglose completo del capítulo 01; el capítulo 02 suma 42.918,24 €",
+   "cite": "PPT p.118"
+  },
+  {
+   "text": "El plazo es de 1 mes, pero se remite al artículo 195.2 LCSP para prórrogas sin fijar duración",
+   "cite": "PCAP p.5"
+  }
+ ]
+}
