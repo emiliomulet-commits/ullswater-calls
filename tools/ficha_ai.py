@@ -807,7 +807,7 @@ def call_fluence(client, system, messages, usage):
     sysb = [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}]
     msgs, pieces, stop = list(messages), [], "end_turn"
     for part in range(int(os.environ.get("FLUENCE_PARTS", "4"))):
-        for attempt in range(4):
+        for attempt in range(8):  # Fluence answers 429 «at capacity» in bursts: wait longer before giving up (4-12)
             try:
                 kw = dict(model=MODEL, max_tokens=int(os.environ.get("FLUENCE_MAX_TOKENS") or "20000"), system=sysb, messages=msgs)
                 if os.environ.get("FLUENCE_EFFORT", "yes") == "yes":
@@ -816,9 +816,9 @@ def call_fluence(client, system, messages, usage):
                 break
             except Exception as e:  # noqa: BLE001
                 print("fluence retry", attempt, type(e).__name__, str(e)[:300], flush=True)
-                if attempt == 3:
+                if attempt == 7:
                     raise
-                time.sleep(20 * (attempt + 1))
+                time.sleep(min(300, 30 * (attempt + 1)))
         u = msg.usage
         for k in ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"):
             usage[k] = usage.get(k, 0) + (getattr(u, k, 0) or 0)
