@@ -654,6 +654,280 @@ const FILTER_PROPS = {
   min_budget: { type: "number", description: "Minimum total topic budget in EUR." }, max_budget: { type: "number", description: "Maximum total topic budget in EUR." },
   min_eu_per_project: { type: "number", description: "Minimum EU contribution per project in EUR." }, max_eu_per_project: { type: "number", description: "Maximum EU contribution per project in EUR." },
 };
+// ───────────────────────── Spanish tenders knowledge base (D1 "KB", only on the Spanish pages) ─────────────────────────
+// Copy of the BI database of Spanish public tenders (tenders/kb_es/build_kb.py, no AI): tenders 2019-2026 with every awarded lot
+// (winner, amount, discount, number of offers), the companies that bid as read by the AI in the evaluation reports, the AI reading
+// (need, solution, why the winner won, technologies) and Hacienda's centralised purchasing (DGRCC). Offered to the model only when
+// the page is in Spanish (page.lang === "es") and the KB binding exists, so EN/IT/PT pages never see it.
+function kbNorm(s) {
+  return norm(s).replace(/[^a-z0-9ñ]+/g, " ")
+    .replace(/\b(s ?a ?u|s ?l ?u|s ?l|s ?a|sociedad anonima|sociedad limitada|slp|sau|slu|sl|sa|ute)\b/g, " ").replace(/\s+/g, " ").trim();
+}
+const KB_STOP = new Set("de la el en y o un una los las del por para con sus que como mas al lo se servicio servicios contrato contratacion suministro".split(" "));
+function kbFts(text, any) {
+  const t = [...new Set(kbNorm(text).split(" ").filter(w => w.length >= 3 && !KB_STOP.has(w)))].slice(0, 8);
+  return t.length ? t.map(w => `"${w}"*`).join(any ? " OR " : " ") : "";
+}
+const kbYear = v => { const n = parseInt(v); return n >= 2000 && n <= 2100 ? n : null; };
+const kbMoney = v => v == null ? undefined : Math.round(v);
+// WHERE over kb_adj (alias r) or kb_lic (alias l): the filters every KB tool shares
+function kbFilters(a, t, binds, fts) {
+  const w = [];
+  const y0 = kbYear(a.year_from), y1 = kbYear(a.year_to);
+  if (y0) { w.push(`${t}.anio >= ?`); binds.push(y0); }
+  if (y1) { w.push(`${t}.anio <= ?`); binds.push(y1); }
+  if (a.region) { w.push(`${t}.comunidad LIKE ?`); binds.push(`%${String(a.region).slice(0, 40)}%`); }
+  if (a.buyer) { w.push(`${t}.organismo_n LIKE ?`); binds.push(`%${kbNorm(a.buyer).slice(0, 60)}%`); }
+  if (a.it_family) { w.push(`${t}.familias LIKE ?`); binds.push(`%${String(a.it_family).slice(0, 20)}%`); }
+  if (t === "l") {
+    if (a.province) { w.push("l.provincia LIKE ?"); binds.push(`%${String(a.province).slice(0, 40)}%`); }
+    if (a.level) { w.push("l.nivel = ?"); binds.push(String(a.level)); }
+    if (a.min_value) { w.push("l.importe >= ?"); binds.push(+a.min_value); }
+    if (a.max_value) { w.push("l.importe <= ?"); binds.push(+a.max_value); }
+  } else {
+    if (a.province) { w.push("r.lic IN (SELECT id FROM kb_lic WHERE provincia LIKE ?)"); binds.push(`%${String(a.province).slice(0, 40)}%`); }
+    if (a.min_value) { w.push("r.importe >= ?"); binds.push(+a.min_value); }
+    if (a.max_value) { w.push("r.importe <= ?"); binds.push(+a.max_value); }
+    if (a.sme === true || a.sme === false) { w.push("r.pyme = ?"); binds.push(a.sme ? 1 : 0); }
+    if (a.single_offer) w.push("r.ofertas = 1");
+  }
+  if (fts) { w.push(t === "l" ? "l.n IN (SELECT rowid FROM kb_fts WHERE kb_fts MATCH ?)" : "r.lic IN (SELECT id FROM kb_lic WHERE n IN (SELECT rowid FROM kb_fts WHERE kb_fts MATCH ?))"); binds.push(fts); }
+  return w;
+}
+async function kbAll(env, sql, binds) { return ((await env.KB.prepare(sql).bind(...binds).all()).results) || []; }
+let KB_META = null;
+async function kbMeta(env) {
+  if (KB_META && Date.now() - KB_META.at < 3600e3) return KB_META.v;
+  const v = {};
+  for (const r of await kbAll(env, "SELECT k, v FROM kb_meta", [])) { try { v[r.k] = JSON.parse(r.v); } catch (e) { v[r.k] = r.v; } }
+  KB_META = { at: Date.now(), v };
+  return v;
+}
+const KB_SCOPE = "Coverage: Spanish public tenders whose CPV or title is IT / digital services (informática, telecomunicaciones, software, ciberseguridad, servicios digitales), published 2019-2026, all administrations, with their award results; plus the AI reading of the evaluation reports of the larger ones, and Hacienda's centralised purchasing (contratos basados DGRCC). Tenders of other sectors (works, cleaning, health...) are not in this base yet: for those use search_tenders_spain (open tenders only).";
+
+async function kbSearch(env, a) {
+  const lim = Math.min(Math.max(a.limit || 10, 1), 20), binds = [];
+  let fts = kbFts(a.query || ""), w = kbFilters(a, "l", binds, fts);
+  if (a.status === "awarded") w.push("EXISTS (SELECT 1 FROM kb_adj r WHERE r.lic = l.id AND r.ganador IS NOT NULL)");
+  if (a.status === "open") w.push("l.estado IN ('En plazo', 'Anuncio previo')");
+  if (a.winner) { w.push("EXISTS (SELECT 1 FROM kb_adj r WHERE r.lic = l.id AND (r.ganador_n LIKE ? OR r.nif = ?))"); binds.push(`%${kbNorm(a.winner)}%`, String(a.winner).toUpperCase().replace(/[^A-Z0-9]/g, "")); }
+  const order = a.sort === "value" ? "l.importe DESC" : "l.fecha DESC";
+  const where = w.length ? " WHERE " + w.join(" AND ") : "";
+  let tot = await kbAll(env, `SELECT count(*) AS n, sum(l.importe) AS imp FROM kb_lic l${where}`, binds);
+  let rows = tot[0] && tot[0].n ? await kbAll(env, `SELECT l.* FROM kb_lic l${where} ORDER BY ${order} LIMIT ${lim}`, binds) : [];
+  if (!rows.length && fts && a.query) { // no tender has every word: retry with any of them
+    const b2 = []; fts = kbFts(a.query, true); w = kbFilters(a, "l", b2, fts);
+    const wh = " WHERE " + w.join(" AND ");
+    tot = await kbAll(env, `SELECT count(*) AS n, sum(l.importe) AS imp FROM kb_lic l${wh}`, b2);
+    rows = await kbAll(env, `SELECT l.* FROM kb_lic l${wh} ORDER BY ${order} LIMIT ${lim}`, b2);
+  }
+  const ids = rows.map(r => r.id), adj = ids.length ? await kbAll(env, `SELECT * FROM kb_adj WHERE lic IN (${ids.map(() => "?").join(",")})`, ids) : [];
+  return { scope: KB_SCOPE, total_matches: tot[0] ? tot[0].n : 0, total_value_eur: kbMoney(tot[0] && tot[0].imp), shown: rows.length,
+    tenders: rows.map(l => ({ id: l.id, year: l.anio, published: l.fecha, title: l.titulo, buyer: l.organismo, level: l.nivel,
+      place: [l.municipio, l.provincia, l.comunidad].filter(Boolean).join(", "), status: l.estado, contract_type: l.tipo, procedure: l.procedimiento,
+      value_eur: kbMoney(l.importe), eu_funds: l.fondos || undefined, summary: (l.resumen || "").slice(0, 260) || undefined, official_page: l.url,
+      awards: adj.filter(r => r.lic === l.id && r.ganador).slice(0, 6).map(r => ({ lot: r.lote, winner: r.ganador, sme: r.pyme === 1 ? true : r.pyme === 0 ? false : undefined,
+        amount_eur: kbMoney(r.importe), discount_pct: r.baja ?? undefined, offers: r.ofertas ?? undefined, date: r.fecha || undefined })) })),
+    note: "Facts from the official Plataforma de Contratación data (amounts without VAT). Use get_past_tender_spain for the bidders, points and the AI reading of one tender; tender_stats_spain for rankings and totals." };
+}
+
+const KB_GROUP = { company: "r.ganador_n", buyer: "r.organismo_n", region: "r.comunidad", year: "r.anio" };
+async function kbStats(env, a) {
+  const g = KB_GROUP[a.group_by] || "r.ganador_n", binds = [], lim = Math.min(Math.max(a.limit || 10, 1), 25);
+  const w = kbFilters(a, "r", binds, kbFts(a.query || ""));
+  w.push("r.ganador IS NOT NULL", "r.importe > 0");
+  if (a.winner) { w.push("(r.ganador_n LIKE ? OR r.nif = ?)"); binds.push(`%${kbNorm(a.winner)}%`, String(a.winner).toUpperCase().replace(/[^A-Z0-9]/g, "")); }
+  const where = " WHERE " + w.join(" AND ");
+  const label = g === "r.ganador_n" ? "max(r.ganador)" : g === "r.organismo_n" ? "max(r.organismo)" : g;
+  const sort = a.sort === "lots" ? "lots" : a.sort === "discount" ? "discount" : "amount";
+  const rows = await kbAll(env, `SELECT ${label} AS name, count(*) AS lots, count(DISTINCT r.lic) AS tenders, sum(r.importe) AS amount, avg(r.baja) AS discount,
+    avg(r.ofertas) AS offers, sum(CASE WHEN r.ofertas = 1 THEN 1 ELSE 0 END) AS single, sum(CASE WHEN r.pyme = 1 THEN 1 ELSE 0 END) AS sme,
+    count(DISTINCT r.ganador_n) AS companies, count(DISTINCT r.organismo_n) AS buyers
+    FROM kb_adj r${where} GROUP BY ${g} ORDER BY ${a.group_by === "year" ? "name DESC" : sort + " DESC"} LIMIT ${lim}`, binds);
+  const tot = await kbAll(env, `SELECT count(*) AS lots, count(DISTINCT r.lic) AS tenders, sum(r.importe) AS amount, avg(r.baja) AS discount, avg(r.ofertas) AS offers,
+    count(DISTINCT r.ganador_n) AS companies FROM kb_adj r${where}`, binds);
+  const f = x => ({ name: x.name, lots_won: x.lots, tenders: x.tenders, awarded_eur: kbMoney(x.amount), avg_discount_pct: x.discount == null ? undefined : +x.discount.toFixed(1),
+    avg_offers: x.offers == null ? undefined : +x.offers.toFixed(1), single_offer_lots: x.single, sme_lots: x.sme,
+    companies: g === "r.ganador_n" ? undefined : x.companies, buyers: g === "r.organismo_n" ? undefined : x.buyers });
+  return { scope: KB_SCOPE, grouped_by: a.group_by || "company", totals: tot[0] ? { lots: tot[0].lots, tenders: tot[0].tenders, awarded_eur: kbMoney(tot[0].amount),
+    avg_discount_pct: tot[0].discount == null ? undefined : +tot[0].discount.toFixed(1), avg_offers: tot[0].offers == null ? undefined : +tot[0].offers.toFixed(1), companies: tot[0].companies } : {},
+    ranking: rows.map(f), note: "Awarded lots with a winner and an amount (without VAT). Company names are grouped as written by each buyer, so one group may appear with slightly different names." };
+}
+
+async function kbCompany(env, a) {
+  const nif = String(a.name || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  let cands = /^[A-Z]\d{7}[A-Z0-9]$/.test(nif) ? await kbAll(env, "SELECT * FROM kb_emp WHERE nif = ? ORDER BY importe DESC LIMIT 8", [nif]) : [];
+  if (!cands.length) { const q = kbFts(a.name || ""); if (q) cands = await kbAll(env, "SELECT e.* FROM kb_emp_fts f JOIN kb_emp e ON e.n = f.rowid WHERE kb_emp_fts MATCH ? ORDER BY e.importe DESC LIMIT 8", [q]); }
+  if (!cands.length) return { scope: KB_SCOPE, found: false, note: "No company with that name in the base. Try a shorter name or the NIF." };
+  const names = cands.slice(0, a.include_similar === false ? 1 : 4).map(c => c.nombre_n), ph = names.map(() => "?").join(",");
+  const y0 = kbYear(a.year_from), y1 = kbYear(a.year_to), yw = (y0 ? ` AND anio >= ${y0}` : "") + (y1 ? ` AND anio <= ${y1}` : "");
+  const [years, buyers, last, regions, bids, cbWon, cbBid] = await Promise.all([
+    kbAll(env, `SELECT anio, count(*) AS lots, sum(importe) AS amount, avg(baja) AS discount FROM kb_adj WHERE ganador_n IN (${ph})${yw} GROUP BY anio ORDER BY anio`, names),
+    kbAll(env, `SELECT max(organismo) AS buyer, count(*) AS lots, sum(importe) AS amount FROM kb_adj WHERE ganador_n IN (${ph})${yw} GROUP BY organismo_n ORDER BY amount DESC LIMIT 10`, names),
+    kbAll(env, `SELECT r.*, l.titulo, l.url FROM kb_adj r JOIN kb_lic l ON l.id = r.lic WHERE r.ganador_n IN (${ph})${yw.replace(/anio/g, "r.anio")} ORDER BY r.fecha DESC LIMIT 10`, names),
+    kbAll(env, `SELECT comunidad, count(*) AS lots, sum(importe) AS amount FROM kb_adj WHERE ganador_n IN (${ph})${yw} GROUP BY comunidad ORDER BY amount DESC LIMIT 8`, names),
+    kbAll(env, `SELECT o.*, l.titulo, l.organismo, l.anio, l.url FROM kb_ofe o JOIN kb_lic l ON l.id = o.lic WHERE o.empresa_n IN (${ph}) ORDER BY l.fecha DESC LIMIT 15`, names),
+    kbAll(env, `SELECT anio, count(*) AS n, sum(importe) AS amount FROM kb_cb WHERE ganador_n IN (${ph}) GROUP BY anio ORDER BY anio`, names),
+    kbAll(env, `SELECT count(*) AS invited, sum(oferto) AS offered, sum(gano) AS won FROM kb_cb_ofe WHERE empresa_n IN (${ph})`, names)]);
+  const lics = [...new Set(bids.map(b => b.lic))].slice(0, 15);
+  const rivals = lics.length ? await kbAll(env, `SELECT max(empresa) AS company, count(DISTINCT lic) AS met FROM kb_ofe WHERE lic IN (${lics.map(() => "?").join(",")})
+    AND empresa_n NOT IN (${ph}) GROUP BY empresa_n ORDER BY met DESC LIMIT 8`, [...lics, ...names]) : [];
+  return { scope: KB_SCOPE, company: cands[0].nombre, nif: cands[0].nif || undefined, sme: cands[0].pyme === 1 ? true : cands[0].pyme === 0 ? false : undefined,
+    names_included: cands.slice(0, names.length).map(c => c.nombre), other_matches: cands.slice(names.length).map(c => c.nombre),
+    wins_by_year: years.map(x => ({ year: x.anio, lots: x.lots, awarded_eur: kbMoney(x.amount), avg_discount_pct: x.discount == null ? undefined : +x.discount.toFixed(1) })),
+    top_buyers: buyers.map(x => ({ buyer: x.buyer, lots: x.lots, awarded_eur: kbMoney(x.amount) })),
+    regions: regions.map(x => ({ region: x.comunidad, lots: x.lots, awarded_eur: kbMoney(x.amount) })),
+    latest_wins: last.map(r => ({ tender: r.lic, title: r.titulo, buyer: r.organismo, lot: r.lote, date: r.fecha, amount_eur: kbMoney(r.importe), discount_pct: r.baja ?? undefined, offers: r.ofertas ?? undefined, official_page: r.url })),
+    bids_in_evaluation_reports: bids.map(b => ({ tender: b.lic, title: b.titulo, buyer: b.organismo, year: b.anio, lot: b.lote, rank: b.posicion ?? undefined, points: b.puntos ?? undefined,
+      offer_eur: kbMoney(b.oferta), strengths: b.fuertes || undefined, weaknesses: b.debiles || undefined })),
+    frequent_rivals: rivals.map(x => ({ company: x.company, tenders_met: x.met })),
+    centralised_purchasing_dgrcc: { won_by_year: cbWon.map(x => ({ year: x.anio, contracts: x.n, awarded_eur: kbMoney(x.amount) })), ...(cbBid[0] || {}) },
+    note: "Wins come from the official award data; bids, points, strengths and weaknesses only from the evaluation reports the AI has read (not every tender)." };
+}
+
+async function kbTender(env, a) {
+  const id = String(a.id || "").trim();
+  const l = (await kbAll(env, "SELECT * FROM kb_lic WHERE id = ?", [id]))[0];
+  if (!l) return { error: "Tender " + id + " is not in the base (only IT / digital tenders 2019-2026)." };
+  const [adj, ofe, ia] = await Promise.all([kbAll(env, "SELECT * FROM kb_adj WHERE lic = ?", [id]), kbAll(env, "SELECT * FROM kb_ofe WHERE lic = ? ORDER BY lote, posicion", [id]),
+    kbAll(env, "SELECT * FROM kb_ia WHERE lic = ?", [id])]);
+  const x = ia[0] || {};
+  return { id, year: l.anio, published: l.fecha, deadline: l.fecha_limite || undefined, title: l.titulo, buyer: l.organismo, level: l.nivel,
+    place: [l.municipio, l.provincia, l.comunidad].filter(Boolean).join(", "), status: l.estado, contract_type: l.tipo, procedure: l.procedimiento, cpv: l.cpv,
+    value_eur: kbMoney(l.importe), lots: l.lotes || undefined, eu_funds: l.fondos || undefined, summary: l.resumen || undefined, official_page: l.url,
+    awards: adj.map(r => ({ lot: r.lote, result: r.resultado, winner: r.ganador || undefined, nif: r.nif || undefined, sme: r.pyme === 1 ? true : r.pyme === 0 ? false : undefined,
+      amount_eur: kbMoney(r.importe), lot_budget_eur: kbMoney(r.presupuesto), discount_pct: r.baja ?? undefined, offers: r.ofertas ?? undefined, date: r.fecha || undefined })),
+    bidders_read_by_ai: ofe.map(o => ({ lot: o.lote, company: o.empresa, admitted: o.admitida || undefined, rank: o.posicion ?? undefined, technical_points: o.puntos_tec ?? undefined,
+      price_points: o.puntos_eco ?? undefined, total_points: o.puntos ?? undefined, offer_eur: kbMoney(o.oferta), discount_pct: o.baja ?? undefined,
+      strengths: o.fuertes || undefined, weaknesses: o.debiles || undefined })),
+    ai_reading: ia.length ? { need: x.necesidad || undefined, solution_requested: x.solucion || undefined, why_the_winner_won: x.motivo || undefined,
+      technologies_and_brands: x.tecnologias || undefined, award_criteria: x.criterios || undefined } : undefined,
+    note: "Official data from the Plataforma de Contratación; bidders and AI reading come from the documents read by the AI (may be missing). The official page is the reference." };
+}
+
+async function kbCentral(env, a) {
+  const w = [], binds = [], lim = Math.min(Math.max(a.limit || 10, 1), 20);
+  const y0 = kbYear(a.year_from), y1 = kbYear(a.year_to);
+  if (y0) { w.push("anio >= ?"); binds.push(y0); }
+  if (y1) { w.push("anio <= ?"); binds.push(y1); }
+  if (a.buyer) { w.push("comprador_n LIKE ?"); binds.push(`%${kbNorm(a.buyer)}%`); }
+  if (a.winner) { w.push("(ganador_n LIKE ? OR id IN (SELECT contrato FROM kb_cb_ofe WHERE empresa_n LIKE ?))"); binds.push(`%${kbNorm(a.winner)}%`, `%${kbNorm(a.winner)}%`); }
+  for (const t of kbNorm(a.query || "").split(" ").filter(x => x.length >= 4 && !KB_STOP.has(x)).slice(0, 4)) { w.push("(lower(titulo) LIKE ? OR lower(acuerdo) LIKE ?)"); binds.push(`%${t}%`, `%${t}%`); }
+  const where = w.length ? " WHERE " + w.join(" AND ") : "";
+  const tot = await kbAll(env, `SELECT count(*) AS n, sum(importe) AS amount FROM kb_cb${where}`, binds);
+  const rows = await kbAll(env, `SELECT * FROM kb_cb${where} ORDER BY ${a.sort === "value" ? "importe" : "anio"} DESC LIMIT ${lim}`, binds);
+  const ids = rows.map(r => r.id), ofs = ids.length ? await kbAll(env, `SELECT * FROM kb_cb_ofe WHERE contrato IN (${ids.map(() => "?").join(",")})`, ids) : [];
+  return { what: "Contratos basados of Hacienda's centralised purchasing (DGRCC, acuerdos marco and dynamic purchasing systems), 2019-2026: buyer, framework agreement, invited companies, who bid and who won.",
+    total_matches: tot[0] ? tot[0].n : 0, total_awarded_eur: kbMoney(tot[0] && tot[0].amount),
+    contracts: rows.map(r => ({ id: r.id, year: r.anio, framework: r.acuerdo, buyer: r.comprador, title: r.titulo, budget_eur: kbMoney(r.presupuesto), awarded_eur: kbMoney(r.importe),
+      winner: r.ganador || undefined, invited: r.invitadas ?? undefined, bidders_count: r.ofertantes ?? undefined,
+      bidders: ofs.filter(o => o.contrato === r.id && o.oferto).map(o => o.empresa + (o.gano ? " (won)" : "")).slice(0, 12) })) };
+}
+
+// Competition analysis for one tender: similar past tenders (same words in title/summary/technologies, ranked by BM25, plus the same buyer),
+// who bid and who won them, and simple history-based estimates: how often each company appears in similar tenders and how often it wins.
+async function kbCompetition(env, a) {
+  let t = null;
+  if (a.id) t = (await kbAll(env, "SELECT * FROM kb_lic WHERE id = ?", [String(a.id).trim()]))[0] || null;
+  const text = [a.query, t && t.titulo].filter(Boolean).join(" ");
+  const q = kbFts(text, true);
+  if (!q) return { error: "Give the tender id (from search_tenders_spain or search_past_tenders_spain) or a short description in query." };
+  const buyerN = t ? t.organismo_n : a.buyer ? kbNorm(a.buyer) : null, prov = t ? t.provincia : null, me = t ? t.id : "";
+  const y0 = kbYear(a.year_from) || 2019;
+  const sim = await kbAll(env, `SELECT l.id, l.anio, l.fecha, l.titulo, l.organismo, l.organismo_n, l.provincia, l.comunidad, l.importe, l.url, bm25(kb_fts) AS s
+    FROM kb_fts JOIN kb_lic l ON l.n = kb_fts.rowid WHERE kb_fts MATCH ? AND l.id != ? AND l.anio >= ? ORDER BY s LIMIT 150`, [q, me, y0]);
+  // closeness: text score, +same buyer, +same province; keep the 40 closest that have a result
+  for (const x of sim) x.k = -x.s + (buyerN && x.organismo_n === buyerN ? 6 : 0) + (prov && x.provincia === prov ? 2 : 0);
+  const ids0 = sim.map(x => x.id);
+  const adj0 = ids0.length ? await kbAll(env, `SELECT * FROM kb_adj WHERE lic IN (${ids0.map(() => "?").join(",")})`, ids0) : [];
+  const done = new Set(adj0.filter(r => r.ganador).map(r => r.lic));
+  const top = sim.filter(x => done.has(x.id)).sort((p, q2) => q2.k - p.k).slice(0, Math.min(Math.max(a.max_similar || 40, 10), 60));
+  const ids = top.map(x => x.id), adj = adj0.filter(r => ids.includes(r.lic));
+  const ofe = ids.length ? await kbAll(env, `SELECT * FROM kb_ofe WHERE lic IN (${ids.map(() => "?").join(",")})`, ids) : [];
+  const withBidders = new Set(ofe.map(o => o.lic));
+  const C = new Map(), key = n => n || "?";
+  const get = (n, name) => { const k = key(n); if (!C.has(k)) C.set(k, { company: name, won: 0, wonT: new Set(), won_eur: 0, bid: new Set(), bid_known: new Set(), same_buyer_won: 0, last: "" }); return C.get(k); };
+  for (const r of adj.filter(r => r.ganador)) {
+    const c = get(r.ganador_n, r.ganador), l = top.find(x => x.id === r.lic);
+    c.won++; c.wonT.add(r.lic); c.won_eur += r.importe || 0; c.bid.add(r.lic); if (l && buyerN && l.organismo_n === buyerN) c.same_buyer_won++; if ((r.fecha || "") > c.last) c.last = r.fecha || "";
+  }
+  for (const o of ofe) { const c = get(o.empresa_n, o.empresa); c.bid.add(o.lic); c.bid_known.add(o.lic); }
+  const nKnown = withBidders.size;
+  const companies = [...C.values()].map(c => {
+    const appear = c.bid.size, appearKnown = c.bid_known.size;
+    return { company: c.company, similar_tenders_appeared: appear, similar_tenders_won: c.wonT.size, lots_won: c.won, won_eur: kbMoney(c.won_eur), won_from_same_buyer: c.same_buyer_won || undefined, last_win: c.last || undefined,
+      est_bid_rate_pct: nKnown >= 3 ? Math.round(100 * appearKnown / nKnown) : undefined,
+      est_win_rate_when_bidding_pct: appear ? Math.round(100 * (c.wonT.size + 1) / (appear + 2)) : undefined };
+  }).sort((p, q2) => (q2.similar_tenders_won - p.similar_tenders_won) || (q2.similar_tenders_appeared - p.similar_tenders_appeared)).slice(0, 15);
+  const offers = adj.map(r => r.ofertas).filter(x => x > 0), bajas = adj.map(r => r.baja).filter(x => x != null && x >= 0);
+  const avg = v => v.length ? +(v.reduce((s, x) => s + x, 0) / v.length).toFixed(1) : undefined;
+  const buyerHist = buyerN ? await kbAll(env, `SELECT max(ganador) AS company, count(*) AS lots, sum(importe) AS amount FROM kb_adj WHERE organismo_n = ? AND ganador IS NOT NULL
+    GROUP BY ganador_n ORDER BY amount DESC LIMIT 8`, [buyerN]) : [];
+  return { scope: KB_SCOPE,
+    tender: t ? { id: t.id, title: t.titulo, buyer: t.organismo, place: [t.municipio, t.provincia].filter(Boolean).join(", "), value_eur: kbMoney(t.importe), status: t.estado, deadline: t.fecha_limite || undefined, official_page: t.url } : undefined,
+    method: `Similar = the ${top.length} past tenders (since ${y0}) with a known winner whose title, summary and technologies are closest, giving extra weight to the same buyer and province. ` +
+      `Bidder lists are known only for the ${nKnown} of them whose evaluation report the AI has read; for the rest only the winner is known. ` +
+      `est_bid_rate_pct = share of those ${nKnown} where the company bid. est_win_rate_when_bidding_pct = (wins + 1) / (appearances + 2), a smoothed rate. ` +
+      `Where there is no bidder list only the winner is known, so the win rate is overstated for companies that also lost without trace. ` +
+      `These are historical frequencies on small samples, NOT predictions: say so, give the sample size, and never present them as certain.`,
+    market: { similar_tenders: top.length, with_bidder_list: nKnown, avg_offers_per_lot: avg(offers), single_offer_lots: offers.filter(x => x === 1).length, avg_discount_pct: avg(bajas) },
+    companies,
+    same_buyer_top_suppliers_all_it: buyerHist.map(x => ({ company: x.company, lots: x.lots, awarded_eur: kbMoney(x.amount) })),
+    similar: top.slice(0, 12).map(x => ({ id: x.id, year: x.anio, title: x.titulo, buyer: x.organismo, province: x.provincia, value_eur: kbMoney(x.importe), official_page: x.url,
+      winners: adj.filter(r => r.lic === x.id && r.ganador).slice(0, 3).map(r => `${r.ganador} (${kbMoney(r.importe) ?? "?"} €, baja ${r.baja ?? "?"}%, ${r.ofertas ?? "?"} ofertas)`),
+      bidders: withBidders.has(x.id) ? ofe.filter(o => o.lic === x.id).slice(0, 8).map(o => o.empresa + (o.posicion ? ` #${o.posicion}` : "")) : undefined })),
+    note: "For why a company won, call get_past_tender_spain on the similar tenders that have a bidder list (strengths, weaknesses, points, AI reading)." };
+}
+
+const KB_FILTERS = {
+  year_from: { type: "integer", description: "First year of publication (2019-2026)." }, year_to: { type: "integer", description: "Last year of publication." },
+  region: { type: "string", description: "Autonomous community as written in Spanish, e.g. Andalucía, Comunidad de Madrid, Cataluña, Comunitat Valenciana, País Vasco." },
+  buyer: { type: "string", description: "Part of the contracting body's name, e.g. 'Ayuntamiento de Sevilla', 'Servicio Andaluz de Salud', 'Ministerio de Defensa'." },
+  query: { type: "string", description: "Short Spanish keywords about the object (e.g. 'ciberseguridad', 'licencias microsoft', 'mantenimiento sap'). All words must appear; fewer words find more." },
+  it_family: { type: "string", description: "IT family code: hw (hardware), sw (software and licences), dev (development and IT services), tel (telecom), cloud, seg (security), con (consulting)." },
+  min_value: { type: "number", description: "Minimum amount in EUR without VAT." }, max_value: { type: "number", description: "Maximum amount in EUR without VAT." },
+};
+const KB_TOOLS = [
+  { name: "search_past_tenders_spain", description: "Spanish public tenders 2019-2026 (IT and digital services, all administrations) with their AWARD RESULTS: winner of each lot, amount awarded, discount, number of offers. Covers past (resolved, awarded) and current tenders. Use it for questions about past tenders, who won what, what a buyer has contracted, prices paid, or tenders of a company. " + KB_SCOPE,
+    input_schema: { type: "object", properties: { ...KB_FILTERS,
+      winner: { type: "string", description: "Winning company name (part of it) or NIF." },
+      province: { type: "string" }, level: { type: "string", enum: ["nacional", "autonomico", "diputacion", "comarca", "ayuntamiento", "otros"] },
+      status: { type: "string", enum: ["any", "awarded", "open"], description: "awarded = has a winner; open = still accepting offers. Default any." },
+      sort: { type: "string", enum: ["date", "value"] }, limit: { type: "integer", description: "1-20, default 10." } } } },
+  { name: "tender_stats_spain", description: "Rankings and totals of awarded Spanish IT / digital public contracts 2019-2026: top winning companies, top buyers, by region or by year, with number of lots, amount awarded, average discount (baja), average number of offers, single-offer lots and lots won by SMEs. Use it for 'who wins most', 'how much does X spend', 'average discount', 'market share', 'how many offers usually', trends by year. Combine the filters with group_by.",
+    input_schema: { type: "object", properties: { ...KB_FILTERS,
+      group_by: { type: "string", enum: ["company", "buyer", "region", "year"], description: "Default company." },
+      winner: { type: "string", description: "Only lots won by this company (name or NIF), e.g. group_by buyer to see who buys from it." },
+      province: { type: "string", description: "Province of the buyer, e.g. Granada, Málaga, Barcelona." },
+      sme: { type: "boolean", description: "true = only lots won by SMEs; false = only large companies." }, single_offer: { type: "boolean", description: "Only lots that received a single offer." },
+      sort: { type: "string", enum: ["amount", "lots", "discount"] }, limit: { type: "integer", description: "1-25, default 10." } } } },
+  { name: "company_tenders_spain", description: "Profile of one company in Spanish IT / digital public procurement 2019-2026: contracts won by year, main buyers and regions, latest wins, bids found in evaluation reports (rank, points, strengths and weaknesses), frequent rivals, and Hacienda's centralised purchasing (DGRCC) invitations, bids and wins. Use it for any question about a specific company (competitor analysis, track record).",
+    input_schema: { type: "object", properties: { name: { type: "string", description: "Company name (part of it) or NIF." },
+      year_from: { type: "integer" }, year_to: { type: "integer" },
+      include_similar: { type: "boolean", description: "Group up to 4 similar spellings of the name (default true). false = only the best match." } }, required: ["name"] } },
+  { name: "get_past_tender_spain", description: "Everything known about one Spanish IT / digital tender of the base (id from search_past_tender_spain or company_tenders_spain): official data, each lot's result (winner, amount, discount, offers), every bidder with points, offer, strengths and weaknesses from the evaluation report, and the AI reading of its documents (need, solution requested, why the winner won, technologies and brands, award criteria).",
+    input_schema: { type: "object", properties: { id: { type: "string", description: "Tender id (Plataforma de Contratación id)." } }, required: ["id"] } },
+  { name: "analyze_competition_spain", description: "Competition analysis for one Spanish IT / digital tender (open or past): finds the most similar past tenders 2019-2026 (same object, with extra weight for the same buyer and province), who bid and who won them, average offers and discount, the buyer's usual suppliers, and for each company a history-based estimate of how often it bids in similar tenders and how often it wins when it bids. Use it for 'who will bid', 'who is likely to win', 'what are my chances', 'similar past tenders', 'competitors for this tender'. Then read the most relevant similar tenders with get_past_tender_spain to explain why the winners won. The estimates are historical frequencies, not predictions.",
+    input_schema: { type: "object", properties: { id: { type: "string", description: "Tender id (Plataforma de Contratación id, e.g. from search_tenders_spain or the page)." },
+      query: { type: "string", description: "Short Spanish description of the object, if there is no id or to refine it." }, buyer: { type: "string", description: "Contracting body, if there is no id." },
+      year_from: { type: "integer", description: "Oldest year of the similar tenders (default 2019)." }, max_similar: { type: "integer", description: "10-60, default 40." } } } },
+  { name: "search_central_purchasing_spain", description: "Hacienda's centralised purchasing (Dirección General de Racionalización y Centralización de la Contratación, DGRCC), 2019-2026: contratos basados in the State framework agreements and dynamic purchasing systems (PCs, servers, software, cloud, telecom, IT services...), with buyer, invited companies, who bid and who won. Use it for questions about acuerdos marco / compra centralizada.",
+    input_schema: { type: "object", properties: { query: { type: "string", description: "Spanish keywords about the object or the framework agreement, e.g. 'ordenadores', 'AM 13/2018', 'nube'." },
+      buyer: { type: "string" }, winner: { type: "string", description: "Company that won or bid." }, year_from: { type: "integer" }, year_to: { type: "integer" },
+      sort: { type: "string", enum: ["date", "value"] }, limit: { type: "integer" } } } },
+];
+const KB_TOOL_NAMES = new Set(KB_TOOLS.map(t => t.name));
+async function runKbTool(name, a, env) {
+  if (!env.KB) return { error: "The tenders knowledge base is not available right now." };
+  if (name === "search_past_tenders_spain") return await kbSearch(env, a);
+  if (name === "tender_stats_spain") return await kbStats(env, a);
+  if (name === "company_tenders_spain") return await kbCompany(env, a);
+  if (name === "get_past_tender_spain") return await kbTender(env, a);
+  if (name === "search_central_purchasing_spain") return await kbCentral(env, a);
+  if (name === "analyze_competition_spain") return await kbCompetition(env, a);
+  return { error: "Unknown tool " + name };
+}
+
 const TOOLS = [
   { name: "search_calls", description: "Rank open and forthcoming EU calls by relevance to a need or theme. Hybrid search: semantic similarity over the full topic texts plus keyword matching, so a plain-English description works (e.g. 'run AI models on edge devices close to where data is produced'); add key technical terms. Always write the query in English. Returns the best matching passage of each call as evidence. Optional filters narrow the result. Run several searches with different wordings for broad or multi-part questions.",
     input_schema: { type: "object", properties: { query: { type: "string" }, ...FILTER_PROPS, limit: { type: "integer", description: "Default 10, max 25." } }, required: ["query"] } },
@@ -722,6 +996,7 @@ const TOOLS = [
 
 async function runTool(name, a, d, seen, env, lang, base = TENDERS) {
   a = a || {};
+  if (KB_TOOL_NAMES.has(name)) return lang === "es" ? await runKbTool(name, a, env) : { error: "Not available on this page." };
   if (name === "search_calls") {
     const lim = Math.min(Math.max(a.limit || 10, 1), 25);
     const { terms, semantic, scored } = await rankCalls(env, d, a);
@@ -973,6 +1248,12 @@ function toolStatus(t) {
   if (t.name === "get_tender_spain_ficha") return "Reading our factsheet of the tender";
   if (t.name === "get_tender") return "Reading the tender";
   if (t.name === "contact_expert") return "Getting the contact options";
+  if (t.name === "search_past_tenders_spain") return "Buscando licitaciones pasadas y adjudicaciones";
+  if (t.name === "tender_stats_spain") return "Calculando quién gana y cuánto";
+  if (t.name === "company_tenders_spain") return `Revisando el historial de ${String(a.name || "la empresa").slice(0, 50)}`;
+  if (t.name === "get_past_tender_spain") return "Leyendo la licitación, sus ofertas y su adjudicación";
+  if (t.name === "search_central_purchasing_spain") return "Revisando la compra centralizada de Hacienda";
+  if (t.name === "analyze_competition_spain") return "Analizando licitaciones parecidas y competidores";
   return "Working";
 }
 
@@ -1028,7 +1309,7 @@ async function runAgent(env, b, emit) {
     `Interface language: ${LANG_NAME[page.lang] || "English"} (answer in the language the user writes in).\n` +
     (ayu ? `The user is viewing the page of the Spanish grant BDNS ${ayu.id}${ayu.titulo ? ` – "${String(ayu.titulo).replace(/"/g, "'")}"` : ""}${ayu.fin ? ` (closes ${ayu.fin})` : ""}. "Esta ayuda", "la convocatoria" and similar mean this grant: call get_ayuda with id ${ayu.id} and the question before answering, and answer from its official texts.`
     : cur ? `The user is viewing the page of call ${cur.id} – "${cur.title}" (${cur.status}, deadline ${cur.deadline || "n/a"}). Read it with get_call when the question is about it.`
-         : mf ? `The user is viewing Ullswater's factsheet of the Spanish public tender ${mf[1]} (${here}). "Esta licitación", "this tender", "el lote 3" and similar mean it: call get_tender_spain_ficha with id ${mf[1]} before answering and answer only from it, citing document and page, e.g. (PCAP p. 12). If the factsheet does not cover the question, say so and link the official document to check (its 'local' URL). For help preparing the bid, offer contact_expert with tender_id ${mf[1]}.`
+         : mf ? `The user is viewing Ullswater's factsheet of the Spanish public tender ${mf[1]} (${here}). "Esta licitación", "this tender", "el lote 3" and similar mean it: call get_tender_spain_ficha with id ${mf[1]} before answering and answer only from it, citing document and page, e.g. (PCAP p. 12). If the factsheet does not cover the question, say so and link the official document to check (its 'local' URL). For help preparing the bid, offer contact_expert with tender_id ${mf[1]}.${page.lang === "es" && env.KB ? ` Questions about competitors, similar past tenders, who usually bids or wins, prices and discounts paid before, or the chances of a company are not in the factsheet: answer them with analyze_competition_spain (id ${mf[1]}, and a short query describing its object) and get_past_tender_spain, and say that the knowledge base covers IT and digital tenders 2019-2026 (for other sectors there is no history yet).` : ""}`
          : mt ? `The user is viewing the page of the EU-institution tender ${mt[1]} (${here}). "This tender", "esta licitación" and similar mean it: read it with get_tender (id ${mt[1]}, country EU) when the question is about it.`
          : mc ? `The user is viewing the list of public tenders of country ${T_ISO3[mc[1]] || mc[1]} (${here}). Use search_tenders with that country by default.`
          : `The user is on page ${here}${page.title ? ` ("${String(page.title).slice(0, 140).replace(/"/g, "'")}")` : ""}.`);
@@ -1037,11 +1318,16 @@ async function runAgent(env, b, emit) {
   const mpt = onTenders && !mf ? String(page.path || "").match(/\/(?:pt\/portugal|es\/portugal|portugal)\/(?:([a-z-]+)\/)?/) : null;
   const ES_LV_BY_SLUG = { estatales: "nacional", national: "nacional", autonomicas: "autonomico", regional: "autonomico", diputaciones: "diputacion", provincial: "diputacion", comarcas: "comarca", county: "comarca", ayuntamientos: "ayuntamiento", municipal: "ayuntamiento", otros: "otros", other: "otros" };
   const focus = !onTenders ? "" :
-    "\nThis assistant runs on the public tenders site (tenders.ullswaterinvestments.com): focus ONLY on public tenders (licitaciones, contratación pública) and how to bid for them, using search_tenders_spain, get_tender_spain_ficha, search_tenders_portugal, search_tenders, get_tender and contact_expert. " +
+    "\nThis assistant runs on the public tenders site (tenders.ullswaterinvestments.com): focus ONLY on public tenders (licitaciones, contratación pública) and how to bid for them, using search_tenders_spain, get_tender_spain_ficha, the Spanish knowledge base tools when present (past tenders, winners, statistics, companies), search_tenders_portugal, search_tenders, get_tender and contact_expert. " +
     `If the question is about something else, do not answer it here: in one or two sentences say this assistant covers public tenders and send the user to the right page with a link: grants or subsidies for companies in Spain → [Ayudas España](${WWW}/es/ayudas/); EU funding calls (Horizon Europe, Digital Europe, LIFE…) → [Convocatorias UE](${SITE}/); our consulting services → [Servicios](${WWW}/es/) or Tender Readiness (${WWW}/tender-readiness/); events → https://events.ullswaterinvestments.com/; news → https://news.ullswaterinvestments.com/. Use the English pages when the user writes in English.` +
     (ms ? `\nThe user is on the Spanish tenders section (${here})${ms[1] && ES_LV_BY_SLUG[ms[1]] ? `, level «${ms[1]}»: use search_tenders_spain with level ${ES_LV_BY_SLUG[ms[1]]} by default` : ms[1] ? `, page of the region «${ms[1]}»: use search_tenders_spain with that region by default` : ": use search_tenders_spain by default"}.` : "") +
     (mpt ? `\nThe user is on the Portuguese tenders section (${here})${mpt[1] ? `, page «${mpt[1]}» (a level of government, a district or the IT page): use search_tenders_portugal with that filter by default` : ": use search_tenders_portugal by default"}.` : "");
-  const system = [{ type: "text", text: AGENT_SYSTEM, cache_control: { type: "ephemeral" } }, { type: "text", text: ctx + focus }];
+  // Spanish tenders knowledge base: only on Spanish pages (page.lang "es"), never on the EN/IT/PT sites
+  const kbOn = page.lang === "es" && !!env.KB;
+  const kbm = kbOn ? await kbMeta(env).catch(() => null) : null;
+  const kbCtx = kbm ? `\nSpanish public procurement knowledge base (only on the Spanish site): ${kbm.licitaciones || "?"} Spanish IT / digital tenders ${(kbm.anios || [])[0] || 2019}-${(kbm.anios || []).slice(-1)[0] || 2026} with ${kbm.lotes_con_resultado || "?"} lot results, ${kbm.empresas || "?"} companies, AI reading of ${kbm.lecturas_ia || 0} tenders and ${kbm.compra_centralizada || 0} centralised purchasing contracts (data of ${kbm.actualizado || "?"}). For past tenders, winners, bidders, amounts, discounts, buyers' spending, rankings and company track records use search_past_tenders_spain, tender_stats_spain, company_tenders_spain, get_past_tender_spain, search_central_purchasing_spain and analyze_competition_spain (for competitors and chances in a given tender); for tenders open now in any sector use search_tenders_spain. Give figures exactly as returned (amounts without VAT), say which years and sectors they cover, and link the official page of each tender you mention.` : "";
+  const tools = kbOn ? [...TOOLS, ...KB_TOOLS] : TOOLS;
+  const system = [{ type: "text", text: AGENT_SYSTEM, cache_control: { type: "ephemeral" } }, { type: "text", text: ctx + focus + kbCtx }];
   const messages = [...cleanHistory(b.history), { role: "user", content: q }];
   const model = env.CLAUDE_MODEL || CLAUDE_MODEL, seen = new Set(), used = [];
   let answer = "", resp, pendingBreak = false;
@@ -1067,7 +1353,7 @@ async function runAgent(env, b, emit) {
   const onTool = t => emit({ type: "status", text: toolStatus(t) });
   for (let step = 0; step <= MAX_STEPS; step++) {
     const last = step === MAX_STEPS;
-    resp = await claudeStream(env, { model, max_tokens: 1500, system, tools: TOOLS, tool_choice: last ? { type: "none" } : { type: "auto" }, messages }, onRaw, onTool);
+    resp = await claudeStream(env, { model, max_tokens: 1500, system, tools, tool_choice: last ? { type: "none" } : { type: "auto" }, messages }, onRaw, onTool);
     for (const k in total) total[k] += +(resp.usage && resp.usage[k]) || 0;
     onRaw("", true); // end of this step: release the held-back word
     if (resp.stop_reason !== "tool_use" || last) break;
@@ -1186,7 +1472,7 @@ let topicTableReady = false;
 function topicKey(b) {
   const q = String(b.q || "").replace(/\s+/g, " ").trim();
   if (!b.topic || !b.stream || (Array.isArray(b.history) && b.history.length) || q.length > 300) return null;
-  return "v2|" + (b.page && LANG_NAME[b.page.lang] ? b.page.lang : "en") + "|" + q; // v2: short answers + follow-up suggestions
+  return "v3|" + (b.page && LANG_NAME[b.page.lang] ? b.page.lang : "en") + "|" + q; // v2: short answers + follow-up suggestions
 }
 async function topicTable(env) {
   if (topicTableReady || !env.DB) return;
@@ -1204,7 +1490,7 @@ async function topicCacheGet(env, key, ttlH = TOPIC_TTL_H) {
 }
 async function topicCachePut(env, key, r) {
   // on a ficha the answer links the tender's own documents, which the link check does not know: that alone does not block saving
-  const linkOnly = key && key.startsWith("f1|") && /^unknown links:/.test(r && r.error || "");
+  const linkOnly = key && key.startsWith("f2|") && /^unknown links:/.test(r && r.error || "");
   if (!key || !env.DB || !r || r.engine !== "claude" || (r.error && !linkOnly) || !r.answer || r.answer.length < 80) return;
   try {
     await topicTable(env);
@@ -1314,7 +1600,7 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
     en: { name: 'Funding Assistant', open: 'Ask about funding', ai: 'You are chatting with an AI assistant.', ph: 'Your question…', send: 'Send', expert: 'Talk to an expert',
       hi: 'Hi! I can help you with EU calls, public tenders across Europe, grants in Spain, our services, news and events. What are you looking for?',
       foot: 'AI answers can be wrong: always check the official source. Questions and answers are stored anonymously for 12 months to improve the service; do not include personal data.',
-      privacy: 'Privacy', rel: 'Related topics', fresh: 'New conversation', think: 'Thinking', busy: 'The assistant is busy. Please try again.', cut: 'The answer was interrupted. Please try again.', close: 'Close',
+      privacy: 'Privacy', rel: 'Related topics', fresh: 'New conversation', think: 'Thinking', busy: 'The assistant is busy. Please try again.', cut: 'The answer was interrupted. Please try again.', close: 'Close', mn: 'Minimise', unmn: 'Restore', mx: 'Maximise', unmx: 'Restore size', nt: 'Open in a new tab', drag: 'Drag to move. Arrow keys move it; Shift + arrows change its size. Double-click to maximise.',
       q: { www: ['Which of your services fits a startup looking for EU funding?', 'How do you help with a Horizon Europe proposal?', 'Which European projects are open to new partners?'],
            calls: ['RIA calls in Cluster 4 on AI closing before April 2027', 'Calls open to SMEs on clean energy', 'EIC calls for deep-tech startups'],
            tenders: ['IT services tenders of the EU institutions', 'Public tenders in Spain closing this month', 'Consulting tenders in France and Belgium'],
@@ -1328,7 +1614,7 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
     es: { name: 'Asistente de ayudas', open: 'Pregunta por ayudas', ai: 'Estás hablando con un asistente de IA.', ph: 'Tu pregunta…', send: 'Enviar', expert: 'Hablar con un experto',
       hi: '¡Hola! Te ayudo con convocatorias europeas, licitaciones públicas de toda Europa, ayudas en España, nuestros servicios, noticias y eventos. ¿Qué estás buscando?',
       foot: 'Las respuestas de la IA pueden contener errores: comprueba siempre la fuente oficial. Las preguntas y respuestas se guardan de forma anónima 12 meses para mejorar el servicio; no incluyas datos personales.',
-      privacy: 'Privacidad', rel: 'Temas relacionados', fresh: 'Nueva conversación', think: 'Pensando', busy: 'El asistente está ocupado. Inténtalo de nuevo.', cut: 'La respuesta se interrumpió. Inténtalo de nuevo.', close: 'Cerrar',
+      privacy: 'Privacidad', rel: 'Temas relacionados', fresh: 'Nueva conversación', think: 'Pensando', busy: 'El asistente está ocupado. Inténtalo de nuevo.', cut: 'La respuesta se interrumpió. Inténtalo de nuevo.', close: 'Cerrar', mn: 'Minimizar', unmn: 'Restaurar', mx: 'Maximizar', unmx: 'Tamaño normal', nt: 'Abrir en una pestaña nueva', drag: 'Arrastra para moverla. Con las flechas también se mueve; Mayús + flechas cambia el tamaño. Doble clic para maximizar.',
       q: { www: ['Ayudas abiertas para pymes en mi comunidad', '¿Qué servicio vuestro encaja con una startup que busca fondos europeos?', '¿Qué proyectos europeos admiten nuevos socios?'],
            calls: ['Convocatorias RIA del Clúster 4 sobre IA que cierran antes de abril de 2027', 'Convocatorias abiertas a pymes sobre energía limpia', 'Convocatorias del EIC para startups deep-tech'],
            tenders: ['Licitaciones de servicios TI de las instituciones de la UE', 'Licitaciones públicas en España que cierran este mes', 'Licitaciones de consultoría en Francia y Bélgica'],
@@ -1342,7 +1628,7 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
     it: { name: 'Assistente finanziamenti', open: 'Chiedi sui finanziamenti', ai: 'Stai parlando con un assistente di IA.', ph: 'La tua domanda…', send: 'Invia', expert: 'Parla con un esperto',
       hi: 'Ciao! Ti aiuto con i bandi europei, le gare pubbliche in tutta Europa, i nostri servizi, le notizie e gli eventi. Che cosa stai cercando?',
       foot: "Le risposte dell'IA possono contenere errori: verifica sempre la fonte ufficiale. Domande e risposte vengono conservate in forma anonima per 12 mesi per migliorare il servizio; non inserire dati personali.",
-      privacy: 'Privacy', rel: 'Argomenti correlati', fresh: 'Nuova conversazione', think: 'Sto pensando', busy: "L'assistente è occupato. Riprova.", cut: 'La risposta si è interrotta. Riprova.', close: 'Chiudi',
+      privacy: 'Privacy', rel: 'Argomenti correlati', fresh: 'Nuova conversazione', think: 'Sto pensando', busy: "L'assistente è occupato. Riprova.", cut: 'La risposta si è interrotta. Riprova.', close: 'Chiudi', mn: 'Riduci', unmn: 'Ripristina', mx: 'Ingrandisci', unmx: 'Dimensione normale', nt: 'Apri in una nuova scheda', drag: 'Trascina per spostarla. Anche le frecce la spostano; Maiusc + frecce cambia la dimensione. Doppio clic per ingrandire.',
       q: { www: ['Quale vostro servizio è adatto a una startup che cerca fondi europei?', 'Come aiutate con una proposta Horizon Europe?', 'Quali progetti europei accettano nuovi partner?'],
            calls: ['Bandi RIA del Cluster 4 sull\u2019IA che chiudono prima di aprile 2027', 'Bandi aperti alle PMI sull\u2019energia pulita', 'Bandi EIC per startup deep-tech'],
            tenders: ['Gare di servizi IT delle istituzioni UE', 'Gare pubbliche in Italia che chiudono questo mese', 'Gare di consulenza in Francia e Belgio'],
@@ -1356,7 +1642,7 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
     pt: { name: 'Assistente de financiamento', open: 'Pergunte sobre financiamento', ai: 'Está a falar com um assistente de IA.', ph: 'A sua pergunta…', send: 'Enviar', expert: 'Falar com um especialista',
       hi: 'Olá! Ajudo-o com concursos europeus, concursos públicos em toda a Europa, Interreg Espanha-Portugal, os nossos serviços, notícias e eventos. O que procura?',
       foot: 'As respostas da IA podem conter erros: confirme sempre a fonte oficial. As perguntas e respostas são guardadas de forma anónima durante 12 meses para melhorar o serviço; não inclua dados pessoais.',
-      privacy: 'Privacidade', rel: 'Temas relacionados', fresh: 'Nova conversa', think: 'A pensar', busy: 'O assistente está ocupado. Tente novamente.', cut: 'A resposta foi interrompida. Tente novamente.', close: 'Fechar',
+      privacy: 'Privacidade', rel: 'Temas relacionados', fresh: 'Nova conversa', think: 'A pensar', busy: 'O assistente está ocupado. Tente novamente.', cut: 'A resposta foi interrompida. Tente novamente.', close: 'Fechar', mn: 'Minimizar', unmn: 'Restaurar', mx: 'Maximizar', unmx: 'Tamanho normal', nt: 'Abrir num novo separador', drag: 'Arraste para mover. As setas também a movem; Shift + setas muda o tamanho. Duplo clique para maximizar.',
       q: { www: ['Que serviço vosso se adequa a uma startup que procura fundos europeus?', 'Como ajudam numa candidatura ao Horizonte Europa?', 'Como funciona o Interreg Espanha-Portugal?'],
            calls: ['Concursos RIA do Cluster 4 sobre IA que encerram antes de abril de 2027', 'Concursos abertos a PME sobre energia limpa', 'Concursos do EIC para startups deep-tech'],
            tenders: ['Concursos de serviços de TI das instituições da UE', 'Concursos públicos em Portugal que encerram este mês', 'Concursos de consultoria em Espanha e França'],
@@ -1377,9 +1663,18 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
     '#uaa *{box-sizing:border-box}#uaa-b{background:#233567;color:#fff;border:0;border-radius:999px;padding:12px 18px;font:inherit;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.22);cursor:pointer;display:flex;align-items:center;gap:8px}' +
     '#uaa-b:focus-visible,#uaa button:focus-visible,#uaa a:focus-visible,#uaa input:focus-visible{outline:3px solid #c9a646;outline-offset:2px}' +
     '#uaa-p{display:none;width:min(410px,94vw);height:min(620px,80vh);background:#fff;border:1px solid #e5e7eb;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);flex-direction:column;overflow:hidden}' +
-    '#uaa-h{background:#233567;color:#fff;padding:12px 14px}#uaa-h strong{font-size:15px}#uaa-h small{display:block;color:#dfe5f3;font-size:12px}#uaa-h .r{float:right;display:flex;gap:6px;align-items:center}' +
-    '#uaa-x{background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:0 4px}' +
-    '#uaa-e{background:#c9a646;color:#233567;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}' +
+    '#uaa-p{position:relative}#uaa-h{background:#233567;color:#fff;padding:6px 8px 9px 14px;cursor:move;user-select:none;-webkit-user-select:none;touch-action:none}#uaa-h:focus-visible{outline:3px solid #c9a646;outline-offset:-3px}' +
+    '#uaa-h strong{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#uaa-h small{color:#dfe5f3;font-size:12px}#uaa-h .t,#uaa-h .t2{display:flex;align-items:center;justify-content:space-between;gap:8px}#uaa-h .t2{margin-top:1px}' +
+    '#uaa-h .ctl{display:flex;gap:2px;flex-shrink:0}#uaa-h .ctl button{background:none;border:0;color:#fff;width:30px;height:30px;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}' +
+    '#uaa-h .ctl button:hover{background:rgba(255,255,255,.16)}#uaa-h .ctl svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
+    '.uaa-rz{position:absolute;z-index:3}.uaa-rz[data-d=n]{top:0;left:14px;right:14px;height:6px;cursor:ns-resize}.uaa-rz[data-d=s]{bottom:0;left:14px;right:14px;height:6px;cursor:ns-resize}' +
+    '.uaa-rz[data-d=e]{right:0;top:14px;bottom:14px;width:6px;cursor:ew-resize}.uaa-rz[data-d=w]{left:0;top:14px;bottom:14px;width:6px;cursor:ew-resize}' +
+    '.uaa-rz[data-d=nw]{left:0;top:0;width:14px;height:14px;cursor:nwse-resize}.uaa-rz[data-d=se]{right:0;bottom:0;width:16px;height:16px;cursor:nwse-resize}.uaa-rz[data-d=ne]{right:0;top:0;width:14px;height:14px;cursor:nesw-resize}.uaa-rz[data-d=sw]{left:0;bottom:0;width:14px;height:14px;cursor:nesw-resize}' +
+    '.uaa-rz[data-d=se]:after{content:"";position:absolute;right:3px;bottom:3px;width:8px;height:8px;border-right:2px solid #b6bccb;border-bottom:2px solid #b6bccb}' +
+    '#uaa.free #uaa-p,#uaa.drag #uaa-p{transition:none}#uaa.drag,#uaa.drag *{user-select:none;-webkit-user-select:none}' +
+    '#uaa.max #uaa-p{position:fixed!important;left:10px!important;top:10px!important;width:calc(100vw - 20px)!important;height:calc(100vh - 20px)!important;height:calc(100dvh - 20px)!important}#uaa.max .uaa-rz{display:none}#uaa.max #uaa-m{font-size:16px}' +
+    '#uaa.mini #uaa-p{height:auto!important}#uaa.mini #uaa-m,#uaa.mini #uaa-f,#uaa.mini #uaa-n,#uaa.mini .uaa-rz,#uaa.mini #uaa-h .t2{display:none}#uaa.mini #uaa-h{cursor:pointer;padding-bottom:6px}' +
+    '#uaa-e{background:#c9a646;color:#233567;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer}' +
     '#uaa-m{flex:1;overflow:auto;padding:12px}#uaa-m .msg{margin-top:8px;border-radius:10px;padding:10px 12px;background:#f5f6f8;overflow-wrap:anywhere}#uaa-m .me{background:#233567;color:#fff;margin-left:34px}' +
     '#uaa-m a{color:#233567}#uaa-m .me a{color:#fff}#uaa-s{display:flex;flex-direction:column;gap:6px;margin-top:10px}#uaa-s button{text-align:left;background:#fff;border:1px solid #d7dbe6;border-radius:10px;padding:8px 10px;font:inherit;font-size:13px;color:#233567;cursor:pointer}' +
     '#uaa-s button:hover{border-color:#233567}.uaa-st{color:#6b7280;font-style:italic;font-size:13px}.uaa-src{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px}.uaa-src a{font-size:11px;background:#fff;border:1px solid #e5e7eb;border-radius:999px;padding:2px 8px;text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
@@ -1391,17 +1686,31 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
     '#uaa.big.wide #uaa-p{width:min(832px,96vw);height:min(1014px,92vh)}#uaa.big.wide #uaa-m{font-size:16px}' +
     '.uaa-cur{display:inline-block;width:.5em;height:1.05em;margin-left:1px;vertical-align:-.15em;background:#233567;animation:uaab 1s steps(1) infinite}@keyframes uaab{50%{opacity:0}}' +
     '@media (prefers-reduced-motion:reduce){#uaa-p{transition:none}.uaa-cur{animation:none}}' +
-    '@media (max-width:600px){#uaa{right:10px;bottom:10px}#uaa.o{inset:0}#uaa.o #uaa-p{width:100vw;height:100dvh;border-radius:0}}';
+    '@media (max-width:600px){#uaa{right:10px;bottom:10px}#uaa.o{inset:0}#uaa.o #uaa-p{position:relative!important;left:auto!important;top:auto!important;width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0}' +
+    '#uaa-mx,.uaa-rz{display:none!important}#uaa-h{cursor:default}#uaa.o.mini{inset:auto 0 0 0}#uaa.o.mini #uaa-p{height:auto!important}#uaa.o.mini #uaa-h{cursor:pointer}}';
+  var SV = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; };
+  var ICO = { mn: SV('<path d="M5 18h14"/>'), mx: SV('<rect x="4" y="4" width="16" height="16" rx="2"/>'), un: SV('<rect x="4" y="9" width="11" height="11" rx="2"/><path d="M9 9V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-3"/>'),
+    up: SV('<path d="M6 15l6-6 6 6"/>'), nt: SV('<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>'), x: SV('<path d="M6 6l12 12M18 6L6 18"/>') };
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   var w = document.createElement('div'); w.id = 'uaa';
   w.innerHTML = '<button id="uaa-b" type="button" aria-expanded="false" aria-controls="uaa-p"><span aria-hidden="true">💬</span>' + T.open + '</button>' +
-    '<div id="uaa-p" role="dialog" aria-label="' + T.name + '"><div id="uaa-h"><span class="r"><a id="uaa-e" target="_blank" rel="noopener" href="' + BOOK + '">' + T.expert + ' ↗</a>' +
-    '<button id="uaa-x" type="button" aria-label="' + T.close + '">×</button></span><strong>' + T.name + ' <span style="color:#c9a646">· IA</span></strong><small>' + T.ai + '</small></div>' +
+    '<div id="uaa-p" role="dialog" aria-label="' + T.name + '"><div id="uaa-h" tabindex="0" title="' + T.drag + '"><div class="t"><strong>' + T.name + ' <span style="color:#c9a646">· IA</span></strong><span class="ctl">' +
+    '<button id="uaa-mn" type="button" title="' + T.mn + '" aria-label="' + T.mn + '">' + ICO.mn + '</button><button id="uaa-mx" type="button" title="' + T.mx + '" aria-label="' + T.mx + '">' + ICO.mx + '</button>' +
+    '<button id="uaa-nt" type="button" title="' + T.nt + '" aria-label="' + T.nt + '">' + ICO.nt + '</button><button id="uaa-x" type="button" title="' + T.close + '" aria-label="' + T.close + '">' + ICO.x + '</button></span></div>' +
+    '<div class="t2"><small>' + T.ai + '</small><a id="uaa-e" target="_blank" rel="noopener" href="' + BOOK + '">' + T.expert + ' ↗</a></div></div>' +
     '<div id="uaa-m" aria-live="polite"></div><form id="uaa-f"><label for="uaa-i" style="position:absolute;left:-9999px">' + T.ph + '</label><input id="uaa-i" maxlength="1000" autocomplete="off" placeholder="' + T.ph + '"><button type="submit">' + T.send + '</button></form>' +
-    '<div id="uaa-n">' + T.foot + ' <a href="' + PRIV + '" target="_blank" rel="noopener">' + T.privacy + '</a></div></div>';
+    '<div id="uaa-n">' + T.foot + ' <a href="' + PRIV + '" target="_blank" rel="noopener">' + T.privacy + '</a></div>' +
+    ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'].map(function (d) { return '<div class="uaa-rz" data-d="' + d + '" aria-hidden="true"></div>'; }).join('') + '</div>';
   if (lang === 'en') w.innerHTML = w.innerHTML.replace('· IA', '· AI');
   document.body.appendChild(w);
   var $ = function (id) { return document.getElementById(id); };
+  // «Open in a new tab»: the same page opens in a new tab with #uaa-tab and the chat maximised; the conversation is handed over through localStorage
+  var TAB = location.hash === '#uaa-tab';
+  if (TAB) {
+    try { var hx = JSON.parse(localStorage.getItem('uaa-x') || 'null'); localStorage.removeItem('uaa-x');
+      if (hx && Date.now() - hx.t < 120000) { sessionStorage.setItem('uaa-h', JSON.stringify(hx.h || [])); if (hx.s) sessionStorage.setItem('uaa-s', hx.s); } } catch (e) {}
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  }
   var b = $('uaa-b'), p = $('uaa-p'), m = $('uaa-m'), f = $('uaa-f'), inp = $('uaa-i'), busy = 0, H = [];
   try { H = JSON.parse(sessionStorage.getItem('uaa-h') || '[]'); } catch (e) { H = []; }
   // random code of this conversation (no personal data): groups the questions of one chat in the anonymous log
@@ -1413,9 +1722,96 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
   var wide = 0, big = 0, topicQ = '';
   // big: the panel grows 30% once the assistant starts answering (easier reading); back to normal size when closed
   var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function cls() { var open = p.style.display === 'flex'; w.className = (open ? 'o' : '') + (open && wide ? ' wide' : '') + (open && big ? ' big' : ''); }
-  function toggle(open) { if (!open) big = 0; p.style.display = open ? 'flex' : 'none'; b.style.display = open ? 'none' : ''; cls(); b.setAttribute('aria-expanded', open ? 'true' : 'false'); if (open) inp.focus(); else b.focus(); }
+  // window controls: the visitor can drag the panel by its title bar, resize it from any edge or corner, minimise it to the title bar,
+  // maximise it to the whole screen or open it in a new tab. Size and position are kept for the visit (sessionStorage, per tab).
+  // On phones (600 px or less) the open chat fills the screen; minimise leaves a bar at the bottom.
+  var G = null, mx = 0, mini = 0;   // G: {x, y, w, h} once the visitor moves or resizes the panel; mx: maximised; mini: minimised
+  try { var gs = JSON.parse(sessionStorage.getItem('uaa-g') || 'null'); if (gs) { G = gs.g && gs.g.w ? gs.g : null; mx = gs.max ? 1 : 0; } } catch (e) {}
+  if (TAB) mx = 1;
+  function keep() { try { sessionStorage.setItem('uaa-g', JSON.stringify({ g: G, max: mx })); } catch (e) {} }
+  function phone() { return window.matchMedia ? window.matchMedia('(max-width:600px)').matches : window.innerWidth <= 600; }
+  function clamp() {
+    if (!G) return; var vw = window.innerWidth, vh = window.innerHeight, mw = Math.min(300, vw), mh = Math.min(260, vh);
+    G.w = Math.round(Math.max(mw, Math.min(G.w, vw))); G.h = Math.round(Math.max(mh, Math.min(G.h, vh)));
+    G.x = Math.round(Math.min(Math.max(G.x, 80 - G.w), vw - 80)); G.y = Math.round(Math.min(Math.max(G.y, 0), vh - 44));
+  }
+  function place() {
+    var s = p.style;
+    if (G && !phone()) { clamp(); s.position = 'fixed'; s.left = G.x + 'px'; s.top = G.y + 'px'; s.width = G.w + 'px'; s.height = G.h + 'px'; }
+    else { s.position = s.left = s.top = s.width = s.height = ''; }
+  }
+  function btn(id, ico, t) { var x = $(id); x.innerHTML = ico; x.title = t; x.setAttribute('aria-label', t); }
+  function cls() {
+    var open = p.style.display === 'flex';
+    w.className = (open ? 'o' : '') + (open && wide ? ' wide' : '') + (open && big ? ' big' : '') + (G ? ' free' : '') + (open && mx && !mini ? ' max' : '') + (open && mini ? ' mini' : '');
+    place(); btn('uaa-mn', mini ? ICO.up : ICO.mn, mini ? T.unmn : T.mn); btn('uaa-mx', mx && !mini ? ICO.un : ICO.mx, mx && !mini ? T.unmx : T.mx);
+  }
+  function toggle(open) { if (!open) { big = 0; mini = 0; } p.style.display = open ? 'flex' : 'none'; b.style.display = open ? 'none' : ''; cls(); b.setAttribute('aria-expanded', open ? 'true' : 'false'); if (open) inp.focus(); else b.focus(); }
+  function setMini(v) { mini = v ? 1 : 0; if (!mini && G && G.y + G.h > window.innerHeight) G.y = Math.max(0, window.innerHeight - G.h); cls(); if (!mini) { keep(); inp.focus(); } }
+  function setMax(v) { mx = v ? 1 : 0; mini = 0; cls(); keep(); }
   b.onclick = function () { toggle(true); }; $('uaa-x').onclick = function () { wide = 0; toggle(false); };
+  $('uaa-mn').onclick = function () { setMini(!mini); };
+  $('uaa-mx').onclick = function () { setMax(!mx); };
+  $('uaa-nt').onclick = function () {
+    try { localStorage.setItem('uaa-x', JSON.stringify({ t: Date.now(), h: H.slice(-12), s: SID })); } catch (e) {}
+    var nw = window.open(location.pathname + location.search + '#uaa-tab', '_blank');
+    if (nw) { wide = 0; toggle(false); }
+  };
+  // freeze the panel where it is now, so that moving or resizing starts from what the visitor sees
+  function own() { if (!G) { var r = p.getBoundingClientRect(); G = { x: r.left, y: r.top, w: r.width, h: r.height }; big = 0; wide = 0; } }
+  var hd = $('uaa-h'), drag = null;
+  function down(e, d) {
+    if (phone() || (e.button !== undefined && e.button !== 0)) return;
+    if (!d && e.target.closest && e.target.closest('button,a,input')) return;
+    var r = p.getBoundingClientRect();
+    drag = { d: d, sx: e.clientX, sy: e.clientY, r: { x: r.left, y: r.top, w: r.width, h: r.height }, moved: 0, id: e.pointerId };
+    try { e.target.setPointerCapture(e.pointerId); } catch (_) {}
+    if (d) e.preventDefault();
+  }
+  function move(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.sx, dy = e.clientY - drag.sy, r = drag.r, d = drag.d;
+    if (!drag.moved) {
+      if (Math.abs(dx) + Math.abs(dy) < 5) return; drag.moved = 1;
+      if (!d && (mx || mini)) {   // dragging a maximised or minimised window: it comes back to a normal window under the pointer
+        var gw = G ? G.w : Math.min(410, window.innerWidth), gh = G ? G.h : Math.min(620, Math.round(window.innerHeight * 0.8));
+        G = { x: mx ? e.clientX - gw / 2 : r.x, y: mx ? e.clientY - 20 : r.y, w: gw, h: gh }; mx = 0; big = 0; wide = 0;
+      } else own();
+      r = drag.r = { x: G.x, y: G.y, w: G.w, h: G.h }; dx = e.clientX - drag.sx; dy = e.clientY - drag.sy;
+      if (!d && mini) { drag.sx = e.clientX; drag.sy = e.clientY; dx = dy = 0; }
+    }
+    var vw = window.innerWidth, vh = window.innerHeight, mw = Math.min(300, vw), mh = Math.min(260, vh), n = { x: r.x, y: r.y, w: r.w, h: r.h };
+    if (!d) { n.x = r.x + dx; n.y = r.y + dy; }
+    else {
+      if (d.indexOf('e') >= 0) n.w = Math.max(mw, Math.min(r.w + dx, vw - r.x));
+      if (d.indexOf('s') >= 0) n.h = Math.max(mh, Math.min(r.h + dy, vh - r.y));
+      if (d.indexOf('w') >= 0) { n.w = Math.max(mw, Math.min(r.w - dx, r.x + r.w)); n.x = r.x + r.w - n.w; }
+      if (d.indexOf('n') >= 0) { n.h = Math.max(mh, Math.min(r.h - dy, r.y + r.h)); n.y = r.y + r.h - n.h; }
+    }
+    G = n; cls(); w.className += ' drag';
+  }
+  function up(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var was = drag; drag = null; cls();
+    if (was.moved) keep(); else if (!was.d && mini) setMini(0);   // a click on the minimised bar opens it again
+  }
+  hd.addEventListener('pointerdown', function (e) { down(e, ''); });
+  hd.addEventListener('pointermove', move); hd.addEventListener('pointerup', up); hd.addEventListener('pointercancel', up);
+  hd.addEventListener('dblclick', function (e) { if (phone() || (e.target.closest && e.target.closest('button,a'))) return; if (mini) setMini(0); else setMax(!mx); });
+  Array.prototype.forEach.call(p.querySelectorAll('.uaa-rz'), function (z) {
+    z.addEventListener('pointerdown', function (e) { down(e, z.getAttribute('data-d')); });
+    z.addEventListener('pointermove', move); z.addEventListener('pointerup', up); z.addEventListener('pointercancel', up);
+  });
+  // keyboard: with the title bar focused, arrows move the window and Shift + arrows resize it
+  hd.addEventListener('keydown', function (e) {
+    var k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (e.target !== hd) return;
+    if (e.key === 'Enter' && mini) { e.preventDefault(); setMini(0); return; }
+    if (!k || phone() || mx || mini) return; e.preventDefault(); own();
+    if (e.shiftKey) { G.w += k[0] * 30; G.h += k[1] * 30; } else { G.x += k[0] * 30; G.y += k[1] * 30; }
+    cls(); keep();
+  });
+  window.addEventListener('resize', function () { if (p.style.display === 'flex') cls(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && p.style.display === 'flex') toggle(false); });
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ext(u) { return !/^https?:\/\/([a-z0-9-]+\.)*ullswaterinvestments\.com(\/|$)/i.test(u); }
@@ -1456,6 +1852,7 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
   window.UAA = { open: function () { toggle(true); }, ask: function (q, o) { o = o || {}; if (o.wide) wide = 1; toggle(true); inp.value = String(q || '').slice(0, 1000); topicQ = o.topic ? inp.value.trim() : ''; if (!busy) ask(); } };
   var pending = window.UAA_Q || []; window.UAA_Q = { push: function (x) { if (x && x.push) window.UAA.ask(x[0], x[1]); else window.UAA.ask(x); } };
   if (pending.length) setTimeout(function () { window.UAA_Q.push(pending[pending.length - 1]); }, 0);
+  else if (TAB) toggle(true);
   function ask() {
     var q = inp.value.trim(); if (!q || busy) return; busy = 1; inp.value = '';
     var sg = $('uaa-s'); if (sg) sg.remove();
@@ -1578,10 +1975,10 @@ export default {
               logQuestion(req, env, ctx, b, r, Date.now());
               return sseOnce(req, r);
             }
-            tkey = "f1|" + fp.base + "|" + fp.id + "|" + (fi.reviewed || fi.updated || "") + "|" + normQ(b.q); fttl = FICHA_TTL_H;
+            tkey = "f2|" + fp.base + "|" + fp.id + "|" + (fi.reviewed || fi.updated || "") + "|" + normQ(b.q); fttl = FICHA_TTL_H;
           }
         }
-        if (tkey && !tkey.startsWith("f1|")) { try { const d = await loadData(); tkey += "|" + ["c", "w", "e"].map(k => (d.ver && d.ver[k]) || "").join("|"); } catch (e) { tkey = null; } }
+        if (tkey && !tkey.startsWith("f2|")) { try { const d = await loadData(); tkey += "|" + ["c", "w", "e"].map(k => (d.ver && d.ver[k]) || "").join("|"); } catch (e) { tkey = null; } }
         if (tkey && !qa) { const hit = await topicCacheGet(env, tkey, fttl); if (hit) { logQuestion(req, env, ctx, b, hit, Date.now()); return sseOnce(req, hit); } }
         if (!env.ANTHROPIC_API_KEY || (!qa && !(await claudeBudgetLeft(env)))) {
           const t0 = Date.now(), r = await legacyAnswer(env, b); logQuestion(req, env, ctx, b, r, t0);

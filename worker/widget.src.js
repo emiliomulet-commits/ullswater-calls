@@ -14,7 +14,7 @@
     en: { name: 'Funding Assistant', open: 'Ask about funding', ai: 'You are chatting with an AI assistant.', ph: 'Your question…', send: 'Send', expert: 'Talk to an expert',
       hi: 'Hi! I can help you with EU calls, public tenders across Europe, grants in Spain, our services, news and events. What are you looking for?',
       foot: 'AI answers can be wrong: always check the official source. Questions and answers are stored anonymously for 12 months to improve the service; do not include personal data.',
-      privacy: 'Privacy', rel: 'Related topics', fresh: 'New conversation', think: 'Thinking', busy: 'The assistant is busy. Please try again.', cut: 'The answer was interrupted. Please try again.', close: 'Close',
+      privacy: 'Privacy', rel: 'Related topics', fresh: 'New conversation', think: 'Thinking', busy: 'The assistant is busy. Please try again.', cut: 'The answer was interrupted. Please try again.', close: 'Close', mn: 'Minimise', unmn: 'Restore', mx: 'Maximise', unmx: 'Restore size', nt: 'Open in a new tab', drag: 'Drag to move. Arrow keys move it; Shift + arrows change its size. Double-click to maximise.',
       q: { www: ['Which of your services fits a startup looking for EU funding?', 'How do you help with a Horizon Europe proposal?', 'Which European projects are open to new partners?'],
            calls: ['RIA calls in Cluster 4 on AI closing before April 2027', 'Calls open to SMEs on clean energy', 'EIC calls for deep-tech startups'],
            tenders: ['IT services tenders of the EU institutions', 'Public tenders in Spain closing this month', 'Consulting tenders in France and Belgium'],
@@ -28,7 +28,7 @@
     es: { name: 'Asistente de ayudas', open: 'Pregunta por ayudas', ai: 'Estás hablando con un asistente de IA.', ph: 'Tu pregunta…', send: 'Enviar', expert: 'Hablar con un experto',
       hi: '¡Hola! Te ayudo con convocatorias europeas, licitaciones públicas de toda Europa, ayudas en España, nuestros servicios, noticias y eventos. ¿Qué estás buscando?',
       foot: 'Las respuestas de la IA pueden contener errores: comprueba siempre la fuente oficial. Las preguntas y respuestas se guardan de forma anónima 12 meses para mejorar el servicio; no incluyas datos personales.',
-      privacy: 'Privacidad', rel: 'Temas relacionados', fresh: 'Nueva conversación', think: 'Pensando', busy: 'El asistente está ocupado. Inténtalo de nuevo.', cut: 'La respuesta se interrumpió. Inténtalo de nuevo.', close: 'Cerrar',
+      privacy: 'Privacidad', rel: 'Temas relacionados', fresh: 'Nueva conversación', think: 'Pensando', busy: 'El asistente está ocupado. Inténtalo de nuevo.', cut: 'La respuesta se interrumpió. Inténtalo de nuevo.', close: 'Cerrar', mn: 'Minimizar', unmn: 'Restaurar', mx: 'Maximizar', unmx: 'Tamaño normal', nt: 'Abrir en una pestaña nueva', drag: 'Arrastra para moverla. Con las flechas también se mueve; Mayús + flechas cambia el tamaño. Doble clic para maximizar.',
       q: { www: ['Ayudas abiertas para pymes en mi comunidad', '¿Qué servicio vuestro encaja con una startup que busca fondos europeos?', '¿Qué proyectos europeos admiten nuevos socios?'],
            calls: ['Convocatorias RIA del Clúster 4 sobre IA que cierran antes de abril de 2027', 'Convocatorias abiertas a pymes sobre energía limpia', 'Convocatorias del EIC para startups deep-tech'],
            tenders: ['Licitaciones de servicios TI de las instituciones de la UE', 'Licitaciones públicas en España que cierran este mes', 'Licitaciones de consultoría en Francia y Bélgica'],
@@ -42,7 +42,7 @@
     it: { name: 'Assistente finanziamenti', open: 'Chiedi sui finanziamenti', ai: 'Stai parlando con un assistente di IA.', ph: 'La tua domanda…', send: 'Invia', expert: 'Parla con un esperto',
       hi: 'Ciao! Ti aiuto con i bandi europei, le gare pubbliche in tutta Europa, i nostri servizi, le notizie e gli eventi. Che cosa stai cercando?',
       foot: "Le risposte dell'IA possono contenere errori: verifica sempre la fonte ufficiale. Domande e risposte vengono conservate in forma anonima per 12 mesi per migliorare il servizio; non inserire dati personali.",
-      privacy: 'Privacy', rel: 'Argomenti correlati', fresh: 'Nuova conversazione', think: 'Sto pensando', busy: "L'assistente è occupato. Riprova.", cut: 'La risposta si è interrotta. Riprova.', close: 'Chiudi',
+      privacy: 'Privacy', rel: 'Argomenti correlati', fresh: 'Nuova conversazione', think: 'Sto pensando', busy: "L'assistente è occupato. Riprova.", cut: 'La risposta si è interrotta. Riprova.', close: 'Chiudi', mn: 'Riduci', unmn: 'Ripristina', mx: 'Ingrandisci', unmx: 'Dimensione normale', nt: 'Apri in una nuova scheda', drag: 'Trascina per spostarla. Anche le frecce la spostano; Maiusc + frecce cambia la dimensione. Doppio clic per ingrandire.',
       q: { www: ['Quale vostro servizio è adatto a una startup che cerca fondi europei?', 'Come aiutate con una proposta Horizon Europe?', 'Quali progetti europei accettano nuovi partner?'],
            calls: ['Bandi RIA del Cluster 4 sull\u2019IA che chiudono prima di aprile 2027', 'Bandi aperti alle PMI sull\u2019energia pulita', 'Bandi EIC per startup deep-tech'],
            tenders: ['Gare di servizi IT delle istituzioni UE', 'Gare pubbliche in Italia che chiudono questo mese', 'Gare di consulenza in Francia e Belgio'],
@@ -56,7 +56,7 @@
     pt: { name: 'Assistente de financiamento', open: 'Pergunte sobre financiamento', ai: 'Está a falar com um assistente de IA.', ph: 'A sua pergunta…', send: 'Enviar', expert: 'Falar com um especialista',
       hi: 'Olá! Ajudo-o com concursos europeus, concursos públicos em toda a Europa, Interreg Espanha-Portugal, os nossos serviços, notícias e eventos. O que procura?',
       foot: 'As respostas da IA podem conter erros: confirme sempre a fonte oficial. As perguntas e respostas são guardadas de forma anónima durante 12 meses para melhorar o serviço; não inclua dados pessoais.',
-      privacy: 'Privacidade', rel: 'Temas relacionados', fresh: 'Nova conversa', think: 'A pensar', busy: 'O assistente está ocupado. Tente novamente.', cut: 'A resposta foi interrompida. Tente novamente.', close: 'Fechar',
+      privacy: 'Privacidade', rel: 'Temas relacionados', fresh: 'Nova conversa', think: 'A pensar', busy: 'O assistente está ocupado. Tente novamente.', cut: 'A resposta foi interrompida. Tente novamente.', close: 'Fechar', mn: 'Minimizar', unmn: 'Restaurar', mx: 'Maximizar', unmx: 'Tamanho normal', nt: 'Abrir num novo separador', drag: 'Arraste para mover. As setas também a movem; Shift + setas muda o tamanho. Duplo clique para maximizar.',
       q: { www: ['Que serviço vosso se adequa a uma startup que procura fundos europeus?', 'Como ajudam numa candidatura ao Horizonte Europa?', 'Como funciona o Interreg Espanha-Portugal?'],
            calls: ['Concursos RIA do Cluster 4 sobre IA que encerram antes de abril de 2027', 'Concursos abertos a PME sobre energia limpa', 'Concursos do EIC para startups deep-tech'],
            tenders: ['Concursos de serviços de TI das instituições da UE', 'Concursos públicos em Portugal que encerram este mês', 'Concursos de consultoria em Espanha e França'],
@@ -77,9 +77,18 @@
     '#uaa *{box-sizing:border-box}#uaa-b{background:#233567;color:#fff;border:0;border-radius:999px;padding:12px 18px;font:inherit;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.22);cursor:pointer;display:flex;align-items:center;gap:8px}' +
     '#uaa-b:focus-visible,#uaa button:focus-visible,#uaa a:focus-visible,#uaa input:focus-visible{outline:3px solid #c9a646;outline-offset:2px}' +
     '#uaa-p{display:none;width:min(410px,94vw);height:min(620px,80vh);background:#fff;border:1px solid #e5e7eb;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);flex-direction:column;overflow:hidden}' +
-    '#uaa-h{background:#233567;color:#fff;padding:12px 14px}#uaa-h strong{font-size:15px}#uaa-h small{display:block;color:#dfe5f3;font-size:12px}#uaa-h .r{float:right;display:flex;gap:6px;align-items:center}' +
-    '#uaa-x{background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:0 4px}' +
-    '#uaa-e{background:#c9a646;color:#233567;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}' +
+    '#uaa-p{position:relative}#uaa-h{background:#233567;color:#fff;padding:6px 8px 9px 14px;cursor:move;user-select:none;-webkit-user-select:none;touch-action:none}#uaa-h:focus-visible{outline:3px solid #c9a646;outline-offset:-3px}' +
+    '#uaa-h strong{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#uaa-h small{color:#dfe5f3;font-size:12px}#uaa-h .t,#uaa-h .t2{display:flex;align-items:center;justify-content:space-between;gap:8px}#uaa-h .t2{margin-top:1px}' +
+    '#uaa-h .ctl{display:flex;gap:2px;flex-shrink:0}#uaa-h .ctl button{background:none;border:0;color:#fff;width:30px;height:30px;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}' +
+    '#uaa-h .ctl button:hover{background:rgba(255,255,255,.16)}#uaa-h .ctl svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
+    '.uaa-rz{position:absolute;z-index:3}.uaa-rz[data-d=n]{top:0;left:14px;right:14px;height:6px;cursor:ns-resize}.uaa-rz[data-d=s]{bottom:0;left:14px;right:14px;height:6px;cursor:ns-resize}' +
+    '.uaa-rz[data-d=e]{right:0;top:14px;bottom:14px;width:6px;cursor:ew-resize}.uaa-rz[data-d=w]{left:0;top:14px;bottom:14px;width:6px;cursor:ew-resize}' +
+    '.uaa-rz[data-d=nw]{left:0;top:0;width:14px;height:14px;cursor:nwse-resize}.uaa-rz[data-d=se]{right:0;bottom:0;width:16px;height:16px;cursor:nwse-resize}.uaa-rz[data-d=ne]{right:0;top:0;width:14px;height:14px;cursor:nesw-resize}.uaa-rz[data-d=sw]{left:0;bottom:0;width:14px;height:14px;cursor:nesw-resize}' +
+    '.uaa-rz[data-d=se]:after{content:"";position:absolute;right:3px;bottom:3px;width:8px;height:8px;border-right:2px solid #b6bccb;border-bottom:2px solid #b6bccb}' +
+    '#uaa.free #uaa-p,#uaa.drag #uaa-p{transition:none}#uaa.drag,#uaa.drag *{user-select:none;-webkit-user-select:none}' +
+    '#uaa.max #uaa-p{position:fixed!important;left:10px!important;top:10px!important;width:calc(100vw - 20px)!important;height:calc(100vh - 20px)!important;height:calc(100dvh - 20px)!important}#uaa.max .uaa-rz{display:none}#uaa.max #uaa-m{font-size:16px}' +
+    '#uaa.mini #uaa-p{height:auto!important}#uaa.mini #uaa-m,#uaa.mini #uaa-f,#uaa.mini #uaa-n,#uaa.mini .uaa-rz,#uaa.mini #uaa-h .t2{display:none}#uaa.mini #uaa-h{cursor:pointer;padding-bottom:6px}' +
+    '#uaa-e{background:#c9a646;color:#233567;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer}' +
     '#uaa-m{flex:1;overflow:auto;padding:12px}#uaa-m .msg{margin-top:8px;border-radius:10px;padding:10px 12px;background:#f5f6f8;overflow-wrap:anywhere}#uaa-m .me{background:#233567;color:#fff;margin-left:34px}' +
     '#uaa-m a{color:#233567}#uaa-m .me a{color:#fff}#uaa-s{display:flex;flex-direction:column;gap:6px;margin-top:10px}#uaa-s button{text-align:left;background:#fff;border:1px solid #d7dbe6;border-radius:10px;padding:8px 10px;font:inherit;font-size:13px;color:#233567;cursor:pointer}' +
     '#uaa-s button:hover{border-color:#233567}.uaa-st{color:#6b7280;font-style:italic;font-size:13px}.uaa-src{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px}.uaa-src a{font-size:11px;background:#fff;border:1px solid #e5e7eb;border-radius:999px;padding:2px 8px;text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
@@ -91,17 +100,31 @@
     '#uaa.big.wide #uaa-p{width:min(832px,96vw);height:min(1014px,92vh)}#uaa.big.wide #uaa-m{font-size:16px}' +
     '.uaa-cur{display:inline-block;width:.5em;height:1.05em;margin-left:1px;vertical-align:-.15em;background:#233567;animation:uaab 1s steps(1) infinite}@keyframes uaab{50%{opacity:0}}' +
     '@media (prefers-reduced-motion:reduce){#uaa-p{transition:none}.uaa-cur{animation:none}}' +
-    '@media (max-width:600px){#uaa{right:10px;bottom:10px}#uaa.o{inset:0}#uaa.o #uaa-p{width:100vw;height:100dvh;border-radius:0}}';
+    '@media (max-width:600px){#uaa{right:10px;bottom:10px}#uaa.o{inset:0}#uaa.o #uaa-p{position:relative!important;left:auto!important;top:auto!important;width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0}' +
+    '#uaa-mx,.uaa-rz{display:none!important}#uaa-h{cursor:default}#uaa.o.mini{inset:auto 0 0 0}#uaa.o.mini #uaa-p{height:auto!important}#uaa.o.mini #uaa-h{cursor:pointer}}';
+  var SV = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; };
+  var ICO = { mn: SV('<path d="M5 18h14"/>'), mx: SV('<rect x="4" y="4" width="16" height="16" rx="2"/>'), un: SV('<rect x="4" y="9" width="11" height="11" rx="2"/><path d="M9 9V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-3"/>'),
+    up: SV('<path d="M6 15l6-6 6 6"/>'), nt: SV('<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>'), x: SV('<path d="M6 6l12 12M18 6L6 18"/>') };
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   var w = document.createElement('div'); w.id = 'uaa';
   w.innerHTML = '<button id="uaa-b" type="button" aria-expanded="false" aria-controls="uaa-p"><span aria-hidden="true">💬</span>' + T.open + '</button>' +
-    '<div id="uaa-p" role="dialog" aria-label="' + T.name + '"><div id="uaa-h"><span class="r"><a id="uaa-e" target="_blank" rel="noopener" href="' + BOOK + '">' + T.expert + ' ↗</a>' +
-    '<button id="uaa-x" type="button" aria-label="' + T.close + '">×</button></span><strong>' + T.name + ' <span style="color:#c9a646">· IA</span></strong><small>' + T.ai + '</small></div>' +
+    '<div id="uaa-p" role="dialog" aria-label="' + T.name + '"><div id="uaa-h" tabindex="0" title="' + T.drag + '"><div class="t"><strong>' + T.name + ' <span style="color:#c9a646">· IA</span></strong><span class="ctl">' +
+    '<button id="uaa-mn" type="button" title="' + T.mn + '" aria-label="' + T.mn + '">' + ICO.mn + '</button><button id="uaa-mx" type="button" title="' + T.mx + '" aria-label="' + T.mx + '">' + ICO.mx + '</button>' +
+    '<button id="uaa-nt" type="button" title="' + T.nt + '" aria-label="' + T.nt + '">' + ICO.nt + '</button><button id="uaa-x" type="button" title="' + T.close + '" aria-label="' + T.close + '">' + ICO.x + '</button></span></div>' +
+    '<div class="t2"><small>' + T.ai + '</small><a id="uaa-e" target="_blank" rel="noopener" href="' + BOOK + '">' + T.expert + ' ↗</a></div></div>' +
     '<div id="uaa-m" aria-live="polite"></div><form id="uaa-f"><label for="uaa-i" style="position:absolute;left:-9999px">' + T.ph + '</label><input id="uaa-i" maxlength="1000" autocomplete="off" placeholder="' + T.ph + '"><button type="submit">' + T.send + '</button></form>' +
-    '<div id="uaa-n">' + T.foot + ' <a href="' + PRIV + '" target="_blank" rel="noopener">' + T.privacy + '</a></div></div>';
+    '<div id="uaa-n">' + T.foot + ' <a href="' + PRIV + '" target="_blank" rel="noopener">' + T.privacy + '</a></div>' +
+    ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'].map(function (d) { return '<div class="uaa-rz" data-d="' + d + '" aria-hidden="true"></div>'; }).join('') + '</div>';
   if (lang === 'en') w.innerHTML = w.innerHTML.replace('· IA', '· AI');
   document.body.appendChild(w);
   var $ = function (id) { return document.getElementById(id); };
+  // «Open in a new tab»: the same page opens in a new tab with #uaa-tab and the chat maximised; the conversation is handed over through localStorage
+  var TAB = location.hash === '#uaa-tab';
+  if (TAB) {
+    try { var hx = JSON.parse(localStorage.getItem('uaa-x') || 'null'); localStorage.removeItem('uaa-x');
+      if (hx && Date.now() - hx.t < 120000) { sessionStorage.setItem('uaa-h', JSON.stringify(hx.h || [])); if (hx.s) sessionStorage.setItem('uaa-s', hx.s); } } catch (e) {}
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  }
   var b = $('uaa-b'), p = $('uaa-p'), m = $('uaa-m'), f = $('uaa-f'), inp = $('uaa-i'), busy = 0, H = [];
   try { H = JSON.parse(sessionStorage.getItem('uaa-h') || '[]'); } catch (e) { H = []; }
   // random code of this conversation (no personal data): groups the questions of one chat in the anonymous log
@@ -113,9 +136,96 @@
   var wide = 0, big = 0, topicQ = '';
   // big: the panel grows 30% once the assistant starts answering (easier reading); back to normal size when closed
   var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function cls() { var open = p.style.display === 'flex'; w.className = (open ? 'o' : '') + (open && wide ? ' wide' : '') + (open && big ? ' big' : ''); }
-  function toggle(open) { if (!open) big = 0; p.style.display = open ? 'flex' : 'none'; b.style.display = open ? 'none' : ''; cls(); b.setAttribute('aria-expanded', open ? 'true' : 'false'); if (open) inp.focus(); else b.focus(); }
+  // window controls: the visitor can drag the panel by its title bar, resize it from any edge or corner, minimise it to the title bar,
+  // maximise it to the whole screen or open it in a new tab. Size and position are kept for the visit (sessionStorage, per tab).
+  // On phones (600 px or less) the open chat fills the screen; minimise leaves a bar at the bottom.
+  var G = null, mx = 0, mini = 0;   // G: {x, y, w, h} once the visitor moves or resizes the panel; mx: maximised; mini: minimised
+  try { var gs = JSON.parse(sessionStorage.getItem('uaa-g') || 'null'); if (gs) { G = gs.g && gs.g.w ? gs.g : null; mx = gs.max ? 1 : 0; } } catch (e) {}
+  if (TAB) mx = 1;
+  function keep() { try { sessionStorage.setItem('uaa-g', JSON.stringify({ g: G, max: mx })); } catch (e) {} }
+  function phone() { return window.matchMedia ? window.matchMedia('(max-width:600px)').matches : window.innerWidth <= 600; }
+  function clamp() {
+    if (!G) return; var vw = window.innerWidth, vh = window.innerHeight, mw = Math.min(300, vw), mh = Math.min(260, vh);
+    G.w = Math.round(Math.max(mw, Math.min(G.w, vw))); G.h = Math.round(Math.max(mh, Math.min(G.h, vh)));
+    G.x = Math.round(Math.min(Math.max(G.x, 80 - G.w), vw - 80)); G.y = Math.round(Math.min(Math.max(G.y, 0), vh - 44));
+  }
+  function place() {
+    var s = p.style;
+    if (G && !phone()) { clamp(); s.position = 'fixed'; s.left = G.x + 'px'; s.top = G.y + 'px'; s.width = G.w + 'px'; s.height = G.h + 'px'; }
+    else { s.position = s.left = s.top = s.width = s.height = ''; }
+  }
+  function btn(id, ico, t) { var x = $(id); x.innerHTML = ico; x.title = t; x.setAttribute('aria-label', t); }
+  function cls() {
+    var open = p.style.display === 'flex';
+    w.className = (open ? 'o' : '') + (open && wide ? ' wide' : '') + (open && big ? ' big' : '') + (G ? ' free' : '') + (open && mx && !mini ? ' max' : '') + (open && mini ? ' mini' : '');
+    place(); btn('uaa-mn', mini ? ICO.up : ICO.mn, mini ? T.unmn : T.mn); btn('uaa-mx', mx && !mini ? ICO.un : ICO.mx, mx && !mini ? T.unmx : T.mx);
+  }
+  function toggle(open) { if (!open) { big = 0; mini = 0; } p.style.display = open ? 'flex' : 'none'; b.style.display = open ? 'none' : ''; cls(); b.setAttribute('aria-expanded', open ? 'true' : 'false'); if (open) inp.focus(); else b.focus(); }
+  function setMini(v) { mini = v ? 1 : 0; if (!mini && G && G.y + G.h > window.innerHeight) G.y = Math.max(0, window.innerHeight - G.h); cls(); if (!mini) { keep(); inp.focus(); } }
+  function setMax(v) { mx = v ? 1 : 0; mini = 0; cls(); keep(); }
   b.onclick = function () { toggle(true); }; $('uaa-x').onclick = function () { wide = 0; toggle(false); };
+  $('uaa-mn').onclick = function () { setMini(!mini); };
+  $('uaa-mx').onclick = function () { setMax(!mx); };
+  $('uaa-nt').onclick = function () {
+    try { localStorage.setItem('uaa-x', JSON.stringify({ t: Date.now(), h: H.slice(-12), s: SID })); } catch (e) {}
+    var nw = window.open(location.pathname + location.search + '#uaa-tab', '_blank');
+    if (nw) { wide = 0; toggle(false); }
+  };
+  // freeze the panel where it is now, so that moving or resizing starts from what the visitor sees
+  function own() { if (!G) { var r = p.getBoundingClientRect(); G = { x: r.left, y: r.top, w: r.width, h: r.height }; big = 0; wide = 0; } }
+  var hd = $('uaa-h'), drag = null;
+  function down(e, d) {
+    if (phone() || (e.button !== undefined && e.button !== 0)) return;
+    if (!d && e.target.closest && e.target.closest('button,a,input')) return;
+    var r = p.getBoundingClientRect();
+    drag = { d: d, sx: e.clientX, sy: e.clientY, r: { x: r.left, y: r.top, w: r.width, h: r.height }, moved: 0, id: e.pointerId };
+    try { e.target.setPointerCapture(e.pointerId); } catch (_) {}
+    if (d) e.preventDefault();
+  }
+  function move(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.sx, dy = e.clientY - drag.sy, r = drag.r, d = drag.d;
+    if (!drag.moved) {
+      if (Math.abs(dx) + Math.abs(dy) < 5) return; drag.moved = 1;
+      if (!d && (mx || mini)) {   // dragging a maximised or minimised window: it comes back to a normal window under the pointer
+        var gw = G ? G.w : Math.min(410, window.innerWidth), gh = G ? G.h : Math.min(620, Math.round(window.innerHeight * 0.8));
+        G = { x: mx ? e.clientX - gw / 2 : r.x, y: mx ? e.clientY - 20 : r.y, w: gw, h: gh }; mx = 0; big = 0; wide = 0;
+      } else own();
+      r = drag.r = { x: G.x, y: G.y, w: G.w, h: G.h }; dx = e.clientX - drag.sx; dy = e.clientY - drag.sy;
+      if (!d && mini) { drag.sx = e.clientX; drag.sy = e.clientY; dx = dy = 0; }
+    }
+    var vw = window.innerWidth, vh = window.innerHeight, mw = Math.min(300, vw), mh = Math.min(260, vh), n = { x: r.x, y: r.y, w: r.w, h: r.h };
+    if (!d) { n.x = r.x + dx; n.y = r.y + dy; }
+    else {
+      if (d.indexOf('e') >= 0) n.w = Math.max(mw, Math.min(r.w + dx, vw - r.x));
+      if (d.indexOf('s') >= 0) n.h = Math.max(mh, Math.min(r.h + dy, vh - r.y));
+      if (d.indexOf('w') >= 0) { n.w = Math.max(mw, Math.min(r.w - dx, r.x + r.w)); n.x = r.x + r.w - n.w; }
+      if (d.indexOf('n') >= 0) { n.h = Math.max(mh, Math.min(r.h - dy, r.y + r.h)); n.y = r.y + r.h - n.h; }
+    }
+    G = n; cls(); w.className += ' drag';
+  }
+  function up(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var was = drag; drag = null; cls();
+    if (was.moved) keep(); else if (!was.d && mini) setMini(0);   // a click on the minimised bar opens it again
+  }
+  hd.addEventListener('pointerdown', function (e) { down(e, ''); });
+  hd.addEventListener('pointermove', move); hd.addEventListener('pointerup', up); hd.addEventListener('pointercancel', up);
+  hd.addEventListener('dblclick', function (e) { if (phone() || (e.target.closest && e.target.closest('button,a'))) return; if (mini) setMini(0); else setMax(!mx); });
+  Array.prototype.forEach.call(p.querySelectorAll('.uaa-rz'), function (z) {
+    z.addEventListener('pointerdown', function (e) { down(e, z.getAttribute('data-d')); });
+    z.addEventListener('pointermove', move); z.addEventListener('pointerup', up); z.addEventListener('pointercancel', up);
+  });
+  // keyboard: with the title bar focused, arrows move the window and Shift + arrows resize it
+  hd.addEventListener('keydown', function (e) {
+    var k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (e.target !== hd) return;
+    if (e.key === 'Enter' && mini) { e.preventDefault(); setMini(0); return; }
+    if (!k || phone() || mx || mini) return; e.preventDefault(); own();
+    if (e.shiftKey) { G.w += k[0] * 30; G.h += k[1] * 30; } else { G.x += k[0] * 30; G.y += k[1] * 30; }
+    cls(); keep();
+  });
+  window.addEventListener('resize', function () { if (p.style.display === 'flex') cls(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && p.style.display === 'flex') toggle(false); });
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ext(u) { return !/^https?:\/\/([a-z0-9-]+\.)*ullswaterinvestments\.com(\/|$)/i.test(u); }
@@ -156,6 +266,7 @@
   window.UAA = { open: function () { toggle(true); }, ask: function (q, o) { o = o || {}; if (o.wide) wide = 1; toggle(true); inp.value = String(q || '').slice(0, 1000); topicQ = o.topic ? inp.value.trim() : ''; if (!busy) ask(); } };
   var pending = window.UAA_Q || []; window.UAA_Q = { push: function (x) { if (x && x.push) window.UAA.ask(x[0], x[1]); else window.UAA.ask(x); } };
   if (pending.length) setTimeout(function () { window.UAA_Q.push(pending[pending.length - 1]); }, 0);
+  else if (TAB) toggle(true);
   function ask() {
     var q = inp.value.trim(); if (!q || busy) return; busy = 1; inp.value = '';
     var sg = $('uaa-s'); if (sg) sg.remove();
