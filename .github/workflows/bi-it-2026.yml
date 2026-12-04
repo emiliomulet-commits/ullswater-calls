@@ -1,0 +1,82 @@
+name: BI Italia - database of IT tenders 2026 (ANAC, no AI) and load into Azure SQL
+
+# Reads every 2026 call for tender and result notice from ANAC Pubblicità Legale, keeps the IT tenders
+# (tenders/bi_it/build_db_it_2026.py) and loads them into Azure SQL licitaciones_ti next to Spain (it_* tables and the
+# *_pais views, tenders/bi_it/load_azure_it.py). Runs every Monday and by hand. The Azure part runs only from main
+# (the Azure sign-in trusts main and the BI branch); on other branches it builds the database and keeps it as an artifact.
+on:
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["tenders/bi_it/**", ".github/workflows/bi-it-2026.yml"]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: bi-it-2026-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q openpyxl
+      - name: Notices already read (closed months are not read again)
+        uses: actions/cache@v4
+        with:
+          path: .cache/bi_it
+          key: bi-it-${{ github.run_id }}
+          restore-keys: bi-it-
+      - name: Read ANAC (2026, calls and results)
+        env: { PYTHONUNBUFFERED: "1" }
+        run: python tenders/bi_it/build_db_it_2026.py fetch .cache/bi_it
+      - name: Build the database
+        run: python tenders/bi_it/build_db_it_2026.py build .cache/bi_it out
+      - uses: actions/upload-artifact@v4
+        with: { name: "bi-it-2026", path: out, retention-days: 90 }
+      - name: Summary
+        run: python -c "import json;d=json.load(open('out/resumen.json'));print(json.dumps({k:v for k,v in d.items() if k!='top_ganadores'},ensure_ascii=False,indent=1))" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Azure secrets present?
+        id: s
+        if: github.ref == 'refs/heads/main'
+        env:
+          A: ${{ secrets.AZURE_SQL_SERVER }}
+          B: ${{ secrets.AZURE_SQL_USER }}
+          C: ${{ secrets.AZURE_SQL_PASSWORD }}
+        run: if [ -n "$A" ] && [ -n "$B" ] && [ -n "$C" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "Faltan los secretos de Azure."; fi
+      - name: ODBC driver
+        if: steps.s.outputs.ok == '1'
+        run: |
+          if ! odbcinst -q -d 2>/dev/null | grep -q "ODBC Driver 18"; then
+            curl -sSL https://packages.microsoft.com/keys/microsoft.asc | sudo tee /etc/apt/trusted.gpg.d/microsoft.asc >/dev/null
+            curl -sSL "https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/prod.list" | sudo tee /etc/apt/sources.list.d/mssql-release.list >/dev/null
+            sudo apt-get update -q && sudo ACCEPT_EULA=Y apt-get install -y -q msodbcsql18 unixodbc-dev >/dev/null
+          fi
+          pip install -q pyodbc
+      - name: Open the Azure SQL firewall for this runner only
+        if: steps.s.outputs.ok == '1'
+        uses: ./.github/actions/azure-sql-open
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          server: ${{ secrets.AZURE_SQL_SERVER }}
+      - name: Load Italy into Azure SQL
+        if: steps.s.outputs.ok == '1'
+        env:
+          AZURE_SQL_SERVER: ${{ secrets.AZURE_SQL_SERVER }}
+          AZURE_SQL_USER: ${{ secrets.AZURE_SQL_USER }}
+          AZURE_SQL_PASSWORD: ${{ secrets.AZURE_SQL_PASSWORD }}
+        run: python tenders/bi_it/load_azure_it.py out/licitaciones_ti_it_2026.sqlite
+      - name: Close the Azure SQL firewall (always)
+        if: always() && steps.s.outputs.ok == '1'
+        uses: ./.github/actions/azure-sql-close
