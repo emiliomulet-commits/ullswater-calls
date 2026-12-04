@@ -468,7 +468,7 @@ def tender_page(x, lang):
     hu = help_url(x.get("ref") or x["id"], path)
     body = f"""<main><section class="hero"><div class="wrap"><div class="crumbs"><a href="{t['home']}">{t['crumbs_home']}</a> › <a href="{t['ctry']}eu/">{escape(country('EU', lang))}</a></div>
 <p class="kicker">{escape(x.get('buyer') or '')}</p><h1>{escape(x['title'])}</h1>
-<div class="actions"><a class="btn" href="{escape(hu)}" target="_blank" rel="noopener">{t['help']}</a><a class="btn ghost" href="{escape(x['url'])}" target="_blank" rel="noopener">{t['portal']}</a></div>
+<div class="actions"><a class="btn" data-presentate href="{escape(hu)}" target="_blank" rel="noopener">{t['help']}</a><a class="btn ghost" href="{escape(x['url'])}" target="_blank" rel="noopener">{t['portal']}</a></div>
 <p class="help-next">{t['help_next']}</p></div></section>
 <div class="wrap"><dl class="dl">{dl}</dl>{f'<section class="sec"><h2>{t["summary"]}</h2><p>{escape(x["summary"])}</p></section>' if x.get('summary') else ''}
 {why_box(lang)}<p class="disc">{t['about']}</p></div></main>"""

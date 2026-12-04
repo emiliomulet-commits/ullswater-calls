@@ -1840,6 +1840,14 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
     } catch (e) {}
   }
   window.UAA_EVENT = ev;
+  // Audit item 31: count clicks on any «Book a meeting» link (Outlook booking page) and on «Apply with our support», with the page they came from
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || a.id === 'uaa-e') return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('/bookwithme/') > -1) ev('reunion', (a.textContent || '').trim().slice(0, 60));
+    else if (a.classList.contains('help') || a.hasAttribute('data-presentate')) ev('presentate', (a.textContent || '').trim().slice(0, 60));
+  }, true);
   function save() { try { sessionStorage.setItem('uaa-h', JSON.stringify(H.slice(-12))); } catch (e) {} }
   var wide = 0, big = 0, topicQ = '';
   // big: the panel grows 30% once the assistant starts answering (easier reading); back to normal size when closed
