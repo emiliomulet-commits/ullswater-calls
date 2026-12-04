@@ -1240,7 +1240,7 @@ def main():
     ids = [x.strip() for x in os.environ.get("FICHA_IDS", "").split(",") if x.strip()]
     if os.environ.get("FICHA_IDS_FILE"):  # a JSON list of ids; FICHA_SHARD="i/n" keeps every n-th one from i
         ids = [str(x) for x in json.loads(Path(os.environ["FICHA_IDS_FILE"]).read_text(encoding="utf-8"))]
-        if os.environ.get("FICHA_REVISAR", "") not in ("1", "true", "yes") and os.environ.get("FICHA_REDO", "") not in ("1", "true", "yes"):
+        if all(os.environ.get(k, "") not in ("1", "true", "yes") for k in ("FICHA_REVISAR", "FICHA_REDO", "FICHA_CORREGIR")):
             ids = [x for x in ids if not ((FICHAS / x / "ficha.json").exists() and (FICHAS / x / "ficha.pdf").exists())]
         if os.environ.get("FICHA_SHARD"):
             i, n = map(int, os.environ["FICHA_SHARD"].split("/"))
@@ -1336,6 +1336,9 @@ def main():
             sys.exit("The Claude API rejects ANTHROPIC_API_KEY (401): the key in GitHub secrets is not valid")
     if ids and os.environ.get("FICHA_COLLECT_MINUTES"):  # do not spend the whole run looking for tenders: go with what was found
         BUDGET_END[0] = time.time() + 60 * float(os.environ["FICHA_COLLECT_MINUTES"])
+    if os.environ.get("FICHA_CORREGIR", "") in ("1", "true", "yes"):  # DeepSeek corrects its old fichas (tools/corregir_deepseek.py)
+        import corregir_deepseek
+        return corregir_deepseek.main()
     items = by_ids(ids) if ids else candidates(int(os.environ.get("FICHA_N", "10")))
     system = system_prompt()
     if os.environ.get("FICHA_PACE_SECONDS"):
