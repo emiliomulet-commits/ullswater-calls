@@ -2,252 +2,239 @@
 
 ## 1. Esta licitación de la Diputación de Málaga (licencias de software CAD, id 20906320): analiza licitaciones pasadas parecidas, quién se presentó, quién ganó y por qué, y qué probabilidad hay de que esas empresas se presenten y ganen.
 
-*Página es tenders.ullswaterinvestments.com/es/espana/ · herramientas: analyze_competition_spain, get_tender_spain_ficha · 10.5 s · 0.0848 $*
+*Página es tenders.ullswaterinvestments.com/es/espana/ · herramientas: analyze_competition_spain, get_tender_spain_ficha · 10.7 s · 0.0897 $*
 
-Las empresas que ganan estos contratos son revendedores de Autodesk. No puedo decir con datos por qué ganaron: ninguna de las 40 licitaciones parecidas tiene lista de licitadores leída, así que solo conozco al ganador.
+Las empresas que más ganan en licitaciones parecidas son revendedores de Autodesk, sobre todo del grupo Seidor. No puedo darte la probabilidad de que se presenten a esta, porque no hay listas de licitadores. Esta es la [ficha de la licitación](https://tenders.ullswaterinvestments.com/es/espana/licitacion/20906320/): 391.286,50 € sin IVA, cierra el 11/12/2026.
 
-**Mercado (40 licitaciones CAD desde 2019):** 2,3 ofertas de media por lote, 10 con oferta única y una baja media del 14,1 %.
+**Mercado.** He comparado 40 licitaciones CAD y software similares desde 2019. Tuvieron 2,3 ofertas de media por lote, 10 con una sola oferta y una baja media del 14,1 %.
 
-**Ganadores recurrentes** (tasa de victoria suavizada, sobrestimada porque no se ven las derrotas):
-- Seidor (Solutions, Tech y SA): 10 victorias. Ganó la Universidad de Granada (96.877 €) y la DGRCC (62.375 €). Tasa estimada: 88 % para Seidor Solutions y 80 % para Seidor Tech.
-- Semiconductores y Sistemas: 4 victorias, entre ellas Mijas 2025 con una baja del 38,4 %. Tasa estimada: 83 %.
-- NTI CAD Systems: 3 victorias, entre ellas Guadalajara con una baja del 34 %. Tasa estimada: 80 %.
-- Seys Cad (80 %) y Graitec (75 %) completan el grupo.
+**Ganadores recurrentes** (ganadas / apariciones, tasa de victoria estimada):
+- Seidor Solutions: 6/6 (88 %). Otras entidades Seidor (Seidor Tech, Seidor SA) suman 4 victorias más.
+- Semiconductores y Sistemas: 4/4 (83 %).
+- Seys Cad Systems, NTI Cad Systems y Seidor Tech: 3/3 cada una (80 %).
 
-**Probabilidad de que se presenten:** no puedo calcularla, porque no hay listas de licitadores. Por tamaño y por el requisito Autodesk, es razonable esperar a Seidor y a Semiconductores. Es una inferencia mía, no un dato.
+**Por qué ganan.** Solo se conoce al ganador de cada una, no los demás licitadores ni sus puntuaciones. Aun así, la ficha de esta licitación da pistas:
+- Solo admite productos Autodesk, así que compiten sobre todo revendedores oficiales.
+- El precio vale 60 de 100 puntos; los plazos de instalación (<20 días) y de resolución de incidencias (<6 h) valen 20 cada uno.
+- Las bajas ganadoras fueron del 1 % al 38 %.
 
-**Por qué importa aquí:** este contrato es mucho mayor que casi todos los comparables (391.286,50 € sin IVA frente a 8.000–140.000 €). El precio pesa 60 puntos, y la instalación en menos de 20 días y las incidencias en menos de 6 horas pesan 20 puntos cada una. Solo se admite Autodesk.
+Las tasas están sobrestimadas porque no consta cuándo perdieron. Son frecuencias históricas sobre muestras pequeñas, no predicciones.
 
-Detalle completo en la [ficha de la licitación](https://tenders.ullswaterinvestments.com/es/espana/licitacion/20906320/). Son frecuencias históricas sobre muestras pequeñas, no predicciones.
+Si quieres preparar la oferta, puedo pasarte el enlace a un experto de Ullswater.
 
 ---
 
 ## 2. ¿Quién suele ganar contratos parecidos a este y con qué rebaja? ¿Tengo posibilidades si soy una pyme?
 
-*Página es tenders.ullswaterinvestments.com/es/espana/licitacion/21008274/ · herramientas: get_tender_spain_ficha, analyze_competition_spain · 7.7 s · 0.0863 $*
+*Página es tenders.ullswaterinvestments.com/es/espana/licitacion/21008274/ · herramientas: get_tender_spain_ficha, analyze_competition_spain · 10.4 s · 0.0921 $*
 
-Para este contrato no hay un histórico directo fiable. Los 40 contratos "parecidos" de la base (TI 2019-2026) son sobre todo soporte de aplicaciones de la Generalitat Valenciana, no redes ni centros de datos.
+**Con la historia que tengo, no puedo decirte con fiabilidad quién gana contratos como este.** Las 40 licitaciones "parecidas" que devuelve la base (IT 2019-2026) lo son poco. Casi todas son soporte de aplicaciones de la Generalitat Valenciana, no redes de un operador ferroviario. Solo una tiene lista de ofertantes.
 
-- **Quién gana:** en esos contratos aparecen Prosodie, Indra, Laberit, NTT Data y Sopra Steria. En ADIF, los proveedores TI con más lotes son Indra, NTT Data, Thales y Cos Mantenimiento.
-- **Rebaja:** la media es del 14,4 %, con 2,5 ofertas por lote y 26 de 40 lotes con una sola oferta. Aquí la rebaja real será pequeña, porque 320.855,61 € son fijos (PCAP p. 16).
-- **Pyme:** es difícil en solitario. Se piden 2.250.000 € de facturación, ISO 20000/27001, ENS alto y CMMI-3, 15 técnicos de plantilla y acreditaciones de Cisco, F5, Palo Alto y otras (PCAP pp. 4-12, 24). Solo es viable en UTE o con subcontratistas autorizados por ADIF.
+- **Mercado:** media de 2,5 ofertas por lote, 26 de las 40 con una sola oferta y baja media del 14,4 %. Las bajas van del 0 % al 58 %, así que la media dice poco.
+- **Ganadores recurrentes en ADIF (IT en general):** Indra, NTT Data y Thales. En las parecidas aparecen Prosodie, Indra, Laberit, NTT Data y Sopra Steria. Son muestras pequeñas y no predicen nada.
+- **Margen de baja aquí:** el precio vale 40 puntos, pero 320.855,61 € de los 750.000 € son una partida fija. Solo se puede bajar la Partida 1, de 429.144,39 € (PCAP 16).
 
-Dudas del pliego: [pregunta a ADIF antes del 27 de diciembre](https://tenders.ullswaterinvestments.com/es/espana/licitacion/21008274/).
+**Para una pyme es difícil sola.** Se exige facturación de 2.250.000 €/año (PCAP 4), ISO 9001/14001/20000/27001, ENS alto y CMMI-3 (PCAP 4–5), y 15 técnicos en plantilla con CCIE/CCNP (PCAP 5–12). Además, el mejor clasificado o sus subcontratistas deben acreditar ser partner de Cisco, F5, Palo Alto, HPE/Aruba, Juniper, Infoblox y Huawei (PCAP 24). La ficha la valora como viable para pymes solo en UTE o con subcontratistas autorizados por ADIF. En UTE se suman las cifras de negocio.
 
-Puedes [hablar con un experto de Tender Readiness](https://www.ullswaterinvestments.com/tender-readiness/) para decidir si presentarte o buscar socios.
+Puedes preguntar a ADIF hasta el 27/12/2026. El plazo de oferta termina el 8/01/2027 a las 13:00. Revisa los pliegos en la [ficha de la licitación](https://tenders.ullswaterinvestments.com/es/espana/licitacion/21008274/). Si quieres ayuda para decidir si presentarte y con qué socios, tienes [Tender Readiness](https://www.ullswaterinvestments.com/tender-readiness/).
 
 ---
 
 ## 3. ¿Qué empresas han ganado más contratos de ciberseguridad en Andalucía desde 2022?
 
-*Página es www.ullswaterinvestments.com/es/ · herramientas: tender_stats_spain · 5.3 s · 0.0291 $*
+*Página es www.ullswaterinvestments.com/es/ · herramientas: tender_stats_spain, tender_stats_spain · 6.4 s · 0.0326 $*
 
-Según la base de licitaciones TI/digitales (2022–2026, importes sin IVA), en Andalucía hay 166 lotes de ciberseguridad adjudicados en 105 licitaciones, por unos 90,6 M€ en total. Las empresas con más lotes ganados son:
+Entre 2022 y 2026 hay 166 lotes adjudicados de ciberseguridad en Andalucía (105 licitaciones, 90,6 M€ sin IVA). Las empresas con más lotes ganados son:
 
-- **Telefónica Soluciones de Informática y Comunicaciones de España**: 15 lotes, 2,92 M€ (8 con una sola oferta).
-- **Innovaciones Tecnológicas del Sur**: 13 lotes, 6,48 M€ (pyme; 11 lotes como pyme).
-- **PricewaterhouseCoopers Asesores de Negocios**: 7 lotes, 4,45 M€, con una baja media del 33,8 %.
-- **Inetum España**: 6 lotes, 1,12 M€.
-- **Einzelnet Systems**: 5 lotes, 0,44 M€.
+- **Telefónica Soluciones de Informática y Comunicaciones**: 15 lotes, 2,9 M€. 8 de ellos con una sola oferta.
+- **Innovaciones Tecnológicas del Sur**: 13 lotes, 6,5 M€. Es pyme en 11 de sus lotes.
+- **PricewaterhouseCoopers Asesores de Negocios**: 7 lotes, 4,4 M€. Todos con un único comprador y una baja media del 33,8 %.
+- **Inetum España**: 6 lotes, 1,1 M€.
+- **Einzelnet Systems**: 5 lotes, 0,4 M€.
 
-Por importe, también destacan Sistemas Informáticos Abiertos (4 lotes, 4,10 M€) e Ingenia (4 lotes, 2,35 M€). Los nombres se agrupan tal como los escribe cada comprador, así que puede haber pequeñas variaciones.
-
-Si quieres competir en estas licitaciones, mira las [licitaciones abiertas en Andalucía](https://tenders.ullswaterinvestments.com/es/espana/) o nuestro servicio de [Tender Readiness](https://www.ullswaterinvestments.com/tender-readiness/).
+Por importe, también destaca Sistemas Informáticos Abiertos (4 lotes, 4,1 M€). La búsqueda es por palabra clave «ciberseguridad» en licitaciones TIC. Los nombres se agrupan tal como los escribe cada comprador, así que puede haber pequeñas variaciones. Para ver las licitaciones abiertas ahora, puedes consultar el [buscador de licitaciones en España](https://tenders.ullswaterinvestments.com/es/espana/).
 
 ---
 
 ## 4. ¿Cuánto ha adjudicado el Ayuntamiento de Sevilla en informática y a quién?
 
-*Página es www.ullswaterinvestments.com/es/ · herramientas: tender_stats_spain, tender_stats_spain · 8.7 s · 0.0327 $*
+*Página es www.ullswaterinvestments.com/es/ · herramientas: tender_stats_spain, tender_stats_spain · 6.7 s · 0.0328 $*
 
-Entre 2019 y 2026, los compradores que coinciden con «Ayuntamiento de Sevilla» adjudicaron **57.772.985 €** (sin IVA) en informática y digital. Son 537 lotes en 411 licitaciones. El descuento medio fue del 11,2 % y cada lote recibió 3,3 ofertas de media.
+Entre 2019 y 2026 se han adjudicado **57,77 M€** (sin IVA) en **537 lotes** de **411 licitaciones** de informática y servicios digitales. El filtro por nombre puede incluir organismos del entorno municipal, no solo el Ayuntamiento.
 
-Principales adjudicatarios:
-- **Orange Espagne**: 9.832.617 € en 8 lotes.
-- **Telefónica Soluciones de Informática y Comunicaciones**: 4.774.914 € en 13 lotes.
-- **UTE Telefónica de España – Magtel**: 3.317.594 € en 2 lotes.
-- **Guadaltel**: 3.016.832 € en 12 lotes. 8 de ellos tuvieron una sola oferta.
-- **AOSSA Global**: 2.972.457 € en 2 lotes.
+Mayores adjudicatarios por importe:
+- **Orange Espagne**: 9,83 M€ en 8 lotes.
+- **Telefónica Soluciones de Informática y Comunicaciones**: 4,77 M€ en 13 lotes.
+- **UTE Telefónica de España – Magtel**: 3,32 M€ en 2 lotes.
+- **Guadaltel**: 3,02 M€ en 12 lotes. En 8 de ellos fue la única oferta.
+- **AOSSA Global**: 2,97 M€ en 2 lotes. Además, la UTE Alojamiento Social Doc 2001 – AOSSA sumó 2,45 M€.
 
-Por año, 2020 fue el de mayor volumen hasta 2025, con 13,4 M€. En 2026 ya van 15,0 M€ en 59 lotes.
+Por año, 2020 fue el de mayor importe (13,4 M€) y 2026 lleva 15,0 M€. La baja media es del 11,2 % y la media de ofertas por lote es de 3,3.
 
-La cifra solo cubre licitaciones de informática, telecomunicaciones y servicios digitales. Además, la búsqueda por nombre puede incluir otros organismos municipales: cada año aparecen entre 4 y 6 compradores distintos.
-
-Puedes ver tus opciones de licitación en [Tender Finder España](https://tenders.ullswaterinvestments.com/es/espana/).
+Datos de licitaciones de TIC y servicios digitales, no de otros sectores. Para ver las que están abiertas ahora, consulta el [buscador de licitaciones de España](https://tenders.ullswaterinvestments.com/es/espana/).
 
 ---
 
 ## 5. Dame el historial de Indra en licitaciones públicas: dónde gana, cuánto y contra quién compite.
 
-*Página es www.ullswaterinvestments.com/es/ · herramientas: company_tenders_spain · 6.9 s · 0.0447 $*
+*Página es www.ullswaterinvestments.com/es/ · herramientas: company_tenders_spain · 6.7 s · 0.0462 $*
 
-Esto es lo que muestra el historial de **Indra** en licitaciones públicas españolas de TI y digitales (2019‑2026, importes sin IVA). Agrupa Indra Soluciones TI, Indra Sistemas y sus UTE.
+Indra (Indra Soluciones TI e Indra Sistemas) ha ganado **2.739 lotes entre 2019 y 2026** en licitaciones de TI y digitales. La base solo cubre ese sector.
 
-**Evolución:** de 167 lotes y 337 M€ en 2019 a unos 330‑375 lotes al año. 2025 es un caso atípico, con 3.453 M€, y 2026 va por 296 lotes y 455 M€. La baja media ronda el 8‑11 %.
+- **Importe:** unos 200–500 M€ al año. En 2025 llegó a **3.453 M€**, por dos contratos enormes: la DGAM de Defensa (2.226 M€, 13 lotes) y la [Agencia Digital de Andalucía](https://tenders.ullswaterinvestments.com/es/espana/) (1.072 M€, 15 lotes). La baja media ronda el 8–11 %.
+- **Dónde:** Comunidad de Madrid (4.033 M€), Andalucía (1.183 M€) y Cataluña (558 M€). En Cataluña destaca el CTTI, con 94 lotes y 510 M€. Otros compradores relevantes son la DGT (180 M€), ENAIRE (164 M€) y Justicia (122 M€).
+- **Compra centralizada (Hacienda):** ha ganado 618 contratos de 10.306 invitaciones, en las que presentó oferta 1.032 veces.
+- **Rivales frecuentes:** Plexus, SCC, NTT Spain, Fujitsu, Devoteam, Acuntia, Telefónica y Vodafone. Cada uno aparece en pocas licitaciones, así que no hay un único competidor.
 
-**Dónde gana (principales compradores):**
-- DGAM (Defensa): 13 lotes, 2.226 M€
-- Agencia Digital de Andalucía: 15 lotes, 1.072 M€
-- CTTI (Generalitat de Catalunya): 94 lotes, 510 M€
-- DGT: 6 lotes, 180 M€
-- ENAIRE: 33 lotes, 164 M€
+Muchas adjudicaciones recientes son mantenimientos de licencias, como Editran, a oferta única y sin baja.
 
-Por regiones lidera la Comunidad de Madrid (4.033 M€), seguida de Andalucía (1.183 M€) y Cataluña (558 M€). En compra centralizada (DGRCC) ha ganado 618 contratos tras ser invitada a 10.306 y ofertar en 1.032.
-
-**Contra quién compite:** los rivales más frecuentes en los informes de evaluación leídos son Plexus, Specialist Computer Centres, NTT Spain, Fujitsu, Devoteam Drago y Acuntia, y en menor medida Telefónica y Vodafone. Muchas de sus adjudicaciones recientes, como las de Editran y las de defensa, tienen una sola oferta.
-
-Los rivales salen de pocos informes de evaluación, así que son orientativos.
+Para ver los rivales en una licitación concreta puedo hacer un análisis de competencia. Si quieres ayuda para licitar, [Tender Readiness](https://www.ullswaterinvestments.com/es/tender-readiness/) es nuestro servicio para eso.
 
 ---
 
 ## 6. ¿Cuál es la baja media en los contratos de mantenimiento de SAP?
 
-*Página es www.ullswaterinvestments.com/es/ · herramientas: tender_stats_spain, tender_stats_spain · 6.1 s · 0.0298 $*
+*Página es www.ullswaterinvestments.com/es/ · herramientas: tender_stats_spain, tender_stats_spain · 5.5 s · 0.0298 $*
 
-La baja media en los contratos de mantenimiento de SAP es del **11 %**. El dato sale de 643 lotes adjudicados (541 licitaciones) entre 2019 y 2026, por un total de unos 888 M€ sin IVA. La media de ofertas por lote es de 2,2.
+La baja media es de aproximadamente **11 %**. Sale de 646 lotes adjudicados en 544 licitaciones de TI de 2019 a 2026, cuyo título incluye «mantenimiento» y «SAP». Las cifras no llevan IVA.
 
-Por año, la baja ha sido:
-- 2026: 15,5 % (2,9 ofertas de media)
-- 2025: 11 %
+Por año:
+- 2026: 15,3 %
+- 2025: 11,2 %
 - 2024: 7,5 %
 - 2023: 10,2 %
 - 2022: 9,7 %
-- 2021: 11,2 %
-- 2020: 10,2 %
-- 2019: 9,8 %
 
-Hay mucha diferencia según quién gane. SAP España gana con una baja media de solo el 1,5 %, casi siempre como oferta única (41 de 42 lotes). Inetum, con 53 lotes, tiene una baja media del 9,1 %.
+La media de ofertas por lote es de 2,2. Muchos lotes tienen una sola oferta: 42 de 115 en 2026 y 55 de 135 en 2025.
 
-La base cubre solo licitaciones de TI y servicios digitales. Puede mezclar contratos de mantenimiento industrial cuyo título contiene "SAP", como los adjudicados a COS Mantenimiento o a SEMI. Si quieres, puedo afinar la búsqueda por comprador o región. Para analizar un concurso concreto, puedes usar el [Tender Finder](https://tenders.ullswaterinvestments.com/es/).
+El resultado tiene dos matices:
+- La búsqueda exige que aparezcan ambas palabras en el título, no la frase exacta, así que puede incluir contratos de mantenimiento no relacionados con SAP.
+- Cuando el adjudicatario es SAP España, la baja baja a un 1,5 % de media, con oferta única en 41 de 42 lotes. Es lo habitual en licencias y mantenimiento del propio fabricante.
+
+Si quieres, puedo afinar por comunidad, organismo o importe.
 
 ---
 
 ## 7. ¿Qué pymes ganan más contratos de desarrollo de software en la Comunidad de Madrid?
 
-*Página es www.ullswaterinvestments.com/es/ · herramientas: tender_stats_spain · 6.7 s · 0.0297 $*
+*Página es www.ullswaterinvestments.com/es/ · herramientas: tender_stats_spain · 6.4 s · 0.0294 $*
 
-Por importe adjudicado, estas son las pymes con más volumen en desarrollo de software en la Comunidad de Madrid. Los datos cubren licitaciones TIC publicadas entre 2019 y 2026, y los importes van sin IVA:
+Según nuestra base de licitaciones TIC adjudicadas (2019-2026, desarrollo y servicios TIC, importes sin IVA), estas son las pymes con más lotes ganados en compradores de la Comunidad de Madrid:
 
-- **Expretio Technologies**: 12,6 M€ en 2 lotes, ambos con oferta única.
-- **TRC Informática**: 10,6 M€ en 8 lotes.
-- **Crosspoint SAU**: 10,5 M€ en 18 lotes.
-- **Procesia Proyectos y Servicios**: 10,3 M€ en 24 lotes, con una baja media del 48,7 %.
-- **Izertis**: 9,3 M€ en 7 lotes.
+- **Guadaltel, S.A.**: 58 lotes, 8,2 M€. El 71 % de ellos (41) se adjudicó con una sola oferta.
+- **NETCheck S.A.**: 53 lotes, 6,0 M€. Baja media del 39,5 % y 6,9 ofertas de media.
+- **INBONIS SA**: 41 lotes, 0,57 M€. Todos con una única oferta y sin baja.
+- **Asac Comunicaciones, S.L.**: 38 lotes, 5,0 M€.
+- **Memorándum Multimedia, S.L.**: 28 lotes, 3,3 M€. Baja media del 32 %.
 
-Por número de lotes destaca **Guadaltel**: 58 lotes y 8,2 M€, casi todos con una sola oferta. **Libnova** tiene 27 lotes y 7,8 M€.
+Por importe destaca **Procesia Proyectos y Servicios**: 24 lotes y 10,3 M€, con baja media del 48,7 % y 10,5 ofertas de media. Es decir, compite en mercados muy disputados.
 
-En total hay 4.055 lotes de pymes, con 753 M€ adjudicados, una baja media del 17,2 % y 3,3 ofertas por lote. Algunas entradas, como Kyndryl, figuran como pyme según los datos del comprador, así que conviene revisarlas.
-
-Si quieres ver las licitaciones abiertas ahora, usa el [buscador de licitaciones de España](https://tenders.ullswaterinvestments.com/es/espana/).
+El total del segmento es de 4.055 lotes y 753 M€ con 1.747 empresas. Los nombres están agrupados tal como los escribe cada comprador. Si quieres analizar a un competidor, puedes abrir su ficha. Para preparar una oferta, mira [Tender Readiness](https://www.ullswaterinvestments.com/tender-readiness/).
 
 ---
 
 ## 8. ¿Cuántos contratos TI se adjudicaron con una sola oferta en 2025?
 
-*Página es www.ullswaterinvestments.com/es/ · herramientas: tender_stats_spain, tender_stats_spain · 5.6 s · 0.0251 $*
+*Página es www.ullswaterinvestments.com/es/ · herramientas: tender_stats_spain, tender_stats_spain · 5.7 s · 0.0251 $*
 
-En 2025 se adjudicaron **14.697 lotes** TI con una sola oferta, repartidos en 13.537 licitaciones. Eso es el 48 % de los 30.314 lotes adjudicados ese año.
+En 2025 se adjudicaron **14.697 lotes TI con una sola oferta**, de un total de 30.314 lotes adjudicados (casi el 48 %). Pertenecen a 13.537 licitaciones.
 
-- Importe adjudicado en esos lotes: **6.982 millones €** (sin IVA), frente a 34.595 millones € del total.
-- Descuento medio en lotes de oferta única: 6,9 %. En el total fue 16,1 %, con 4,5 ofertas de media.
-- Pymes: ganaron 4.843 de esos lotes.
+- Importe adjudicado en esos lotes: **6.982 M€** (sin IVA), frente a 34.595 M€ del total.
+- Los lotes con una sola oferta tuvieron un descuento medio del 6,9 %. El total del año fue del 16,1 %, con una media de 4,5 ofertas.
+- Pymes ganadoras: 4.843 de esos lotes.
 
-Los datos cubren licitaciones españolas de TI y servicios digitales publicadas en 2025, de todas las administraciones, con resultado de adjudicación. Un contrato con varios lotes cuenta una vez por lote. Puedes consultar [el buscador de licitaciones](https://tenders.ullswaterinvestments.com/es/espana/).
+Los datos cubren licitaciones españolas de TI y servicios digitales publicadas en 2025, de todas las administraciones, con resultado de adjudicación. Las cifras son lotes, no contratos. Una licitación puede tener varios lotes. Además, los datos del año pueden seguir cambiando.
 
 ---
 
 ## 9. ¿Quién gana los contratos basados de ordenadores en la compra centralizada de Hacienda?
 
-*Página es www.ullswaterinvestments.com/es/ · herramientas: search_central_purchasing_spain, tender_stats_spain · 8.8 s · 0.058 $*
+*Página es www.ullswaterinvestments.com/es/ · herramientas: search_central_purchasing_spain, tender_stats_spain · 7.3 s · 0.0469 $*
 
-Ganan sobre todo HP, Compusof, Bechtle y Lenovo, con Ticnova, Algoritmos y Teknoservice detrás. Hay **1.140 contratos basados** que encajan con "ordenadores" (2019-2026, unos 597 M€ adjudicados, importes sin IVA). Sobre los 20 de mayor importe:
+Los ganan sobre todo fabricantes y distribuidores grandes, con mucha competencia de pymes en los contratos pequeños.
 
-- **HP Printing and Computing Solutions**: 5 victorias, entre ellas el mayor contrato, 9,06 M€ para la AEAT (acuerdo marco 02/2020).
-- **Compusof**: 4, sobre todo contratos educativos de Canarias y Madrid.
-- **Bechtle Direct**: 3, casi todos de Madrid Digital.
-- **Lenovo**: 2, entre ellas 7,9 M€ para Madrid Digital y 5,1 M€ para la Guardia Civil.
-- **Ticnova**: 2. Teknoservice, Algoritmos (ADP), Inforein y Sistemas Acumen: 1 cada una.
+En la base de **compra centralizada de Hacienda** (DGRCC) hay 1.140 contratos basados de ordenadores, con 597 M€ adjudicados (2019-2026). Casi todos los de 2026 salen del Acuerdo Marco 02/2023, con 26 empresas invitadas. Entre los ganadores recientes aparecen:
+- **Inforein**: 1,91 M€ para 1.657 portátiles de la Diputación de Barcelona, con una sola oferta.
+- **Inetum**: Ministerio de Asuntos Exteriores (548 k€) y IBSALUT.
+- **HP**: 300 sobremesas para la Junta de Castilla y León (330 k€).
+- **Compusof, Teknoservice, Seringe-Syvalue, Econocom, Algoritmos y Specialist Computer Centres**: contratos menores.
 
-La competencia suele ser de 3 a 8 ofertantes, de entre 9 y 26 empresas invitadas. Los compradores más repetidos son Comunidad de Madrid, AEAT y las consejerías de Educación.
+Mirando todas las licitaciones de hardware con "ordenadores", y no solo las de Hacienda, el ranking por importe lo encabezan HP (822 M€), Algoritmos (773 M€), Lenovo (754 M€), Bechtle (702 M€) y Teknoservice (573 M€). Teknoservice es quien más lotes gana, con 674. Muchas adjudicaciones tienen una sola oferta.
 
-Esta lista es una muestra por importe, no el ranking completo. En el conjunto de contratos de hardware informático (no solo compra centralizada) también destacan HP, Lenovo, Teknoservice y Dell. Para un contrato concreto puedo analizar competidores y probabilidades.
-
-[Hablar con un experto sobre Tender Readiness](https://www.ullswaterinvestments.com/tender-readiness/)
+Puedes ver más contratos en [Tender Finder España](https://tenders.ullswaterinvestments.com/es/espana/). Si quieres presentarte a este tipo de contratos, mira [Tender Readiness](https://www.ullswaterinvestments.com/tender-readiness/).
 
 ---
 
 ## 10. Busca licitaciones pasadas de licencias de Microsoft en ministerios y dime quién las ganó y por cuánto.
 
-*Página es www.ullswaterinvestments.com/es/ · herramientas: search_past_tenders_spain, search_past_tenders_spain · 8.8 s · 0.0786 $*
+*Página es www.ullswaterinvestments.com/es/ · herramientas: search_past_tenders_spain, search_past_tenders_spain, search_past_tenders_spain, search_past_tenders_spain · 11.2 s · 0.138 $*
 
-Estas son las licitaciones de licencias Microsoft en ministerios con adjudicatario (2019-2026, importes sin IVA). Solo incluyen contratos de TI y digitales.
+Hay 10 licitaciones adjudicadas de licencias Microsoft con "Ministerio" en el comprador, más las grandes de Defensa. Cifras sin IVA (base de licitaciones TIC 2019-2026):
 
-- [Ministerio de Defensa, Puesto de Trabajo Digital I3D (2026)](https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=vtZvn29CeIY%2B1TMyIiZmzw%3D%3D): **Telefónica Soluciones**, **73.639.073 €**, 7 ofertas.
-- [Defensa, software corporativo Microsoft (2019)](https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=THx1U43usaoSugstABGr5A%3D%3D): **Specialist Computer Centres**, **9.827.028 €**, 6 ofertas.
-- [Presidencia, licencias 2020-2023](https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=xC9w7SyAmoiiEJrVRqloyA%3D%3D): **IECISA**, **808.363 €**.
-- [Presidencia, licencias 2023-2026](https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=0NW%2FZ9wSHFXnSoTX3z%2F7wA%3D%3D): **Inetum España**, **655.345 €**, una sola oferta.
-- [Industria, licencias Microsoft (2019)](https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=D2JJtd9FRD%2BXQV0WE7lYPw%3D%3D): **Seidor**, **222.631 €**.
+- [Defensa, puesto de trabajo digital I3D 2026-29](https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=vtZvn29CeIY%2B1TMyIiZmzw%3D%3D): **Telefónica Soluciones**, 73,6 M€ (7 ofertas, baja 5,53 %).
+- [Defensa, software corporativo Microsoft 2019](https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=THx1U43usaoSugstABGr5A%3D%3D): **Specialist Computer Centres**, 9,83 M€ (6 ofertas).
+- [Presidencia 2020-23](https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=xC9w7SyAmoiiEJrVRqloyA%3D%3D): **IECISA**, 808.363 €.
+- [Presidencia 2023-26](https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=0NW%2FZ9wSHFXnSoTX3z%2F7wA%3D%3D): **Inetum**, 655.345 € (oferta única).
+- [Industria 2019](https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=D2JJtd9FRD%2BXQV0WE7lYPw%3D%3D): **Seidor**, 222.631 €.
 
-Seidor ganó también varios contratos pequeños, de entre 27.000 € y 41.000 €, en Justicia, Hacienda e Industria.
+Seidor también ganó contratos menores en Justicia (41.020 €) y Hacienda (32.880 €), y Técnicos Asociados el de Inclusión (79.820 €). Fuera de ministerios destacan Aena, ENAIRE, Ineco y Tragsa, con 10-18 M€.
 
-Puedo detallar los licitadores y las puntuaciones de cualquiera de ellos.
+Puedo analizar quién suele pujar en este tipo de contratos si te interesa licitar: [Tender Readiness](https://www.ullswaterinvestments.com/tender-readiness/).
 
 ---
 
 ## 11. ¿Por qué ganó el adjudicatario la última licitación grande de ciberseguridad del Servicio Andaluz de Salud?
 
-*Página es www.ullswaterinvestments.com/es/ · herramientas: search_past_tenders_spain, search_past_tenders_spain, get_past_tender_spain · 7.9 s · 0.0487 $*
+*Página es www.ullswaterinvestments.com/es/ · herramientas: search_past_tenders_spain, get_past_tender_spain, search_past_tenders_spain · 7.9 s · 0.0438 $*
 
-La última gran licitación de ciberseguridad del SAS que aparece en nuestra base es el **contrato basado nº 19145390** (lote 2). Es una oficina de gestión del riesgo y cumplimiento legal de ciberseguridad, de **1.550.400 €** sin IVA, adjudicada en febrero de 2026 a la **UTE EY-CENIT**. Se presentaron 9 ofertas.
+La mayor licitación de ciberseguridad del SAS en nuestra base es un contrato basado de **1.550.400 €** (sin IVA), adjudicado en febrero de 2026 a la **UTE EY-CENIT**. Es el lote 2 de una oficina de gestión del riesgo y cumplimiento legal de la ciberseguridad, cofinanciada con fondos NGEU. Esa base solo cubre licitaciones de TI y digitales de 2019 a 2026.
 
-Por qué ganó, según la lectura de los informes:
-- Obtuvo la **mayor puntuación total** con todos los criterios de adjudicación. Fue la mejor relación calidad-precio.
-- **No** fue la oferta más barata. Los precios unitarios leídos de KPMG (13) y OESIA (16) eran inferiores o similares, y el de EY-CENIT era 15. Esos importes salen de la lectura automática y pueden ser poco fiables.
-- La base no recoge puntos ni fortalezas por criterio. El motivo exacto está en el informe de valoración oficial.
+Por qué ganó, según la lectura del informe:
+- Obtuvo la mayor puntuación sumando todos los criterios, es decir, la mejor relación calidad-precio.
+- No tenía el precio unitario más bajo. En el informe, KPMG y OESIA aparecen con cifras más bajas.
+- El descuento fue del 0 %, y concurrieron 9 ofertas. Ganó por la parte técnica, no por precio.
 
-Esta búsqueda solo cubre licitaciones TIC de 2019 a 2026 y no distingue otros contratos del SAS. Consulta la [ficha oficial](https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc_sirec/perfiles-licitaciones/detalle-licitacion.jsf?idExpediente=839004).
+No consta el detalle de puntos por criterio, así que no puedo precisar qué aspecto técnico pesó más. La referencia es la [ficha oficial de la licitación](https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc_sirec/perfiles-licitaciones/detalle-licitacion.jsf?idExpediente=839004).
 
 ---
 
 ## 12. ¿Cómo ha evolucionado el gasto en servicios cloud de la administración desde 2019?
 
-*Página es www.ullswaterinvestments.com/es/ · herramientas: tender_stats_spain · 5.0 s · 0.0256 $*
+*Página es www.ullswaterinvestments.com/es/ · herramientas: tender_stats_spain · 7.6 s · 0.026 $*
 
-El importe adjudicado en contratos cloud públicos ha pasado de unos 533 M€ en 2019 a unos 1.766 M€ en 2025, y 2026 ya suma 1.116 M€. Los datos cubren licitaciones TIC/digitales españolas de 2019 a 2026, de todas las administraciones, con importes sin IVA.
+El importe adjudicado en contratos cloud de la administración española se ha multiplicado por más de tres desde 2019. Pasa de **533 M€** a unos **1.700 M€** anuales en 2024 y 2025. Las cifras son de licitaciones TIC con familia «cloud», sin IVA, 2019-2026.
 
-Adjudicado por año (M€):
-- 2019: 533
-- 2020: 370
-- 2021: 1.192 (pico puntual)
-- 2022: 694
-- 2023: 1.003
-- 2024: 1.710
-- 2025: 1.766
-- 2026 (año en curso, incompleto): 1.116
+- **2019:** 533 M€ (1.254 lotes).
+- **2020:** 370 M€, el mínimo de la serie.
+- **2021:** 1.192 M€, un pico probablemente ligado a grandes contratos y a fondos europeos.
+- **2022:** 694 M€.
+- **2023:** 1.003 M€.
+- **2024:** 1.710 M€.
+- **2025:** 1.766 M€, el máximo.
+- **2026:** 1.116 M€ hasta hoy, con el año aún sin cerrar.
 
 Otras tendencias:
-- Los lotes adjudicados pasan de 1.254 en 2019 a unos 2.600 en 2025.
-- La baja media se mantiene en torno al 14–15 %.
-- Las ofertas medias por lote bajan de 3,2 a 2,9, y cerca de la mitad de los lotes recibe una sola oferta.
-- Los lotes ganados por pymes crecen de 39 a unos 950 al año.
+- Los lotes ganados por pymes pasan de 39 a unos 950 al año.
+- El descuento medio se mantiene en torno al 14-15 %.
+- Casi la mitad de los lotes tienen una sola oferta.
 
-Las cifras reflejan el año de publicación y la clasificación «cloud» de la base, así que son una aproximación.
+Las cifras agrupan nombres tal como los escribe cada comprador y solo incluyen lotes con importe adjudicado.
 
 ---
 
 ## 13. ¿Qué licitaciones de limpieza hay abiertas en Valencia?
 
-*Página es www.ullswaterinvestments.com/es/ · herramientas: search_tenders_spain · 8.0 s · 0.0371 $*
+*Página es www.ullswaterinvestments.com/es/ · herramientas: search_tenders_spain · 8.1 s · 0.0369 $*
 
-Hay **7 licitaciones de limpieza abiertas** en la provincia de Valencia. Estas son las 5 con el plazo más próximo (importes sin IVA):
+Hay **7 licitaciones de limpieza abiertas** en la provincia de Valencia. Estas son las cinco con el plazo más cercano (importes sin IVA):
 
-- [Limpieza de colegios públicos de Riba-roja de Túria](https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=pHSbxsDZTWGKeVWTb9Scog%3D%3D): 1.831.746 €, 3 lotes, cierra el 07/12.
-- [Limpieza de escuelas y colegios de Oliva](https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=wAlVDhdxlAj%2B3JAijKO%2Bkg%3D%3D): 1.764.371 €, cierra el 07/12.
-- [Limpieza de edificios y espacios públicos de Petrés](https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=hPaXWXkmfsUmMOlAXxDEjw%3D%3D): 197.920 €, cierra el 09/12.
-- [Limpieza y mantenimiento de espacios verdes y playas de Alboraya](https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=al%2Fbb0%2BceJj5Rey58Yagpg%3D%3D): 11.328.955 €, 2 lotes, cierra el 09/12.
-- [Limpieza de embarcaciones de la Guardia Civil en Valencia](https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=ng1mjOWBpuB%2FP7lJ7Fu0SA%3D%3D): 129.600 €, cierra el 14/12.
+- [Limpieza de colegios públicos de Riba-roja de Túria](https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=pHSbxsDZTWGKeVWTb9Scog%3D%3D): 1.831.746 €, 3 lotes, cierra el 07/12/2026.
+- [Limpieza de escuelas y colegios de Oliva](https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=wAlVDhdxlAj%2B3JAijKO%2Bkg%3D%3D): 1.764.371 €, cierra el 07/12/2026.
+- [Limpieza de edificios y espacios públicos de Petrés](https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=hPaXWXkmfsUmMOlAXxDEjw%3D%3D): 197.920 €, cierra el 09/12/2026.
+- [Limpieza y mantenimiento de espacios verdes y playas de Alboraya](https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=al%2Fbb0%2BceJj5Rey58Yagpg%3D%3D): 11.328.955 €, cierra el 09/12/2026.
+- [Limpieza de embarcaciones de la Guardia Civil en Valencia](https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=ng1mjOWBpuB%2FP7lJ7Fu0SA%3D%3D): 129.600 €, cierra el 14/12/2026.
 
-Quedan otras dos con plazos más largos. Una es la de [papeleras de València](https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=GRJo2YM7IZVq1DdmE7eaXg%3D%3D), de 6.000.000 € y con cierre el 21/12. La otra es la de [limpieza de edificios municipales de Bétera](https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=M6Q7qpGm4Qk36J9Lctlsuw%3D%3D), de 3.543.288 € y con cierre el 28/12.
+Las otras dos son [papeleras de València](https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=GRJo2YM7IZVq1DdmE7eaXg%3D%3D) (6.000.000 €, hasta el 21/12) y [limpieza de edificios municipales de Bétera](https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=M6Q7qpGm4Qk36J9Lctlsuw%3D%3D) (3.543.288 €, hasta el 28/12).
 
 Puedes ver más en el [buscador de licitaciones de España](https://tenders.ullswaterinvestments.com/es/espana/).
 
@@ -255,34 +242,34 @@ Puedes ver más en el [buscador de licitaciones de España](https://tenders.ulls
 
 ## 14. ¿Qué ayudas hay para digitalizar mi empresa en Aragón?
 
-*Página es tenders.ullswaterinvestments.com/es/espana/ · herramientas: ninguna · 3.4 s · 0.0136 $*
+*Página es tenders.ullswaterinvestments.com/es/espana/ · herramientas: ninguna · 3.7 s · 0.0147 $*
 
-Este asistente solo cubre licitaciones y contratación pública, así que no puedo orientarte aquí sobre subvenciones. Para las ayudas de digitalización en Aragón, consulta el [buscador de Ayudas España](https://www.ullswaterinvestments.com/es/ayudas/) y filtra por Aragón y por tamaño de empresa.
+Este asistente cubre licitaciones y contratación pública, no subvenciones. Para ayudas de digitalización en Aragón, consulta el [buscador de Ayudas España](https://www.ullswaterinvestments.com/es/ayudas/), donde puedes filtrar por comunidad autónoma (Aragón) y tamaño de empresa. Allí tienes las convocatorias abiertas del Estado y de la región.
 
-Si te interesa vender servicios o soluciones digitales a las administraciones aragonesas, puedo buscarte licitaciones abiertas en Aragón.
+Si tu empresa ofrece servicios digitales o TIC, también puedo buscar licitaciones abiertas en Aragón. Las encuentras en el [buscador de licitaciones de España](https://tenders.ullswaterinvestments.com/es/espana/).
 
 ---
 
 ## 15. Which companies win most IT contracts in Spain?
 
-*Página en www.ullswaterinvestments.com/ · herramientas: ninguna · 4.5 s · 0.0087 $*
+*Página en www.ullswaterinvestments.com/ · herramientas: ninguna · 4.4 s · 0.0085 $*
 
-I can't tell you that. Our tools only cover open tenders, not award results, so I have no reliable ranking of winners. I won't guess company names.
+I can't tell you that. My tools only cover **open** tenders, not award results or winner statistics, and I won't guess company names.
 
-- **Where to check:** award notices are on the Plataforma de Contratación del Sector Público (PLACSP), in its "adjudicaciones" section. Above-threshold contracts also have award notices in TED.
-- **What to look at:** filter by CPV 72 (IT services) or 48 (software). Look at the buyer too, as winners differ a lot between State, regional and local contracts.
-- **What we cover:** you can browse the [open IT tenders in Spain](https://tenders.ullswaterinvestments.com/es/espana/) to see which buyers are active now.
+You can find that data in official sources:
+- The Plataforma de Contratación del Sector Público lists awarded contracts and winners.
+- TED (Tenders Electronic Daily) has contract award notices for tenders above EU thresholds.
 
-If you want to bid against the incumbents, our Tender Readiness service can help. You can [book a meeting with an expert](https://www.ullswaterinvestments.com/tender-readiness/).
+I can search the open Spanish IT tenders (CPV 72 and 48) to show you which buyers are active and how big the contracts are. The [Tender Finder for Spain](https://tenders.ullswaterinvestments.com/es/espana/) has the full listing. For help deciding whether to bid, see [Tender Readiness](https://www.ullswaterinvestments.com/tender-readiness/).
 
 ---
 
 ## 16. Who won the latest cybersecurity tenders of the Andalusian health service?
 
-*Página en tenders.ullswaterinvestments.com/spain/ · herramientas: search_tenders_spain · 4.7 s · 0.026 $*
+*Página en tenders.ullswaterinvestments.com/spain/ · herramientas: search_tenders_spain, search_tenders_spain · 7.0 s · 0.0417 $*
 
-I can't tell you who won. This assistant only covers tenders that are currently open, and I have no award or winner data for closed ones. The official source for winners is the Junta de Andalucía contractor profile (Perfil de contratante) and the Plataforma de Contratación del Sector Público, where award notices are published.
+I can't tell you who won them. My tools only cover tenders that are still open, and they have no award or winner data. For past contracts, check the Junta de Andalucía contractor profile (Perfil de contratante) or the Plataforma de Contratación del Sector Público. Both publish award notices.
 
-My search for open SAS tenders returned nothing about cybersecurity. The results were unrelated (solar installations, access-control maintenance, vehicle renting). You can browse everything open in [the Spanish tender finder](https://tenders.ullswaterinvestments.com/spain/).
+I also searched the open Andalusian tenders for cybersecurity (IT services category). The Servicio Andaluz de Salud (SAS) has none open at the moment. The results were unrelated: solar installations, access-control maintenance and similar.
 
-If you plan to bid on a future SAS IT or cybersecurity contract, [Tender Readiness](https://www.ullswaterinvestments.com/tender-readiness/) can help.
+You can browse everything open in the [Spanish tenders finder](https://tenders.ullswaterinvestments.com/spain/). If you want to bid on a future SAS cybersecurity tender, [Tender Readiness](https://www.ullswaterinvestments.com/tender-readiness/) can help.
