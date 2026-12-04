@@ -11,7 +11,7 @@ on:
     inputs:
       n: { description: "Tenders in this run (max ~55 in 6 h)", required: false, default: "55" }
       pace: { description: "Seconds between the start of one ficha and the next", required: false, default: "360" }
-      month_usd: { description: "Stop for the month at this Fluence spend in $ (estimate)", required: false, default: "15" }
+      month_usd: { description: "Stop for the month at this Fluence spend in $ (estimate)", required: false, default: "40" }
       month_max: { description: "Stop for the month at this many fichas", required: false, default: "1300" }
 
 permissions:
@@ -57,7 +57,7 @@ jobs:
           FICHA_ENTRY_URL: https://tenders.ullswaterinvestments.com/data/es/obras-entries
           FICHA_COLLECT_MINUTES: "40"
           FICHA_PUSH_EVERY: "10"
-          FICHA_MONTH_MAX_USD: ${{ github.event.inputs.month_usd || '15' }}
+          FICHA_MONTH_MAX_USD: ${{ github.event.inputs.month_usd || '40' }}
           FICHA_MONTH_MAX: ${{ github.event.inputs.month_max || '1300' }}
         run: |
           git config user.name "github-actions[bot]"
@@ -84,7 +84,7 @@ jobs:
           python - <<'PY' || exit 0
           import json, datetime, os, sys
           m = json.load(open("tenders/obras/cola_gasto.json")).get(datetime.date.today().strftime("%Y-%m"), {})
-          if m.get("usd", 0) >= float("${{ github.event.inputs.month_usd || '15' }}") or m.get("fichas", 0) >= int("${{ github.event.inputs.month_max || '1300' }}"):
+          if m.get("usd", 0) >= float("${{ github.event.inputs.month_usd || '40' }}") or m.get("fichas", 0) >= int("${{ github.event.inputs.month_max || '1300' }}"):
               sys.exit(1)
           PY
           gh workflow run fichas-obras-cola.yml --repo "${{ github.repository }}" --ref main
