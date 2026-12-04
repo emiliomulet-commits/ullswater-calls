@@ -221,8 +221,9 @@ function logQuestion(req, env, ctx, b, r, t0) {
   sheetLog(req, env, ctx, b, r, t0);
 }
 
-// ---- Copy of every chat exchange to Ullswater's Google Sheet ("Conversaciones de los chats de la web") ----
-// Secret CHAT_LOG_URL = the Apps Script web app URL with ?k=<key> (see worker/chat-log/README.md). Without it nothing is sent.
+// ---- Copy of every chat exchange for Ullswater's Google Sheet ("Conversaciones de los chats de la web") ----
+// Each exchange is stored in the D1 table chat_log (12 months); the sheet's Apps Script reads new rows every 10 minutes
+// from GET /chatlog?after=<id>&k=<key> (key in the D1 table config, k = 'chatlog_key'). See worker/chat-log/README.md.
 // Anonymous: random conversation code from the widget, no IP; emails, phone numbers and ID numbers are removed first.
 const PII = [[/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, "[email]"], [/\+?\d[\d ().-]{7,}\d/g, "[teléfono]"], [/\b\d{8}[A-HJ-NP-TV-Z]\b/gi, "[DNI]"], [/\b[XYZ]\d{7}[A-Z]\b/gi, "[NIE]"], [/\b[A-Z]{2}\d{2}(?: ?[\dA-Z]{4}){4,7}\b/g, "[IBAN]"]];
 function scrub(t, max) {
@@ -256,7 +257,7 @@ function topicOf(b, r, pi) {
   return "General";
 }
 function sheetLog(req, env, ctx, b, r, t0) {
-  if (!env.CHAT_LOG_URL || QA_REQS.has(req) || (b.page && b.page.site === "benchmark")) return;
+  if (!env.DB || QA_REQS.has(req) || (b.page && b.page.site === "benchmark")) return;
   const pi = pageInfo(b), p = b.page || {}, tools = (r && r.tools) || [];
   const lead = tools.includes("contact_expert") || /contratar|presupuesto|reuni[oó]n|ayuda para presentar|help (me )?(to )?(apply|bid)|book a meeting|\bquote\b/i.test(String(b.q || ""));
   const row = { ts: new Date().toISOString(), sid: String(b.sid || "").replace(/[^a-z0-9]/gi, "").slice(0, 20), turn: Math.floor((Array.isArray(b.history) ? b.history.length : 0) / 2) + 1,
@@ -264,9 +265,23 @@ function sheetLog(req, env, ctx, b, r, t0) {
     title: String(p.title || "").slice(0, 200), code: String(pi.code).slice(0, 60), topic: topicOf(b, r, pi), q: scrub(b.q, 3000), a: scrub(r && r.answer, 40000),
     sources: ((r && r.sources) || []).map(x => x.id || x.url || "").filter(Boolean).slice(0, 12).join(", "), engine: (r && r.engine) || "",
     secs: Math.round((Date.now() - t0) / 100) / 10, error: (r && r.error) || "", lead: lead ? "Sí" : "" };
-  const w = fetch(env.CHAT_LOG_URL, { method: "POST", redirect: "manual", headers: { "Content-Type": "application/json" }, body: JSON.stringify(row) })
-    .catch(e => console.log("sheet log: " + (e.message || e)));
+  const w = env.DB.prepare("INSERT INTO chat_log (ts, row) VALUES (datetime('now'), ?1)").bind(JSON.stringify(row)).run()
+    .catch(e => console.log("chat log: " + (e.message || e)));
   if (ctx && ctx.waitUntil) ctx.waitUntil(w);
+}
+async function chatLogExport(req, env) {
+  // GET /chatlog?after=<id>&k=<key>: up to 500 rows newer than <id>, for the Google Sheet's Apps Script
+  const u = new URL(req.url), k = u.searchParams.get("k") || "", after = Math.max(0, parseInt(u.searchParams.get("after") || "0", 10) || 0);
+  const no = () => new Response(JSON.stringify({ error: "Not allowed" }), { status: 403, headers: { "Content-Type": "application/json" } });
+  if (!env.DB || k.length < 20) return no();
+  const c = await env.DB.prepare("SELECT v FROM config WHERE k = 'chatlog_key'").first().catch(() => null);
+  const want = new TextEncoder().encode(String((c && c.v) || "")), got = new TextEncoder().encode(k);
+  if (!want.length || want.length !== got.length) return no();
+  let diff = 0; for (let i = 0; i < want.length; i++) diff |= want[i] ^ got[i];
+  if (diff) return no();
+  const r = await env.DB.prepare("SELECT id, row FROM chat_log WHERE id > ?1 ORDER BY id LIMIT 500").bind(after).all();
+  const rows = (r.results || []).map(x => { let o = {}; try { o = JSON.parse(x.row); } catch (e) {} return { id: x.id, ...o }; });
+  return new Response(JSON.stringify({ rows }), { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
 }
 
 async function llm(env, system, user, maxTokens) {
@@ -2067,6 +2082,7 @@ export default {
       env.DB.prepare(`DELETE FROM questions WHERE ts < datetime('now', '-${RETENTION_MONTHS} months')`).run(),
       env.DB.prepare(`DELETE FROM benchmark_contacts WHERE ts < datetime('now', '-${RETENTION_MONTHS} months')`).run(),
       env.DB.prepare(`DELETE FROM diagnosticos WHERE ts < datetime('now', '-${RETENTION_MONTHS} months')`).run().catch(() => null),
+      env.DB.prepare(`DELETE FROM chat_log WHERE ts < datetime('now', '-${RETENTION_MONTHS} months')`).run().catch(() => null),
       env.DB.prepare("DELETE FROM hits WHERE ts < ?1").bind(Math.floor(Date.now() / 1000) - 2 * 86400).run(),
       env.DB.prepare("DELETE FROM topic_cache WHERE ts < ?1").bind(Math.floor(Date.now() / 1000) - 2 * 86400).run().catch(() => null)]).catch(e => console.log("purge: " + (e.message || e))));
   },
@@ -2074,6 +2090,7 @@ export default {
     PREVIEW_SVC = env.PREVIEW || null;
     if (req.method === "OPTIONS") return new Response(null, { headers: cors(req) });
     const path = new URL(req.url).pathname;
+    if (req.method === "GET" && path === "/chatlog") { try { return await chatLogExport(req, env); } catch (e) { return new Response("{}", { status: 500 }); } }
     if (req.method === "GET" && path === "/widget.js")
       return new Response(WIDGET_JS, { headers: { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "public, max-age=600", "Access-Control-Allow-Origin": "*" } });
     if (req.method === "GET" && path === "/") return json({ service: "Ullswater AI", endpoints: ["/review", "/ask", "/search", "/contact", "/diagnostico", "/evento", "/lead", "/widget.js"] }, req);
