@@ -93,7 +93,7 @@ Allow: /
 Sitemap: {base}/sitemap.xml
 Sitemap: {base}/sitemap-fichas.xml
 """
-CHAT = '<script src="https://ullswater-ai.emilio-mulet-b52.workers.dev/widget.js" defer data-site="tenders"></script>'
+CHAT = '<script src="https://api.ullswaterinvestments.com/widget.js" defer data-site="tenders"></script>'
 STATIC_CAP = 300  # tenders listed statically on a country page; the finder shows the rest
 MON = {"en": B.MONTHS, "es": ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]}
 

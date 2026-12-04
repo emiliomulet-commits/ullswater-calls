@@ -1686,7 +1686,7 @@ async function search(req, env) {
 
 // WIDGET-START (generated from widget.src.js by embed_widget.py; do not edit here)
 const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswater network. Served by the Worker at /widget.js.
-   Embed: <script src="https://ullswater-ai.emilio-mulet-b52.workers.dev/widget.js" defer data-site="www"></script>
+   Embed: <script src="https://api.ullswaterinvestments.com/widget.js" defer data-site="www"></script>
    data-site: www | calls | tenders | news | events | project (suggested questions); language from a /es/, /it/ or /pt/ path or <html lang> (es, it, pt; anything else is English).
    No backtick strings or dollar-brace sequences in this file: it is embedded in the Worker as String.raw. */
 (function () {
