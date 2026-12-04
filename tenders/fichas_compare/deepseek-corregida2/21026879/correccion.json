@@ -1,0 +1,32 @@
+{
+ "id": "21026879",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 8,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "garantía y plazo como 'choice' con tramos inventados (5/10/15 meses, 5/10 días)",
+   "ahora": "criterios automáticos por fórmula con 1 punto/mes y 1 punto/día, máximos 15 y 10",
+   "error": "E4",
+   "cita": "PCAP p.10"
+  },
+  {
+   "campo": "win_criteria",
+   "antes": "garantía y plazo marcados como 'fórmula' pero en criteria como 'choice'",
+   "ahora": "coherente: fórmula con 1 punto por unidad",
+   "error": "E5",
+   "cita": "PCAP p.10"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "1500–4000 €",
+   "ahora": "900–3000 € (sin memoria extensa acreditada; memoria 0/15 y programa 0/10 tipo todo-o-nada, sin límite de páginas)",
+   "error": "E6",
+   "cita": "PCAP p.10–11"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21026879: OK · revisar: 5 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0009
+}

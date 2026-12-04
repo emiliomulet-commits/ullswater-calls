@@ -1,0 +1,54 @@
+{
+ "id": "21026847",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 16,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "[]",
+   "ahora": "3 criterios objetivos del Anexo III: precio 70, garantía 20 y control de calidad 10",
+   "error": "E7",
+   "cita": "PCAP p.33"
+  },
+  {
+   "campo": "win_criteria",
+   "antes": "Decía que el Anexo III no estaba incluido y no detallaba fórmulas",
+   "ahora": "Fórmulas y puntos literales del Anexo III (70 + 20 + 10)",
+   "error": "E7",
+   "cita": "PCAP p.33"
+  },
+  {
+   "campo": "criteria[precio].how",
+   "antes": "Sin regla de baja anormal",
+   "ahora": "Incluida la regla de baja anormal de la cláusula 19.2 (20 % sobre la media / 25 % sobre el PBL y >90 % en el resto de criterios), al no fijarse parámetros en el Anexo I",
+   "error": "E1",
+   "cita": "PCAP p.19"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "null",
+   "ahora": "0",
+   "error": "E7",
+   "cita": "PCAP p.32"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "2500–6000 €",
+   "ahora": "400–1500 €",
+   "error": "E6",
+   "cita": "PCAP p.33"
+  },
+  {
+   "campo": "presupuesto / lotes / fecha de cierre",
+   "antes": "No constan en la ficha ni en las páginas recibidas (el PCAP solo fija 20 días naturales desde la publicación del anuncio)",
+   "ahora": "Sin variación: no son campos de esta ficha ni aparecen en las páginas leídas; el contrato es de lote único (PCAP p.1, apartado A.1 «DIVISIÓN DEL OBJETO DEL CONTRATO EN LOTES: NO»)",
+   "error": "E1",
+   "cita": "PCAP p.1"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21026847: ERROR falta la regla de baja anormal; algún lote no tiene presupuesto; fecha de cierre no válida; el cierre no coincide con la ficha (2026-12-21); la calculadora falla: Cannot read properties of undefined (reading '0')",
+ "segundo_intento": true,
+ "status": "corrección descartada: reglas no pasan el control",
+ "cost_usd": 0.0027
+}

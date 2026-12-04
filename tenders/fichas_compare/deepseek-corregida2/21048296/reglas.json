@@ -1,0 +1,379 @@
+{
+ "schema": 1,
+ "id": "21048296",
+ "reviewed": "2026-12-03",
+ "title": "Reforma de la 2a fase del Centre Cívic de Can Prat (Lliçà de Vall)",
+ "buyer": "Ajuntament de Lliçà de Vall",
+ "buyer_key": "Ajuntament de Lliçà de Vall",
+ "province": "Barcelona",
+ "cpv": "45000000",
+ "ref": "3903/2026",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/cfedd18e-0596-47a8-ab8a-e597c8e631f5/300958338",
+ "deadline": "2026-12-22",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-10",
+ "questions_cite": "PCAP p.17",
+ "opening_days": null,
+ "opening_cite": "El plec no fixa data: la Mesa obre el sobre A, valora la memòria i després obre el sobre B (PCAP p.23)",
+ "platform": "Plataforma de contractació pública de Catalunya (eina Sobre digital)",
+ "envelopes": 2,
+ "judgement_pts": 25,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Obra completa: los 8 ámbitos de la 2a fase del Centre Cívic de Can Prat",
+   "budget": 188991.09,
+   "months": 3
+  }
+ ],
+ "lots_cite": "PCAP p.2 · PCAP p.7–8",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.7–8",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 340183.97,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de al menos 340.183,97 € (1,5 veces el valor estimado) en el mejor de los tres últimos ejercicios",
+   "question": "¿Cuál fue tu volumen de facturación en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.14",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil o inscripción actualizada en el RELI o el ROLECE"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 158752.52,
+   "label": "Solvencia técnica",
+   "rule": "Obras del mismo grupo o subgrupo (o del CPV 450) en los últimos 5 años, con importe acumulado en el año de mayor ejecución de al menos 158.752,52 €",
+   "question": "¿Cuánto sumaste en un solo año, en los últimos cinco, en obras de edificación o del CPV 450?",
+   "unit": "€",
+   "cite": "PCAP p.15",
+   "proof": "Certificados de buena ejecución del cliente público o del promotor privado"
+  },
+  {
+   "id": "foreman",
+   "kind": "yesno",
+   "label": "Jefe de obra",
+   "rule": "Compromiso de adscribir un jefe de obra con titulación técnica (arquitecto, arquitecto técnico, ingeniero o equivalente) y experiencia en obras similares; es obligación esencial",
+   "question": "¿Tienes un jefe de obra titulado y con experiencia en obras similares que se comprometa a dirigir esta obra?",
+   "cite": "PCAP p.15",
+   "proof": "Título y currículum, que se aportan antes de la adjudicación"
+  },
+  {
+   "id": "rea",
+   "kind": "yesno",
+   "label": "Registro de Empresas Acreditadas (REA)",
+   "rule": "Inscripción en el Registro de Empresas Acreditadas del sector de la construcción (Ley 32/2006)",
+   "question": "¿Está tu empresa inscrita en el REA de la construcción?",
+   "cite": "PCAP p.13",
+   "proof": "Certificado de inscripción en el REA"
+  },
+  {
+   "id": "registry",
+   "kind": "yesno",
+   "label": "RELI o ROLECE",
+   "rule": "Inscripción en el RELI o en el ROLECE en la fecha final de presentación (vale la solicitud ya presentada)",
+   "question": "¿Estás inscrito en el RELI o en el ROLECE, o has presentado la solicitud antes del cierre?",
+   "cite": "PCAP p.12",
+   "proof": "Acuse de recibo de la solicitud y declaración responsable"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Póliza de responsabilidad civil de 500.000,00 € por siniestro, vigente durante la ejecución y el plazo de garantía",
+   "question": "¿Puedes contratar una responsabilidad civil de 500.000 € por siniestro y mantenerla durante la obra y la garantía?",
+   "cite": "PCAP p.34",
+   "proof": "Póliza o certificado de la aseguradora y recibo vigente"
+  }
+ ],
+ "classification": {
+  "group": "C",
+  "subgroup": "2",
+  "category": "2",
+  "required": false,
+  "cite": "PCAP p.14"
+ },
+ "roles": [
+  {
+   "id": "cap",
+   "label": "Jefe de obra (titulado técnico)",
+   "short": "jefe de obra"
+  }
+ ],
+ "roles_question": "¿En cuántas obras de edificación, rehabilitación, espacios exteriores o instalaciones deportivas de 200.000 € o más (sin IVA) ha trabajado tu jefe de obra como tal?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 45,
+   "formula": "proportional",
+   "formula_expr": "P = 45 × (Om / Ov)",
+   "how": "45 puntos a la oferta más barata (sin IVA) y al resto proporcionalmente: P = 45 × (importe más bajo / tu importe). Las ofertas que superen el presupuesto base quedan excluidas. La baixa es única y uniforme, sin porcentajes por partidas",
+   "cite": "PCAP p.21"
+  },
+  {
+   "id": "guarantee",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 10,
+   "question": "¿Cuántos meses adicionales de garantía puedes ofrecer sobre el año obligatorio (máximo 48)?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "12 meses",
+     "pts": 2.5
+    },
+    {
+     "label": "24 meses",
+     "pts": 5
+    },
+    {
+     "label": "36 meses",
+     "pts": 7.5
+    },
+    {
+     "label": "48 meses (el máximo)",
+     "pts": 10
+    }
+   ],
+   "how": "P = 10 × (tus meses / mayor ampliación ofertada por las empresas admitidas). Máximo 48 meses adicionales; lo que supere 48 se valora como 48. Sin ampliación: 0 puntos. Los puntos de las opciones suponen que alguien ofrece los 48 meses",
+   "cite": "PCAP p.21"
+  },
+  {
+   "id": "memoria",
+   "kind": "judgement",
+   "name": "Memoria de ejecución de las obras",
+   "pts": 25,
+   "how": "Máximo 25 puntos. Máximo 10 folios DIN A4 a una cara, interlineado 1, Arial 11 (no cuentan portada, índice ni anexos); lo que exceda no se valora. Desglose interno no verificado en las páginas recibidas: calendario 5, fichas técnicas 5, implantación 5, proceso de ejecución 5, residuos 1, proveedores 2, subcontratos 2",
+   "cite": "PCAP p.21"
+  },
+  {
+   "id": "foreman_exp",
+   "kind": "choice",
+   "name": "Experiencia del jefe de obra",
+   "pts": 10,
+   "question": "¿Cuántas obras de 200.000 € o más (sin IVA) acredita tu jefe de obra como tal?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "1 obra",
+     "pts": 2
+    },
+    {
+     "label": "2 obras",
+     "pts": 4
+    },
+    {
+     "label": "3 obras",
+     "pts": 6
+    },
+    {
+     "label": "4 obras",
+     "pts": 8
+    },
+    {
+     "label": "5 obras o más",
+     "pts": 10
+    }
+   ],
+   "how": "2 puntos por obra de edificación, rehabilitación, espacios exteriores o instalaciones deportivas de 200.000 € o más, hasta 5 obras. Página no verificada en las páginas recibidas",
+   "cite": ""
+  },
+  {
+   "id": "improvement_lamps",
+   "kind": "choice",
+   "name": "Mejora: dos farolas",
+   "pts": 5,
+   "question": "¿Ofreces las dos farolas Faubourg S con luminarias CIRCUS 16 o equivalentes, sin coste?",
+   "options": [
+    {
+     "label": "No las ofrezco",
+     "pts": 0
+    },
+    {
+     "label": "Sí, las dos farolas",
+     "pts": 5
+    }
+   ],
+   "how": "5 puntos por los dos faroles completos (valor orientativo 2.637,04 €). Pasan al contrato y su incumplimiento es infracción muy grave. Página no verificada en las páginas recibidas",
+   "cite": ""
+  },
+  {
+   "id": "improvement_benches",
+   "kind": "choice",
+   "name": "Mejora: dos bancos",
+   "pts": 5,
+   "question": "¿Ofreces los dos bancos «FLOR Pequeña» de Escofet o equivalentes, sin coste?",
+   "options": [
+    {
+     "label": "No los ofrezco",
+     "pts": 0
+    },
+    {
+     "label": "Sí, los dos bancos",
+     "pts": 5
+    }
+   ],
+   "how": "5 puntos por los dos bancos completos (valor orientativo 4.474,40 €). Pasan al contrato y su incumplimiento es infracción muy grave. Página no verificada en las páginas recibidas",
+   "cite": ""
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.24–25",
+  "note": "La regla cambia con el número de ofertas: con una sola, más de 25 puntos porcentuales por debajo del presupuesto; con dos, más de 20 puntos respecto de la otra; con tres o más, más de 10 puntos por debajo de la media (excluyendo la oferta más alta si supera la media en más de 10 puntos). En cualquier caso se considera desproporcionada una baja superior a 25 puntos porcentuales. Hay 5 días hábiles para justificar."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 90,
+  "note": "Estimación: estudio de precios de hormigón, aluminio, electricidad, climatización y arena, redacción de los 10 folios de memoria, fichas técnicas y visita a los ocho ámbitos"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "provisional_pct": 0,
+  "cite": "PCAP p.26"
+ },
+ "risk_flags": [
+  {
+   "id": "improvements",
+   "label": "Mejoras gratuitas obligatorias: 7.111,44 € de farolas y bancos, con incumplimiento muy grave (5,01–10 %)",
+   "cite": "PCAP p.22–23 · PCAP p.30",
+   "weight": 3
+  },
+  {
+   "id": "price_formula",
+   "label": "Fórmula de precio proporcional a la oferta más barata, sin umbral que proteja el margen",
+   "cite": "PCAP p.21",
+   "weight": 3
+  },
+  {
+   "id": "deadline_3m",
+   "label": "3 meses para ocho ámbitos con el centro cívico en funcionamiento; 0,60 € por cada 1.000 € y día de retraso",
+   "cite": "PCAP p.10 · PCAP p.30",
+   "weight": 2
+  },
+  {
+   "id": "conditional",
+   "label": "Tramitación anticipada: la adjudicación depende del crédito de 2027 y de consolidar la subvención",
+   "cite": "PCAP p.9–10",
+   "weight": 2
+  },
+  {
+   "id": "no_review",
+   "label": "Sin revisión de precios en un contrato con materiales volátiles",
+   "cite": "PCAP p.40",
+   "weight": 1
+  },
+  {
+   "id": "hidden_costs",
+   "label": "Ensayos hasta el 1 % del PEM (1.588,16 €), calas de servicios enterrados y hasta 2 carteles de obra a cargo del contratista",
+   "cite": "PCAP p.34–35",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se puede completar la solvencia con medios de otras entidades si se demuestra que se dispondrá de ellos durante toda la ejecución (artículo 75 LCSP)",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.13–15 · PCAP p.40"
+ },
+ "specific_checks": [
+  {
+   "text": "Cualquier dato que permita conocer el precio, la garantía, la experiencia del jefe de obra o las mejoras en el sobre A supone la exclusión",
+   "cite": "PCAP p.18"
+  },
+  {
+   "text": "La memoria no puede pasar de 10 folios A4 a una cara, Arial 11 e interlineado 1: lo que exceda no se valora",
+   "cite": "PCAP p.21"
+  },
+  {
+   "text": "Las fichas técnicas de la memoria no pueden referirse a las mejoras del criterio B.4",
+   "cite": "PCAP p.19"
+  },
+  {
+   "text": "Hay que estar inscrito en el RELI o el ROLECE y en el REA en la fecha final de presentación",
+   "cite": "PCAP p.12–13"
+  },
+  {
+   "text": "Solo se puede presentar una proposición por licitador; presentar otra o figurar en dos UTE supone la no admisión de todas",
+   "cite": "PCAP p.16"
+  },
+  {
+   "text": "La herramienta no admite archivos de más de 25 Mb: hay que comprimir o fragmentar sin contraseña",
+   "cite": "PCAP p.17"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -18,
+   "task": "Comprobar la solvencia (340.183,97 € de facturación y 158.752,52 € de obra similar) y las inscripciones en RELI/ROLECE y REA",
+   "cite": "PCAP p.12–15",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -13,
+   "task": "Enviar las preguntas por la Plataforma: presupuesto aplicable y desmontaje de la carpa",
+   "cite": "PCAP p.17",
+   "help": "Borrador de preguntas"
+  },
+  {
+   "when": -9,
+   "task": "Cerrar precios con hormigón, aluminio, electricidad, climatización y arena",
+   "cite": "PPT p.9–12",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -8,
+   "task": "Recoger las cartas de compromiso de proveedores y de la subcontrata de albañilería (4 puntos)",
+   "cite": "PCAP p.20",
+   "help": "Modelo de carta de compromiso"
+  },
+  {
+   "when": -5,
+   "task": "Cerrar la memoria en 10 folios y el anexo I de declaración responsable (sobre A)",
+   "cite": "PCAP p.18–21",
+   "help": "Guía de la memoria técnica"
+  },
+  {
+   "when": -2,
+   "task": "Rellenar el anexo III con precio, garantía, jefe de obra, obras y mejoras, y confirmar la póliza de 500.000 € (sobre B)",
+   "cite": "PCAP p.34 · PCAP p.49–50",
+   "help": "Baja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP fija un PEM de 158.816,04 € y 228.679,22 € con IVA, mientras que el proyecto ejecutivo dice 158.996,77 € y 228.939,45 €",
+   "cite": "PCAP p.2 · PPT p.6"
+  },
+  {
+   "text": "El proyecto habla de «la instalación de una carpa» en la lista de ámbitos, pero la descripción detallada dice «desmontaje completo de la carpa existente»",
+   "cite": "PPT p.6 · PPT p.8 · PPT p.12"
+  },
+  {
+   "text": "Los ensayos a cargo del contratista remiten a la «cláusula 38 del PCAG», que no existe en este pliego",
+   "cite": "PCAP p.34"
+  },
+  {
+   "text": "La regla de baja anormal cambia según el número de ofertas y no se aclara cómo se calcula la media con dos ofertas",
+   "cite": "PCAP p.24–25"
+  }
+ ]
+}

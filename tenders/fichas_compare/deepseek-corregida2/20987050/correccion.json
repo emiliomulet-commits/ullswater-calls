@@ -1,0 +1,46 @@
+{
+ "id": "20987050",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 24,
+ "diagnostico": [
+  {
+   "campo": "criteria[1].options",
+   "antes": "Opciones con puntos fijos (1, 3, 5, 10)",
+   "ahora": "Eliminado: el criterio de garantía es una fórmula proporcional, no una elección con puntos fijos",
+   "error": "E3",
+   "cita": "PCAP p.21"
+  },
+  {
+   "campo": "criteria[1].kind",
+   "antes": "choice",
+   "ahora": "formula",
+   "error": "E4",
+   "cita": "PCAP p.21"
+  },
+  {
+   "campo": "bid_cost.eur_min",
+   "antes": "6000",
+   "ahora": "1500",
+   "error": "E6",
+   "cita": "PCAP p.17"
+  },
+  {
+   "campo": "bid_cost.eur_max",
+   "antes": "12000",
+   "ahora": "5000",
+   "error": "E6",
+   "cita": "PCAP p.17"
+  },
+  {
+   "campo": "bid_cost.text",
+   "antes": "100–180 horas de técnicos para mediciones, visita, precios de subcontratas, memoria de 10 páginas y aval.",
+   "ahora": "Estimación: 30–80 horas de técnico (memoria de 10 páginas: 60–100 h, estudio de precios y visita: 20–40 h) a 50 €/h.",
+   "error": "E6",
+   "cita": "PCAP p.17"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "20987050: OK · revisar: 6 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0012
+}
