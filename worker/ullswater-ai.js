@@ -685,6 +685,7 @@ function kbFilters(a, t, binds, fts) {
     if (a.min_value) { w.push("l.importe >= ?"); binds.push(+a.min_value); }
     if (a.max_value) { w.push("l.importe <= ?"); binds.push(+a.max_value); }
   } else {
+    if (a.province) { w.push("r.lic IN (SELECT id FROM kb_lic WHERE provincia LIKE ?)"); binds.push(`%${String(a.province).slice(0, 40)}%`); }
     if (a.min_value) { w.push("r.importe >= ?"); binds.push(+a.min_value); }
     if (a.max_value) { w.push("r.importe <= ?"); binds.push(+a.max_value); }
     if (a.sme === true || a.sme === false) { w.push("r.pyme = ?"); binds.push(a.sme ? 1 : 0); }
@@ -897,6 +898,7 @@ const KB_TOOLS = [
     input_schema: { type: "object", properties: { ...KB_FILTERS,
       group_by: { type: "string", enum: ["company", "buyer", "region", "year"], description: "Default company." },
       winner: { type: "string", description: "Only lots won by this company (name or NIF), e.g. group_by buyer to see who buys from it." },
+      province: { type: "string", description: "Province of the buyer, e.g. Granada, Málaga, Barcelona." },
       sme: { type: "boolean", description: "true = only lots won by SMEs; false = only large companies." }, single_offer: { type: "boolean", description: "Only lots that received a single offer." },
       sort: { type: "string", enum: ["amount", "lots", "discount"] }, limit: { type: "integer", description: "1-25, default 10." } } } },
   { name: "company_tenders_spain", description: "Profile of one company in Spanish IT / digital public procurement 2019-2026: contracts won by year, main buyers and regions, latest wins, bids found in evaluation reports (rank, points, strengths and weaknesses), frequent rivals, and Hacienda's centralised purchasing (DGRCC) invitations, bids and wins. Use it for any question about a specific company (competitor analysis, track record).",
