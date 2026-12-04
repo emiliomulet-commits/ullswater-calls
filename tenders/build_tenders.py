@@ -253,6 +253,46 @@ def network(lang):
     return "".join(links)
 
 
+PROC_ES = {  # audit item 42: procedure names of the F&T portal and TED, in Spanish
+    "Open procedure": "Procedimiento abierto", "Restricted procedure": "Procedimiento restringido",
+    "Negotiated procedure (middle/low value)": "Procedimiento negociado (valor medio o bajo)", "Planned call for tenders": "Licitación prevista",
+    "Competitive procedure with negotiation": "Procedimiento de licitación con negociación", "Call for expression of interest": "Convocatoria de manifestación de interés",
+    "Call for expression of interest (vendor list)": "Manifestación de interés (lista de proveedores)", "Accelerated open procedure": "Procedimiento abierto acelerado",
+    "Competitive dialogue": "Diálogo competitivo", "Dynamic purchasing system": "Sistema dinámico de adquisición", "Design contest": "Concurso de proyectos",
+    "Innovation partnership": "Asociación para la innovación", "Other procedure": "Otro procedimiento", "Other single-stage procedure": "Otro procedimiento de una fase",
+    "Other multi-stage procedure": "Otro procedimiento de varias fases", "Negotiated without call": "Negociado sin publicidad",
+}
+_CSS_FILES = {}
+
+
+def shared_css(css):
+    """Audit Dec 2026, item 82: the ~54 KB of styles every page repeated now live in one cached file, /assets/css/tenders.<hash>.css."""
+    import hashlib
+    h = hashlib.sha1(css.encode("utf-8")).hexdigest()[:10]
+    if h not in _CSS_FILES:
+        (SITE / "assets" / "css").mkdir(parents=True, exist_ok=True)
+        (SITE / "assets" / "css" / f"tenders.{h}.css").write_text(css, encoding="utf-8")
+        _CSS_FILES[h] = f'<link rel="stylesheet" href="/assets/css/tenders.{h}.css">'
+    return _CSS_FILES[h]
+
+
+HEADERS_FILE = """/*
+  Cache-Control: public, max-age=600
+
+/assets/css/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/*
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+"""  # audit item 83: 10 minutes for pages, 1 year for versioned files; data keeps revalidating (version.json check)
+
+
 def page(lang, title, desc, path, body, alt=None, jsonld=None, robots=None):
     """alt = path of the twin page in the other language (hreflang). robots: e.g. "noindex,follow" (page left out of the sitemap)."""
     t = T[lang]
@@ -267,13 +307,15 @@ def page(lang, title, desc, path, body, alt=None, jsonld=None, robots=None):
         en, es = (path, alt) if lang == "en" else (alt, path)
         hre = (f'<link rel="alternate" hreflang="en" href="{BASE}{en}"><link rel="alternate" hreflang="es" href="{BASE}{es}">'
                f'<link rel="alternate" hreflang="x-default" href="{BASE}{en}">')
+    elif lang == "es":  # audit item 74: Spanish-only pages (Spain, Italy, Portugal sections, fichas) declare their language too
+        hre = f'<link rel="alternate" hreflang="es" href="{canon}">'
     sw = (f'<a class="lang" href="{alt}" hreflang="{"es" if lang == "en" else "en"}">{"ES" if lang == "en" else "EN"}</a>') if alt else ""
     sh = www_shell()
     if sh:
         en_p, es_p = (path, alt) if lang == "en" else (alt, path)
         sw_www = (f'<nav class="lang" aria-label="{"Language" if lang == "en" else "Idioma"}"><a href="{en_p or T["en"]["home"]}" hreflang="en" lang="en"{" aria-current=\"true\"" if lang == "en" else ""}>EN</a>'
                   f'<a href="{es_p or T["es"]["home"]}" hreflang="es" lang="es"{" aria-current=\"true\"" if lang == "es" else ""}>ES</a></nav>')
-        top = '<div class="uw">' + sh[lang]["header"].replace("<!--LANG-->", sw_www) + "</div>"
+        top = '<div class="uw">' + sh[lang]["header"].replace("<!--LANG-->", sw_www).replace(' class="nav-hl"', '') + "</div>"  # item 12: no www highlight here
         bottom = '<div class="uw">' + sh[lang]["footer"] + "</div>"
         shell_css, menu_js = SHELL_FIX + sh["css"], "<script>" + sh.get("js", "") + "</script>"
     else:
@@ -286,7 +328,7 @@ def page(lang, title, desc, path, body, alt=None, jsonld=None, robots=None):
 <meta property="og:image" content="{B.OG_IMAGE}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23233567'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='%23c9a646'%3EU%3C/text%3E%3C/svg%3E">
 {B.FONT_HEAD}
-<style>{base_css(sh)}{EXTRA_CSS}{build_spain.CSS}{shell_css}</style><script type="application/ld+json">{json.dumps(lds, ensure_ascii=False)}</script></head><body>
+{shared_css(base_css(sh) + EXTRA_CSS + build_spain.CSS + shell_css)}<script type="application/ld+json">{json.dumps(lds, ensure_ascii=False)}</script></head><body>
 {top}
 {body}
 {bottom}
@@ -456,7 +498,7 @@ def tender_page(x, lang):
     if x.get("nature"):
         rows.append((t["nature"], NATURE[x["nature"]][1 if lang == "es" else 0]))
     if x.get("procedure"):
-        rows.append((t["proc"], escape(x["procedure"])))
+        rows.append((t["proc"], escape(PROC_ES.get(x["procedure"], x["procedure"]) if lang == "es" else x["procedure"])))
     if x.get("cpv"):
         rows.append((t["cpvl"], f'{escape(x["cpv"])} · {escape(cpv_label(x["cpv"], lang))}'))
     if x.get("value"):
@@ -508,6 +550,7 @@ def main():
         shutil.rmtree(SITE / old, ignore_errors=True)
     (SITE / "assets").mkdir(parents=True, exist_ok=True)
     B.copy_fonts(SITE)  # audit Dec 2026, item 84: Inter served from this site, not from Google Fonts
+    (SITE / "_headers").write_text(HEADERS_FILE, encoding="utf-8")
     (SITE / "assets" / "tenders.js").write_text(JS.replace("__I18N__", i18n_js()).replace("__SUPPORT__", json.dumps(call_pages.SUPPORT_FORM)) + DEADLINE_JS, encoding="utf-8")
     urls = []
     lastmod = {}  # path -> date the content last changed (fichas); other pages change every day
