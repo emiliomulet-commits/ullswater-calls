@@ -1,6 +1,6 @@
 """AI pre-check page and the 'Ask EU Funding' chat widget (both call the ullswater-ai Worker)."""
 
-AI_API = "https://ullswater-ai.emilio-mulet-b52.workers.dev"
+AI_API = "https://api.ullswaterinvestments.com"
 
 
 def review_html(calls):
@@ -77,4 +77,4 @@ return pump()}).catch(function(){fail('The assistant is busy. Please try again.'
 
 
 # Network-wide "Asistente de ayudas" widget (served by the Worker, source in worker/widget.src.js). Replaces CHAT above on every page.
-CHAT_WIDGET = '<script src="https://ullswater-ai.emilio-mulet-b52.workers.dev/widget.js" defer data-site="calls"></script>'
+CHAT_WIDGET = '<script src="https://api.ullswaterinvestments.com/widget.js" defer data-site="calls"></script>'

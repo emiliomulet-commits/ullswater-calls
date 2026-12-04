@@ -21,6 +21,24 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
+
+# Audit Dec 2026, item 84: Inter is served from /assets/fonts/ (same files as www) instead of Google Fonts,
+# so no visitor IP is sent to Google. Variable font, weights 100-900, latin + latin-ext.
+FONT_HEAD = ('<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>'
+             "<style>@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;"
+             "src:url(/assets/fonts/inter-latin-ext-wght-normal.woff2) format('woff2');"
+             "unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}"
+             "@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;"
+             "src:url(/assets/fonts/inter-latin-wght-normal.woff2) format('woff2');"
+             "unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>")
+
+
+def copy_fonts(site_dir):
+    import shutil
+    dst = Path(site_dir) / "assets" / "fonts"
+    dst.mkdir(parents=True, exist_ok=True)
+    for f in (ROOT / "content" / "fonts").iterdir():
+        shutil.copy(f, dst / f.name)
 BASE = "https://calls.ullswaterinvestments.com"
 MAIN = "https://www.ullswaterinvestments.com"
 
@@ -251,11 +269,11 @@ def page(title, desc, path, body, jsonld=None, lang="en"):
                 x["inLanguage"] = lang
     ld = f'<script type="application/ld+json">{json.dumps(lds, ensure_ascii=False)}</script>'
     return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{escape(title)}</title><meta name="description" content="{escape(desc)}"><link rel="canonical" href="{canon}">
+<title>{escape(title)}</title><meta name="description" content="{escape(desc)}"><link rel="canonical" href="{canon}"><link rel="alternate" hreflang="{lang}" href="{canon}"><link rel="alternate" hreflang="x-default" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{canon}"><meta property="og:site_name" content="Ullswater Investments · EU Funding Advisors">
 <meta property="og:image" content="{OG_IMAGE}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{OG_IMAGE}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23233567'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='%23c9a646'%3EU%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+{FONT_HEAD}
 <link rel="alternate" type="application/json" href="/data/calls.json" title="EU funding calls (JSON)">
 <style>{CSS}</style>{ld}</head><body>
 <header class="site"><div class="wrap"><a class="brand" href="/">Ullswater Investments <span>· EU Funding Calls</span></a>
@@ -395,6 +413,7 @@ def main():
     for old in ("call", "programme", "closing-soon", "partners", "finder", "tools", "alerts", "directory", "spain", "review", "theme", "data/t"):  # drop pages of calls that have closed
         shutil.rmtree(SITE / old, ignore_errors=True)
     (SITE / "assets").mkdir(parents=True, exist_ok=True)
+    copy_fonts(SITE)
     (SITE / "assets" / "app.js").write_text(JS, encoding="utf-8")
     import ficha_widget
     (SITE / "assets" / "ficha.js").write_text(ficha_widget.JS, encoding="utf-8")  # email-verified PDF factsheet download

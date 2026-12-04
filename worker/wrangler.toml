@@ -26,7 +26,7 @@ database_id = "e10769a0-7dc2-4727-8d06-0105ae0230b5"
 
 # Daily purge of the questions log older than 12 months (RETENTION_MONTHS in ullswater-ai.js)
 [triggers]
-crons = ["17 3 * * *"]
+crons = ["17 3 * * *", "*/30 * * * *"]  # daily purge; every 30 min: retry leads not yet sent to the CRM (no-op without the Graph secrets)
 
 # Emails of the free tender diagnosis: sent by the ullswater-fichas Worker (it holds the Resend key) through its
 # DiagMail entrypoint, which is not reachable from the internet. Deploy ullswater-fichas first.

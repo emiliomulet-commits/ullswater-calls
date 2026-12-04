@@ -93,7 +93,7 @@ Allow: /
 Sitemap: {base}/sitemap.xml
 Sitemap: {base}/sitemap-fichas.xml
 """
-CHAT = '<script src="https://ullswater-ai.emilio-mulet-b52.workers.dev/widget.js" defer data-site="tenders"></script>'
+CHAT = '<script src="https://api.ullswaterinvestments.com/widget.js" defer data-site="tenders"></script>'
 STATIC_CAP = 300  # tenders listed statically on a country page; the finder shows the rest
 MON = {"en": B.MONTHS, "es": ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]}
 
@@ -109,7 +109,7 @@ T = {
         f_val="Value", f_any_val="Any value", count="tenders match your filters", reset="Reset filters", more="Show more",
         loading="Loading tenders…", empty="No tenders match these filters. Try a broader keyword or another country.",
         deadline="Deadline", opens="Opens", tbc="TBC", open="Open", fc="Forthcoming", value="Estimated value", lots="lots",
-        details="Details →", portal="Official notice ↗", help="Apply with our support", buyer="Buyer", ref="Reference", proc="Procedure",
+        details="Details →", portal="Official notice ↗", help="Apply with our support", help_next="<b>What happens next:</b> the form already includes this tender. Within 48 working hours we tell you whether it is worth bidding and what you need. If you go ahead, we send a fixed quote before we start; until then there is no cost.", buyer="Buyer", ref="Reference", proc="Procedure",
         cpvl="CPV", published="Published", planned="Planned launch", nature="Contract type", source="Source", summary="Description",
         b_eu="EU Funding & Tenders Portal", b_ted="TED – Tenders Electronic Daily",
         crumbs_home="All tenders", why_h="How Ullswater helps you win public contracts",
@@ -138,7 +138,7 @@ T = {
         f_val="Importe", f_any_val="Cualquier importe", count="licitaciones con estos filtros", reset="Quitar filtros", more="Ver más",
         loading="Cargando licitaciones…", empty="Ninguna licitación con estos filtros. Prueba otra palabra u otro país.",
         deadline="Plazo", opens="Se abre", tbc="Por confirmar", open="Abierta", fc="Próxima", value="Valor estimado", lots="lotes",
-        details="Ver ficha →", portal="Anuncio oficial ↗", help="Preséntate con nuestro apoyo", buyer="Órgano de contratación", ref="Referencia", proc="Procedimiento",
+        details="Ver ficha →", portal="Anuncio oficial ↗", help="Preséntate con nuestro apoyo", help_next="<b>Qué pasa después:</b> el formulario ya lleva esta licitación. En 48 horas laborables te decimos si merece la pena presentarse y qué necesitas. Si decides seguir, te enviamos un presupuesto cerrado antes de empezar; hasta entonces no hay ningún coste.", buyer="Órgano de contratación", ref="Referencia", proc="Procedimiento",
         cpvl="CPV", published="Publicada", planned="Lanzamiento previsto", nature="Tipo de contrato", source="Fuente", summary="Descripción",
         b_eu="Portal Funding & Tenders de la UE", b_ted="TED – Diario de licitaciones de la UE",
         crumbs_home="Todas las licitaciones", why_h="Cómo te ayuda Ullswater a ganar contratos públicos",
@@ -169,6 +169,10 @@ def base_css(shell):
     import re as _re
     return _re.sub(r"[^{}]+\{[^{}]*\}", lambda m: "" if any(k in m.group(0).split("{")[0] for k in OWN_CHROME) else m.group(0), B.CSS)
 EXTRA_CSS = """/* navy hero, same scheme as the www home */
+.dl-urgent{background:#b91c1c!important;color:#fff!important;border-color:#b91c1c!important}.dl-closed{background:#4b5563!important;color:#fff!important}dd .dl-urgent,dd .dl-closed{padding:2px 8px;border-radius:4px;font-weight:600}
+.dl-live{display:inline-block;font-size:12px;font-weight:800;border-radius:4px;padding:2px 8px;margin-right:8px}.dl-live[hidden],.dl-banner[hidden]{display:none}
+.help-next{max-width:720px;margin:16px 0 0;font-size:15px;line-height:1.5;color:#d5dcef}.help-next b{color:#fff}
+.dl-banner{display:block;text-align:center;font-weight:700;font-size:15px;padding:10px 16px;border-radius:0}
 .hero{background:radial-gradient(720px 520px at 4% 38%,rgba(201,166,70,.16),transparent 65%),radial-gradient(900px 520px at 100% 0%,rgba(91,124,214,.28),transparent 60%),linear-gradient(170deg,#101c40 0%,#1a2850 52%,#233567 100%);border-bottom:0;color:#fff}
 .hero h1{color:#fff}.hero .lead,.hero p{color:#d5dcef}.hero .kicker{color:#c9a646}.hero .crumbs,.hero .crumbs a{color:#cbd3ea}.hero a:not(.btn){color:#fff}
 .hero .achip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.28);color:#fff}.hero .achip:hover,.hero .achip:focus-visible{border-color:#c9a646;background:rgba(255,255,255,.14)}
@@ -281,7 +285,7 @@ def page(lang, title, desc, path, body, alt=None, jsonld=None, robots=None):
 <meta property="og:type" content="website"><meta property="og:locale" content="{"es_ES" if lang == "es" else "en_GB"}"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{canon}"><meta property="og:site_name" content="Ullswater Investments · EU Funding Advisors">
 <meta property="og:image" content="{B.OG_IMAGE}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23233567'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='%23c9a646'%3EU%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+{B.FONT_HEAD}
 <style>{base_css(sh)}{EXTRA_CSS}{build_spain.CSS}{shell_css}</style><script type="application/ld+json">{json.dumps(lds, ensure_ascii=False)}</script></head><body>
 {top}
 {body}
@@ -337,7 +341,8 @@ def card(x, lang):
         href = x["url"]
         links = (f'<a class="more" href="{escape(x["url"])}" target="_blank" rel="noopener">{t["portal"]}</a>'
                  f'<a class="more ext" href="{escape(help_url(x["id"], t["home"]))}" target="_blank" rel="noopener">{t["help"]}</a>')
-    st = f'<span class="tag {"open" if x["status"] == "open" else "fc"}">{t["open"] if x["status"] == "open" else t["fc"]}</span>'
+    dla = f' data-deadline="{escape(x["deadline"][:10])}"' if x["status"] == "open" and x.get("deadline") else ""
+    st = f'<span class="tag {"open" if x["status"] == "open" else "fc"}"{dla}>{t["open"] if x["status"] == "open" else t["fc"]}</span>'
     where = country(x["country"], lang) + (f' · {escape(x["city"])}' if x.get("city") else "")
     return (f'<article class="call">{dbox}<div><div class="meta">{st}<span class="src">{escape(where)}</span><span class="code">{escape(x.get("ref") or x["id"])}</span></div>'
             f'<h3><a href="{escape(href)}"{"" if x["src"] == "eu" else " target=_blank rel=noopener"}>{escape(title)}</a></h3>'
@@ -378,6 +383,22 @@ def i18n_js():
         lab[lang]["ctry"] = {k: (v[1] if lang == "es" else v[0]) for k, v in COUNTRIES.items()}
     return json.dumps(lab, ensure_ascii=False)
 
+
+# Audit Dec 2026, item 43: a tender closing today must not read just «Abierta». Any element with data-deadline="YYYY-MM-DD"
+# gets its text from the visitor's own date (pages are static and may be a day old): «Cierra hoy», «Cierra en 3 días»
+# (red, under 7 days) or «Plazo cerrado». .dl-live / .dl-banner elements stay hidden unless there is something to say.
+DEADLINE_JS = r"""
+(function(){var L=(document.documentElement.lang||'es').slice(0,2),M={
+es:['Cierra hoy','Cierra mañana','Cierra en {n} días','Plazo cerrado',' · comprueba la hora exacta en el anuncio oficial'],
+en:['Closes today','Closes tomorrow','Closes in {n} days','Closed',' · check the exact time in the official notice'],
+it:['Scade oggi','Scade domani','Scade tra {n} giorni','Termine scaduto',' · verifica l\'ora esatta nel bando ufficiale'],
+pt:['Termina hoje','Termina amanhã','Termina em {n} dias','Prazo encerrado',' · confirme a hora exata no anúncio oficial']}[L]||[];if(!M.length)return;
+function run(){var t=new Date();t.setHours(0,0,0,0);document.querySelectorAll('[data-deadline]:not([data-dl])').forEach(function(el){el.setAttribute('data-dl','1');
+var v=(el.getAttribute('data-deadline')||'').slice(0,10);if(!/^\d{4}-\d\d-\d\d$/.test(v))return;var n=Math.round((new Date(v+'T00:00:00')-t)/864e5),x=null,c='dl-urgent';
+if(n<0){x=M[3];c='dl-closed'}else if(n===0)x=M[0];else if(n===1)x=M[1];else if(n<7)x=M[2].replace('{n}',n);if(!x)return;
+if(el.classList.contains('dl-banner'))x='⏰ '+x+(n>=0?M[4]:'');el.textContent=x;el.classList.add(c);el.hidden=false})}
+run();if(window.MutationObserver)new MutationObserver(run).observe(document.body,{childList:true,subtree:true})})();
+"""
 
 JS = r"""(function(){
 var box=document.getElementById('finder');if(!box||!document.getElementById('f-src'))return;
@@ -423,6 +444,8 @@ def tender_page(x, lang):
     path, alt = f'{t["tender"]}{x["id"]}/', f'{T["es" if lang == "en" else "en"]["tender"]}{x["id"]}/'
     rows = [(t["buyer"], escape(x.get("buyer") or "")), (t["ref"], f'<span class="code">{escape(x.get("ref") or x["id"])}</span>')]
     st = t["open"] if x["status"] == "open" else t["fc"]
+    if x["status"] == "open" and x.get("deadline"):  # audit Dec 2026, item 43: urgency computed in the browser (tenders.js)
+        st = f'<span data-deadline="{escape(x["deadline"][:10])}">{st}</span>'
     rows.append(("Status" if lang == "en" else "Estado", st))
     if x.get("deadline"):
         rows.append((t["deadline"], f'<b>{fdate(x["deadline"], lang)}</b>'))
@@ -445,7 +468,8 @@ def tender_page(x, lang):
     hu = help_url(x.get("ref") or x["id"], path)
     body = f"""<main><section class="hero"><div class="wrap"><div class="crumbs"><a href="{t['home']}">{t['crumbs_home']}</a> › <a href="{t['ctry']}eu/">{escape(country('EU', lang))}</a></div>
 <p class="kicker">{escape(x.get('buyer') or '')}</p><h1>{escape(x['title'])}</h1>
-<div class="actions"><a class="btn" href="{escape(hu)}" target="_blank" rel="noopener">{t['help']}</a><a class="btn ghost" href="{escape(x['url'])}" target="_blank" rel="noopener">{t['portal']}</a></div></div></section>
+<div class="actions"><a class="btn" data-presentate href="{escape(hu)}" target="_blank" rel="noopener">{t['help']}</a><a class="btn ghost" href="{escape(x['url'])}" target="_blank" rel="noopener">{t['portal']}</a></div>
+<p class="help-next">{t['help_next']}</p></div></section>
 <div class="wrap"><dl class="dl">{dl}</dl>{f'<section class="sec"><h2>{t["summary"]}</h2><p>{escape(x["summary"])}</p></section>' if x.get('summary') else ''}
 {why_box(lang)}<p class="disc">{t['about']}</p></div></main>"""
     desc = f'{x["title"][:120]} – {x.get("buyer") or ""}. ' + (f'{t["deadline"]}: {fdate(x["deadline"], lang)}.' if x.get("deadline") else "")
@@ -483,7 +507,8 @@ def main():
     for old in ("tender", "country", "closing-soon", "es", "assets", "spain", "italy", "portugal", "pt", "docs"):
         shutil.rmtree(SITE / old, ignore_errors=True)
     (SITE / "assets").mkdir(parents=True, exist_ok=True)
-    (SITE / "assets" / "tenders.js").write_text(JS.replace("__I18N__", i18n_js()).replace("__SUPPORT__", json.dumps(call_pages.SUPPORT_FORM)), encoding="utf-8")
+    B.copy_fonts(SITE)  # audit Dec 2026, item 84: Inter served from this site, not from Google Fonts
+    (SITE / "assets" / "tenders.js").write_text(JS.replace("__I18N__", i18n_js()).replace("__SUPPORT__", json.dumps(call_pages.SUPPORT_FORM)) + DEADLINE_JS, encoding="utf-8")
     urls = []
     lastmod = {}  # path -> date the content last changed (fichas); other pages change every day
 

@@ -63,6 +63,107 @@ function cors(req) {
 function json(data, req, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...cors(req) } });
 }
+// ---------------------------------------------------------------------------------------------------------------
+// Audit Dec 2026, items 31, 38 and 66: /evento counts clicks (book a meeting, talk to an expert, topic chips) with the page
+// they come from, without cookies or personal data. Sent with navigator.sendBeacon (text/plain body, so no preflight).
+// Monthly view (D1 console): SELECT type, site, substr(ts,1,7) m, COUNT(*) n FROM eventos GROUP BY 1,2,3 ORDER BY m DESC, n DESC;
+const EVENT_TYPES = new Set(["reunion", "experto_chat", "tema", "presentate", "contacto", "alerta", "diagnostico", "lead_ok"]);
+async function evento(req, env) {
+  const b = JSON.parse(await req.text().catch(() => "{}") || "{}");
+  const type = String(b.type || "").slice(0, 30);
+  if (!EVENT_TYPES.has(type)) return json({ error: "Unknown event" }, req, 400);
+  const clean = (v, n) => String(v || "").replace(/[\u0000-\u001f]/g, " ").slice(0, n);
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS eventos (id INTEGER PRIMARY KEY AUTOINCREMENT, ts TEXT DEFAULT (datetime('now')), type TEXT, site TEXT, page TEXT, ref TEXT, sid TEXT, lang TEXT, country TEXT)").run();
+  await env.DB.prepare("INSERT INTO eventos (type, site, page, ref, sid, lang, country) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)")
+    .bind(type, clean(b.site, 20), clean(b.page, 300), clean(b.ref, 200), clean(b.sid, 20).replace(/[^a-z0-9]/gi, ""), clean(b.lang, 5), (req.cf && req.cf.country) || null).run();
+  return json({ ok: true }, req);
+}
+
+// CRM-1..8 (doc «Cambios GitHub Pages y Cloudflare», Dec 2026): POST /lead receives every web form (contact, diagnosis,
+// «Bid with our support», alerts, chat). It always stores the lead in D1 first (table leads), answers at once and then, only
+// when the Microsoft Graph secrets exist, creates the person in the «Contactos» list of the CRM (Microsoft Lists). Leads not yet
+// sent stay «pendiente» and the cron retries them. Without consent the request is kept but no commercial contact is created.
+// Secrets: GRAPH_TENANT_ID, GRAPH_CLIENT_ID, GRAPH_CLIENT_SECRET (Entra app with Sites.Selected on the CRM site only),
+// CRM_SITE_ID, CRM_LIST_CONTACTOS; optional TURNSTILE_SECRET. Optional var CRM_FIELDS: JSON map of our keys to the internal
+// column names of the list (SharePoint internal names differ from the display names when they have accents or spaces).
+const LEAD_TYPES = { contacto: "Formulario contacto", reunion: "Reserva reunión", presentate: "Formulario contacto", diagnostico: "Diagnóstico gratuito",
+  alerta: "Alertas/boletín", experto_chat: "Chat IA", alta_ti: "Otro" };
+const CRM_DEFAULT_FIELDS = { email: "Email", telefono: "Telefono", empresa: "EmpresaTextoWeb", idioma: "Idioma", origen: "Origen", estado: "Estado",
+  mensaje: "MensajeResumen", pagina: "PaginaOrigen", fecha: "FechaEntrada", consent: "ConsentimientoRGPD", consentFecha: "FechaConsentimiento", externo: "IDExterno" };
+async function lead(req, env, ctx) {
+  const b = await req.json().catch(() => ({}));
+  if (String(b.website || "")) return json({ ok: true }, req); // honeypot: bots fill the hidden field
+  const clean = (v, n) => String(v || "").replace(/[\u0000-\u0008\u000b-\u001f]/g, " ").trim().slice(0, n);
+  const tipo = clean(b.tipo, 20), email = clean(b.email, 200).toLowerCase(), nombre = clean(b.nombre, 120);
+  if (!LEAD_TYPES[tipo]) return json({ error: "Unknown form" }, req, 400);
+  if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) return json({ error: "Please write a valid email." }, req, 400);
+  if (b.consentimiento !== true) return json({ error: "Please accept the privacy policy." }, req, 400);
+  if (env.TURNSTILE_SECRET) {
+    const fd = new FormData(); fd.append("secret", env.TURNSTILE_SECRET); fd.append("response", String(b.turnstile_token || ""));
+    fd.append("remoteip", req.headers.get("CF-Connecting-IP") || "");
+    const v = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: fd }).then(r => r.json()).catch(() => ({}));
+    if (!v.success) return json({ error: "Please confirm you are not a robot and try again." }, req, 400);
+  }
+  const id = crypto.randomUUID(), now = new Date().toISOString();
+  const utm = ["utm_source", "utm_medium", "utm_campaign"].map(k => clean(b[k], 80)).join("|");
+  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS leads (id TEXT PRIMARY KEY, creado TEXT NOT NULL, tipo TEXT NOT NULL, nombre TEXT, email TEXT NOT NULL,
+    empresa TEXT, telefono TEXT, mensaje TEXT, idioma TEXT, pagina_origen TEXT, referrer TEXT, utm TEXT, licitacion_id TEXT, convocatoria_id TEXT,
+    sesion_chat TEXT, diagnostico TEXT, consentimiento INTEGER NOT NULL, version_texto_legal TEXT, country TEXT,
+    estado_crm TEXT NOT NULL DEFAULT 'pendiente', crm_id TEXT, intentos INTEGER DEFAULT 0, ultimo_error TEXT)`).run();
+  await env.DB.prepare(`INSERT INTO leads (id, creado, tipo, nombre, email, empresa, telefono, mensaje, idioma, pagina_origen, referrer, utm, licitacion_id,
+    convocatoria_id, sesion_chat, diagnostico, consentimiento, version_texto_legal, country) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,1,?17,?18)`)
+    .bind(id, now, tipo, nombre, email, clean(b.empresa, 160), clean(b.telefono, 40), clean(b.mensaje, 4000), clean(b.idioma, 5), clean(b.pagina_origen, 300),
+      clean(b.referrer, 300), utm, clean(b.licitacion_id, 60), clean(b.convocatoria_id, 60), clean(b.sesion_chat, 20).replace(/[^a-z0-9]/gi, ""),
+      clean(typeof b.diagnostico === "string" ? b.diagnostico : JSON.stringify(b.diagnostico || ""), 4000), clean(b.version_texto_legal, 20),
+      (req.cf && req.cf.country) || null).run();
+  ctx.waitUntil(syncLeads(env, id).catch(e => console.log("lead sync: " + (e.message || e))));
+  return json({ ok: true, id }, req);
+}
+let GRAPH_TOKEN = null;
+async function graphToken(env) {
+  if (GRAPH_TOKEN && GRAPH_TOKEN.exp > Date.now() + 60000) return GRAPH_TOKEN.t;
+  const body = new URLSearchParams({ client_id: env.GRAPH_CLIENT_ID, client_secret: env.GRAPH_CLIENT_SECRET, scope: "https://graph.microsoft.com/.default", grant_type: "client_credentials" });
+  const r = await fetch(`https://login.microsoftonline.com/${env.GRAPH_TENANT_ID}/oauth2/v2.0/token`, { method: "POST", body });
+  const j = await r.json(); if (!j.access_token) throw new Error("token " + r.status);
+  GRAPH_TOKEN = { t: j.access_token, exp: Date.now() + (j.expires_in || 3000) * 1000 };
+  return GRAPH_TOKEN.t;
+}
+async function syncLeads(env, onlyId) {
+  if (!env.DB || !env.GRAPH_TENANT_ID || !env.GRAPH_CLIENT_ID || !env.GRAPH_CLIENT_SECRET || !env.CRM_SITE_ID || !env.CRM_LIST_CONTACTOS) return 0;
+  const F = { ...CRM_DEFAULT_FIELDS, ...(() => { try { return JSON.parse(env.CRM_FIELDS || "{}"); } catch (e) { return {}; } })() };
+  const rows = onlyId
+    ? (await env.DB.prepare("SELECT * FROM leads WHERE id = ?1 AND estado_crm != 'enviado'").bind(onlyId).all()).results
+    : (await env.DB.prepare("SELECT * FROM leads WHERE estado_crm != 'enviado' AND intentos < 20 ORDER BY creado LIMIT 25").all()).results;
+  if (!rows || !rows.length) return 0;
+  const tok = await graphToken(env), base = `https://graph.microsoft.com/v1.0/sites/${env.CRM_SITE_ID}/lists/${env.CRM_LIST_CONTACTOS}/items`;
+  const H = { Authorization: "Bearer " + tok, "Content-Type": "application/json", Prefer: "HonorNonIndexedQueriesWarningMayFailRandomly" };
+  let n = 0;
+  for (const x of rows) {
+    try {
+      const q = `${base}?$filter=fields/${F.email} eq '${x.email.replace(/'/g, "''")}'&$select=id&$top=1`;
+      const found = await fetch(q, { headers: H }).then(r => r.json());
+      const msg = [x.mensaje, x.licitacion_id && "Licitación: " + x.licitacion_id, x.convocatoria_id && "Convocatoria: " + x.convocatoria_id,
+        x.sesion_chat && "Chat: " + x.sesion_chat, x.diagnostico && "Diagnóstico: " + x.diagnostico].filter(Boolean).join("\n");
+      let crmId;
+      if (found.value && found.value.length) {
+        crmId = found.value[0].id; // already in the CRM: leave the person as it is, record the new request in the message
+        await fetch(`${base}/${crmId}/fields`, { method: "PATCH", headers: H, body: JSON.stringify({ [F.mensaje]: `[${x.creado.slice(0, 10)} · ${LEAD_TYPES[x.tipo]}] ${msg}`.slice(0, 60000) }) });
+      } else {
+        const fields = { Title: x.nombre || x.email, [F.email]: x.email, [F.telefono]: x.telefono || undefined, [F.empresa]: x.empresa || undefined,
+          [F.idioma]: (x.idioma || "es").toUpperCase().slice(0, 2), [F.origen]: LEAD_TYPES[x.tipo], [F.estado]: "Nuevo", [F.mensaje]: msg || undefined,
+          [F.pagina]: x.pagina_origen || undefined, [F.fecha]: x.creado, [F.consent]: true, [F.consentFecha]: x.creado, [F.externo]: x.id };
+        const r = await fetch(base, { method: "POST", headers: H, body: JSON.stringify({ fields }) });
+        const j = await r.json(); if (!r.ok) throw new Error("graph " + r.status + " " + JSON.stringify(j.error || j).slice(0, 200));
+        crmId = j.id;
+      }
+      await env.DB.prepare("UPDATE leads SET estado_crm = 'enviado', crm_id = ?2, ultimo_error = NULL WHERE id = ?1").bind(x.id, String(crmId || "")).run(); n++;
+    } catch (e) {
+      await env.DB.prepare("UPDATE leads SET estado_crm = 'error', intentos = intentos + 1, ultimo_error = ?2 WHERE id = ?1").bind(x.id, String(e.message || e).slice(0, 300)).run();
+    }
+  }
+  return n;
+}
+
 let PREVIEW_SVC = null; // service binding to the tenders preview Worker: a Worker cannot fetch another workers.dev Worker of the same account by URL
 async function getJSON(url, ttl = 3600) {
   const r = PREVIEW_SVC && url.startsWith(TENDERS_PREVIEW) ? await PREVIEW_SVC.fetch(url) : await fetch(url, { cf: { cacheTtl: ttl, cacheEverything: true } });
@@ -1585,7 +1686,7 @@ async function search(req, env) {
 
 // WIDGET-START (generated from widget.src.js by embed_widget.py; do not edit here)
 const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswater network. Served by the Worker at /widget.js.
-   Embed: <script src="https://ullswater-ai.emilio-mulet-b52.workers.dev/widget.js" defer data-site="www"></script>
+   Embed: <script src="https://api.ullswaterinvestments.com/widget.js" defer data-site="www"></script>
    data-site: www | calls | tenders | news | events | project (suggested questions); language from a /es/, /it/ or /pt/ path or <html lang> (es, it, pt; anything else is English).
    No backtick strings or dollar-brace sequences in this file: it is embedded in the Worker as String.raw. */
 (function () {
@@ -1690,6 +1791,7 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
     '.uaa-cur{display:inline-block;width:.5em;height:1.05em;margin-left:1px;vertical-align:-.15em;background:#233567;animation:uaab 1s steps(1) infinite}@keyframes uaab{50%{opacity:0}}' +
     '@media (prefers-reduced-motion:reduce){#uaa-p{transition:none}.uaa-cur,.uaa-fi{animation:none}}' +
     '@media (max-width:600px){#uaa{right:10px;bottom:10px}#uaa.o{inset:0}#uaa.o #uaa-p{position:relative!important;left:auto!important;top:auto!important;width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0}' +
+    '#uaa:not(.o) #uaa-b{padding:12px;gap:0;font-size:0}#uaa:not(.o) #uaa-b span{font-size:22px;line-height:1}body{padding-bottom:76px}' +
     '#uaa-mx,.uaa-rz{display:none!important}#uaa-h{cursor:default}#uaa.o.mini{inset:auto 0 0 0}#uaa.o.mini #uaa-p{height:auto!important}#uaa.o.mini #uaa-h{cursor:pointer}}';
   var SV = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; };
   var ICO = { mn: SV('<path d="M5 18h14"/>'), mx: SV('<rect x="4" y="4" width="16" height="16" rx="2"/>'), un: SV('<rect x="4" y="9" width="11" height="11" rx="2"/><path d="M9 9V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-3"/>'),
@@ -1714,6 +1816,12 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
       if (hx && Date.now() - hx.t < 120000) { sessionStorage.setItem('uaa-h', JSON.stringify(hx.h || [])); if (hx.s) sessionStorage.setItem('uaa-s', hx.s); } } catch (e) {}
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   }
+  $('uaa-e').addEventListener('click', function () {
+    var lq = '';
+    for (var i = H.length - 1; i >= 0; i--) if (H[i] && H[i].role === 'user') { lq = String(H[i].content || '').slice(0, 200); break; }
+    this.href = SUPPORT.replace('CALL', encodeURIComponent('Chat ' + SID + (lq ? ' · ' + lq : ''))).replace('PAGE', encodeURIComponent(location.href));
+    ev('experto_chat', lq);
+  });
   var b = $('uaa-b'), p = $('uaa-p'), m = $('uaa-m'), f = $('uaa-f'), inp = $('uaa-i'), busy = 0, H = [];
   try { H = JSON.parse(sessionStorage.getItem('uaa-h') || '[]'); } catch (e) { H = []; }
   // random code of this conversation (no personal data): groups the questions of one chat in the anonymous log
@@ -1721,6 +1829,25 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
   function newSid() { SID = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); try { sessionStorage.setItem('uaa-s', SID); } catch (e) {} }
   try { SID = sessionStorage.getItem('uaa-s') || ''; } catch (e) {}
   if (!SID) newSid();
+  // Audit Dec 2026, items 38 and 66: «Talk to an expert» opens the support request form with this chat's code and the last
+  // question (the anonymous questions log in D1 keeps the conversation under the same code) and the click is counted in /evento.
+  var SUPPORT = 'https://docs.google.com/forms/d/e/1FAIpQLScK2yCvR62EAVc1pRxGHuv54TqkjV2zV7310pBoPqE0klQ94w/viewform?usp=pp_url&entry.841001766=CALL&entry.2085908736=PAGE';
+  function ev(type, ref) {
+    try {
+      var d = JSON.stringify({ type: type, sid: SID, page: location.href.slice(0, 300), lang: lang, site: site, ref: String(ref || '').slice(0, 200) });
+      if (navigator.sendBeacon) navigator.sendBeacon(API + '/evento', new Blob([d], { type: 'text/plain' }));
+      else fetch(API + '/evento', { method: 'POST', body: d, keepalive: true });
+    } catch (e) {}
+  }
+  window.UAA_EVENT = ev;
+  // Audit item 31: count clicks on any «Book a meeting» link (Outlook booking page) and on «Apply with our support», with the page they came from
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || a.id === 'uaa-e') return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('/bookwithme/') > -1) ev('reunion', (a.textContent || '').trim().slice(0, 60));
+    else if (a.classList.contains('help') || a.hasAttribute('data-presentate')) ev('presentate', (a.textContent || '').trim().slice(0, 60));
+  }, true);
   function save() { try { sessionStorage.setItem('uaa-h', JSON.stringify(H.slice(-12))); } catch (e) {} }
   var wide = 0, big = 0, topicQ = '';
   // big: the panel grows 30% once the assistant starts answering (easier reading); back to normal size when closed
@@ -1935,6 +2062,7 @@ export default {
   async scheduled(event, env, ctx) {
     // keep the anonymous questions log for RETENTION_MONTHS only; purge old rate-limit counters too
     if (!env.DB) return;
+    if (event && event.cron === "*/30 * * * *") { ctx.waitUntil(syncLeads(env).catch(e => console.log("lead retry: " + (e.message || e)))); return; } // CRM retries
     ctx.waitUntil(Promise.all([
       env.DB.prepare(`DELETE FROM questions WHERE ts < datetime('now', '-${RETENTION_MONTHS} months')`).run(),
       env.DB.prepare(`DELETE FROM benchmark_contacts WHERE ts < datetime('now', '-${RETENTION_MONTHS} months')`).run(),
@@ -1948,9 +2076,17 @@ export default {
     const path = new URL(req.url).pathname;
     if (req.method === "GET" && path === "/widget.js")
       return new Response(WIDGET_JS, { headers: { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "public, max-age=600", "Access-Control-Allow-Origin": "*" } });
-    if (req.method === "GET" && path === "/") return json({ service: "Ullswater AI", endpoints: ["/review", "/ask", "/search", "/contact", "/diagnostico", "/widget.js"] }, req);
+    if (req.method === "GET" && path === "/") return json({ service: "Ullswater AI", endpoints: ["/review", "/ask", "/search", "/contact", "/diagnostico", "/evento", "/lead", "/widget.js"] }, req);
     if (req.method !== "POST") return json({ error: "Not found" }, req, 404);
     if (!okOrigin(req.headers.get("Origin") || "")) return json({ error: "Not allowed" }, req, 403); // only our own pages
+    if (path === "/evento") {
+      if (await overLimit(req, env, ctx, "search")) return json({ error: "Too many requests." }, req, 429);
+      try { return await evento(req, env); } catch (e) { return json({ error: "Service temporarily unavailable." }, req, 500); }
+    }
+    if (path === "/lead") {
+      if (await overLimit(req, env, ctx, "review")) return json({ error: "Too many requests." }, req, 429);
+      try { return await lead(req, env, ctx); } catch (e) { return json({ error: "Service temporarily unavailable." }, req, 500); }
+    }
     if (path === "/diagnostico") {
       if (req.headers.get("Origin") !== "https://tenders.ullswaterinvestments.com") return json({ error: "Not allowed" }, req, 403);
       if (await overLimit(req, env, ctx, "search")) return json({ error: "Too many requests." }, req, 429);
