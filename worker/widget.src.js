@@ -104,6 +104,7 @@
     '.uaa-cur{display:inline-block;width:.5em;height:1.05em;margin-left:1px;vertical-align:-.15em;background:#233567;animation:uaab 1s steps(1) infinite}@keyframes uaab{50%{opacity:0}}' +
     '@media (prefers-reduced-motion:reduce){#uaa-p{transition:none}.uaa-cur,.uaa-fi{animation:none}}' +
     '@media (max-width:600px){#uaa{right:10px;bottom:10px}#uaa.o{inset:0}#uaa.o #uaa-p{position:relative!important;left:auto!important;top:auto!important;width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0}' +
+    '#uaa:not(.o) #uaa-b{padding:12px;gap:0;font-size:0}#uaa:not(.o) #uaa-b span{font-size:22px;line-height:1}body{padding-bottom:76px}' +
     '#uaa-mx,.uaa-rz{display:none!important}#uaa-h{cursor:default}#uaa.o.mini{inset:auto 0 0 0}#uaa.o.mini #uaa-p{height:auto!important}#uaa.o.mini #uaa-h{cursor:pointer}}';
   var SV = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; };
   var ICO = { mn: SV('<path d="M5 18h14"/>'), mx: SV('<rect x="4" y="4" width="16" height="16" rx="2"/>'), un: SV('<rect x="4" y="9" width="11" height="11" rx="2"/><path d="M9 9V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-3"/>'),
@@ -128,6 +129,12 @@
       if (hx && Date.now() - hx.t < 120000) { sessionStorage.setItem('uaa-h', JSON.stringify(hx.h || [])); if (hx.s) sessionStorage.setItem('uaa-s', hx.s); } } catch (e) {}
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   }
+  $('uaa-e').addEventListener('click', function () {
+    var lq = '';
+    for (var i = H.length - 1; i >= 0; i--) if (H[i] && H[i].role === 'user') { lq = String(H[i].content || '').slice(0, 200); break; }
+    this.href = SUPPORT.replace('CALL', encodeURIComponent('Chat ' + SID + (lq ? ' · ' + lq : ''))).replace('PAGE', encodeURIComponent(location.href));
+    ev('experto_chat', lq);
+  });
   var b = $('uaa-b'), p = $('uaa-p'), m = $('uaa-m'), f = $('uaa-f'), inp = $('uaa-i'), busy = 0, H = [];
   try { H = JSON.parse(sessionStorage.getItem('uaa-h') || '[]'); } catch (e) { H = []; }
   // random code of this conversation (no personal data): groups the questions of one chat in the anonymous log
@@ -135,6 +142,17 @@
   function newSid() { SID = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); try { sessionStorage.setItem('uaa-s', SID); } catch (e) {} }
   try { SID = sessionStorage.getItem('uaa-s') || ''; } catch (e) {}
   if (!SID) newSid();
+  // Audit Dec 2026, items 38 and 66: «Talk to an expert» opens the support request form with this chat's code and the last
+  // question (the anonymous questions log in D1 keeps the conversation under the same code) and the click is counted in /evento.
+  var SUPPORT = 'https://docs.google.com/forms/d/e/1FAIpQLScK2yCvR62EAVc1pRxGHuv54TqkjV2zV7310pBoPqE0klQ94w/viewform?usp=pp_url&entry.841001766=CALL&entry.2085908736=PAGE';
+  function ev(type, ref) {
+    try {
+      var d = JSON.stringify({ type: type, sid: SID, page: location.href.slice(0, 300), lang: lang, site: site, ref: String(ref || '').slice(0, 200) });
+      if (navigator.sendBeacon) navigator.sendBeacon(API + '/evento', new Blob([d], { type: 'text/plain' }));
+      else fetch(API + '/evento', { method: 'POST', body: d, keepalive: true });
+    } catch (e) {}
+  }
+  window.UAA_EVENT = ev;
   function save() { try { sessionStorage.setItem('uaa-h', JSON.stringify(H.slice(-12))); } catch (e) {} }
   var wide = 0, big = 0, topicQ = '';
   // big: the panel grows 30% once the assistant starts answering (easier reading); back to normal size when closed

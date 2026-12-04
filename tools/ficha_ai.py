@@ -123,7 +123,8 @@ Lee el presupuesto del proyecto (resumen por capítulos), las mediciones y la me
    "text": 1–2 frases para un integrador TI o de seguridad (qué puede ofrecer y a quién: a la constructora como subcontrata o en UTE)}}
 }}
 Usa solo lo que dicen los documentos; si una forma no aplica (ej. no hay tecnología), deja la lista vacía y explícalo en text. Nada de marcas que el proyecto no cite.
-Los importes del presupuesto por capítulos son de ejecución material (PEM); dilo si es así. Las pistas «Etiquetas previas» de abajo son automáticas y pueden fallar: corrígelas.
+Los importes del presupuesto por capítulos son de ejecución material (PEM); dilo si es así.
+FECHAS: escribe siempre fechas absolutas («cierra el 12 de diciembre de 2026 a las 14:00»). PROHIBIDO contar días desde hoy («quedan 5 días», «desde hoy», «solo 5 días de margen»): la ficha sigue publicada después y la web ya muestra en vivo cuántos días faltan. Las pistas «Etiquetas previas» de abajo son automáticas y pueden fallar: corrígelas.
 
 CLAVE EXTRA «faq» en la ficha, OBLIGATORIA: las 8 a 10 preguntas que de verdad haría una constructora, una subcontrata o un fabricante antes de presentarse a ESTA obra
 (clasificación y solvencia, importes por capítulo, plazo de ejecución, materiales exigidos, subcontratación, criterios y mejoras que puntúan, penalidades, revisión de precios, visita a la obra…),
