@@ -521,6 +521,20 @@ def list_page(lang, recs, h1, lead, path, alt, upd_s, src="EU", extra=""):
     return page(lang, f"{h1} ({len(recs):,}) | {t['brand']} · Ullswater", re_text(lead), path, body, alt)
 
 
+HEADERS = """/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Content-Security-Policy: frame-ancestors 'self' https://*.ullswaterinvestments.com; base-uri 'self'; object-src 'none'
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+/assets/*
+  Cache-Control: public, max-age=3600
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+"""
+
+
 def re_text(s):
     import re
     return re.sub(r"<[^>]+>|&amp;", lambda m: "&" if m.group(0) == "&amp;" else "", s)
@@ -628,6 +642,8 @@ def main():
     smf = "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{lastmod.get(u, today)}</lastmod></url>" for u in fx)
     (SITE / "sitemap-fichas.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{smf}</urlset>', encoding="utf-8")
     (SITE / "robots.txt").write_text(ROBOTS.format(base=BASE), encoding="utf-8")
+    # audit Dec 2026, items 81 and 83: browser protections and caching. Workers Static Assets reads _headers (not served as a file).
+    (SITE / "_headers").write_text(HEADERS, encoding="utf-8")
     top = ", ".join(f"{country(cc)} {n:,}" for cc, n in list(stats["countries"].items())[:12])
     fichas_md = build_spain.fichas_llms(BASE)
     (SITE / "llms.txt").write_text(
