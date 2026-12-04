@@ -1,4 +1,4 @@
-name: Works queue - one AI ficha every 6 minutes (DeepSeek via Fluence)
+name: Works queue - one AI ficha every 6 minutes (Claude Sonnet via Fluence)
 
 # Every 6 hours: take the next open works tenders without a ficha (biggest first) and write their fichas one by one,
 # a new one every 6 minutes, so Fluence never gets a burst. Every 10 fichas are pushed and the site is rebuilt.
@@ -47,10 +47,10 @@ jobs:
           PYTHONUNBUFFERED: "1"
           GH_TOKEN: ${{ github.token }}
           FLUENCE_API_KEY: ${{ secrets.FLUENCE_API_KEY }}
-          FICHA_MODEL: fluence:deepseek/deepseek-v4.1-flash
+          FICHA_MODEL: anthropic/claude-sonnet-5.5  # Emilio 4-12: Sonnet (DeepSeek misread page limits and points of the technical reports)
           FICHA_BATCH: "no"
           FICHA_OBRAS: pro
-          FICHA_RICH: "yes"
+          FICHA_RICH: "no"
           FICHA_OUT: tenders/fichas
           FICHA_PACE_SECONDS: ${{ github.event.inputs.pace || '360' }}
           FICHA_STOP_AFTER_MIN: "320"
@@ -70,7 +70,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A tenders
-          git commit -q -m "fichas: cola de obras (DeepSeek)" || exit 0
+          git commit -q -m "fichas: cola de obras (Sonnet)" || exit 0
           for i in 1 2 3 4 5; do
             git pull --rebase --autostash -q origin "${GITHUB_REF_NAME}" && git push -q origin HEAD:"${GITHUB_REF_NAME}" && break
             sleep 20
