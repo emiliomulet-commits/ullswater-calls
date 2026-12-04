@@ -1,6 +1,6 @@
 name: KB - base de licitaciones de España para el chat en español
 
-# Copia, sin IA, la base BI de Azure SQL (licitaciones TI 2019-2026, adjudicaciones, ofertas leídas, compra centralizada) en un
+# Copia, sin IA, la base BI (ficheros de la rama del hilo BI y su artefacto del histórico; esta rama no puede entrar en Azure) (licitaciones TI 2019-2026, adjudicaciones, ofertas leídas, compra centralizada) en un
 # sqlite compacto (tools/kb_es/build_kb.py) y prueba el chat con ella sin desplegar nada (tools/kb_es/prueba_chat.mjs).
 # El informe de la prueba se guarda en la rama (tools/kb_es/prueba/). Se lanza con un push que cambia tools/kb_es/**
 # o a mano. Con tools/kb_es/cargar_d1.json presente, además carga la base en Cloudflare D1 (licitaciones-es).
@@ -13,7 +13,6 @@ on:
 permissions:
   contents: write
   actions: read
-  id-token: write
 
 concurrency:
   group: kb-es
@@ -23,39 +22,24 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    env:
-      AZURE_SQL_SERVER: ${{ secrets.AZURE_SQL_SERVER }}
-      AZURE_SQL_USER: ${{ secrets.AZURE_SQL_USER }}
-      AZURE_SQL_PASSWORD: ${{ secrets.AZURE_SQL_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - name: Azure loader of the BI branch (connection code)
+      - name: Files of the BI branch (2026 base, AI readings, centralised purchasing)
         run: |
           git fetch -q origin claude/project-thread-1a26ha
-          mkdir -p tenders/bi/azure
-          git show FETCH_HEAD:tenders/bi/azure/load_azure.py > tenders/bi/azure/load_azure.py
-      - name: ODBC driver
+          git archive FETCH_HEAD tenders/bi/data/licitaciones_ti_2026.sqlite tenders/bi/extract tenders/bi/extract_hist tenders/bi/dgrcc | tar x -C /tmp
+      - name: History 2019-2025 (artifact licitaciones-ti-hist of the BI thread, no AI)
+        env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          if ! odbcinst -q -d 2>/dev/null | grep -q "ODBC Driver 18"; then
-            curl -sSL https://packages.microsoft.com/keys/microsoft.asc | sudo tee /etc/apt/trusted.gpg.d/microsoft.asc >/dev/null
-            curl -sSL "https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/prod.list" | sudo tee /etc/apt/sources.list.d/mssql-release.list >/dev/null
-            sudo apt-get update -q && sudo ACCEPT_EULA=Y apt-get install -y -q msodbcsql18 unixodbc-dev >/dev/null
-          fi
-          pip install -q pyodbc
-      - name: Open the Azure SQL firewall for this runner only
-        uses: emiliomulet-commits/ullswater-calls/.github/actions/azure-sql-open@main
-        with:
-          client-id: ${{ secrets.AZURE_CLIENT_ID }}
-          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
-          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
-          server: ${{ secrets.AZURE_SQL_SERVER }}
+          mkdir -p /tmp/hist
+          for R in $(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/bi-hist.yml/runs?per_page=20" --jq '.workflow_runs[].id'); do
+            gh run download "$R" -n licitaciones-ti-hist -D /tmp/hist 2>/dev/null && break
+          done
+          H=$(find /tmp/hist -name '*.sqlite' | head -1); echo "hist: ${H:-ninguno}"; echo "HIST=${H:--}" >> "$GITHUB_ENV"
       - name: Build the knowledge base (read only, no AI)
-        run: mkdir -p out && python tools/kb_es/build_kb.py azure out 2>&1 | tee out/build.log
-      - name: Close the Azure SQL firewall (always)
-        if: always()
-        uses: emiliomulet-commits/ullswater-calls/.github/actions/azure-sql-close@main
+        run: mkdir -p out && python tools/kb_es/build_kb.py files /tmp/tenders/bi/data/licitaciones_ti_2026.sqlite "$HIST" /tmp/tenders/bi out 2>&1 | tee out/build.log
       - uses: actions/upload-artifact@v4
         with: { name: kb-es, path: out/, retention-days: 30 }
       - name: Can the Cloudflare token use D1? (information only)

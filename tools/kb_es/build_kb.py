@@ -132,6 +132,8 @@ class Local:
         self.con = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
 
     def _t(self, name):
+        if self.con.execute("SELECT 1 FROM sqlite_master WHERE name = ?", (name,)).fetchone():
+            return name
         return self.MAP.get(name, name)
 
     def has(self, name):
@@ -142,7 +144,7 @@ class Local:
 
     def rows(self, sql):
         for k, v in self.MAP.items():
-            sql = sql.replace(f"dbo.{k}", v)
+            sql = sql.replace(f"dbo.{k}", self._t(k))
         sql = sql.replace("dbo.", "")
         cur = self.con.execute(sql)
         names = [d[0] for d in cur.description]
@@ -286,6 +288,87 @@ def build(src, out):
     print("sqlite", os.path.getsize(dbp) // 1_000_000, "MB")
 
 
+def stage(db2026, hist, extract_dirs, dgrcc, path):
+    """Same tables as Azure SQL, built from the BI branch files (for runs whose branch cannot sign in to Azure):
+    the 2026 sqlite, the history sqlite (artifact licitaciones-ti-hist), the AI readings (extract/*.json, extract_hist/*.json)
+    and the DGRCC history (dgrcc/detalle_hist.json.gz). Same parsing as tenders/bi/azure/load_azure.py."""
+    import glob
+    import gzip
+    if os.path.exists(path):
+        os.remove(path)
+    st = sqlite3.connect(path)
+    st.execute(f"ATTACH '{db2026}' AS a")
+    st.execute("CREATE TABLE v_licitacion_todas AS SELECT * FROM a.licitacion")
+    st.execute("CREATE TABLE v_resultado_todas AS SELECT * FROM a.resultado")
+    st.commit(); st.execute("DETACH a")
+    if hist and os.path.exists(hist):
+        st.execute(f"ATTACH '{hist}' AS h")
+        for t, src in (("v_licitacion_todas", "licitacion"), ("v_resultado_todas", "resultado")):
+            have = [r[1] for r in st.execute(f"PRAGMA main.table_info({t})")]
+            hc = {r[1] for r in st.execute(f"PRAGMA h.table_info({src})")}
+            st.execute(f"INSERT INTO {t} ({','.join(have)}) SELECT {','.join(c if c in hc else 'NULL' for c in have)} FROM h.{src}")
+        st.commit(); st.execute("DETACH h")
+    st.executescript("""CREATE TABLE ia_licitacion (licitacion, pais, resumen); CREATE TABLE ia_tecnologia (licitacion, tecnologia, fabricante, producto);
+      CREATE TABLE ia_necesidad (licitacion, problema, objetivos, solucion, motivo_adjudicacion); CREATE TABLE ia_criterio (licitacion, criterio, peso);
+      CREATE TABLE ia_licitador (licitacion, lote, empresa, nif, admitida, puntos_tecnicos, puntos_economicos, puntos_total, posicion, oferta,
+        baja_pct, puntos_fuertes, puntos_debiles);""")
+    sv = lambda v: json.dumps(v, ensure_ascii=False) if isinstance(v, (list, dict)) else v
+    for d0 in extract_dirs:
+        for f in sorted(glob.glob(os.path.join(d0, "*.json"))):
+            if os.path.basename(f).startswith("it-"):
+                continue
+            try:
+                j = json.load(open(f, encoding="utf-8"))
+            except Exception:  # noqa: BLE001
+                continue
+            d = j.get("datos") if isinstance(j.get("datos"), dict) else {}
+            lid = str(j.get("id") or "")
+            if not lid or not d or (j.get("pais") or "ES") != "ES":
+                continue
+            st.execute("INSERT INTO ia_licitacion VALUES (?,?,?)", (lid, "ES", sv(d.get("resumen"))))
+            for x in d.get("tecnologias") or []:
+                if isinstance(x, dict):
+                    st.execute("INSERT INTO ia_tecnologia VALUES (?,?,?,?)", (lid, sv(x.get("tecnologia")), sv(x.get("fabricante")), sv(x.get("producto"))))
+            res = d.get("resultado") if isinstance(d.get("resultado"), dict) else {}
+            for x in res.get("licitadores") or []:
+                if isinstance(x, dict):
+                    st.execute("INSERT INTO ia_licitador VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)", [lid] + [sv(x.get(k)) for k in (
+                        "lote", "empresa", "nif", "admitida", "puntos_tecnicos", "puntos_economicos", "puntos_total", "posicion", "oferta",
+                        "baja_pct", "puntos_fuertes", "puntos_debiles")])
+            nec = d.get("necesidad") if isinstance(d.get("necesidad"), dict) else {}
+            sol = d.get("solucion_pedida") if isinstance(d.get("solucion_pedida"), dict) else {}
+            if nec or sol or res.get("motivo_adjudicacion"):
+                st.execute("INSERT INTO ia_necesidad VALUES (?,?,?,?,?)", (lid, sv(nec.get("problema")), sv(nec.get("objetivos")),
+                                                                         sv(sol.get("descripcion")), sv(res.get("motivo_adjudicacion"))))
+            for x in d.get("criterios") or []:
+                if isinstance(x, dict):
+                    st.execute("INSERT INTO ia_criterio VALUES (?,?,?)", (lid, sv(x.get("criterio")), sv(x.get("peso"))))
+    hp = os.path.join(dgrcc, "detalle_hist.json.gz") if dgrcc else ""
+    if hp and os.path.exists(hp):
+        H = json.loads(gzip.decompress(open(hp, "rb").read()))
+
+        def money(x):
+            t = re.sub(r"[^\d,.\-]", "", str(x or ""))
+            if "," in t and "." in t:
+                t = t.replace(".", "").replace(",", ".") if t.rfind(",") > t.rfind(".") else t.replace(",", "")
+            elif "," in t:
+                t = t.replace(",", ".")
+            try:
+                return float(t)
+            except ValueError:
+                return None
+        st.execute("CREATE TABLE cb_hist_contrato (id, anio, am_sda, comprador, titulo, presupuesto, importe, ganador, n_invitadas, n_ofertantes)")
+        st.execute("CREATE TABLE cb_hist_oferta (contrato, empresa, invitada, oferto, gano)")
+        for i, d in H.items():
+            inv, ofe = d.get("inv") or [], d.get("ofe") or []
+            st.execute("INSERT INTO cb_hist_contrato VALUES (?,?,?,?,?,?,?,?,?,?)", (i, int(i.split("/")[-1]) if i.split("/")[-1].isdigit() else None,
+                       d.get("am"), d.get("comprador"), d.get("titulo"), money(d.get("pres")), money(d.get("imp")), d.get("adj"), len(inv), len(ofe)))
+            for e in dict.fromkeys(inv + ofe):
+                st.execute("INSERT INTO cb_hist_oferta VALUES (?,?,?,?,?)", (i, e, int(e in inv), int(e in ofe), int(e == d.get("adj"))))
+    st.commit()
+    st.close()
+
+
 def lit(v):
     if v is None:
         return "NULL"
@@ -322,5 +405,13 @@ def write_sql(dbp, sqlp):
 if __name__ == "__main__":
     if sys.argv[1] == "azure":
         build(Azure(), sys.argv[2])
+    elif sys.argv[1] == "files":  # files <2026.sqlite> <hist.sqlite|-> <bi dir (extract, extract_hist, dgrcc)> <out>
+        bi = sys.argv[4]
+        os.makedirs(sys.argv[5], exist_ok=True)
+        stp = os.path.join(sys.argv[5], "staging.sqlite")
+        stage(sys.argv[2], None if sys.argv[3] == "-" else sys.argv[3], [os.path.join(bi, "extract"), os.path.join(bi, "extract_hist")],
+              os.path.join(bi, "dgrcc"), stp)
+        build(Local(stp), sys.argv[5])
+        os.remove(stp)
     else:
         build(Local(sys.argv[2]), sys.argv[3])

@@ -774,6 +774,61 @@ async function kbCentral(env, a) {
       bidders: ofs.filter(o => o.contrato === r.id && o.oferto).map(o => o.empresa + (o.gano ? " (won)" : "")).slice(0, 12) })) };
 }
 
+// Competition analysis for one tender: similar past tenders (same words in title/summary/technologies, ranked by BM25, plus the same buyer),
+// who bid and who won them, and simple history-based estimates: how often each company appears in similar tenders and how often it wins.
+async function kbCompetition(env, a) {
+  let t = null;
+  if (a.id) t = (await kbAll(env, "SELECT * FROM kb_lic WHERE id = ?", [String(a.id).trim()]))[0] || null;
+  const text = [a.query, t && t.titulo].filter(Boolean).join(" ");
+  const q = kbFts(text, true);
+  if (!q) return { error: "Give the tender id (from search_tenders_spain or search_past_tenders_spain) or a short description in query." };
+  const buyerN = t ? t.organismo_n : a.buyer ? kbNorm(a.buyer) : null, prov = t ? t.provincia : null, me = t ? t.id : "";
+  const y0 = kbYear(a.year_from) || 2019;
+  const sim = await kbAll(env, `SELECT l.id, l.anio, l.fecha, l.titulo, l.organismo, l.organismo_n, l.provincia, l.comunidad, l.importe, l.url, bm25(kb_fts) AS s
+    FROM kb_fts JOIN kb_lic l ON l.n = kb_fts.rowid WHERE kb_fts MATCH ? AND l.id != ? AND l.anio >= ? ORDER BY s LIMIT 150`, [q, me, y0]);
+  // closeness: text score, +same buyer, +same province; keep the 40 closest that have a result
+  for (const x of sim) x.k = -x.s + (buyerN && x.organismo_n === buyerN ? 6 : 0) + (prov && x.provincia === prov ? 2 : 0);
+  const ids0 = sim.map(x => x.id);
+  const adj0 = ids0.length ? await kbAll(env, `SELECT * FROM kb_adj WHERE lic IN (${ids0.map(() => "?").join(",")})`, ids0) : [];
+  const done = new Set(adj0.filter(r => r.ganador).map(r => r.lic));
+  const top = sim.filter(x => done.has(x.id)).sort((p, q2) => q2.k - p.k).slice(0, Math.min(Math.max(a.max_similar || 40, 10), 60));
+  const ids = top.map(x => x.id), adj = adj0.filter(r => ids.includes(r.lic));
+  const ofe = ids.length ? await kbAll(env, `SELECT * FROM kb_ofe WHERE lic IN (${ids.map(() => "?").join(",")})`, ids) : [];
+  const withBidders = new Set(ofe.map(o => o.lic));
+  const C = new Map(), key = n => n || "?";
+  const get = (n, name) => { const k = key(n); if (!C.has(k)) C.set(k, { company: name, won: 0, wonT: new Set(), won_eur: 0, bid: new Set(), bid_known: new Set(), same_buyer_won: 0, last: "" }); return C.get(k); };
+  for (const r of adj.filter(r => r.ganador)) {
+    const c = get(r.ganador_n, r.ganador), l = top.find(x => x.id === r.lic);
+    c.won++; c.wonT.add(r.lic); c.won_eur += r.importe || 0; c.bid.add(r.lic); if (l && buyerN && l.organismo_n === buyerN) c.same_buyer_won++; if ((r.fecha || "") > c.last) c.last = r.fecha || "";
+  }
+  for (const o of ofe) { const c = get(o.empresa_n, o.empresa); c.bid.add(o.lic); c.bid_known.add(o.lic); }
+  const nKnown = withBidders.size;
+  const companies = [...C.values()].map(c => {
+    const appear = c.bid.size, appearKnown = c.bid_known.size;
+    return { company: c.company, similar_tenders_appeared: appear, similar_tenders_won: c.wonT.size, lots_won: c.won, won_eur: kbMoney(c.won_eur), won_from_same_buyer: c.same_buyer_won || undefined, last_win: c.last || undefined,
+      est_bid_rate_pct: nKnown >= 3 ? Math.round(100 * appearKnown / nKnown) : undefined,
+      est_win_rate_when_bidding_pct: appear ? Math.round(100 * (c.wonT.size + 1) / (appear + 2)) : undefined };
+  }).sort((p, q2) => (q2.similar_tenders_won - p.similar_tenders_won) || (q2.similar_tenders_appeared - p.similar_tenders_appeared)).slice(0, 15);
+  const offers = adj.map(r => r.ofertas).filter(x => x > 0), bajas = adj.map(r => r.baja).filter(x => x != null && x >= 0);
+  const avg = v => v.length ? +(v.reduce((s, x) => s + x, 0) / v.length).toFixed(1) : undefined;
+  const buyerHist = buyerN ? await kbAll(env, `SELECT max(ganador) AS company, count(*) AS lots, sum(importe) AS amount FROM kb_adj WHERE organismo_n = ? AND ganador IS NOT NULL
+    GROUP BY ganador_n ORDER BY amount DESC LIMIT 8`, [buyerN]) : [];
+  return { scope: KB_SCOPE,
+    tender: t ? { id: t.id, title: t.titulo, buyer: t.organismo, place: [t.municipio, t.provincia].filter(Boolean).join(", "), value_eur: kbMoney(t.importe), status: t.estado, deadline: t.fecha_limite || undefined, official_page: t.url } : undefined,
+    method: `Similar = the ${top.length} past tenders (since ${y0}) with a known winner whose title, summary and technologies are closest, giving extra weight to the same buyer and province. ` +
+      `Bidder lists are known only for the ${nKnown} of them whose evaluation report the AI has read; for the rest only the winner is known. ` +
+      `est_bid_rate_pct = share of those ${nKnown} where the company bid. est_win_rate_when_bidding_pct = (wins + 1) / (appearances + 2), a smoothed rate. ` +
+      `Where there is no bidder list only the winner is known, so the win rate is overstated for companies that also lost without trace. ` +
+      `These are historical frequencies on small samples, NOT predictions: say so, give the sample size, and never present them as certain.`,
+    market: { similar_tenders: top.length, with_bidder_list: nKnown, avg_offers_per_lot: avg(offers), single_offer_lots: offers.filter(x => x === 1).length, avg_discount_pct: avg(bajas) },
+    companies,
+    same_buyer_top_suppliers_all_it: buyerHist.map(x => ({ company: x.company, lots: x.lots, awarded_eur: kbMoney(x.amount) })),
+    similar: top.slice(0, 12).map(x => ({ id: x.id, year: x.anio, title: x.titulo, buyer: x.organismo, province: x.provincia, value_eur: kbMoney(x.importe), official_page: x.url,
+      winners: adj.filter(r => r.lic === x.id && r.ganador).slice(0, 3).map(r => `${r.ganador} (${kbMoney(r.importe) ?? "?"} €, baja ${r.baja ?? "?"}%, ${r.ofertas ?? "?"} ofertas)`),
+      bidders: withBidders.has(x.id) ? ofe.filter(o => o.lic === x.id).slice(0, 8).map(o => o.empresa + (o.posicion ? ` #${o.posicion}` : "")) : undefined })),
+    note: "For why a company won, call get_past_tender_spain on the similar tenders that have a bidder list (strengths, weaknesses, points, AI reading)." };
+}
+
 const KB_FILTERS = {
   year_from: { type: "integer", description: "First year of publication (2019-2026)." }, year_to: { type: "integer", description: "Last year of publication." },
   region: { type: "string", description: "Autonomous community as written in Spanish, e.g. Andalucía, Comunidad de Madrid, Cataluña, Comunitat Valenciana, País Vasco." },
@@ -801,6 +856,10 @@ const KB_TOOLS = [
       include_similar: { type: "boolean", description: "Group up to 4 similar spellings of the name (default true). false = only the best match." } }, required: ["name"] } },
   { name: "get_past_tender_spain", description: "Everything known about one Spanish IT / digital tender of the base (id from search_past_tender_spain or company_tenders_spain): official data, each lot's result (winner, amount, discount, offers), every bidder with points, offer, strengths and weaknesses from the evaluation report, and the AI reading of its documents (need, solution requested, why the winner won, technologies and brands, award criteria).",
     input_schema: { type: "object", properties: { id: { type: "string", description: "Tender id (Plataforma de Contratación id)." } }, required: ["id"] } },
+  { name: "analyze_competition_spain", description: "Competition analysis for one Spanish IT / digital tender (open or past): finds the most similar past tenders 2019-2026 (same object, with extra weight for the same buyer and province), who bid and who won them, average offers and discount, the buyer's usual suppliers, and for each company a history-based estimate of how often it bids in similar tenders and how often it wins when it bids. Use it for 'who will bid', 'who is likely to win', 'what are my chances', 'similar past tenders', 'competitors for this tender'. Then read the most relevant similar tenders with get_past_tender_spain to explain why the winners won. The estimates are historical frequencies, not predictions.",
+    input_schema: { type: "object", properties: { id: { type: "string", description: "Tender id (Plataforma de Contratación id, e.g. from search_tenders_spain or the page)." },
+      query: { type: "string", description: "Short Spanish description of the object, if there is no id or to refine it." }, buyer: { type: "string", description: "Contracting body, if there is no id." },
+      year_from: { type: "integer", description: "Oldest year of the similar tenders (default 2019)." }, max_similar: { type: "integer", description: "10-60, default 40." } } } },
   { name: "search_central_purchasing_spain", description: "Hacienda's centralised purchasing (Dirección General de Racionalización y Centralización de la Contratación, DGRCC), 2019-2026: contratos basados in the State framework agreements and dynamic purchasing systems (PCs, servers, software, cloud, telecom, IT services...), with buyer, invited companies, who bid and who won. Use it for questions about acuerdos marco / compra centralizada.",
     input_schema: { type: "object", properties: { query: { type: "string", description: "Spanish keywords about the object or the framework agreement, e.g. 'ordenadores', 'AM 13/2018', 'nube'." },
       buyer: { type: "string" }, winner: { type: "string", description: "Company that won or bid." }, year_from: { type: "integer" }, year_to: { type: "integer" },
@@ -814,6 +873,7 @@ async function runKbTool(name, a, env) {
   if (name === "company_tenders_spain") return await kbCompany(env, a);
   if (name === "get_past_tender_spain") return await kbTender(env, a);
   if (name === "search_central_purchasing_spain") return await kbCentral(env, a);
+  if (name === "analyze_competition_spain") return await kbCompetition(env, a);
   return { error: "Unknown tool " + name };
 }
 
@@ -1142,6 +1202,7 @@ function toolStatus(t) {
   if (t.name === "company_tenders_spain") return `Revisando el historial de ${String(a.name || "la empresa").slice(0, 50)}`;
   if (t.name === "get_past_tender_spain") return "Leyendo la licitación, sus ofertas y su adjudicación";
   if (t.name === "search_central_purchasing_spain") return "Revisando la compra centralizada de Hacienda";
+  if (t.name === "analyze_competition_spain") return "Analizando licitaciones parecidas y competidores";
   return "Working";
 }
 
@@ -1213,7 +1274,7 @@ async function runAgent(env, b, emit) {
   // Spanish tenders knowledge base: only on Spanish pages (page.lang "es"), never on the EN/IT/PT sites
   const kbOn = page.lang === "es" && !!env.KB;
   const kbm = kbOn ? await kbMeta(env).catch(() => null) : null;
-  const kbCtx = kbm ? `\nSpanish public procurement knowledge base (only on the Spanish site): ${kbm.licitaciones || "?"} Spanish IT / digital tenders ${(kbm.anios || [])[0] || 2019}-${(kbm.anios || []).slice(-1)[0] || 2026} with ${kbm.lotes_con_resultado || "?"} lot results, ${kbm.empresas || "?"} companies, AI reading of ${kbm.lecturas_ia || 0} tenders and ${kbm.compra_centralizada || 0} centralised purchasing contracts (data of ${kbm.actualizado || "?"}). For past tenders, winners, bidders, amounts, discounts, buyers' spending, rankings and company track records use search_past_tenders_spain, tender_stats_spain, company_tenders_spain, get_past_tender_spain and search_central_purchasing_spain; for tenders open now in any sector use search_tenders_spain. Give figures exactly as returned (amounts without VAT), say which years and sectors they cover, and link the official page of each tender you mention.` : "";
+  const kbCtx = kbm ? `\nSpanish public procurement knowledge base (only on the Spanish site): ${kbm.licitaciones || "?"} Spanish IT / digital tenders ${(kbm.anios || [])[0] || 2019}-${(kbm.anios || []).slice(-1)[0] || 2026} with ${kbm.lotes_con_resultado || "?"} lot results, ${kbm.empresas || "?"} companies, AI reading of ${kbm.lecturas_ia || 0} tenders and ${kbm.compra_centralizada || 0} centralised purchasing contracts (data of ${kbm.actualizado || "?"}). For past tenders, winners, bidders, amounts, discounts, buyers' spending, rankings and company track records use search_past_tenders_spain, tender_stats_spain, company_tenders_spain, get_past_tender_spain, search_central_purchasing_spain and analyze_competition_spain (for competitors and chances in a given tender); for tenders open now in any sector use search_tenders_spain. Give figures exactly as returned (amounts without VAT), say which years and sectors they cover, and link the official page of each tender you mention.` : "";
   const tools = kbOn ? [...TOOLS, ...KB_TOOLS] : TOOLS;
   const system = [{ type: "text", text: AGENT_SYSTEM, cache_control: { type: "ephemeral" } }, { type: "text", text: ctx + focus + kbCtx }];
   const messages = [...cleanHistory(b.history), { role: "user", content: q }];
