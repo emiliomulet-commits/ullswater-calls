@@ -221,6 +221,9 @@ OBRAS_HINT_WORDS = {  # page selection: words that make a page worth sending (lo
     "time": r"plazo de ejecucion|plazo de garantia|programa de trabajo|revision de precios|penalidad|visita",
 }
 
+AWARD_STRONG = r"criterios? de (adjudicacion|valoracion)|ponderacion|juicio de valor|cuantificables? (automaticamente|mediante formula)|hasta (un maximo de )?[0-9]+(,[0-9]+)? puntos|maximo de [0-9]+(,[0-9]+)? puntos"
+CORE_NAME = r"anexo i\b|anexo 1\b|cuadro (resumen|de caracteristicas)|caratula|clausulas administrativas|\bpcap\b|administrativ"
+
 
 # ---------- 1. which tenders ----------
 
@@ -472,17 +475,26 @@ def select_pages(parts, budget):
     if sum(len(re.sub(r"[ \t]{2,}", " ", t)) for p in parts for t in p["pages"]) <= budget:  # small file: send it all
         return {p["code"]: set(range(1, len(p["pages"]) + 1)) for p in parts}, {}
     # short documents (1-3 pages: summary of the budget, cuadro de características, DEUC notes) always go whole: cheap and often the key numbers
-    core = [p for p in parts if p["code"].startswith(("PCAP", "ANU")) or len(p["pages"]) <= 3]
+    # the PCAP's own annexes («Anexo I al PCAP», cuadro de características, carátula) hold the criteria and points in many towns (4-12 check)
+    core = [p for p in parts if p["code"].startswith(("PCAP", "ANU")) or len(p["pages"]) <= 3
+            or re.search(CORE_NAME, obras_rules.norm(p.get("name", "")))]
     rest = [p for p in parts if p not in core]
+    # pages with the award criteria / points / abnormal bids / solvency go first, then the rest in order: a long PCAP cut at
+    # 60 % used to lose its criteria pages (4-12: 2 of 10 sample fichas invented criteria because of it)
+    ordered = []
     for p in core:
         for i, t in enumerate(p["pages"], 1):
             n = len(re.sub(r"[ \t]{2,}", " ", t))
             if n < 150:
                 continue
-            if used + n > budget * 0.6:  # a huge PCAP never eats the whole budget: the rest competes below
-                cand.append((1, p["code"], i, n))
-                continue
-            keep.setdefault(p["code"], set()).add(i); used += n
+            tt = obras_rules.norm(t)
+            pri = 0 if re.search(AWARD_STRONG, tt) else 1 if re.search(OBRAS_HINT_WORDS["capacity"], tt) else 2
+            ordered.append((pri, p["code"], i, n))
+    for pri, code, i, n in sorted(ordered, key=lambda x: x[0]):
+        if used + n > budget * (0.75 if pri == 0 else 0.6):  # a huge PCAP never eats the whole budget: the rest competes below
+            cand.append((20 if pri == 0 else 1, code, i, n))
+            continue
+        keep.setdefault(code, set()).add(i); used += n
     for p in rest:
         # a budget / mediciones document (most pages with «capítulo», «presupuesto»…, whatever the file is called)
         bud = sum(1 for t in p["pages"] if re.search(OBRAS_HINT_WORDS["budget"], obras_rules.norm(t)))
@@ -494,6 +506,8 @@ def select_pages(parts, budget):
                 continue
             sc = sum(6 if k == "budget" else 3 if k in ("capacity", "funds") else 2 if k in ("tech", "award", "green") else 1
                      for k, rx in OBRAS_HINT_WORDS.items() if re.search(rx, tt))
+            if re.search(AWARD_STRONG, tt):
+                sc += 10  # criteria and their points, wherever they are
             if re.search(r"resumen (general )?(de(l)? )?presupuesto|resumen por capitulos|resumen de capitulos|presupuesto de ejecucion material asciende", tt):
                 sc += 12  # the one page with every chapter and its amount: the trades section depends on it (29-11 pilot: sent 0 of 197 budget pages)
             if budget_doc and i > len(p["pages"]) - 4:
