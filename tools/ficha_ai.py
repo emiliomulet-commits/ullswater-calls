@@ -221,6 +221,9 @@ OBRAS_HINT_WORDS = {  # page selection: words that make a page worth sending (lo
     "time": r"plazo de ejecucion|plazo de garantia|programa de trabajo|revision de precios|penalidad|visita",
 }
 
+AWARD_STRONG = r"criterios? de (adjudicacion|valoracion)|ponderacion|juicio de valor|xuizo de valor|cuantificables? (automaticamente|mediante formula)|\b[0-9]+(,[0-9]+)?\)? puntos\b(?! porcentua)"
+CORE_NAME = r"anexo i\b|anexo 1\b|cuadro (resumen|de caracteristicas)|caratula|clausulas administrativas|\bpcap\b|administrativ"
+
 
 # ---------- 1. which tenders ----------
 
@@ -472,17 +475,26 @@ def select_pages(parts, budget):
     if sum(len(re.sub(r"[ \t]{2,}", " ", t)) for p in parts for t in p["pages"]) <= budget:  # small file: send it all
         return {p["code"]: set(range(1, len(p["pages"]) + 1)) for p in parts}, {}
     # short documents (1-3 pages: summary of the budget, cuadro de características, DEUC notes) always go whole: cheap and often the key numbers
-    core = [p for p in parts if p["code"].startswith(("PCAP", "ANU")) or len(p["pages"]) <= 3]
+    # the PCAP's own annexes («Anexo I al PCAP», cuadro de características, carátula) hold the criteria and points in many towns (4-12 check)
+    core = [p for p in parts if p["code"].startswith(("PCAP", "ANU")) or len(p["pages"]) <= 3
+            or re.search(CORE_NAME, obras_rules.norm(p.get("name", "")))]
     rest = [p for p in parts if p not in core]
+    # pages with the award criteria / points / abnormal bids / solvency go first, then the rest in order: a long PCAP cut at
+    # 60 % used to lose its criteria pages (4-12: 2 of 10 sample fichas invented criteria because of it)
+    ordered = []
     for p in core:
         for i, t in enumerate(p["pages"], 1):
             n = len(re.sub(r"[ \t]{2,}", " ", t))
             if n < 150:
                 continue
-            if used + n > budget * 0.6:  # a huge PCAP never eats the whole budget: the rest competes below
-                cand.append((1, p["code"], i, n))
-                continue
-            keep.setdefault(p["code"], set()).add(i); used += n
+            tt = obras_rules.norm(t)
+            pri = 0 if re.search(AWARD_STRONG, tt) else 1 if re.search(OBRAS_HINT_WORDS["capacity"], tt) else 2
+            ordered.append((pri, p["code"], i, n))
+    for pri, code, i, n in sorted(ordered, key=lambda x: x[0]):
+        if used + n > budget * (0.75 if pri == 0 else 0.6):  # a huge PCAP never eats the whole budget: the rest competes below
+            cand.append((20 if pri == 0 else 1, code, i, n))
+            continue
+        keep.setdefault(code, set()).add(i); used += n
     for p in rest:
         # a budget / mediciones document (most pages with «capítulo», «presupuesto»…, whatever the file is called)
         bud = sum(1 for t in p["pages"] if re.search(OBRAS_HINT_WORDS["budget"], obras_rules.norm(t)))
@@ -494,6 +506,8 @@ def select_pages(parts, budget):
                 continue
             sc = sum(6 if k == "budget" else 3 if k in ("capacity", "funds") else 2 if k in ("tech", "award", "green") else 1
                      for k, rx in OBRAS_HINT_WORDS.items() if re.search(rx, tt))
+            if re.search(AWARD_STRONG, tt):
+                sc += 10  # criteria and their points, wherever they are
             if re.search(r"resumen (general )?(de(l)? )?presupuesto|resumen por capitulos|resumen de capitulos|presupuesto de ejecucion material asciende", tt):
                 sc += 12  # the one page with every chapter and its amount: the trades section depends on it (29-11 pilot: sent 0 of 197 budget pages)
             if budget_doc and i > len(p["pages"]) - 4:
@@ -601,7 +615,8 @@ lots[].budget sin IVA y que cuadre con la ficha, deadline igual que en la ficha.
 
 
 def rich_block():
-    ex = json.loads((RICH_EXAMPLE / "ficha.json").read_text(encoding="utf-8")) if "20705985" not in os.environ.get("FICHA_IDS", "") else {}
+    same = "20705985" in os.environ.get("FICHA_IDS", "")  # writing Ávila itself: show neither its ficha nor its rules
+    ex = json.loads((RICH_EXAMPLE / "ficha.json").read_text(encoding="utf-8")) if not same else {}
     for k in ("files", "pages_selected", "reviewed", "updated"):
         ex.pop(k, None)
     skip = set(re.split(r"[,\s]+", os.environ.get("FICHA_IDS", "")))  # never show the model a ficha of the tender it is writing
@@ -614,7 +629,7 @@ def rich_block():
                 forms += f"\n--- {what} ---\n" + json.dumps(ob, ensure_ascii=False) + "\n"
     return (RICH_PROMPT + (RICH_FORMS_PROMPT + forms if OBRAS else "") + "\n=== FICHA DE CALIDAD MÁXIMA (obra de Ávila 20705985, mismo formato que debes devolver en «ficha») ===\n"
             + json.dumps(ex, ensure_ascii=False, indent=1)
-            + "\n\n=== SUS REGLAS (reglas.json de Ávila 20705985) ===\n" + (RICH_EXAMPLE / "reglas.json").read_text(encoding="utf-8"))
+            + ("" if same else "\n\n=== SUS REGLAS (reglas.json de Ávila 20705985) ===\n" + (RICH_EXAMPLE / "reglas.json").read_text(encoding="utf-8")))
 
 
 def price(usage):
@@ -792,7 +807,7 @@ def call_fluence(client, system, messages, usage):
     sysb = [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}]
     msgs, pieces, stop = list(messages), [], "end_turn"
     for part in range(int(os.environ.get("FLUENCE_PARTS", "4"))):
-        for attempt in range(4):
+        for attempt in range(8):  # Fluence answers 429 «at capacity» in bursts: wait longer before giving up (4-12)
             try:
                 kw = dict(model=MODEL, max_tokens=int(os.environ.get("FLUENCE_MAX_TOKENS") or "20000"), system=sysb, messages=msgs)
                 if os.environ.get("FLUENCE_EFFORT", "yes") == "yes":
@@ -801,9 +816,9 @@ def call_fluence(client, system, messages, usage):
                 break
             except Exception as e:  # noqa: BLE001
                 print("fluence retry", attempt, type(e).__name__, str(e)[:300], flush=True)
-                if attempt == 3:
+                if attempt == 7:
                     raise
-                time.sleep(20 * (attempt + 1))
+                time.sleep(min(300, 30 * (attempt + 1)))
         u = msg.usage
         for k in ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"):
             usage[k] = usage.get(k, 0) + (getattr(u, k, 0) or 0)
@@ -818,7 +833,25 @@ def call_fluence(client, system, messages, usage):
         usage["fluence_continued"] = usage.get("fluence_continued", 0) + 1
         msgs = list(messages) + [{"role": "assistant", "content": "".join(pieces)},
                                  {"role": "user", "content": "Tu respuesta se cortó. Continúa EXACTAMENTE desde el último carácter, sin repetir nada ni añadir comentarios."}]
-    return "".join(pieces), stop
+    text = "".join(pieces)
+    if stop != "max_tokens" and '"reglas"' not in text and text.rstrip().endswith("}"):
+        # after a continuation Sonnet sometimes closes the JSON once the ficha is done and forgets «reglas» (4-12: 2 of 6): ask for it alone
+        usage["fluence_reglas_asked"] = usage.get("fluence_reglas_asked", 0) + 1
+        msgs = list(messages) + [{"role": "assistant", "content": text},
+                                 {"role": "user", "content": "Falta la clave «reglas». Escribe SOLO el objeto JSON de «reglas» (empieza por { y termina por }), sin repetir la ficha ni añadir comentarios."}]
+        try:
+            msg = client.messages.create(model=MODEL, max_tokens=12000, system=sysb, messages=msgs)
+            u = msg.usage
+            for k in ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"):
+                usage[k] = usage.get(k, 0) + (getattr(u, k, 0) or 0)
+            r = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text").strip()
+            r = re.sub(r"^```(?:json)?\s*|\s*```$", "", r)
+            a, b = r.find("{"), r.rfind("}")
+            if a >= 0 and b > a:
+                text = text.rstrip()[:-1] + ',"reglas":' + r[a:b + 1] + "}"
+        except Exception as e:  # noqa: BLE001
+            print("fluence reglas", type(e).__name__, str(e)[:200], flush=True)
+    return text, stop
 
 
 def call_oa_parts(system, messages, usage):
@@ -904,7 +937,7 @@ def parse(text):
     try:
         return json.loads(t[a:b + 1])
     except json.JSONDecodeError:
-        if not (FLUENCE or MODEL.startswith("kimi")):
+        if not (FLUENCE or FLUENCE_A or MODEL.startswith("kimi")):
             raise
         try:  # cheaper models sometimes drop a quote or a brace: repair, and keep it only if nothing is lost
             import json_repair
