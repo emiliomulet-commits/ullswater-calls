@@ -1,0 +1,43 @@
+{
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "effort": "medium",
+ "doc_chars": 151719,
+ "pages_sent": {
+  "PCAP": "33 de 87 páginas",
+  "ANX": "8 de 26 páginas",
+  "ANX2": "0 de 2 páginas",
+  "ANX3": "0 de 1 páginas",
+  "ANX4": "13 de 22 páginas"
+ },
+ "doc_pages": 138,
+ "obras_pre": {
+  "trades": [
+   "urbanizacion",
+   "hidraulica"
+  ],
+  "materials": [],
+  "kind": [
+   "urbanizacion"
+  ],
+  "tech": [],
+  "funds": "none",
+  "band": ">5M",
+  "classification_likely": true
+ },
+ "protection_retries": 3,
+ "reasoning_chars": 310879,
+ "input_tokens": 1026891,
+ "cache_read_input_tokens": 845700,
+ "output_tokens": 116928,
+ "calls": 12,
+ "fluence_continued": 11,
+ "correction_rounds": 1,
+ "cost_usd": 0.02,
+ "seconds": 1419,
+ "status": "error: la ficha no se puede maquetar: Traceback (most recent call last):\n  File \"/home/runner/work/ullswater-calls/ullswater-calls/tools/ficha_ai.py\", line 1026, in check_ficha\n    R.body(f, idx)\n  File \"/home/runner/work/ullswater-calls/ullswater-calls/tools/ficha_render.py\", line 336, in body\n    total_p",
+ "problems": [
+  "la ficha no se puede maquetar: Traceback (most recent call last):\n  File \"/home/runner/work/ullswater-calls/ullswater-calls/tools/ficha_ai.py\", line 1026, in check_ficha\n    R.body(f, idx)\n  File \"/home/runner/work/ullswater-calls/ullswater-calls/tools/ficha_render.py\", line 336, in body\n    total_pts = sum(c[\"pts\"] for c in win[\"criteria\"]) or 100\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nKeyError: 'pts'\n"
+ ],
+ "not_read": [],
+ "cost_eur": 0.0184
+}
