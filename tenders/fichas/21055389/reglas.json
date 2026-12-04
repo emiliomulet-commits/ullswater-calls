@@ -1,0 +1,232 @@
+{
+ "schema": 1,
+ "id": "21055389",
+ "reviewed": "2026-12-04",
+ "title": "Reconstrucción de muros de contención de piedra en Abella de la Conca",
+ "buyer": "Ajuntament d'Abella de la Conca",
+ "buyer_key": "Ajuntament d'Abella de la Conca",
+ "province": "Lleida",
+ "cpv": "45262500",
+ "ref": "116/2026",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/015c50f2-da61-44bc-9eca-3cb6d6b27d66/300959664",
+ "deadline": "2027-03-29",
+ "deadline_time": "15:00",
+ "deadline_cite": "ANUNCIO",
+ "questions_until": "2027-03-17",
+ "questions_cite": "PCAP p.5",
+ "opening_days": null,
+ "opening_cite": "No hay acto público de apertura; la unidad técnica abre las ofertas en la Plataforma (PCAP p.8)",
+ "platform": "Plataforma de Contractació de la Generalitat",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Reconstrucció de set murs de contenció de pedra al nucli d'Abella",
+   "budget": 66104.56,
+   "months": 3
+  }
+ ],
+ "lots_cite": "PCAP p.1 · PCAP p.3",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "roce",
+   "kind": "yesno",
+   "label": "Inscripción en ROLECE",
+   "rule": "Inscripción en el Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público o acreditación documental de capacidad, solvencia y ausencia de prohibiciones",
+   "question": "¿Está tu empresa inscrita en el ROLECE o puede acreditar documentalmente su capacidad, solvencia y ausencia de prohibiciones para contratar?",
+   "cite": "PCAP p.3",
+   "proof": "Certificado de inscripción en ROLECE o documentación de aptitud"
+  },
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación",
+   "rule": "No se exige clasificación por importe inferior a 500.000 €",
+   "question": "¿Tu empresa tiene clasificación de contratista de obras? (no es necesaria para esta licitación)",
+   "cite": "PPT p.14",
+   "proof": "No procede"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Precio",
+   "pts": 70,
+   "formula": "proportional",
+   "how": "Oferta a la baja sobre el presupuesto. La más barata obtiene la máxima puntuación; el resto se puntúa con PEi = (mejor propuesta / propuesta a valorar) × 60, aunque el pliego anuncia 70 puntos",
+   "cite": "PCAP p.6"
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 30,
+   "question": "¿Qué plazo de garantía de la obra puedes ofrecer?",
+   "options": [
+    {
+     "label": "1 año (mínimo obligatorio)",
+     "pts": 0
+    },
+    {
+     "label": "2 años",
+     "pts": 10
+    },
+    {
+     "label": "3 años",
+     "pts": 20
+    },
+    {
+     "label": "4 años",
+     "pts": 30
+    }
+   ],
+   "cite": "PCAP p.6"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 15,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.7",
+  "note": "Con 2 licitadores el umbral es una baja del 20 % sobre el presupuesto; con 3 o más, más del 15 % por debajo de la media. Si hay ofertas superiores a la media en más de 10 puntos, se excluyen del cálculo. Hay 5 días hábiles para justificar."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 40,
+  "note": "Estimación: visita a los siete muros, mediciones, estudio de precios y preparación de la documentación."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "provisional_pct": 0,
+  "cite": "PCAP p.9",
+  "note": "El PCAP no fija el porcentaje de la garantía definitiva; se aplica el mínimo legal del 5 % (art. 107 LCSP). No se menciona garantía provisional."
+ },
+ "risk_flags": [
+  {
+   "id": "subvencion",
+   "label": "Tramitación anticipada: la adjudicación depende de que se consolide la subvención",
+   "cite": "PCAP p.2",
+   "weight": 3
+  },
+  {
+   "id": "penalties_delay",
+   "label": "Penalidad de 0,60 € por cada 1.000 € y día de retraso; resolución a partir del 5 %",
+   "cite": "PCAP p.16",
+   "weight": 3
+  },
+  {
+   "id": "penalties_breach",
+   "label": "Penalidad del 3 % por infracción muy grave o incumplimiento de condiciones especiales",
+   "cite": "PCAP p.16",
+   "weight": 3
+  },
+  {
+   "id": "payment_report",
+   "label": "Sin informe favorable de obligaciones laborales no se paga la certificación",
+   "cite": "PCAP p.12",
+   "weight": 2
+  },
+  {
+   "id": "no_revision",
+   "label": "Sin revisión de precios",
+   "cite": "PCAP p.3",
+   "weight": 2
+  },
+  {
+   "id": "measurements",
+   "label": "Diferencias entre memoria y mediciones",
+   "cite": "PPT p.7–8 · PPT p.31–33",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Si se usan medios externos para la adscripción, hay que presentar declaración responsable por cada medio (PCAP p.5)",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.5 · PCAP p.14"
+ },
+ "specific_checks": [
+  {
+   "text": "La oferta se presenta en un único archivo electrónico; no hay sobres separados",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "Si ofreces ampliación de garantía, es obligación esencial; incumplirla puede resolver el contrato",
+   "cite": "PCAP p.6 · PCAP p.11"
+  },
+  {
+   "text": "Programa de trabajo en 30 días desde la formalización; sin él no se pagan certificaciones",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "Documentación trimestral de salarios y Seguridad Social; sin informe favorable no se paga",
+   "cite": "PCAP p.11–12"
+  },
+  {
+   "text": "El precio unitario del muro exige un 60 % de piedra recuperada",
+   "cite": "PPT p.32"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -30,
+   "task": "Comprueba la inscripción en ROLECE y reúne la documentación de aptitud",
+   "cite": "PCAP p.3",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -20,
+   "task": "Visita los siete muros y comprueba las mediciones; pregunta por las diferencias",
+   "cite": "PPT p.7–8 · PPT p.31–33",
+   "help": "Lista de comprobaciones"
+  },
+  {
+   "when": -10,
+   "task": "Pide precios a cantería, barandillas y gestor de residuos",
+   "cite": "PCAP p.14",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el Annex I, II y III",
+   "cite": "PCAP p.5",
+   "help": "Borrador de declaraciones"
+  },
+  {
+   "when": -1,
+   "task": "Firma y presenta el único archivo electrónico",
+   "cite": "PCAP p.4–5",
+   "help": "Checklist de la oferta"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La fórmula del precio multiplica por 60 aunque el criterio anuncia 70 puntos",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "El PCAP fija 10 días hábiles desde la publicación del anuncio; la Plataforma marca el cierre el 29 de marzo de 2027 a las 15:00",
+   "cite": "PCAP p.4 · ANUNCIO"
+  },
+  {
+   "text": "La memoria y los amidamientos no coinciden en las dimensiones de varios muros",
+   "cite": "PPT p.7–8 · PPT p.31–33"
+  },
+  {
+   "text": "El PCAP no fija el porcentaje de la garantía definitiva",
+   "cite": "PCAP p.9"
+  }
+ ]
+}

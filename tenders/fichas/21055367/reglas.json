@@ -1,0 +1,279 @@
+{
+ "schema": 1,
+ "id": "21055367",
+ "reviewed": "2026-12-04",
+ "title": "Mejora paisajística del Parc de les Morisques (Sant Quirze del Vallès)",
+ "buyer": "Ajuntament de Sant Quirze del Vallès",
+ "buyer_key": "Ajuntament de Sant Quirze del Vallès",
+ "province": "Barcelona",
+ "cpv": "45112711",
+ "ref": "El pliego no lo indica (el número de contrato aparece oculto en el PDF)",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/0f29f4ac-ab3c-4a2c-83b8-3616f6cd4ee4/300960302",
+ "deadline": "2026-12-23",
+ "deadline_time": "14:00",
+ "questions_until": "2026-12-16",
+ "questions_cite": "PCAP p.14",
+ "opening_days": null,
+ "opening_cite": "La apertura no es pública: se hace por la herramienta Sobre Digital (PCAP p.21)",
+ "platform": "Plataforma de Servicios de Contratación Pública de la Generalitat (Sobre Digital)",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Parc de les Morisques: caminos, arbolado, arbustivas y alumbrado",
+   "budget": 580665.69,
+   "months": 6
+  }
+ ],
+ "lots_cite": "PCAP p.6 · PPT p.4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa en un único contrato.",
+ "lots_rule_cite": "PCAP p.6",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación",
+   "rule": "K6 categoría 2 (jardinería), G6 categoría 2 (obras viarias sin cualificación específica) e I1 categoría 1 (alumbrado), obligatorias",
+   "question": "¿Tiene tu empresa, en vigor, la clasificación K6-2, G6-2 e I1-1 como contratista de obras?",
+   "cite": "PCAP p.10",
+   "proof": "Certificado o ficha de inscripción en el RELI o en el ROLECE"
+  },
+  {
+   "id": "register",
+   "kind": "yesno",
+   "label": "Inscripción en el registro",
+   "rule": "Inscripción en el RELI de la Generalitat o en el ROLECE estatal, con ficha de emisión no superior a 1 mes",
+   "question": "¿Estás inscrito en el RELI o en el ROLECE con esas clasificaciones y puedes aportar una ficha de menos de 1 mes?",
+   "cite": "PCAP p.8 · PCAP p.14",
+   "proof": "Ficha de inscripción registral"
+  },
+  {
+   "id": "habilitacion",
+   "kind": "yesno",
+   "label": "Personal habilitado",
+   "rule": "La instalación de alumbrado la ejecuta personal habilitado conforme a la reglamentación electrotécnica",
+   "question": "¿Dispones de instalador habilitado para ejecutar los 20 puntos de luz y su puesta en marcha?",
+   "cite": "PPT p.3",
+   "proof": "Documentación del instalador habilitado y certificados finales de la instalación"
+  }
+ ],
+ "classification": {
+  "group": "K, G, I",
+  "subgroup": "K6, G6, I1",
+  "category": "2, 2, 1",
+  "required": true,
+  "groups": [
+   {
+    "group": "K",
+    "subgroup": "6",
+    "category": "2",
+    "text": "Jardinería y plantaciones: anualidad media de más de 150.000 € y hasta 360.000 €"
+   },
+   {
+    "group": "G",
+    "subgroup": "6",
+    "category": "2",
+    "text": "Obras viarias sin cualificación específica: anualidad media de más de 150.000 € y hasta 360.000 €"
+   },
+   {
+    "group": "I",
+    "subgroup": "1",
+    "category": "1",
+    "text": "Alumbrado exterior: hasta 150.000 € de anualidad media"
+   }
+  ],
+  "cite": "PCAP p.10"
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Mejora económica",
+   "pts": 50,
+   "formula": "linear_min",
+   "how": "0 puntos si igualas el presupuesto de licitación y el máximo para la oferta más baja; el resto, proporcional a su bajada respecto de la mayor bajada (P = 50 x (PL - OF) / (PL - OM))",
+   "cite": "PCAP p.16"
+  },
+  {
+   "id": "led",
+   "kind": "choice",
+   "name": "Mejora del alumbrado existente",
+   "pts": 40,
+   "question": "¿Cuántas luminarias existentes del parque sustituyes por LED sin coste para el Ayuntamiento?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "50 luminarias (el máximo que prevé el pliego)",
+     "pts": 40
+    }
+   ],
+   "cite": "PCAP p.16–17",
+   "note": "El pliego fija un máximo de 40 puntos para este criterio, pero la tabla de la misma cláusula dice «50 unidades = 50 puntos». Solo da dos escalones: 0 y el máximo."
+  },
+  {
+   "id": "maintenance",
+   "kind": "choice",
+   "name": "Mantenimiento de las nuevas plantaciones",
+   "pts": 10,
+   "question": "¿Cuántos meses de mantenimiento de las plantaciones ofreces después de la recepción, sin coste?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "6 meses",
+     "pts": 5
+    },
+    {
+     "label": "12 meses",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.18"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 30,
+  "two_offers_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.18–19",
+  "note": "Con 1 oferta, más del 30 % por debajo del presupuesto; con 2 ofertas, la más baja más del 25 % por debajo de la otra; con 3 o más, más del 10 % por debajo de la media. Se justifica en 5 días hábiles."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 120,
+  "note": "Estimación: mediciones de las cuatro fases, precios de vivero, luminarias, corten y riego, visita al parque y valoración del coste de las 50 luminarias y del mantenimiento de 12 meses"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "provisional_pct": 0,
+  "cite": "PCAP p.22–23"
+ },
+ "risk_flags": [
+  {
+   "id": "free_improvements",
+   "label": "Las 50 luminarias LED y el mantenimiento de 12 meses no se cobran y suman 50 puntos de 100",
+   "cite": "PCAP p.17–18",
+   "weight": 3
+  },
+  {
+   "id": "classification",
+   "label": "Tres clasificaciones obligatorias (K6-2, G6-2 e I1-1) sin integración de medios externos",
+   "cite": "PCAP p.10",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades acumulables: 0,60 € por 1.000 € y día, más del 1 % al 10 % por infracción, hasta el 50 % del precio",
+   "cite": "PCAP p.31–32",
+   "weight": 2
+  },
+  {
+   "id": "fixed_prices",
+   "label": "Sin revisión de precios: seis meses a precio cerrado",
+   "cite": "PCAP p.40",
+   "weight": 2
+  },
+  {
+   "id": "park_in_use",
+   "label": "Parque abierto al público: itinerarios seguros y gestión de 4.500 m² de residuos a tu cargo",
+   "cite": "PPT p.1 · PCAP p.27",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": false,
+  "integration_note": "La solvencia se acredita con la clasificación y el pliego no prevé la integración de medios externos del artículo 75 LCSP",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.10 · PCAP p.39"
+ },
+ "specific_checks": [
+  {
+   "text": "No se admiten variantes: la mejora del alumbrado se ofrece solo en el modelo del anexo 2",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "Precio y mejoras van en el mismo sobre: un error en el importe o en las casillas permite excluir la oferta",
+   "cite": "PCAP p.15 · PCAP p.20"
+  },
+  {
+   "text": "Los compromisos ofertados (luminarias y meses de mantenimiento) son obligación esencial: incumplirlos es infracción grave del 4,01 % al 7 % del precio",
+   "cite": "PCAP p.32"
+  },
+  {
+   "text": "Hay que mantener itinerarios seguros para los usuarios del parque durante toda la obra",
+   "cite": "PPT p.1"
+  },
+  {
+   "text": "La documentación se presenta en catalán en la medida de lo posible y se usa el catalán en la ejecución",
+   "cite": "PCAP p.35"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Comprueba las clasificaciones K6-2, G6-2 e I1-1 y consigue la ficha del RELI o del ROLECE de menos de 1 mes",
+   "cite": "PCAP p.10 · PCAP p.14",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -10,
+   "task": "Pide precios de las 50 luminarias de sustitución y del mantenimiento de 12 meses y decide si los ofreces",
+   "cite": "PCAP p.17–18",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -6,
+   "task": "Cierra precios de vivero, sauló, acero corten, riego y cable con las subcontratas",
+   "cite": "PPT p.1–3",
+   "help": "Presupuesto por fases de esta ficha"
+  },
+  {
+   "when": -3,
+   "task": "Prepara las fichas técnicas y fotométricas de columna y luminaria para la mejora",
+   "cite": "PCAP p.17",
+   "help": "Checklist de la oferta"
+  },
+  {
+   "when": -1,
+   "task": "Firma el anexo 1 y el anexo 2 y presenta el sobre único antes de las 14:00",
+   "cite": "PCAP p.14–15",
+   "help": "Baja recomendada por lote"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La mejora del alumbrado vale 40 puntos según el enunciado del criterio, pero la tabla de la misma cláusula dice «50 unidades = 50 puntos»",
+   "cite": "PCAP p.16–17"
+  },
+  {
+   "text": "El anexo 2 solo tiene una casilla de sí/no para la mejora del alumbrado, sin campo para el número de luminarias, aunque la puntuación depende de ese número",
+   "cite": "PCAP p.17 · PCAP p.46"
+  },
+  {
+   "text": "La fórmula del precio divide por (PL - OM): si todas las ofertas igualan el presupuesto de licitación, el denominador es cero",
+   "cite": "PCAP p.16"
+  },
+  {
+   "text": "La cláusula 3 hace prevalecer las estipulaciones generales sobre las particulares, al revés de lo habitual",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "La penalidad diaria por demora y la escala de infracciones pueden aplicarse a la vez y el pliego no explica cómo se combinan",
+   "cite": "PCAP p.31–32"
+  }
+ ]
+}
