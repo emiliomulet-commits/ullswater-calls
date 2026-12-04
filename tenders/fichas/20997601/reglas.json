@@ -1,0 +1,364 @@
+{
+ "schema": 1,
+ "id": "20997601",
+ "reviewed": "2026-12-03",
+ "title": "Acuerdo marco de obras en centros del IMEB de Barcelona",
+ "buyer": "Institut Municipal d'Educació de Barcelona",
+ "buyer_key": "Consell Rector de l’Institut Municipal d’Educació de Barcelona",
+ "province": "Barcelona",
+ "cpv": "45214100",
+ "ref": "003_26000147",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/ea42cc8b-9d6f-4e3e-bc4a-90b73abd3785/300947331",
+ "deadline": "2027-01-11",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "PCAP p.18",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.33",
+ "platform": "Portal de contractació electrònica de l'Ajuntament de Barcelona",
+ "envelopes": 3,
+ "judgement_pts": 40,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Obra nova y obras RAM con valor estimado igual o superior a 500.000 €",
+   "budget": 23400000,
+   "months": 48
+  },
+  {
+   "n": 2,
+   "label": "Obras RAM con valor estimado inferior a 500.000 €",
+   "budget": 23400000,
+   "months": 48
+  }
+ ],
+ "lots_cite": "PCAP p.3 · PCAP p.6–7",
+ "max_lots_award": 2,
+ "max_lots_per_team": 1,
+ "lots_rule": "Se puede licitar a uno o dos lotes. En principio solo se adjudica un lote; si un lote no llega a 10 empresas, se pueden adjudicar dos a la misma empresa hasta completar 10 por lote.",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "classification_lot1",
+   "kind": "yesno",
+   "label": "Clasificación lote 1",
+   "rule": "Grupo C, subgrupo 4, categoría 3 (360.000–840.000 €) y grupo C, subgrupo 6, categoría 2 (150.000–360.000 €), en vigor",
+   "question": "¿Tiene tu empresa la clasificación C4 categoría 3 y C6 categoría 2 en vigor?",
+   "cite": "PCAP p.12–13",
+   "proof": "Certificado de clasificación del ROLECE o registro equivalente"
+  },
+  {
+   "id": "turnover_lot2",
+   "kind": "number_min",
+   "min": 250000,
+   "label": "Volumen de negocio lote 2",
+   "rule": "250.000,00 € sin IVA en el mejor de los 3 últimos años, o la clasificación del lote 1",
+   "question": "¿Cuál fue tu facturación en el mejor de los 3 últimos años?",
+   "unit": "€",
+   "cite": "PCAP p.12",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar_lot2",
+   "kind": "number_min",
+   "min": 175000,
+   "label": "Obras similares lote 2",
+   "rule": "175.000,00 € sin IVA en el mejor año de los últimos 5, o la clasificación del lote 1",
+   "question": "¿Cuánto has facturado en obras similares en tu mejor año de los últimos 5?",
+   "unit": "€",
+   "cite": "PCAP p.13",
+   "proof": "Certificados de buena ejecución de los clientes"
+  },
+  {
+   "id": "child",
+   "kind": "yesno",
+   "label": "Protección de menores",
+   "rule": "Las personas que ejecuten el contrato no pueden tener condena firme por delitos contra la libertad e indemnidad sexual ni trata de seres humanos",
+   "question": "¿Puedes aportar la certificación negativa del Registro Central de Delincuentes Sexuales y de Trata de Seres Humanos para el personal que ejecute el contrato?",
+   "cite": "PCAP p.11 · PCAP p.14",
+   "proof": "Certificación negativa"
+  },
+  {
+   "id": "tax",
+   "kind": "yesno",
+   "label": "Paraísos fiscales y derechos humanos",
+   "rule": "No tener relación económica o financiera ilegal con paraísos fiscales ni figurar en la lista de la ONU de derechos humanos",
+   "question": "¿Declaras que no incurres en relación con paraísos fiscales ni en la lista de la ONU de derechos humanos?",
+   "cite": "PCAP p.11",
+   "proof": "Declaración responsable (Anexo 1A)"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Precio: baja lineal",
+   "pts": 35,
+   "formula": "proportional",
+   "how": "Puntuación = (tu baja / la baja más alta presentada) × 35. La baja se expresa con dos decimales.",
+   "cite": "PCAP p.27–28"
+  },
+  {
+   "id": "contradictory",
+   "kind": "choice",
+   "name": "Descuento adicional sobre precios contradictorios",
+   "pts": 5,
+   "question": "¿Qué descuento adicional aplicarás a los precios contradictorios?",
+   "options": [
+    {
+     "label": "Sin descuento adicional",
+     "pts": 0
+    },
+    {
+     "label": "+1 %",
+     "pts": 2.5
+    },
+    {
+     "label": "+2 %",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.28–29"
+  },
+  {
+   "id": "planning",
+   "kind": "judgement",
+   "name": "Planning de la obra",
+   "pts": 10,
+   "how": "Se valora la planificación, el camino crítico, la coherencia de plazos y la red de precedencias. Máximo 10 puntos.",
+   "cite": "PCAP p.21–23"
+  },
+  {
+   "id": "teams",
+   "kind": "judgement",
+   "name": "Equipos, operarios y materiales y su implantación",
+   "pts": 10,
+   "how": "Se valora la identificación de equipos, operarios y materiales y su ubicación en obra, coherente con el planning. Máximo 10 puntos.",
+   "cite": "PCAP p.22–23"
+  },
+  {
+   "id": "improvements",
+   "kind": "judgement",
+   "name": "Mejoras del proceso constructivo",
+   "pts": 5,
+   "how": "Se valoran las tareas que reducen el plazo o mejoran la eficiencia. Máximo 5 puntos.",
+   "cite": "PCAP p.23"
+  },
+  {
+   "id": "interference",
+   "kind": "judgement",
+   "name": "Estudio de interferencias con los usuarios",
+   "pts": 5,
+   "how": "Se valora detectar las afectaciones a los niños y al funcionamiento de la escuela bressol. Máximo 5 puntos.",
+   "cite": "PCAP p.23"
+  },
+  {
+   "id": "environment",
+   "kind": "judgement",
+   "name": "Gestión ambiental",
+   "pts": 5,
+   "how": "Hasta 5 mejoras concretas, máximo 1 punto por mejora: residuos, reutilización, reciclaje y reducción de consumos.",
+   "cite": "PCAP p.23–24"
+  },
+  {
+   "id": "safety",
+   "kind": "judgement",
+   "name": "Estudio de seguridad en la obra",
+   "pts": 5,
+   "how": "Hasta 5 propuestas de protección individual y colectiva, máximo 1 punto por propuesta válida.",
+   "cite": "PCAP p.24"
+  },
+  {
+   "id": "presence",
+   "kind": "choice",
+   "name": "Presencia en obra",
+   "pts": 10,
+   "question": "¿En cuánto tiempo puede llegar tu técnico responsable desde el aviso?",
+   "options": [
+    {
+     "label": "4 horas (sin reducción)",
+     "pts": 0
+    },
+    {
+     "label": "3 horas (reducción de 1 hora)",
+     "pts": 5
+    },
+    {
+     "label": "2 horas (reducción de 2 horas)",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.29"
+  },
+  {
+   "id": "schedule",
+   "kind": "choice",
+   "name": "Compromiso de ejecución fuera del horario escolar",
+   "pts": 10,
+   "question": "¿Qué compromisos de horario puedes asumir sin coste adicional?",
+   "options": [
+    {
+     "label": "Sin compromiso",
+     "pts": 0
+    },
+    {
+     "label": "Un compromiso (periodos no lectivos o días lectivos desde las 17:00)",
+     "pts": 5
+    },
+    {
+     "label": "Los dos compromisos",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.29–30"
+  }
+ ],
+ "criteria_note": "Para el lote 2, los 40 puntos de juicio de valor se reparten: planning 10, equipos 10, medios técnicos 10, interferencias 5 y protecciones individuales y colectivas 5. Los automáticos: precio 35, contradictorios 5, presencia 5 y horario 15. El total sigue siendo 100.",
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.28 · PCAP p.30–31",
+  "note": "Se compara con la media de las bajas más 10 puntos porcentuales. Con un solo oferente válido, es anormal una baja igual o superior al 20 %. Con más de 10 ofertas se excluyen la más baja y/o la más alta si hay una diferencia superior al 5 %; con más de 20 se excluyen las dos más bajas y las dos más altas con la misma regla."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 120,
+  "note": "Estimación: caso práctico, documentación administrativa y estudio de la baja."
+ },
+ "guarantee": {
+  "definitive_pct": null,
+  "abnormal_extra_pct": null,
+  "provisional_pct": null,
+  "cite": "PCAP p.2 (la cláusula 14 no está incluida)"
+ },
+ "risk_flags": [
+  {
+   "id": "no_guaranteed_work",
+   "label": "El acuerdo marco no garantiza ningún contrato basado ni indemnización",
+   "cite": "PCAP p.5",
+   "weight": 5
+  },
+  {
+   "id": "top10",
+   "label": "Solo se homologan 10 empresas por lote",
+   "cite": "PCAP p.10",
+   "weight": 4
+  },
+  {
+   "id": "classification",
+   "label": "Clasificación C4-3 y C6-2 obligatoria para el lote 1 y para ejecutar cada obra",
+   "cite": "PCAP p.10 · PCAP p.12–13",
+   "weight": 3
+  },
+  {
+   "id": "no_revision",
+   "label": "Precios cerrados y sin revisión de precios; el BEDEC actualizado corre por cuenta de la empresa",
+   "cite": "PPT p.7 · PPT p.10",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por retraso del 0,5 %/día la primera semana y 1 %/día las siguientes; resolución al 5 %",
+   "cite": "PCAP p.51–52",
+   "weight": 3
+  },
+  {
+   "id": "price_in_b",
+   "label": "Incluir precio en el sobre A o B supone la exclusión",
+   "cite": "PCAP p.17",
+   "weight": 3
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la integración de solvencia de otras empresas (art. 75 LCSP); hay que identificarlas en el DEUC",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.11 · PCAP p.15 · PPT p.23"
+ },
+ "specific_checks": [
+  {
+   "text": "No incluir en el sobre A o B información que permita conocer el precio",
+   "cite": "PCAP p.17"
+  },
+  {
+   "text": "Solo entran las 10 mejores puntuaciones de cada lote",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "Para ejecutar un contrato basado hay que tener la clasificación exigida para esa obra concreta",
+   "cite": "PCAP p.10 · PCAP p.12–13"
+  },
+  {
+   "text": "Si se licita a dos lotes, hay que presentar A, B y C por lote e indicar el orden de preferencia",
+   "cite": "PCAP p.3 · PCAP p.17"
+  },
+  {
+   "text": "La memoria del lote 1 no puede superar 15 páginas y la del lote 2, 10 páginas",
+   "cite": "PCAP p.21 · PCAP p.24"
+  },
+  {
+   "text": "Hay que aportar la certificación negativa de delitos sexuales y trata para el personal que ejecute el contrato",
+   "cite": "PCAP p.11 · PCAP p.14"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -30,
+   "task": "Comprobar la clasificación C4-3 y C6-2 o la solvencia del lote 2",
+   "cite": "PCAP p.12–13",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -20,
+   "task": "Preparar el caso práctico del lote elegido (15 o 10 páginas)",
+   "cite": "PCAP p.21 · PCAP p.24",
+   "help": "Guía de la memoria técnica"
+  },
+  {
+   "when": -10,
+   "task": "Rellenar el DEUC y las declaraciones responsables (Anexos 1A, 1B, 1C y 2)",
+   "cite": "PCAP p.15–16",
+   "help": "Checklist de sobres"
+  },
+  {
+   "when": -5,
+   "task": "Revisar que el sobre B no tenga precio y que la memoria respete el límite de páginas",
+   "cite": "PCAP p.17 · PCAP p.21",
+   "help": "Trampas y riesgos"
+  },
+  {
+   "when": -1,
+   "task": "Firmar y presentar los sobres A, B y C por el portal antes de las 23:59",
+   "cite": "PCAP p.18",
+   "help": "Checklist de sobres"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La cláusula 6 dice que prevalece el perfil del contratante y la cláusula 9 dice que prevalece el DOUE si hay discrepancia en la fecha límite",
+   "cite": "PCAP p.10 · PCAP p.18"
+  },
+  {
+   "text": "Se dice que solo se adjudica un lote, pero luego se permite adjudicar dos si un lote no llega a 10 empresas",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "El anuncio marca 0 € sin IVA porque es un acuerdo marco, pero el valor estimado es 46.800.000,00 €",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "Las empresas de nueva creación no tienen que acreditar experiencia, pero sí la clasificación profesional, que puede ser difícil de obtener en menos de un año",
+   "cite": "PCAP p.13"
+  },
+  {
+   "text": "La cláusula 14 de garantías (p. 35) no está entre las páginas revisadas; no se puede confirmar la garantía definitiva ni la provisional",
+   "cite": "PCAP p.2"
+  }
+ ]
+}
