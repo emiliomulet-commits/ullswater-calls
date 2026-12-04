@@ -103,6 +103,7 @@ jobs:
           ASESOR_ID: ${{ github.event.inputs.ids }}
           FLUENCE_MAX_TOKENS: ${{ github.event.inputs.max_out }}
           FICHA_IDS_FILE: ${{ github.event.inputs.ids_file }}
+          FICHA_MAX_PAGES: ${{ github.event.inputs.ids != '' && '1' || '' }}  # given ids: skip the slow feed paging, read the monthly zips
           FICHA_ENTRIES: ${{ github.event.inputs.ids_file != '' && 'entries.xml' || '' }}
           FICHA_SHARD: ${{ github.event.inputs.ids_file != '' && matrix.shard || '' }}
         run: python tools/ficha_ai.py
