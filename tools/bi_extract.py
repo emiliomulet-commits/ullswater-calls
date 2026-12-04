@@ -178,7 +178,7 @@ def prephist(months, out_entries, out_ids):
 
 def commit(msg):
     """Commit and push tenders/bi/extract (GitHub Actions), retrying on concurrent pushes."""
-    cmds = 'git add %s; git add tenders/bi/tope_alcanzado.json 2>/dev/null; (git commit -qm "%s" || true) && for i in 1 2 3 4 5 6; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q && break; sleep $((RANDOM %% 20 + 5)); done' % (OUT.relative_to(ROOT), msg)
+    cmds = 'git add %s; git add tenders/bi/tope_alcanzado.json tenders/bi/fluence_sin_saldo.json 2>/dev/null; (git commit -qm "%s" || true) && for i in 1 2 3 4 5 6; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q && break; sleep $((RANDOM %% 20 + 5)); done' % (OUT.relative_to(ROOT), msg)
     subprocess.run(["bash", "-c", cmds], cwd=ROOT, check=False)
 
 
@@ -366,6 +366,11 @@ def run(entries, ids_file, shard, shards):
                 rec = {"id": eid, "error": f"{type(e).__name__}: {str(e)[:300]}"}
                 if attempt < 2:
                     time.sleep(180 * (attempt + 1))
+        if rec.get("error") and ("insufficient_balance" in rec["error"] or "fluence 402" in rec["error"]):
+            (ROOT / "tenders" / "bi" / "fluence_sin_saldo.json").write_text(json.dumps(
+                {"fecha": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "error": rec["error"][:300]}))
+            print(f"{eid}: Fluence sin saldo; se para y no se lanzan más rondas hasta recargar", flush=True)
+            break
         if rec.get("error") and any(k in rec["error"] for k in ("protection_unavailable", "protection_capacity", " 429", " 502", " 503", "concurrency")):
             print(f"{eid}: Fluence did not answer, left for the next run", flush=True)
             continue

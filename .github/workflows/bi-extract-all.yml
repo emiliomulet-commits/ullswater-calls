@@ -23,13 +23,17 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       shards: ${{ steps.p.outputs.shards }}
+      go: ${{ steps.p.outputs.go }}
     steps:
       - uses: actions/checkout@v4
       - id: p
-        run: python3 -c "import json;c=json.load(open('tenders/bi/extract_all.json'));print('shards='+json.dumps(list(range(c.get('shards',10)))))" >> "$GITHUB_OUTPUT"
+        run: |
+          python3 -c "import json;c=json.load(open('tenders/bi/extract_all.json'));print('shards='+json.dumps(list(range(c.get('shards',10)))))" >> "$GITHUB_OUTPUT"
+          if [ -f tenders/bi/fluence_sin_saldo.json ]; then echo "go=no" >> "$GITHUB_OUTPUT"; echo "Fluence sin saldo"; else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
 
   extract:
     needs: plan
+    if: needs.plan.outputs.go == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
@@ -80,7 +84,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git add tenders/bi/extract
+          git add tenders/bi/extract; git add tenders/bi/fluence_sin_saldo.json 2>/dev/null || true
           git commit -qm "BI: extracción IA, parte ${{ matrix.shard }} (final de ronda)" || exit 0
           for i in 1 2 3 4 5 6; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q && break; sleep $((RANDOM % 20 + 5)); done
 
@@ -103,4 +107,5 @@ jobs:
           LEFT=$(python -c "import json,os;ids=json.load(open('tenders/bi/extract_all_ids.json'));print(sum(1 for i in ids if not os.path.exists(f'tenders/bi/extract/{i}.json')))")
           AUTO=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/bi-extract-all.yml/runs?event=workflow_dispatch&created=>=$(date -u -d '48 hours ago' +%Y-%m-%dT%H:%M:%SZ)&per_page=100" --jq '.total_count')
           echo "quedan $LEFT licitaciones; rondas automáticas en 48 h: $AUTO"
+          if [ -f tenders/bi/fluence_sin_saldo.json ]; then echo "Fluence sin saldo: no se lanzan más rondas"; exit 0; fi
           if [ "$LEFT" -gt 0 ] && [ "$AUTO" -lt 8 ]; then gh workflow run bi-extract-all.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"; fi
