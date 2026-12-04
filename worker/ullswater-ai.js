@@ -780,6 +780,9 @@ function kbFilters(a, t, binds, fts) {
   if (a.region) { w.push(`${t}.comunidad LIKE ?`); binds.push(`%${String(a.region).slice(0, 40)}%`); }
   if (a.buyer) { w.push(`${t}.organismo_n LIKE ?`); binds.push(`%${kbNorm(a.buyer).slice(0, 60)}%`); }
   if (a.it_family) { w.push(`${t}.familias LIKE ?`); binds.push(`%${String(a.it_family).slice(0, 20)}%`); }
+  const cpv = String(a.cpv || "").replace(/\D/g, "").slice(0, 8);
+  if (cpv) { w.push(`${t}.cpv LIKE ?`); binds.push(cpv + "%"); }
+  if (["works", "services", "supplies"].includes(a.contract_type)) { w.push(`${t}.tipo = ?`); binds.push(a.contract_type); }
   if (t === "l") {
     if (a.province) { w.push("l.provincia LIKE ?"); binds.push(`%${String(a.province).slice(0, 40)}%`); }
     if (a.level) { w.push("l.nivel = ?"); binds.push(String(a.level)); }
@@ -804,7 +807,7 @@ async function kbMeta(env) {
   KB_META = { at: Date.now(), v };
   return v;
 }
-const KB_SCOPE = "Coverage: Spanish public tenders whose CPV or title is IT / digital services (informática, telecomunicaciones, software, ciberseguridad, servicios digitales), published 2019-2026, all administrations, with their award results; plus the AI reading of the evaluation reports of the larger ones, and Hacienda's centralised purchasing (contratos basados DGRCC). Tenders of other sectors (works, cleaning, health...) are not in this base yet: for those use search_tenders_spain (open tenders only).";
+const KB_SCOPE = "Coverage: ALL Spanish public tenders (every sector: works, services, supplies; IT ones also tagged with an IT family) published 2019-2026 on the Plataforma de Contratación del Sector Público and the regional platforms it aggregates, all administrations, with their award results per lot (winner, amount, discount, number of offers); plus the AI reading of the evaluation reports of the larger IT ones, and Hacienda's centralised purchasing (contratos basados DGRCC). Minor contracts (contratos menores) are not included. Use cpv and contract_type to narrow a sector.";
 
 async function kbSearch(env, a) {
   const lim = Math.min(Math.max(a.limit || 10, 1), 20), binds = [];
@@ -889,7 +892,7 @@ async function kbCompany(env, a) {
 async function kbTender(env, a) {
   const id = String(a.id || "").trim();
   const l = (await kbAll(env, "SELECT * FROM kb_lic WHERE id = ?", [id]))[0];
-  if (!l) return { error: "Tender " + id + " is not in the base (only IT / digital tenders 2019-2026)." };
+  if (!l) return { error: "Tender " + id + " is not in the base (Spanish tenders first published 2019-2026 on the Plataforma de Contratación and the regional platforms; minor contracts are not included)." };
   const [adj, ofe, ia] = await Promise.all([kbAll(env, "SELECT * FROM kb_adj WHERE lic = ?", [id]), kbAll(env, "SELECT * FROM kb_ofe WHERE lic = ? ORDER BY lote, posicion", [id]),
     kbAll(env, "SELECT * FROM kb_ia WHERE lic = ?", [id])]);
   const x = ia[0] || {};
@@ -934,11 +937,12 @@ async function kbCompetition(env, a) {
   const q = kbFts(text, true);
   if (!q) return { error: "Give the tender id (from search_tenders_spain or search_past_tenders_spain) or a short description in query." };
   const buyerN = t ? t.organismo_n : a.buyer ? kbNorm(a.buyer) : null, prov = t ? t.provincia : null, me = t ? t.id : "";
+  const div = (t && t.cpv ? t.cpv : String(a.cpv || "").replace(/\D/g, "")).slice(0, 2) || null;
   const y0 = kbYear(a.year_from) || 2019;
-  const sim = await kbAll(env, `SELECT l.id, l.anio, l.fecha, l.titulo, l.organismo, l.organismo_n, l.provincia, l.comunidad, l.importe, l.url, bm25(kb_fts) AS s
+  const sim = await kbAll(env, `SELECT l.id, l.anio, l.fecha, l.titulo, l.organismo, l.organismo_n, l.provincia, l.comunidad, l.importe, l.url, l.cpv, bm25(kb_fts) AS s
     FROM kb_fts JOIN kb_lic l ON l.n = kb_fts.rowid WHERE kb_fts MATCH ? AND l.id != ? AND l.anio >= ? ORDER BY s LIMIT 150`, [q, me, y0]);
   // closeness: text score, +same buyer, +same province; keep the 40 closest that have a result
-  for (const x of sim) x.k = -x.s + (buyerN && x.organismo_n === buyerN ? 6 : 0) + (prov && x.provincia === prov ? 2 : 0);
+  for (const x of sim) x.k = -x.s + (buyerN && x.organismo_n === buyerN ? 6 : 0) + (prov && x.provincia === prov ? 2 : 0) + (div && (x.cpv || "").slice(0, 2) === div ? 3 : 0);
   const ids0 = sim.map(x => x.id);
   const adj0 = ids0.length ? await kbAll(env, `SELECT * FROM kb_adj WHERE lic IN (${ids0.map(() => "?").join(",")})`, ids0) : [];
   const done = new Set(adj0.filter(r => r.ganador).map(r => r.lic));
@@ -966,14 +970,14 @@ async function kbCompetition(env, a) {
     GROUP BY ganador_n ORDER BY amount DESC LIMIT 8`, [buyerN]) : [];
   return { scope: KB_SCOPE,
     tender: t ? { id: t.id, title: t.titulo, buyer: t.organismo, place: [t.municipio, t.provincia].filter(Boolean).join(", "), value_eur: kbMoney(t.importe), status: t.estado, deadline: t.fecha_limite || undefined, official_page: t.url } : undefined,
-    method: `Similar = the ${top.length} past tenders (since ${y0}) with a known winner whose title, summary and technologies are closest, giving extra weight to the same buyer and province. ` +
+    method: `Similar = the ${top.length} past tenders (since ${y0}) with a known winner whose title, summary and technologies are closest, giving extra weight to the same buyer, province and CPV division. ` +
       `Bidder lists are known only for the ${nKnown} of them whose evaluation report the AI has read; for the rest only the winner is known. ` +
       `est_bid_rate_pct = share of those ${nKnown} where the company bid. est_win_rate_when_bidding_pct = (wins + 1) / (appearances + 2), a smoothed rate. ` +
       `Where there is no bidder list only the winner is known, so the win rate is overstated for companies that also lost without trace. ` +
       `These are historical frequencies on small samples, NOT predictions: say so, give the sample size, and never present them as certain.`,
     market: { similar_tenders: top.length, with_bidder_list: nKnown, avg_offers_per_lot: avg(offers), single_offer_lots: offers.filter(x => x === 1).length, avg_discount_pct: avg(bajas) },
     companies,
-    same_buyer_top_suppliers_all_it: buyerHist.map(x => ({ company: x.company, lots: x.lots, awarded_eur: kbMoney(x.amount) })),
+    same_buyer_top_suppliers: buyerHist.map(x => ({ company: x.company, lots: x.lots, awarded_eur: kbMoney(x.amount) })),
     similar: top.slice(0, 12).map(x => ({ id: x.id, year: x.anio, title: x.titulo, buyer: x.organismo, province: x.provincia, value_eur: kbMoney(x.importe), official_page: x.url,
       winners: adj.filter(r => r.lic === x.id && r.ganador).slice(0, 3).map(r => `${r.ganador} (${kbMoney(r.importe) ?? "?"} €, baja ${r.baja ?? "?"}%, ${r.ofertas ?? "?"} ofertas)`),
       bidders: withBidders.has(x.id) ? ofe.filter(o => o.lic === x.id).slice(0, 8).map(o => o.empresa + (o.posicion ? ` #${o.posicion}` : "")) : undefined })),
@@ -985,32 +989,35 @@ const KB_FILTERS = {
   region: { type: "string", description: "Autonomous community as written in Spanish, e.g. Andalucía, Comunidad de Madrid, Cataluña, Comunitat Valenciana, País Vasco." },
   buyer: { type: "string", description: "Part of the contracting body's name, e.g. 'Ayuntamiento de Sevilla', 'Servicio Andaluz de Salud', 'Ministerio de Defensa'." },
   query: { type: "string", description: "Short Spanish keywords about the object (e.g. 'ciberseguridad', 'licencias microsoft', 'mantenimiento sap'). All words must appear; fewer words find more." },
-  it_family: { type: "string", description: "IT family code: hw (hardware), sw (software and licences), dev (development and IT services), tel (telecom), cloud, seg (security), con (consulting)." },
+  cpv: { type: "string", description: "CPV prefix of the main CPV to narrow a sector, e.g. 45 (construction works), 4523 (roads), 90 (cleaning, waste), 85 (health and social), 33 (medical supplies), 79 (business services), 71 (architecture, engineering), 72 (IT services), 48 (software), 34 (vehicles), 09 (fuel, energy), 55 (catering), 80 (education), 50 (repair and maintenance)." },
+  contract_type: { type: "string", enum: ["works", "services", "supplies", "any"], description: "Type of contract." },
+  it_family: { type: "string", description: "Only IT tenders of one IT family. Code: hw (hardware), sw (software and licences), dev (development and IT services), tel (telecom), cloud, seg (security), con (consulting)." },
   min_value: { type: "number", description: "Minimum amount in EUR without VAT." }, max_value: { type: "number", description: "Maximum amount in EUR without VAT." },
 };
 const KB_TOOLS = [
-  { name: "search_past_tenders_spain", description: "Spanish public tenders 2019-2026 (IT and digital services, all administrations) with their AWARD RESULTS: winner of each lot, amount awarded, discount, number of offers. Covers past (resolved, awarded) and current tenders. Use it for questions about past tenders, who won what, what a buyer has contracted, prices paid, or tenders of a company. " + KB_SCOPE,
+  { name: "search_past_tenders_spain", description: "Spanish public tenders 2019-2026 (all sectors and all administrations) with their AWARD RESULTS: winner of each lot, amount awarded, discount, number of offers. Covers past (resolved, awarded) and current tenders. Use it for questions about past tenders, who won what, what a buyer has contracted, prices paid, or tenders of a company. " + KB_SCOPE,
     input_schema: { type: "object", properties: { ...KB_FILTERS,
       winner: { type: "string", description: "Winning company name (part of it) or NIF." },
       province: { type: "string" }, level: { type: "string", enum: ["nacional", "autonomico", "diputacion", "comarca", "ayuntamiento", "otros"] },
       status: { type: "string", enum: ["any", "awarded", "open"], description: "awarded = has a winner; open = still accepting offers. Default any." },
       sort: { type: "string", enum: ["date", "value"] }, limit: { type: "integer", description: "1-20, default 10." } } } },
-  { name: "tender_stats_spain", description: "Rankings and totals of awarded Spanish IT / digital public contracts 2019-2026: top winning companies, top buyers, by region or by year, with number of lots, amount awarded, average discount (baja), average number of offers, single-offer lots and lots won by SMEs. Use it for 'who wins most', 'how much does X spend', 'average discount', 'market share', 'how many offers usually', trends by year. Combine the filters with group_by.",
+  { name: "tender_stats_spain", description: "Rankings and totals of awarded Spanish public contracts 2019-2026 (all sectors; narrow with cpv, contract_type, query): top winning companies, top buyers, by region or by year, with number of lots, amount awarded, average discount (baja), average number of offers, single-offer lots and lots won by SMEs. Use it for 'who wins most', 'how much does X spend', 'average discount', 'market share', 'how many offers usually', trends by year. Combine the filters with group_by.",
     input_schema: { type: "object", properties: { ...KB_FILTERS,
       group_by: { type: "string", enum: ["company", "buyer", "region", "year"], description: "Default company." },
       winner: { type: "string", description: "Only lots won by this company (name or NIF), e.g. group_by buyer to see who buys from it." },
       province: { type: "string", description: "Province of the buyer, e.g. Granada, Málaga, Barcelona." },
       sme: { type: "boolean", description: "true = only lots won by SMEs; false = only large companies." }, single_offer: { type: "boolean", description: "Only lots that received a single offer." },
       sort: { type: "string", enum: ["amount", "lots", "discount"] }, limit: { type: "integer", description: "1-25, default 10." } } } },
-  { name: "company_tenders_spain", description: "Profile of one company in Spanish IT / digital public procurement 2019-2026: contracts won by year, main buyers and regions, latest wins, bids found in evaluation reports (rank, points, strengths and weaknesses), frequent rivals, and Hacienda's centralised purchasing (DGRCC) invitations, bids and wins. Use it for any question about a specific company (competitor analysis, track record).",
+  { name: "company_tenders_spain", description: "Profile of one company in Spanish public procurement 2019-2026 (all sectors): contracts won by year, main buyers and regions, latest wins, bids found in evaluation reports (rank, points, strengths and weaknesses), frequent rivals, and Hacienda's centralised purchasing (DGRCC) invitations, bids and wins. Use it for any question about a specific company (competitor analysis, track record).",
     input_schema: { type: "object", properties: { name: { type: "string", description: "Company name (part of it) or NIF." },
       year_from: { type: "integer" }, year_to: { type: "integer" },
       include_similar: { type: "boolean", description: "Group up to 4 similar spellings of the name (default true). false = only the best match." } }, required: ["name"] } },
-  { name: "get_past_tender_spain", description: "Everything known about one Spanish IT / digital tender of the base (id from search_past_tender_spain or company_tenders_spain): official data, each lot's result (winner, amount, discount, offers), every bidder with points, offer, strengths and weaknesses from the evaluation report, and the AI reading of its documents (need, solution requested, why the winner won, technologies and brands, award criteria).",
+  { name: "get_past_tender_spain", description: "Everything known about one Spanish tender of the base (id from search_past_tender_spain or company_tenders_spain): official data, each lot's result (winner, amount, discount, offers), every bidder with points, offer, strengths and weaknesses from the evaluation report, and the AI reading of its documents (need, solution requested, why the winner won, technologies and brands, award criteria).",
     input_schema: { type: "object", properties: { id: { type: "string", description: "Tender id (Plataforma de Contratación id)." } }, required: ["id"] } },
-  { name: "analyze_competition_spain", description: "Competition analysis for one Spanish IT / digital tender (open or past): finds the most similar past tenders 2019-2026 (same object, with extra weight for the same buyer and province), who bid and who won them, average offers and discount, the buyer's usual suppliers, and for each company a history-based estimate of how often it bids in similar tenders and how often it wins when it bids. Use it for 'who will bid', 'who is likely to win', 'what are my chances', 'similar past tenders', 'competitors for this tender'. Then read the most relevant similar tenders with get_past_tender_spain to explain why the winners won. The estimates are historical frequencies, not predictions.",
+  { name: "analyze_competition_spain", description: "Competition analysis for one Spanish public tender of any sector (open or past): finds the most similar past tenders 2019-2026 (same object, with extra weight for the same buyer and province), who bid and who won them, average offers and discount, the buyer's usual suppliers, and for each company a history-based estimate of how often it bids in similar tenders and how often it wins when it bids. Use it for 'who will bid', 'who is likely to win', 'what are my chances', 'similar past tenders', 'competitors for this tender'. Then read the most relevant similar tenders with get_past_tender_spain to explain why the winners won. The estimates are historical frequencies, not predictions.",
     input_schema: { type: "object", properties: { id: { type: "string", description: "Tender id (Plataforma de Contratación id, e.g. from search_tenders_spain or the page)." },
       query: { type: "string", description: "Short Spanish description of the object, if there is no id or to refine it." }, buyer: { type: "string", description: "Contracting body, if there is no id." },
+      cpv: { type: "string", description: "CPV prefix of the object, if there is no id (e.g. 45 works, 90 cleaning)." },
       year_from: { type: "integer", description: "Oldest year of the similar tenders (default 2019)." }, max_similar: { type: "integer", description: "10-60, default 40." } } } },
   { name: "search_central_purchasing_spain", description: "Hacienda's centralised purchasing (Dirección General de Racionalización y Centralización de la Contratación, DGRCC), 2019-2026: contratos basados in the State framework agreements and dynamic purchasing systems (PCs, servers, software, cloud, telecom, IT services...), with buyer, invited companies, who bid and who won. Use it for questions about acuerdos marco / compra centralizada.",
     input_schema: { type: "object", properties: { query: { type: "string", description: "Spanish keywords about the object or the framework agreement, e.g. 'ordenadores', 'AM 13/2018', 'nube'." },
@@ -1426,7 +1433,7 @@ async function runAgent(env, b, emit) {
   // Spanish tenders knowledge base: only on Spanish pages (page.lang "es"), never on the EN/IT/PT sites
   const kbOn = page.lang === "es" && !!env.KB;
   const kbm = kbOn ? await kbMeta(env).catch(() => null) : null;
-  const kbCtx = kbm ? `\nSpanish public procurement knowledge base (only on the Spanish site): ${kbm.licitaciones || "?"} Spanish IT / digital tenders ${(kbm.anios || [])[0] || 2019}-${(kbm.anios || []).slice(-1)[0] || 2026} with ${kbm.lotes_con_resultado || "?"} lot results, ${kbm.empresas || "?"} companies, AI reading of ${kbm.lecturas_ia || 0} tenders and ${kbm.compra_centralizada || 0} centralised purchasing contracts (data of ${kbm.actualizado || "?"}). For past tenders, winners, bidders, amounts, discounts, buyers' spending, rankings and company track records use search_past_tenders_spain, tender_stats_spain, company_tenders_spain, get_past_tender_spain, search_central_purchasing_spain and analyze_competition_spain (for competitors and chances in a given tender); for tenders open now in any sector use search_tenders_spain. Give figures exactly as returned (amounts without VAT), say which years and sectors they cover, and link the official page of each tender you mention.` : "";
+  const kbCtx = kbm ? `\nSpanish public procurement knowledge base (only on the Spanish site): ${kbm.licitaciones || "?"} Spanish public tenders of ${kbm.sectores === "todos" ? "all sectors" : "IT / digital services"} ${(kbm.anios || [])[0] || 2019}-${(kbm.anios || []).slice(-1)[0] || 2026} with ${kbm.lotes_con_resultado || "?"} lot results, ${kbm.empresas || "?"} companies, AI reading of ${kbm.lecturas_ia || 0} tenders and ${kbm.compra_centralizada || 0} centralised purchasing contracts (data of ${kbm.actualizado || "?"}). For past tenders, winners, bidders, amounts, discounts, buyers' spending, rankings and company track records use search_past_tenders_spain, tender_stats_spain, company_tenders_spain, get_past_tender_spain, search_central_purchasing_spain and analyze_competition_spain (for competitors and chances in a given tender); for tenders open now in any sector use search_tenders_spain. Give figures exactly as returned (amounts without VAT), say which years and sectors they cover, and link the official page of each tender you mention.` : "";
   const tools = kbOn ? [...TOOLS, ...KB_TOOLS] : TOOLS;
   const system = [{ type: "text", text: AGENT_SYSTEM, cache_control: { type: "ephemeral" } }, { type: "text", text: ctx + focus + kbCtx }];
   const messages = [...cleanHistory(b.history), { role: "user", content: q }];
