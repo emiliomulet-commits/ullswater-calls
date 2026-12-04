@@ -36,6 +36,16 @@ jobs:
       - name: Search index (AI Search)
         if: env.AZURE_SEARCH_ENDPOINT != '' && env.AZURE_SEARCH_KEY != ''
         run: python tenders/bi/search/push_search.py tenders/bi/data/licitaciones_ti_2026.sqlite tenders/bi/extract
+      - name: Italian tenders read by the AI (it-*.json from main and the Italy branch, as in bi-azure)
+        if: env.SWA != ''
+        run: |
+          for B in main claude/project-thread-arga36; do
+            git fetch -q origin "$B" || continue
+            for f in $(git ls-tree --name-only FETCH_HEAD tenders/bi/extract/ | grep '/it-'); do
+              [ -f "$f" ] || git show "FETCH_HEAD:$f" > "$f"
+            done
+          done
+          ls tenders/bi/extract | grep -c '^it-' || true
       - name: Italian database (latest artifact of bi-it-2026.yml, thread «panel BI Italia»; skipped if none)
         if: env.SWA != ''
         env: { GH_TOKEN: "${{ github.token }}" }
