@@ -15,6 +15,8 @@ on:
       ti: { description: "Add the «Servicios TI, IA y digitales» section and FAQ (yes | no)", required: false, default: "no" }
       ids_file: { description: "JSON list of ids in the repo, e.g. tenders/ti/pendientes.json (instead of ids)", required: false, default: "" }
       rich: { description: "Add a top-quality Opus works example and a detailed style guide to the prompt, for cheaper models (yes | no)", required: false, default: "no" }
+      revisar: { description: "Instead of fichas: check the criteria of the published fichas in ids_file against their documents (tools/revisar_criterios.py) (yes | no)", required: false, default: "no" }
+      redo: { description: "With ids_file: rewrite fichas that already exist (yes | no)", required: false, default: "no" }
       asesor: { description: "Instead of fichas: test the free advisor chat with 30 questions on the first id, two models via Fluence (yes | no)", required: false, default: "no" }
       max_out: { description: "Max output tokens per answer for Fluence models (empty = default)", required: false, default: "" }
       jobs: { description: "Parallel jobs when ids_file is set (1-12)", required: false, default: "1" }
@@ -43,6 +45,9 @@ jobs:
           FICHA_IDS_FILE: ${{ github.event.inputs.ids_file }}
           FICHA_OUT: ${{ github.event.inputs.out || 'tenders/fichas' }}
           FICHA_COLLECT: entries.xml
+          FICHA_REVISAR: ${{ github.event.inputs.revisar || 'no' }}
+          FICHA_REDO: ${{ github.event.inputs.redo || 'no' }}
+          FICHA_ENTRY_URL: https://tenders.ullswaterinvestments.com/data/es/obras-entries
           FICHA_ZIP_MONTHS: "8"
           FICHA_COLLECT_MINUTES: "50"
         run: python tools/ficha_ai.py
@@ -100,6 +105,8 @@ jobs:
           FICHA_OBRAS: ${{ github.event.inputs.obras || 'no' }}
           FICHA_RICH: ${{ github.event.inputs.rich || 'no' }}
           ASESOR_TEST: ${{ github.event.inputs.asesor || 'no' }}
+          FICHA_REVISAR: ${{ github.event.inputs.revisar || 'no' }}
+          FICHA_REDO: ${{ github.event.inputs.redo || 'no' }}
           ASESOR_ID: ${{ github.event.inputs.ids }}
           FLUENCE_MAX_TOKENS: ${{ github.event.inputs.max_out }}
           FICHA_IDS_FILE: ${{ github.event.inputs.ids_file }}

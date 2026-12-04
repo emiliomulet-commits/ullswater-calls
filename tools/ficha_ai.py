@@ -1230,6 +1230,9 @@ def paced(client, system, items):
 
 def main():
     global MAX_CHARS
+    if os.environ.get("FICHA_REVISAR", "") in ("1", "true", "yes") and not os.environ.get("FICHA_COLLECT"):  # check published criteria (tools/revisar_criterios.py)
+        import revisar_criterios
+        return revisar_criterios.main()
     if os.environ.get("ASESOR_TEST", "") in ("1", "true", "yes"):  # free-advisor chat test: same questions, two models (tools/asesor_test.py)
         import asesor_test
         return asesor_test.main()
@@ -1237,7 +1240,8 @@ def main():
     ids = [x.strip() for x in os.environ.get("FICHA_IDS", "").split(",") if x.strip()]
     if os.environ.get("FICHA_IDS_FILE"):  # a JSON list of ids; FICHA_SHARD="i/n" keeps every n-th one from i
         ids = [str(x) for x in json.loads(Path(os.environ["FICHA_IDS_FILE"]).read_text(encoding="utf-8"))]
-        ids = [x for x in ids if not ((FICHAS / x / "ficha.json").exists() and (FICHAS / x / "ficha.pdf").exists())]
+        if os.environ.get("FICHA_REVISAR", "") not in ("1", "true", "yes") and os.environ.get("FICHA_REDO", "") not in ("1", "true", "yes"):
+            ids = [x for x in ids if not ((FICHAS / x / "ficha.json").exists() and (FICHAS / x / "ficha.pdf").exists())]
         if os.environ.get("FICHA_SHARD"):
             i, n = map(int, os.environ["FICHA_SHARD"].split("/"))
             ids = ids[i::n]
