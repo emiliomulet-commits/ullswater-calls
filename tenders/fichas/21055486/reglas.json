@@ -1,0 +1,293 @@
+{
+ "schema": 1,
+ "id": "21055486",
+ "reviewed": "2026-12-04",
+ "title": "Reasfaltado de varias calles de San Miguel en Basauri",
+ "buyer": "Ayuntamiento de Basauri",
+ "buyer_key": "Ayuntamiento de Basauri-Alcalde",
+ "province": "Bizkaia",
+ "cpv": "45233222",
+ "ref": "89/26",
+ "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso768168/es_doc/index.html",
+ "deadline": "2027-01-21",
+ "deadline_time": "18:00",
+ "questions_until": "2027-01-09",
+ "questions_cite": "PCAP p.13",
+ "opening_days": 7,
+ "opening_cite": "PCAP p.4–5",
+ "platform": "Plataforma de Contratación Pública de Euskadi (contratacion.euskadi.eus)",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Reasfaltado de nueve calles del barrio San Miguel",
+   "budget": 289109.0,
+   "months": 1.5
+  }
+ ],
+ "lots_cite": "PCAP p.1–2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa y no se admiten variantes.",
+ "lots_rule_cite": "PCAP p.1 · PCAP p.3",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen de negocios del mejor de los 3 últimos ejercicios de al menos 1,5 veces el presupuesto: 433.663,50 € sin IVA",
+   "question": "¿Cuál fue tu volumen de facturación en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.2–3",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Obras ejecutadas en los últimos 5 años por al menos 202.376,30 € sin IVA al año, con certificados de buena ejecución",
+   "question": "¿Cuánto has facturado al año en obras de pavimentación o firmes similares en los últimos cinco años?",
+   "unit": "€",
+   "cite": "PCAP p.3",
+   "proof": "Certificados de buena ejecución con importe, fechas y lugar"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguros",
+   "rule": "Todo riesgo de construcción por el valor de la obra (con el Ayuntamiento como asegurado adicional) y responsabilidad civil de 300.000 € por siniestro y 150.000 € por víctima",
+   "question": "¿Puedes contratar un todo riesgo de construcción por el valor de la obra y una responsabilidad civil de 300.000 € por siniestro con franquicia de explotación de 10.000 € como máximo?",
+   "cite": "PCAP p.6–7",
+   "proof": "Pólizas y justificantes de pago de la prima"
+  }
+ ],
+ "classification": {
+  "group": "G",
+  "subgroup": "4",
+  "category": "2",
+  "required": false,
+  "cite": "PCAP p.3"
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 88.5,
+   "formula": "linear_min",
+   "how": "0 puntos si ofreces el presupuesto base; la puntuación es 88,5 × (% de tu baja ÷ K), donde K es el mayor de estos dos valores: la baja del artículo 85 del RGLCAP o la baja de la mejor oferta",
+   "cite": "PCAP p.5"
+  },
+  {
+   "id": "survey",
+   "kind": "choice",
+   "name": "Levantamiento taquimétrico de la zona",
+   "pts": 7.5,
+   "question": "¿Qué parte del trabajo topográfico puedes comprometer?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "Una de las tres partes (estudio, equipo o levantamiento)",
+     "pts": 2.5
+    },
+    {
+     "label": "Dos de las tres partes",
+     "pts": 5
+    },
+    {
+     "label": "Las tres: estudio topográfico y cotas de la red de saneamiento, equipo topográfico propio y levantamiento antes, durante y al final",
+     "pts": 7.5
+    }
+   ],
+   "cite": "PCAP p.5"
+  },
+  {
+   "id": "dossier",
+   "kind": "choice",
+   "name": "Dossier o informe final de obra",
+   "pts": 4,
+   "question": "¿Puedes entregar el documento final de obra completo?",
+   "options": [
+    {
+     "label": "No me comprometo",
+     "pts": 0
+    },
+    {
+     "label": "Parcialmente (dos de los cuatro documentos)",
+     "pts": 2
+    },
+    {
+     "label": "Completo: fotos diarias, dosier de ensayos y certificados, planos As Built en MicroStation y PDF e informe final de residuos",
+     "pts": 4
+    }
+   ],
+   "cite": "PCAP p.5"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.6",
+  "note": "El pliego no fija ningún parámetro: el apartado N) se limita a remitir al artículo 149 de la LCSP y a los artículos 85 y 86 del RGLCAP. Por eso no hay umbral ni porcentaje que puedas calcular antes de presentar. Hay que preguntar por la plataforma."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 80,
+  "note": "Estimación: visita a las nueve calles, petición de precios a planta de aglomerado, fresado, señalización y residuos, y preparación del DEUC y del Anexo II. No hay memoria técnica"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.6"
+ },
+ "risk_flags": [
+  {
+   "id": "abnormal_undefined",
+   "label": "El pliego no publica el umbral de baja anormal: solo remite al artículo 149 de la LCSP y a los artículos 85 y 86 del RGLCAP",
+   "cite": "PCAP p.6",
+   "weight": 3
+  },
+  {
+   "id": "price_weight",
+   "label": "88,5 de los 100 puntos van al precio, con una fórmula que premia la mayor baja",
+   "cite": "PCAP p.5",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "0,60 € por cada 1.000 € y día de retraso, con posibilidad de resolver a partir del 5 % del precio",
+   "cite": "PCAP p.7",
+   "weight": 2
+  },
+  {
+   "id": "no_revision",
+   "label": "Sin revisión de precios: el coste del betún y del aglomerado va a riesgo del contratista",
+   "cite": "PCAP p.2 · PCAP p.13",
+   "weight": 2
+  },
+  {
+   "id": "short_term",
+   "label": "Plazo de 1,5 meses a la intemperie en invierno, con penalidad diaria",
+   "cite": "PCAP p.2 · PCAP p.7",
+   "weight": 2
+  },
+  {
+   "id": "owner_costs",
+   "label": "Ensayos hasta el 1 % del presupuesto de adjudicación y tasas de dirección e inspección a cargo del contratista",
+   "cite": "PCAP p.29",
+   "weight": 1
+  },
+  {
+   "id": "execution_conditions",
+   "label": "Tajos de acera de 50 m, horario de 8:00 a 19:00 y contenedores fuera de la vía los fines de semana",
+   "cite": "PCAP p.8–9",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite apoyarse en medios de otras entidades (artículo 75 de la LCSP), siempre que se disponga de ellos durante toda la ejecución",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.14 · PCAP p.9"
+ },
+ "specific_checks": [
+  {
+   "text": "Hay que indicar en la oferta la parte del contrato que se piensa subcontratar",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "Cada empresa puede presentar una sola proposición y no puede estar a la vez sola y en UTE; si lo hace, se rechazan todas sus ofertas",
+   "cite": "PCAP p.15"
+  },
+  {
+   "text": "No puede licitar quien haya participado en la redacción del proyecto o de los pliegos, ni sus empresas vinculadas",
+   "cite": "PCAP p.15"
+  },
+  {
+   "text": "Todos los documentos de los sobres deben ir firmados electrónicamente con un sistema admitido por el artículo 10 de la Ley 39/2015",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "Presentar la oferta por una vía distinta de la plataforma electrónica puede ser causa de exclusión",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "No se admiten variantes ni precios unitarios propios: se aplica un único porcentaje de baja a los precios del proyecto",
+   "cite": "PCAP p.2–3"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -42,
+   "task": "Comprobar la solvencia (433.663,50 € de facturación y 202.376,30 € de obras similares al año) o la clasificación G-4 categoría 2",
+   "cite": "PCAP p.2–3",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -37,
+   "task": "Recorrer las nueve calles y pedir precios de aglomerado, fresado, señalización y gestor de residuos",
+   "cite": "PCAP p.1 · PCAP p.15",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -12,
+   "task": "Enviar las preguntas por la plataforma: el 9 de enero es el último día con respuesta garantizada",
+   "cite": "PCAP p.13",
+   "help": "Preguntas sugeridas por las incoherencias detectadas"
+  },
+  {
+   "when": -7,
+   "task": "Rellenar el DEUC (partes II, III, IV α y VI) y el Anexo I de declaración responsable (sobre A)",
+   "cite": "PCAP p.4",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Cerrar la UTE o las subcontratas y confirmar con la correduría el todo riesgo y la responsabilidad civil de 300.000 €",
+   "cite": "PCAP p.6–7",
+   "help": ""
+  },
+  {
+   "when": -1,
+   "task": "Fijar la baja y los dos compromisos en el Anexo II, firmar los dos sobres y presentar antes de las 18:00 (sobre C)",
+   "cite": "PCAP p.4–5",
+   "help": "Baja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El apartado N) de bajas anormales no fija ningún parámetro y remite al artículo 149 de la LCSP y a los artículos 85 y 86 del RGLCAP",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "El cuadro de características fija dos sobres (A y C) y no hay juicio de valor, pero la cláusula 7.2 habla de abrir un sobre B con la documentación de juicio de valor",
+   "cite": "PCAP p.4 · PCAP p.17"
+  },
+  {
+   "text": "La apertura se fija el primer jueves siguiente al cierre en el apartado L) y el martes siguiente en la cláusula 7.2",
+   "cite": "PCAP p.4–5 · PCAP p.17"
+  },
+  {
+   "text": "El pliego técnico dice que el sistema de garantía de calidad se abona por cuenta de la Administración, mientras el pliego administrativo pone los ensayos hasta el 1 % a cargo del contratista",
+   "cite": "PPT p.26 · PCAP p.29"
+  },
+  {
+   "text": "El pliego técnico es un pliego tipo con capítulos que no aplican a esta obra (hidrosiembra, plantaciones, instalaciones de fontanería) y normativa antigua",
+   "cite": "PPT p.2 · PPT p.281"
+  }
+ ]
+}
