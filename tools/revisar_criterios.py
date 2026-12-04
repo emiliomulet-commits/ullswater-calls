@@ -15,6 +15,7 @@ import ficha_ai as F  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "tenders" / "obras" / "revision"
+FICHAS = ROOT / "tenders" / "fichas"  # the published fichas (F.FICHAS follows FICHA_OUT)
 MODEL = os.environ.get("REVISAR_MODEL", "anthropic/claude-sonnet-5.5")
 PAGE_CHARS = int(os.environ.get("REVISAR_PAGE_CHARS", "60000"))
 PRICES = F.FLUENCE_A_PRICES.get(MODEL, F.FLUENCE_A_PRICES["anthropic/claude-sonnet-5.5"])
@@ -35,7 +36,7 @@ Responde SOLO con JSON:
 
 
 def published(eid):
-    d = F.FICHAS / eid
+    d = FICHAS / eid
     f = json.loads((d / "ficha.json").read_text(encoding="utf-8"))
     r = json.loads((d / "reglas.json").read_text(encoding="utf-8")) if (d / "reglas.json").exists() else {}
     win = next((s for s in f.get("sections", []) if s.get("key") == "win"), {})
@@ -85,7 +86,7 @@ def main():
         i, n = map(int, os.environ["FICHA_SHARD"].split("/"))
         ids = ids[i::n]
     OUT.mkdir(parents=True, exist_ok=True)
-    ids = [x for x in ids if not (OUT / f"{x}.json").exists() and (F.FICHAS / x / "ficha.json").exists()]
+    ids = [x for x in ids if not (OUT / f"{x}.json").exists() and (FICHAS / x / "ficha.json").exists()]
     print(len(ids), "fichas to check", flush=True)
     if os.environ.get("FICHA_COLLECT_MINUTES"):
         F.BUDGET_END[0] = time.time() + 60 * float(os.environ["FICHA_COLLECT_MINUTES"])
