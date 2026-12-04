@@ -361,7 +361,11 @@ def by_ids(ids):
             url, pages = feed, 0
             t1 = time.time()
             while url and want and pages < maxp and not over_budget():
-                raw, _, _ = S.get(url); pages += 1
+                try:
+                    raw, _, _ = S.get(url); pages += 1
+                except RuntimeError as e:  # official feed down (4-12: timeouts): go on with what was found
+                    print("feed unreachable, skipped:", e, flush=True)
+                    break
                 root = ET.fromstring(raw)
                 for entry in (e for e in root if S.local(e.tag) == "entry"):
                     eid = S.first(entry, "id").rsplit("/", 1)[-1]
