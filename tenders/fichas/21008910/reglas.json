@@ -1,0 +1,436 @@
+{
+ "schema": 1,
+ "id": "21008910",
+ "reviewed": "2026-12-02",
+ "title": "Demolición de los edificios colindantes de la antigua prisión de Palma",
+ "buyer": "Ayuntamiento de Palma de Mallorca",
+ "buyer_key": "Junta de Gobierno del Ayuntamiento de Palma de Mallorca",
+ "province": "Illes Balears",
+ "cpv": "45111000",
+ "ref": "1586619N",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=XmnopcH2I%2Fl4zIRvjBVCSw%3D%3D",
+ "deadline": "2026-12-16",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.11",
+ "opening_days": null,
+ "opening_cite": "El pliego no indica la fecha de apertura en las páginas recibidas (PCAP p.25–26)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Demolición de los edificios colindantes (fases 1 y 2), seguridad y salud y gestión de residuos",
+   "budget": 355722.17,
+   "months": 4
+  }
+ ],
+ "lots_cite": "PCAP p.2 · PCAP p.3 · PPT p.75",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación o solvencia",
+   "rule": "Grupo C, subgrupo 1 (demoliciones), categoría 3; alternativa: acreditar solvencia económica y técnica",
+   "question": "¿Tiene tu empresa la clasificación C-1 categoría 3 en vigor o, en su defecto, 640.299,90 € de facturación y 298.806,62 € de obras de demolición en el mejor año de los últimos 5?",
+   "cite": "PCAP p.7–8",
+   "proof": "Certificado de clasificación del ROLECE o cuentas anuales y certificados de buena ejecución"
+  },
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 640299.9,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios, en el mejor de los 3 últimos ejercicios, de al menos 640.299,90 €",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos?",
+   "unit": "€",
+   "cite": "PCAP p.7",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil o modelo 390 para autónomos"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 298806.62,
+   "label": "Solvencia técnica",
+   "rule": "Obras de demolición de los últimos 5 años por al menos el 70 % del valor estimado (298.806,62 €) en el año de mayor ejecución",
+   "question": "¿Cuánto has facturado en obras de demolición en tu mejor año de los últimos 5?",
+   "unit": "€",
+   "cite": "PCAP p.8",
+   "proof": "Certificados de buena ejecución con importe, fechas y lugar"
+  },
+  {
+   "id": "rera",
+   "kind": "yesno",
+   "label": "Inscripción en el RERA",
+   "rule": "Certificado en vigor del Registro de Empresas con Riesgo de Amianto (RD 396/2006), propio o de la subcontrata específica",
+   "question": "¿Tienes (o tiene tu subcontrata de amianto) la inscripción en vigor en el RERA?",
+   "cite": "PCAP p.9",
+   "proof": "Certificado del RERA de la autoridad laboral"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "RC de 300.000 € mínimo, con 150.000 € por víctima en la RC patronal y cobertura post-trabajos",
+   "question": "¿Puedes contratar una RC de 300.000 € con 150.000 € por víctima en patronal y cobertura post-trabajos?",
+   "cite": "PCAP p.20–21",
+   "proof": "Póliza, último recibo y certificado de la aseguradora"
+  },
+  {
+   "id": "means",
+   "kind": "yesno",
+   "label": "Adscripción de medios",
+   "rule": "Indicar nombres y cualificación del personal responsable y comprometerse a adscribirlo a la obra",
+   "question": "¿Puedes identificar al jefe de obra y al equipo que dedicarás y comprometerte por escrito a adscribirlos?",
+   "cite": "PCAP p.8–9",
+   "proof": "Declaración del Anexo IV con el compromiso de medios"
+  }
+ ],
+ "classification": {
+  "group": "C",
+  "subgroup": "1",
+  "category": "3",
+  "required": false,
+  "cite": "PCAP p.7"
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 55,
+   "formula": "linear_min",
+   "how": "P = 55 × (PL − Po) / (PL − Pm): 0 puntos si ofreces el presupuesto de licitación y 55 para la oferta más económica",
+   "cite": "PCAP p.23"
+  },
+  {
+   "id": "monitoring",
+   "kind": "choice",
+   "name": "Monitorización estructural de los muros colindantes",
+   "pts": 12,
+   "question": "¿Cuántos elementos de monitorización estructural vas a instalar (sensores, inclinómetros, fisurómetros, prismas de topografía)?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "2 elementos",
+     "pts": 4
+    },
+    {
+     "label": "4 elementos",
+     "pts": 8
+    },
+    {
+     "label": "6 elementos o más",
+     "pts": 12
+    }
+   ],
+   "cite": "PCAP p.24"
+  },
+  {
+   "id": "seismograph",
+   "kind": "choice",
+   "name": "Sismógrafo con alertas",
+   "pts": 3,
+   "question": "¿Vas a instalar un sismógrafo con alertas SMS/visuales y umbrales de PPV?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí, uno",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.24"
+  },
+  {
+   "id": "dust",
+   "kind": "choice",
+   "name": "Estaciones de medición de polvo PM10/PM2.5",
+   "pts": 5,
+   "question": "¿Cuántas estaciones láser continuas de polvo con alerta vas a instalar?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "Una",
+     "pts": 2.5
+    },
+    {
+     "label": "Dos o más",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.24"
+  },
+  {
+   "id": "noise",
+   "kind": "choice",
+   "name": "Sonómetros registradores continuos",
+   "pts": 5,
+   "question": "¿Cuántos sonómetros con registro 24 h y calibración en vigor vas a instalar?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "Uno",
+     "pts": 2.5
+    },
+    {
+     "label": "Dos o más",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.24"
+  },
+  {
+   "id": "acoustic",
+   "kind": "choice",
+   "name": "Vallado acústico autoportante",
+   "pts": 4,
+   "question": "¿Sustituyes el vallado estándar por pantallas acústicas de al menos 2,5 m y RW = 20 dB?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 4
+    }
+   ],
+   "cite": "PCAP p.24"
+  },
+  {
+   "id": "tunnel",
+   "kind": "choice",
+   "name": "Túnel de protección peatonal en la calle Joan Munar",
+   "pts": 6,
+   "question": "¿Instalas el túnel de protección peatonal con techo de vigas de acero, iluminación LED 24/7 y pasamanos?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 6
+    }
+   ],
+   "cite": "PCAP p.24–25"
+  },
+  {
+   "id": "hours",
+   "kind": "choice",
+   "name": "Ampliación del horario de trabajo",
+   "pts": 5,
+   "question": "¿Cuántas horas diarias amplías la jornada para reducir cortes de tráfico?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "1 hora/día",
+     "pts": 2
+    },
+    {
+     "label": "2 horas/día",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.25"
+  },
+  {
+   "id": "antirunover",
+   "kind": "choice",
+   "name": "Sistemas anti-atropello en la maquinaria",
+   "pts": 5,
+   "question": "¿Toda la maquinaria pesada llevará detección activa de peatones por cámaras con IA o RFID en los EPI?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí, en toda la maquinaria pesada",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.25"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.11",
+  "note": "El pliego remite al art. 85 de la RCAP con los porcentajes reducidos en un tercio, pero no transcribe la fórmula ni los porcentajes en las páginas recibidas. No se fija un valor para no suponerlo; conviene preguntar por la Plataforma. El seguimiento de una oferta anormal incluye un límite del 20 % de incumplimiento del programa de trabajo e informes semanales (PCAP p.12)."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 140,
+  "note": "Estimación: visita, petición de precios a gestor de residuos y suministradores de sensores y vallado, cálculo de las mejoras y preparación del sobre único"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "provisional_pct": 0,
+  "cite": "PCAP p.10"
+ },
+ "risk_flags": [
+  {
+   "id": "asbestos",
+   "label": "Amianto no cuantificado: el proyecto no fija precios unitarios y obliga a tramitar un modificado",
+   "cite": "PCAP p.9 · PCAP p.20",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades del 3 %, 6 % y 10 % del precio por faltas leves, graves y muy graves; tres muy graves resuelven",
+   "cite": "PCAP p.16–17 · PCAP p.20",
+   "weight": 3
+  },
+  {
+   "id": "improvements",
+   "label": "Las mejoras ofertadas son obligación contractual: incumplirlas cuesta el 10 % del precio",
+   "cite": "PCAP p.17",
+   "weight": 3
+  },
+  {
+   "id": "waste",
+   "label": "Gestión de residuos a coste real: 64.747,27 € de previsión que se minora si el coste baja",
+   "cite": "PCAP p.3–4",
+   "weight": 2
+  },
+  {
+   "id": "norevision",
+   "label": "4 meses sin prórroga y sin revisión de precios",
+   "cite": "PCAP p.6 · PCAP p.10",
+   "weight": 2
+  },
+  {
+   "id": "credit",
+   "label": "Tramitación anticipada: adjudicación condicionada al crédito de 2027",
+   "cite": "PCAP p.4",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la solvencia de otras entidades, con responsabilidad solidaria de todos (art. 75.3 LCSP)",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.9 · PCAP p.14–15 · PCAP p.31–33"
+ },
+ "specific_checks": [
+  {
+   "text": "No se pueden subcontratar los trabajos del jefe de obra como responsable técnico",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "Hay que comunicar por escrito la parte a subcontratar y la identidad y aptitud del subcontratista antes de iniciar la ejecución",
+   "cite": "PCAP p.14–15"
+  },
+  {
+   "text": "El Plan de Gestión Ambiental es obligación esencial, con informes semanales al Ayuntamiento",
+   "cite": "PCAP p.13"
+  },
+  {
+   "text": "La inscripción en el RERA se aporta en el requerimiento previo a la adjudicación",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "El seguro de RC debe cubrir también la responsabilidad post-trabajos",
+   "cite": "PCAP p.20–21"
+  },
+  {
+   "text": "La oferta no puede superar el presupuesto base de licitación",
+   "cite": "PCAP p.35"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -14,
+   "task": "Comprobar clasificación C-1 cat. 3 o la solvencia (640.299,90 € y 298.806,62 €) y la inscripción en el RERA",
+   "cite": "PCAP p.7–9",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -9,
+   "task": "Pedir precios al gestor de residuos, al vallado acústico y a los suministradores de sensores y sismógrafos",
+   "cite": "PCAP p.24–25",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -7,
+   "task": "Confirmar la póliza de RC de 300.000 € con 150.000 € por víctima en patronal",
+   "cite": "PCAP p.20–21",
+   "help": ""
+  },
+  {
+   "when": -5,
+   "task": "Rellenar el Anexo IV con la declaración responsable y el compromiso de medios",
+   "cite": "PCAP p.22 · PCAP p.28",
+   "help": "Borrador de la declaración (próximamente)"
+  },
+  {
+   "when": -2,
+   "task": "Cerrar el precio y las mejoras que se ofrecen, con su coste real",
+   "cite": "PCAP p.23–25",
+   "help": "Baja recomendada"
+  },
+  {
+   "when": -1,
+   "task": "Firmar electrónicamente y presentar el sobre único antes de las 14:00",
+   "cite": "PCAP p.11",
+   "help": ""
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP fija el plazo de liquidación en 5 meses «porque el valor estimado supera los 12 millones de euros», pero el valor estimado de esta obra es 426.866,60 €",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "El cuadro marca «No procede» revisión de precios y a la vez deja abiertos los campos de justificación y fórmula",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "El resumen del proyecto da 237.020,54 € de PEM y 282.054,44 € con gastos generales y beneficio; se suman 8.920,46 € de seguridad y salud y 64.747,27 € de residuos hasta los 355.722,17 € sin IVA. El IVA del PCAP (67.579,46 €) mezcla tipos del 21 % y del 10 % y conviene confirmar el desglose",
+   "cite": "PCAP p.3 · PPT p.75"
+  },
+  {
+   "text": "El PCAP remite al art. 85 de la RCAP con los porcentajes reducidos en un tercio, pero no transcribe la fórmula ni los porcentajes de baja anormal",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "La memoria usa 2.247 m² construidos y 2.137 m² computables, mientras que la ficha de residuos habla de 2.472 m² de demolición estimados",
+   "cite": "PPT p.3 · PPT p.9"
+  },
+  {
+   "text": "El pliego exige inscripción en el RERA y prevé un modificado si aparece amianto, pero el proyecto no cuantifica su alcance ni fija precios unitarios",
+   "cite": "PCAP p.9 · PCAP p.20"
+  },
+  {
+   "text": "No se indica la fecha de apertura de proposiciones en las páginas recibidas",
+   "cite": "PCAP p.25–26"
+  }
+ ]
+}

@@ -1,0 +1,239 @@
+{
+ "schema": 1,
+ "id": "21026999",
+ "reviewed": "2026-12-02",
+ "title": "Reforma de un local municipal para consultorio médico en Alcoy",
+ "buyer": "Ayuntamiento de Alcoy",
+ "buyer_key": "Junta de Gobierno del Ayuntamiento de Alcoy",
+ "province": "Alicante",
+ "cpv": "45215100",
+ "ref": "24723/2025",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=UG%2Fo9cgv4wrIGlsa0Wad%2Bw%3D%3D",
+ "deadline": "2026-12-21",
+ "deadline_time": "12:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.15",
+ "opening_days": null,
+ "opening_cite": "PCAP p.27–28",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 25,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Acondicionamiento del local de la calle El Camí 66 como consultorio médico",
+   "budget": 125226.89,
+   "months": 4
+  }
+ ],
+ "lots_cite": "ANX4 p.6 · ANX3 p.39",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "ANX4 p.6",
+ "requirements": [
+  {
+   "id": "solvency",
+   "kind": "yesno",
+   "label": "Solvencia económica y técnica",
+   "rule": "Se acredita con los medios del Anexo I (apartado P), que no está entre las páginas legibles; no se exige clasificación por ser el valor estimado inferior a 500.000 €",
+   "question": "¿Puedes acreditar la solvencia económica y técnica que pide el Anexo I (facturación y obras similares)?",
+   "cite": "PCAP p.33",
+   "proof": "Cuentas anuales y certificados de buena ejecución"
+  },
+  {
+   "id": "rea",
+   "kind": "yesno",
+   "label": "Registro de Empresas Acreditadas",
+   "rule": "Inscripción en el REA para ejecutar obras",
+   "question": "¿Está tu empresa inscrita en el Registro de Empresas Acreditadas (REA)?",
+   "cite": "PCAP p.35",
+   "proof": "Certificado de inscripción en el REA"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguros",
+   "rule": "El Anexo I fija los seguros exigidos; la página no está entre las legibles",
+   "question": "¿Puedes contratar los seguros que exija el Anexo I (responsabilidad civil y todo riesgo de construcción)?",
+   "cite": "PCAP p.33",
+   "proof": "Pólizas y recibos"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 60,
+   "formula": "proportional",
+   "how": "Baja única sobre el presupuesto. El Anexo I fija la fórmula exacta (apartados L y M), que no está entre las páginas legibles; interpretamos reparto proporcional a la baja",
+   "cite": "PCAP p.9 · PCAP p.19"
+  },
+  {
+   "id": "memoria",
+   "kind": "judgement",
+   "name": "Memoria técnica (calidad, programa y medio ambiente)",
+   "pts": 25,
+   "how": "Juicio de valor. El Anexo I fija los subcriterios y el reparto; no está entre las páginas legibles",
+   "cite": "PCAP p.9 · PCAP p.19"
+  },
+  {
+   "id": "plazo",
+   "kind": "choice",
+   "name": "Reducción del plazo de ejecución",
+   "pts": 15,
+   "question": "¿En cuántos meses puedes ejecutar la obra, por debajo de los 4 meses del proyecto?",
+   "options": [
+    {
+     "label": "4 meses (el plazo del proyecto)",
+     "pts": 0
+    },
+    {
+     "label": "3,5 meses",
+     "pts": 7
+    },
+    {
+     "label": "3 meses o menos",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.9 · PCAP p.7"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.12",
+  "note": "Con dos licitadores, más de 20 puntos porcentuales por debajo de la otra oferta. Con tres o más, más de 10 puntos por debajo de la media (recalculada si hay ofertas muy altas). Hay 5 días hábiles para justificar (PCAP p.29)."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 60,
+  "note": "Estimación: revisión de mediciones, visita al local, petición de precios a subcontratas y redacción de la memoria"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "provisional_pct": null,
+  "cite": "PCAP p.9–10"
+ },
+ "risk_flags": [
+  {
+   "id": "mediciones",
+   "label": "El contratista no puede reclamar por diferencias entre la medición ejecutada y la del proyecto",
+   "cite": "PPT p.3",
+   "weight": 3
+  },
+  {
+   "id": "plazo",
+   "label": "Plazo de 4 meses con penalidades y el plazo ofertado como obligación contractual",
+   "cite": "PCAP p.48 · PCAP p.7",
+   "weight": 3
+  },
+  {
+   "id": "anormal",
+   "label": "Baja anormal con 3 o más ofertas a partir de 10 puntos sobre la media",
+   "cite": "PCAP p.12",
+   "weight": 2
+  },
+  {
+   "id": "anexo",
+   "label": "El Anexo I (solvencia, criterios, garantía, prórrogas) no está entre las páginas legibles",
+   "cite": "ANX2 p.15",
+   "weight": 2
+  },
+  {
+   "id": "marcas",
+   "label": "Marcas citadas con «o similar»: hay que justificar la equivalencia",
+   "cite": "PPT p.17 · PPT p.22 · PPT p.24 · PPT p.28",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con medios de otras entidades (art. 75 LCSP), con compromiso escrito y disponibilidad durante toda la ejecución",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.34–35 · PCAP p.51"
+ },
+ "specific_checks": [
+  {
+   "text": "Cualquier dato de precio en el sobre nº 2 supone la exclusión",
+   "cite": "PCAP p.23"
+  },
+  {
+   "text": "El DEUC debe rellenar los apartados I, II, III, IV (α) y VI; la no cumplimentación de alguno supone la exclusión",
+   "cite": "PCAP p.16–17"
+  },
+  {
+   "text": "La oferta no puede superar el presupuesto base de licitación",
+   "cite": "PCAP p.23"
+  },
+  {
+   "text": "En UTE, cada empresa presenta su DEUC o modelo L-1 y todas firman el compromiso",
+   "cite": "PCAP p.18"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -14,
+   "task": "Descarga el Anexo I completo y el modelo de oferta del Perfil del Contratante",
+   "cite": "ANX2 p.15",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -12,
+   "task": "Visita el local y revisa las mediciones del proyecto",
+   "cite": "PPT p.3",
+   "help": "Lista de comprobación de mediciones"
+  },
+  {
+   "when": -9,
+   "task": "Pide precios a climatización, electricidad, fontanería, yeso, pintura y puerta automática",
+   "cite": "PPT p.9",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -7,
+   "task": "Rellena el DEUC y el modelo L-1 (sobre nº 1)",
+   "cite": "PCAP p.15–18",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Cierra la memoria técnica y el programa de obra (sobre nº 2)",
+   "cite": "PCAP p.19",
+   "help": "Guía de la memoria técnica"
+  },
+  {
+   "when": -2,
+   "task": "Fija la baja y el plazo ofertado en el Anexo II, firma y presenta (sobre nº 3)",
+   "cite": "PCAP p.19–20",
+   "help": "Baja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El Anexo I (cuadro de datos del contrato) no está entre las páginas legibles: faltan la solvencia, los criterios, la garantía provisional, las prórrogas y la habilitación",
+   "cite": "ANX2 p.15"
+  },
+  {
+   "text": "El modelo de oferta del Anexo II no se ha podido leer: no sabemos si la oferta se formula en importe o en porcentaje de baja",
+   "cite": "ANX p.1–2"
+  },
+  {
+   "text": "El proyecto excluye la revisión de precios por plazo inferior a 1 año, pero el plazo es criterio de adjudicación: si se ofrece más de 12 meses, el pliego no aclara qué pasa",
+   "cite": "ANX3 p.39 · PCAP p.7"
+  },
+  {
+   "text": "El PCAP remite al Anexo I para la clasificación y la solvencia, pero las páginas con el detalle no están entre las legibles",
+   "cite": "PCAP p.33–34"
+  }
+ ]
+}

@@ -81,3 +81,28 @@
 .udw #ud-prof{margin:10px 0 16px}
 .udw span.ud-warn{display:block;padding:6px 8px;margin:2px 0;border-left-width:3px;font-size:.95em}
 .udw .ud-cover .ud-verdict{color:var(--ink);margin-top:14px}.udw .ud-cover .ud-verdict h2{color:var(--ink);border:0;margin:2px 0 6px;padding:0}.udw .ud-cover .ud-verdict p{color:var(--ink)}.udw .ud-cover .ud-verdict .ud-k,.udw .ud-cover .ud-pct span{color:var(--mut)}
+/* ---- Design B «panel de decisión» (29-11): same look as the ficha and its advisor panel ---- */
+.udw{--ink:#1a2233;--navy:#14254d;--gold:#c9a646;--mut:#6b7489;--line:#e6e9f0;--soft:#f3f5f9;--cream:#fbf7ec;background:var(--soft)}
+.udw .ud-in{max-width:920px;padding-top:22px}
+.udw .ud-hero{display:flex;gap:16px;align-items:flex-start;background:var(--navy);color:#fff;border-radius:18px;padding:20px 22px;margin:0 0 14px;box-shadow:0 10px 30px rgba(16,32,63,.10)}
+.udw .ud-hero .ud-av{flex:none;width:48px;height:48px;border-radius:14px;background:var(--gold);color:var(--navy);font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center}
+.udw .ud-hero .ud-k{color:#e9c75a}.udw .ud-hero h1{color:#fff;margin:4px 0 6px;font-size:26px}.udw .ud-hero p{color:#c7d0e4;margin:0 0 6px}.udw .ud-hero b{color:#fff}
+.udw .ud-hero .ud-on{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22b07d;margin-right:6px}
+.udw .ud-steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.udw .ud-steps span{font-size:12px;padding:5px 9px;border-radius:8px;background:rgba(255,255,255,.1);color:#dfe5f2}
+.udw .ud-ai{background:#fff;border:1px solid var(--line);border-radius:12px}
+.udw .ud-card{border-radius:18px;padding:24px;box-shadow:0 10px 30px rgba(16,32,63,.06)}
+.udw .ud-prog{height:8px;border-radius:9px;background:#e8ebf2}.udw .ud-prog div{border-radius:9px}
+.udw .ud-stepn{font-weight:600;color:var(--navy)}
+.udw .ud-card h2{color:var(--navy);font-size:21px}
+.udw .ud-yn label,.udw .ud-opt,.udw .ud-lot{border-color:var(--line);border-radius:10px;padding:11px 14px}
+.udw .ud-yn label:has(input:checked),.udw .ud-opt:has(input:checked),.udw .ud-lot:has(input:checked){border-color:var(--navy);background:#f2f5fb;font-weight:600}
+.udw .ud-btn{background:var(--gold);color:#10203f;border-radius:10px;padding:11px 20px}.udw .ud-btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.udw .ud-verdict{border-radius:16px;border:1px solid var(--line);border-left-width:6px;background:#fff}
+.udw .ud-pct b{font-size:56px;letter-spacing:-.04em}
+.udw .ud-c{background:#fff;border-radius:14px;padding:14px 16px}.udw .ud-cv{font-size:26px;letter-spacing:-.02em}
+.udw .ud-cover{border-radius:18px;padding:24px}.udw .ud-ctab{border-radius:18px}
+.udw .ud-gap{border-radius:12px;background:#fff}.udw .ud-gate{border-radius:16px}
+.udw .ud-cite{background:#eef1f7;color:var(--navy);font-weight:600}
+.udw .ud-report h2{color:var(--navy)}
+@media (max-width:640px){.udw .ud-hero{padding:16px}.udw .ud-hero h1{font-size:21px}.udw .ud-hero .ud-av{width:40px;height:40px}}
+@media print{.udw{background:#fff}.udw .ud-hero{display:none}}

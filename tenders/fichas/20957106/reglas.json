@@ -1,0 +1,372 @@
+{
+ "schema": 1,
+ "id": "20957106",
+ "reviewed": "2026-12-01",
+ "title": "Rehabilitación de la piscina olímpica de Pedrola (Zaragoza)",
+ "buyer": "Ayuntamiento de Pedrola",
+ "buyer_key": "Alcaldía del Ayuntamiento de Pedrola",
+ "province": "Zaragoza",
+ "cpv": "45212212",
+ "ref": "Expediente 2026 (Resolución de Alcaldía 2026-1098)",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=%2BL5Npyn7TAuIzo3LHNPGcQ%3D%3D",
+ "deadline": "2026-12-09",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "PCAP p.11 · PCAP p.16",
+ "opening_days": null,
+ "opening_cite": "El pliego no fija fecha de apertura; la Mesa se constituye tras el cierre (PCAP p.18)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Rehabilitación integral de la piscina olímpica y su entorno",
+   "budget": 660225.62,
+   "months": 5
+  }
+ ],
+ "lots_cite": "PCAP p.5 · PCAP p.7",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.5",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación",
+   "rule": "Grupo C subgrupo 2 categoría 1, grupo C subgrupo 6 categoría 1 y grupo E subgrupo 7 categoría 2, obligatoria",
+   "question": "¿Tiene tu empresa la clasificación C-2 categoría 1, C-6 categoría 1 y E-7 categoría 2 (o superior) en vigor?",
+   "cite": "PCAP p.10",
+   "proof": "Certificado de clasificación del ROLECE o registro autonómico equivalente"
+  },
+  {
+   "id": "site_manager",
+   "kind": "yesno",
+   "label": "Jefe de obra con experiencia en piscinas",
+   "rule": "Jefe de obra con participación efectiva en los últimos 5 años en obras de piscina por 300.000 € acumulados sin IVA; obligación esencial",
+   "question": "¿Tienes un jefe de obra que haya ejecutado al menos 300.000 € en unidades de piscina en los últimos 5 años?",
+   "cite": "PCAP p.9",
+   "proof": "Certificados de buena ejecución, actas de recepción o certificados del promotor con objeto, importe, fechas y participación"
+  },
+  {
+   "id": "registry",
+   "kind": "yesno",
+   "label": "Inscripción en el registro",
+   "rule": "Inscripción en el ROLECE o registro autonómico equivalente en la fecha final de presentación, o solicitud presentada antes",
+   "question": "¿Está tu empresa inscrita en el ROLECE o registro autonómico equivalente, o ha solicitado la inscripción antes del cierre?",
+   "cite": "PCAP p.17",
+   "proof": "Certificado de inscripción o acuse de recibo de la solicitud"
+  },
+  {
+   "id": "visit",
+   "kind": "yesno",
+   "label": "Visita técnica obligatoria",
+   "rule": "Asistir a la visita en fecha única y aportar el certificado; sin él la oferta queda excluida",
+   "question": "¿Has solicitado por el Registro Electrónico la asistencia a la visita técnica y tienes su certificado?",
+   "cite": "PCAP p.15–16",
+   "proof": "Certificado acreditativo de la asistencia expedido por el Ayuntamiento"
+  }
+ ],
+ "classification": {
+  "group": "C",
+  "subgroup": "2",
+  "category": "1",
+  "old_category": null,
+  "required": true,
+  "cite": "PCAP p.10",
+  "extra": [
+   {
+    "group": "C",
+    "subgroup": "6",
+    "category": "1"
+   },
+   {
+    "group": "E",
+    "subgroup": "7",
+    "category": "2"
+   }
+  ]
+ },
+ "roles": [
+  {
+   "id": "jefe_obra",
+   "label": "Jefe de obra con experiencia en piscinas",
+   "short": "jefe de obra"
+  }
+ ],
+ "roles_question": "¿Cuánto importe acumulado de unidades de piscina, sin IVA, ha ejecutado tu jefe de obra en los últimos 5 años?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Precio",
+   "pts": 55,
+   "formula": "linear_min",
+   "how": "P = [(PBL − B) / (PBL − A)] × 55: 55 puntos para la oferta más baja admitida y 0 para la que iguala el presupuesto base; si solo hay una oferta admisible, obtiene 55 puntos",
+   "cite": "PCAP p.11"
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 10,
+   "question": "¿Cuántos años de garantía total ofreces sobre la obra completa?",
+   "options": [
+    {
+     "label": "1 año (el mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "2 años",
+     "pts": 2.5
+    },
+    {
+     "label": "3 años",
+     "pts": 5
+    },
+    {
+     "label": "4 años",
+     "pts": 7.5
+    },
+    {
+     "label": "5 años",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.11–12"
+  },
+  {
+   "id": "experience",
+   "kind": "role_excess",
+   "role": "jefe_obra",
+   "basis": "budget",
+   "name": "Experiencia adicional del jefe de obra en piscinas",
+   "pts": 15,
+   "steps": [
+    [
+     0.4544,
+     3
+    ],
+    [
+     0.9088,
+     6
+    ],
+    [
+     1.3632,
+     9
+    ],
+    [
+     1.8176,
+     12
+    ],
+    [
+     2.272,
+     15
+    ]
+   ],
+   "how": "3 puntos de 300.000 a 599.999,99 €; 6 de 600.000 a 899.999,99 €; 9 de 900.000 a 1.199.999,99 €; 12 de 1.200.000 a 1.499.999,99 €; 15 con 1.500.000 € o más (importe acumulado de unidades de piscina, sin IVA)",
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "materials_overflow",
+   "kind": "choice",
+   "name": "Compromiso de materiales: desbordante y pavimento",
+   "pts": 6,
+   "question": "¿Te comprometes a instalar el sistema desbordante Prestige de Rosa Gres y el pavimento Rosa Gres Mistery Grey Anti-Slip R316, o equivalentes?",
+   "options": [
+    {
+     "label": "No asumo el compromiso",
+     "pts": 0
+    },
+    {
+     "label": "Sí, con productos del proyecto o equivalentes acreditados",
+     "pts": 6
+    }
+   ],
+   "cite": "PCAP p.12–13 · PCAP p.36"
+  },
+  {
+   "id": "materials_membrane",
+   "kind": "choice",
+   "name": "Compromiso de materiales: membrana armada",
+   "pts": 4,
+   "question": "¿Te comprometes a instalar la membrana Renolit Alkorplan Relief Sand de 1,8 mm o equivalente?",
+   "options": [
+    {
+     "label": "No asumo el compromiso",
+     "pts": 0
+    },
+    {
+     "label": "Sí, con producto del proyecto o equivalente acreditado",
+     "pts": 4
+    }
+   ],
+   "cite": "PCAP p.13 · PCAP p.36"
+  },
+  {
+   "id": "deadline_reduction",
+   "kind": "choice",
+   "name": "Reducción del plazo de ejecución",
+   "pts": 10,
+   "question": "¿Cuántos días naturales reduces el plazo de 5 meses (máximo 30)?",
+   "options": [
+    {
+     "label": "0 días",
+     "pts": 0
+    },
+    {
+     "label": "10 días",
+     "pts": 3.33
+    },
+    {
+     "label": "20 días",
+     "pts": 6.67
+    },
+    {
+     "label": "30 días",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.13 · PCAP p.36"
+  }
+ ],
+ "judgement_threshold": null,
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.13–14",
+  "note": "Con un licitador, temeraria si baja más de 25 puntos del presupuesto; con dos, si una baja más de 20 puntos respecto a la otra; con tres o más, si baja más de 10 puntos de la media (con las reglas de exclusión de la oferta más alta) y en todo caso si baja más de 25 puntos. Hay 5 días hábiles para justificar."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 120,
+  "note": "Estimación: estudio del proyecto, visita obligatoria, oferta con cinco criterios y certificados del jefe de obra"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.19"
+ },
+ "risk_flags": [
+  {
+   "id": "visit",
+   "label": "Visita técnica obligatoria: sin certificado, exclusión",
+   "cite": "PCAP p.15–16",
+   "weight": 3
+  },
+  {
+   "id": "essential",
+   "label": "Clasificación y adscripción del jefe de obra como obligaciones esenciales; su incumplimiento puede resolver el contrato",
+   "cite": "PCAP p.9 · PCAP p.22",
+   "weight": 3
+  },
+  {
+   "id": "contractual",
+   "label": "Garantía y plazo ofertados son contractuales; incumplirlos genera penalidades",
+   "cite": "PCAP p.12–13 · PCAP p.26–27",
+   "weight": 2
+  },
+  {
+   "id": "no_review",
+   "label": "Sin revisión de precios: a riesgo y ventura del contratista",
+   "cite": "PCAP p.7 · PCAP p.23",
+   "weight": 2
+  },
+  {
+   "id": "abnormal",
+   "label": "Baja anormal con umbral del 10 % sobre la media y 25 % sobre el presupuesto",
+   "cite": "PCAP p.13–14",
+   "weight": 1
+  },
+  {
+   "id": "costs",
+   "label": "Gastos de licencias, permisos, visados, tasas y tributos a cargo del contratista",
+   "cite": "PCAP p.24",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite basar la solvencia en medios de otras entidades con compromiso escrito y disposición efectiva durante toda la ejecución (Anexo III)",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.10 · PCAP p.16–17 · PCAP p.28–29"
+ },
+ "specific_checks": [
+  {
+   "text": "Sin el certificado de la visita técnica obligatoria la oferta queda excluida",
+   "cite": "PCAP p.16"
+  },
+  {
+   "text": "Cada licitador solo puede presentar una proposición y no puede figurar a la vez en una UTE y en solitario",
+   "cite": "PCAP p.16"
+  },
+  {
+   "text": "La oferta no puede superar el presupuesto base de licitación",
+   "cite": "PCAP p.11 · PCAP p.17"
+  },
+  {
+   "text": "El jefe de obra propuesto debe intervenir efectivamente; su sustitución requiere autorización previa y experiencia igual o superior",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "Los materiales comprometidos no se pueden sustituir sin autorización expresa de la Dirección Facultativa",
+   "cite": "PCAP p.13"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -8,
+   "task": "Comprobar la clasificación C-2, C-6 y E-7 categoría 2 y reunir los certificados del jefe de obra",
+   "cite": "PCAP p.9–10",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -7,
+   "task": "Solicitar por el Registro Electrónico la visita técnica obligatoria y confirmar su fecha en el perfil del contratante",
+   "cite": "PCAP p.15–16",
+   "help": "Checklist de la oferta"
+  },
+  {
+   "when": -5,
+   "task": "Pedir precios de membrana armada, desbordante y pavimento, y a la subcontrata de hidráulica",
+   "cite": "PCAP p.12–13",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -3,
+   "task": "Rellenar el Anexo I (declaración responsable) y el Anexo II (oferta y criterios)",
+   "cite": "PCAP p.31–37",
+   "help": "Modelos del pliego"
+  },
+  {
+   "when": -1,
+   "task": "Firmar electrónicamente el sobre único con el certificado de visita y presentar por la Plataforma",
+   "cite": "PCAP p.17",
+   "help": "Checklist de la oferta"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El anuncio da el cierre el 9 de diciembre de 2026 a las 23:59 y el PCAP fija 20 días naturales desde la publicación; conviene confirmar la fecha de publicación en el perfil",
+   "cite": "PCAP p.16"
+  },
+  {
+   "text": "El índice del PCAP numera los anexos de forma distinta al cuerpo: el Anexo II del índice es el compromiso de solvencia y en el cuerpo es la oferta económica",
+   "cite": "PCAP p.2 · PCAP p.31–38"
+  },
+  {
+   "text": "Se exigen C-2 y C-6 categoría 1 pese al peso del hormigón y los pavimentos en un contrato de 660.225,62 €; conviene confirmar que son suficientes",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "La fecha de la visita técnica obligatoria no consta en los documentos: se anuncia en el perfil del contratante",
+   "cite": "PCAP p.15–16"
+  }
+ ]
+}

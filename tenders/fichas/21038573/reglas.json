@@ -1,0 +1,388 @@
+{
+ "schema": 1,
+ "id": "21038573",
+ "reviewed": "2026-12-03",
+ "title": "Fase 0 bajo rasante del centro de chips INNOFAB en Cerdanyola del Vallès",
+ "buyer": "Fira 2000, SA",
+ "buyer_key": "Fira 2000, SA",
+ "province": "Barcelona",
+ "cpv": "45112000",
+ "ref": "FIRA-2027-1",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/1bfad6cb-a1e2-432a-aa28-057c0e50e5e6/300955562",
+ "deadline": "2027-01-08",
+ "deadline_time": "10:00",
+ "questions_until": "2026-12-27",
+ "questions_cite": "PCAP p.17",
+ "opening_days": null,
+ "opening_cite": "La fecha de apertura del sobre B se comunica por el perfil del contratante (PCAP p.4)",
+ "platform": "Plataforma de serveis de contractació pública de la Generalitat (Sobre digital)",
+ "envelopes": 2,
+ "judgement_pts": 45,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Fase 0 bajo rasante: excavación, plataformas, contención y pilotaje",
+   "budget": 6376311.57,
+   "months": 6
+  }
+ ],
+ "lots_cite": "PCAP p.2 · PCAP p.3",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa bajo una misma licencia.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación",
+   "rule": "Grupo K, subgrupo 2 (sondeos, inyecciones y pilotajes), categoría 4, obligatoria",
+   "question": "¿Tiene tu empresa la clasificación K-2 categoría 4 o superior en vigor?",
+   "cite": "PCAP p.4 · PCAP p.23",
+   "proof": "Certificado de clasificación del Registro Oficial de Licitadores o de la Junta Consultiva de Cataluña"
+  },
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 11400000,
+   "label": "Volumen de negocio",
+   "rule": "11.400.000,00 € o más en el mejor de los 3 últimos años en el ámbito del contrato",
+   "question": "¿Cuál fue tu volumen de negocio en el mejor de los últimos 3 años?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Cuentas anuales depositadas y declaración responsable"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 2,
+   "label": "Obras similares",
+   "rule": "Dos actuaciones en 5 años de excavación, contención y cimentación profunda en edificios, cada una de 4.000 m² y 2.500.000 € de PEC en la parte similar",
+   "question": "¿Cuántas obras de excavación y cimentación profunda de más de 2,5 M€ y 4.000 m² has hecho en los últimos 5 años?",
+   "unit": "",
+   "cite": "PCAP p.5–6",
+   "proof": "Declaración responsable (Anexo 3.1) y certificados de buena ejecución"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Cap d'obra y encargado con titulación, más de 10 años y dedicación del 100 %; responsable de estructuras al 20 % con más de 10 años; responsable BIM al 50 % con más de 5 años y certificación BIM",
+   "question": "¿Tienes cap d'obra, encargado, responsable de estructuras y responsable BIM que cumplan titulación, experiencia y dedicación?",
+   "cite": "PCAP p.6",
+   "proof": "Currículums y declaraciones del Anexo 3.2"
+  },
+  {
+   "id": "iso",
+   "kind": "yesno",
+   "label": "Certificados",
+   "rule": "ISO 9001, ISO 14001 e ISO 45001 o equivalentes",
+   "question": "¿Tienes las ISO 9001, 14001 y 45001 o certificados equivalentes?",
+   "cite": "PCAP p.7",
+   "proof": "Certificados en vigor"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguros",
+   "rule": "Responsabilidad civil de 1.200.000 € por siniestro y todo riesgo construcción por el valor de adjudicación",
+   "question": "¿Puedes contratar una RC de 1,2 M€ y un todo riesgo por el importe de la obra?",
+   "cite": "PCAP p.5 · PCAP p.14–15",
+   "proof": "Pólizas y recibos"
+  }
+ ],
+ "classification": {
+  "group": "K",
+  "subgroup": "2",
+  "category": "4",
+  "required": true,
+  "cite": "PCAP p.4"
+ },
+ "roles": [
+  {
+   "id": "cap",
+   "label": "Cap d'obra",
+   "short": "cap d'obra"
+  },
+  {
+   "id": "enc",
+   "label": "Encargado",
+   "short": "encargado"
+  },
+  {
+   "id": "est",
+   "label": "Responsable de estructuras",
+   "short": "responsable de estructuras"
+  }
+ ],
+ "roles_question": "¿Cuántas obras de excavación, contención y cimentación profunda de más de 5.000.000 € de PEC y 8.000 m² construidos ha hecho cada técnico en los últimos 10 años?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 40,
+   "formula": "linear_min",
+   "how": "Pv = 40 × (1 − (Ov − Om)/IL): 40 puntos con la oferta más baja y 0 al ofrecer el presupuesto base",
+   "cite": "PCAP p.7"
+  },
+  {
+   "id": "exp_cap",
+   "kind": "choice",
+   "name": "Experiencia del cap d'obra",
+   "pts": 5,
+   "question": "¿Acredita el cap d'obra una actuación de 8.000 m² y 5.000.000 € de PEC acabada en los últimos 10 años?",
+   "options": [
+    {
+     "label": "No la acredita",
+     "pts": 0
+    },
+    {
+     "label": "Sí, con certificado de buena ejecución",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.7–8"
+  },
+  {
+   "id": "exp_enc",
+   "kind": "choice",
+   "name": "Experiencia del encargado",
+   "pts": 5,
+   "question": "¿Acredita el encargado una actuación de 8.000 m² y 5.000.000 € de PEC acabada en los últimos 10 años?",
+   "options": [
+    {
+     "label": "No la acredita",
+     "pts": 0
+    },
+    {
+     "label": "Sí, con certificado de buena ejecución",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.8"
+  },
+  {
+   "id": "exp_est",
+   "kind": "choice",
+   "name": "Experiencia del responsable de estructuras",
+   "pts": 5,
+   "question": "¿Acredita el responsable de estructuras una actuación de 8.000 m² y 5.000.000 € de PEC acabada en los últimos 10 años?",
+   "options": [
+    {
+     "label": "No la acredita",
+     "pts": 0
+    },
+    {
+     "label": "Sí, con certificado de buena ejecución",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.9"
+  },
+  {
+   "id": "plan",
+   "kind": "judgement",
+   "name": "Plan de obras: coherencia",
+   "pts": 10,
+   "how": "Máximo 5 páginas; de 0 a 10 según concreción, justificación de rendimientos y coherencia",
+   "cite": "PCAP p.9–10"
+  },
+  {
+   "id": "team_chart",
+   "kind": "judgement",
+   "name": "Inscripción del equipo técnico",
+   "pts": 4,
+   "how": "Máximo 3 páginas; valora organización, funciones y equipos de refuerzo",
+   "cite": "PCAP p.10–11"
+  },
+  {
+   "id": "process",
+   "kind": "judgement",
+   "name": "Estudio del proceso de ejecución",
+   "pts": 15,
+   "how": "Máximo 8 páginas; de 0 a 15, no se valora repetir el proyecto",
+   "cite": "PCAP p.11"
+  },
+  {
+   "id": "interference",
+   "kind": "judgement",
+   "name": "Análisis de interferencias",
+   "pts": 5,
+   "how": "Máximo 4 páginas; cada afección con su propuesta de corrección",
+   "cite": "PCAP p.11–12"
+  },
+  {
+   "id": "safety",
+   "kind": "judgement",
+   "name": "Análisis de seguridad y salud",
+   "pts": 5,
+   "how": "Máximo 3 páginas",
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "environment",
+   "kind": "judgement",
+   "name": "Análisis medioambiental",
+   "pts": 3,
+   "how": "Máximo 3 páginas; solo lo relevante para el objeto",
+   "cite": "PCAP p.12–13"
+  },
+  {
+   "id": "waste",
+   "kind": "judgement",
+   "name": "Análisis del estudio de residuos",
+   "pts": 3,
+   "how": "Máximo 3 páginas",
+   "cite": "PCAP p.13"
+  }
+ ],
+ "judgement_threshold": {
+  "pct": 66.67,
+  "pts": 30,
+  "note": "Hay que alcanzar 30,00 de los 45 puntos técnicos; si no, la oferta se excluye y no se abre el sobre económico.",
+  "cite": "PCAP p.9"
+ },
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.13",
+  "note": "Con 2 ofertas, más del 20 % entre ellas; con 3, más del 10 % bajo la media excluyendo la más alta si supera la media en más del 10 %; con 4 o más, más del 10 % sobre la media recalculada. Siempre es anormal una baja superior al 25 % sobre el importe de licitación."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 280,
+  "note": "Estimación: estudio de tierras y pilotajes, modelo TCQ2000, memoria de 29 páginas y visita obligatoria"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.15"
+ },
+ "risk_flags": [
+  {
+   "id": "visit",
+   "label": "Visita obligatoria el 4 de diciembre; sin comprobante no se admite la oferta",
+   "cite": "PCAP p.17",
+   "weight": 3
+  },
+  {
+   "id": "threshold",
+   "label": "Exclusión si la memoria no llega a 30 de los 45 puntos técnicos",
+   "cite": "PCAP p.9",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "0,25 y 0,50 € por 1.000 € y día; resolución al 5 % del precio",
+   "cite": "PCAP p.46 · PCAP p.109",
+   "weight": 3
+  },
+  {
+   "id": "noprice_review",
+   "label": "Sin revisión de precios y modificado del 20 % a los mismos precios unitarios",
+   "cite": "PCAP p.16 · PCAP p.62",
+   "weight": 2
+  },
+  {
+   "id": "tcq",
+   "label": "Oferta, certificado de validez y último folio deben coincidir exactamente",
+   "cite": "PCAP p.82",
+   "weight": 2
+  },
+  {
+   "id": "credit",
+   "label": "Tramitación anticipada: la adjudicación depende del Acuerdo de Gobierno",
+   "cite": "PCAP p.3",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admiten medios externos con compromiso escrito, pero para títulos y experiencia el socio debe ejecutar las obras",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.24 · PCAP p.25 · PCAP p.62"
+ },
+ "specific_checks": [
+  {
+   "text": "Cada empresa solo puede presentar una proposición y estar en una UTE; el incumplimiento anula todas sus ofertas",
+   "cite": "PCAP p.28"
+  },
+  {
+   "text": "El equipo ofertado con sus dedicaciones es obligación esencial y su incumplimiento puede resolver el contrato",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "Hay que adjuntar el comprobante de asistencia a la visita del 4 de diciembre en la documentación administrativa",
+   "cite": "PCAP p.17"
+  },
+  {
+   "text": "Los archivos no pueden superar 25 MB y las particiones deben ser manuales y sin contraseña",
+   "cite": "PCAP p.27"
+  },
+  {
+   "text": "La oferta no puede superar el presupuesto base de licitación con IVA",
+   "cite": "PCAP p.18"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -37,
+   "task": "Inscribirse para la visita obligatoria del 4 de diciembre (antes de las 24:00 del 2 de diciembre)",
+   "cite": "PCAP p.17",
+   "help": "Recordatorio de la visita"
+  },
+  {
+   "when": -12,
+   "task": "Enviar preguntas al perfil del contratante (categoría, desempate y apertura)",
+   "cite": "PCAP p.17 · PCAP p.28",
+   "help": "Lista de preguntas sugeridas"
+  },
+  {
+   "when": -10,
+   "task": "Reunir clasificación K-2, cuentas de 11,4 M€ y las dos obras de 2,5 M€",
+   "cite": "PCAP p.4–6",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -5,
+   "task": "Cerrar la memoria técnica de 29 páginas (sobre A) y el Anexo 4 con los tres técnicos (sobre B)",
+   "cite": "PCAP p.9–13 · PCAP p.74–77",
+   "help": "Guía de la memoria técnica"
+  },
+  {
+   "when": -2,
+   "task": "Generar Oferta.TCQ, el certificado de validez y el último folio y comprobar que coinciden",
+   "cite": "PCAP p.81–82",
+   "help": "Revisión TCQ2000"
+  },
+  {
+   "when": -1,
+   "task": "Firmar y cifrar los dos sobres y presentar antes de las 10:00",
+   "cite": "PCAP p.25–26",
+   "help": "Checklist de sobres"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El plazo para preguntar no coincide: 6 días en el cuadro y 12 días para pedir información en la cláusula 11.9",
+   "cite": "PCAP p.17 · PCAP p.28"
+  },
+  {
+   "text": "No se fija la fecha de apertura del sobre B ni la composición de la mesa en el contrato tipo",
+   "cite": "PCAP p.4 · PCAP p.34"
+  },
+  {
+   "text": "No aparece la cláusula de desempate entre las páginas recibidas",
+   "cite": "PCAP p.1–121"
+  },
+  {
+   "text": "Se marcan cláusulas de publicidad de fondos europeos aunque el crédito es propio",
+   "cite": "PCAP p.3 · PCAP p.90"
+  }
+ ]
+}

@@ -1,0 +1,268 @@
+{
+ "schema": 1,
+ "id": "21027004",
+ "reviewed": "2026-12-02",
+ "title": "Acuerdo marco de calderería en Navantia San Fernando y Puerto Real",
+ "buyer": "Navantia S.A., S.M.E.",
+ "buyer_key": "Comité Central de Compras de Navantia S.A., S.M.E.",
+ "province": "Cádiz",
+ "cpv": "45262670",
+ "ref": "5100078021 AMS CALDERERIA SF Y PR",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=O4ccTdPwoBHE6P%2FuLemXRw%3D%3D",
+ "deadline": "2027-01-11",
+ "deadline_time": "10:00",
+ "questions_until": "2027-01-08",
+ "questions_cite": "PCAP p.16",
+ "opening_days": null,
+ "opening_cite": "El pliego no fija fecha de apertura; la propuesta de adjudicación se notifica tras la negociación (PCAP p.21)",
+ "platform": "Ariba Commerce Cloud (Navantia)",
+ "envelopes": 3,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Calderería en Navantia San Fernando",
+   "budget": 1000000,
+   "months": 24
+  },
+  {
+   "n": 2,
+   "label": "Calderería en Navantia Puerto Real",
+   "budget": 1000000,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.2–3",
+ "max_lots_award": 2,
+ "max_lots_per_team": 2,
+ "lots_rule": "Se puede ofertar y adjudicar los 2 lotes; se adjudican 2 acuerdos marco por lote.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.375,
+   "label": "Solvencia económica",
+   "rule": "Cifra de negocio en el mejor ejercicio de los 5 últimos: 375.000 € por lote y 750.000 € para los dos",
+   "question": "¿Cuál fue tu cifra de negocio en tu mejor ejercicio de los 5 últimos años?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.175,
+   "label": "Solvencia técnica",
+   "rule": "Obras del mismo tipo o naturaleza en los 5 últimos años: 175.000 € por lote y 350.000 € para los dos",
+   "question": "¿Cuánto has facturado en trabajos de calderería en los 5 últimos años?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Relación de servicios y certificados de buena ejecución"
+  },
+  {
+   "id": "means",
+   "kind": "yesno",
+   "label": "Medios personales y materiales",
+   "rule": "Técnico responsable de calderería y soldadura, furgoneta por centro, equipos de soldadura y oxicorte, herramienta, carretilla de 2 toneladas y tableta de telegestión",
+   "question": "¿Dispones del equipo técnico y de los medios materiales del apartado 3.1 y 3.2 de la ETC antes de firmar cada pedido?",
+   "cite": "PCAP p.6 · PPT p.13–14",
+   "proof": "Declaración de medios y documentación de los equipos"
+  },
+  {
+   "id": "welder",
+   "kind": "yesno",
+   "label": "Soldadura homologada",
+   "rule": "Cualificación y homologación de soldadura 6G vigente (ASME Sección IX, EN ISO 9606, AWS D1.1 o equivalentes)",
+   "question": "¿Tienes soldadores con homologación 6G vigente para TIG, MIG/MAG y electrodo revestido?",
+   "cite": "PPT p.13",
+   "proof": "Certificados de homologación de los soldadores"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguros",
+   "rule": "Accidentes de trabajo, daños materiales, responsabilidad civil general y profesional, todo riesgo construcción/montaje y automóviles, con Navantia como asegurado adicional",
+   "question": "¿Puedes contratar los seguros del contrato marco, incluido el todo riesgo construcción por el valor de cada obra?",
+   "cite": "ANX p.20–24",
+   "proof": "Pólizas y certificados de cobertura"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "100 × importe de la mejor oferta / importe de tu oferta, sobre precios sin IVA; las ofertas fuera del rango de coeficientes quedan descalificadas",
+   "cite": "PCAP p.8"
+  }
+ ],
+ "judgement_threshold": null,
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.20–21",
+  "note": "Con 2 licitadores, es anormal la oferta inferior en más de 20 puntos porcentuales a la otra. Con 3 o más, las inferiores en más de 10 puntos a la media, con recálculo si hay ofertas muy altas. Hay 3 días hábiles para justificar."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 80,
+  "note": "Estimación: registro en Ariba, declaración responsable, relación de servicios, Matriz de Coste y visita a los dos astilleros"
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.9"
+ },
+ "risk_flags": [
+  {
+   "id": "no_minimum",
+   "label": "Sin pedido mínimo garantizado: se puede ganar y no recibir actuaciones",
+   "cite": "PPT p.6",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalizaciones del 1 % de la facturación mensual y anual y del 2 % mensual por incumplir plazos",
+   "cite": "PPT p.9",
+   "weight": 3
+  },
+  {
+   "id": "insurance",
+   "label": "Seguros del contrato marco: todo riesgo, responsabilidad civil y P&I de 20 M€ si hay embarcaciones",
+   "cite": "ANX p.20–24",
+   "weight": 2
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía de 24 meses con reparaciones y desplazamientos a cargo del contratista",
+   "cite": "PCAP p.10 · ANX p.30",
+   "weight": 2
+  },
+  {
+   "id": "evaluation",
+   "label": "Evaluación de proveedor previa: si no se supera, se excluye",
+   "cite": "PCAP p.21",
+   "weight": 2
+  },
+  {
+   "id": "no_review",
+   "label": "Precio fijo sin revisión de precios",
+   "cite": "ANX p.7",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El PCP no cita la integración de solvencia con medios externos (art. 75 LCSP); sí admite UTE con suma de volúmenes de negocio",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.5 · PCAP p.10"
+ },
+ "specific_checks": [
+  {
+   "text": "Hay que confirmar la participación por correo antes del 17/12/2026 a las 10:00; sin esa confirmación la oferta no se admite",
+   "cite": "PCAP p.4 · PCAP p.17"
+  },
+  {
+   "text": "El precio o cualquier dato que permita deducirlo en el sobre 1 o en el sobre 2 supone la exclusión automática",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "La oferta técnica se limita a entregar firmada la ETC: si no se entrega, no se abre el sobre económico",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "La oferta tiene que estar registrada en Ariba con antelación suficiente para la formación y la presentación",
+   "cite": "PCAP p.17"
+  },
+  {
+   "text": "Las empresas de nueva creación pueden acreditar la solvencia económica con un patrimonio neto de 375.000 € (750.000 € para los dos lotes) o un seguro equivalente",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "La subcontratación requiere aprobación escrita previa de Navantia y el porcentaje máximo lo fija el PPT/ETC",
+   "cite": "PCAP p.10 · ANX p.33"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -25,
+   "task": "Enviar el Anexo I de confirmación de participación por correo (límite 17/12/2026 a las 10:00)",
+   "cite": "PCAP p.4",
+   "help": "Modelo del Anexo I"
+  },
+  {
+   "when": -24,
+   "task": "Visitar los astilleros de San Fernando y Puerto Real (18/12/2026)",
+   "cite": "PCAP p.4",
+   "help": "Lista de comprobación de la visita"
+  },
+  {
+   "when": -20,
+   "task": "Terminar el registro y la formación en Ariba Commerce Cloud",
+   "cite": "PCAP p.17",
+   "help": "Guía de registro de la Plataforma"
+  },
+  {
+   "when": -7,
+   "task": "Reunir la declaración responsable, los certificados y la relación de servicios (sobre 1)",
+   "cite": "PCAP p.6–7",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -3,
+   "task": "Enviar las preguntas por Ariba (límite 8/01/2027)",
+   "cite": "PCAP p.16",
+   "help": "Preguntas sugeridas"
+  },
+  {
+   "when": -3,
+   "task": "Firmar la ETC y preparar el sobre 2 sin ningún dato de precio",
+   "cite": "PCAP p.8",
+   "help": "Checklist del sobre técnico"
+  },
+  {
+   "when": -2,
+   "task": "Cerrar la Matriz de Coste y el Anexo III y presentar los 3 sobres en Ariba",
+   "cite": "PCAP p.8 · PCAP p.19",
+   "help": "Baja recomendada por lote"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El presupuesto base de licitación está en blanco en el cuadro resumen, aunque el anuncio da 2.000.000 € sin IVA",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "El apartado 25 anuncia los Anexos I, II y V, pero el PCP incluye el III y no el V en las páginas revisadas",
+   "cite": "PCAP p.11 · PCAP p.27"
+  },
+  {
+   "text": "El pliego prevé el inicio el 15/02/2027 y el contrato marco dice que entra en vigor el 01/02/2027",
+   "cite": "PCAP p.3 · ANX p.41"
+  },
+  {
+   "text": "El contrato cita una cláusula decimocuarta que no figura en el índice y tiene referencias cruzadas erróneas en la cláusula vigesimocuarta",
+   "cite": "ANX p.3 · ANX p.35"
+  },
+  {
+   "text": "El porcentaje máximo de subcontratación se remite al PPT/ETC y no consta en las páginas revisadas",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "No se indica el plazo de pago de las facturas en las páginas revisadas",
+   "cite": "PCAP p.9"
+  }
+ ]
+}

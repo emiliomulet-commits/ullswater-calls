@@ -1,0 +1,70 @@
+name: AI factsheets for Portuguese IT tenders (Portal BASE + Diário da República + public documents)
+
+on:
+  schedule:  # Emilio 30-11-2026: every day, fichas of the new Portuguese IT tenders (DeepSeek through Fluence, ~0,002 € each)
+    - cron: "23 7 * * *"   # after the morning update of the Portuguese tenders (update-tenders.yml 05:41 UTC)
+    - cron: "53 15 * * *"  # after the afternoon update; also retries any ficha that failed in the morning
+  workflow_dispatch:
+    inputs:
+      n: { description: "How many open IT tenders without ficha (largest first; ignored if ids is set)", required: false, default: "5" }
+      ids: { description: "Portal BASE notice ids, comma separated (optional)", required: false }
+      model: { description: "Model (fluence:deepseek/deepseek-v4.1-flash = DeepSeek through Fluence, Emilio 30-11-2026)", required: false, default: "fluence:deepseek/deepseek-v4.1-flash" }
+      workers: { description: "Tenders sent to the model at the same time", required: false, default: "2" }
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: fichas-pt-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fichas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Tools (pdftotext, openssl, weasyprint)
+        run: |
+          sudo apt-get install -y -q poppler-utils libpango-1.0-0 libpangoft2-1.0-0 fonts-inter >/dev/null || sudo apt-get install -y -q poppler-utils libpango-1.0-0 libpangoft2-1.0-0 >/dev/null
+          pip install -q "anthropic>=1.0" weasyprint json_repair || pip install -q anthropic weasyprint
+      - name: 1. Pick the tenders and download the official notice and public documents
+        env:
+          PYTHONUNBUFFERED: "1"
+          PT_STEP: jobs
+          PT_WORK: /tmp/ptdocs
+          PT_N: ${{ github.event.inputs.n || '40' }}
+          PT_IDS: ${{ github.event.inputs.ids }}
+          FICHA_MODEL: ${{ github.event.inputs.model || 'fluence:deepseek/deepseek-v4.1-flash' }}
+        run: python tools/ficha_ai_pt.py
+      - name: 2. Read everything and write the fichas
+        env:
+          PYTHONUNBUFFERED: "1"
+          PT_STEP: fichas
+          PT_WORK: /tmp/ptdocs
+          FICHA_MODEL: ${{ github.event.inputs.model || 'fluence:deepseek/deepseek-v4.1-flash' }}
+          FICHA_RICH: "yes"
+          FICHA_EFFORT: medium
+          FICHA_BATCH: "no"
+          FICHA_WORKERS: ${{ github.event.inputs.workers || '4' }}
+          FLUENCE_API_KEY: ${{ secrets.FLUENCE_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python tools/ficha_ai_pt.py
+      - name: Commit the fichas to this branch (the tenders site rebuilds from them)
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A tenders/fichas_pt tenders/fichas_batches
+          git commit -q -m "fichas: AI factsheets for Portuguese IT tenders" || exit 0
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin HEAD:"${GITHUB_REF_NAME}" && break
+            sleep 15
+          done
+      - name: Rebuild the tenders site
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh workflow run update-tenders.yml --repo "${{ github.repository }}" --ref "${GITHUB_REF_NAME}"

@@ -44,7 +44,11 @@ PRICES = {  # $ per million tokens: input, output, cache read (cache write = 1.2
     "claude-opus-5-5": (4.0, 20.0, 0.20), "claude-sonnet-5-5": (2.0, 10.0, 0.10), "claude-haiku-5-5": (0.10, 0.50, 0.01),
 }
 FLUENCE = MODEL.startswith("fluence:")  # FICHA_MODEL="fluence:<catalog id>": any model through Fluence Inference (OpenAI-compatible)
-if FLUENCE:
+FLUENCE_A = MODEL.startswith("anthropic/")  # Fluence's Anthropic-compatible API (model ids like anthropic/claude-opus-5.5): answers cut at ~20k tokens are glued together
+FLUENCE_A_PRICES = {  # $ per million tokens quoted on 29-11-2026 (input, output, cache read); quoted, the bill can differ
+    "anthropic/claude-opus-5.5": (0.90, 4.50, 0.045), "anthropic/claude-sonnet-5.5": (0.45, 2.25, 0.0225), "anthropic/claude-haiku-5.5": (0.0554, 0.277, 0.0055),
+}
+if FLUENCE or FLUENCE_A:
     BATCH = False  # the Batch API is Anthropic's; Fluence answers each request directly
 LONG = {"claude-haiku-5-5": (100_000, 5.0)}  # Haiku 5.5: prompts over 100k tokens cost 5x ($0.50 / $2.50 per M)
 EUR_PER_USD = float(os.environ.get("EUR_PER_USD", "0.92"))
@@ -149,6 +153,63 @@ CLAVE EXTRA «pro» en la ficha, OBLIGATORIA en esta tanda: lo que necesita quie
 }
 Las estimaciones (coste de ofertar, margen) márcalas como tales en text; el resto, solo lo que dicen los documentos.
 """
+RICH = os.environ.get("FICHA_RICH", "") in ("1", "true", "yes")  # models below Claude (DeepSeek…): add a top-quality works example made by Opus and a detailed style guide
+RICH_EXAMPLE = ROOT / "tenders" / "fichas_compare" / "opus-pro" / "20705985"  # Ávila, works «pro» ficha written by Claude Opus 5.5 (Emilio liked it, 29-11)
+RICH_PROMPT = """
+
+=== GUÍA DE CALIDAD (OBLIGATORIA): cómo escribe nuestro mejor analista ===
+Tu ficha se publica junto a otras escritas por nuestro mejor analista. Debe estar a su altura. Abajo tienes una ficha suya COMPLETA de otra obra
+(Ávila, licitación 20705985) con las claves «obras», «pro» y «faq»: úsala como patrón de estructura, extensión, tono y detalle. NO copies sus datos: todo lo de tu ficha sale de los documentos de TU licitación.
+
+1. EXTENSIÓN MÍNIMA (si los documentos lo permiten):
+   - sections: what 5–8 filas; money 6–10; can 5–8; win una fila por criterio con sus puntos y cómo se reparten; when 5–8; risk 3–5 grupos con 2–4 filas cada uno; errors todas las contradicciones que veas.
+   - pro.traps 7–10 (al menos 2 «rojo» y 1 «verde»); pro.envelopes todos los sobres con TODOS sus documentos; pro.memoria un objeto por cada criterio de juicio de valor, con 4–8 apartados; pro.exec.plan 6–7 hitos con fechas reales entre hoy y el cierre; partners 2–4 perfiles y el correo completo.
+   - obras.trades 6–10 capítulos con importes y % si el presupuesto los da; obras.materials 6–10 productos con cantidades; faq 8–10.
+2. CADA FRASE DICE ALGO CONCRETO: cifra, plazo, porcentaje, página. Prohibido el relleno («es importante revisar el pliego», «conviene estudiar bien la oferta»). Mal: «Hay penalidades por retraso». Bien: «0,60 € por cada 1.000 € de precio y día de retraso; a partir del 5 % del precio, el Ayuntamiento puede resolver el contrato (PCAP 24)».
+3. CITAS: cada fila, trampa, documento del sobre, criterio, apartado y FAQ lleva su cita «CÓDIGO página» copiada de las marcas «--- [CÓDIGO p.N] ---». Si no encuentras la página, no inventes el dato.
+4. VEREDICTO Y RESUMEN EJECUTIVO: verdict.text empieza por PARA QUIÉN es (tipo de empresa, clasificación, tamaño) y sigue con dónde se gana (puntos) y el riesgo principal, 4–6 frases. pro.exec.why da razones decisivas con números. go = «depende» si la respuesta cambia según la empresa.
+5. «Dónde se decide»: explica qué criterios conseguirá casi todo el mundo (por ejemplo plazos o garantías con puntos máximos fáciles) y cuáles marcan la diferencia, con los puntos de cada uno.
+6. TRAMPAS: cada una con el hecho del pliego + por qué cuesta dinero o excluye + qué hacer, en 1–2 frases. Busca en anexos y cláusulas finales: precio cerrado, sin revisión de precios, errores del proyecto a cargo del contratista, marcas sin «o equivalente», adelantar datos de un sobre en otro, plazos y garantías ofrecidos que luego son obligatorios, mano de obra publicada, visita, tramitación anticipada.
+7. COHERENCIA (compruébalo antes de responder): los puntos de reglas.criteria suman 100 y coinciden con sections.win y con el gráfico; judgement_pts = suma de los criterios de juicio de valor; importes con y sin IVA cuadran; la fecha de cierre es la misma en ficha, reglas y plan; ninguna fecha del plan es posterior al cierre; las rutas de capacity coinciden con verdict y partners.
+8. LENGUAJE: español de España, frases cortas, de tú en la ficha y de usted en el correo; explica las siglas la primera vez (UTE, PEM, LCSP, DEUC). Titular periodístico con verbo y cifra.
+9. JSON: un único objeto válido y COMPLETO, sin comentarios, sin comas finales, comillas dobles, números sin separador de miles (7255862.55). Termina siempre de cerrar todas las llaves.
+"""
+
+PATRON = ROOT / "tenders" / "patron"  # master copy of the quality guides (mirrored in the anchor folder licitaciones-anclaje/10_PATRON_DEEPSEEK)
+if (PATRON / "guia_calidad.md").exists():
+    RICH_PROMPT = "\n\n" + (PATRON / "guia_calidad.md").read_text(encoding="utf-8").strip() + "\n"
+RICH_FORMS = {  # one Opus ficha per «forma», to show what a top-quality «obras» block looks like (29-11 tests)
+    "20934363": "FORMA 1 por oficio o partida (Elche: presupuesto por capítulos completo)",
+    "20957958": "FORMA 2 por producto o material (Manzanares)",
+    "21008166": "FORMA 4 tipo de obra, sostenibilidad y fondos UE (Gran Canaria, NextGenerationEU)",
+    "20980211": "FORMA 5 tecnología dentro de la obra (puerto de Benalmádena)",
+}
+RICH_FORMS_PROMPT = """
+
+=== LAS CINCO FORMAS DE LA SECCIÓN «obras»: reglas de calidad (OBLIGATORIAS) ===
+FORMA 1, por oficio o partida (trades):
+ - Copia los capítulos con su importe EXACTO de PEM tal como lo da el resumen de presupuesto o los totales de capítulo. Ordena de mayor a menor.
+ - La suma de los "eur" no puede pasar del PEM. Si solo encuentras algunos capítulos, añade una fila «Resto de capítulos (…)» con PEM menos lo encontrado, estimate=true, y di en text qué incluye.
+ - Nunca inventes un porcentaje sin importe: pct = eur / PEM x 100 con 2 decimales. Si no hay importe, eur=null y pct=null, estimate=true y explícalo.
+FORMA 2, por producto o material (materials):
+ - qty es cantidad + unidad copiada de las mediciones («1.250 m²», «6 ud», «49,335 m²»). Si no hay número, qty = «» (nunca solo la unidad).
+ - spec: el requisito técnico literal más útil para el fabricante (clase, resistencia, eficiencia, RF, norma). brands: marcas literales del proyecto, con «o equivalente» si lo dice.
+FORMA 3, por capacidad de la empresa (capacity):
+ - classification: grupo, subgrupo y categoría exactos y en text qué significa con la horquilla anual de la categoría. classification_required según el pliego (y según el valor estimado: más de 500.000 € en obras = obligatoria para españolas).
+ - routes: las tres vías (solo, UTE, subcontrata) coherentes con verdict y pro.partners. subcontracting: porcentaje máximo y condiciones con cita, o «El pliego no lo limita» si de verdad no lo dice.
+FORMA 4, tipo de obra, sostenibilidad y fondos (kind):
+ - funds.source solo si los documentos citan el programa (NextGenerationEU/PRTR, FEDER…); si no, «Fondos propios» o «No consta». Si hay fondos UE, explica DNSH, publicidad e hitos.
+ - green: solo datos medibles del proyecto (calificación energética, kWp de fotovoltaica, ahorro, residuos), con cita.
+FORMA 5, tecnología dentro de la obra (tech):
+ - score según el PESO de la tecnología en el PEM: menos del 1 % → 10–20; 1–5 % → 20–35; 5–20 % → 40–60; más del 20 % → 60–80; obra casi toda tecnológica → 80–100. Sin tecnología → 0–10.
+ - items: solo instalaciones de tecnología (red y cableado, BMS/KNX, CCTV, accesos, megafonía, audiovisuales, sensores). La fotovoltaica y la climatización son energía/instalaciones, no TI, salvo su control o monitorización.
+ - text: qué puede ofrecer un integrador y a quién (a la constructora como subcontrata o en UTE), con los importes.
+MEMORIA TÉCNICA (pro.memoria.limit): copia el límite literal (páginas, letra, formato). Si el pliego no lo dice, deja «» (cadena vacía), sin frases.
+Ejemplos reales de la sección «obras» de nuestro mejor analista, una por forma (NO copies sus datos, son otras obras):
+"""
+if (PATRON / "cinco_formas.md").exists():
+    RICH_FORMS_PROMPT = "\n\n" + (PATRON / "cinco_formas.md").read_text(encoding="utf-8").strip() + "\n"
+
 OBRAS_HINT_WORDS = {  # page selection: words that make a page worth sending (lower case, no accents)
     "budget": r"resumen (general )?de(l)? presupuesto|presupuesto de ejecucion material|ejecucion material|resumen por capitulos|capitulo [0-9ivx]+|total capitulo|p\.?e\.?m\b|gastos generales|beneficio industrial",
     "capacity": r"clasificacion|grupo [a-k]\b|subgrupo|categoria [1-6]\b|solvencia|volumen anual de negocios|obras (de igual o similar|similares)|jefe de obra|subcontrat",
@@ -275,6 +336,22 @@ def by_ids(ids):
             if eid in want:
                 cfs = next(e for e in entry if S.local(e.tag) == "ContractFolderStatus")
                 found.append((eid, entry, cfs, S.docs_of(cfs))); want.discard(eid)
+    if want and os.environ.get("FICHA_ENTRY_URL"):
+        # the entry each site build keeps for every open works tender (fetch_spain.py): seconds instead of hours of feed paging
+        import urllib.request
+        base, n0, t1 = os.environ["FICHA_ENTRY_URL"].rstrip("/"), len(found), time.time()
+        for eid in sorted(want):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(f"{base}/{eid}.xml", headers={"User-Agent": S.UA}), timeout=60) as r:
+                    entry = ET.fromstring(r.read())
+            except Exception:  # noqa: BLE001  (not kept yet: looked up in the feeds below)
+                continue
+            cfs = next((e for e in entry if S.local(e.tag) == "ContractFolderStatus"), None)
+            if cfs is not None:
+                found.append((eid, entry, cfs, S.docs_of(cfs))); want.discard(eid)
+        print(f"kept entries: {len(found) - n0} found, {len(want)} left ({time.time() - t1:.0f}s)", flush=True)
+    if not want or os.environ.get("FICHA_ENTRIES"):
+        pass
     else:
         maxp = int(os.environ.get("FICHA_MAX_PAGES") or 25)  # recent pages: the latest state of tenders updated lately
         for feed in (S.FEED, AGG_FEED):
@@ -407,6 +484,9 @@ def select_pages(parts, budget):
                 continue
             keep.setdefault(p["code"], set()).add(i); used += n
     for p in rest:
+        # a budget / mediciones document (most pages with «capítulo», «presupuesto»…, whatever the file is called)
+        bud = sum(1 for t in p["pages"] if re.search(OBRAS_HINT_WORDS["budget"], obras_rules.norm(t)))
+        budget_doc = len(p["pages"]) >= 8 and bud >= 0.3 * len(p["pages"]) or bool(re.search(r"presupuesto|medicion", obras_rules.norm(p.get("name", ""))))
         for i, t in enumerate(p["pages"], 1):
             tt = obras_rules.norm(t)
             n = len(re.sub(r"[ \t]{2,}", " ", t))
@@ -414,6 +494,10 @@ def select_pages(parts, budget):
                 continue
             sc = sum(6 if k == "budget" else 3 if k in ("capacity", "funds") else 2 if k in ("tech", "award", "green") else 1
                      for k, rx in OBRAS_HINT_WORDS.items() if re.search(rx, tt))
+            if re.search(r"resumen (general )?(de(l)? )?presupuesto|resumen por capitulos|resumen de capitulos|presupuesto de ejecucion material asciende", tt):
+                sc += 12  # the one page with every chapter and its amount: the trades section depends on it (29-11 pilot: sent 0 of 197 budget pages)
+            if budget_doc and i > len(p["pages"]) - 4:
+                sc += 8  # the chapter summary is usually on the last pages of the budget document
             if i <= 3:  # first pages: index, object, summary of the project
                 sc += 2
             if p["code"].startswith("PPT") and i <= 15:
@@ -513,14 +597,41 @@ lots[].budget sin IVA y que cuadre con la ficha, deadline igual que en la ficha.
 
 === EJEMPLO: reglas.json de la licitación 20957771 ===
 {ex_r}
-""" + (TI_PROMPT if TI else "") + (OBRAS_PROMPT if OBRAS else "") + (PRO_PROMPT if PRO else "")
+""" + (TI_PROMPT if TI else "") + (OBRAS_PROMPT if OBRAS else "") + (PRO_PROMPT if PRO else "") + (rich_block() if RICH else "")
+
+
+def rich_block():
+    ex = json.loads((RICH_EXAMPLE / "ficha.json").read_text(encoding="utf-8")) if "20705985" not in os.environ.get("FICHA_IDS", "") else {}
+    for k in ("files", "pages_selected", "reviewed", "updated"):
+        ex.pop(k, None)
+    skip = set(re.split(r"[,\s]+", os.environ.get("FICHA_IDS", "")))  # never show the model a ficha of the tender it is writing
+    forms = ""
+    for eid, what in RICH_FORMS.items():
+        fp = ROOT / "tenders" / "fichas" / eid / "ficha.json"
+        if eid not in skip and fp.exists():
+            ob = json.loads(fp.read_text(encoding="utf-8")).get("obras")
+            if ob:
+                forms += f"\n--- {what} ---\n" + json.dumps(ob, ensure_ascii=False) + "\n"
+    return (RICH_PROMPT + (RICH_FORMS_PROMPT + forms if OBRAS else "") + "\n=== FICHA DE CALIDAD MÁXIMA (obra de Ávila 20705985, mismo formato que debes devolver en «ficha») ===\n"
+            + json.dumps(ex, ensure_ascii=False, indent=1)
+            + "\n\n=== SUS REGLAS (reglas.json de Ávila 20705985) ===\n" + (RICH_EXAMPLE / "reglas.json").read_text(encoding="utf-8"))
 
 
 def price(usage):
-    if FLUENCE:  # Fluence prices vary by route: FLUENCE_PRICES="in,out,cache" ($/M) for the estimate; the real spend is on the Fluence panel (Uso)
-        pin, pout, pc = (float(x) for x in os.environ.get("FLUENCE_PRICES", "0,0,0").split(","))
+    if FLUENCE_A:
+        pin, pout, pc = FLUENCE_A_PRICES.get(MODEL, FLUENCE_A_PRICES["anthropic/claude-sonnet-5.5"])
         c = usage.get("cache_read_input_tokens", 0)
-        return round(((usage.get("input_tokens", 0) - c) * pin + c * pc + usage.get("output_tokens", 0) * pout) / 1e6, 4)
+        return round(((usage.get("input_tokens", 0) + usage.get("cache_creation_input_tokens", 0)) * pin + c * pc + usage.get("output_tokens", 0) * pout) / 1e6, 4)
+    if FLUENCE:  # Fluence prices vary by route: FLUENCE_PRICES="in,out,cache" ($/M) for the estimate; the real spend is on the Fluence panel (Uso)
+        dflt = "0.30,1.20,0.03" if "deepseek" in MODEL else "0,0,0"  # DeepSeek V4.1 Flash list price, rough ($/M): a ceiling, Fluence is cheaper
+        pin, pout, pc = (float(x) for x in os.environ.get("FLUENCE_PRICES", dflt).split(","))
+        c = usage.get("cache_read_input_tokens", 0)
+        est = round(((usage.get("input_tokens", 0) - c) * pin + c * pc + usage.get("output_tokens", 0) * pout) / 1e6, 4)
+        rep = usage.get("usd_reported")
+        if rep and est and rep > 3 * est + 0.05:  # 30-11: one ficha came back as 32.86 $ for 226k+43k DeepSeek tokens and stopped the queue
+            print(f"reported cost {rep} $ is not credible for these tokens (list price {est} $): using {est}", flush=True)
+            return est
+        return round(rep, 4) if rep else est
     if MODEL.startswith("kimi"):  # Moonshot list price, $ per million tokens (override with KIMI_PRICES="in,out,cache")
         pin, pout, pc = (float(x) for x in os.environ.get("KIMI_PRICES", "2.00,10.00,0.20").split(","))
         c = usage.get("cache_read_input_tokens", 0)
@@ -609,7 +720,7 @@ def oa_conf():
     """(name, key, base URL, model id, max output tokens) of the OpenAI-compatible provider: Fluence Inference or Kimi."""
     if FLUENCE:
         return ("fluence", os.environ.get("FLUENCE_API_KEY", "").strip(), os.environ.get("FLUENCE_BASE_URL", "https://api.fluence.cloud/v1"),
-                MODEL.split(":", 1)[1], int(os.environ.get("FLUENCE_MAX_TOKENS", "64000")))
+                MODEL.split(":", 1)[1], int(os.environ.get("FLUENCE_MAX_TOKENS") or "64000"))
     return ("kimi", os.environ.get("KIMI_API_KEY", "").strip(), os.environ.get("KIMI_BASE_URL", "https://api.moonshot.ai/v1"),
             MODEL, int(os.environ.get("KIMI_MAX_TOKENS", "32000")))
 
@@ -624,10 +735,9 @@ def call_kimi(system, messages, usage):
     req_body = {"model": model_id, "messages": flat, "max_tokens": max_out, "stream": True, "stream_options": {"include_usage": True}}
     if "kimi" in model_id.lower() and os.environ.get("KIMI_THINKING", "no") != "yes":
         req_body["thinking"] = {"type": "disabled"}  # Kimi K3 thinks by default and the thinking ate the whole answer (29-11 test: empty JSON, stop=length)
-        req_body["reasoning"] = {"enabled": False}  # same switch in the OpenRouter-style spelling (Fluence ignored «thinking» on 29-11)
     req_body.update(json.loads(os.environ.get("OA_EXTRA") or "{}"))
     body = json.dumps(req_body).encode()
-    for attempt in range(4):
+    for attempt in range(8):
         try:
             req = urllib.request.Request(base + "/chat/completions", data=body, headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
             text, u, stop = [], {}, "end"
@@ -652,39 +762,103 @@ def call_kimi(system, messages, usage):
         except urllib.error.HTTPError as e:
             msg = e.read()[:300].decode("utf-8", "replace")
             print(name, "http", e.code, msg, flush=True)
-            if e.code in (400, 401, 402, 403, 404) or attempt == 3:
+            if "protection_" in msg and attempt < 7:
+                # Fluence's security check timed out (400 protection_unavailable, 29-11) or was full (429 protection_capacity, 30-11): wait and ask again
+                print(name, "protection busy, retry", attempt + 1, flush=True)
+                usage["protection_retries"] = usage.get("protection_retries", 0) + 1
+                time.sleep(90 * (attempt + 1))
+                continue
+            if e.code in (400, 401, 402, 403, 404) or attempt >= 3:
                 raise RuntimeError(f"{name} {e.code}: {msg}")
             time.sleep(30 * (attempt + 1))
         except Exception as e:  # noqa: BLE001
             print(name, "retry", attempt, type(e).__name__, str(e)[:200], flush=True)
-            if attempt == 3:
+            if attempt >= 3:
                 raise
             time.sleep(30 * (attempt + 1))
     usage["input_tokens"] = usage.get("input_tokens", 0) + (u.get("prompt_tokens") or 0)
     usage["cache_read_input_tokens"] = usage.get("cache_read_input_tokens", 0) + (u.get("cached_tokens") or (u.get("prompt_tokens_details") or {}).get("cached_tokens") or 0)
     usage["output_tokens"] = usage.get("output_tokens", 0) + (u.get("completion_tokens") or 0)
     usage["calls"] = usage.get("calls", 0) + 1
+    if u.get("cost") is not None:  # some OpenAI-compatible routers report the charged amount
+        usage["usd_reported"] = round(usage.get("usd_reported", 0) + float(u.get("cost") or 0), 6)
     print(name, "answer:", len("".join(text)), "characters, stop =", stop, "usage =", u, "reasoning chars =", usage.get("reasoning_chars", 0), flush=True)
     return "".join(text), ("max_tokens" if stop == "length" else stop)
 
 
-def call_oa_parts(system, messages, usage):
-    """OpenAI-compatible routes can cap each answer (Kimi K3 on Fluence: ~9,100 tokens): ask to go on and glue the parts."""
-    msgs, pieces, stop = list(messages), [], "end"
-    for _ in range(int(os.environ.get("OA_PARTS", "6"))):
-        out, stop = call_kimi(system, msgs, usage)
-        pieces.append(out)
-        if stop != "max_tokens" or not out:
+def call_fluence(client, system, messages, usage):
+    """Fluence's Anthropic-compatible /v1/messages. No batch, no beta headers, at most 20,000 output tokens per answer:
+    when an answer is cut, ask the model to go on and glue the pieces together."""
+    sysb = [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}]
+    msgs, pieces, stop = list(messages), [], "end_turn"
+    for part in range(int(os.environ.get("FLUENCE_PARTS", "4"))):
+        for attempt in range(4):
+            try:
+                kw = dict(model=MODEL, max_tokens=int(os.environ.get("FLUENCE_MAX_TOKENS") or "20000"), system=sysb, messages=msgs)
+                if os.environ.get("FLUENCE_EFFORT", "yes") == "yes":
+                    kw["extra_body"] = {"output_config": {"effort": EFFORT}}
+                msg = client.messages.create(**kw)
+                break
+            except Exception as e:  # noqa: BLE001
+                print("fluence retry", attempt, type(e).__name__, str(e)[:300], flush=True)
+                if attempt == 3:
+                    raise
+                time.sleep(20 * (attempt + 1))
+        u = msg.usage
+        for k in ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"):
+            usage[k] = usage.get(k, 0) + (getattr(u, k, 0) or 0)
+        usage["calls"] = usage.get("calls", 0) + 1
+        if msg.stop_reason == "refusal":
+            raise RuntimeError("refusal")
+        piece = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
+        pieces.append(piece)
+        stop = msg.stop_reason
+        if stop != "max_tokens":
             break
-        usage["continued"] = usage.get("continued", 0) + 1
+        usage["fluence_continued"] = usage.get("fluence_continued", 0) + 1
         msgs = list(messages) + [{"role": "assistant", "content": "".join(pieces)},
                                  {"role": "user", "content": "Tu respuesta se cortó. Continúa EXACTAMENTE desde el último carácter, sin repetir nada ni añadir comentarios."}]
     return "".join(pieces), stop
 
 
+def call_oa_parts(system, messages, usage):
+    """OpenAI-compatible Fluence models (DeepSeek…): when the answer is cut by the output limit, ask to go on and glue the pieces."""
+    msgs, text, stop = list(messages), "", "end"
+    for _ in range(int(os.environ.get("FLUENCE_PARTS", "8"))):
+        piece, stop = call_kimi(system, msgs, usage)
+        text = glue(text, piece)
+        if stop != "max_tokens":
+            break
+        usage["fluence_continued"] = usage.get("fluence_continued", 0) + 1
+        msgs = list(messages) + [{"role": "assistant", "content": text},
+                                 {"role": "user", "content": "Tu respuesta se cortó. Sigue con el mismo JSON: empieza repitiendo LITERALMENTE los últimos 80 caracteres que escribiste "
+                                  "(para que yo pueda empalmar) y continúa desde ahí, sin comentarios ni ``` ni empezar de nuevo."}]
+    return text, stop
+
+
+def glue(text, piece):
+    """Join a continuation to the text so far: the model was asked to repeat the last characters, so find the overlap and cut it."""
+    if not text:
+        return piece
+    piece = re.sub(r"^\s*```(?:json)?\s*", "", piece)
+    tail = text[-400:]
+    for n in range(min(len(tail), len(piece), 300), 11, -1):  # longest suffix of text that starts the new piece
+        if tail.endswith(piece[:n]):
+            return text + piece[n:]
+    k = piece[:40]
+    i = tail.rfind(k) if len(k) >= 12 else -1  # the repeat starts a bit earlier than the cut
+    if i >= 0:
+        return text[:len(text) - len(tail) + i] + piece
+    return text + piece
+
+
 def call(client, system, messages, usage):
-    if FLUENCE or MODEL.startswith("kimi"):
+    if FLUENCE:
         return call_oa_parts(system, messages, usage)
+    if FLUENCE_A:
+        return call_fluence(client, system, messages, usage)
+    if FLUENCE or MODEL.startswith("kimi"):
+        return call_kimi(system, messages, usage)
     if MODEL.startswith("@cf/"):
         return call_cf(system, messages, usage)
     params = dict(model=MODEL, max_tokens=64000, output_config={"effort": EFFORT},
@@ -727,7 +901,23 @@ def parse(text):
     t = text.strip()
     t = re.sub(r"^```(?:json)?\s*|\s*```$", "", t)
     a, b = t.find("{"), t.rfind("}")
-    return json.loads(t[a:b + 1])
+    try:
+        return json.loads(t[a:b + 1])
+    except json.JSONDecodeError:
+        if not (FLUENCE or MODEL.startswith("kimi")):
+            raise
+        try:  # cheaper models sometimes drop a quote or a brace: repair, and keep it only if nothing is lost
+            import json_repair
+        except ImportError:
+            raise
+        j = json_repair.loads(t[a:b + 1])
+        if isinstance(j, dict) and isinstance(j.get("ficha"), dict) and "reglas" not in j and isinstance(j["ficha"].get("reglas"), dict):
+            j["reglas"] = j["ficha"].pop("reglas")  # a brace missing before «reglas» puts it inside the ficha (DeepSeek 29-11)
+        if not (isinstance(j, dict) and isinstance(j.get("ficha"), dict) and j.get("reglas")):
+            raise
+        print("JSON repaired (json_repair)", flush=True)
+        j["_repaired"] = True
+        return j
 
 
 # ---------- 4. checks ----------
@@ -867,6 +1057,8 @@ def process(client, system, item):
         for rnd in range(2):
             try:
                 j = parse(out)
+                if j.pop("_repaired", False):
+                    usage["json_repaired"] = usage.get("json_repaired", 0) + 1
                 f, rules = j["ficha"], j.get("reglas")
             except Exception as e:  # noqa: BLE001
                 problems = [f"el JSON no es válido ({e}; stop={stop})"]
@@ -876,6 +1068,14 @@ def process(client, system, item):
                 if sel:
                     f["pages_selected"] = sel  # shown in the disclaimer: which part of each long document was read
                 problems = check_ficha(f, idx)
+                if OBRAS and os.environ.get("FICHA_OBRAS") == "pro" and not problems:  # the reviewer checklist (5 ways, traps, memoria): its hard failures go back to the model
+                    try:
+                        import ficha_review
+                        rv = ficha_review.review(f)
+                        usage.setdefault("review", []).append({"score": rv["score"], "bad": rv["bad"], "warn": rv["warn"]})
+                        problems = [b for b in rv["bad"] if not b.startswith("estado")]
+                    except Exception as e:  # noqa: BLE001
+                        print(eid, "review skipped:", type(e).__name__, e, flush=True)
                 if rules and not problems:
                     d.mkdir(parents=True, exist_ok=True)
                     rules.update(id=eid, reviewed=date.today().isoformat(), official_url=f["official_url"])
@@ -888,6 +1088,7 @@ def process(client, system, item):
             if not problems or rnd == 1:
                 break
             print(eid, "repair:", problems, flush=True)
+            usage["correction_rounds"] = usage.get("correction_rounds", 0) + 1
             msgs = msgs[:1] + [{"role": "assistant", "content": out},
                                {"role": "user", "content": "Corrige estos problemas y devuelve el JSON completo otra vez, igual de detallado:\n- " + "\n- ".join(problems)}]
             out, stop = call(client, system, msgs, usage)
@@ -908,6 +1109,11 @@ def process(client, system, item):
             (d / "index.json").write_text(json.dumps(idx, ensure_ascii=False, indent=1), encoding="utf-8")
             R.main(d)
             (d / "ficha.html").unlink(missing_ok=True)
+            if f.get("pro"):  # design B «panel de decisión»: page-by-page PDF (the site uses ficha-b.pdf when it exists)
+                import ficha_render_b as B
+                B.main(d)
+                for x in ("ficha-b.html", "ficha-b-pdf.html"):
+                    (d / x).unlink(missing_ok=True)
         usage.update(cost_usd=price(usage), seconds=round(time.time() - t0), status=status, problems=problems, not_read=cut)
         usage["cost_eur"] = round(usage["cost_usd"] * EUR_PER_USD, 4)
         if d.exists():
@@ -922,8 +1128,78 @@ def process(client, system, item):
         return usage
 
 
+def push_progress(msg):
+    """Commit and push the fichas written so far (the queue publishes a few at a time, so a stopped job loses nothing)."""
+    try:
+        subprocess.run(["git", "add", "-A", "tenders"], cwd=ROOT, check=True)
+        if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode == 0:
+            return
+        subprocess.run(["git", "commit", "-q", "-m", msg], cwd=ROOT, check=True)
+        for _ in range(5):
+            br = os.environ.get("GITHUB_REF_NAME", "main")
+            pl = subprocess.run(["git", "pull", "--rebase", "--autostash", "-q", "origin", br], cwd=ROOT, capture_output=True, text=True)
+            ps = subprocess.run(["git", "push", "-q", "origin", "HEAD:" + br], cwd=ROOT, capture_output=True, text=True) if pl.returncode == 0 else pl
+            print(f"push {'ok' if ps.returncode == 0 else 'failed: ' + (ps.stderr or ps.stdout).strip()[:300]}", flush=True)
+            if pl.returncode == 0 and ps.returncode == 0:
+                if os.environ.get("GH_TOKEN"):  # a push made with the Actions token does not start other workflows: ask for the site rebuild
+                    subprocess.run(["gh", "workflow", "run", "update-tenders.yml", "--ref", br], cwd=ROOT)
+                return
+            time.sleep(20)
+    except Exception as e:  # noqa: BLE001
+        print("push skipped:", type(e).__name__, e, flush=True)
+
+
+def paced(client, system, items):
+    """The works queue: one tender at a time, a new one every FICHA_PACE_SECONDS (Fluence copes badly with bursts, 29-11),
+    stop starting new ones after FICHA_STOP_AFTER_MIN minutes (the job has 6 h) or when the month's spend or count
+    reaches FICHA_MONTH_MAX_USD / FICHA_MONTH_MAX (ledger tenders/obras/cola_gasto.json), push every FICHA_PUSH_EVERY fichas."""
+    pace = float(os.environ["FICHA_PACE_SECONDS"])
+    stop_after = float(os.environ.get("FICHA_STOP_AFTER_MIN") or 330) * 60
+    max_usd = float(os.environ.get("FICHA_MONTH_MAX_USD") or 0)
+    max_n = int(os.environ.get("FICHA_MONTH_MAX") or 0)
+    every = int(os.environ.get("FICHA_PUSH_EVERY") or 0)
+    led_p = ROOT / "tenders" / "obras" / "cola_gasto.json"
+    led = json.loads(led_p.read_text(encoding="utf-8")) if led_p.exists() else {}
+    month = date.today().strftime("%Y-%m")
+    m = led.setdefault(month, {"usd": 0.0, "fichas": 0, "ok": 0})
+    start, res = time.time(), []
+    for k, it in enumerate(items):
+        if time.time() - start > stop_after:
+            print("queue: time limit, next run continues", flush=True)
+            break
+        if (max_usd and m["usd"] >= max_usd) or (max_n and m["fichas"] >= max_n):
+            print(f"queue: monthly limit reached ({m}), stopping", flush=True)
+            break
+        t0 = time.time()
+        r = process(client, system, it)
+        res.append(r)
+        m["usd"] = round(m["usd"] + (r.get("cost_usd") or 0), 4)
+        m["fichas"] += 1
+        m["ok"] += str(r.get("status", "")).startswith("ok")
+        if not str(r.get("status", "")).startswith("ok"):  # the queue skips a tender after 2 failed attempts
+            fp = ROOT / "tenders" / "obras" / "cola_fallos.json"
+            fa = json.loads(fp.read_text(encoding="utf-8")) if fp.exists() else {}
+            fa[str(r.get("id"))] = fa.get(str(r.get("id")), 0) + 1
+            why_p = ROOT / "tenders" / "obras" / "cola_fallos_motivo.json"
+            why = json.loads(why_p.read_text(encoding="utf-8")) if why_p.exists() else {}
+            why[str(r.get("id"))] = f'{date.today().isoformat()} {str(r.get("status", ""))[:300]}'
+            why_p.write_text(json.dumps(why, ensure_ascii=False, indent=1), encoding="utf-8")
+            fp.write_text(json.dumps(fa, ensure_ascii=False, indent=1), encoding="utf-8")
+        led_p.write_text(json.dumps(led, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"queue: {k + 1}/{len(items)} {r.get('id')} {r.get('status')} {time.time() - t0:.0f}s · month {m}", flush=True)
+        if every and len(res) % every == 0:
+            push_progress(f"fichas: cola de obras, {len(res)} más")
+        wait = pace - (time.time() - t0)
+        if wait > 0 and k + 1 < len(items):
+            time.sleep(wait)
+    return res
+
+
 def main():
     global MAX_CHARS
+    if os.environ.get("ASESOR_TEST", "") in ("1", "true", "yes"):  # free-advisor chat test: same questions, two models (tools/asesor_test.py)
+        import asesor_test
+        return asesor_test.main()
     client = None
     ids = [x.strip() for x in os.environ.get("FICHA_IDS", "").split(",") if x.strip()]
     if os.environ.get("FICHA_IDS_FILE"):  # a JSON list of ids; FICHA_SHARD="i/n" keeps every n-th one from i
@@ -952,10 +1228,31 @@ def main():
         _, key, base, model_id, _ = oa_conf()
         try:  # the models this key can call, so a wrong name shows up in the log before any download
             req = urllib.request.Request(base + "/models", headers={"Authorization": "Bearer " + key})
-            names = [m["id"] for m in json.load(urllib.request.urlopen(req, timeout=60)).get("data", [])]
+            data = json.load(urllib.request.urlopen(req, timeout=60)).get("data", [])
+            names = [m["id"] for m in data]
             print(f"fluence: {len(names)} models; {model_id} {'listed' if model_id in names else 'NOT listed'}", flush=True)
+            entry = next((m for m in data if m.get("id") == model_id), {})
+            print("fluence model entry:", json.dumps({k: v for k, v in entry.items() if k != "description"}, ensure_ascii=False)[:600], flush=True)
+            pr = entry.get("pricing") or {}
+            if pr and not os.environ.get("FLUENCE_PRICES"):  # per-token prices (OpenRouter style) -> $ per million, so ai_usage.json shows a real estimate
+                try:
+                    # Fluence lists $ per million ("0.026"); OpenRouter-style lists $ per token ("2.6e-08"). One unit for the whole entry,
+                    # decided on the input price: 30-11 the cache price 0.00078 $/M was taken as per token (780 $/M) and one ficha "cost" 32.86 $
+                    f = 1e6 if 0 < float(pr.get("prompt") or pr.get("input") or 0) < 1e-5 else 1
+
+                    def per_m(v):
+                        return float(v or 0) * f
+                    pin = per_m(pr.get("prompt") or pr.get("input"))
+                    pout = per_m(pr.get("completion") or pr.get("output"))
+                    pc = per_m(pr.get("input_cache_read") or pr.get("cache_read")) or pin
+                    if pin or pout:
+                        os.environ["FLUENCE_PRICES"] = f"{pin},{pout},{pc}"
+                        print("fluence prices $/M (in,out,cache):", os.environ["FLUENCE_PRICES"], flush=True)
+                except (TypeError, ValueError):
+                    pass
             if model_id not in names:
-                sys.exit(f"Fluence does not list {model_id} for this key. Some ids: {', '.join(sorted(names)[:40])}")
+                near = [n for n in names if n.split("/")[0] == model_id.split("/")[0]] or sorted(names)[:40]
+                sys.exit(f"Fluence does not list {model_id} for this key. Similar ids: {', '.join(sorted(near)[:80])}")
         except urllib.error.HTTPError as e:
             sys.exit(f"Fluence rejects FLUENCE_API_KEY or is unreachable: {e.code} {e.read()[:200]!r}")
         MAX_CHARS = min(MAX_CHARS, int(os.environ.get("FICHA_FLUENCE_MAX_CHARS", "520000")))
@@ -971,6 +1268,24 @@ def main():
         except Exception as e:  # noqa: BLE001
             sys.exit(f"Kimi rejects KIMI_API_KEY or is unreachable: {type(e).__name__} {str(e)[:200]}")
         MAX_CHARS = min(MAX_CHARS, int(os.environ.get("FICHA_KIMI_MAX_CHARS", "520000")))
+    elif FLUENCE_A:
+        import anthropic
+        key = os.environ.get("FLUENCE_API_KEY", "").strip()
+        print("FLUENCE_API_KEY:", "set" if key else "NOT SET", flush=True)
+        if not key:
+            sys.exit("FLUENCE_API_KEY is empty: add it in GitHub › Settings › Secrets › Actions")
+        client = anthropic.Anthropic(api_key=key, base_url=os.environ.get("FLUENCE_BASE_URL", "https://api.fluence.cloud"), max_retries=4, timeout=1800)
+        try:
+            client.messages.create(model=MODEL, max_tokens=16, messages=[{"role": "user", "content": "ok"}])
+        except anthropic.AuthenticationError:
+            sys.exit("Fluence rejects FLUENCE_API_KEY (401): the key in GitHub secrets is not valid")
+        try:  # which Claude models this key can use, so the log shows the right names
+            import urllib.request
+            req = urllib.request.Request(os.environ.get("FLUENCE_BASE_URL", "https://api.fluence.cloud") + "/v1/models", headers={"Authorization": "Bearer " + key})
+            names = [m["id"] for m in json.load(urllib.request.urlopen(req, timeout=60)).get("data", []) if "claude" in m.get("id", "")]
+            print("fluence claude models:", ", ".join(sorted(names)), flush=True)
+        except Exception as e:  # noqa: BLE001
+            print("fluence /v1/models:", type(e).__name__, str(e)[:200], flush=True)
     else:
         import anthropic
         key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
@@ -982,10 +1297,15 @@ def main():
             client.messages.create(model=MODEL, max_tokens=16, messages=[{"role": "user", "content": "ok"}])
         except anthropic.AuthenticationError:
             sys.exit("The Claude API rejects ANTHROPIC_API_KEY (401): the key in GitHub secrets is not valid")
+    if ids and os.environ.get("FICHA_COLLECT_MINUTES"):  # do not spend the whole run looking for tenders: go with what was found
+        BUDGET_END[0] = time.time() + 60 * float(os.environ["FICHA_COLLECT_MINUTES"])
     items = by_ids(ids) if ids else candidates(int(os.environ.get("FICHA_N", "10")))
     system = system_prompt()
-    with ThreadPoolExecutor(int(os.environ.get("FICHA_WORKERS", "3"))) as ex:
-        res = list(ex.map(lambda it: process(client, system, it), items))
+    if os.environ.get("FICHA_PACE_SECONDS"):
+        res = paced(client, system, items)
+    else:
+        with ThreadPoolExecutor(int(os.environ.get("FICHA_WORKERS", "3"))) as ex:
+            res = list(ex.map(lambda it: process(client, system, it), items))
     tot = sum(r.get("cost_usd") or 0 for r in res)
     ok = [r for r in res if str(r.get("status", "")).startswith("ok")]
     rep = {"date": date.today().isoformat(), "model": MODEL, "effort": EFFORT, "batch": BATCH, "tenders": len(res), "ok": len(ok),

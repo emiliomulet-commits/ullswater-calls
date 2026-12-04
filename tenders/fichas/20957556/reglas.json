@@ -1,0 +1,232 @@
+{
+ "schema": 1,
+ "id": "20957556",
+ "reviewed": "2026-11-30",
+ "title": "Alquiler de maquinaria autopropulsada con conductor (Gerencia de Teruel)",
+ "buyer": "Empresa de Transformación Agraria, S.A., S.M.E., M.P. (TRAGSA)",
+ "buyer_key": "Empresa de Transformación Agraria S.A.,S.M.E., M.P., (TRAGSA)",
+ "province": "Teruel",
+ "cpv": "45500000",
+ "ref": "TSA0084179",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=RtpvXgszflni0Kd8%2Brcp6w%3D%3D",
+ "deadline": "2026-12-04",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.58",
+ "opening_days": null,
+ "opening_cite": "PCAP p.43 (la fecha se avisa por la PLACSP; no hay apertura pública de los contratos basados)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Acuerdo marco de alquiler de maquinaria autopropulsada con conductor (obra civil, forestal y vehículos)",
+   "budget": 10000000
+  }
+ ],
+ "lots_cite": "PCAP p.40–41",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: un único acuerdo marco y varios contratos basados según las necesidades de Tragsa.",
+ "lots_rule_cite": "PCAP p.40 · PCAP p.48",
+ "requirements": [
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguros de responsabilidad civil",
+   "rule": "Responsabilidad civil de explotación de 500.000 € (300.000 € por víctima) y patronal de 500.000 €, más el seguro de circulación de la maquinaria",
+   "question": "¿Tienes, o puedes contratar antes de ejecutar, una responsabilidad civil de explotación y patronal de 500.000 € cada una (300.000 € por víctima) y el seguro de circulación de tus máquinas?",
+   "cite": "PPT p.4",
+   "proof": "Pólizas y recibos en vigor"
+  },
+  {
+   "id": "machinery_docs",
+   "kind": "yesno",
+   "label": "Documentación de cada máquina",
+   "rule": "Marcado CE (o certificado RD 1215/1997 si es de 1995 o anterior), ROPS (salvo retroexcavadoras), FOPS si hay riesgo de caída de objetos, autocertificado de mantenimiento, ITV, seguro de circulación, ROMA si es agrícola o forestal, certificado de formación del maquinista, autorización de uso y tarjeta de transporte en camiones",
+   "question": "¿Puedes aportar toda la documentación de cada máquina (CE, ROPS, FOPS, ITV, seguro, mantenimiento) y el certificado de formación de cada maquinista?",
+   "cite": "PPT p.5 · PCAP p.46",
+   "proof": "Fichas técnicas, certificados y fotografías de la placa del bastidor"
+  },
+  {
+   "id": "staff",
+   "kind": "yesno",
+   "label": "Operarios y empresa al día",
+   "rule": "Maquinistas contratados conforme a la legislación laboral, con habilitación y experiencia, y empresa al corriente de salarios y Seguridad Social",
+   "question": "¿Tus maquinistas están contratados, cualificados y con la empresa al día de salarios y Seguridad Social?",
+   "cite": "PPT p.4 · PCAP p.57",
+   "proof": "Contratos, TC2 y certificados de formación"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Precio (en cada contrato basado)",
+   "pts": 100,
+   "formula": "linear_min",
+   "how": "100 puntos a la oferta más barata; el resto, proporcional: 100 × (presupuesto base − tu oferta) / (presupuesto base − mejor oferta). 0 puntos si ofreces el presupuesto base. No se admiten ofertas de 0 €",
+   "cite": "PCAP p.48–49"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 25,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.19 · PCAP p.49",
+  "note": "El PCAP remite a los parámetros del artículo 85 del RGLCAP, que fija el umbral en el 25 % sobre la media de las ofertas. El Anexo I concreta el cálculo en la página 49–50, que no está entre las páginas recibidas: confírmalo antes de fijar la baja."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 60,
+  "note": "Estimación: tarifar unas 40 categorías de máquina con su coste real, reunir la documentación técnica de cada una y rellenar DEUC y Anexo II"
+ },
+ "guarantee": {
+  "provisional_pct": 0,
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.46–47"
+ },
+ "risk_flags": [
+  {
+   "id": "volume",
+   "label": "Presupuesto estimado: Tragsa no se obliga a pedir un número mínimo de horas ni todas las máquinas",
+   "cite": "PCAP p.40–41",
+   "weight": 3
+  },
+  {
+   "id": "no_review",
+   "label": "Sin revisión de precios: renuncia expresa durante toda la vigencia, también en la prórroga",
+   "cite": "PCAP p.42 · PCAP p.58",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "0,5 % del importe de adjudicación por cada día de retraso; 1 % por incumplir condiciones especiales",
+   "cite": "PCAP p.58–59",
+   "weight": 2
+  },
+  {
+   "id": "prl",
+   "label": "El incumplimiento de prevención de riesgos o una máquina no conforme es causa inmediata de resolución",
+   "cite": "PPT p.8",
+   "weight": 2
+  },
+  {
+   "id": "waiting",
+   "label": "Esperas al 50 % del precio/hora; averías, climatología y repostaje no se abonan",
+   "cite": "PPT p.4–5",
+   "weight": 2
+  },
+  {
+   "id": "factoring",
+   "label": "Prohibida la cesión de créditos y el factoring sin autorización previa",
+   "cite": "PCAP p.59",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se puede recurrir a medios de otras entidades (art. 75 LCSP) con un DEUC separado por cada una",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.13 · PCAP p.7 · PCAP p.58"
+ },
+ "specific_checks": [
+  {
+   "text": "Comprueba la solvencia económica y técnica del Anexo I: la página 45 no está entre los documentos analizados",
+   "cite": "PCAP p.44–46"
+  },
+  {
+   "text": "Comprueba el plazo de vigencia y ejecución: la página 50 no está entre los documentos analizados",
+   "cite": "PCAP p.49–50"
+  },
+  {
+   "text": "No se admiten ofertas parciales: hay que ofertar todos los precios unitarios",
+   "cite": "PCAP p.41"
+  },
+  {
+   "text": "No se admiten ofertas de 0 € ni que superen los precios unitarios máximos",
+   "cite": "PCAP p.48 · PCAP p.63"
+  },
+  {
+   "text": "Cada máquina debe llevar su documentación y cada maquinista su certificado de formación",
+   "cite": "PPT p.5"
+  },
+  {
+   "text": "El sobre C no puede contener datos que permitan deducir el precio",
+   "cite": "PCAP p.49"
+  },
+  {
+   "text": "No puedes presentar más de una proposición ni figurar en más de una UTE",
+   "cite": "PCAP p.15"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Reúne la documentación de cada máquina (CE, ROPS, FOPS, ITV, seguro, mantenimiento) y los certificados de formación de los maquinistas",
+   "cite": "PPT p.5",
+   "help": "Checklist de la oferta"
+  },
+  {
+   "when": -8,
+   "task": "Calcula tus precios/hora por máquina (coste real + gastos generales + beneficio) y compáralos con los máximos de la plantilla",
+   "cite": "PCAP p.41 · PCAP p.42",
+   "help": "Baja recomendada por máquina"
+  },
+  {
+   "when": -5,
+   "task": "Rellena el DEUC a partir del xml, la declaración de grupo empresarial y el Anexo VI de prevención (sobre A)",
+   "cite": "PCAP p.44 · PCAP p.71",
+   "help": "Borrador del DEUC"
+  },
+  {
+   "when": -3,
+   "task": "Confirma con la aseguradora la responsabilidad civil de 500.000 € y el seguro de circulación",
+   "cite": "PPT p.4",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -1,
+   "task": "Firma el Anexo II en PDF, rellena la hoja Excel y presenta los sobres por la PLACSP antes de las 14:00",
+   "cite": "PCAP p.63–64",
+   "help": "Baja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Falta la página 45 del PCAP, donde el Anexo I fija la solvencia económica y técnica y la posible clasificación",
+   "cite": "PCAP p.44–46"
+  },
+  {
+   "text": "Falta la página 50 del PCAP: plazo de vigencia y ejecución del contrato y detalle de la baja anormal",
+   "cite": "PCAP p.49–50"
+  },
+  {
+   "text": "El PCAP general habla de «presupuesto máximo de licitación» con impuestos incluidos, pero el Anexo I lo marca como «presupuesto estimado» y los 10.000.000 € son sin IVA",
+   "cite": "PCAP p.6 · PCAP p.40–41"
+  },
+  {
+   "text": "El título oficial habla de «contratación de las obras» aunque el objeto es un arrendamiento de maquinaria con conductor",
+   "cite": "PCAP p.1"
+  },
+  {
+   "text": "El apartado I.1 dice que los criterios de fórmula se aplican en la licitación de los contratos basados, pero el Anexo II se presenta ya en el acuerdo marco: no está claro qué precios se comparan para seleccionar empresas",
+   "cite": "PCAP p.48 · PCAP p.63"
+  },
+  {
+   "text": "El PPT cita el Real Decreto-ley 36/2020 (Plan de Recuperación) como normativa aplicable, pero el PCAP dice que no hay obligaciones de fondos europeos",
+   "cite": "PPT p.1 · PCAP p.56"
+  },
+  {
+   "text": "La duración inicial no aparece en las páginas recibidas; la prórroga se valora con la fórmula «duración prórroga / duración inicial × presupuesto» y da 10.000.000 €, lo que implica que dura lo mismo que el contrato inicial",
+   "cite": "PCAP p.43"
+  }
+ ]
+}

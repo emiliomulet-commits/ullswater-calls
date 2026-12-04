@@ -1,0 +1,330 @@
+{
+ "schema": 1,
+ "id": "21008544",
+ "reviewed": "2026-11-30",
+ "title": "Construcción del Centro de Salud y SUAP de Bons Aires en Palma",
+ "buyer": "Servicio de Salud de las Illes Balears (IBSALUT)",
+ "buyer_key": "Director General del Servicio de Salud",
+ "province": "Illes Balears",
+ "cpv": "45215100",
+ "ref": "SSCC PA 048/26",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=qHNwj5OrbJheKgd8LfVV9g%3D%3D",
+ "deadline": "2026-12-28",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-16",
+ "questions_cite": "PCAP p.43",
+ "opening_days": null,
+ "opening_cite": "El pliego no indica fecha de apertura",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Obra completa: centro de salud, SUAP, edificaciones auxiliares y aparcamiento",
+   "budget": 23061626.7,
+   "months": 24
+  }
+ ],
+ "lots_cite": "PCAP p.3–5",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.3–5",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación",
+   "rule": "Grupo C, subgrupo 2, categoría 6 (edificaciones), obligatoria",
+   "question": "¿Tiene tu empresa la clasificación C2 categoría 6 (edificaciones) en vigor?",
+   "cite": "PCAP p.5",
+   "proof": "Certificado de clasificación del ROLECE"
+  },
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios en el mejor de los 3 últimos años igual o superior al presupuesto base sin IVA: 23.061.626,70 €",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Declaración responsable y cuentas anuales"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 11114556.8,
+   "label": "Solvencia técnica",
+   "rule": "Obras ejecutadas en los últimos 5 años; en el año de mayor ejecución, al menos 11.114.556,80 € sin IVA, con certificados de buena ejecución",
+   "question": "¿Cuánto sumaste en tu año de mayor ejecución de obras similares en los últimos 5 años?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Certificados de buena ejecución"
+  },
+  {
+   "id": "jefe",
+   "kind": "yesno",
+   "label": "Jefe de obra",
+   "rule": "Jefe de obra con una obra de más de 4.000.000 € más IVA en los últimos 5 años, permanente en obra, visita semanal con la dirección facultativa e informe semanal; no se puede subcontratar",
+   "question": "¿Tienes un jefe de obra con una obra de más de 4 M€ más IVA en los últimos 5 años y disponible para estar permanente en Palma?",
+   "cite": "PCAP p.6–7 · PCAP p.13",
+   "proof": "CV y compromiso de adscripción (Anexo VI)"
+  },
+  {
+   "id": "bim",
+   "kind": "yesno",
+   "label": "BIM",
+   "rule": "BIM manager con titulación de ingeniería o arquitectura y formación BIM o certificación BuildingSmart; BEP en 30 días y CDE",
+   "question": "¿Puedes aportar un BIM manager con titulación y formación o certificación BIM, y entregar el BEP en 30 días?",
+   "cite": "ANX p.11–13",
+   "proof": "CV del BIM manager y plan de ejecución BIM"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguros",
+   "rule": "Responsabilidad civil de 6.000.000 € y todo riesgo de construcción por el importe de adjudicación, con un año de mantenimiento",
+   "question": "¿Puedes contratar una responsabilidad civil de 6 M€ y un todo riesgo de construcción antes del replanteo?",
+   "cite": "PCAP p.18–19",
+   "proof": "Pólizas y certificados"
+  }
+ ],
+ "classification": {
+  "group": "C",
+  "subgroup": "2",
+  "category": "6",
+  "required": true,
+  "cite": "PCAP p.5"
+ },
+ "roles": [
+  {
+   "id": "jefe",
+   "label": "Jefe de obra",
+   "short": "jefe de obra"
+  }
+ ],
+ "roles_question": "¿Cuánta obra ha ejecutado el jefe de obra propuesto y en qué importe?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Proposición económica",
+   "pts": 80,
+   "formula": "proportional",
+   "how": "0 puntos si igualas el presupuesto base; la mejor oferta obtiene 80 puntos. El reparto es proporcional a la baja, con fórmula distinta según la dispersión de las ofertas sea menor de 5 % o igual o superior",
+   "cite": "PCAP p.23–24"
+  },
+  {
+   "id": "guarantee",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 15,
+   "question": "¿Cuántos meses adicionales de garantía ofreces sobre los 12 meses mínimos?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "6 meses",
+     "pts": 5
+    },
+    {
+     "label": "12 meses",
+     "pts": 7
+    },
+    {
+     "label": "18 meses",
+     "pts": 10
+    },
+    {
+     "label": "24 meses",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.24 · ANX p.108"
+  },
+  {
+   "id": "assistance",
+   "kind": "choice",
+   "name": "Servicio de asistencia durante la garantía",
+   "pts": 5,
+   "question": "¿Ofreces el servicio de asistencia, seguimiento y coordinación durante la garantía con plan y equipo?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí, con plan y equipo",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.24 · ANX p.108"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.10",
+  "note": "Además del 20 % de baja, la oferta debe superar en un 20 % la media de puntos del resto de criterios. Con una sola oferta, superar el 60 % de los puntos no económicos. Es acumulativo."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 220,
+  "note": "Estimación: estudio de costes, plan BIM, consultas a subcontratas y seguros; no hay memoria técnica"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "provisional_pct": 0,
+  "cite": "PCAP p.9",
+  "note": "El cuadro no fija porcentaje de garantía complementaria; la ley permite hasta un 5 % adicional si la oferta es anormal"
+ },
+ "risk_flags": [
+  {
+   "id": "classification",
+   "label": "Clasificación C2 categoría 6 obligatoria y solvencia de 23,06 M€",
+   "cite": "PCAP p.5–6",
+   "weight": 3
+  },
+  {
+   "id": "jefe",
+   "label": "Jefe de obra no subcontratable, con obra de más de 4 M€ y dedicación permanente",
+   "cite": "PCAP p.6–7 · PCAP p.15",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora, compromisos y obligaciones laborales",
+   "cite": "PCAP p.14–15",
+   "weight": 2
+  },
+  {
+   "id": "credit",
+   "label": "Tramitación anticipada: adjudicación condicionada a crédito 2027-2028",
+   "cite": "PCAP p.20",
+   "weight": 2
+  },
+  {
+   "id": "bim",
+   "label": "BIM obligatorio: BEP en 30 días, CDE y modelos LOD300/500",
+   "cite": "ANX p.11–13",
+   "weight": 1
+  },
+  {
+   "id": "insurance",
+   "label": "Responsabilidad civil de 6 M€ y todo riesgo de construcción",
+   "cite": "PCAP p.18–19",
+   "weight": 1
+  },
+  {
+   "id": "subcontracting",
+   "label": "El jefe de obra no se puede subcontratar y no hay pagos directos a subcontratistas",
+   "cite": "PCAP p.13–14",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se permite completar la solvencia con medios externos (art. 75 LCSP); la clasificación se acredita con certificado y en UTE se suma",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.35–36 · PCAP p.13–14"
+ },
+ "specific_checks": [
+  {
+   "text": "La clasificación C2 categoría 6 es obligatoria; sin ella no se puede ir solo",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "El jefe de obra no se puede subcontratar y su incumplimiento es causa de resolución",
+   "cite": "PCAP p.6–7 · PCAP p.15"
+  },
+  {
+   "text": "El Anexo IX es obligatorio para puntuar la ampliación de garantía y el servicio de asistencia",
+   "cite": "PCAP p.24 · ANX p.108"
+  },
+  {
+   "text": "Los seguros deben estar vigentes antes del acta de replanteo",
+   "cite": "PCAP p.18–19"
+  },
+  {
+   "text": "El BEP se entrega en 30 días desde la firma del contrato",
+   "cite": "ANX p.11"
+  },
+  {
+   "text": "No se admiten pagos directos del órgano a los subcontratistas",
+   "cite": "PCAP p.14"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -21,
+   "task": "Confirma la clasificación C2-6 y la solvencia; decide si vas solo o en UTE",
+   "cite": "PCAP p.5–6",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -14,
+   "task": "Envía las preguntas por la Plataforma antes del 16 de diciembre",
+   "cite": "PCAP p.10 · PCAP p.43",
+   "help": "Preguntas sugeridas"
+  },
+  {
+   "when": -10,
+   "task": "Pide ofertas a estructura, instalaciones y BIM; confirma los seguros",
+   "cite": "PCAP p.18–19",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -7,
+   "task": "Rellena el DEUC, el Anexo II, el Anexo VI y el Anexo VII u VIII",
+   "cite": "PCAP p.25",
+   "help": "Borrador del DEUC"
+  },
+  {
+   "when": -3,
+   "task": "Cierra el Anexo I y el Anexo IX con la oferta y las mejoras",
+   "cite": "PCAP p.98 · PCAP p.108",
+   "help": "Baja recomendada"
+  },
+  {
+   "when": -1,
+   "task": "Firma electrónicamente y presenta los dos sobres",
+   "cite": "PCAP p.20 · PCAP p.41–42",
+   "help": "Checklist de la oferta"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El cuadro F.0 y F.1 marca SÍ y NO sin marcar, pero exige clasificación C2-6 y también facturación de 23,06 M€ y obras de 11,11 M€",
+   "cite": "PCAP p.5–6"
+  },
+  {
+   "text": "El cuadro H.3 de garantía complementaria está sin marcar y sin porcentaje",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "El valor estimado dice que no se prevé modificación pero incluye un 10 % para exceso de mediciones; el cuadro S no está marcado",
+   "cite": "PCAP p.4 · PCAP p.15"
+  },
+  {
+   "text": "La baja anormal exige superar en un 20 % la media de puntos del resto de criterios, pero todos los criterios son fórmulas",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "El plazo del PCAP son 31 días naturales desde el envío al DOUE, pero la Plataforma da como cierre el 28 de diciembre",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "No se incluyen el proyecto, el pliego técnico ni el presupuesto por capítulos",
+   "cite": "PCAP p.4"
+  }
+ ]
+}

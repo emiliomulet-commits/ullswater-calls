@@ -1,0 +1,195 @@
+{
+ "date": "2026-11-30",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "effort": "high",
+ "batch": false,
+ "tenders": 5,
+ "ok": 2,
+ "cost_usd": 32.87,
+ "cost_eur": 30.24,
+ "avg_cost_eur_per_ok": 15.12,
+ "results": [
+  {
+   "model": "fluence:deepseek/deepseek-v4.1-flash",
+   "effort": "high",
+   "doc_chars": 150746,
+   "pages_sent": {
+    "PCAP": "82 de 228 páginas",
+    "ANX": "7 de 29 páginas"
+   },
+   "doc_pages": 264,
+   "obras_pre": {
+    "trades": [
+     "urbanizacion",
+     "hidraulica"
+    ],
+    "materials": [],
+    "kind": [
+     "urbanizacion"
+    ],
+    "tech": [],
+    "funds": "none",
+    "band": ">5M",
+    "classification_likely": true
+   },
+   "status": "error: RuntimeError: fluence 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"protection_capacity\",\"message\":\"Tool-call protection is at capacity. Retry shortly.\",\"capacity_reason\":\"account_classifier_concurrency\"},\"reque",
+   "id": "21025342"
+  },
+  {
+   "model": "fluence:deepseek/deepseek-v4.1-flash",
+   "effort": "high",
+   "doc_chars": 151529,
+   "pages_sent": {
+    "PCAP": "81 de 227 páginas",
+    "ANX": "6 de 7 páginas",
+    "ANX2": "7 de 29 páginas"
+   },
+   "doc_pages": 264,
+   "obras_pre": {
+    "trades": [
+     "estructura",
+     "electricidad",
+     "renovables",
+     "hidraulica"
+    ],
+    "materials": [],
+    "kind": [],
+    "tech": [],
+    "funds": "none",
+    "band": ">5M",
+    "classification_likely": true
+   },
+   "status": "error: RuntimeError: fluence 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"protection_capacity\",\"message\":\"Tool-call protection is at capacity. Retry shortly.\",\"capacity_reason\":\"account_classifier_concurrency\"},\"reque",
+   "id": "21025344"
+  },
+  {
+   "model": "fluence:deepseek/deepseek-v4.1-flash",
+   "effort": "high",
+   "doc_chars": 149329,
+   "pages_sent": {
+    "PCAP": "52 de 62 páginas",
+    "PPT": "9 de 119 páginas"
+   },
+   "doc_pages": 181,
+   "obras_pre": {
+    "trades": [
+     "tierras",
+     "fontaneria",
+     "urbanizacion"
+    ],
+    "materials": [],
+    "kind": [],
+    "tech": [],
+    "funds": "none",
+    "band": "<200k",
+    "classification_likely": false
+   },
+   "reasoning_chars": 62679,
+   "input_tokens": 88767,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 30600,
+   "calls": 1,
+   "review": [
+    {
+     "score": 9.5,
+     "bad": [],
+     "warn": [
+      "8 de 8 partidas son estimación (falta presupuesto por capítulos)"
+     ]
+    }
+   ],
+   "rules_check": "21025720: OK · revisar: 5 contradicción(es) entre documentos: revisar",
+   "cost_usd": 0.0055,
+   "seconds": 176,
+   "status": "ok",
+   "problems": [],
+   "not_read": [],
+   "cost_eur": 0.0051,
+   "id": "21025720",
+   "title": "Execució de les obres incloses en la memòria tècnica valorada per la millora de la llera del riu Gaià.",
+   "buyer": "Ajuntament del Catllar"
+  },
+  {
+   "model": "fluence:deepseek/deepseek-v4.1-flash",
+   "effort": "high",
+   "doc_chars": 151194,
+   "pages_sent": {
+    "PCAP": "35 de 63 páginas",
+    "PPT": "14 de 225 páginas"
+   },
+   "doc_pages": 288,
+   "obras_pre": {
+    "trades": [
+     "cubiertas"
+    ],
+    "materials": [],
+    "kind": [],
+    "tech": [],
+    "funds": "none",
+    "band": "<200k",
+    "classification_likely": false
+   },
+   "status": "error: RuntimeError: fluence 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"protection_capacity\",\"message\":\"Tool-call protection is at capacity. Retry shortly.\",\"capacity_reason\":\"account_classifier_concurrency\"},\"reque",
+   "id": "21025723"
+  },
+  {
+   "model": "fluence:deepseek/deepseek-v4.1-flash",
+   "effort": "high",
+   "doc_chars": 152733,
+   "pages_sent": {
+    "PCAP": "32 de 216 páginas",
+    "PPT": "14 de 68 páginas",
+    "ANX": "0 de 20 páginas",
+    "ANX2": "0 de 25 páginas",
+    "ANX3": "0 de 26 páginas",
+    "ANX4": "1 de 11 páginas",
+    "ANX5": "2 de 56 páginas",
+    "ANX6": "3 de 26 páginas",
+    "ANX7": "0 de 30 páginas",
+    "ANX8": "0 de 18 páginas",
+    "ANX9": "0 de 1 páginas"
+   },
+   "doc_pages": 497,
+   "obras_pre": {
+    "trades": [
+     "estructura",
+     "electricidad",
+     "hidraulica"
+    ],
+    "materials": [],
+    "kind": [
+     "reforma"
+    ],
+    "tech": [],
+    "funds": "none",
+    "band": ">5M",
+    "classification_likely": true
+   },
+   "reasoning_chars": 28870,
+   "input_tokens": 183740,
+   "cache_read_input_tokens": 42112,
+   "output_tokens": 43352,
+   "calls": 2,
+   "correction_rounds": 1,
+   "review": [
+    {
+     "score": 9.5,
+     "bad": [],
+     "warn": [
+      "partidas sin PEM con el que comprobarlas"
+     ]
+    }
+   ],
+   "rules_check": "20957100: OK · revisar: 4 contradicción(es) entre documentos: revisar",
+   "cost_usd": 32.8649,
+   "seconds": 545,
+   "status": "ok",
+   "problems": [],
+   "not_read": [],
+   "cost_eur": 30.2357,
+   "id": "20957100",
+   "title": "Contratación por lotes de la Obra de adecuación y legalización de las instalaciones eléctricas de baja tensión y de control de ACOSOL, S.A., y asistencia técnica independiente y coordinación de seguridad .",
+   "buyer": "Consejería delegada de ACOSOL, S.A.U."
+  }
+ ]
+}

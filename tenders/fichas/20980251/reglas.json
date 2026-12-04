@@ -1,0 +1,222 @@
+{
+ "schema": 1,
+ "id": "20980251",
+ "reviewed": "2026-12-02",
+ "title": "Saneamiento de la zona de Planès en Planoles",
+ "buyer": "Ajuntament de Planoles",
+ "buyer_key": "Alcaldía-Presidencia del Ajuntament de Planoles",
+ "province": "Girona",
+ "cpv": "45232400",
+ "ref": "X[PHONE_5_FLUENCE_REDACTED]",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/d5fd3ad0-cf8c-4d2c-b17d-3c60a04fff50/300955416",
+ "deadline": "2026-12-14",
+ "deadline_time": "14:00",
+ "questions_until": "2026-12-02",
+ "questions_cite": "PCAP p.6",
+ "opening_days": 2,
+ "opening_cite": "PCAP p.9",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Saneamiento de la zona de Planès: del camino de Nevà a la zona de la Estación",
+   "budget": 247928.09,
+   "months": 4
+  }
+ ],
+ "lots_cite": "PCAP p.3–4 · PPT p.11",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios del mejor de los tres últimos ejercicios igual o superior a 371.892,13 € (150 % del presupuesto base)",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los tres últimos ejercicios?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Cuentas anuales depositadas o declaración del volumen de negocio"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.35,
+   "label": "Solvencia técnica",
+   "rule": "Obras similares de los últimos tres años: el mejor año de ejecución debe sumar al menos 86.774,83 €, que es el 70 % de la anualidad media del contrato",
+   "question": "¿Cuánto sumaron en tu mejor año de los tres últimos las obras de saneamiento o de red ejecutadas?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Relación de obras con importe, fechas y destinatario, y certificados del cliente",
+   "note": "El pliego habla del 70 % de la anualidad media; con un plazo de 4 meses, esa anualidad media resulta 123.964,05 € y el 70 % son 86.774,83 €. Interpretación nuestra: conviene confirmarlo."
+  },
+  {
+   "id": "registry",
+   "kind": "yesno",
+   "label": "Inscripción en el registro",
+   "rule": "Inscripción en el Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público (ROLECE) o acreditación documental equivalente",
+   "question": "¿Está tu empresa inscrita en el ROLECE o puedes acreditar con documentos la capacidad de obrar y la solvencia?",
+   "cite": "PCAP p.4–5",
+   "proof": "Certificado de inscripción o documentación acreditativa"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "linear_min",
+   "how": "Único criterio: cuanto más baja sea la oferta, más puntos; la más barata se lleva los 100. El pliego no detalla la fórmula de reparto ni una baja máxima puntuable",
+   "cite": "PCAP p.7"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.7–8",
+  "note": "El pliego acumula varios umbrales: más del 25 % de baja respecto al presupuesto base (si hay un solo licitador); más del 20 % respecto a la otra oferta (con dos); más del 10 % respecto a la media aritmética (con tres o más); y una fórmula con la desviación típica que el texto no aclara. Hay 5 días hábiles para justificar."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 120,
+  "note": "Estimación: visita a la zona, mediciones del proyecto, petición de precios a tubos, bombeo, electricidad y asfaltado, y preparación del archivo único. No hay memoria técnica que redactar."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.9"
+ },
+ "risk_flags": [
+  {
+   "id": "abnormal",
+   "label": "Umbrales de baja anormal solapados: 25 % del presupuesto, 20 % entre dos ofertas, 10 % sobre la media y fórmula de desviación típica",
+   "cite": "PCAP p.7–8",
+   "weight": 3
+  },
+  {
+   "id": "deadline",
+   "label": "Plazo de 4 meses sin prórroga y con penalidad de 0,60 € por cada 1.000 € y día",
+   "cite": "PCAP p.4 · PCAP p.14",
+   "weight": 3
+  },
+  {
+   "id": "norevision",
+   "label": "Sin revisión de precios: el coste de materiales y transporte lo asume el contratista",
+   "cite": "PCAP p.4",
+   "weight": 2
+  },
+  {
+   "id": "subcontract",
+   "label": "Penalidad del 5 % del precio del contrato por impago acreditado a un subcontratista, reiterable hasta el 50 %",
+   "cite": "PCAP p.15",
+   "weight": 2
+  },
+  {
+   "id": "singlefile",
+   "label": "Documentación administrativa y precio en un único archivo electrónico firmado",
+   "cite": "PCAP p.6",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no cita expresamente la integración de solvencia con medios externos del art. 75 LCSP; si se necesita, conviene preguntar antes del cierre",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.6 · PCAP p.13"
+ },
+ "specific_checks": [
+  {
+   "text": "Cada licitador solo puede presentar una proposición y no puede figurar en más de una UTE; si lo hace, se rechazan todas sus ofertas",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "La oferta no puede superar el presupuesto base de licitación de 247.928,09 € sin IVA",
+   "cite": "PCAP p.4 · PCAP p.6–7"
+  },
+  {
+   "text": "No se admiten variantes: solo se valora el precio",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "Si no se formaliza el contrato en 15 días hábiles por causa imputable al adjudicatario, penalidad del 3 % del presupuesto base sin IVA",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "Antes de subcontratar hay que comunicarlo por escrito con la identidad, solvencia, partes e importe, y aportar el justificante de pago a los subcontratistas con cada facturación",
+   "cite": "PCAP p.13–14"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -11,
+   "task": "Comprobar la facturación de 371.892,13 € y las obras similares por 86.774,83 €, e inscribirse en la Plataforma si no lo estás",
+   "cite": "PCAP p.5",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -8,
+   "task": "Pedir precios a tubos de polietileno, pozos y tapas de fundición, equipos de bombeo, electricidad y asfaltado",
+   "cite": "PPT p.129–130 · PPT p.153",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -5,
+   "task": "Cerrar la subcontrata eléctrica y la de bombeo, y confirmar el aval del 5 % con el banco",
+   "cite": "PCAP p.9 · PCAP p.13",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -3,
+   "task": "Rellenar la declaración responsable del anexo del PCAP y el modelo de proposición económica",
+   "cite": "PCAP p.6–7 · PCAP p.17–18",
+   "help": "Borrador de la declaración responsable (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Firmar electrónicamente el archivo único «A», comprobar el importe sin y con IVA y presentar en la Plataforma",
+   "cite": "PCAP p.6",
+   "help": "Baja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP anuncia «pluralidad de criterios» y «mejor relación calidad-precio», pero el criterio décimo fija un único criterio: el precio",
+   "cite": "PCAP p.3 · PCAP p.7"
+  },
+  {
+   "text": "El pliego no explica cómo se reparten los 100 puntos del precio entre las ofertas",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "Los umbrales de baja anormal se solapan (25 % del presupuesto, 20 % entre dos ofertas, 10 % sobre la media y fórmula de desviación típica) y no se dice cuál prevalece",
+   "cite": "PCAP p.7–8"
+  },
+  {
+   "text": "La fórmula de la desviación típica define DT como media aritmética, cuando lo habitual es que sea la desviación típica; conviene confirmarlo",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "El cuadro resumen marca que no cabe recurso especial ni regulación armonizada; con 247.928,09 € de valor estimado en obras no se alcanza el umbral de 3 M€ del art. 44 LCSP",
+   "cite": "PCAP p.1"
+  },
+  {
+   "text": "El proyecto no incluye el resumen de presupuesto por capítulos: solo da el PEM total y precios unitarios sueltos, así que las partidas de la ficha van sin importe",
+   "cite": "PPT p.11 · PPT p.24 · PPT p.44"
+  }
+ ]
+}

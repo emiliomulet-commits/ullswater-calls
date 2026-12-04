@@ -1,0 +1,505 @@
+{
+ "schema": 1,
+ "id": "21027266",
+ "reviewed": "2026-12-02",
+ "title": "Renovación de pavimentos en varias calzadas de Puertollano (Plan Asfaltado 2026)",
+ "buyer": "Ayuntamiento de Puertollano",
+ "buyer_key": "Alcaldía del Ayuntamiento de Puertollano",
+ "province": "Ciudad Real",
+ "cpv": "45233252",
+ "ref": "25960/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=WOQsV8ABw1kXhk1FZxEyvw%3D%3D",
+ "deadline": "2026-12-21",
+ "deadline_time": "23:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.7",
+ "opening_days": null,
+ "opening_cite": "A las 09:30 del día que se señale en el anuncio, siempre posterior al cierre (PCAP p.11)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Pavimentación de calzadas en Centro Sur, Santa Ana y Cañamares",
+   "budget": 346548.29,
+   "months": 3
+  }
+ ],
+ "lots_cite": "PCAP p.3 · PCAP p.8",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa en un único sobre.",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "solvency_route",
+   "kind": "yesno",
+   "label": "Solvencia: clasificación o la vía alternativa",
+   "rule": "Puedes acreditarte con la clasificación G-4 categoría 2 o, en su lugar, con un seguro de riesgos profesionales igual al precio del contrato y obras similares por el 70 % de la anualidad media",
+   "question": "¿Tienes la clasificación G-4 categoría 2 (o superior) o puedes acreditarte con un seguro de 346.548,29 € y obras similares por 242.583,80 € en tu mejor año?",
+   "cite": "PCAP p.5–6",
+   "proof": "Certificado de clasificación del ROLECE, póliza del seguro y certificados de obra"
+  },
+  {
+   "id": "similar_works",
+   "kind": "number_min",
+   "min": 242583.8,
+   "label": "Obras similares (solo si no usas clasificación)",
+   "rule": "Obras del mismo grupo o subgrupo en los últimos 5 años (10 si son de los subgrupos del art. 88.1.a), con importe anual acumulado en el mejor año igual o superior al 70 % de la anualidad media del contrato",
+   "question": "¿Cuánto sumaste en tu mejor año en obras de pavimentación o firmes bituminosos en los últimos 5 años?",
+   "unit": "€",
+   "cite": "PCAP p.5–6",
+   "proof": "Certificados de buena ejecución de los clientes"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de riesgos profesionales",
+   "rule": "Seguro de indemnización por riesgos profesionales por importe igual o superior al precio del contrato (346.548,29 €)",
+   "question": "¿Puedes aportar un seguro de responsabilidad civil de al menos 346.548,29 €?",
+   "cite": "PCAP p.5 · PCAP p.14",
+   "proof": "Póliza y recibo"
+  },
+  {
+   "id": "registry",
+   "kind": "yesno",
+   "label": "Inscripción en el registro",
+   "rule": "Inscripción en el ROLECE o en el registro autonómico en la fecha final de presentación, o acuse de recibo de la solicitud de inscripción",
+   "question": "¿Estás inscrito en el ROLECE o en el registro de licitadores de Castilla-La Mancha antes del cierre?",
+   "cite": "PCAP p.5",
+   "proof": "Certificado o acuse de recibo de la solicitud"
+  },
+  {
+   "id": "jefe_obra",
+   "kind": "yesno",
+   "label": "Jefe de obra",
+   "rule": "Técnico con titulación y experiencia suficiente, que resida en Puertollano y cuya designación apruebe la Administración",
+   "question": "¿Tienes un jefe de obra titulado que pueda residir en Puertollano durante los 3 meses de obra?",
+   "cite": "PPT p.4",
+   "proof": "Titulación y compromiso de residencia"
+  }
+ ],
+ "classification": {
+  "group": "G",
+  "subgroup": "4",
+  "category": "2",
+  "required": false,
+  "cite": "PCAP p.5"
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 0,
+   "formula": "linear_min",
+   "how": "El pliego no asigna puntos a la baja económica: los 100 puntos se reparten entre mejoras de medición (80), plazo de garantía (5), control de calidad (5) y plazo de ejecución (10). La competencia en precio se hace ofreciendo más unidades de obra al mismo importe",
+   "cite": "PCAP p.7–8"
+  },
+  {
+   "id": "mejora_rodadura",
+   "kind": "choice",
+   "name": "Mejora de capa de rodadura AC16-Surf-D (m²)",
+   "pts": 40,
+   "question": "¿Cuántos m² adicionales de capa de rodadura AC16-Surf-D ofertas?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "Una mejora intermedia (la mitad de la mayor oferta)",
+     "pts": 20
+    },
+    {
+     "label": "La mayor mejora de las ofertas (máximo)",
+     "pts": 40
+    }
+   ],
+   "how": "Puntos = (tu mejora / la mayor mejora del apartado) × 40; hay que valorarla con PEM, gastos generales, beneficio industrial e IVA",
+   "cite": "PCAP p.7"
+  },
+  {
+   "id": "mejora_fresado",
+   "kind": "choice",
+   "name": "Mejora de fresado de firme (m²·cm)",
+   "pts": 12.5,
+   "question": "¿Cuántos m²·cm de fresado adicional ofertas?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "Una mejora intermedia (la mitad de la mayor oferta)",
+     "pts": 6.25
+    },
+    {
+     "label": "La mayor mejora de las ofertas (máximo)",
+     "pts": 12.5
+    }
+   ],
+   "how": "Puntos = (tu mejora / la mayor mejora del apartado) × 12,5",
+   "cite": "PCAP p.7"
+  },
+  {
+   "id": "mejora_barrido",
+   "kind": "choice",
+   "name": "Mejora de barrido previo al riego (km)",
+   "pts": 10,
+   "question": "¿Cuántos km de barrido adicional ofertas?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "Una mejora intermedia (la mitad de la mayor oferta)",
+     "pts": 5
+    },
+    {
+     "label": "La mayor mejora de las ofertas (máximo)",
+     "pts": 10
+    }
+   ],
+   "how": "Puntos = (tu mejora / la mayor mejora del apartado) × 10",
+   "cite": "PCAP p.7"
+  },
+  {
+   "id": "mejora_marca_discontinua",
+   "kind": "choice",
+   "name": "Mejora de marca vial discontinua de 10 cm (m)",
+   "pts": 2.5,
+   "question": "¿Cuántos metros de marca vial discontinua adicional ofertas?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "Una mejora intermedia",
+     "pts": 1.25
+    },
+    {
+     "label": "La mayor mejora de las ofertas (máximo)",
+     "pts": 2.5
+    }
+   ],
+   "how": "Puntos = (tu mejora / la mayor mejora del apartado) × 2,5",
+   "cite": "PCAP p.7"
+  },
+  {
+   "id": "mejora_marca_continua",
+   "kind": "choice",
+   "name": "Mejora de marca vial continua de 10 cm (m)",
+   "pts": 2.5,
+   "question": "¿Cuántos metros de marca vial continua adicional ofertas?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "Una mejora intermedia",
+     "pts": 1.25
+    },
+    {
+     "label": "La mayor mejora de las ofertas (mda (máximo)",
+     "pts": 2.5
+    }
+   ],
+   "how": "Puntos = (tu mejora / la mayor mejora del apartado) × 2,5",
+   "cite": "PCAP p.7"
+  },
+  {
+   "id": "mejora_marca_amarilla",
+   "kind": "choice",
+   "name": "Mejora de marca vial amarilla continua de 10 cm (m)",
+   "pts": 2.5,
+   "question": "¿Cuántos metros de marca vial amarilla adicional ofertas?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "Una mejora intermedia",
+     "pts": 1.25
+    },
+    {
+     "label": "La mayor mejora de las ofertas (máximo)",
+     "pts": 2.5
+    }
+   ],
+   "how": "Puntos = (tu mejora / la mayor mejora del apartado) × 2,5",
+   "cite": "PCAP p.7–8"
+  },
+  {
+   "id": "mejora_cebreado_termoplastico",
+   "kind": "choice",
+   "name": "Mejora de cebreado termoplástico en frío (m²)",
+   "pts": 5,
+   "question": "¿Cuántos m² de cebreado termoplástico adicional ofertas?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "Una mejora intermedia",
+     "pts": 2.5
+    },
+    {
+     "label": "La mayor mejora de las ofertas (máximo)",
+     "pts": 5
+    }
+   ],
+   "how": "Puntos = (tu mejora / la mayor mejora del apartado) × 5",
+   "cite": "PCAP p.8"
+  },
+  {
+   "id": "mejora_cebreado_convencional",
+   "kind": "choice",
+   "name": "Mejora de cebreado con pintura convencional (m²)",
+   "pts": 5,
+   "question": "¿Cuántos m² de cebreado con pintura adicional ofertas?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "Una mejora intermedia",
+     "pts": 2.5
+    },
+    {
+     "label": "La mayor mejora de las ofertas (máximo)",
+     "pts": 5
+    }
+   ],
+   "how": "Puntos = (tu mejora / la mayor mejora del apartado) × 5",
+   "cite": "PCAP p.8"
+  },
+  {
+   "id": "garantia",
+   "kind": "choice",
+   "name": "Plazo de garantía",
+   "pts": 5,
+   "question": "¿Qué plazo de garantía de la obra ofertas?",
+   "options": [
+    {
+     "label": "1 año (el mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "1,5 años",
+     "pts": 2.5
+    },
+    {
+     "label": "2 años",
+     "pts": 3
+    },
+    {
+     "label": "2,5 años",
+     "pts": 3.5
+    },
+    {
+     "label": "3 años",
+     "pts": 4
+    },
+    {
+     "label": "3,5 años",
+     "pts": 4.5
+    },
+    {
+     "label": "4 años",
+     "pts": 5
+    }
+   ],
+   "how": "Tabla del pliego; el plazo mínimo de garantía es de un año",
+   "cite": "PCAP p.8 · PPT p.47"
+  },
+  {
+   "id": "control_calidad",
+   "kind": "choice",
+   "name": "Control de calidad de los materiales",
+   "pts": 5,
+   "question": "¿Qué porcentaje del precio dedicas al control de calidad?",
+   "options": [
+    {
+     "label": "1 % (el mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "1,5 %",
+     "pts": 2.5
+    },
+    {
+     "label": "2 % o más",
+     "pts": 5
+    }
+   ],
+   "how": "Tabla del pliego: 1 % = 0, 1,5 % = 2,5, 2 % = 5",
+   "cite": "PCAP p.8"
+  },
+  {
+   "id": "plazo",
+   "kind": "choice",
+   "name": "Reducción del plazo de ejecución",
+   "pts": 10,
+   "question": "¿En cuánto reduces el plazo de 3 meses?",
+   "options": [
+    {
+     "label": "3 meses (sin reducción)",
+     "pts": 0
+    },
+    {
+     "label": "2,5 meses",
+     "pts": 5
+    },
+    {
+     "label": "2 meses",
+     "pts": 10
+    }
+   ],
+   "how": "Tabla del pliego: 3 meses = 0, 2,5 meses = 5, 2 meses = 10",
+   "cite": "PCAP p.8"
+  }
+ ],
+ "judgement_threshold": null,
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.11",
+  "note": "El pliego remite al art. 85 del RGLCAP: con una sola oferta, si baja más del 25 % del presupuesto; con varias, si se aleja más de 20 puntos porcentuales de la media. Hay 5 días hábiles para justificar."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 70,
+  "note": "Estimación: cubicar y valorar las mejoras con precios del proyecto, preparar la declaración y la proposición y visitar las calles"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "provisional_pct": 0,
+  "cite": "PCAP p.4"
+ },
+ "risk_flags": [
+  {
+   "id": "mejoras",
+   "label": "Hasta 80 puntos son unidades de obra extra que se ejecutan sin cobro aparte",
+   "cite": "PCAP p.7–8",
+   "weight": 3
+  },
+  {
+   "id": "proporcional",
+   "label": "La base de la regla proporcional de las mejoras no está acotada: un competidor puede distorsionarla",
+   "cite": "PCAP p.7–8",
+   "weight": 3
+  },
+  {
+   "id": "plazo",
+   "label": "Ofrecer 2 meses de plazo convierte un contrato de 12 semanas en 8",
+   "cite": "PCAP p.8 · PPT p.47",
+   "weight": 2
+  },
+  {
+   "id": "ensayos",
+   "label": "Ensayos hasta el 1 % del PEM a tu cargo y los rechazados también",
+   "cite": "PPT p.8 · PCAP p.16",
+   "weight": 1
+  },
+  {
+   "id": "local",
+   "label": "Jefe de obra residente en Puertollano y personal procedente de la oficina de Empleo local",
+   "cite": "PPT p.4 · PPT p.12",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con medios externos, con modelo en el Anexo VII del pliego",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.30 · PCAP p.18"
+ },
+ "specific_checks": [
+  {
+   "text": "Una sola proposición por licitador: no se puede presentar en solitario y en UTE a la vez",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "La mesa puede rechazar ofertas que no se ajusten al modelo del Anexo II o que superen el precio de licitación",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "Las mejoras hay que valorarlas económicamente con PEM, gastos generales, beneficio industrial e IVA",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "Si la Plataforma emite justificante de huella digital, hay 24 horas para enviar el contenido completo",
+   "cite": "PCAP p.9"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Comprobar la clasificación G-4 categoría 2 o el seguro de 346.548,29 € y las obras similares",
+   "cite": "PCAP p.5–6",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -9,
+   "task": "Visitar las calles y medir los tramos con deterioro",
+   "cite": "PPT p.15",
+   "help": "Lista de calles del proyecto"
+  },
+  {
+   "when": -8,
+   "task": "Enviar preguntas por la Plataforma sobre la base de las mejoras y el espesor de la rodadura",
+   "cite": "PCAP p.7",
+   "help": "Preguntas sugeridas"
+  },
+  {
+   "when": -5,
+   "task": "Cerrar precios de mezcla, fresado, señalización y residuos",
+   "cite": "PCAP p.7–8",
+   "help": "Socios sugeridos"
+  },
+  {
+   "when": -3,
+   "task": "Rellenar el Anexo I (declaración responsable) y el Anexo II (proposición con mejoras valoradas)",
+   "cite": "PCAP p.30",
+   "help": "Modelos del pliego"
+  },
+  {
+   "when": -1,
+   "task": "Firmar y presentar el sobre único en la Plataforma",
+   "cite": "PCAP p.9",
+   "help": "Baja y mejoras recomendadas"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Las tablas de puntuación suman 97,5 en lugar de 100: la señalización suma 17,5 y el resumen declara 80 de mejoras",
+   "cite": "PCAP p.7–8"
+  },
+  {
+   "text": "La mejora A.3 habla de capa de rodadura de 5 cm y luego de capa intermedia de 4 cm",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "El PCAP permite ofertar garantía de hasta 4 años y el PPT fija un año mínimo sin aclarar la relación",
+   "cite": "PCAP p.8 · PPT p.47"
+  },
+  {
+   "text": "No consta la fecha de publicación del anuncio, aunque el plazo es de 20 días naturales desde ella",
+   "cite": "PCAP p.9"
+  }
+ ]
+}

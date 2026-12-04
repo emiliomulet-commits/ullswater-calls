@@ -1,0 +1,40 @@
+name: Deploy the IT tenders client panel (Azure Static Web Apps panel-ti)
+
+# The panel lives in tenders/panel. Its data (tenders/panel/data/ti.json) is built here from the public
+# tenders feed with the IT rules in tenders/ti/ti_rules.py, so it is not committed.
+# Access: only users invited to panel-ti with the "cliente" role (Azure portal > panel-ti > Role management).
+
+on:
+  push:
+    branches: [main]
+    paths: ["tenders/panel/**", "tenders/ti/ti_rules.py", ".github/workflows/deploy-panel-ti.yml"]
+  schedule:
+    - cron: "40 6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: panel-ti
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the panel data (open IT tenders)
+        run: |
+          curl -sfL -o spain.json https://tenders.ullswaterinvestments.com/data/es/spain.json
+          python tenders/panel/build_panel.py spain.json tenders/panel/data/ti.json
+          rm -f spain.json tenders/panel/build_panel.py  # only the page, its config and the data are published
+      - name: Deploy to Azure Static Web Apps (needs the AZURE_SWA_TOKEN secret)
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_SWA_TOKEN }}
+          action: upload
+          app_location: tenders/panel
+          output_location: ""
+          skip_app_build: true
+          skip_api_build: true

@@ -1,0 +1,343 @@
+{
+ "schema": 1,
+ "id": "21021532",
+ "reviewed": "2026-11-30",
+ "title": "Modernización del riego del sector B-10 dels Canals d'Urgell (fase 1)",
+ "buyer": "Infraestructures de la Generalitat de Catalunya, SAU",
+ "buyer_key": "Infraestructures de la Generalitat de Catalunya, SAU",
+ "province": "Lleida",
+ "cpv": "45247000",
+ "ref": "UR-20242-F1",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/25a4e872-cb99-4310-a1fb-ac84a9f8fd7d/300948178",
+ "deadline": "2027-01-14",
+ "deadline_time": "13:00",
+ "questions_until": "2027-01-02",
+ "questions_cite": "PCAP p.15",
+ "opening_days": 19,
+ "opening_cite": "PCAP p.6",
+ "platform": "Plataforma de Serveis de Contractació Pública de la Generalitat de Catalunya (Sobre Digital)",
+ "envelopes": 3,
+ "judgement_pts": 30,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Fase 1 del proyecto de modernización del sector B-10 dels Canals d'Urgell (UR-20242-F1)",
+   "budget": 13877613.06,
+   "months": 15
+  }
+ ],
+ "lots_cite": "PCAP p.2 · PCAP p.5",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.5",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación",
+   "rule": "Grupo E, subgrupo 7, categoría 6, obligatoria",
+   "question": "¿Tiene tu empresa la clasificación E-7 categoría 6 o superior en vigor?",
+   "cite": "PCAP p.3",
+   "proof": "Certificado de clasificación y declaración responsable"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo técnico",
+   "rule": "Delegado de obra, cap d'obra y responsable de seguridad y salud, cada uno con una obra similar de al menos 1.000.000 € en los últimos 15 años",
+   "question": "¿Puedes acreditar los tres técnicos con una obra similar de redes de riego a presión de 1.000.000 € o más en los últimos 15 años?",
+   "cite": "PCAP p.3–4",
+   "proof": "Certificados de obra y nombramientos"
+  },
+  {
+   "id": "similar_work",
+   "kind": "number_min",
+   "min": 1000000,
+   "label": "Obra similar de los técnicos",
+   "rule": "Cada técnico debe acreditar al menos una obra similar de 1.000.000 € o más (PEC final, IVA excluido)",
+   "question": "¿Cuál es el importe de la obra similar acreditada por cada técnico?",
+   "unit": "€",
+   "cite": "PCAP p.3–4",
+   "proof": "Certificado del cliente o declaración del empresario"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguros",
+   "rule": "Responsabilidad civil y todo riesgo de construcción",
+   "question": "¿Puedes contratar la responsabilidad civil y el todo riesgo de construcción que exige el pliego?",
+   "cite": "PCAP p.154",
+   "proof": "Pólizas y recibos"
+  },
+  {
+   "id": "bim",
+   "kind": "yesno",
+   "label": "BIM",
+   "rule": "Modelización completa y modelo paramétrico final de la obra acabada",
+   "question": "¿Puedes asumir la modelización BIM completa de la obra?",
+   "cite": "PCAP p.165",
+   "proof": "Compromiso y equipo BIM"
+  }
+ ],
+ "classification": {
+  "group": "E",
+  "subgroup": "7",
+  "category": "6",
+  "required": true,
+  "cite": "PCAP p.3"
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 40,
+   "formula": "linear_min",
+   "how": "A la baja más baja se le da el máximo; el resto de forma proporcional. El pliego no incluye la fórmula completa en las páginas recibidas.",
+   "cite": "PCAP p.7 · PCAP p.135"
+  },
+  {
+   "id": "cap_obra",
+   "kind": "choice",
+   "name": "Experiencia del perfil del Cap d'obra",
+   "pts": 10,
+   "question": "¿Puedes acreditar experiencia adicional del cap d'obra en obras similares?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí, según anexo 8A",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.7 · PCAP p.135"
+  },
+  {
+   "id": "bim",
+   "kind": "choice",
+   "name": "Aplicación de metodología BIM",
+   "pts": 5,
+   "question": "¿Te comprometes a aplicar BIM y entregar el modelo final?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.7 · PCAP p.165"
+  },
+  {
+   "id": "co2",
+   "kind": "choice",
+   "name": "Emisiones de CO2eq en el transporte de materiales",
+   "pts": 8,
+   "question": "¿Presentas el compromiso de emisiones de CO2eq del anexo 6B?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí, según la fórmula del anexo",
+     "pts": 8
+    }
+   ],
+   "cite": "PCAP p.135"
+  },
+  {
+   "id": "dap",
+   "kind": "choice",
+   "name": "Declaraciones ambientales de producto (DAP)",
+   "pts": 2,
+   "question": "¿Aportas DAP de los materiales?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí, según el anexo 6C",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.135"
+  },
+  {
+   "id": "social",
+   "kind": "choice",
+   "name": "Compromiso social",
+   "pts": 5,
+   "question": "¿Te comprometes a subcontratar tareas con centros especiales de trabajo o empresas de inserción?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí, según el anexo 6F",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.7 · PCAP p.130"
+  },
+  {
+   "id": "technical",
+   "kind": "judgement",
+   "name": "Oferta técnica",
+   "pts": 30,
+   "how": "Memoria y metodologías. Se valora sobre 100 y se pondera al 30 %. Incluye sistemas constructivos (15), organigrama (3), plan de trabajos (2,5), capacidad de respuesta (2), metodologías (3) y resto de apartados (4,5).",
+   "cite": "PCAP p.139–145"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 2,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.52–53",
+  "note": "La fórmula es más compleja: BLIM = BR + 2 o BM + 2 según número de ofertas; con 2 ofertas, máximo entre BM+2 y 10. Si BOi > BLIM y la puntuación supera la media, se presume anormal; si no, se aplica BLIMi = BLIM + 0,3 × (PM − Pi)."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 600,
+  "note": "Estimación: estudio de costes, visita al ámbito, memoria técnica, BIM, compromisos ambientales y documentación administrativa"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.2"
+ },
+ "risk_flags": [
+  {
+   "id": "classification",
+   "label": "Clasificación E-7 categoría 6 obligatoria",
+   "cite": "PCAP p.3",
+   "weight": 3
+  },
+  {
+   "id": "team",
+   "label": "Tres técnicos con obra similar de 1.000.000 €",
+   "cite": "PCAP p.3–4",
+   "weight": 3
+  },
+  {
+   "id": "bim",
+   "label": "BIM obligatorio sin pago independiente",
+   "cite": "PCAP p.165",
+   "weight": 2
+  },
+  {
+   "id": "commitments",
+   "label": "Los compromisos de CO2, DAP y social pasan a obligación",
+   "cite": "PCAP p.7–8 · PCAP p.124–130",
+   "weight": 2
+  },
+  {
+   "id": "modification",
+   "label": "Modificación prevista del 20 % del importe de adjudicación",
+   "cite": "PCAP p.9–10",
+   "weight": 1
+  },
+  {
+   "id": "payment",
+   "label": "Pago por certificaciones del artículo 198.4 LCSP",
+   "cite": "PCAP p.9",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la integración de solvencia del artículo 75 de la LCSP",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.26–27 · PCAP p.9"
+ },
+ "specific_checks": [
+  {
+   "text": "La clasificación E-7 categoría 6 es obligatoria para empresas españolas",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "El cap d'obra y el responsable de seguridad y salud deben ser técnicos diferentes",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "El cap d'obra no puede intervenir en más de dos contratos vigentes con Infraestructures.cat además de este",
+   "cite": "PCAP p.3–4"
+  },
+  {
+   "text": "El BIM es obligatorio y no se paga aparte",
+   "cite": "PCAP p.165"
+  },
+  {
+   "text": "No se admiten variantes",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "La subcontratación no tiene límite de partidas, pero hay que comunicarla",
+   "cite": "PCAP p.9 · PCAP p.168"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -30,
+   "task": "Comprobar la clasificación E-7 categoría 6 y los tres técnicos con obra similar",
+   "cite": "PCAP p.3–4",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -20,
+   "task": "Cerrar UTE o subcontratas y pedir precios a tubería, válvulas y bombeo",
+   "cite": "PCAP p.27 · PCAP p.9",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -10,
+   "task": "Rellenar el DEUC y la declaración responsable del anexo 0",
+   "cite": "PCAP p.28 · PCAP p.111",
+   "help": "Borrador del DEUC"
+  },
+  {
+   "when": -5,
+   "task": "Cerrar la memoria técnica y las metodologías del sobre 2",
+   "cite": "PCAP p.139–145",
+   "help": "Guía de la memoria técnica"
+  },
+  {
+   "when": -2,
+   "task": "Preparar el sobre 3 con precio, experiencia, BIM, CO2, DAP y compromiso social",
+   "cite": "PCAP p.7–8",
+   "help": "Documentación objetiva"
+  },
+  {
+   "when": -1,
+   "task": "Revisar la firma electrónica y presentar antes de las 13:00",
+   "cite": "PCAP p.6",
+   "help": "Checklist de la oferta"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PPT llama Fase 2 a los archivos del proyecto, pero la licitación es de la Fase 1 con clave UR-20242-F1",
+   "cite": "PPT p.1 · PCAP p.2"
+  },
+  {
+   "text": "El anexo 3A incluye un modelo de aval para garantía provisional del 3 %, pero el cuadro de características dice que no hay garantía provisional",
+   "cite": "PCAP p.2 · PCAP p.119"
+  },
+  {
+   "text": "La fórmula del precio y el baremo de experiencia del cap d'obra, BIM y compromiso social no están en las páginas recibidas",
+   "cite": "PCAP p.7 · PCAP p.135"
+  }
+ ]
+}

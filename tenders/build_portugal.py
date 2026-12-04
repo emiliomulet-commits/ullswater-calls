@@ -18,12 +18,48 @@ _spec = importlib.util.spec_from_file_location("build_spain_pt", Path(__file__).
 M = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(M)
 
-# No AI fichas of Portuguese tenders yet (they need Emilio's go-ahead on the API cost)
-M.FICHAS = []
+
+
+def _fichas_module():
+    """AI fichas of Portuguese IT tenders (tools/ficha_ai_pt.py → tenders/fichas_pt/<id>/, DeepSeek through Fluence, Emilio 30-11-2026):
+    the Spanish ficha pages, hub and JSON, built by another copy of build_spain.py with paths and country words switched to Portugal
+    (/es/portugal/licitacion/<id>/, /es/portugal/fichas/). Same idea as build_italy._fichas_module."""
+    import types
+    src = (Path(__file__).resolve().parent / "build_spain.py").read_text(encoding="utf-8")
+    reps = [
+        ('parent / "fichas"\n', 'parent / "fichas_pt"\n'), ('"fichas_compare"', '"fichas_compare_pt"'),
+        ("/es/espana/licitacion/", "/es/portugal/licitacion/"), ("/es/espana/fichas/", "/es/portugal/fichas/"),
+        ('"data" / "es" / "fichas"', '"data" / "pt" / "fichas"'), ("/data/es/fichas/", "/data/pt/fichas/"),
+        ('"docs" / "es"', '"docs" / "pt"'), ("/docs/es/", "/docs/pt/"),
+        ('"Licitaciones › España"', '"Licitaciones › Portugal"'), ('<a href="/es/espana/">España</a>', '<a href="/es/portugal/">Portugal</a>'),
+        ('"name": "España", "item": base + "/es/espana/"', '"name": "Portugal", "item": base + "/es/portugal/"'),
+        ("/es/espana/", "/es/portugal/"), ("licitaciones públicas de España", "licitaciones públicas de Portugal"),
+        ("licitaciones de España analizadas", "licitaciones de Portugal analizadas"),
+        ("en la Plataforma de Contratación del Sector Público, ", "en el Portal BASE, en el Diário da República y en la plataforma electrónica de cada licitación, "),
+        ("'<p>Ha leído todos los documentos oficiales y te contesta citando el documento y la página.</p>'", "'<p>' + _ask_note(f) + '</p>'"),
+    ]
+    for a, b in reps:
+        assert a in src, f"build_spain.py changed, update build_portugal._fichas_module: {a!r}"
+        src = src.replace(a, b)
+    mod = types.ModuleType("build_spain_fichas_pt")
+    mod.__file__ = str(Path(__file__).resolve().parent / "build_spain.py")
+    mod._ask_note = lambda f: ("Ha leído el anuncio oficial del Diário da República (las peças do procedimento piden registro en la plataforma) y te contesta citando la fuente."
+                               if f.get("only_notice") else "Ha leído el anuncio oficial y las peças do procedimento públicas, y te contesta citando el documento y la página.")
+    exec(compile(src, mod.__file__, "exec"), mod.__dict__)  # noqa: S102  (our own file)
+    return mod
+
+
+FM = _fichas_module()
+M.FICHAS = FM.FICHAS
 M.COMPARE = []
+M.ficha_path = FM.ficha_path
 M.build_fichas = lambda *a, **k: None
-M.hub_link = lambda lang: ""
-M.ti_count = lambda: 0
+M.ti_count = lambda: 0  # the V-Valley promo of the Spanish pages is about Spain
+M.hub_link = lambda lang: (
+    "" if not FM.FICHAS else
+    f'<p class="esp-fh" style="margin:16px 0 0;font-size:16px"><a href="{FM.FICHAS_HUB}">'
+    + (f"<b>{len(FM.FICHAS)} Portuguese IT tenders read by Ullswater</b>: factsheet and PDF (Spanish) →" if lang == "en"
+       else f"<b>{len(FM.FICHAS)} licitaciones TI de Portugal analizadas por Ullswater</b>: ficha y PDF en español →") + "</a></p>")
 
 M.LV = {  # key: (EN label, ES label, EN slug, ES slug, EN short, ES short) — keys shared with Spain so the band and finder work unchanged
     "nacional": ("National (State administration, health service, State companies)", "Estatales (Administración del Estado, sanidad pública y empresas del Estado)",
@@ -227,5 +263,6 @@ def build(write, page, why_box_unused, ctx):
              f'<div class="wrap"><div class="resbar"><span><strong>{M.fmt(len(rs), lang)}</strong> {t["count"]}</span></div>{cards}</div></main>')
         path, alt = f'{t["home"]}{ti["slug"]}/', f'{S["es" if lang == "en" else "en"]["home"]}{o["slug"]}/'
         w(path, page(lang, f"{ti['h1']} ({M.fmt(len(rs), lang)}) | Ullswater Investments", lead, path, b, alt))
-    print(f"Portugal: {len(recs):,} open tenders, {len(written)} pages")
+    FM.build_fichas(write, page, ctx)
+    print(f"Portugal: {len(recs):,} open tenders, {len(written)} pages, {len(FM.FICHAS)} AI fichas")
     return st2

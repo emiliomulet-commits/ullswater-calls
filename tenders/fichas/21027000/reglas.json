@@ -1,0 +1,235 @@
+{
+ "schema": 1,
+ "id": "21027000",
+ "reviewed": "2026-12-03",
+ "title": "Sustitución de la cubierta de la EDAR del Valle del Vinalopó (Elda)",
+ "buyer": "Mancomunidad Intermunicipal del Valle del Vinalopó",
+ "buyer_key": "Presidencia de la Mancomunidad Intermunicipal del Valle del Vinalopó",
+ "province": "Alicante",
+ "cpv": "45261900",
+ "ref": "183/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=62%2FKMZm7413s%2BnLj3vAg5A%3D%3D",
+ "deadline": "2026-12-15",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "PCAP p.11",
+ "opening_days": null,
+ "opening_cite": "PCAP p.19: la fecha de apertura se publica en el perfil del contratante",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Cubierta, canales y evacuación de pluviales del edificio de soplantes y CCM2 de la EDAR",
+   "budget": 43801.65,
+   "months": 2
+  }
+ ],
+ "lots_cite": "PCAP p.3 · ANX2 p.32",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: la obra es completa y no se puede dividir.",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "registro",
+   "kind": "yesno",
+   "label": "Inscripción en el registro",
+   "rule": "Inscripción en el ROLECE o en el Registro de Contratistas de la Comunidad Valenciana en la fecha de cierre; vale el resguardo de la solicitud",
+   "question": "¿Está tu empresa inscrita en el ROLECE o en el Registro de Contratistas de la Comunidad Valenciana, o ha presentado la solicitud antes del cierre?",
+   "cite": "PCAP p.10",
+   "proof": "Certificado de inscripción o acuse de recibo de la solicitud"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Póliza de responsabilidad civil general y patronal de 300.000 € por siniestro, sin franquicia, en vigor antes de la formalización y hasta la recepción",
+   "question": "¿Puedes contratar un seguro de responsabilidad civil de 300.000 € por siniestro y sin franquicia?",
+   "cite": "PCAP p.26–27",
+   "proof": "Póliza y recibo en vigor"
+  },
+  {
+   "id": "capacity",
+   "kind": "yesno",
+   "label": "Capacidad y prohibiciones",
+   "rule": "Capacidad de obrar, objeto social que cubra la ejecución de obras y no estar incursa en las prohibiciones del artículo 71 LCSP",
+   "question": "¿Tu objeto social cubre la ejecución de obras y no estás incursa en ninguna prohibición de contratar?",
+   "cite": "PCAP p.9 · PCAP p.13",
+   "proof": "Escritura de constitución y DEUC"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 100,
+   "formula": "proportional",
+   "how": "PE = 100 × (1 − ((Bmax − Bi)² / Bmax²)): cero puntos si ofreces el presupuesto base, 100 a la mayor baja, y el resto cae muy rápido (la mitad de la mayor baja da 75 puntos)",
+   "cite": "PCAP p.16–17 · ANX p.14–15",
+   "note": "El PCAP p.16 dice «se ponderarán proporcionalmente», pero la fórmula publicada en el ANX p.15 y en el PPT p.14 es cuadrática. El motor debe usar la cuadrática."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "two_bidders_pp": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.17–19",
+  "note": "RD 1098/2001: con un licitador, más del 25 % bajo el presupuesto; con dos, más de 20 puntos porcentuales entre ellas; con tres o cuatro o más, más de 10 puntos bajo la media (excluyendo la oferta más alta si supera la media en más de 10 puntos) y siempre más del 25 %. Plazo de 5 días hábiles para justificar."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 45,
+  "note": "Estimación: mediciones y precio de cinco capítulos, visita a la depuradora y preparación del DEUC y los anexos en un solo archivo"
+ },
+ "guarantee": {
+  "definitive_pct": 0,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.7 · ANX p.26"
+ },
+ "risk_flags": [
+  {
+   "id": "penalty",
+   "label": "Penalidad por demora con dos cifras distintas: 0,10 % diario (PCAP p.8) o 0,60 € por 1.000 € y día (PCAP p.31)",
+   "cite": "PCAP p.8 · PCAP p.31",
+   "weight": 3
+  },
+  {
+   "id": "formula",
+   "label": "Fórmula de precio cuadrática: quedarse a la mitad de la mayor baja solo da 75 puntos",
+   "cite": "ANX p.15",
+   "weight": 3
+  },
+  {
+   "id": "insurance",
+   "label": "Seguro de responsabilidad civil de 300.000 € sin franquicia antes de formalizar",
+   "cite": "PCAP p.26–27",
+   "weight": 2
+  },
+  {
+   "id": "deadline",
+   "label": "Dos meses de plazo en una depuradora en servicio, como condición esencial",
+   "cite": "PCAP p.8 · ANX p.3",
+   "weight": 2
+  },
+  {
+   "id": "modifications",
+   "label": "Modificaciones contradictorias entre el PCAP p.8 y el PCAP p.29",
+   "cite": "PCAP p.8 · PCAP p.29",
+   "weight": 1
+  },
+  {
+   "id": "subcontracting",
+   "label": "Subcontratación solo con autorización previa de la Mancomunidad",
+   "cite": "PCAP p.29",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "La solvencia está eximida; aun así el PCAP prevé el compromiso de medios externos del artículo 75.2 LCSP (Anexo IX)",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.13 · PCAP p.23 · PCAP p.29"
+ },
+ "specific_checks": [
+  {
+   "text": "La falta de justificación de los requisitos mínimos del documento técnico supone la exclusión de la oferta",
+   "cite": "PCAP p.2"
+  },
+  {
+   "text": "Una empresa no puede presentar más de una proposición ni figurar en más de una UTE; si lo hace, se rechazan todas",
+   "cite": "PCAP p.10–12"
+  },
+  {
+   "text": "El archivo único debe ir firmado electrónicamente con un sistema admitido por el artículo 10 de la Ley 39/2015",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "No se admiten variantes",
+   "cite": "PCAP p.17"
+  },
+  {
+   "text": "Una oferta por encima del presupuesto base se rechaza automáticamente",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "Hay que declarar si se pertenece a un grupo de empresas del artículo 42.1 del Código de Comercio",
+   "cite": "PCAP p.14"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Comprueba la inscripción en el ROLECE o en el registro autonómico y pide la póliza de 300.000 € sin franquicia",
+   "cite": "PCAP p.10 · PCAP p.26–27",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -8,
+   "task": "Visita la depuradora y mide cubierta, canales y bajantes; envía las preguntas por la Plataforma",
+   "cite": "PCAP p.11",
+   "help": "Lista de comprobación de la visita"
+  },
+  {
+   "when": -5,
+   "task": "Pide precio a andamios, suministrador de cubierta y gestor de residuos",
+   "cite": "ANX2 p.32",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -2,
+   "task": "Rellena el Anexo I, el DEUC, el Anexo III y la declaración de grupo (archivo único)",
+   "cite": "PCAP p.12–14",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -1,
+   "task": "Cierra el precio en la proposición económica, firma electrónicamente y presenta",
+   "cite": "PCAP p.14–15",
+   "help": "Baja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La penalidad por demora aparece como 0,10 % diario del precio en el PCAP p.8 y como 0,60 € por cada 1.000 € y día en el PCAP p.31",
+   "cite": "PCAP p.8 · PCAP p.31"
+  },
+  {
+   "text": "El PCAP p.8 dice que no procederá la modificación del contrato, pero el PCAP p.29 y el ANX p.20 prevén modificaciones por daños ocultos",
+   "cite": "PCAP p.8 · PCAP p.29 · ANX p.20"
+  },
+  {
+   "text": "El PCAP p.16 anuncia un reparto «proporcional» de las bajas, pero la fórmula publicada es cuadrática",
+   "cite": "PCAP p.16–17 · ANX p.15"
+  },
+  {
+   "text": "El PCAP p.5 da un presupuesto de 53.000,00 € sin aclarar si incluye IVA; el resumen del presupuesto confirma que son con IVA (43.801,65 € + 9.198,35 €)",
+   "cite": "PCAP p.5 · ANX2 p.32"
+  },
+  {
+   "text": "Se exige el Anexo IV cumplimentado, pero no se define ni aparece en las páginas incluidas",
+   "cite": "PCAP p.24"
+  },
+  {
+   "text": "El informe dice que la planta se puso en servicio en noviembre de 1998 y que han pasado «más de 37 años»",
+   "cite": "ANX p.3"
+  },
+  {
+   "text": "La casilla de «se ha percibido subvención» está marcada, aunque la financiación detallada es un reparto entre EPSAR y Mancomunidad",
+   "cite": "PCAP p.6–7"
+  },
+  {
+   "text": "El archivo del PPT es el mismo documento que el informe técnico adicional (mismo hash): no hay pliego de prescripciones técnicas separado",
+   "cite": "PPT p.1 · ANX p.1"
+  }
+ ]
+}

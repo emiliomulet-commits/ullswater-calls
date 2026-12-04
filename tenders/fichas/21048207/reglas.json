@@ -1,0 +1,377 @@
+{
+ "schema": 1,
+ "id": "21048207",
+ "reviewed": "2026-12-03",
+ "title": "Acondicionamiento del local Pagolar Aretoa en Laudio/Llodio",
+ "buyer": "Ayuntamiento de Laudio/Llodio",
+ "buyer_key": "Ayuntamiento de Laudio/Llodio - Junta de Gobierno Local",
+ "province": "Álava",
+ "cpv": "45453000",
+ "ref": "2026/4426",
+ "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso754631/es_doc/index.html",
+ "deadline": "2026-12-28",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-16",
+ "questions_cite": "PCAP p.17",
+ "opening_days": null,
+ "opening_cite": "El PCAP no indica la fecha de apertura (PCAP p.31)",
+ "platform": "Kontratazio Publikoa Euskadin / Contratación Pública en Euskadi",
+ "envelopes": 2,
+ "judgement_pts": 17,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Acondicionamiento del local Pagolar Aretoa (Landaluze 27)",
+   "budget": 312055.72,
+   "months": 6
+  }
+ ],
+ "lots_cite": "PCAP p.5 · PCAP p.12",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.5",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 600000,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios en el mejor de los 3 últimos ejercicios igual o superior a 600.000,00 €",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos ejercicios?",
+   "unit": "€",
+   "cite": "PCAP p.12",
+   "proof": "Cuentas anuales aprobadas y depositadas en el Registro Mercantil o registro oficial"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 300000,
+   "label": "Solvencia técnica",
+   "rule": "Obras de igual o similar naturaleza en los últimos 5 años, con importe anual acumulado en el año de mayor ejecución igual o superior a 300.000 € sin IVA",
+   "question": "¿Cuánto has facturado en obras similares en tu mejor año de los últimos 5 años?",
+   "unit": "€",
+   "cite": "PCAP p.12",
+   "proof": "Certificados de buena ejecución de clientes públicos o privados"
+  },
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación",
+   "rule": "Grupo C, subgrupo 4, categoría 2, como alternativa a la solvencia",
+   "question": "¿Tienes la clasificación C4 categoría 2 o superior?",
+   "cite": "PCAP p.13",
+   "proof": "Certificado de clasificación del ROLECE o registro autonómico"
+  },
+  {
+   "id": "new_manager",
+   "kind": "yesno",
+   "label": "Empresa nueva",
+   "rule": "Con menos de 5 años, si no acredita obras, puede adscribir un encargado que haya ejecutado al menos 3 obras de 300.000 € o más en los últimos 5 años",
+   "question": "Si tu empresa tiene menos de 5 años y no puede acreditar obras, ¿tienes un encargado con al menos 3 obras de 300.000 € o más en los últimos 5 años?",
+   "cite": "PCAP p.12",
+   "proof": "CV y vida laboral del encargado"
+  },
+  {
+   "id": "registry",
+   "kind": "yesno",
+   "label": "Registro",
+   "rule": "Inscripción en el Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público o en el Registro de la Comunidad Autónoma de Euskadi, o solicitud anterior al cierre",
+   "question": "¿Estás inscrito o has presentado la solicitud de inscripción antes del cierre?",
+   "cite": "PCAP p.12 · PCAP p.24",
+   "proof": "Certificado o acuse de recibo de la solicitud"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguros",
+   "rule": "Responsabilidad civil de 600.000 €, sin sublímite general por víctima salvo patronal y cruzada de 180.000 € como mínimo",
+   "question": "¿Puedes contratar una responsabilidad civil de 600.000 € con las coberturas exigidas?",
+   "cite": "PCAP p.6–7",
+   "proof": "Póliza y recibo"
+  },
+  {
+   "id": "rea",
+   "kind": "yesno",
+   "label": "REA si subcontratas",
+   "rule": "Si se declara intención de subcontratar, hay que estar inscrito en el Registro de Empresas Acreditadas",
+   "question": "Si vas a subcontratar, ¿estás inscrito en el REA?",
+   "cite": "PCAP p.9",
+   "proof": "Certificado del REA"
+  }
+ ],
+ "classification": {
+  "group": "C",
+  "subgroup": "4",
+  "category": "2",
+  "required": false,
+  "cite": "PCAP p.13"
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 58,
+   "formula": "linear_min",
+   "how": "0 puntos si ofreces el presupuesto base; máximo para la oferta válida más baja. P = [(PB − OV) / (PB − OB)] × 58,00. PB es el mayor entre el presupuesto base y la media de las ofertas admitidas multiplicada por 1,10; OB es la oferta válida más baja",
+   "cite": "PCAP p.13–14"
+  },
+  {
+   "id": "stage",
+   "kind": "choice",
+   "name": "Escenario desmontable",
+   "pts": 10,
+   "question": "¿Incluyes sin coste el escenario móvil desmontable?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.14"
+  },
+  {
+   "id": "projector",
+   "kind": "choice",
+   "name": "Proyector",
+   "pts": 6,
+   "question": "¿Incluyes sin coste el proyector de 200 pulgadas?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 6
+    }
+   ],
+   "cite": "PCAP p.14"
+  },
+  {
+   "id": "wireless",
+   "kind": "choice",
+   "name": "Detección inalámbrica",
+   "pts": 4,
+   "question": "¿Ejecutas los sistemas de detección sin cables?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 4
+    }
+   ],
+   "cite": "PCAP p.14"
+  },
+  {
+   "id": "equality",
+   "kind": "choice",
+   "name": "Igualdad",
+   "pts": 5,
+   "question": "¿Cuántas mujeres participarán directamente en la obra?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "1 mujer",
+     "pts": 2.5
+    },
+    {
+     "label": "2 o más mujeres",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.14"
+  },
+  {
+   "id": "quality",
+   "kind": "judgement",
+   "name": "Calidad del proyecto",
+   "pts": 17,
+   "how": "Planificación de obra: fases (10); tráfico (3); zona peatonal (2); gestión ambiental (2). Memoria de máximo 20 páginas y fuente mínima de 10",
+   "cite": "PCAP p.13–16"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 15,
+  "single_pct": 30,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.14–15",
+  "note": "Con 3 o más ofertas: precio más de un 15 % inferior a la media y 30 puntos o más en los demás criterios. Con 2: más de un 25 % inferior a la otra y 30 puntos o más. Con 1: más de un 30 % inferior al presupuesto y 30 puntos o más. El pliego no da una tasa de aceptación; usamos 0,5 como supuesto."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 80,
+  "note": "Estimación: visita, petición de precios, memoria de 20 páginas, BC3 y revisión de anexos"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.6"
+ },
+ "risk_flags": [
+  {
+   "id": "ss_price",
+   "label": "Bajar los precios unitarios de Seguridad y Salud supone el rechazo de la oferta",
+   "cite": "PCAP p.6",
+   "weight": 3
+  },
+  {
+   "id": "improvements",
+   "label": "Las mejoras se ofrecen sin coste y sin ampliar plazo: escenario 10, proyector 6 y detección 4",
+   "cite": "PCAP p.14",
+   "weight": 2
+  },
+  {
+   "id": "equality",
+   "label": "Contratar mujeres en el 25 % de las nuevas contrataciones es condición especial esencial",
+   "cite": "PCAP p.7–8",
+   "weight": 3
+  },
+  {
+   "id": "no_revision",
+   "label": "No hay revisión de precios en 6 meses",
+   "cite": "PCAP p.6",
+   "weight": 1
+  },
+  {
+   "id": "guarantee_base",
+   "label": "Garantía definitiva del 5 % del presupuesto base: 15.602,79 €",
+   "cite": "PCAP p.6",
+   "weight": 1
+  },
+  {
+   "id": "rea",
+   "label": "Si se declara subcontratación, el REA es obligatorio y su ausencia excluye",
+   "cite": "PCAP p.9",
+   "weight": 2
+  },
+  {
+   "id": "formula",
+   "label": "La fórmula del precio usa como PB el mayor entre el presupuesto base y la media por 1,10",
+   "cite": "PCAP p.13–14",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "No se prohíbe la integración de solvencia; además, la clasificación C4 categoría 2 puede sustituir la solvencia. En UTE se acumulan clasificaciones o características de solvencia",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.12–13 · PCAP p.28–29"
+ },
+ "specific_checks": [
+  {
+   "text": "No bajes los precios unitarios del capítulo de Seguridad y Salud: la oferta se rechaza",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "No incluyas precio ni datos que permitan deducirlo en el Sobre A",
+   "cite": "PCAP p.15"
+  },
+  {
+   "text": "La memoria técnica no puede pasar de 20 páginas y la fuente mínima es 10",
+   "cite": "PCAP p.15"
+  },
+  {
+   "text": "Si declaras subcontratación, necesitas el REA antes del cierre",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "La contratación de mujeres en al menos el 25 % de las nuevas contrataciones es condición especial esencial",
+   "cite": "PCAP p.7–8"
+  },
+  {
+   "text": "Las mejoras se ofrecen dentro del precio y sin ampliar el plazo",
+   "cite": "PCAP p.14"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -14,
+   "task": "Comprueba la clasificación C4 categoría 2 o la solvencia de 600.000 € y 300.000 €, y la inscripción en el registro",
+   "cite": "PCAP p.12–13",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -12,
+   "task": "Último día para enviar preguntas por la Plataforma sobre mejoras, fórmula y clasificación",
+   "cite": "PCAP p.17",
+   "help": "Preguntas sugeridas"
+  },
+  {
+   "when": -10,
+   "task": "Visita el local y pide precios a instaladores, albañilería, aislamientos, acabados, escenario y proyector",
+   "cite": "PCAP p.13–15",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -7,
+   "task": "Redacta la memoria técnica de máximo 20 páginas con planning, tráfico, zona peatonal y gestión ambiental",
+   "cite": "PCAP p.15–16",
+   "help": "Guía de la memoria técnica"
+  },
+  {
+   "when": -4,
+   "task": "Cierra el BC3, los precios unitarios, las mejoras y las mujeres que se adscriben a la obra",
+   "cite": "PCAP p.16",
+   "help": "Baja recomendada"
+  },
+  {
+   "when": -2,
+   "task": "Firma los anexos, confirma los seguros y prepara la garantía definitiva de 15.602,79 €",
+   "cite": "PCAP p.6 · PCAP p.27–33",
+   "help": "Checklist de la oferta"
+  },
+  {
+   "when": -1,
+   "task": "Revisa que no hay precio en el Sobre A y presenta los dos sobres electrónicos",
+   "cite": "PCAP p.25–27",
+   "help": "Checklist de la oferta"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El criterio de mejoras se titula 20 puntos, pero el texto dice «hasta veinticinco (25)»; los tres conceptos suman 20",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "La fórmula del precio dice que una oferta sin rebaja obtiene 0 puntos, pero PB puede ser la media por 1,10 y superar el presupuesto base, lo que daría puntos positivos",
+   "cite": "PCAP p.13–14"
+  },
+  {
+   "text": "El Anexo II.6 cita el expediente 2025/4281 y otro objeto (parking en San Martín)",
+   "cite": "PCAP p.73"
+  },
+  {
+   "text": "El Anexo II.8 cita un contrato de servicios y el expediente X/XXX/XXX",
+   "cite": "PCAP p.75"
+  },
+  {
+   "text": "La cláusula 21.6 dice que no hay adscripción obligatoria de medios, pero el Sobre A exige el Anexo II.2 de compromiso de adscripción",
+   "cite": "PCAP p.13 · PCAP p.15"
+  },
+  {
+   "text": "La clasificación exigida es C4 categoría 2; en la clasificación oficial C4 es carpintería de madera, lo que puede ser un error para una obra de acondicionamiento general",
+   "cite": "PCAP p.13"
+  },
+  {
+   "text": "El detalle de la cláusula 33 de penalidades no está entre las páginas recibidas",
+   "cite": "PCAP p.9"
+  }
+ ]
+}

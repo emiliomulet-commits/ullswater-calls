@@ -1,0 +1,273 @@
+{
+ "schema": 1,
+ "id": "21027173",
+ "reviewed": "2026-12-02",
+ "title": "Asfaltado de varias calles de Olivares (Sevilla)",
+ "buyer": "Ayuntamiento de Olivares",
+ "buyer_key": "Alcaldía del Ayuntamiento de Olivares",
+ "province": "Sevilla",
+ "cpv": "45233251",
+ "ref": "2026/CTT_01/000021",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=i6fVohsvpsryoM4us5k4vw%3D%3D",
+ "deadline": "2026-12-21",
+ "deadline_time": "12:30",
+ "questions_until": "2026-12-09",
+ "questions_cite": "PCAP p.10",
+ "opening_days": null,
+ "opening_cite": "La mesa abre el sobre A y valora en el mismo acto (PCAP p.12)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Asfaltado de las calles Manolete, Sánchez Mejías, El Palomar, Hispania, Itálica y Avenida de Europa",
+   "budget": 110252.48,
+   "months": 2
+  }
+ ],
+ "lots_cite": "PCAP p.2 · PCAP p.5",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.5",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 200000,
+   "label": "Solvencia económica",
+   "rule": "Facturación de 200.000 € en el mejor de los 3 últimos años; también vale un patrimonio neto de 200.000 € o un seguro de responsabilidad civil de 500.000 € con 10 años de vigencia",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos?",
+   "unit": "€",
+   "cite": "PCAP p.8",
+   "proof": "Cuentas anuales depositadas o inscripción en el ROLECE"
+  },
+  {
+   "id": "works",
+   "kind": "yesno",
+   "label": "Obras similares",
+   "rule": "Relación de obras ejecutadas en los últimos 5 años con certificados de buena ejecución (importe, fechas y lugar)",
+   "question": "¿Puedes acreditar obras de pavimentación o similares en los últimos 5 años con certificados de tus clientes?",
+   "cite": "PCAP p.8",
+   "proof": "Certificados de buena ejecución de los clientes"
+  },
+  {
+   "id": "staff",
+   "kind": "yesno",
+   "label": "Medios técnicos y materiales",
+   "rule": "Declaración del personal técnico, titulaciones, medidas de gestión ambiental, plantilla media de los 3 últimos años y maquinaria disponible",
+   "question": "¿Puedes declarar y documentar el personal técnico, la plantilla y la maquinaria que dedicarás a la obra?",
+   "cite": "PCAP p.9",
+   "proof": "Títulos, plantilla media y relación de maquinaria"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil (alternativo)",
+   "rule": "500.000 € por riesgos profesionales con vigencia mínima de 10 años, como medio alternativo al volumen de negocio",
+   "question": "¿Tienes un seguro de responsabilidad civil de 500.000 € con al menos 10 años de vigencia?",
+   "cite": "PCAP p.8",
+   "proof": "Póliza y recibo"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Precio",
+   "pts": 70,
+   "formula": "linear_min",
+   "how": "70 × (presupuesto base − tu oferta) / (presupuesto base − la oferta más baja); 0 puntos si ofreces el presupuesto base sin baja",
+   "cite": "PCAP p.10–11"
+  },
+  {
+   "id": "deadline_reduction",
+   "kind": "choice",
+   "name": "Reducción del plazo de ejecución",
+   "pts": 30,
+   "question": "¿En cuántos días puedes ejecutar la obra (el plazo del proyecto es de 60 días)?",
+   "options": [
+    {
+     "label": "60 días (el plazo del proyecto), sin reducción",
+     "pts": 0
+    },
+    {
+     "label": "50 días",
+     "pts": 10
+    },
+    {
+     "label": "45 días",
+     "pts": 15
+    },
+    {
+     "label": "40 días",
+     "pts": 20
+    },
+    {
+     "label": "30 días o menos",
+     "pts": 30
+    }
+   ],
+   "note": "El pliego solo dice que se da la máxima puntuación al plazo más corto y que «el resto se otorgará proporcionalmente», sin fórmula ni plazo mínimo: estos tramos son nuestra interpretación. Conviene preguntar antes de fijar el plazo.",
+   "cite": "PCAP p.11"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.11–12",
+  "note": "Con 1 oferta, más de 25 puntos porcentuales por debajo del presupuesto base; con 2, más de 20 respecto a la otra; con 3, más de 10 respecto a la media (excluyendo la más alta si supera la media en más de 10); con 4 o más, también 10 con recálculo. Hay 5 días hábiles para justificar."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 60,
+  "note": "Estimación: visita a las seis calles, mediciones, precios de aglomerado, señalización y residuos, y la oferta del Anexo II"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.3 · PCAP p.6"
+ },
+ "risk_flags": [
+  {
+   "id": "deadline",
+   "label": "Los 30 puntos del plazo se comprometen como obligación esencial; incumplirlos cuesta 0,60 € por 1.000 € y día y puede resolver el contrato",
+   "cite": "PCAP p.11 · PCAP p.15 · PCAP p.18",
+   "weight": 3
+  },
+  {
+   "id": "budget",
+   "label": "Presupuesto base contradictorio: 106.966,00 € en la cláusula 5 frente a 110.252,48 € en el cuadro y en el proyecto",
+   "cite": "PCAP p.3 · PCAP p.6",
+   "weight": 3
+  },
+  {
+   "id": "payroll",
+   "label": "Nóminas al día: un retraso de más de 2 meses es causa de resolución y bloquea el pago de la factura",
+   "cite": "PCAP p.13 · PCAP p.15",
+   "weight": 2
+  },
+  {
+   "id": "subcontract",
+   "label": "Subcontratación solo parcial y de prestaciones accesorias; penalidad por el importe subcontratado",
+   "cite": "PCAP p.16–18",
+   "weight": 1
+  },
+  {
+   "id": "solvency",
+   "label": "La solvencia económica de 200.000 € supera el límite legal de 1,5 veces el valor estimado (165.378,72 €)",
+   "cite": "PCAP p.8",
+   "weight": 1
+  },
+  {
+   "id": "program",
+   "label": "Sin programa de trabajo en 30 días no se cursan las certificaciones y no hay intereses de demora",
+   "cite": "PCAP p.15–16",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "El artículo 75.2 LCSP permite apoyarse en medios de otras empresas con compromiso escrito, que se aporta en el requerimiento previo a la adjudicación",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.8 · PCAP p.10 · PCAP p.12"
+ },
+ "specific_checks": [
+  {
+   "text": "Una empresa no puede presentar más de una proposición ni figurar en dos uniones temporales; si lo hace, se rechazan todas",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "En UTE, cada empresa debe acreditar por sí misma personalidad, capacidad y solvencia",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "Hay que presentar el Plan de Seguridad y Salud, basado en el estudio del proyecto, antes de empezar la obra",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "El plazo que ofertes en el Anexo II se convierte en obligación esencial y se penaliza si no se cumple",
+   "cite": "PCAP p.15 · PCAP p.24"
+  },
+  {
+   "text": "La oferta no puede superar el presupuesto base de licitación",
+   "cite": "PCAP p.11"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -18,
+   "task": "Comprobar la solvencia (200.000 € de facturación o clasificación) y la línea de aval del 5 %",
+   "cite": "PCAP p.8",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -17,
+   "task": "Recorrer las seis calles y comprobar accesos, vados y estado del firme",
+   "cite": "PCAP p.5",
+   "help": ""
+  },
+  {
+   "when": -12,
+   "task": "Enviar las preguntas por la Plataforma: fórmula del plazo y presupuesto base aplicable",
+   "cite": "PCAP p.10",
+   "help": ""
+  },
+  {
+   "when": -10,
+   "task": "Pedir precios de aglomerado, pintura reflexiva y gestor de residuos",
+   "cite": "ANX p.118",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -5,
+   "task": "Rellenar el Anexo I y el Anexo II con precio y plazo",
+   "cite": "PCAP p.23–24",
+   "help": "Plantilla de la oferta"
+  },
+  {
+   "when": -1,
+   "task": "Firmar electrónicamente y presentar el archivo A en la Plataforma",
+   "cite": "PCAP p.10",
+   "help": ""
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El presupuesto base aparece como 106.966,00 € en la cláusula 5 y como 110.252,48 € en el cuadro resumen, en el proyecto y en el anuncio; la fórmula del precio usa el «presupuesto base»",
+   "cite": "PCAP p.3 · PCAP p.6 · ANX p.11"
+  },
+  {
+   "text": "La tabla de la cláusula 5 cruza las columnas: pone «presupuesto base (IVA incluido) 110.252,48 €» y «valor estimado (IVA excluido) 133.405,50 €»",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "El PCAP dice que los costes directos coinciden con el PEM, pero el proyecto da 81.995,36 € de directos y 10.653,78 € de indirectos sobre 92.649,14 €",
+   "cite": "PCAP p.6 · ANX p.56"
+  },
+  {
+   "text": "La solvencia económica exige 200.000 € de facturación, por encima de 1,5 veces el valor estimado (165.378,72 €), límite que el propio pliego cita",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "El criterio de plazo vale 30 puntos pero no se da la fórmula de reparto ni un plazo mínimo admitido",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "El cuadro dice «duración (incl prórroga): 2 meses» y deja en blanco la casilla de la prórroga",
+   "cite": "PCAP p.2"
+  },
+  {
+   "text": "El pliego de prescripciones técnicas publicado y el proyecto técnico son el mismo archivo de 127 páginas",
+   "cite": "PPT p.2 · ANX p.2"
+  }
+ ]
+}

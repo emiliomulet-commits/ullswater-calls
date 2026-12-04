@@ -1,0 +1,288 @@
+{
+ "schema": 1,
+ "id": "21027181",
+ "reviewed": "2026-12-02",
+ "title": "Construcción de la EDAR de Táliga y conexión al emisario",
+ "buyer": "Consorcio de Gestión Medioambiental PROMEDIO",
+ "buyer_key": "Consorcio de Gestión de Servicios Medioambientales de Badajoz",
+ "province": "Badajoz",
+ "cpv": "45252100",
+ "ref": "DEPU_FI/2026/O/060",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=dLawmOmjSt9%2FP7lJ7Fu0SA%3D%3D",
+ "deadline": "2026-12-22",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.13 (no fija plazo para preguntas)",
+ "opening_days": null,
+ "opening_cite": "La cláusula 20 del PCAP no viene en las páginas recibidas",
+ "platform": "Plataforma de Licitación Electrónica de la Diputación de Badajoz",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "EDAR de Táliga y conexión al emisario existente",
+   "budget": 813456.94,
+   "months": 6.5
+  }
+ ],
+ "lots_cite": "ANX p.1–2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.5 · ANX p.2",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación",
+   "rule": "Grupo E, subgrupo 1, categoría 4 (obras hidráulicas de abastecimiento y saneamiento de 840.000 a 2.400.000 € al año), obligatoria",
+   "question": "¿Tiene tu empresa la clasificación E-1 categoría 4 en vigor?",
+   "cite": "ANX p.9",
+   "proof": "Certificado de clasificación del ROLECE o del Registro de Licitadores de Extremadura"
+  },
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 976148.33,
+   "label": "Solvencia económica",
+   "rule": "Volumen de negocio del mejor de los 3 últimos años de al menos 976.148,33 € (100 % del valor estimado), solo si se acude por solvencia en vez de por clasificación",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "ANX p.28",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "works",
+   "kind": "yesno",
+   "label": "Obras similares",
+   "rule": "Relación de obras de depuración o hidráulicas ejecutadas; el Anexo V remite a los criterios marcados y no concreta la cifra en las páginas recibidas",
+   "question": "¿Puedes acreditar obras de depuración o hidráulicas con certificados de buena ejecución?",
+   "cite": "ANX p.28–30",
+   "proof": "Certificados de buena ejecución de los clientes"
+  },
+  {
+   "id": "registry",
+   "kind": "yesno",
+   "label": "Registro de licitadores",
+   "rule": "Inscripción en el ROLECE o en el Registro de Licitadores de Extremadura en la fecha final de presentación (vale el acuse de solicitud con declaración responsable)",
+   "question": "¿Estás inscrito en el ROLECE o en el Registro de Licitadores de Extremadura, o has presentado la solicitud antes del cierre?",
+   "cite": "PCAP p.13",
+   "proof": "Certificado de inscripción o acuse de la solicitud más Anexo VII"
+  }
+ ],
+ "classification": {
+  "group": "E",
+  "subgroup": "1",
+  "category": "4",
+  "required": true,
+  "cite": "ANX p.9"
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 60,
+   "formula": "proportional",
+   "how": "La oferta más baja se lleva los 60 puntos; el resto, proporcional a su precio respecto al más bajo",
+   "cite": "ANX p.22"
+  },
+  {
+   "id": "certificate",
+   "kind": "choice",
+   "name": "Certificado de control volumétrico del efluente",
+   "pts": 20,
+   "question": "¿Te comprometes a aportar el certificado de instalación y medición de los caudalímetros según la Orden TED/1191/2024 y su revisión al año?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 20
+    }
+   ],
+   "cite": "ANX p.24 · ANX p.27"
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 20,
+   "question": "¿Cuántos años de garantía ofreces por encima del año mínimo?",
+   "options": [
+    {
+     "label": "1 año (el mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "1 año y medio",
+     "pts": 10
+    },
+    {
+     "label": "2 años o más",
+     "pts": 20
+    }
+   ],
+   "cite": "ANX p.24",
+   "note": "El reparto real depende del umbral de saciedad US = 1,25 × Tmedio (media de las garantías ofertadas); las opciones son nuestra lectura, el pliego no da la tabla exacta"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "ANX p.24",
+  "note": "El Anexo III fija un umbral de temeridad, pero el fragmento recibido no lo concreta. Los 10 puntos porcentuales son un valor de ejemplo; si la baja anormal se admite y ganas, se exige garantía del 10 %"
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 120,
+  "note": "Estimación: estudio de costes del proyecto, visita a Táliga y oferta en un único sobre, sin memoria técnica"
+ },
+ "guarantee": {
+  "definitive_pct": null,
+  "abnormal_extra_pct": 10,
+  "provisional_pct": null,
+  "cite": "ANX p.24",
+  "note": "El pliego remite la garantía definitiva a la cláusula 23, que no viene en las páginas recibidas; la complementaria por baja anormal es del 10 % (artículo 107.2 LCSP)"
+ },
+ "risk_flags": [
+  {
+   "id": "classification",
+   "label": "Clasificación E-1 categoría 4 obligatoria: no se suple con medios externos",
+   "cite": "ANX p.9 · PCAP p.12",
+   "weight": 3
+  },
+  {
+   "id": "warranty",
+   "label": "Los años de garantía ofertados se aplican a todas las obras e instalaciones y son obligación contractual",
+   "cite": "ANX p.24",
+   "weight": 3
+  },
+  {
+   "id": "abnormal",
+   "label": "Si la baja es anormal y se admite, garantía del 10 %",
+   "cite": "ANX p.24",
+   "weight": 2
+  },
+  {
+   "id": "deadline",
+   "label": "6 meses y medio para una EDAR completa y su conexión",
+   "cite": "ANX p.2 · PPT p.1",
+   "weight": 2
+  },
+  {
+   "id": "eu",
+   "label": "Obligaciones DNSH, climate proofing y publicidad FEDER; su incumplimiento puede resolver el contrato",
+   "cite": "ANX p.3 · ANX p.51–52",
+   "weight": 2
+  },
+  {
+   "id": "penalty",
+   "label": "Penalidad del 0,50 % del presupuesto (4.067,28 €) por cada incumplimiento de las condiciones especiales",
+   "cite": "ANX p.18",
+   "weight": 2
+  },
+  {
+   "id": "turnover",
+   "label": "Solvencia económica de 976.148,33 € si no se tiene clasificación",
+   "cite": "ANX p.28",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la integración de solvencia con medios externos (artículo 75 LCSP), pero la falta de clasificación no se puede suplir así",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.12 · PCAP p.19 · ANX p.40–42"
+ },
+ "specific_checks": [
+  {
+   "text": "Si no tienes clasificación E-1 categoría 4, no puedes ofertar sola: la integración de solvencia no sustituye la clasificación",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "El .xlsx de la oferta y el PDF del Anexo IV deben coincidir; si no, vale el PDF",
+   "cite": "PCAP p.22"
+  },
+  {
+   "text": "No cumplimentar la casilla del certificado de caudalímetros en el Anexo IV supone 0 puntos en ese criterio",
+   "cite": "ANX p.24"
+  },
+  {
+   "text": "Los años de garantía que ofrezcas obligan a todas las obras e instalaciones durante ese plazo",
+   "cite": "ANX p.24"
+  },
+  {
+   "text": "Hay que firmar la declaración DNSH y respetar el climate proofing; el incumplimiento puede resolver el contrato",
+   "cite": "ANX p.51–52"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -18,
+   "task": "Comprueba la clasificación E-1 categoría 4 o busca socio de UTE clasificado",
+   "cite": "ANX p.9",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -15,
+   "task": "Visita la parcela y pide ofertas a equipos de proceso, electricidad y caudalímetros",
+   "cite": "ANX p.5",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -10,
+   "task": "Rellena el Anexo VI, el Anexo VII y la declaración de subcontratación (Anexo VIII)",
+   "cite": "PCAP p.18–21",
+   "help": "Checklist de la oferta"
+  },
+  {
+   "when": -6,
+   "task": "Decide la baja y los años de garantía que vas a ofrecer",
+   "cite": "ANX p.22–24",
+   "help": "Baja recomendada"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el Anexo IV y comprueba que el .xlsx y el PDF coinciden",
+   "cite": "PCAP p.22 · ANX p.27",
+   "help": "Modelo de proposición económica"
+  },
+  {
+   "when": -1,
+   "task": "Firma electrónicamente y presenta en la Plataforma de la Diputación antes de las 14:00",
+   "cite": "PCAP p.15–17",
+   "help": "Instrucciones de presentación (Anexo XII)"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El plazo de ejecución se fija en el Anexo I, pero el fragmento recibido no lo muestra; la ficha del anuncio indica 6 meses y medio",
+   "cite": "ANX p.2 · PPT p.1"
+  },
+  {
+   "text": "El Anexo I dice que solo se atiende al precio, pero el Anexo III añade 40 puntos de compromisos (certificado y garantía)",
+   "cite": "ANX p.9 · ANX p.22"
+  },
+  {
+   "text": "El umbral de baja anormal se anuncia en el Anexo III pero no se concreta en el fragmento recibido",
+   "cite": "ANX p.24"
+  },
+  {
+   "text": "La fórmula de puntuación de la garantía por debajo del umbral de saciedad US = 1,25 × Tmedio no se detalla",
+   "cite": "ANX p.24"
+  },
+  {
+   "text": "La cláusula 23 (garantía definitiva) y la cláusula 43 (revisión de precios) no vienen en las páginas recibidas",
+   "cite": "PCAP p.2–3"
+  }
+ ]
+}

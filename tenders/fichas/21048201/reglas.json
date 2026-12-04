@@ -1,0 +1,338 @@
+{
+ "schema": 1,
+ "id": "21048201",
+ "reviewed": "2026-12-03",
+ "title": "Reforma de la terraza sur de la residencia de mayores Sancti Spiritus, en Bermeo",
+ "buyer": "Ayuntamiento de Bermeo",
+ "buyer_key": "Ayuntamiento de Bermeo-Alcalde",
+ "province": "Bizkaia",
+ "cpv": "45453100",
+ "ref": "KON_IS_0009_2026",
+ "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso767909/es_doc/index.html",
+ "deadline": "2026-12-22",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-12",
+ "questions_cite": "PCAP p.8",
+ "opening_days": null,
+ "opening_cite": "PCAP p.23: la fecha de apertura se publica en el perfil del contratante",
+ "platform": "Plataforma de Contratación Pública de Euskadi",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Terraza sur de la residencia de mayores Sancti Spiritus (Bermeo)",
+   "budget": 97681.18,
+   "months": 2
+  }
+ ],
+ "lots_cite": "PCAP p.2 · PCAP p.4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "registry",
+   "kind": "yesno",
+   "label": "Registro de licitadores",
+   "rule": "Estar inscrito en el ROLECE o en el Registro de Contratistas de Euskadi, o haber presentado la solicitud antes del cierre con el justificante",
+   "question": "¿Está tu empresa inscrita en el ROLECE o en el Registro de Contratistas de Euskadi (o has presentado la solicitud antes del cierre)?",
+   "cite": "PCAP p.6",
+   "proof": "Certificado de inscripción o recibí de la solicitud con la documentación"
+  },
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.8,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los últimos 3 años de al menos 175.826,13 €, que es 1,5 veces el valor estimado (117.217,42 €) y equivale a 1,8 veces el presupuesto base",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los últimos tres?",
+   "unit": "€",
+   "cite": "PCAP p.6–7",
+   "proof": "Declaración responsable (Anexo VI); el Ayuntamiento consulta las cuentas depositadas"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.84,
+   "label": "Solvencia técnica",
+   "rule": "Obras similares del mejor año de los últimos 5 por al menos 82.052,19 €, que es el 70 % del valor estimado",
+   "question": "¿Cuánto has facturado en obras de reforma o edificación en tu mejor año de los últimos cinco?",
+   "unit": "€",
+   "cite": "PCAP p.7",
+   "proof": "Lista de trabajos (Anexo VII) y certificados del cliente público o privado"
+  },
+  {
+   "id": "technical_solvency",
+   "kind": "yesno",
+   "label": "Medios para ejecutar la obra",
+   "rule": "El pliego no exige equipo mínimo ni programa de trabajo: solo capacidad y solvencia",
+   "question": "¿Tienes medios propios o subcontratas comprometidas para ejecutar la obra en dos meses?",
+   "cite": "PCAP p.11",
+   "proof": "Declaración responsable"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 70,
+   "formula": "proportional",
+   "k_pct": 5,
+   "single_k_pct": null,
+   "how": "0 puntos si ofreces el precio de licitación; si la mayor baja supera el 5 %, Pi = 70 × (Bi/Bm), proporcional a la baja mayor; si ninguna llega al 5 %, Pi = 70 × (Bi/5)",
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "quality",
+   "kind": "choice",
+   "name": "Certificados de calidad y seguridad",
+   "pts": 10,
+   "question": "¿Qué certificados de calidad y de seguridad laboral tienes en vigor?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "Solo ISO 9001 o UNE 166002 (o equivalente)",
+     "pts": 5
+    },
+    {
+     "label": "Solo ISO 45001 (o equivalente)",
+     "pts": 5
+    },
+    {
+     "label": "ISO 9001/UNE 166002 e ISO 45001",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "environment",
+   "kind": "choice",
+   "name": "Certificados ambientales",
+   "pts": 10,
+   "question": "¿Qué certificados ambientales tienes en vigor?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "Solo uno: EMAS o ISO 14001 (o equivalente)",
+     "pts": 5
+    },
+    {
+     "label": "EMAS e ISO 14001",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.10–11"
+  },
+  {
+   "id": "deadline_cut",
+   "kind": "choice",
+   "name": "Reducción del plazo de ejecución",
+   "pts": 10,
+   "question": "¿Cuántas semanas puedes reducir los 2 meses de plazo?",
+   "options": [
+    {
+     "label": "Ninguna (2 meses)",
+     "pts": 0,
+     "months": 2
+    },
+    {
+     "label": "Una semana",
+     "pts": 5,
+     "months": 1.75
+    },
+    {
+     "label": "Dos semanas o más",
+     "pts": 10,
+     "months": 1.5
+    }
+   ],
+   "cite": "PCAP p.11"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 20,
+  "single_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.11 · PCAP p.25",
+  "note": "Ojo: el pliego no compara con la media de las ofertas. Fija un umbral absoluto: es anormal una baja superior al 20 % sobre el precio de licitación sin IVA, haya las ofertas que haya. Hay 5 días hábiles para justificarla."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 50,
+  "note": "Estimación: medición y presupuesto de la terraza, visita, precios de cerrajería, ventilación y pavimentos y reunión de certificados"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.19",
+  "note": "El pliego no prevé garantía complementaria para las ofertas anormalmente bajas"
+ },
+ "risk_flags": [
+  {
+   "id": "iso",
+   "label": "20 de los 100 puntos dependen de certificados ISO y EMAS que la pyme puede no tener",
+   "cite": "PCAP p.10–11",
+   "weight": 3
+  },
+  {
+   "id": "abnormal",
+   "label": "Umbral de temeridad fijo en el 20 % de baja y solo 5 días hábiles para justificar",
+   "cite": "PCAP p.11 · PCAP p.25",
+   "weight": 2
+  },
+  {
+   "id": "modifications",
+   "label": "Modificaciones obligatorias de hasta el 20 % del precio (19.536,24 €)",
+   "cite": "PCAP p.12–13",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por retraso y mala ejecución; resolución al alcanzar el 5 % del precio en penalidades",
+   "cite": "PCAP p.35",
+   "weight": 2
+  },
+  {
+   "id": "deadline_offer",
+   "label": "La reducción de plazo ofertada pasa a ser obligación contractual",
+   "cite": "PCAP p.11 · PCAP p.13–14",
+   "weight": 2
+  },
+  {
+   "id": "funding",
+   "label": "Contrato condicionado al crédito y a una subvención de ENAGAS",
+   "cite": "PCAP p.5",
+   "weight": 1
+  },
+  {
+   "id": "tests",
+   "label": "Ensayos y control de calidad a cargo del contratista hasta el 1 % del presupuesto",
+   "cite": "PCAP p.14 · PCAP p.32",
+   "weight": 1
+  },
+  {
+   "id": "language",
+   "label": "Señalización e impresos bilingües y obligaciones de accesibilidad",
+   "cite": "PCAP p.15 · PCAP p.29",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite integrar la solvencia con medios externos (art. 75 LCSP) mediante declaración responsable",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.9 · PCAP p.20 · PCAP p.33"
+ },
+ "specific_checks": [
+  {
+   "text": "Hay que usar el modelo del Anexo III: modificarlo supone quedar fuera de la licitación",
+   "cite": "PCAP p.9 · PCAP p.21–22"
+  },
+  {
+   "text": "Un único archivo electrónico y todos los documentos firmados digitalmente",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "La oferta no puede superar el presupuesto base de licitación",
+   "cite": "PCAP p.22"
+  },
+  {
+   "text": "Si marcas documentos como confidenciales hay que identificarlos expresamente; el precio nunca puede ser confidencial",
+   "cite": "PCAP p.22"
+  },
+  {
+   "text": "Una empresa no puede presentarse sola y formando parte de una UTE a la vez",
+   "cite": "PCAP p.20"
+  },
+  {
+   "text": "La inscripción en el registro de licitadores (o la solicitud con justificante) debe ser anterior al cierre",
+   "cite": "PCAP p.6"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -18,
+   "task": "Comprobar la inscripción en el ROLECE o en el Registro de Contratistas de Euskadi (o presentar la solicitud)",
+   "cite": "PCAP p.6",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -10,
+   "task": "Enviar las preguntas por correo (último día con respuesta garantizada)",
+   "cite": "PCAP p.8",
+   "help": "Consulta sugerida: EMAS + ISO 14001 y certificados de la UTE"
+  },
+  {
+   "when": -8,
+   "task": "Reunir los certificados ISO 9001/UNE 166002, ISO 45001, EMAS e ISO 14001 en vigor",
+   "cite": "PCAP p.10–11",
+   "help": "Lista de lo que puntúa"
+  },
+  {
+   "when": -5,
+   "task": "Cerrar precios de cerrajería, ventilación, pavimentos y pintura y fijar la baja",
+   "cite": "PCAP p.4 · PCAP p.10",
+   "help": "Baja recomendada"
+  },
+  {
+   "when": -2,
+   "task": "Rellenar el Anexo I y el Anexo III y firmarlos digitalmente",
+   "cite": "PCAP p.9 · PCAP p.21",
+   "help": "Checklist de la oferta"
+  },
+  {
+   "when": -1,
+   "task": "Presentar el archivo único en la plataforma vasca y guardar el justificante",
+   "cite": "PCAP p.8–9",
+   "help": ""
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La baja anormal no se compara con la media: el pliego fija un umbral absoluto del 20 % sobre el precio de licitación, así que la regla de la calculadora es una aproximación",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "La cláusula dice «hasta 10 puntos» ambientales y luego «5 puntos por cada uno de EMAS e ISO 14001»: no aclara si tener los dos suma 10 o si el tope son 5",
+   "cite": "PCAP p.10–11"
+  },
+  {
+   "text": "No se dice si los certificados ISO de un miembro de la UTE puntúan para el conjunto de la oferta",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "Los criterios se anuncian en el apartado 24.1 y se desarrollan en el 25.1.1 a 25.1.4, sin que exista el 25.1",
+   "cite": "PCAP p.9–11"
+  },
+  {
+   "text": "La solvencia técnica se calcula como el 70 % de la «media anual de pagos» pero sobre el valor estimado total de un contrato de 2 meses",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "La cláusula de seguros remite a la tabla resumen, que no fija ninguna póliza ni importe",
+   "cite": "PCAP p.27"
+  },
+  {
+   "text": "El PPT es un texto genérico y antiguo, sin mediciones ni presupuesto detallado; el proyecto no está entre los documentos revisados",
+   "cite": "PPT p.3 · PPT p.81"
+  }
+ ]
+}

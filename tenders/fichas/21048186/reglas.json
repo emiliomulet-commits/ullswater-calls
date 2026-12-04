@@ -1,0 +1,320 @@
+{
+ "schema": 1,
+ "id": "21048186",
+ "reviewed": "2026-12-03",
+ "title": "Reforma y accesibilidad del cementerio de L'Estany",
+ "buyer": "Ajuntament de l'Estany",
+ "buyer_key": "Ajuntament de l'Estany",
+ "province": "Barcelona",
+ "cpv": "45215400",
+ "ref": "1379-000013-2026",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/fcce7dfc-de8c-4e05-b42a-54f1c58ff7fc/300958342",
+ "deadline": "2027-01-07",
+ "deadline_time": "14:00",
+ "questions_until": "2026-12-30",
+ "questions_cite": "PCAP p.6",
+ "opening_days": null,
+ "opening_cite": "El plec no fixa data d'obertura; adjudicació en 2 mesos (PCAP p.12)",
+ "platform": "Sobre Digital – Plataforma de Serveis de Contractació Pública de Catalunya",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Reforma i accessibilitat del recinte del cementiri municipal",
+   "budget": 46245.45,
+   "months": 2
+  }
+ ],
+ "lots_cite": "PCAP p.4 · PCAP p.5",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hi ha lots: s'ofereix l'obra completa en 8 setmanes.",
+ "lots_rule_cite": "PCAP p.4",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvència econòmica",
+   "rule": "Facturació del millor dels 3 últims exercicis igual o superior a 1,5 vegades el valor estimat (69.368,18 €)",
+   "question": "Quina va ser la teva facturació en el teu millor any dels 3 últims?",
+   "unit": "€",
+   "cite": "PCAP p.7",
+   "proof": "Comptes anuals dipositades al Registre Mercantil (o assegurança de responsabilitat civil si és empresa de nova creació)"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvència tècnica",
+   "rule": "Obres del mateix grup o subgrup executades en els últims 5 anys, amb un import anual acumulat en l'any de més execució igual o superior al 70 % del valor estimat (32.371,82 €)",
+   "question": "Quin import d'obres similars vas executar en el teu millor any dels últims 5?",
+   "unit": "€",
+   "cite": "PCAP p.8",
+   "proof": "Certificats de bona execució del client (públic) o declaració del representant legal (privat)"
+  },
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Classificació (alternativa)",
+   "rule": "Grup G, subgrup 6, categoria 1, com a mitjà alternatiu a la solvència econòmica i tècnica",
+   "question": "Tens la classificació G-6 categoria 1? Si no la tens, pots acreditar les xifres de facturació i d'obres similars?",
+   "cite": "PCAP p.8",
+   "proof": "Certificat de classificació del ROLECE o del registre corresponent"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equip mínim",
+   "rule": "Delegat d'obra i cap d'obra (poden ser la mateixa persona) amb titulació d'arquitecte, arquitecte tècnic, enginyeria d'edificació o enginyeria de camins i 3 anys en obres similars; encarregat amb 3 anys d'experiència",
+   "question": "Tens un delegat i un cap d'obra amb titulació tècnica i 3 anys d'experiència en obres similars, i un encarregat amb 3 anys?",
+   "cite": "PCAP p.8–9",
+   "proof": "Títol acadèmic i currículum signat digitalment amb obres, imports i dates"
+  },
+  {
+   "id": "rea",
+   "kind": "yesno",
+   "label": "Habilitació",
+   "rule": "Inscripció al Registre d'Empreses Acreditades (REA) de la comunitat autònoma del domicili social (Llei 32/2006)",
+   "question": "Està la teva empresa inscrita al Registre d'Empreses Acreditades de la seva comunitat autònoma?",
+   "cite": "PCAP p.8",
+   "proof": "Certificat d'inscripció al REA"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Assegurança",
+   "rule": "Pòlissa de responsabilitat civil per un import mínim de 300.000 €",
+   "question": "Tens una pòlissa de responsabilitat civil de 300.000 € o més?",
+   "cite": "PCAP p.21",
+   "proof": "Pòlissa i rebut de prima"
+  }
+ ],
+ "classification": {
+  "group": "G",
+  "subgroup": "6",
+  "category": "1",
+  "required": false,
+  "cite": "PCAP p.8"
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta econòmica",
+   "pts": 60,
+   "formula": "linear_min",
+   "how": "La oferta més baixa s'emporta els 60 punts i la que no ofereix cap baixa, 0; la resta puntuen de manera proporcional a la seva baixa: P × (pressupost base − oferta) / (pressupost base − oferta més baixa)",
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Augment del termini de garantia",
+   "pts": 25,
+   "question": "Quants anys vols afegir al termini de garantia, que de base és d'1 any?",
+   "options": [
+    {
+     "label": "Cap (1 any)",
+     "pts": 0
+    },
+    {
+     "label": "+1 any (2 anys)",
+     "pts": 5
+    },
+    {
+     "label": "+2 anys (3 anys)",
+     "pts": 10
+    },
+    {
+     "label": "+3 anys (4 anys)",
+     "pts": 15
+    },
+    {
+     "label": "+4 anys (5 anys)",
+     "pts": 20
+    },
+    {
+     "label": "+5 anys (6 anys)",
+     "pts": 25
+    }
+   ],
+   "cite": "PCAP p.11"
+  },
+  {
+   "id": "term",
+   "kind": "choice",
+   "name": "Reducció del termini d'execució",
+   "pts": 15,
+   "question": "Quantes setmanes pots reduir les 8 setmanes previstes?",
+   "options": [
+    {
+     "label": "Cap reducció (8 setmanes)",
+     "pts": 0
+    },
+    {
+     "label": "1 setmana menys (7)",
+     "pts": 5
+    },
+    {
+     "label": "2 setmanes menys (6)",
+     "pts": 10
+    },
+    {
+     "label": "3 setmanes menys (5)",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.11"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 15,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.12",
+  "note": "En aquesta licitació la baixa anormal no és una qüestió de mitjanes: calen les tres condicions alhora (una situació de l'article 85 del RGLCAP pel preu, més de 15 punts de garantia i més de 10 punts de termini). El valor 15 és el llindar de garantia que fa servir el motor i és indicatiu; el plec no concreta els llindars de l'article 85."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 35,
+  "note": "Estimació: 35 h de tècnic i encarregat per mesurar el projecte, demanar preus de 4 o 5 partides i preparar el sobre únic (no hi ha memòria tècnica)"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.13"
+ },
+ "risk_flags": [
+  {
+   "id": "term_commitment",
+   "label": "Reduir setmanes de termini és una obligació essencial: 100 € al dia si s'incompleix, amb possibilitat de resolució",
+   "cite": "PCAP p.11 · PCAP p.18",
+   "weight": 3
+  },
+  {
+   "id": "staff",
+   "label": "L'adscripció de mitjans personals és obligació essencial: el canvi sense permís pot resoldre el contracte",
+   "cite": "PCAP p.10 · PCAP p.19",
+   "weight": 2
+  },
+  {
+   "id": "credit",
+   "label": "Despesa de 2027 amb condició suspensiva de consignació pressupostària",
+   "cite": "PCAP p.4",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "1 € per cada 1.000 € i dia de retard, amb màxim del 10 % per penalitat i del 50 % en total",
+   "cite": "PCAP p.17–18",
+   "weight": 2
+  },
+  {
+   "id": "warranty",
+   "label": "Ampliar la garantia fins a 6 anys obliga a respondre d'avaries molt després de cobrar",
+   "cite": "PCAP p.11 · PCAP p.19",
+   "weight": 2
+  },
+  {
+   "id": "tests",
+   "label": "Assajos de control de qualitat a càrrec del contractista fins a l'1,5 % de l'import de licitació",
+   "cite": "PCAP p.28",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "El PCAP preveu el compromís d'integració de la solvència amb mitjans externs (art. 75 LCSP) en la documentació de l'adjudicatari",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.13–14 · PCAP p.18"
+ },
+ "specific_checks": [
+  {
+   "text": "Cal estar inscrit al ROLECE o al RELI, o haver demanat la inscripció abans del tancament sense requeriment d'esmena",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "El sobre és únic: no hi ha sobre tècnic ni cal acreditar la solvència en el moment de presentar",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "Si l'adjudicatari no presenta la documentació en 7 dies hàbils, es té per retirada l'oferta i es paga una penalitat del 3 % del pressupost base (1.387,36 €)",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "La UTE s'ha de constituir formalment abans de la formalització del contracte",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "El pla de seguretat i salut s'ha de presentar, signat digitalment i informat pel tècnic de seguretat, en el moment de la signatura del contracte",
+   "cite": "PCAP p.28"
+  },
+  {
+   "text": "L'oferta no pot superar el pressupost base de 46.245,45 € sense IVA",
+   "cite": "PCAP p.4"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -30,
+   "task": "Comprova la inscripció al ROLECE o al RELI i les xifres de solvència (69.368,18 € i 32.371,82 €)",
+   "cite": "PCAP p.6–8",
+   "help": "Requisits d'aquest diagnòstic"
+  },
+  {
+   "when": -23,
+   "task": "Demana preus de pavimentació, paleta, cobertes, fontaneria i gestió de residus",
+   "cite": "PPT p.194–201",
+   "help": "Llista de socis suggerits"
+  },
+  {
+   "when": -8,
+   "task": "Envia les preguntes pel perfil del contractant (últim dia per tenir resposta garantida)",
+   "cite": "PCAP p.6",
+   "help": "Preguntes suggerides sobre la baixa anormal i la solvència"
+  },
+  {
+   "when": -5,
+   "task": "Prepara l'Annex 0 (declaració responsable) i l'Annex 1 (proposició)",
+   "cite": "PCAP p.6",
+   "help": "Checklist del sobre únic"
+  },
+  {
+   "when": -2,
+   "task": "Fixa la baixa, els anys de garantia i les setmanes de reducció, firma i penja el sobre únic",
+   "cite": "PCAP p.10–11",
+   "help": "Baixa recomanada i cost de les millores"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La clàusula 1.18 diu que «en cap cas caldrà acreditar la solvència», però la 1.10 exigeix a l'adjudicatari acreditar la solvència econòmica i tècnica",
+   "cite": "PCAP p.7 · PCAP p.14"
+  },
+  {
+   "text": "El mètode de càlcul del valor estimat indica una «vigència inicial» de 89.585,80 € que no quadra amb el VEC de 46.245,45 €",
+   "cite": "PCAP p.5"
+  },
+  {
+   "text": "La baixa anormal exigeix que es donin alhora les tres condicions (llindars de l'article 85 RGLCAP, més de 15 punts de garantia i més de 10 punts de termini) i no concreta els llindars de l'article 85",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "L'encapçalament de totes les pàgines del PCAP identifica l'expedient amb el departament «Recursos Humans», tot i que l'objecte són obres",
+   "cite": "PCAP p.1"
+  },
+  {
+   "text": "El resum de pressupost i els amidaments (PPT p.146–158) no estan entre les pàgines rebudes: no es pot comprovar el PEM ni les quantitats",
+   "cite": "PPT p.2"
+  }
+ ]
+}

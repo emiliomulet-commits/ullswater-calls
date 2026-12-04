@@ -1,0 +1,266 @@
+{
+ "schema": 1,
+ "id": "20928178",
+ "reviewed": "2026-12-02",
+ "title": "Reurbanización de la plaza Teresa Valls i Diví y conexión con L'Olivera",
+ "buyer": "Ajuntament de Sant Boi de Llobregat",
+ "buyer_key": "Junta de Govern Local de l'Ajuntament de Sant Boi de Llobregat",
+ "province": "Barcelona",
+ "cpv": "45233140",
+ "ref": "N801/2026/000120",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/b0151e8e-0b04-410e-bdf6-8fa1500bc703/300955479",
+ "deadline": "2026-12-09",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-04",
+ "questions_cite": "PCAP p.11",
+ "opening_days": null,
+ "opening_cite": "PCAP p.9: la mesa se anuncia en el perfil con 48 horas de antelación; las sesiones no son públicas",
+ "platform": "Plataforma de Serveis de Contractació Pública de Catalunya (Sobre Digital)",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Reurbanización de la plaza Teresa Valls i Diví y conexión con L'Olivera",
+   "budget": 570645.12,
+   "months": 5
+  }
+ ],
+ "lots_cite": "PCAP p.5 · PCAP p.7",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.5",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación",
+   "rule": "Grupo G, subgrupo 6, categoría 3 (viales y pistas), obligatoria; se admite integrar la solvencia con medios externos mediante el anexo III",
+   "question": "¿Tiene tu empresa la clasificación G-6 categoría 3 (viales y pistas) o puedes integrar la solvencia con medios externos?",
+   "cite": "PCAP p.12",
+   "proof": "Certificado de clasificación o anexo III de compromiso de integración de solvencia"
+  },
+  {
+   "id": "registration",
+   "kind": "yesno",
+   "label": "Registro",
+   "rule": "Inscripción en el ROLECE o en el RELIC, o acreditar que se ha presentado la solicitud antes del cierre",
+   "question": "¿Está tu empresa inscrita en el ROLECE o en el RELIC, o ha presentado la solicitud antes del cierre?",
+   "cite": "PCAP p.11",
+   "proof": "Certificado de inscripción o justificante de solicitud"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Cap d'obra con titulación de arquitecto técnico o ingeniero técnico y encarregado al 100 % de dedicación; se presenta el anexo IV",
+   "question": "¿Puedes adscribir un cap d'obra con titulación de arquitecto técnico o ingeniero técnico y un encarregado al 100 %?",
+   "cite": "PCAP p.13",
+   "proof": "Anexo IV con titulación, currículum y dedicaciones"
+  }
+ ],
+ "classification": {
+  "group": "G",
+  "subgroup": "6",
+  "category": "3",
+  "required": true,
+  "cite": "PCAP p.12"
+ },
+ "roles": [
+  {
+   "id": "cap",
+   "label": "Cap d'obra (arquitecto técnico o ingeniero técnico)",
+   "short": "cap d'obra"
+  },
+  {
+   "id": "encarregat",
+   "label": "Encarregado al 100 %",
+   "short": "encarregado"
+  }
+ ],
+ "roles_question": "¿Qué titulación y dedicación tiene el cap d'obra y el encarregado?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 75,
+   "formula": "proportional",
+   "how": "Fórmula del pliego con VP = 1,75; 75 puntos máximo. La imagen de la fórmula no se ha podido leer en el texto extraído: da más puntos a la oferta más baja y menos a la más alta.",
+   "cite": "PCAP p.13"
+  },
+  {
+   "id": "guarantee",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 25,
+   "question": "¿Cuántos meses adicionales de garantía puedes ofrecer sobre el año obligatorio?",
+   "options": [
+    {
+     "label": "1 año (sin ampliación)",
+     "pts": 0
+    },
+    {
+     "label": "13 meses (12 más)",
+     "pts": 12
+    },
+    {
+     "label": "26 meses (25 más, máximo)",
+     "pts": 25
+    }
+   ],
+   "cite": "PCAP p.14"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 30,
+  "single_pct": 30,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.20",
+  "note": "El umbral es variable: 30 % si la oferta está en 76–100 % de la puntuación cualitativa; 35 % si está en 66–75 %; 40 % si está por debajo del 66 %. Con una sola oferta se compara con el presupuesto base. Hay 5 días hábiles para justificar."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 120,
+  "note": "Estimación: visita, estudio de precios, oferta económica y documentación del sobre único; no hay memoria técnica porque no hay juicio de valor"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "provisional_pct": 0,
+  "cite": "PCAP p.21–22"
+ },
+ "risk_flags": [
+  {
+   "id": "classification",
+   "label": "Clasificación G-6 categoría 3 obligatoria; sin ella hay que integrar solvencia con medios externos",
+   "cite": "PCAP p.12",
+   "weight": 3
+  },
+  {
+   "id": "guarantee_months",
+   "label": "Ofrecer 25 meses de garantía tiene un coste real de material, mano de obra y desplazamientos",
+   "cite": "PCAP p.14",
+   "weight": 3
+  },
+  {
+   "id": "abnormal",
+   "label": "Umbral de baja anormal variable del 30 %, 35 % o 40 % según la puntuación cualitativa",
+   "cite": "PCAP p.20",
+   "weight": 2
+  },
+  {
+   "id": "no_review",
+   "label": "Sin revisión de precios: el plazo es inferior a un año",
+   "cite": "PCAP p.27",
+   "weight": 1
+  },
+  {
+   "id": "feder",
+   "label": "Cofinanciación FEDER del 40 % y obligación de cumplir el principio DNSH",
+   "cite": "PCAP p.9 · PPT p.160",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por plazos parciales y finales; la cláusula 43 no está en las páginas recibidas",
+   "cite": "PCAP p.7",
+   "weight": 2
+  },
+  {
+   "id": "adscription",
+   "label": "Adscripción de cap d'obra y encarregado al 100 % como obligación esencial",
+   "cite": "PCAP p.13",
+   "weight": 2
+  },
+  {
+   "id": "urban",
+   "label": "Obra urbana de 5 meses con vecinos y comercios; mano de obra en punta de 10 personas",
+   "cite": "PCAP p.7 · PPT p.188",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la integración de solvencia con medios externos, aportando el anexo III",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.12 · PCAP p.14 · PCAP p.17"
+ },
+ "specific_checks": [
+  {
+   "text": "Si no introduces la palabra clave del Sobre Digital, la oferta no se puede desencriptar y queda fuera",
+   "cite": "PCAP p.18"
+  },
+  {
+   "text": "El cap d'obra y el encarregado al 100 % son adscripción de medios esencial; hay que presentar el anexo IV",
+   "cite": "PCAP p.13"
+  },
+  {
+   "text": "El control de calidad corre a cargo del contratista hasta el 1,5 % del PEM",
+   "cite": "PPT p.140"
+  },
+  {
+   "text": "Hay que cumplir el convenio colectivo y presentar el anexo II",
+   "cite": "PCAP p.17"
+  },
+  {
+   "text": "La obra está cofinanciada por FEDER y debe cumplir el principio DNSH y los requisitos ambientales",
+   "cite": "PCAP p.9 · PPT p.160"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Comprobar la clasificación G-6 categoría 3 y la inscripción en ROLECE/RELIC",
+   "cite": "PCAP p.12 · PCAP p.11",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -6,
+   "task": "Visitar la plaza y la calle Antonio Machado y revisar el proyecto",
+   "cite": "PPT p.25–27",
+   "help": "Plano y mediciones del proyecto"
+  },
+  {
+   "when": -5,
+   "task": "Enviar las preguntas por el perfil de contratante antes del 4 de diciembre",
+   "cite": "PCAP p.11",
+   "help": "Lista de comprobación"
+  },
+  {
+   "when": -4,
+   "task": "Pedir precios a pavimentos, jardinería, alumbrado, drenaje y fibra",
+   "cite": "PCAP p.5 · PPT p.106",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -2,
+   "task": "Preparar el anexo I, II, IV, VIII, IX y X del sobre único",
+   "cite": "PCAP p.17–18",
+   "help": "Checklist de la oferta"
+  },
+  {
+   "when": -1,
+   "task": "Fijar la baja y los meses de garantía, firmar y presentar en Sobre Digital",
+   "cite": "PCAP p.13–14 · PCAP p.15–16",
+   "help": "Baja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La fórmula del criterio de precio está en una imagen que no se ha podido leer; solo consta VP = 1,75",
+   "cite": "PCAP p.13"
+  },
+  {
+   "text": "El resumen del proyecto da un PEM de 479.533,72 € y el estudio de seguridad habla de 455.459,28 € excluyendo la seguridad y salud complementaria; conviene aclarar la base del control de calidad del 1,5 %",
+   "cite": "PPT p.21 · PPT p.188"
+  },
+  {
+   "text": "Las páginas recibidas no incluyen las cláusulas 40 (subcontratación), 43 (penalidades) ni 49 (recursos), ni los anexos completos",
+   "cite": "PCAP p.2–3"
+  }
+ ]
+}

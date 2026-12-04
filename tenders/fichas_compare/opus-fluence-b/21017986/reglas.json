@@ -1,0 +1,298 @@
+{
+ "schema": 1,
+ "id": "21017986",
+ "reviewed": "2026-11-29",
+ "title": "Ampliación del polideportivo y pabellón multiusos del Ferial de Haro",
+ "buyer": "Ayuntamiento de Haro",
+ "buyer_key": "Pleno del Ayuntamiento de Haro",
+ "province": "La Rioja",
+ "cpv": "45212225",
+ "ref": "1775453H",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Y3yUTvl%2FND570UvEyYJSGw%3D%3D",
+ "deadline": "2026-12-28",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.11–12",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.25",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 49,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Ampliación del polideportivo y pabellón multiusos (lote único)",
+   "budget": 7255862.55,
+   "months": 18
+  }
+ ],
+ "lots_cite": "PCAP p.3–6",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no hay división en lotes.",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación",
+   "rule": "Grupo C, subgrupo 3 (estructuras metálicas), categoría 5, propia o sumada en UTE",
+   "question": "¿Tu empresa (o la UTE) está clasificada en el grupo C, subgrupo 3, categoría 5?",
+   "cite": "PCAP p.3 · PCAP p.13",
+   "proof": "Certificado del Registro Oficial de Licitadores y Empresas Clasificadas"
+  },
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 7255862.55,
+   "label": "Solvencia económica (empresas de la UE sin clasificación)",
+   "rule": "Volumen anual de negocios de al menos 7.255.862,55 € en el mejor de los 3 últimos ejercicios",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos?",
+   "unit": "€",
+   "cite": "PCAP p.14",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 3386069.19,
+   "label": "Solvencia técnica (empresas de la UE sin clasificación)",
+   "rule": "Obras ejecutadas en el año de mayor ejecución de los últimos 5 años por al menos 3.386.069,19 €",
+   "question": "¿Cuánta obra ejecutaste en tu mejor año de los últimos 5?",
+   "unit": "€",
+   "cite": "PCAP p.14",
+   "proof": "Certificados de buena ejecución con importe, fechas y lugar"
+  },
+  {
+   "id": "means",
+   "kind": "yesno",
+   "label": "Medios adscritos",
+   "rule": "Medios personales y materiales mínimos del Anexo V del pliego, mantenidos durante toda la obra",
+   "question": "¿Puedes adscribir a la obra los medios mínimos del Anexo V durante los 18 meses?",
+   "cite": "PCAP p.15",
+   "proof": "Documentación del Anexo VIII al ser propuesto adjudicatario"
+  }
+ ],
+ "classification": {
+  "group": "C",
+  "subgroup": "3",
+  "category": "5",
+  "required": true,
+  "cite": "PCAP p.3"
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 33,
+   "formula": "proportional",
+   "how": "Fórmula del Anexo II del pliego; usamos un reparto proporcional como aproximación",
+   "cite": "PCAP p.18 · PCAP p.22",
+   "note": "La fórmula real está en el Anexo II, que no está entre las páginas disponibles."
+  },
+  {
+   "id": "term",
+   "kind": "choice",
+   "name": "Reducción del plazo de ejecución",
+   "pts": 8,
+   "question": "¿En cuántos meses puedes terminar la obra?",
+   "options": [
+    {
+     "label": "18 meses (el máximo)",
+     "pts": 0
+    },
+    {
+     "label": "17 meses",
+     "pts": 4
+    },
+    {
+     "label": "16 meses",
+     "pts": 6
+    },
+    {
+     "label": "15 meses",
+     "pts": 8
+    }
+   ],
+   "cite": "PCAP p.22"
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 10,
+   "question": "¿Cuántos meses extra de garantía puedes ofrecer?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "6 meses",
+     "pts": 2.5
+    },
+    {
+     "label": "12 meses",
+     "pts": 5
+    },
+    {
+     "label": "18 meses",
+     "pts": 7.5
+    },
+    {
+     "label": "24 meses o más",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.22",
+   "note": "Fórmula 10 × (meses / 24); se admite cualquier número de meses completos."
+  },
+  {
+   "id": "jv_project",
+   "kind": "judgement",
+   "name": "Memoria técnica, conocimiento del proyecto y comprensión de la actuación",
+   "pts": 15,
+   "how": "Tramos orientativos: hasta el 25 % si es genérica, del 25 % al 50 % si es aceptable, del 50 % al 75 % si es adecuada y más del 75 % si es especialmente completa",
+   "cite": "PCAP p.20–21"
+  },
+  {
+   "id": "jv_method",
+   "kind": "judgement",
+   "name": "Metodología y organización de los trabajos",
+   "pts": 14,
+   "how": "Mismos tramos orientativos",
+   "cite": "PCAP p.21"
+  },
+  {
+   "id": "jv_plan",
+   "kind": "judgement",
+   "name": "Planificación temporal y medidas para cumplir el plazo",
+   "pts": 10,
+   "how": "Mismos tramos orientativos",
+   "cite": "PCAP p.21"
+  },
+  {
+   "id": "jv_quality",
+   "kind": "judgement",
+   "name": "Control de calidad, puesta en servicio y gestión de incidencias",
+   "pts": 10,
+   "how": "Mismos tramos orientativos",
+   "cite": "PCAP p.21"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.23",
+  "note": "Los parámetros están en el Anexo II, que no está disponible. Usamos como supuesto los del reglamento general (10 puntos por debajo de la media; 25 % si hay una sola oferta); hay que confirmarlos."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 250,
+  "note": "Estimación: estudio de un proyecto de más de 2.000 páginas, precios de subcontratas y memoria técnica de 49 puntos"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.26",
+  "note": "El pliego disponible exige constituir la garantía definitiva pero no da el porcentaje; ponemos como supuesto el 5 % general de la LCSP."
+ },
+ "risk_flags": [
+  {
+   "id": "fixed_price",
+   "label": "Precio cerrado a tanto alzado: los errores de medición del proyecto no se pagan",
+   "cite": "PCAP p.9–10",
+   "weight": 4
+  },
+  {
+   "id": "no_revision",
+   "label": "Sin revisión de precios durante 18 meses de obra",
+   "cite": "PCAP p.11",
+   "weight": 3
+  },
+  {
+   "id": "missing_annex",
+   "label": "Fórmula del precio, baja anormal y medios mínimos en anexos no disponibles",
+   "cite": "PCAP p.15 · PCAP p.22–23",
+   "weight": 2
+  },
+  {
+   "id": "credit",
+   "label": "Adjudicación condicionada a que haya crédito si se tramita de forma anticipada",
+   "cite": "PCAP p.6",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con un compromiso y un DEUC de cada empresa que preste solvencia (art. 75 LCSP)",
+  "ute": true,
+  "subcontracting": null,
+  "cite": "PCAP p.13 · PCAP p.15 · PCAP p.17"
+ },
+ "specific_checks": [
+  {
+   "text": "No incluyas en el archivo 2 ningún dato que deje ver el precio, el plazo o la garantía ofertados",
+   "cite": "PCAP p.18"
+  },
+  {
+   "text": "La oferta económica no puede superar 7.255.862,55 € sin IVA",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "El plazo y la garantía ofertados deben ir en meses completos y en los modelos del pliego",
+   "cite": "PCAP p.18–19"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -24,
+   "task": "Descarga los anexos II y V del pliego y pide la visita al terreno",
+   "cite": "PCAP p.12 · PCAP p.15",
+   "help": "Lista de dudas para preguntar"
+  },
+  {
+   "when": -14,
+   "task": "Cierra la UTE o los precios con las subcontratas de estructura e instalaciones",
+   "cite": "PCAP p.15",
+   "help": "Modelo de correo a socios"
+  },
+  {
+   "when": -9,
+   "task": "Termina la memoria técnica de los 4 criterios de juicio de valor (archivo 2)",
+   "cite": "PCAP p.17–18",
+   "help": "Índice recomendado de la memoria"
+  },
+  {
+   "when": -6,
+   "task": "Firma el DEUC y la declaración de confidencialidad (archivo 1)",
+   "cite": "PCAP p.16–17",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -5,
+   "task": "Rellena la oferta económica, el plazo y la garantía (archivo 3)",
+   "cite": "PCAP p.18–19",
+   "help": "Rebaja recomendada"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PEM del pliego (6.097.363,49 €) no coincide con el del estudio de seguridad y salud (5.198.608,53 €)",
+   "cite": "PCAP p.6 · PPT p.1643"
+  },
+  {
+   "text": "El estudio de seguridad y salud sitúa la obra en Logroño, no en Haro",
+   "cite": "PPT p.1643"
+  },
+  {
+   "text": "El desempate remite a un Cuadro de Características que no aparece en la documentación",
+   "cite": "PCAP p.23"
+  }
+ ]
+}

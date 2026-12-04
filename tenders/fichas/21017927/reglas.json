@@ -1,0 +1,297 @@
+{
+ "schema": 1,
+ "id": "21017927",
+ "reviewed": "2026-11-30",
+ "title": "Acondicionamiento de la GC-2 en Gran Canaria, en dos lotes",
+ "buyer": "Cabildo de Gran Canaria",
+ "buyer_key": "Consejo de Gobierno Insular del Cabildo de Gran Canaria",
+ "province": "Las Palmas",
+ "cpv": "45233142",
+ "ref": "XP0226/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=o0OMe1v1KbDECtSnloz%2BZQ%3D%3D",
+ "deadline": "2026-12-28",
+ "deadline_time": "12:00",
+ "questions_until": "2026-12-16",
+ "questions_cite": "PCAP p.8 · PCAP p.31",
+ "opening_days": null,
+ "opening_cite": "La cláusula 19 (mesa de contratación) no está entre las páginas recibidas",
+ "platform": "Plataforma del Cabildo de Gran Canaria (licitaciones.grancanaria.com)",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "GC-2 del PK 1+100 al PK 8+760",
+   "budget": 8301175.84,
+   "months": 21
+  },
+  {
+   "n": 2,
+   "label": "GC-2 del PK 8+760 al PK 25+000",
+   "budget": 7162150.35,
+   "months": 21
+  }
+ ],
+ "lots_cite": "PCAP p.3",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Si un licitador es el mejor en los dos lotes, tiene que elegir uno y su oferta se retira del otro, que va al siguiente; solo si no hay más ofertas se le adjudican los dos.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación",
+   "rule": "Grupo G, subgrupo 6, categoría 5 (obras viales sin cualificación específica, de 2,4 a 5 M€ al año), en los dos lotes",
+   "question": "¿Tiene tu empresa la clasificación G-6 categoría 5 en vigor?",
+   "cite": "PCAP p.7",
+   "proof": "Certificado de clasificación del Registro Oficial de Licitadores (ROLECE) o del registro autonómico"
+  },
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.5714,
+   "label": "Solvencia económica",
+   "rule": "Volumen de negocios del mejor de los 3 últimos años de al menos una vez el valor anual medio del contrato (12/21 del presupuesto del lote)",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.4,
+   "label": "Solvencia técnica",
+   "rule": "Obras del grupo G (viales y pistas) de los últimos 5 años: en el año de mayor ejecución, al menos el 40 % del presupuesto del lote (70 % del valor anual medio)",
+   "question": "¿Cuánto has ejecutado en obras viales del grupo G en tu mejor año de los últimos cinco?",
+   "unit": "€",
+   "cite": "PCAP p.5–6",
+   "proof": "Certificados de buena ejecución de los clientes"
+  },
+  {
+   "id": "plant",
+   "kind": "yesno",
+   "label": "Planta de aglomerado en la isla",
+   "rule": "Planta fija en Gran Canaria de mezclas bituminosas en caliente de al menos 60 t/h y 4 fracciones de áridos, con certificado de Industria vigente",
+   "question": "¿Tienes (o tienes comprometida por escrito) una planta fija de mezclas bituminosas en caliente en Gran Canaria de 60 t/h o más?",
+   "cite": "PCAP p.6 · PCAP p.17–18",
+   "proof": "Certificado de Industria de la planta y ficha técnica o declaración jurada de producción"
+  },
+  {
+   "id": "machinery",
+   "kind": "yesno",
+   "label": "Maquinaria",
+   "rule": "Camión regador, fresadora de 2 m, tres extendedoras simultáneas, dos compactadores tándem y dos de neumáticos, equipo de transferencia autopropulsado e hincadora de postes",
+   "question": "¿Puedes comprometer toda la maquinaria exigida desde el primer día de obra?",
+   "cite": "PCAP p.6 · PCAP p.69–72",
+   "proof": "Anexo IV firmado y fichas técnicas de los equipos"
+  }
+ ],
+ "classification": {
+  "group": "G",
+  "subgroup": "6",
+  "category": "5",
+  "old_category": "",
+  "required": true,
+  "cite": "PCAP p.7"
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 70,
+   "formula": "linear_min",
+   "how": "La fórmula es una imagen no legible en el PDF: las variables son MaxP = 70 puntos, CB = la oferta más económica y PBL = presupuesto base de licitación. La oferta más barata se lleva los 70 y el resto baja en proporción",
+   "cite": "PCAP p.9–10"
+  },
+  {
+   "id": "mejoras",
+   "kind": "choice",
+   "name": "Mejoras (30 puntos, según el lote)",
+   "pts": 30,
+   "question": "¿Qué mejoras asumes? En el lote 1 se suman; en el lote 2 solo hay una, de 30 puntos",
+   "options": [
+    {
+     "label": "Ninguna mejora",
+     "pts": 0
+    },
+    {
+     "label": "Lote 1: solo garantía +1 año, o solo carteles informativos",
+     "pts": 5
+    },
+    {
+     "label": "Lote 1: garantía +1 año y carteles informativos",
+     "pts": 10
+    },
+    {
+     "label": "Lote 1: solo la contención de Montaña Blanca (PK 7+260)",
+     "pts": 20
+    },
+    {
+     "label": "Lote 1: contención y una de las dos de 5 puntos",
+     "pts": 25
+    },
+    {
+     "label": "Lote 1: las tres mejoras · Lote 2: la contención de La Atalaya (PK 27+620)",
+     "pts": 30
+    }
+   ],
+   "cite": "PCAP p.10–16"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.17",
+  "note": "Con dos licitadores se compara con la otra oferta (20 puntos porcentuales). El pliego aplica el artículo 85 del RD 1098/2001; con tres ofertas se excluye de la media la más alta si supera la media en más de 10 puntos."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 280,
+  "note": "Estimación: estudio de los dos lotes, mediciones de 23,9 km, plan de obra de 21 meses, acuerdos de planta y maquinaria y anexos"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "provisional_pct": 0,
+  "cite": "PCAP p.4 · PCAP p.30",
+  "note": "El cuadro solo fija el 5 % de la definitiva; el 5 % adicional por oferta anormalmente baja es el mínimo del artículo 107 LCSP y el pliego no lo detalla."
+ },
+ "risk_flags": [
+  {
+   "id": "plant",
+   "label": "Planta fija de aglomerado en Gran Canaria como obligación esencial: incumplirla resuelve el contrato",
+   "cite": "PCAP p.17–18",
+   "weight": 3
+  },
+  {
+   "id": "machinery",
+   "label": "1/10.000 del importe de adjudicación por cada día y cada medio de maquinaria no disponible",
+   "cite": "PCAP p.18",
+   "weight": 3
+  },
+  {
+   "id": "mejoras",
+   "label": "Las mejoras ofertadas son obligatorias: si no se ejecutan, penalidad igual a su valor estimado",
+   "cite": "PCAP p.19",
+   "weight": 3
+  },
+  {
+   "id": "faltas",
+   "label": "Faltas leves 1–3 %, graves 3,01–5 % y muy graves 5,01–10 % del precio, con tope conjunto del 50 %",
+   "cite": "PCAP p.24 · PCAP p.50",
+   "weight": 2
+  },
+  {
+   "id": "abnormal",
+   "label": "Baja anormal a partir de 10 puntos porcentuales bajo la media con tres o más ofertas",
+   "cite": "PCAP p.17",
+   "weight": 2
+  },
+  {
+   "id": "credit",
+   "label": "Tramitación anticipada: la adjudicación depende de que exista crédito",
+   "cite": "PCAP p.3 · PCAP p.25",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la solvencia de otras entidades con compromiso escrito (art. 75 LCSP); si se integra la solvencia económica puede exigirse responsabilidad solidaria",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.29–30 · PCAP p.27–28"
+ },
+ "specific_checks": [
+  {
+   "text": "Sin planta fija de aglomerado en Gran Canaria y su certificado de Industria la oferta no es viable: es obligación esencial",
+   "cite": "PCAP p.6 · PCAP p.17–18"
+  },
+  {
+   "text": "La maquinaria del Anexo IV es exigible desde el inicio; cada día y medio que falte se penaliza",
+   "cite": "PCAP p.18 · PCAP p.69–72"
+  },
+  {
+   "text": "Una empresa no puede presentar más de una oferta ni figurar en más de una UTE",
+   "cite": "PCAP p.30"
+  },
+  {
+   "text": "La oferta económica no puede superar el presupuesto base del lote y el IGIC va como partida independiente",
+   "cite": "PCAP p.24 · PCAP p.32"
+  },
+  {
+   "text": "Si eres el mejor en los dos lotes tienes que elegir uno: el otro va al siguiente mejor",
+   "cite": "PCAP p.2"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Envía las preguntas por la Plataforma: fórmula del precio, mejora del PK 27+620 y abonos a cuenta",
+   "cite": "PCAP p.8 · PCAP p.31",
+   "help": "Lista de comprobaciones de este diagnóstico"
+  },
+  {
+   "when": -10,
+   "task": "Comprueba la clasificación G-6 categoría 5 y reúne el certificado de Industria de la planta y las fichas de la maquinaria",
+   "cite": "PCAP p.5–7",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -7,
+   "task": "Rellena el DEUC y los anexos II, III y IV de cada lote (sobre 1)",
+   "cite": "PCAP p.31–32",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Cierra el Anexo I de cada lote con la oferta económica y las casillas de mejoras (sobre 2)",
+   "cite": "PCAP p.63–64",
+   "help": "Baja recomendada por lote"
+  },
+  {
+   "when": -1,
+   "task": "Firma electrónicamente y presenta los dos sobres antes de las 12:00 del 28",
+   "cite": "PCAP p.8–9",
+   "help": "Checklist de la oferta"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La mejora de 30 puntos del lote 2 está en el PK 27+620, fuera del tramo del lote 2 (8+760 a 25+000)",
+   "cite": "PCAP p.2 · PCAP p.14"
+  },
+  {
+   "text": "La fórmula de puntuación del precio es una imagen no legible; solo se ven las variables MaxP, CB y PBL",
+   "cite": "PCAP p.9–10"
+  },
+  {
+   "text": "Costes directos, indirectos y beneficio suman 13.774.055,26 € frente a 15.463.326,19 € de presupuesto: falta una columna de unos 1,69 M€",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "El cuadro dice que no proceden abonos a cuenta, pero la cláusula 33 reconoce el derecho a abonos por instalaciones y acopios",
+   "cite": "PCAP p.4 · PCAP p.53"
+  },
+  {
+   "text": "Se exige a la vez la clasificación G-6 categoría 5 y unas cifras de solvencia económica y técnica, cuando la clasificación debería sustituirlas en obras de más de 500.000 €",
+   "cite": "PCAP p.5–7"
+  },
+  {
+   "text": "El apartado B.2 sitúa el final del tramo urgente en el PK 8+200 y el lote 1 llega al 8+760",
+   "cite": "PCAP p.2"
+  },
+  {
+   "text": "El PPT publicado es una sola página con un enlace al proyecto: no hay prescripciones técnicas ni mediciones",
+   "cite": "PPT p.1"
+  }
+ ]
+}

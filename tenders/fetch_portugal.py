@@ -34,7 +34,7 @@ URL = "https://www.base.gov.pt/Base4/pt/resultados/"
 DETAIL = "https://www.base.gov.pt/Base4/pt/detalhe/?type=anuncios&id="
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; UllswaterTendersBot/1.0; +https://tenders.ullswaterinvestments.com/portugal/)",
            "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8", "X-Requested-With": "XMLHttpRequest"}
-DAYS_BACK = int(os.environ.get("PORTUGAL_DAYS_BACK", "120"))
+DAYS_BACK = int(os.environ.get("PORTUGAL_DAYS_BACK", "90"))
 OVERLAP_DAYS = 3
 DETAILS = int(os.environ.get("PORTUGAL_DETAILS", "500"))  # BASE's firewall (WebKnight) answers 999 after ~1,000 quick calls from one IP
 OFFLINE = os.environ.get("PORTUGAL_OFFLINE") == "1"  # rebuild the JSON from the cache only (local tests)
@@ -147,7 +147,7 @@ def listing(start, end):
         if not items or got >= (d.get("total") or 0):
             break
         page += 1
-        time.sleep(0.4)
+        time.sleep(2.0)
 
 
 def dmy(s):
@@ -199,9 +199,11 @@ def main():
     try:
         if OFFLINE:
             raise RuntimeError("offline run")
-        a = start
-        while a <= today:
-            b = min(today, a + timedelta(days=14))
+        # newest first: the open notices are almost all from the last 4-6 weeks, and BASE's firewall may cut us off at any time
+        b, quiet = today, 0
+        while b >= start and quiet < 2:
+            a = max(start, b - timedelta(days=13))
+            before = len(raw)
             for x in listing(a, b):
                 read += 1
                 dl = dmy(x.get("proposalDeadline"))
@@ -213,7 +215,8 @@ def main():
                     x["detail"] = raw[k]["detail"]
                 raw[k] = x
             print(f"  {a} → {b}: {read:,} read so far, {len(raw):,} open")
-            a = b + timedelta(days=1)
+            quiet = quiet + 1 if len(raw) - before < 15 and (today - a).days > 30 else 0
+            b = a - timedelta(days=1)
         st["last_day"] = iso
     except Exception as e:  # noqa: BLE001
         print(f"::warning::Portal BASE listing failed ({e}); using the cache of the previous run")
@@ -229,7 +232,7 @@ def main():
             if getattr(e, "code", None) == 999:
                 print("::warning::Portal BASE firewall blocked the detail calls; the rest are read on the next run")
                 break
-        time.sleep(1.0)
+        time.sleep(1.5)
         if n and n % 200 == 0:
             print(f"  {n} details read")
             cf.write_text(json.dumps(dict(st, raw=raw), ensure_ascii=False), encoding="utf-8")

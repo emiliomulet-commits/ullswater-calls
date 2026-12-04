@@ -1,0 +1,305 @@
+{
+ "schema": 1,
+ "id": "21027126",
+ "reviewed": "2026-12-03",
+ "title": "Pavimentación de la Plaza de Fuente Real y zona de carga y descarga en Comillas",
+ "buyer": "Ayuntamiento de Comillas",
+ "buyer_key": "Junta de Gobierno del Ayuntamiento de Comillas",
+ "province": "Cantabria",
+ "cpv": "45233252",
+ "ref": "4408/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=I58MRfXS5Q710HRJw8TEnQ%3D%3D",
+ "deadline": "2026-12-22",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-10",
+ "questions_cite": "PCAP p.8–9",
+ "opening_days": null,
+ "opening_cite": "El pliego no fija fecha de apertura (PCAP p.11–12)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Pavimentación de la Plaza de Fuente Real y zona de carga y descarga en el Paseo Estrada 2",
+   "budget": 88897.05
+  }
+ ],
+ "lots_cite": "PCAP p.1 · PCAP p.5",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 146680.13,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios en el mejor de los últimos 3 ejercicios de al menos 146.680,13 € (1,5 veces el valor estimado)",
+   "question": "¿Cuál fue tu volumen de negocio en tu mejor ejercicio de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Declaración del empresario o certificado de la Agencia Tributaria del importe neto de la cifra de negocios a efectos del IAE"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 68450.73,
+   "label": "Solvencia técnica",
+   "rule": "Obras de igual o similar naturaleza en los últimos 5 años por 68.450,73 € en el año de mayor ejecución",
+   "question": "¿Cuánto has facturado en obras similares en tu mejor año de los últimos cinco?",
+   "unit": "€",
+   "cite": "PCAP p.6–7",
+   "proof": "Relación de obras con importe, fecha y destinatario, y certificados de buena ejecución"
+  },
+  {
+   "id": "rol",
+   "kind": "yesno",
+   "label": "Inscripción y declaraciones",
+   "rule": "Acreditación de la inscripción en el ROLECE y declaración responsable de representación, solvencia, autorizaciones y no estar incurso en prohibición de contratar",
+   "question": "¿Estás inscrito en el ROLECE y puedes firmar la declaración responsable del apartado 12.3.c?",
+   "cite": "PCAP p.9",
+   "proof": "Certificado del ROLECE y declaración responsable firmada"
+  }
+ ],
+ "classification": {
+  "group": "G",
+  "subgroup": "6",
+  "category": "1",
+  "required": false,
+  "cite": "PCAP p.6",
+  "text": "G-6 categoría 1: obras de urbanización específicas, hasta 150.000 € de anualidad media; acredita la solvencia pero no es obligatoria porque el valor estimado no llega a 500.000 €"
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 60,
+   "formula": "linear_min",
+   "how": "Pti = [(precio máximo − tu precio) / (precio máximo − precio mínimo)] × 60: 0 puntos a la oferta más cara y 60 a la más barata",
+   "cite": "PCAP p.10"
+  },
+  {
+   "id": "improvements",
+   "kind": "choice",
+   "name": "Mejoras",
+   "pts": 15,
+   "question": "¿Qué mejoras ofreces ejecutar por tu cuenta?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "Dos focos de iluminación ornamental",
+     "pts": 5
+    },
+    {
+     "label": "Dos jardineras",
+     "pts": 10
+    },
+    {
+     "label": "Dos jardineras y dos focos de iluminación ornamental",
+     "pts": 15
+    }
+   ],
+   "cite": "PCAP p.10",
+   "note": "Las mejoras se ejecutan sin cobro aparte: su coste va dentro del precio ofertado."
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 25,
+   "question": "¿Cuántos meses amplías el plazo de garantía sobre los 12 legales?",
+   "options": [
+    {
+     "label": "Ninguna ampliación (12 meses)",
+     "pts": 0
+    },
+    {
+     "label": "La mitad de meses que la mejor oferta",
+     "pts": 12
+    },
+    {
+     "label": "Tantos meses como la mejor oferta",
+     "pts": 25
+    }
+   ],
+   "cite": "PCAP p.10–11",
+   "note": "La fórmula es 25 × (tus meses / los meses máximos ofertados) y el pliego no fija tope. Las opciones reflejan la posición relativa, no meses concretos."
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 25,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.12",
+  "note": "El pliego no fija el umbral: remite al artículo 85 del RD 1098/2001. Usamos 25 puntos porcentuales por debajo de la media como referencia de ese artículo; conviene confirmarlo con el órgano. Hay 5 días hábiles para justificar."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 60,
+  "note": "Estimación: lectura del proyecto, mediciones y presupuesto, visita a la plaza y preparación del Anexo II"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.13 · PCAP p.22"
+ },
+ "risk_flags": [
+  {
+   "id": "deadline7",
+   "label": "Plazo de 7 semanas con penalidad de 0,60 € por cada 1.000 € y día; cada 5 % acumulado permite resolver",
+   "cite": "PCAP p.4 · PCAP p.18",
+   "weight": 3
+  },
+  {
+   "id": "improvements",
+   "label": "Las dos jardineras y los dos focos que puntúan se ejecutan sin cobro aparte",
+   "cite": "PCAP p.10",
+   "weight": 2
+  },
+  {
+   "id": "guarantee",
+   "label": "Garantía definitiva del 5 % y penalidad del 3 % del presupuesto base si no presentas la documentación en 7 días hábiles",
+   "cite": "PCAP p.13",
+   "weight": 2
+  },
+  {
+   "id": "norevision",
+   "label": "Sin revisión de precios: la subida de materiales va a tu cargo",
+   "cite": "PCAP p.4",
+   "weight": 2
+  },
+  {
+   "id": "subcontract",
+   "label": "Subcontratación limitada al 60 % del importe de adjudicación",
+   "cite": "PCAP p.21",
+   "weight": 2
+  },
+  {
+   "id": "payment",
+   "label": "Certificaciones mensuales y pago a 30 días desde la aprobación: en 7 semanas cobras casi todo al final",
+   "cite": "PCAP p.19–20",
+   "weight": 1
+  },
+  {
+   "id": "hidden",
+   "label": "Vicios ocultos: responsabilidad durante 15 años desde la recepción",
+   "cite": "PCAP p.25",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito de las empresas que aportan los medios (artículo 75 LCSP)",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.5 · PCAP p.21"
+ },
+ "specific_checks": [
+  {
+   "text": "Hay que indicar en la oferta qué parte se subcontrata, su importe y el perfil de la subcontrata",
+   "cite": "PCAP p.21"
+  },
+  {
+   "text": "Plan de Seguridad y Salud y Plan de Gestión de Residuos en 10 días desde la notificación de la adjudicación",
+   "cite": "PCAP p.16"
+  },
+  {
+   "text": "Programa de trabajo en 10 días naturales desde la formalización, con dos copias en papel y dos digitales",
+   "cite": "PCAP p.16–17"
+  },
+  {
+   "text": "La oferta no puede superar el presupuesto base de licitación (88.897,05 € sin IVA)",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "Todo va en un único archivo electrónico firmado: la oferta económica no se separa del resto",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "El Plan de Seguridad y Salud debe estar aprobado por el coordinador antes de empezar la obra",
+   "cite": "PCAP p.16"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -18,
+   "task": "Comprueba tu facturación (146.680,13 €) y tus obras similares (68.450,73 €)",
+   "cite": "PCAP p.6–7",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -17,
+   "task": "Visita la Plaza de Fuente Real y el Paseo Estrada 2 y haz tus propias mediciones",
+   "cite": "PPT p.339–355",
+   "help": "Presupuesto por capítulos de esta ficha"
+  },
+  {
+   "when": -13,
+   "task": "Pide precios de aglomerado, mobiliario, señalización, jardinería y gestión de residuos",
+   "cite": "PPT p.342–355",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -12,
+   "task": "Envía las preguntas por la Plataforma (garantía definitiva, anexos y registro del Plan de Residuos)",
+   "cite": "PCAP p.8–9 · PCAP p.16",
+   "help": "Incoherencias detectadas"
+  },
+  {
+   "when": -3,
+   "task": "Rellena el Anexo II con la baja, las mejoras y los meses de garantía, y firma la declaración responsable",
+   "cite": "PCAP p.9–10",
+   "help": "Baja recomendada"
+  },
+  {
+   "when": -1,
+   "task": "Firma electrónicamente y presenta el archivo único por la Plataforma",
+   "cite": "PCAP p.8–9",
+   "help": "Checklist de la oferta"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La cláusula 16 calcula la garantía definitiva sobre el presupuesto base y las cláusulas 17 y 29 sobre el precio final ofertado",
+   "cite": "PCAP p.13 · PCAP p.22"
+  },
+  {
+   "text": "El Plan de Gestión de Residuos se presenta en el Registro General del Ayuntamiento de Arenas de San Juan, no en el de Comillas",
+   "cite": "PCAP p.16"
+  },
+  {
+   "text": "La cláusula 29 habla de garantía «de cada lote» aunque el contrato no tiene lotes, y deja un corchete «[un año/6 meses]» sin rellenar",
+   "cite": "PCAP p.22"
+  },
+  {
+   "text": "La unidad de seguimiento es el arquitecto municipal en la cláusula 24 e Intervención en la cláusula 35",
+   "cite": "PCAP p.17 · PCAP p.25"
+  },
+  {
+   "text": "El pliego técnico incluye transporte de escombros al Ecoparque de Burgos en una obra de Cantabria",
+   "cite": "PPT p.155"
+  },
+  {
+   "text": "El proyecto clasifica la obra en el grupo a) y a la vez dice que las obras de la plaza son solo de conservación y mantenimiento",
+   "cite": "PPT p.11"
+  },
+  {
+   "text": "No se han publicado los Anexos I a IV citados como modelos en el pliego",
+   "cite": "PCAP p.9"
+  },
+  {
+   "text": "El pliego no fija el umbral de baja anormal: remite al artículo 85 del RD 1098/2001",
+   "cite": "PCAP p.12"
+  }
+ ]
+}

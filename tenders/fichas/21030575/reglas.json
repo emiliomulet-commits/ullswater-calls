@@ -1,0 +1,472 @@
+{
+ "schema": 1,
+ "id": "21030575",
+ "reviewed": "2026-12-02",
+ "title": "Mejora del firme de la C-242 entre Ulldemolins y Cornudella de Montsant",
+ "buyer": "Infraestructures de la Generalitat de Catalunya, SAU",
+ "buyer_key": "Infraestructures de la Generalitat de Catalunya, SAU",
+ "province": "Tarragona",
+ "cpv": "45233120",
+ "ref": "PC-CFT-22040",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/1ae0bf45-79d8-4672-967a-4d4bda80fd55/300953972",
+ "deadline": "2026-12-30",
+ "deadline_time": "13:00",
+ "questions_until": "2026-12-18",
+ "questions_cite": "PCAP p.16",
+ "opening_days": 13,
+ "opening_cite": "PCAP p.6",
+ "platform": "Plataforma de Serveis de Contractació Pública de la Generalitat de Catalunya (PSCP)",
+ "envelopes": 3,
+ "judgement_pts": 33,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Obra civil",
+   "budget": 2261618.52,
+   "months": 6
+  },
+  {
+   "n": 2,
+   "label": "Señalización, balizamiento y defensas",
+   "budget": 364798.22,
+   "months": 3
+  }
+ ],
+ "lots_cite": "PCAP p.2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Se puede ofertar a los dos lotes, pero una misma empresa no puede ser adjudicataria de más de un lote.",
+ "lots_rule_cite": "PCAP p.5",
+ "requirements": [
+  {
+   "id": "classification_l1",
+   "kind": "yesno",
+   "label": "Clasificación lote 1",
+   "rule": "Grupo G, subgrupo 4, categoría 4, obligatoria",
+   "question": "¿Tiene tu empresa la clasificación G-4 categoría 4 en vigor?",
+   "cite": "PCAP p.3",
+   "proof": "Certificado de clasificación"
+  },
+  {
+   "id": "solvency_l2",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica lote 2",
+   "rule": "Si no se tiene la clasificación G-5 categoría 3, facturación de 1,5 veces el valor del lote en el mejor de los últimos 3 años",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.26",
+   "proof": "Cuentas anuales depositadas"
+  },
+  {
+   "id": "similar_l2",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Obra similar lote 2",
+   "rule": "Si no se tiene la clasificación, al menos un contrato similar terminado en los últimos 10 años por importe igual o superior al presupuesto del lote",
+   "question": "¿Cuál es el mayor contrato de obra similar que has terminado en los últimos 10 años?",
+   "unit": "€",
+   "cite": "PCAP p.27",
+   "proof": "Certificado del cliente"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Delegado de obra, jefe de obra y responsable de seguridad y salud, cada uno con una obra similar terminada en los últimos 15 años",
+   "question": "¿Tienes los tres perfiles con una obra similar terminada en los últimos 15 años?",
+   "cite": "PCAP p.3",
+   "proof": "Certificados de obra y nombramientos"
+  },
+  {
+   "id": "team_l1_amount",
+   "kind": "number_min",
+   "min": 1250000,
+   "label": "Obra similar mínima del equipo en el lote 1",
+   "rule": "Cada técnico debe acreditar una obra de carreteras de al menos 1.250.000 € (PEC final sin IVA)",
+   "question": "¿Cuál es el mayor importe de una obra de carreteras en la que ha participado cada técnico?",
+   "unit": "€",
+   "cite": "PCAP p.8",
+   "proof": "Certificado con importe, fechas y cargo"
+  },
+  {
+   "id": "team_l2_amount",
+   "kind": "number_min",
+   "min": 250000,
+   "label": "Obra similar mínima del equipo en el lote 2",
+   "rule": "Cada técnico debe acreditar una obra de carreteras o urbanización de al menos 250.000 € (PEC final sin IVA)",
+   "question": "¿Cuál es el mayor importe de una obra de carreteras o urbanización en la que ha participado cada técnico?",
+   "unit": "€",
+   "cite": "PCAP p.9",
+   "proof": "Certificado con importe, fechas y cargo"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguros",
+   "rule": "Seguro todo riesgo y responsabilidad civil según el anexo 10; los importes no constan en las páginas recibidas",
+   "question": "¿Puedes contratar el seguro todo riesgo y la responsabilidad civil que exige el anexo 10?",
+   "cite": "PCAP p.10",
+   "proof": "Pólizas y certificados"
+  }
+ ],
+ "classification": {
+  "group": "G",
+  "subgroup": "4",
+  "category": "4",
+  "old_category": "",
+  "required": true,
+  "cite": "PCAP p.3"
+ },
+ "roles": [
+  {
+   "id": "delegat",
+   "label": "Delegado de obra",
+   "short": "delegado"
+  },
+  {
+   "id": "cap",
+   "label": "Jefe de obra",
+   "short": "jefe de obra"
+  },
+  {
+   "id": "sst",
+   "label": "Responsable de seguridad y salud",
+   "short": "seguridad y salud"
+  }
+ ],
+ "roles_question": "¿Cuál es el mayor importe de una obra similar en la que ha participado cada técnico en los últimos 15 años?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 40,
+   "formula": "linear_min",
+   "how": "El anexo 8A no está completo; la fórmula exacta no consta. Se aplica la baja económica.",
+   "cite": "PCAP p.136"
+  },
+  {
+   "id": "cap_experience",
+   "kind": "choice",
+   "name": "Experiencia del perfil del jefe de obra",
+   "pts": 10,
+   "question": "¿Cuánta experiencia adicional puede acreditar el jefe de obra en obras similares?",
+   "options": [
+    {
+     "label": "Sin experiencia adicional",
+     "pts": 0
+    },
+    {
+     "label": "Una obra adicional",
+     "pts": 5
+    },
+    {
+     "label": "Dos o más obras adicionales",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.8"
+  },
+  {
+   "id": "bim",
+   "kind": "choice",
+   "name": "Aplicación de metodología BIM",
+   "pts": 5,
+   "question": "¿Puedes comprometerte a aplicar BIM y entregar el modelo final?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "BIM básico",
+     "pts": 3
+    },
+    {
+     "label": "BIM completo",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.8 · PCAP p.123"
+  },
+  {
+   "id": "co2",
+   "kind": "choice",
+   "name": "Compromiso de emisiones de CO2 en transporte",
+   "pts": 8,
+   "question": "¿Qué mejora puedes comprometer en el transporte de materiales?",
+   "options": [
+    {
+     "label": "Sin compromiso",
+     "pts": 0
+    },
+    {
+     "label": "Mejora moderada",
+     "pts": 4
+    },
+    {
+     "label": "Máxima puntuación",
+     "pts": 8
+    }
+   ],
+   "cite": "PCAP p.136"
+  },
+  {
+   "id": "dap",
+   "kind": "choice",
+   "name": "Compromiso de DAP",
+   "pts": 2,
+   "question": "¿Puedes aportar declaraciones ambientales de producto conformes a EN 15804?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.43"
+  },
+  {
+   "id": "social",
+   "kind": "choice",
+   "name": "Compromiso social",
+   "pts": 2,
+   "question": "¿Puedes subcontratar tareas con centros especiales de trabajo o empresas de inserción?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Una tarea",
+     "pts": 1
+    },
+    {
+     "label": "Dos o más tareas",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.8 · PCAP p.131"
+  },
+  {
+   "id": "mem_desc",
+   "kind": "judgement",
+   "name": "Memoria: descripción de la obra",
+   "pts": 3,
+   "how": "0 a 3 puntos según la adaptación al proyecto",
+   "cite": "PCAP p.142"
+  },
+  {
+   "id": "mem_implant",
+   "kind": "judgement",
+   "name": "Memoria: implantación y cierres",
+   "pts": 1.5,
+   "how": "0 a 1,5 puntos",
+   "cite": "PCAP p.142"
+  },
+  {
+   "id": "mem_tercers",
+   "kind": "judgement",
+   "name": "Memoria: afecciones a terceros",
+   "pts": 2,
+   "how": "0 a 2 puntos",
+   "cite": "PCAP p.142"
+  },
+  {
+   "id": "mem_serveis",
+   "kind": "judgement",
+   "name": "Memoria: servicios afectados",
+   "pts": 1,
+   "how": "Solo lote 1; 0 a 1 punto",
+   "cite": "PCAP p.142"
+  },
+  {
+   "id": "response",
+   "kind": "judgement",
+   "name": "Capacidad de respuesta en garantía",
+   "pts": 2,
+   "how": "0 a 2 puntos por el compromiso de tiempo de respuesta",
+   "cite": "PCAP p.142"
+  },
+  {
+   "id": "systems",
+   "kind": "judgement",
+   "name": "Sistemas constructivos",
+   "pts": 15,
+   "how": "0 a 15 puntos; incluye procedimientos, aportaciones y camino crítico",
+   "cite": "PCAP p.142 · PCAP p.144"
+  },
+  {
+   "id": "workplan",
+   "kind": "judgement",
+   "name": "Plan de trabajos",
+   "pts": 2.5,
+   "how": "0 a 2,5 puntos; solo se puntúa si el camino crítico tiene 2 puntos",
+   "cite": "PCAP p.144"
+  },
+  {
+   "id": "organigram",
+   "kind": "judgement",
+   "name": "Organigrama funcional",
+   "pts": 3,
+   "how": "0 a 3 puntos",
+   "cite": "PCAP p.144"
+  },
+  {
+   "id": "methodologies",
+   "kind": "judgement",
+   "name": "Metodologías de calidad, medio ambiente y seguridad",
+   "pts": 3,
+   "how": "Hasta 1 punto por cada metodología; -0,25 si se superan 2 páginas",
+   "cite": "PCAP p.146"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 2,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.53 · PCAP p.54",
+  "note": "Fórmula variable del apartado 11.2: BLIM = BR + 2, o BM + 2, con mínimos de 10 y ajustes por puntuación. El valor 2 es el incremento en puntos porcentuales, no el umbral final."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 200,
+  "note": "Estimación: estudio de proyecto, memoria técnica, solicitud de precios y documentación"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.3"
+ },
+ "risk_flags": [
+  {
+   "id": "classification",
+   "label": "Clasificación G-4 categoría 4 obligatoria en el lote 1",
+   "cite": "PCAP p.3",
+   "weight": 3
+  },
+  {
+   "id": "compatibility",
+   "label": "Jefe de obra incompatible: máximo dos contratos vigentes con Infraestructures.cat",
+   "cite": "PCAP p.4",
+   "weight": 3
+  },
+  {
+   "id": "team",
+   "label": "Cada técnico debe acreditar una obra similar de 1.250.000 € en el lote 1",
+   "cite": "PCAP p.3 · PCAP p.8",
+   "weight": 2
+  },
+  {
+   "id": "missing_criteria",
+   "label": "Faltan páginas del anexo 8A/8B con el reparto completo de puntos",
+   "cite": "PCAP p.136 · PCAP p.146",
+   "weight": 2
+  },
+  {
+   "id": "subcontracting",
+   "label": "Si se subcontrata el 30 % o más, hay obligaciones de información sobre pagos",
+   "cite": "PCAP p.10",
+   "weight": 1
+  },
+  {
+   "id": "no_revision",
+   "label": "Sin revisión de precios",
+   "cite": "PCAP p.10",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la solvencia de terceros del artículo 75 de la LCSP, con compromiso escrito y DEUC del tercero",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.27 · PCAP p.10"
+ },
+ "specific_checks": [
+  {
+   "text": "El jefe de obra no puede intervenir en más de dos contratos vigentes con Infraestructures.cat, además de este",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "En el lote 1, jefe de obra y responsable de seguridad y salud deben ser personas distintas",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "Las ofertas con plazo superior al del lote quedan excluidas",
+   "cite": "PCAP p.16"
+  },
+  {
+   "text": "Cada empresa de la UTE presenta su propio DEUC",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "No se puede presentar más de una oferta por lote ni estar en más de una UTE",
+   "cite": "PCAP p.17"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -15,
+   "task": "Comprobar la clasificación G-4 categoría 4 o la solvencia del lote 2",
+   "cite": "PCAP p.3 · PCAP p.26",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -12,
+   "task": "Enviar preguntas por la PSCP sobre el reparto de puntos y la garantía provisional",
+   "cite": "PCAP p.16",
+   "help": "Preguntas sugeridas"
+  },
+  {
+   "when": -10,
+   "task": "Pedir precios a la planta de aglomerado, fresado, señalización y laboratorio",
+   "cite": "PCAP p.9",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -7,
+   "task": "Rellenar el DEUC y el anexo 0 con el equipo y la subcontratación prevista",
+   "cite": "PCAP p.7 · PCAP p.112",
+   "help": "Borrador del DEUC"
+  },
+  {
+   "when": -3,
+   "task": "Cerrar la memoria técnica y las metodologías de calidad, medio ambiente y seguridad",
+   "cite": "PCAP p.7 · PCAP p.146",
+   "help": "Guía de la memoria técnica"
+  },
+  {
+   "when": -1,
+   "task": "Firmar y presentar los tres sobres por Sobre Digital",
+   "cite": "PCAP p.6",
+   "help": "Checklist de la oferta"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "Las páginas recibidas no incluyen el anexo 8A completo ni los apartados 2.1.1 a 2.1.4 del anexo 8B. Los puntos de precio, experiencia del jefe de obra, BIM y compromiso social son una reconstrucción",
+   "cite": "PCAP p.136 · PCAP p.140"
+  },
+  {
+   "text": "El PCAP dice que no hay garantía provisional, pero el modelo del anexo 3A habla de un aval del 3 % del presupuesto de licitación",
+   "cite": "PCAP p.3 · PCAP p.120"
+  },
+  {
+   "text": "No consta la fecha de publicación del anuncio en los documentos recibidos",
+   "cite": "PCAP p.1"
+  },
+  {
+   "text": "El apartado 8.3.9 de compromiso social figura como aplicable, pero no se han recibido las páginas con su puntuación exacta",
+   "cite": "PCAP p.8 · PCAP p.136"
+  }
+ ]
+}

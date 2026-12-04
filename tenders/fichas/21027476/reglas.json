@@ -1,0 +1,290 @@
+{
+ "schema": 1,
+ "id": "21027476",
+ "reviewed": "2026-12-03",
+ "title": "Construcción del Centro Social Fase I en Rioseco de Soria",
+ "buyer": "Ayuntamiento de Rioseco de Soria",
+ "buyer_key": "Pleno del Ayuntamiento de Rioseco de Soria",
+ "province": "Soria",
+ "cpv": "45200000",
+ "ref": "104/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=zCrWtgJUVQ570UvEyYJSGw%3D%3D",
+ "deadline": "2027-01-04",
+ "deadline_time": "23:59",
+ "questions_until": "2026-12-23",
+ "questions_cite": "PCAP p.5",
+ "opening_days": 10,
+ "opening_cite": "PCAP p.10 (la mesa se constituye en los 10 días hábiles siguientes al cierre)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "criteria_scale": {
+  "pliego_total": 52,
+  "pliego_detail": "50 puntos de precio + 2 de ampliación de garantía (PCAP p.7–8)",
+  "note": "El pliego reparte 52 puntos, no 100. Para que la calculadora pueda comparar con otras licitaciones, los criterios se normalizan a 100: el precio vale 96,15 y la garantía 3,85. La proporción es la del pliego."
+ },
+ "lots": [
+  {
+   "n": 1,
+   "label": "Centro Social Fase I, calle Real 32, Rioseco de Soria",
+   "budget": 115702.48,
+   "months": 5,
+   "buildings": 1
+  }
+ ],
+ "lots_cite": "PCAP p.1–2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa de la fase 1.",
+ "lots_rule_cite": "PCAP p.1",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 140000,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios de 140.000,00 € o más, IVA incluido, en el mejor de los tres últimos ejercicios",
+   "question": "¿Cuál fue tu volumen de negocios en tu mejor ejercicio de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.4",
+   "proof": "Cuentas anuales o la declaración del DEUC con la cifra"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia técnica",
+   "rule": "Obras de características constructivas similares en los últimos tres años que, individual o conjuntamente, sumen al menos el presupuesto del proyecto",
+   "question": "¿Cuánto suman tus obras de construcción similares de los últimos tres años?",
+   "unit": "€",
+   "cite": "PCAP p.4",
+   "proof": "Certificados de buena ejecución de los clientes"
+  },
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación (alternativa a la solvencia)",
+   "rule": "Grupo C, subgrupo 4, categoría 1, como alternativa al volumen de negocio y a las obras similares",
+   "question": "¿Tienes la clasificación C4 categoría 1 o superior en vigor?",
+   "cite": "PCAP p.4",
+   "proof": "Certificado del ROLECE o del Registro de Licitadores de Castilla y León"
+  },
+  {
+   "id": "registry",
+   "kind": "yesno",
+   "label": "Registro y estar al corriente",
+   "rule": "Inscripción o solicitud de inscripción en el ROLECE o en el Registro de Licitadores de Castilla y León, y estar al corriente de Hacienda y Seguridad Social",
+   "question": "¿Estás inscrito en el ROLECE o en el Registro de Licitadores de Castilla y León y al corriente de Hacienda y Seguridad Social?",
+   "cite": "PCAP p.3 · PCAP p.6",
+   "proof": "Certificado de inscripción y certificados de estar al corriente"
+  }
+ ],
+ "classification": {
+  "group": "C",
+  "subgroup": "4",
+  "category": "1",
+  "required": false,
+  "cite": "PCAP p.4"
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 96.15,
+   "pts_pliego": 50,
+   "formula": "proportional",
+   "formula_text": "Po = 50 × Ominima / Oevaluar",
+   "how": "Normalizado: 50 de los 52 puntos del pliego equivalen a 96,15 sobre 100. La oferta más baja se lleva todos los puntos de precio (50 en el pliego) y cada euro de más resta proporcionalmente; redondeo a tres decimales",
+   "cite": "PCAP p.7–8"
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 3.85,
+   "pts_pliego": 2,
+   "question": "¿Cuántos años adicionales de garantía sobre el año obligatorio puedes ofrecer?",
+   "options": [
+    {
+     "label": "Ninguno (1 año de garantía)",
+     "pts": 0
+    },
+    {
+     "label": "1 año adicional (2 años)",
+     "pts": 1.93
+    },
+    {
+     "label": "2 años adicionales (3 años)",
+     "pts": 3.85
+    }
+   ],
+   "how": "Normalizado: 2 de los 52 puntos del pliego equivalen a 3,85 sobre 100. En el pliego, 1 punto por año completo de garantía adicional, máximo 2 (3 años); las fracciones puntúan 0",
+   "cite": "PCAP p.8"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.8–9",
+  "note": "Con solo dos ofertas, la que sea más de 15 puntos porcentuales inferior a la otra. En todo caso, una baja superior a 20 puntos porcentuales del presupuesto base es desproporcionada. Hay 5 días hábiles para justificar."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 40,
+  "note": "Estimación nuestra: visita, tres ofertas de subcontratas y preparación del DEUC y de la proposición"
+ },
+ "guarantee": {
+  "provisional_pct": 0,
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.11"
+ },
+ "risk_flags": [
+  {
+   "id": "price_only",
+   "label": "Todo se decide por precio: 50 de 52 puntos con una fórmula que premia a la más barata",
+   "cite": "PCAP p.7–8",
+   "weight": 3
+  },
+  {
+   "id": "turnover",
+   "label": "Solvencia de 140.000 € IVA incluido, por encima del presupuesto sin IVA del contrato",
+   "cite": "PCAP p.4",
+   "weight": 2
+  },
+  {
+   "id": "single_envelope",
+   "label": "Un único sobre con la documentación y el precio: un error administrativo deja la oferta fuera",
+   "cite": "PCAP p.5–7",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "0,60 € por cada 1.000 € y día de demora; resolución a partir del 5 % del precio",
+   "cite": "PCAP p.16",
+   "weight": 2
+  },
+  {
+   "id": "no_revision",
+   "label": "Sin revisión de precios en una obra de 5 meses con teja, hormigón y acero",
+   "cite": "PCAP p.3",
+   "weight": 1
+  },
+  {
+   "id": "warranty",
+   "label": "Garantía de 1 año ampliable a 3, con el 5 % de garantía retenido hasta el final",
+   "cite": "PCAP p.8 · PCAP p.11",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": null,
+  "integration_note": "El pliego no regula la integración de solvencia con medios externos del artículo 75 LCSP",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.4 · PCAP p.6 · PCAP p.15"
+ },
+ "specific_checks": [
+  {
+   "text": "El sobre «A» mezcla la documentación administrativa y el precio: revisa el DEUC, el ROLECE y los certificados de estar al corriente antes de firmar",
+   "cite": "PCAP p.5–7"
+  },
+  {
+   "text": "Una empresa no puede presentar más de una proposición ni figurar en más de una UTE",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "Las fracciones de año de garantía adicional puntúan 0: oferta solo años completos",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "Cualquier oferta por encima del presupuesto base (115.702,48 € sin IVA) queda excluida",
+   "cite": "PCAP p.7–8"
+  },
+  {
+   "text": "El plan de seguridad y salud debe estar aprobado antes de empezar la obra",
+   "cite": "PCAP p.12–13"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -25,
+   "task": "Comprueba la solvencia: 140.000 € de facturación (IVA incluido) en el mejor de los 3 últimos años y 115.702,48 € de obras similares",
+   "cite": "PCAP p.4",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -20,
+   "task": "Visita la calle Real 32 y pide ofertas a estructura, cubierta de teja y albañilería",
+   "cite": "PCAP p.3",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -12,
+   "task": "Envía las preguntas por la Plataforma (último día con respuesta garantizada)",
+   "cite": "PCAP p.5",
+   "help": "Incoherencias detectadas en los pliegos"
+  },
+  {
+   "when": -7,
+   "task": "Rellena el DEUC con volumen de negocio y experiencia y consigue el certificado del ROLECE",
+   "cite": "PCAP p.6",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Cierra el precio y los años de garantía adicional en el modelo de oferta",
+   "cite": "PCAP p.6–8",
+   "help": "Baja recomendada"
+  },
+  {
+   "when": -1,
+   "task": "Firma electrónicamente y presenta el sobre único «A» por la Plataforma",
+   "cite": "PCAP p.5",
+   "help": "Checklist de la oferta"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El proyecto trae dos resúmenes de presupuesto: obra completa con 132.300,85 € de PEM (190.500,00 € con IVA) y fase 1 con 97.228,97 € (140.000,00 €). La licitación es de la fase 1",
+   "cite": "PPT p.282 · PPT p.286",
+   "question": "¿Se confirma que el presupuesto de referencia es el de la fase 1 (97.228,97 € de PEM y 115.702,48 € sin IVA)?"
+  },
+  {
+   "text": "El estudio básico de seguridad y salud dice PEM de 140.000 € y plazo de 6 meses; el PCAP fija 97.228,97 € y 5 meses",
+   "cite": "PPT p.147 · PCAP p.2–3",
+   "question": "¿El plazo de ejecución es de 5 meses y el PEM de referencia 97.228,97 €?"
+  },
+  {
+   "text": "La cláusula 10.1 dice que la oferta igual al presupuesto tendrá 0 puntos, pero su fórmula (50 × mínima / oferta) le daría puntos positivos",
+   "cite": "PCAP p.7–8",
+   "question": "¿Se aplica el «0 puntos» literal o la fórmula 50 × mínima / oferta a la oferta igual al presupuesto?"
+  },
+  {
+   "text": "La solvencia económica se pide «IVA incluido» por 140.000 €, más que el presupuesto base sin IVA (115.702,48 €)",
+   "cite": "PCAP p.2 · PCAP p.4",
+   "question": "¿Los 140.000 € de volumen de negocio son con IVA incluido y se comparan con la facturación con IVA?"
+  },
+  {
+   "text": "La cláusula 23.3 remite a la 22 para la subcontratación (que es la 21) y la 24 remite a la 26 para las penalidades (que son la 23)",
+   "cite": "PCAP p.17–18",
+   "question": "¿Se confirma que las penalidades de subcontratación son las de la cláusula 21?"
+  },
+  {
+   "text": "La página 204 del PDF técnico pertenece a otro proyecto (vivienda unifamiliar en Santiuste, Burgo de Osma) y cita una marca comercial",
+   "cite": "PPT p.204",
+   "question": "¿Se confirma que la página 204 no forma parte de este proyecto?"
+  },
+  {
+   "text": "El cierre es el 4 de enero de 2027 y el plazo es de 20 días naturales desde la publicación, pero la fecha de publicación no consta en los documentos revisados",
+   "cite": "PCAP p.5",
+   "question": "¿Se confirma la fecha de publicación del anuncio y el cómputo de los 20 días naturales?"
+  }
+ ]
+}

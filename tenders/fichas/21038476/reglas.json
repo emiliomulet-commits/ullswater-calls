@@ -1,0 +1,447 @@
+{
+ "schema": 1,
+ "id": "21038476",
+ "reviewed": "2026-12-03",
+ "title": "Mejora de la intersección C-1415a y aceras C-1413a en Sentmenat",
+ "buyer": "Infraestructures de la Generalitat de Catalunya, SAU",
+ "buyer_key": "Infraestructures de la Generalitat de Catalunya, SAU",
+ "province": "Barcelona",
+ "cpv": "45233120",
+ "ref": "AA-CPB-25075; PLACSP 21038476",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/fc171ccf-bfbc-435c-afcb-f7441182376c/300956617",
+ "deadline": "2026-12-29",
+ "deadline_time": "13:00",
+ "questions_until": "2026-12-17",
+ "questions_cite": "PCAP p.11",
+ "opening_days": 13,
+ "opening_cite": "PCAP p.4",
+ "platform": "Plataforma de Contractació Pública de la Generalitat (PSCP)",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Mejora de la intersección C-1415a PK 30+370 y aceras C-1413a PK 27+540",
+   "budget": 616178.12,
+   "months": 5
+  }
+ ],
+ "lots_cite": "PCAP p.2–4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.3",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación",
+   "rule": "Grupo A, subgrupo 2, categoría 3, y grupo G, subgrupo 4, categoría 3, obligatorias",
+   "question": "¿Tiene tu empresa la clasificación A2-3 y G4-3 en vigor?",
+   "cite": "PCAP p.3",
+   "proof": "Certificado de clasificación y ROLECE/RELIC"
+  },
+  {
+   "id": "rolece",
+   "kind": "yesno",
+   "label": "Registro",
+   "rule": "Inscripción en ROLECE o RELIC a la fecha final de presentación",
+   "question": "¿Está tu empresa inscrita en ROLECE o RELIC a la fecha de cierre?",
+   "cite": "PCAP p.3 · PCAP p.12",
+   "proof": "Certificado de inscripción"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo técnico",
+   "rule": "Delegado de obra, cap d'obra y responsable de seguridad y salud, con una obra similar de carretera de 450.000 € de PEC final en 10 años",
+   "question": "¿Tienes delegado de obra, cap d'obra y responsable de seguridad y salud, cada uno con una obra de carretera de al menos 450.000 € de PEC final en los últimos 10 años?",
+   "cite": "PCAP p.5 · PCAP p.24",
+   "proof": "Certificados nominativos de cada técnico"
+  },
+  {
+   "id": "similar_work",
+   "kind": "number_min",
+   "min": 450000,
+   "label": "Obra similar",
+   "rule": "Cada técnico debe acreditar una obra de carretera de al menos 450.000 € de PEC final",
+   "question": "¿Cuál es el PEC final de la obra de carretera más grande en la que ha participado cada técnico en los últimos 10 años?",
+   "unit": "€",
+   "cite": "PCAP p.5 · PCAP p.24",
+   "proof": "Certificado con importe, fechas y cargo"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguros",
+   "rule": "Todo riesgo de construcción por el valor de la obra y responsabilidad civil",
+   "question": "¿Puedes contratar el todo riesgo de construcción y la responsabilidad civil exigidos?",
+   "cite": "PCAP p.124–126",
+   "proof": "Pólizas y certificados"
+  }
+ ],
+ "classification": {
+  "group": "A",
+  "subgroup": "2",
+  "category": "3",
+  "also": "G-4 categoría 3",
+  "required": true,
+  "cite": "PCAP p.3"
+ },
+ "roles": [
+  {
+   "id": "delegat",
+   "label": "Delegado de obra",
+   "short": "delegado"
+  },
+  {
+   "id": "cap",
+   "label": "Cap d'obra",
+   "short": "cap d'obra"
+  },
+  {
+   "id": "ss",
+   "label": "Responsable de seguridad y salud",
+   "short": "seguridad y salud"
+  }
+ ],
+ "roles_question": "¿En qué obra de carretera de al menos 450.000 € de PEC final ha participado cada técnico en los últimos 10 años?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 46,
+   "formula": "linear_min",
+   "how": "0 puntos si ofreces el presupuesto; más puntos cuanto mayor sea la baja. La fórmula exacta no está en las páginas recibidas.",
+   "cite": "PCAP p.5"
+  },
+  {
+   "id": "co2",
+   "kind": "choice",
+   "name": "Emisiones CO2eq en transporte de materiales",
+   "pts": 8,
+   "question": "¿Qué distancia y tipo de camión puedes comprometer para transportar tierras y mezcla bituminosa?",
+   "options": [
+    {
+     "label": "Distancia ≤ 50 km con camión 100 % eléctrico",
+     "pts": 8
+    },
+    {
+     "label": "Distancia 50–100 km con camión híbrido",
+     "pts": 6
+    },
+    {
+     "label": "Distancia 100–150 km con camión diésel MMA3",
+     "pts": 3
+    },
+    {
+     "label": "Distancia > 150 km o sin compromiso",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.117",
+   "note": "La fórmula exacta está en el pliego; estos tramos son una simplificación del diagnóstico."
+  },
+  {
+   "id": "bim",
+   "kind": "choice",
+   "name": "Aplicación de metodología BIM",
+   "pts": 6,
+   "question": "¿Te comprometes a modelizar toda la obra en BIM y a las acciones del anexo 2?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí, modelización completa y acciones básicas",
+     "pts": 4
+    },
+    {
+     "label": "Sí, modelización completa y acciones adicionales",
+     "pts": 6
+    }
+   ],
+   "cite": "PCAP p.5 · PCAP p.101"
+  },
+  {
+   "id": "dap",
+   "kind": "choice",
+   "name": "Declaraciones ambientales de producto",
+   "pts": 6,
+   "question": "¿Puedes aportar DAP verificadas para materiales del proyecto?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Un material con DAP",
+     "pts": 3
+    },
+    {
+     "label": "Dos materiales con DAP",
+     "pts": 6
+    }
+   ],
+   "cite": "PCAP p.31"
+  },
+  {
+   "id": "social",
+   "kind": "choice",
+   "name": "Compromiso social",
+   "pts": 6,
+   "question": "¿Cuántas tareas puedes subcontratar con centros especiales de empleo o empresas de inserción?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "Una tarea",
+     "pts": 2
+    },
+    {
+     "label": "Dos tareas",
+     "pts": 4
+    },
+    {
+     "label": "Más de dos tareas",
+     "pts": 6
+    }
+   ],
+   "cite": "PCAP p.110"
+  },
+  {
+   "id": "detection",
+   "kind": "choice",
+   "name": "Detección de servicios afectados",
+   "pts": 4,
+   "question": "¿Te comprometes a usar dispositivos de detección de servicios afectados?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 4
+    }
+   ],
+   "cite": "PCAP p.111"
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Compromisos durante la garantía",
+   "pts": 18,
+   "question": "¿Qué compromiso de respuesta a incidencias durante la garantía puedes ofertar?",
+   "options": [
+    {
+     "label": "Sin compromiso",
+     "pts": 0
+    },
+    {
+     "label": "Informes en menos de 5 días",
+     "pts": 6
+    },
+    {
+     "label": "Informes en menos de 3 días",
+     "pts": 9
+    },
+    {
+     "label": "Informes en menos de 24 horas",
+     "pts": 12
+    },
+    {
+     "label": "Informes en menos de 24 horas + nocturno/festivos",
+     "pts": 18
+    }
+   ],
+   "cite": "PCAP p.120"
+  },
+  {
+   "id": "work_plan",
+   "kind": "choice",
+   "name": "Plan de trabajos",
+   "pts": 6,
+   "question": "¿Puedes comprometer un plan de trabajos con el fus de certificaciones exigido?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí, con la condición del 10 % durante más del 50 % del plazo",
+     "pts": 6
+    }
+   ],
+   "cite": "PCAP p.120"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 2,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.41",
+  "note": "La fórmula real es BLIM = BR + 2 o BM + 2, con mínimos del 10 % y de la media más una desviación típica según el número de ofertas. El diagnóstico usa 2 puntos sobre la media como aproximación."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 120,
+  "note": "Estimación: TCQ2000, presupuesto de seguridad, compromisos y visita a la zona"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.2"
+ },
+ "risk_flags": [
+  {
+   "id": "classification",
+   "label": "Sin A2-3 y G4-3 o sin ROLECE/RELIC no se puede ofertar",
+   "cite": "PCAP p.3 · PCAP p.12",
+   "weight": 3
+  },
+  {
+   "id": "tcq",
+   "label": "No presentar el presupuesto TCQ2000 excluye la oferta",
+   "cite": "PCAP p.28",
+   "weight": 3
+  },
+  {
+   "id": "safety",
+   "label": "Bajar el presupuesto de seguridad y salud excluye la oferta",
+   "cite": "PCAP p.28 · PCAP p.133",
+   "weight": 3
+  },
+  {
+   "id": "cap",
+   "label": "Cap d'obra incompatible con más de dos contratos vigentes",
+   "cite": "PCAP p.24",
+   "weight": 2
+  },
+  {
+   "id": "norevision",
+   "label": "Sin revisión de precios y con precios unitarios cerrados",
+   "cite": "PCAP p.6",
+   "weight": 2
+  },
+  {
+   "id": "expenses",
+   "label": "15.404,45 € de gastos a cargo del contratista",
+   "cite": "PCAP p.7",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por calidad, retrasos y incumplimientos",
+   "cite": "PCAP p.82",
+   "weight": 2
+  },
+  {
+   "id": "months",
+   "label": "Plazo de 5 meses para una obra lineal",
+   "cite": "PCAP p.2",
+   "weight": 1
+  },
+  {
+   "id": "subcontract",
+   "label": "Obligaciones de información si la subcontratación llega al 30 %",
+   "cite": "PCAP p.6",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite el artículo 75 LCSP con compromiso escrito del tercero",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.21–22 · PCAP p.6"
+ },
+ "specific_checks": [
+  {
+   "text": "El presupuesto debe presentarse en TCQ2000 v.5.1 o posterior; si falta, exclusión",
+   "cite": "PCAP p.28"
+  },
+  {
+   "text": "No se pueden modificar códigos, descripciones, mediciones ni precios unitarios del proyecto",
+   "cite": "PCAP p.28"
+  },
+  {
+   "text": "El presupuesto de seguridad y salud no puede ser inferior al de la base de licitación",
+   "cite": "PCAP p.28 · PCAP p.133"
+  },
+  {
+   "text": "El cap d'obra no puede intervenir en más de dos contratos vigentes con Infraestructures.cat, con excepciones",
+   "cite": "PCAP p.24"
+  },
+  {
+   "text": "La propuesta económica va dentro del sobre único, no en un sobre separado",
+   "cite": "PCAP p.12 · PCAP p.23"
+  },
+  {
+   "text": "Hay que estar inscrito en ROLECE o RELIC a la fecha final de presentación",
+   "cite": "PCAP p.3 · PCAP p.12"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Enviar preguntas por la Plataforma antes del 17 de diciembre",
+   "cite": "PCAP p.11",
+   "help": "Preguntas sugeridas"
+  },
+  {
+   "when": -10,
+   "task": "Comprobar clasificación A2-3 y G4-3, ROLECE/RELIC y seguros",
+   "cite": "PCAP p.3 · PCAP p.12",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -8,
+   "task": "Pedir precios a firmes, alumbrado, señalización y gestor de residuos",
+   "cite": "PCAP p.2",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -5,
+   "task": "Cerrar el TCQ2000 de obra y el presupuesto de seguridad y salud",
+   "cite": "PCAP p.28 · PCAP p.133",
+   "help": "Presupuesto y seguridad"
+  },
+  {
+   "when": -2,
+   "task": "Revisar los anexos de compromisos (BIM, CO2, DAP, social, detección, garantía y plan)",
+   "cite": "PCAP p.101–113",
+   "help": "Checklist de anexos"
+  },
+  {
+   "when": -1,
+   "task": "Firmar y presentar el sobre único por la Oferta Telemática antes de las 13:00",
+   "cite": "PCAP p.4 · PCAP p.15",
+   "help": "Presentación electrónica"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El anexo 6 con el detalle de criterios no está entre las páginas recibidas: solo constan 8 puntos de CO2, 18 de garantía y 6 de plan de trabajos. El reparto de los 68 puntos restantes es una reconstrucción",
+   "cite": "PCAP p.5 · PCAP p.117 · PCAP p.120"
+  },
+  {
+   "text": "El proyecto y el presupuesto por capítulos no están incluidos; el pliego técnico solo da un enlace FTP",
+   "cite": "PPT p.1"
+  },
+  {
+   "text": "El presupuesto de licitación de 616.178,12 € incluye 13 % de gastos generales y 6 % de beneficio, por lo que no es el PEM",
+   "cite": "PCAP p.10"
+  },
+  {
+   "text": "Los documentos no indican expresamente la fecha de publicación en la Plataforma",
+   "cite": ""
+  }
+ ]
+}

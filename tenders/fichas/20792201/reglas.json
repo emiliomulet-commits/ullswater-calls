@@ -1,0 +1,499 @@
+{
+ "schema": 1,
+ "id": "20792201",
+ "reviewed": "2026-12-02",
+ "title": "Derribo y adecuación del aparcamiento BSM de la Vall d'Hebron en Barcelona",
+ "buyer": "BIMSA",
+ "buyer_key": "Barcelona d'Infraestructures Municipals, S.A.",
+ "province": "Barcelona",
+ "cpv": "45000000",
+ "ref": "607.2026.065",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/80674967-f1f6-4aaf-a0d0-7b5735b86df1/300957666",
+ "deadline": "2026-12-14",
+ "deadline_time": "13:00",
+ "questions_until": "2026-12-02",
+ "questions_cite": "PCAP p.13",
+ "opening_days": null,
+ "opening_cite": "La apertura del sobre C se comunica por el perfil del contratante (PCAP p.4)",
+ "platform": "Portal de Contratación Electrónica del Ayuntamiento de Barcelona",
+ "envelopes": 3,
+ "judgement_pts": 40,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Derribo del aparcamiento BSM de la Vall d'Hebron y adecuación de las afectaciones a TMB",
+   "budget": 2537812.85,
+   "months": 7
+  }
+ ],
+ "lots_cite": "PCAP p.2–3 · PCAP p.5",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa y las obras adicionales opcionales.",
+ "lots_rule_cite": "PCAP p.5",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación",
+   "rule": "Grupo C, subgrupo 1, categoría 4, y grupo C, subgrupo 2, categoría 4, obligatorias para empresas españolas o de fuera de la UE",
+   "question": "¿Tiene tu empresa la clasificación C1 y C2 categoría 4 en vigor?",
+   "cite": "PCAP p.4 · PCAP p.16–17",
+   "proof": "Certificado del ROLECE o de la Junta Consultiva de Cataluña y declaración de vigencia"
+  },
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.905,
+   "label": "Volumen de negocio (empresas de la UE sin clasificación)",
+   "rule": "Facturación de al menos 2.296.248,16 € en alguno de los 3 últimos años",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos?",
+   "unit": "€",
+   "cite": "PCAP p.19",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.646,
+   "label": "Obras similares (empresas de la UE sin clasificación)",
+   "rule": "Obras del mismo grupo o subgrupo por al menos 1.640.177,25 € en el mejor año de los últimos 5",
+   "question": "¿Cuánto has ejecutado en obras de demolición o estructuras en tu mejor año de los últimos 5?",
+   "unit": "€",
+   "cite": "PCAP p.19–20",
+   "proof": "Certificados de buena ejecución con importe, fechas y lugar"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo adscrito",
+   "rule": "Responsable de implantación, delegado de obra, responsable de ambientalización, cap de obra, encargado y técnico de prevención, más especialistas en estructuras e instalaciones con 10 años de experiencia",
+   "question": "¿Puedes adscribir todo el equipo que pide el pliego y mantenerlo durante la obra?",
+   "cite": "PCAP p.17–21",
+   "proof": "Declaración responsable y currículos cuando se requieran"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguros",
+   "rule": "Las pólizas del Anexo 9, que el pliego no detalla en las páginas recibidas",
+   "question": "¿Puedes contratar las pólizas del Anexo 9 antes de la formalización?",
+   "cite": "PCAP p.4 · PCAP p.131",
+   "proof": "Pólizas y recibos"
+  }
+ ],
+ "classification": {
+  "group": "C",
+  "subgroup": "1",
+  "category": "4",
+  "required": true,
+  "cite": "PCAP p.17"
+ },
+ "roles": [
+  {
+   "id": "cap",
+   "label": "Cap de obra",
+   "short": "cap de obra"
+  },
+  {
+   "id": "encarregat",
+   "label": "Encargado de obra",
+   "short": "encargado"
+  },
+  {
+   "id": "prevencio",
+   "label": "Técnico de prevención de riesgos laborales",
+   "short": "técnico de prevención"
+  }
+ ],
+ "roles_question": "¿Cuánto importe acumulado de obras de derribo de edificación de más de 1 M€ (PEC sin IVA) y cuántas actuaciones acredita cada perfil en los últimos 20 años?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 30,
+   "formula": "linear_min",
+   "how": "0 puntos si ofreces el presupuesto base; 30 puntos para la oferta más baja; la puntuación va con la raíz cuadrada de tu bajada respecto a la mayor bajada",
+   "cite": "PCAP p.108"
+  },
+  {
+   "id": "rebaja",
+   "kind": "choice",
+   "name": "Rebaja sobre precios contradictorios",
+   "pts": 5,
+   "question": "¿Qué porcentaje de rebaja ofreces sobre los precios contradictorios?",
+   "options": [
+    {
+     "label": "Sin rebaja",
+     "pts": 0
+    },
+    {
+     "label": "5 %",
+     "pts": 2
+    },
+    {
+     "label": "10 %",
+     "pts": 4
+    },
+    {
+     "label": "15 % o más",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.108–109",
+   "note": "La puntuación real depende de la rebaja máxima del conjunto; aquí se resumen escenarios."
+  },
+  {
+   "id": "personal",
+   "kind": "choice",
+   "name": "Porcentaje de personal propio con contrato laboral",
+   "pts": 5,
+   "question": "¿Qué porcentaje de las horas de la tabla del Anexo 8 harás con personal propio con contrato laboral?",
+   "options": [
+    {
+     "label": "0 %",
+     "pts": 0
+    },
+    {
+     "label": "50 %",
+     "pts": 2
+    },
+    {
+     "label": "80 %",
+     "pts": 4
+    },
+    {
+     "label": "100 %",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.109",
+   "note": "La puntuación real depende del porcentaje máximo del conjunto; aquí se resumen escenarios."
+  },
+  {
+   "id": "quality",
+   "kind": "choice",
+   "name": "Compromisos de calidad durante la garantía",
+   "pts": 5,
+   "question": "¿Cuántas de las 5 casillas de compromiso de calidad puedes marcar con «SÍ»?",
+   "options": [
+    {
+     "label": "0 casillas",
+     "pts": 0
+    },
+    {
+     "label": "2 casillas",
+     "pts": 2
+    },
+    {
+     "label": "4 casillas",
+     "pts": 4
+    },
+    {
+     "label": "5 casillas",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.110",
+   "note": "La puntuación real depende del máximo de casillas del conjunto; aquí se resumen escenarios."
+  },
+  {
+   "id": "exp_cap",
+   "kind": "choice",
+   "name": "Experiencia del cap de obra",
+   "pts": 7,
+   "question": "¿Qué importe acumulado de obras de derribo de más de 1 M€ y cuántas actuaciones acredita tu cap de obra?",
+   "options": [
+    {
+     "label": "Menos de 1,5 M€ o ninguna actuación",
+     "pts": 0
+    },
+    {
+     "label": "Entre 1,5 y 3 M€ y 1 o 2 actuaciones",
+     "pts": 3
+    },
+    {
+     "label": "Entre 3 y 4,5 M€ y 3 actuaciones",
+     "pts": 5
+    },
+    {
+     "label": "4,5 M€ o más y 4 actuaciones, con dedicación total",
+     "pts": 7
+    }
+   ],
+   "cite": "PCAP p.111–112",
+   "note": "El pliego valora por tramos el importe acumulado (ACUM), el número de actuaciones (TOTPART) y la dedicación. Aquí se resumen escenarios; el importe de referencia es 1.500.000 €."
+  },
+  {
+   "id": "exp_encarregat",
+   "kind": "choice",
+   "name": "Experiencia del encargado",
+   "pts": 5,
+   "question": "¿Qué importe acumulado y cuántas actuaciones acredita tu encargado?",
+   "options": [
+    {
+     "label": "Menos de 1,5 M€ o ninguna actuación",
+     "pts": 0
+    },
+    {
+     "label": "Entre 1,5 y 3 M€ y 1 o 2 actuaciones",
+     "pts": 2
+    },
+    {
+     "label": "Entre 3 y 4,5 M€ y 3 actuaciones",
+     "pts": 3.5
+    },
+    {
+     "label": "4,5 M€ o más y 4 actuaciones, con dedicación total",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.112",
+   "note": "La puntuación real se calcula por tramos de ACUM, TOTPART y dedicación; aquí se resumen escenarios."
+  },
+  {
+   "id": "exp_prevencio",
+   "kind": "choice",
+   "name": "Experiencia del técnico de prevención",
+   "pts": 3,
+   "question": "¿Qué importe acumulado y cuántas actuaciones acredita tu técnico de prevención?",
+   "options": [
+    {
+     "label": "Menos de 1,5 M€ o ninguna actuación",
+     "pts": 0
+    },
+    {
+     "label": "Entre 1,5 y 3 M€ y 1 o 2 actuaciones",
+     "pts": 1.2
+    },
+    {
+     "label": "Entre 3 y 4,5 M€ y 3 actuaciones",
+     "pts": 2
+    },
+    {
+     "label": "4,5 M€ o más y 4 actuaciones",
+     "pts": 3
+    }
+   ],
+   "cite": "PCAP p.112",
+   "note": "La puntuación real se calcula por tramos de ACUM y TOTPART; aquí se resumen escenarios."
+  },
+  {
+   "id": "plan",
+   "kind": "judgement",
+   "name": "Programa de trabajos y planificación",
+   "pts": 13,
+   "how": "Incluye programa de trabajos, xarxa de precedencias (PERT, ADM, CPM o Gantt) e histograma de certificaciones; los apartados 2.1.2 a 2.1.4 valen 2 puntos cada uno",
+   "cite": "PCAP p.115"
+  },
+  {
+   "id": "process",
+   "kind": "judgement",
+   "name": "Memoria descriptiva del proceso de ejecución",
+   "pts": 13,
+   "how": "Proceso constructivo, análisis de situaciones y correcciones, mejoras de conservación y movilidad y mejoras sustanciales del proceso",
+   "cite": "PCAP p.115–118"
+  },
+  {
+   "id": "safety",
+   "kind": "judgement",
+   "name": "Memoria de seguridad y salud",
+   "pts": 6,
+   "how": "Análisis del estudio de seguridad, propuestas de mejora y sistemas internos de seguridad del contratista y de las subcontractas",
+   "cite": "PCAP p.118–119"
+  },
+  {
+   "id": "environment",
+   "kind": "judgement",
+   "name": "Ambientalización y gestión medioambiental",
+   "pts": 5,
+   "how": "Propuestas para reducir el impacto ambiental y para aprovechar elementos recuperables",
+   "cite": "PCAP p.119–120"
+  },
+  {
+   "id": "closing",
+   "kind": "judgement",
+   "name": "Metodología de cierre de obra",
+   "pts": 3,
+   "how": "Metodología de la fase de cierre y de la documentación final",
+   "cite": "PCAP p.123"
+  }
+ ],
+ "judgement_threshold": {
+  "pct": 50,
+  "pts": 20,
+  "note": "Si la oferta no llega a 20 puntos de juicio de valor, se excluye y no se abre el sobre C.",
+  "cite": "PCAP p.123"
+ },
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 5,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.107",
+  "note": "Con 2 a 5 ofertas, se considera anormal si la desviación d > 0,05; con 6 o más, si d > 0,02. Con una sola oferta no se aplica. La fórmula completa de d no está en las páginas recibidas. Si los salarios ofertados están por debajo del convenio, la oferta se excluye."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 280,
+  "note": "Estimación: estudio del proyecto, visita, memoria técnica, programa de trabajos, TCQ2000 y homogeneización"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "provisional_pct": 0,
+  "cite": "PCAP p.3"
+ },
+ "risk_flags": [
+  {
+   "id": "judgement_threshold",
+   "label": "Exclusión si la memoria no llega a 20 de los 40 puntos de juicio de valor",
+   "cite": "PCAP p.123",
+   "weight": 3
+  },
+  {
+   "id": "wages",
+   "label": "Exclusión si los salarios ofertados están por debajo del convenio",
+   "cite": "PCAP p.107",
+   "weight": 3
+  },
+  {
+   "id": "deadline",
+   "label": "El PCAP fija el 24 de noviembre y el anuncio el 14 de diciembre: hay que confirmar la fecha",
+   "cite": "PCAP p.4 · PPT p.1",
+   "weight": 2
+  },
+  {
+   "id": "social",
+   "label": "Cláusulas sociales y de personal propio con penalización calculada a 35 €/hora y 40 % de la mano de obra",
+   "cite": "PCAP p.82 · PCAP p.127",
+   "weight": 2
+  },
+  {
+   "id": "no_review",
+   "label": "Precio cerrado sin revisión y plazo de 7 meses",
+   "cite": "PCAP p.4 · PCAP p.11",
+   "weight": 2
+  },
+  {
+   "id": "optional",
+   "label": "Obras adicionales opcionales que BIMSA puede no adjudicar sin indemnización",
+   "cite": "PCAP p.2–3",
+   "weight": 1
+  },
+  {
+   "id": "tcq",
+   "label": "Obligación de homogeneizar con TCQ2000 y presentar certificado de validez",
+   "cite": "PCAP p.124–125",
+   "weight": 1
+  },
+  {
+   "id": "missing",
+   "label": "Faltan el contrato tipo, el Anexo 9 y las páginas 32–72 del PCAP",
+   "cite": "PCAP p.13–14",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la integración de solvencia con medios externos (artículo 75 LCSP); en la solvencia económica el licitador y la entidad que aporta los medios responden solidariamente",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.15 · PCAP p.16"
+ },
+ "specific_checks": [
+  {
+   "text": "El cap de obra, el encargado y el técnico de prevención no pueden aparecer con nombre, experiencia ni dedicación en el sobre A: es causa de exclusión",
+   "cite": "PCAP p.18–19 · PCAP p.21"
+  },
+  {
+   "text": "El sobre B no puede contener ningún dato que permita conocer el precio del sobre C",
+   "cite": "PCAP p.25"
+  },
+  {
+   "text": "Hay que rellenar el fichero LCT y homogeneizar la oferta con TCQ2000; sin certificado de validez y listado de incoherencias, la oferta no se puede valorar",
+   "cite": "PCAP p.124–125"
+  },
+  {
+   "text": "Hay que declarar en el Anexo 1-H el 10 % o el 5 % de contratación social",
+   "cite": "PCAP p.82"
+  },
+  {
+   "text": "La oferta no puede superar el presupuesto base de licitación",
+   "cite": "PCAP p.9–10"
+  },
+  {
+   "text": "Cada licitador puede presentar una sola oferta, individual o en UTE",
+   "cite": "PCAP p.22"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -12,
+   "task": "Comprobar la clasificación C1 y C2 categoría 4 y el equipo disponible",
+   "cite": "PCAP p.16–17",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -10,
+   "task": "Pedir precios a transportistas de tierras, gestor de residuos e instaladores",
+   "cite": "PCAP p.2 · PCAP p.132",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -8,
+   "task": "Cerrar la UTE o las subcontractas y confirmar los seguros del Anexo 9",
+   "cite": "PCAP p.16 · PCAP p.131",
+   "help": "Modelo de correo a socios"
+  },
+  {
+   "when": -6,
+   "task": "Rellenar el DEUC y las declaraciones 1-A a 1-J del sobre A",
+   "cite": "PCAP p.27–31 · PCAP p.73–84",
+   "help": "Checklist de la oferta"
+  },
+  {
+   "when": -4,
+   "task": "Cerrar la memoria técnica y el programa de trabajos del sobre B",
+   "cite": "PCAP p.115–123",
+   "help": "Guía de la memoria técnica"
+  },
+  {
+   "when": -2,
+   "task": "Montar la oferta en TCQ2000, homogeneizar y sacar el certificado de validez",
+   "cite": "PCAP p.124–125",
+   "help": "Proceso TCQ2000"
+  },
+  {
+   "when": -1,
+   "task": "Firmar y presentar los sobres A, B y C antes de las 13:00",
+   "cite": "PCAP p.4",
+   "help": "Checklist final"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP fija el cierre el 24 de noviembre de 2026 a las 13:00, pero el anuncio de la Plataforma dice el 14 de diciembre de 2026 a las 13:00",
+   "cite": "PCAP p.4 · PPT p.1"
+  },
+  {
+   "text": "La cláusula 7.1 remite el plazo al apartado M del cuadro resumen, pero la M son las aseguradoras; el plazo está en el apartado N",
+   "cite": "PCAP p.22 · PCAP p.4"
+  },
+  {
+   "text": "El cálculo de la baja anormal no está completo en las páginas recibidas: falta la fórmula de la desviación d y de la oferta media",
+   "cite": "PCAP p.107"
+  },
+  {
+   "text": "No se han recibido las páginas 32 a 72 del PCAP, el contrato tipo, el pliego técnico, el Anexo 9 de seguros ni el proyecto ejecutivo",
+   "cite": "PCAP p.13–14"
+  },
+  {
+   "text": "El contrato se califica de privado y remite los efectos a la jurisdicción civil, pero la preparación y la adjudicación al contencioso-administrativo; no aclara si cabe el recurso especial del artículo 44 LCSP",
+   "cite": "PCAP p.8"
+  }
+ ]
+}

@@ -45,6 +45,20 @@ TIME_BUDGET = int(os.environ.get("SPAIN_TIME_BUDGET", "2400"))  # seconds per fe
 OVERLAP = timedelta(hours=6)
 PROBE = os.environ.get("SPAIN_PROBE") == "1"
 PROBE_NO_ZIP = os.environ.get("SPAIN_NO_ZIP") == "1"
+# The full Atom entry of each open works tender, kept across runs (actions cache) and published next to spain.json
+# (/data/es/obras-entries/<id>.xml + index.json), so the works queue (tools/ficha_ai.py) does not have to page the slow
+# PLACSP feed again to find the documents of each tender.
+RAW = {}
+RAW_F = CACHE / "obras_entries.json.gz"
+
+
+def is_works(r):
+    return bool(r) and (r.get("nature") == "works" or any(str(c).startswith("45") for c in r.get("cpv") or []))
+
+
+def keep_raw(el, r):
+    if is_works(r) and r.get("id"):
+        RAW[r["id"]] = ET.tostring(el, encoding="unicode")
 
 # CODICE code lists (PLACSP)
 NATURE = {"1": "supplies", "2": "services", "3": "works", "21": "services", "22": "services", "31": "works", "32": "services",
@@ -367,6 +381,7 @@ def walk(name, url, today, stop_at, cache, gone):
             if r:
                 r["_upd"] = upd
                 cache[eid] = r
+                keep_raw(el, r)
             else:
                 cache.pop(eid, None)
                 gone.add(eid)
@@ -427,6 +442,7 @@ def backfill(name, url, today, now):
                     eid, upd, r = rec(el, today)
                     if eid and upd >= best.get(eid, ("", None))[0]:
                         best[eid] = (upd, r)
+                        keep_raw(el, r)
             print(f"  {name} {ym}: {size / 1e6:.0f} MB, {len(members)} pages, {n:,} entries ({time.time() - t0:.0f}s)")
     cache = {}
     for eid, (upd, r) in best.items():
@@ -444,6 +460,13 @@ def main():
     CACHE.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
     allrecs = {}
+    if RAW_F.exists():
+        try:
+            import gzip
+            RAW.update(json.loads(gzip.decompress(RAW_F.read_bytes()).decode("utf-8")))
+        except Exception as e:  # noqa: BLE001
+            print(f"::warning::obras entries cache unreadable ({e})")
+    print(f"obras entries kept from earlier runs: {len(RAW):,}")
     for name, url in FEEDS.items():
         cf = CACHE / f"spain2_{name}.json"  # v2: + lots, award, funds, concession
         st = json.loads(cf.read_text(encoding="utf-8")) if cf.exists() else {}
@@ -528,8 +551,30 @@ def main():
             v.pop(k)
         for k in [k for k, val in v.items() if val in (None, "", [])]:
             v.pop(k)
+    save_raw(recs)
     (OUT / "spain.json").write_text(json.dumps(recs, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (OUT / "stats.json").write_text(json.dumps(stats, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def save_raw(recs):
+    """Keep only open works tenders; write the cache and the public copy (one small XML per tender)."""
+    import gzip
+    open_ids = {str(x["id"]) for x in recs if is_works(x)}
+    for k in [k for k in RAW if k not in open_ids]:
+        RAW.pop(k)
+    if PROBE:
+        return
+    RAW_F.write_bytes(gzip.compress(json.dumps(RAW, ensure_ascii=False).encode("utf-8")))
+    d = OUT / "obras-entries"
+    d.mkdir(parents=True, exist_ok=True)
+    for f in d.glob("*.xml"):
+        if f.stem not in RAW:
+            f.unlink()
+    for k, xml in RAW.items():
+        if re.fullmatch(r"[\w.-]+", k):
+            (d / f"{k}.xml").write_text(xml, encoding="utf-8")
+    (d / "index.json").write_text(json.dumps(sorted(RAW)), encoding="utf-8")
+    print(f"obras entries: {len(RAW):,} of {len(open_ids):,} open works tenders")
 
 
 if __name__ == "__main__":
