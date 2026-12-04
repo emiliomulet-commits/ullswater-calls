@@ -221,7 +221,7 @@ OBRAS_HINT_WORDS = {  # page selection: words that make a page worth sending (lo
     "time": r"plazo de ejecucion|plazo de garantia|programa de trabajo|revision de precios|penalidad|visita",
 }
 
-AWARD_STRONG = r"criterios? de (adjudicacion|valoracion)|ponderacion|juicio de valor|cuantificables? (automaticamente|mediante formula)|hasta (un maximo de )?[0-9]+(,[0-9]+)? puntos|maximo de [0-9]+(,[0-9]+)? puntos"
+AWARD_STRONG = r"criterios? de (adjudicacion|valoracion)|ponderacion|juicio de valor|xuizo de valor|cuantificables? (automaticamente|mediante formula)|\b[0-9]+(,[0-9]+)?\)? puntos\b(?! porcentua)"
 CORE_NAME = r"anexo i\b|anexo 1\b|cuadro (resumen|de caracteristicas)|caratula|clausulas administrativas|\bpcap\b|administrativ"
 
 
@@ -833,7 +833,25 @@ def call_fluence(client, system, messages, usage):
         usage["fluence_continued"] = usage.get("fluence_continued", 0) + 1
         msgs = list(messages) + [{"role": "assistant", "content": "".join(pieces)},
                                  {"role": "user", "content": "Tu respuesta se cortó. Continúa EXACTAMENTE desde el último carácter, sin repetir nada ni añadir comentarios."}]
-    return "".join(pieces), stop
+    text = "".join(pieces)
+    if stop != "max_tokens" and '"reglas"' not in text and text.rstrip().endswith("}"):
+        # after a continuation Sonnet sometimes closes the JSON once the ficha is done and forgets «reglas» (4-12: 2 of 6): ask for it alone
+        usage["fluence_reglas_asked"] = usage.get("fluence_reglas_asked", 0) + 1
+        msgs = list(messages) + [{"role": "assistant", "content": text},
+                                 {"role": "user", "content": "Falta la clave «reglas». Escribe SOLO el objeto JSON de «reglas» (empieza por { y termina por }), sin repetir la ficha ni añadir comentarios."}]
+        try:
+            msg = client.messages.create(model=MODEL, max_tokens=12000, system=sysb, messages=msgs)
+            u = msg.usage
+            for k in ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"):
+                usage[k] = usage.get(k, 0) + (getattr(u, k, 0) or 0)
+            r = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text").strip()
+            r = re.sub(r"^```(?:json)?\s*|\s*```$", "", r)
+            a, b = r.find("{"), r.rfind("}")
+            if a >= 0 and b > a:
+                text = text.rstrip()[:-1] + ',"reglas":' + r[a:b + 1] + "}"
+        except Exception as e:  # noqa: BLE001
+            print("fluence reglas", type(e).__name__, str(e)[:200], flush=True)
+    return text, stop
 
 
 def call_oa_parts(system, messages, usage):
@@ -919,7 +937,7 @@ def parse(text):
     try:
         return json.loads(t[a:b + 1])
     except json.JSONDecodeError:
-        if not (FLUENCE or MODEL.startswith("kimi")):
+        if not (FLUENCE or FLUENCE_A or MODEL.startswith("kimi")):
             raise
         try:  # cheaper models sometimes drop a quote or a brace: repair, and keep it only if nothing is lost
             import json_repair
