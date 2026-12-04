@@ -1,0 +1,367 @@
+{
+ "schema": 1,
+ "id": "21026800",
+ "reviewed": "2026-12-04",
+ "title": "Mejora de la red viaria en Lugar do Seixo - Castelo (Cervo)",
+ "buyer": "Ayuntamiento de Cervo",
+ "buyer_key": "Alcaldía del Ayuntamiento de Cervo",
+ "province": "Lugo",
+ "cpv": "45233222",
+ "ref": "1323/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=V870HyriTXC2gkLQ8TeYKA%3D%3D",
+ "deadline": "2026-12-21",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "PCAP p.8 (no fija plazo de preguntas)",
+ "opening_days": null,
+ "opening_cite": "PCAP p.16",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 25,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Mejora de la red viaria en Lugar do Seixo - Castelo (obra completa)",
+   "budget": 186860.82,
+   "months": 2
+  }
+ ],
+ "lots_cite": "PCAP p.2 · PCAP p.56",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: un único contrato para toda la obra.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.25,
+   "label": "Solvencia económica",
+   "rule": "Facturación del mejor de los últimos 3 años, o patrimonio neto, de al menos el 25 por ciento del valor estimado: 46.715,21 euros",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los 3 últimos?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "insurance",
+   "kind": "number_min",
+   "min": 186860.82,
+   "label": "Alternativa: seguro de responsabilidad civil",
+   "rule": "Seguro de responsabilidad civil profesional vigente de al menos 186.860,82 euros, como alternativa a la facturación o al patrimonio neto",
+   "question": "¿Tienes un seguro de responsabilidad civil de al menos 186.860,82 euros?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Póliza o certificado vigente"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Obras similares en los últimos 5 años; importe anual acumulado en el mejor año de al menos el 70 por ciento del valor estimado: 130.802,57 euros",
+   "question": "¿Cuánto has facturado en obras de pavimentación o viales en tu mejor año de los últimos 5?",
+   "unit": "€",
+   "cite": "PCAP p.6",
+   "proof": "Certificados de buena ejecución de los clientes"
+  },
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación (alternativa)",
+   "rule": "G-6 categoría 2 (viales y pistas, más de 150.000 y hasta 360.000 euros): no obligatoria, pero exime de presentar el resto de la solvencia",
+   "question": "¿Tienes clasificación G-6 categoría 2 en vigor?",
+   "cite": "PCAP p.5 · PCAP p.56",
+   "proof": "Certificado de clasificación vigente"
+  },
+  {
+   "id": "medios",
+   "kind": "yesno",
+   "label": "Medios personales y materiales",
+   "rule": "Jefe de obra durante toda la jornada, recurso preventivo con presencia permanente y medios del Anexo V, que deben acreditarse efectivamente",
+   "question": "¿Puedes asignar jefe de obra y recurso preventivo con presencia permanente y acreditar la maquinaria del Anexo V?",
+   "cite": "PPT p.144–145 · PCAP p.24",
+   "proof": "Anexo V cumplimentado y fichas, permisos e ITV de la maquinaria"
+  },
+  {
+   "id": "deuc",
+   "kind": "yesno",
+   "label": "Documentación administrativa",
+   "rule": "DEUC, inscripción en ROLECSP o registro gallego, Anexo VI firmado y estar al corriente de Hacienda y Seguridad Social",
+   "question": "¿Tienes el DEUC y el Anexo VI listos y estás al corriente de Hacienda y Seguridad Social?",
+   "cite": "PCAP p.60 · PCAP p.68",
+   "proof": "DEUC firmado y certificados de estar al corriente"
+  }
+ ],
+ "classification": {
+  "group": "G",
+  "subgroup": "6",
+  "category": "2",
+  "required": false,
+  "cite": "PCAP p.56"
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 50,
+   "formula": "linear_min",
+   "step_eur": 1000,
+   "step_pts": 5,
+   "max_pts": 50,
+   "how": "5 puntos por cada 1.000 euros de baja sobre 186.860,82 euros sin IVA; tope de 50 puntos con 10.000 euros de baja",
+   "cite": "PCAP p.65"
+  },
+  {
+   "id": "plazo",
+   "kind": "choice",
+   "name": "Reducción del plazo de ejecución",
+   "pts": 10,
+   "question": "¿Cuántos días naturales puedes reducir los 2 meses de plazo? (máximo 18)",
+   "options": [
+    {
+     "label": "Sin reducción",
+     "pts": 0
+    },
+    {
+     "label": "9 días (mitad del máximo)",
+     "pts": 5
+    },
+    {
+     "label": "18 días (el máximo, 30 por ciento)",
+     "pts": 10
+    }
+   ],
+   "how": "10 por la reducción ofertada dividida entre la mayor reducción ofertada; más de 18 días no se valora",
+   "cite": "PCAP p.65–66"
+  },
+  {
+   "id": "garantia",
+   "kind": "choice",
+   "name": "Incremento del plazo de garantía",
+   "pts": 10,
+   "question": "¿Cuántos años completos amplías la garantía sobre el año mínimo?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "1 año más",
+     "pts": 3.33
+    },
+    {
+     "label": "2 años más",
+     "pts": 6.66
+    },
+    {
+     "label": "3 años más (el máximo)",
+     "pts": 9.99
+    }
+   ],
+   "how": "3,33 puntos por año completo, hasta 3 años adicionales; no cuentan fracciones",
+   "cite": "PCAP p.66"
+  },
+  {
+   "id": "topografia",
+   "kind": "choice",
+   "name": "Compromiso de levantamiento topográfico",
+   "pts": 5,
+   "question": "¿Te comprometes a hacer el levantamiento topográfico y entregarlo en DWG y SIG con la certificación final?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.66"
+  },
+  {
+   "id": "mem_work",
+   "kind": "judgement",
+   "name": "Programa de trabajo",
+   "pts": 10,
+   "how": "Planificación y camino crítico hasta 4, medios hasta 3, control y riesgos hasta 3",
+   "cite": "PCAP p.61–62"
+  },
+  {
+   "id": "mem_amb",
+   "kind": "judgement",
+   "name": "Programa de actuación ambiental",
+   "pts": 5,
+   "how": "Medidas ambientales y ahorro energético hasta 3, plan de residuos y estructura hasta 2",
+   "cite": "PCAP p.62"
+  },
+  {
+   "id": "mem_quality",
+   "kind": "judgement",
+   "name": "Plan de control de calidad",
+   "pts": 5,
+   "how": "Ensayos y procedimientos hasta 3, laboratorio y coordinación hasta 2",
+   "cite": "PCAP p.63"
+  },
+  {
+   "id": "mem_ssl",
+   "kind": "judgement",
+   "name": "Esquema del plan de seguridad y salud",
+   "pts": 5,
+   "how": "Riesgos y medidas hasta 3, estructura y control hasta 2",
+   "cite": "PCAP p.63–64"
+  }
+ ],
+ "criteria_threshold": {
+  "phase1_min_pts": 12.5,
+  "cite": "PCAP p.16 · PCAP p.64",
+  "note": "Quien no llegue a 12,5 de los 25 puntos de juicio de valor queda excluido y no se abre su oferta económica"
+ },
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.17–18",
+  "note": "Régimen por número de ofertas: 1 oferta, más de 25 puntos porcentuales bajo el presupuesto; 2 ofertas, la más baja más de 20 puntos bajo la otra; 3 o más, más de 10 puntos bajo la media, y en todo caso más de 25. La justificación se presenta en 5 días hábiles."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 60,
+  "note": "Estimación: memoria de 40 páginas con 4 documentos, estudio de precios y visita a los viales"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.23"
+ },
+ "risk_flags": [
+  {
+   "id": "anualidad",
+   "label": "El 95 por ciento del gasto (214.796,51 euros con IVA) está en la anualidad 2027, pendiente del crédito municipal",
+   "cite": "PCAP p.56",
+   "weight": 4
+  },
+  {
+   "id": "formato",
+   "label": "Memoria limitada a 40 páginas A4 con formato estricto y sin posibilidad de enmienda",
+   "cite": "PCAP p.12–13",
+   "weight": 3
+  },
+  {
+   "id": "aviso45",
+   "label": "Aviso de terminación con 45 días hábiles de antelación en una obra de 2 meses",
+   "cite": "PCAP p.50",
+   "weight": 3
+  },
+  {
+   "id": "subcontratas",
+   "label": "Penalidad de hasta el 50 por ciento del subcontrato por impago y justificación de pagos con cada certificación",
+   "cite": "PCAP p.50",
+   "weight": 2
+  },
+  {
+   "id": "sin_revision",
+   "label": "Sin revisión de precios en las páginas leídas: el coste de la mezcla es riesgo del contratista",
+   "cite": "PPT p.152",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite apoyarse en medios de otras empresas con compromiso escrito (art. 75 LCSP)",
+  "ute": true,
+  "subcontracting": "Permitida con comunicación previa; el modelo del Anexo II pide no superar el 50 por ciento del precio, límite que no figura en la cláusula 35",
+  "cite": "PCAP p.7 · PCAP p.21 · PCAP p.49–50 · PCAP p.59"
+ },
+ "specific_checks": [
+  {
+   "text": "No adelantes importes ni mejoras en el sobre B: el precio va solo en el sobre C y en el programa de trabajo no se admiten importes distintos del de licitación",
+   "cite": "PCAP p.10 · PCAP p.13"
+  },
+  {
+   "text": "No incluyas en el anexo de la memoria contenidos argumentativos: no se valoran aunque estén referenciados",
+   "cite": "PCAP p.12"
+  },
+  {
+   "text": "Firma electrónicamente todos los documentos: la falta de firma válida es causa de exclusión no emendable",
+   "cite": "PCAP p.15"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -16,
+   "task": "Decidir y recorrer los viales de Castelo (estado del firme, pendientes, accesos)",
+   "cite": "PCAP p.10",
+   "help": "Lista de comprobación de visita"
+  },
+  {
+   "when": -14,
+   "task": "Preguntar por la Plataforma el límite de subcontratación y el aviso de 45 días hábiles",
+   "cite": "PCAP p.50 · PCAP p.59",
+   "help": "Modelo de pregunta"
+  },
+  {
+   "when": -12,
+   "task": "Cerrar la carta de compromiso del laboratorio homologado y el precio del levantamiento topográfico",
+   "cite": "PCAP p.63 · PCAP p.66",
+   "help": "Modelo de compromiso de medios externos"
+  },
+  {
+   "when": -9,
+   "task": "Reunir cuentas anuales, certificados de obra similar y póliza de responsabilidad civil (sobre B)",
+   "cite": "PCAP p.6",
+   "help": "Documentos de solvencia"
+  },
+  {
+   "when": -6,
+   "task": "Redactar la memoria de 40 páginas con los 4 documentos de juicio de valor y su anexo acreditativo",
+   "cite": "PCAP p.61–64",
+   "help": "Guía de la memoria"
+  },
+  {
+   "when": -4,
+   "task": "Cumplimentar el Anexo II con la baja y las tres mejoras (sobre C)",
+   "cite": "PCAP p.59",
+   "help": "Rebaja recomendada"
+  },
+  {
+   "when": -2,
+   "task": "Subir los sobres B y C firmados electrónicamente",
+   "cite": "PCAP p.8",
+   "help": "Lista de comprobación de presentación"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El aviso de terminación de 45 días hábiles es incompatible con un plazo de ejecución de 2 meses",
+   "cite": "PCAP p.50 · PCAP p.56"
+  },
+  {
+   "text": "El modelo de oferta habla de subcontratar sin superar el 50 por ciento, pero la cláusula 35 y el cuadro de características no fijan ese porcentaje",
+   "cite": "PCAP p.59 · PCAP p.49 · PCAP p.56"
+  },
+  {
+   "text": "El cuadro de características remite la aplicación presupuestaria al expediente, mientras la cláusula 3 da la partida 1532/6190074",
+   "cite": "PCAP p.56 · PCAP p.3"
+  },
+  {
+   "text": "El estudio básico de seguridad y salud mezcla un PEM de 26.814,15 euros con el total de 226.101,59 euros; el proyecto fija el PEM en 157.025,90 euros",
+   "cite": "PPT p.117 · PPT p.213"
+  },
+  {
+   "text": "El anejo de residuos fija el inicio de obra en julio de 2026, antes del cierre de la licitación",
+   "cite": "PPT p.33"
+  },
+  {
+   "text": "La puntuación de garantía declara un máximo de 10 puntos, pero 3,33 por 3 años suma 9,99",
+   "cite": "PCAP p.66"
+  }
+ ]
+}
