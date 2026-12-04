@@ -1600,7 +1600,7 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
     en: { name: 'Funding Assistant', open: 'Ask about funding', ai: 'You are chatting with an AI assistant.', ph: 'Your question…', send: 'Send', expert: 'Talk to an expert',
       hi: 'Hi! I can help you with EU calls, public tenders across Europe, grants in Spain, our services, news and events. What are you looking for?',
       foot: 'AI answers can be wrong: always check the official source. Questions and answers are stored anonymously for 12 months to improve the service; do not include personal data.',
-      privacy: 'Privacy', rel: 'Related topics', fresh: 'New conversation', think: 'Thinking', busy: 'The assistant is busy. Please try again.', cut: 'The answer was interrupted. Please try again.', close: 'Close', mn: 'Minimise', unmn: 'Restore', mx: 'Maximise', unmx: 'Restore size', nt: 'Open in a new tab', drag: 'Drag to move. Arrow keys move it; Shift + arrows change its size. Double-click to maximise.',
+      privacy: 'Privacy', rel: 'Related topics', fresh: 'New conversation', think: 'Thinking', prep: 'Preparing the answer', busy: 'The assistant is busy. Please try again.', cut: 'The answer was interrupted. Please try again.', close: 'Close', mn: 'Minimise', unmn: 'Restore', mx: 'Maximise', unmx: 'Restore size', nt: 'Open in a new tab', drag: 'Drag to move. Arrow keys move it; Shift + arrows change its size. Double-click to maximise.',
       q: { www: ['Which of your services fits a startup looking for EU funding?', 'How do you help with a Horizon Europe proposal?', 'Which European projects are open to new partners?'],
            calls: ['RIA calls in Cluster 4 on AI closing before April 2027', 'Calls open to SMEs on clean energy', 'EIC calls for deep-tech startups'],
            tenders: ['IT services tenders of the EU institutions', 'Public tenders in Spain closing this month', 'Consulting tenders in France and Belgium'],
@@ -1614,7 +1614,7 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
     es: { name: 'Asistente de ayudas', open: 'Pregunta por ayudas', ai: 'Estás hablando con un asistente de IA.', ph: 'Tu pregunta…', send: 'Enviar', expert: 'Hablar con un experto',
       hi: '¡Hola! Te ayudo con convocatorias europeas, licitaciones públicas de toda Europa, ayudas en España, nuestros servicios, noticias y eventos. ¿Qué estás buscando?',
       foot: 'Las respuestas de la IA pueden contener errores: comprueba siempre la fuente oficial. Las preguntas y respuestas se guardan de forma anónima 12 meses para mejorar el servicio; no incluyas datos personales.',
-      privacy: 'Privacidad', rel: 'Temas relacionados', fresh: 'Nueva conversación', think: 'Pensando', busy: 'El asistente está ocupado. Inténtalo de nuevo.', cut: 'La respuesta se interrumpió. Inténtalo de nuevo.', close: 'Cerrar', mn: 'Minimizar', unmn: 'Restaurar', mx: 'Maximizar', unmx: 'Tamaño normal', nt: 'Abrir en una pestaña nueva', drag: 'Arrastra para moverla. Con las flechas también se mueve; Mayús + flechas cambia el tamaño. Doble clic para maximizar.',
+      privacy: 'Privacidad', rel: 'Temas relacionados', fresh: 'Nueva conversación', think: 'Pensando', prep: 'Preparando la respuesta', busy: 'El asistente está ocupado. Inténtalo de nuevo.', cut: 'La respuesta se interrumpió. Inténtalo de nuevo.', close: 'Cerrar', mn: 'Minimizar', unmn: 'Restaurar', mx: 'Maximizar', unmx: 'Tamaño normal', nt: 'Abrir en una pestaña nueva', drag: 'Arrastra para moverla. Con las flechas también se mueve; Mayús + flechas cambia el tamaño. Doble clic para maximizar.',
       q: { www: ['Ayudas abiertas para pymes en mi comunidad', '¿Qué servicio vuestro encaja con una startup que busca fondos europeos?', '¿Qué proyectos europeos admiten nuevos socios?'],
            calls: ['Convocatorias RIA del Clúster 4 sobre IA que cierran antes de abril de 2027', 'Convocatorias abiertas a pymes sobre energía limpia', 'Convocatorias del EIC para startups deep-tech'],
            tenders: ['Licitaciones de servicios TI de las instituciones de la UE', 'Licitaciones públicas en España que cierran este mes', 'Licitaciones de consultoría en Francia y Bélgica'],
@@ -1628,7 +1628,7 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
     it: { name: 'Assistente finanziamenti', open: 'Chiedi sui finanziamenti', ai: 'Stai parlando con un assistente di IA.', ph: 'La tua domanda…', send: 'Invia', expert: 'Parla con un esperto',
       hi: 'Ciao! Ti aiuto con i bandi europei, le gare pubbliche in tutta Europa, i nostri servizi, le notizie e gli eventi. Che cosa stai cercando?',
       foot: "Le risposte dell'IA possono contenere errori: verifica sempre la fonte ufficiale. Domande e risposte vengono conservate in forma anonima per 12 mesi per migliorare il servizio; non inserire dati personali.",
-      privacy: 'Privacy', rel: 'Argomenti correlati', fresh: 'Nuova conversazione', think: 'Sto pensando', busy: "L'assistente è occupato. Riprova.", cut: 'La risposta si è interrotta. Riprova.', close: 'Chiudi', mn: 'Riduci', unmn: 'Ripristina', mx: 'Ingrandisci', unmx: 'Dimensione normale', nt: 'Apri in una nuova scheda', drag: 'Trascina per spostarla. Anche le frecce la spostano; Maiusc + frecce cambia la dimensione. Doppio clic per ingrandire.',
+      privacy: 'Privacy', rel: 'Argomenti correlati', fresh: 'Nuova conversazione', think: 'Sto pensando', prep: 'Preparo la risposta', busy: "L'assistente è occupato. Riprova.", cut: 'La risposta si è interrotta. Riprova.', close: 'Chiudi', mn: 'Riduci', unmn: 'Ripristina', mx: 'Ingrandisci', unmx: 'Dimensione normale', nt: 'Apri in una nuova scheda', drag: 'Trascina per spostarla. Anche le frecce la spostano; Maiusc + frecce cambia la dimensione. Doppio clic per ingrandire.',
       q: { www: ['Quale vostro servizio è adatto a una startup che cerca fondi europei?', 'Come aiutate con una proposta Horizon Europe?', 'Quali progetti europei accettano nuovi partner?'],
            calls: ['Bandi RIA del Cluster 4 sull\u2019IA che chiudono prima di aprile 2027', 'Bandi aperti alle PMI sull\u2019energia pulita', 'Bandi EIC per startup deep-tech'],
            tenders: ['Gare di servizi IT delle istituzioni UE', 'Gare pubbliche in Italia che chiudono questo mese', 'Gare di consulenza in Francia e Belgio'],
@@ -1642,7 +1642,7 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
     pt: { name: 'Assistente de financiamento', open: 'Pergunte sobre financiamento', ai: 'Está a falar com um assistente de IA.', ph: 'A sua pergunta…', send: 'Enviar', expert: 'Falar com um especialista',
       hi: 'Olá! Ajudo-o com concursos europeus, concursos públicos em toda a Europa, Interreg Espanha-Portugal, os nossos serviços, notícias e eventos. O que procura?',
       foot: 'As respostas da IA podem conter erros: confirme sempre a fonte oficial. As perguntas e respostas são guardadas de forma anónima durante 12 meses para melhorar o serviço; não inclua dados pessoais.',
-      privacy: 'Privacidade', rel: 'Temas relacionados', fresh: 'Nova conversa', think: 'A pensar', busy: 'O assistente está ocupado. Tente novamente.', cut: 'A resposta foi interrompida. Tente novamente.', close: 'Fechar', mn: 'Minimizar', unmn: 'Restaurar', mx: 'Maximizar', unmx: 'Tamanho normal', nt: 'Abrir num novo separador', drag: 'Arraste para mover. As setas também a movem; Shift + setas muda o tamanho. Duplo clique para maximizar.',
+      privacy: 'Privacidade', rel: 'Temas relacionados', fresh: 'Nova conversa', think: 'A pensar', prep: 'A preparar a resposta', busy: 'O assistente está ocupado. Tente novamente.', cut: 'A resposta foi interrompida. Tente novamente.', close: 'Fechar', mn: 'Minimizar', unmn: 'Restaurar', mx: 'Maximizar', unmx: 'Tamanho normal', nt: 'Abrir num novo separador', drag: 'Arraste para mover. As setas também a movem; Shift + setas muda o tamanho. Duplo clique para maximizar.',
       q: { www: ['Que serviço vosso se adequa a uma startup que procura fundos europeus?', 'Como ajudam numa candidatura ao Horizonte Europa?', 'Como funciona o Interreg Espanha-Portugal?'],
            calls: ['Concursos RIA do Cluster 4 sobre IA que encerram antes de abril de 2027', 'Concursos abertos a PME sobre energia limpa', 'Concursos do EIC para startups deep-tech'],
            tenders: ['Concursos de serviços de TI das instituições da UE', 'Concursos públicos em Portugal que encerram este mês', 'Concursos de consultoria em Espanha e França'],
@@ -1684,8 +1684,11 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
     '#uaa.wide #uaa-p{width:min(640px,94vw);height:min(780px,86vh)}#uaa.wide #uaa-m{font-size:15px}' +
     '#uaa-p{transition:width .35s ease,height .35s ease}#uaa.big #uaa-p{width:min(533px,96vw);height:min(806px,92vh)}#uaa.big #uaa-m{font-size:15px}' +
     '#uaa.big.wide #uaa-p{width:min(832px,96vw);height:min(1014px,92vh)}#uaa.big.wide #uaa-m{font-size:16px}' +
+    '.uaa-wait{font-size:12px;color:#4b5563;margin-top:2px}.uaa-tr{height:8px;border-radius:99px;background:#e3e7f1;overflow:hidden;margin:4px 0 5px}' +
+    '.uaa-fi{height:100%;width:0;border-radius:99px;background:repeating-linear-gradient(115deg,#c9a646 0 12px,#d9bb62 12px 24px);background-size:200% 100%;animation:uaas 1s linear infinite;transition:width .4s ease}' +
+    '@keyframes uaas{to{background-position:-34px 0}}.uaa-row{display:flex;justify-content:space-between;gap:8px}.uaa-sec{white-space:nowrap;font-variant-numeric:tabular-nums}' +
     '.uaa-cur{display:inline-block;width:.5em;height:1.05em;margin-left:1px;vertical-align:-.15em;background:#233567;animation:uaab 1s steps(1) infinite}@keyframes uaab{50%{opacity:0}}' +
-    '@media (prefers-reduced-motion:reduce){#uaa-p{transition:none}.uaa-cur{animation:none}}' +
+    '@media (prefers-reduced-motion:reduce){#uaa-p{transition:none}.uaa-cur,.uaa-fi{animation:none}}' +
     '@media (max-width:600px){#uaa{right:10px;bottom:10px}#uaa.o{inset:0}#uaa.o #uaa-p{position:relative!important;left:auto!important;top:auto!important;width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0}' +
     '#uaa-mx,.uaa-rz{display:none!important}#uaa-h{cursor:default}#uaa.o.mini{inset:auto 0 0 0}#uaa.o.mini #uaa-p{height:auto!important}#uaa.o.mini #uaa-h{cursor:pointer}}';
   var SV = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; };
@@ -1860,7 +1863,14 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
     add(esc(q), 1);
     big = 1; cls();
     var box = add(''), body = document.createElement('div'), stx = document.createElement('div'), txt = '', raf = 0, shown = 0, done = null, last = 0;
-    stx.className = 'uaa-st'; stx.textContent = T.think + '…'; box.appendChild(body); box.appendChild(stx);
+    // waiting bar: fills quickly at first and then more slowly (never reaches the end on its own), with the seconds elapsed; completes when the answer starts
+    stx.className = 'uaa-wait'; stx.setAttribute('role', 'progressbar'); stx.setAttribute('aria-label', T.think);
+    stx.innerHTML = '<div class="uaa-tr"><div class="uaa-fi"></div></div><div class="uaa-row"><span class="uaa-lb"></span><span class="uaa-sec">0 s</span></div>';
+    box.appendChild(body); box.appendChild(stx);
+    var fi = stx.querySelector('.uaa-fi'), lb = stx.querySelector('.uaa-lb'), sec = stx.querySelector('.uaa-sec'), t0 = Date.now(), wt = 0, ht = 0, gone = 0;
+    lb.textContent = T.prep;
+    function wtick() { var e = (Date.now() - t0) / 1000; fi.style.width = (92 * (1 - Math.exp(-e / 6))).toFixed(1) + '%'; sec.textContent = Math.floor(e) + ' s'; }
+    wtick(); wt = setInterval(wtick, 200);
     // typewriter: the received text (txt) is revealed progressively (shown chars), never cutting a link or bold mid-way
     var TOK = /\[[^\]\n]+\]\(https?:\/\/[^\s)]+\)|\*\*[^*\n]+\*\*|https?:\/\/[^\s)<]+/g;
     function cut(n) {
@@ -1883,7 +1893,11 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
       if (shown < txt.length) raf = requestAnimationFrame(tick); else { last = 0; if (done) end(); }
     }
     function kick() { if (!raf) raf = requestAnimationFrame(tick); }
-    function status(s) { stx.textContent = s ? s + '…' : ''; stx.style.display = s ? '' : 'none'; m.scrollTop = m.scrollHeight; }
+    function status(s) {
+      if (s) { lb.textContent = s; if (gone) { gone = 0; clearTimeout(ht); stx.style.display = ''; wtick(); wt = setInterval(wtick, 200); } }
+      else if (!gone) { gone = 1; clearInterval(wt); fi.style.width = '100%'; ht = setTimeout(function () { stx.style.display = 'none'; }, 450); }
+      m.scrollTop = m.scrollHeight;
+    }
     function end() { var d = done; done = 0; if (!d) return; busy = 0; shown = txt.length; paint(); if (d.sources) box.insertAdjacentHTML('beforeend', src(d.sources)); sugg(box, d.suggest); H.push({ role: 'assistant', content: txt }); save(); m.scrollTop = m.scrollHeight; }
     function fin(d) { status(''); done = d || {}; if (shown >= txt.length) { if (raf) cancelAnimationFrame(raf); raf = 0; end(); } else kick(); }
     function fail(msg) { busy = 0; H.pop(); status(''); done = {}; if (raf) cancelAnimationFrame(raf); raf = 0; shown = txt.length; if (txt) { paint(); box.insertAdjacentHTML('beforeend', '<div style="color:#b91c1c;font-size:12px;margin-top:6px">' + esc(msg) + '</div>'); } else box.textContent = msg; }
@@ -1903,7 +1917,7 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
               var line = buf.slice(0, k); buf = buf.slice(k + 2); if (line.indexOf('data:') !== 0) continue; var ev;
               try { ev = JSON.parse(line.slice(5)); } catch (_) { continue; }
               if (ev.type === 'delta') { txt += ev.text; status(''); kick(); }
-              else if (ev.type === 'status') status(lang === 'en' ? ev.text : T.think);
+              else if (ev.type === 'status') status(lang === 'en' ? ev.text : T.prep);
               else if (ev.type === 'done') { ended = 1; fin(ev); }
               else if (ev.type === 'error') { ended = 1; fail(lang === 'en' ? ev.text : (txt ? T.cut : T.busy)); }
             }
