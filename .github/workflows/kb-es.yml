@@ -91,7 +91,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: go
-        run: if [ -f tools/kb_es/cargar_d1.json ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "Sin tools/kb_es/cargar_d1.json: no se carga D1"; fi
+        run: |
+          if [ -f tools/kb_es/cargar_d1.json ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "Sin tools/kb_es/cargar_d1.json, no se carga D1"; fi
       - uses: actions/setup-node@v4
         if: steps.go.outputs.go == '1'
         with: { node-version: "22" }
