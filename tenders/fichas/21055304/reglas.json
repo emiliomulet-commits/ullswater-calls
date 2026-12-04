@@ -1,0 +1,459 @@
+{
+ "schema": 1,
+ "id": "21055304",
+ "reviewed": "2026-12-04",
+ "title": "Rehabilitación de tres puentes en las carreteras GI-543 y GI-520, Espinelves–Viladrau",
+ "buyer": "Infraestructures de la Generalitat de Catalunya, SAU",
+ "buyer_key": "Infraestructures de la Generalitat de Catalunya, SAU",
+ "province": "Girona",
+ "cpv": "45221119",
+ "ref": "CG-15069 i AA-CG-15069",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/53143000-e2db-41b1-9702-13a09f26a39a/300960385",
+ "deadline": "2026-12-30",
+ "deadline_time": "13:00",
+ "questions_until": "2026-12-18",
+ "questions_cite": "PCAP p.12",
+ "opening_days": 9,
+ "opening_cite": "PCAP p.5",
+ "platform": "Plataforma de Serveis de Contractació Pública de la Generalitat (PSCP)",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Rehabilitación de las tres obras de fábrica en la GI-543 y la GI-520 (Espinelves–Viladrau)",
+   "budget": 1627133.99,
+   "months": 6
+  }
+ ],
+ "lots_cite": "PCAP p.2–4",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.4",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación",
+   "rule": "Grupo B, subgrupo 2, categoría 4, obligatoria; sustituye a la solvencia económica y técnica",
+   "question": "¿Tiene tu empresa la clasificación B-2 categoría 4 en vigor?",
+   "cite": "PCAP p.3 · PCAP p.20",
+   "proof": "Certificado de clasificación del ROLECE o RELIC"
+  },
+  {
+   "id": "registry",
+   "kind": "yesno",
+   "label": "Registro",
+   "rule": "Inscripción en ROLECE o RELIC a la fecha límite de presentación",
+   "question": "¿Está tu empresa inscrita en el ROLECE o en el RELIC a la fecha de cierre?",
+   "cite": "PCAP p.3 · PCAP p.13",
+   "proof": "Certificado de inscripción"
+  },
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.5,
+   "label": "Solvencia económica",
+   "rule": "Solo si no hay clasificación: facturación de 1,5 veces el valor estimado en el mejor de los 3 últimos años",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.20",
+   "proof": "Cuentas anuales depositadas"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia técnica",
+   "rule": "Solo si no hay clasificación: al menos un contrato similar terminado en los últimos 10 años por importe igual o superior al presupuesto de licitación",
+   "question": "¿Has terminado en los últimos 10 años un contrato similar de al menos 1.627.133,99 €?",
+   "unit": "€",
+   "cite": "PCAP p.21",
+   "proof": "Certificados de buena ejecución"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Delegat d'obra, Cap d'obra y Responsable de Seguretat i Salut, cada uno con una obra similar de carreteras de al menos 900.000 € (PEC final) en los últimos 10 años; Cap y responsable de seguridad deben ser personas distintas",
+   "question": "¿Tienes los tres técnicos, cada uno con una obra similar de carreteras de 900.000 € o más en los últimos 10 años?",
+   "cite": "PCAP p.6 · PCAP p.24–25",
+   "proof": "Certificados nominativos con descripción, cargo, importe, fechas y lugar"
+  },
+  {
+   "id": "cap_compat",
+   "kind": "yesno",
+   "label": "Compatibilidad del Cap d'obra",
+   "rule": "No puede intervenir en más de dos contratos de obra vigentes con Infraestructures.cat, salvo obra al 10 % o menos de ejecución o inicio a más de 4 meses",
+   "question": "¿El Cap d'obra que propones es compatible con este contrato según esa regla?",
+   "cite": "PCAP p.25",
+   "proof": "Declaración y relación de contratos vigentes"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguros",
+   "rule": "Todo riesgo de construcción por el valor de la obra y responsabilidad civil según el anexo 7",
+   "question": "¿Puedes contratar el todo riesgo de construcción y la responsabilidad civil que exige el anexo 7?",
+   "cite": "PCAP p.124–128",
+   "proof": "Pólizas y certificados"
+  }
+ ],
+ "classification": {
+  "group": "B",
+  "subgroup": "2",
+  "category": "4",
+  "required": true,
+  "cite": "PCAP p.3"
+ },
+ "roles": [
+  {
+   "id": "delegat",
+   "label": "Delegat d'obra",
+   "short": "delegado de obra"
+  },
+  {
+   "id": "cap",
+   "label": "Cap d'obra",
+   "short": "jefe de obra"
+  },
+  {
+   "id": "ss",
+   "label": "Responsable de Seguretat i Salut",
+   "short": "responsable de seguridad"
+  }
+ ],
+ "roles_question": "¿Cada técnico ha participado en una obra similar de carreteras de 900.000 € o más (PEC final) en los últimos 10 años?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 50,
+   "formula": "linear_min",
+   "how": "50 puntos. La oferta más baja se lleva el máximo y el resto reparte linealmente. La fórmula exacta no está en las páginas recibidas.",
+   "cite": "PCAP p.5"
+  },
+  {
+   "id": "bim",
+   "kind": "choice",
+   "name": "Metodología BIM",
+   "pts": 6,
+   "question": "¿Te comprometes a modelizar toda la obra con BIM?",
+   "options": [
+    {
+     "label": "No presento el compromiso",
+     "pts": 0
+    },
+    {
+     "label": "Sí, presento el Anexo 2",
+     "pts": 6
+    }
+   ],
+   "cite": "PCAP p.6 · PCAP p.102"
+  },
+  {
+   "id": "co2",
+   "kind": "choice",
+   "name": "CO2 del transporte de materiales",
+   "pts": 8,
+   "question": "¿Qué distancias de transporte puedes ofertar para morteros, hormigón y mezcla bituminosa?",
+   "options": [
+    {
+     "label": "No presento el compromiso",
+     "pts": 0
+    },
+    {
+     "label": "Distancia de referencia de 150 km",
+     "pts": 5.5
+    },
+    {
+     "label": "Reducción máxima de emisiones",
+     "pts": 8
+    }
+   ],
+   "cite": "PCAP p.6–7 · PCAP p.118"
+  },
+  {
+   "id": "dap",
+   "kind": "choice",
+   "name": "Declaraciones ambientales de producto",
+   "pts": 4,
+   "question": "¿Puedes aportar DAP de dos materiales o de un material de transporte puntuado?",
+   "options": [
+    {
+     "label": "No presento el compromiso",
+     "pts": 0
+    },
+    {
+     "label": "Sí, presento el Anexo 4C",
+     "pts": 4
+    }
+   ],
+   "cite": "PCAP p.6 · PCAP p.33"
+  },
+  {
+   "id": "social",
+   "kind": "choice",
+   "name": "Compromiso social",
+   "pts": 6,
+   "question": "¿Cuántas tareas puedes subcontratar a centros especiales de empleo o empresas de inserción?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "Una tarea",
+     "pts": 2
+    },
+    {
+     "label": "Dos tareas",
+     "pts": 4
+    },
+    {
+     "label": "Más de dos tareas",
+     "pts": 6
+    }
+   ],
+   "cite": "PCAP p.6 · PCAP p.111"
+  },
+  {
+   "id": "detection",
+   "kind": "choice",
+   "name": "Detección de servicios afectados",
+   "pts": 2,
+   "question": "¿Te comprometes a usar dispositivos de detección de servicios afectados?",
+   "options": [
+    {
+     "label": "No presento el compromiso",
+     "pts": 0
+    },
+    {
+     "label": "Sí, presento el Anexo 4G",
+     "pts": 2
+    }
+   ],
+   "cite": "PCAP p.6 · PCAP p.112"
+  },
+  {
+   "id": "guarantee",
+   "kind": "choice",
+   "name": "Compromisos durante la garantía",
+   "pts": 18,
+   "question": "¿Qué plazo de informes de incidencia y qué disponibilidad puedes comprometer durante la garantía?",
+   "options": [
+    {
+     "label": "No presento el compromiso",
+     "pts": 0
+    },
+    {
+     "label": "Informes en 5 días",
+     "pts": 4
+    },
+    {
+     "label": "Informes en 3 días",
+     "pts": 8
+    },
+    {
+     "label": "Informes en 24 horas",
+     "pts": 12
+    },
+    {
+     "label": "Informes en 24 horas + intervención nocturna o en festivos",
+     "pts": 18
+    }
+   ],
+   "cite": "PCAP p.121"
+  },
+  {
+   "id": "works_plan",
+   "kind": "choice",
+   "name": "Plan de trabajos",
+   "pts": 6,
+   "question": "¿Presentas el plan de trabajos con el fus de certificaciones del Anexo 4I?",
+   "options": [
+    {
+     "label": "No presento el compromiso",
+     "pts": 0
+    },
+    {
+     "label": "Sí, presento el Anexo 4I",
+     "pts": 6
+    }
+   ],
+   "cite": "PCAP p.121"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 2,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.42–43",
+  "note": "La fórmula real es más compleja: BLIM = BM o BR + 2, con mínimos de 10,00 y BM + σ según el número de ofertas. Si la puntuación final es inferior a la media, el límite sube 0,3 × (PM − Pi). El valor 2 es el margen básico."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 180,
+  "note": "Estimación: estudio del proyecto, visita, presupuesto en TCQ2000 y anexos de compromisos"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "provisional_pct": 0,
+  "cite": "PCAP p.2"
+ },
+ "risk_flags": [
+  {
+   "id": "classification",
+   "label": "Clasificación B-2 categoría 4 obligatoria; en UTE todas deben estar clasificadas como obras",
+   "cite": "PCAP p.3 · PCAP p.22",
+   "weight": 3
+  },
+  {
+   "id": "tcq",
+   "label": "Presupuesto obligatorio en TCQ2000 v5.1 o posterior; si falta, exclusión",
+   "cite": "PCAP p.29",
+   "weight": 3
+  },
+  {
+   "id": "safety",
+   "label": "Presupuesto de seguridad no puede ser inferior al del proyecto ni incoherente",
+   "cite": "PCAP p.134",
+   "weight": 3
+  },
+  {
+   "id": "cap",
+   "label": "Compatibilidad del Cap d'obra: máximo dos contratos vigentes con Infraestructures.cat",
+   "cite": "PCAP p.25",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de calidad del 1 %, 5 % o 10 % y indemnización de resolución del 2 %, 3 % o 6 %",
+   "cite": "PCAP p.83 · PCAP p.94",
+   "weight": 2
+  },
+  {
+   "id": "no_revision",
+   "label": "Sin revisión de precios",
+   "cite": "PCAP p.7",
+   "weight": 2
+  },
+  {
+   "id": "cultural",
+   "label": "Reserva cultural del 1,5 % del importe de adjudicación",
+   "cite": "PCAP p.7 · PCAP p.11",
+   "weight": 1
+  },
+  {
+   "id": "subcontract",
+   "label": "Si la subcontratación llega al 30 %, hay obligaciones de información y comprobación de pagos",
+   "cite": "PCAP p.7",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la integración de solvencia con medios externos del artículo 75 LCSP; el tercero que aporta solvencia económica responde solidariamente",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.21–23 · PCAP p.7"
+ },
+ "specific_checks": [
+  {
+   "text": "El presupuesto tiene que ir en TCQ2000 v5.1 o posterior; no presentarlo es causa de exclusión",
+   "cite": "PCAP p.29"
+  },
+  {
+   "text": "El presupuesto de seguridad y salud no puede ser inferior al del estudio del proyecto ni incoherente con la partida del presupuesto de obra",
+   "cite": "PCAP p.134"
+  },
+  {
+   "text": "El Cap d'obra no puede estar en más de dos contratos vigentes con Infraestructures.cat, salvo las excepciones",
+   "cite": "PCAP p.25"
+  },
+  {
+   "text": "En UTE, todas las empresas deben tener clasificación como empresa de obras para poder sumar clasificaciones",
+   "cite": "PCAP p.22–23"
+  },
+  {
+   "text": "La declaración responsable falsa es causa de prohibición de contratar",
+   "cite": "PCAP p.28"
+  },
+  {
+   "text": "El 1,5 % del importe de adjudicación se destina a la reserva cultural",
+   "cite": "PCAP p.7 · PCAP p.11"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -25,
+   "task": "Decidir si se va: comprobar clasificación B-2 cat. 4 y experiencia del equipo",
+   "cite": "PCAP p.3 · PCAP p.24",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -21,
+   "task": "Descargar el proyecto del enlace del PPT y revisar presupuesto y mediciones",
+   "cite": "PPT p.1",
+   "help": "Lista de partidas y materiales"
+  },
+  {
+   "when": -12,
+   "task": "Último día para preguntar por la Plataforma con respuesta garantizada",
+   "cite": "PCAP p.12",
+   "help": "Preguntas sugeridas"
+  },
+  {
+   "when": -8,
+   "task": "Cerrar precios de morteros, hormigón, aglomerado y subcontratas",
+   "cite": "PCAP p.6–7",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -5,
+   "task": "Preparar el presupuesto en TCQ2000 y el presupuesto de seguridad y salud",
+   "cite": "PCAP p.29 · PCAP p.134",
+   "help": "Aviso de exclusión si falta el TCQ"
+  },
+  {
+   "when": -2,
+   "task": "Rellenar los anexos de compromisos (BIM, CO2, DAP, social, detección, garantía, plan)",
+   "cite": "PCAP p.102–114",
+   "help": "Guía de compromisos"
+  },
+  {
+   "when": -1,
+   "task": "Revisar y firmar electrónicamente el sobre único; presentar antes de las 13:00",
+   "cite": "PCAP p.13 · PCAP p.5",
+   "help": "Checklist de la oferta"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El anexo 6 completo no está entre las páginas recibidas; los puntos de BIM, DAP, compromiso social y detección son una reconstrucción",
+   "cite": "PCAP p.6 · PCAP p.121"
+  },
+  {
+   "text": "El PPT es una sola página con un enlace FTP; no incluye presupuesto por capítulos ni mediciones",
+   "cite": "PPT p.1"
+  },
+  {
+   "text": "El apartado 18 declara 59.044,52 t de morteros, una cifra muy alta para 1,63 M€; conviene confirmarla",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "La cláusula 23, que regula las ampliaciones de plazo, no está entre las páginas recibidas",
+   "cite": "PCAP p.2"
+  },
+  {
+   "text": "La fórmula exacta de reparto de los 50 puntos del precio no está en las páginas recibidas",
+   "cite": "PCAP p.5"
+  }
+ ]
+}
