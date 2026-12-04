@@ -1,0 +1,329 @@
+{
+ "schema": 1,
+ "id": "20854473",
+ "reviewed": "2026-12-04",
+ "title": "Depósito regulador del Aljarafe en Valencina de la Concepción (Sevilla)",
+ "buyer": "Confederación Hidrográfica del Guadalquivir",
+ "buyer_key": "Presidencia de la Confederación Hidrográfica del Guadalquivir",
+ "province": "Sevilla",
+ "cpv": "45213260",
+ "ref": "SE(DT)-7260",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=MB0hXcGS9pbE6P%2FuLemXRw%3D%3D",
+ "deadline": "2026-12-10",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.10",
+ "opening_days": null,
+ "opening_cite": "El pliego no indica fecha de apertura (PCAP p.59)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 50,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Depósito regulador de 20.000 m³ y conducciones asociadas",
+   "budget": 8440078.56,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.6 · PCAP p.29",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.4",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación",
+   "rule": "Grupo C, subgrupo 2, categoría 5, y grupo E, subgrupo 1, categoría 5, o solvencia equivalente",
+   "question": "¿Tienes la clasificación C-2 y E-1 categoría 5, o puedes acreditar 8,44 M€ de facturación y 4,22 M€ de obras similares?",
+   "cite": "PCAP p.12–14",
+   "proof": "Certificado de clasificación o cuentas anuales y certificados de obras"
+  },
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 1.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios en el mejor de los 3 últimos años de al menos el valor estimado del contrato",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.13",
+   "proof": "Cuentas anuales o declaración del volumen de negocio"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.5,
+   "label": "Solvencia técnica",
+   "rule": "Al menos una obra del mismo grupo y subgrupo en los últimos 5 años por el 50 % del presupuesto base (4.220.039,28 €)",
+   "question": "¿Cuánto has facturado en obras hidráulicas similares en los últimos 5 años?",
+   "unit": "€",
+   "cite": "PCAP p.13–14",
+   "proof": "Certificados de buena ejecución"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Jefe de obra (Ingeniero de Caminos o Máster, 10 años, 100 % de dedicación), jefe de producción (Ingeniero, 3 años, 100 %) y encargado (3 años)",
+   "question": "¿Tienes un jefe de obra con 10 años y un jefe de producción con 3 años en conducciones y estructuras, ambos con dedicación del 100 %?",
+   "cite": "PCAP p.11",
+   "proof": "Titulación, CV y compromiso de adscripción (Anexo III)"
+  },
+  {
+   "id": "iso",
+   "kind": "yesno",
+   "label": "Gestión ambiental y de calidad",
+   "rule": "EMAS o EN ISO 14001, y EN ISO 9001, o equivalentes",
+   "question": "¿Tienes certificados de gestión ambiental (ISO 14001) y de calidad (ISO 9001) o equivalentes?",
+   "cite": "PCAP p.18",
+   "proof": "Certificados en vigor"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguros",
+   "rule": "Responsabilidad civil y accidentes de trabajo vigentes durante la ejecución",
+   "question": "¿Puedes acreditar seguros de responsabilidad civil y accidentes de trabajo?",
+   "cite": "PCAP p.31–32",
+   "proof": "Pólizas y recibos"
+  }
+ ],
+ "classification": {
+  "group": "C",
+  "subgroup": "2",
+  "category": "5",
+  "required": true,
+  "cite": "PCAP p.12",
+  "group2": "E",
+  "subgroup2": "1",
+  "category2": "5"
+ },
+ "roles": [
+  {
+   "id": "jefe_obra",
+   "label": "Jefe de obra (Ingeniero de Caminos o Máster)",
+   "short": "jefe de obra"
+  },
+  {
+   "id": "jefe_produccion",
+   "label": "Jefe de producción (Ingeniero)",
+   "short": "jefe de producción"
+  },
+  {
+   "id": "encargado",
+   "label": "Encargado de obra",
+   "short": "encargado"
+  }
+ ],
+ "roles_question": "¿Cuántos años de experiencia tiene cada técnico y cuál es su dedicación?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Precio",
+   "pts": 30,
+   "formula": "mean_k",
+   "k_pct": 5,
+   "single_k_pct": 25,
+   "how": "60 puntos sobre 100 de la parte automática (50 %), fórmula B con Pref = 85 y Bref = media - 5 puntos",
+   "cite": "PCAP p.24–25"
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 10,
+   "question": "¿Cuántos meses adicionales de garantía ofreces?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "6 meses",
+     "pts": 5
+    },
+    {
+     "label": "12 meses",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.25"
+  },
+  {
+   "id": "bim",
+   "kind": "choice",
+   "name": "Aplicación de metodología BIM",
+   "pts": 10,
+   "question": "¿Te comprometes a aplicar BIM en todas las fases?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí, con plan de ejecución BIM",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.25"
+  },
+  {
+   "id": "memoria",
+   "kind": "judgement",
+   "name": "Características técnicas y metodología",
+   "pts": 22.5,
+   "how": "45 puntos sobre 100 de la parte de juicio de valor (50 %)",
+   "cite": "PCAP p.20"
+  },
+  {
+   "id": "calidad",
+   "kind": "judgement",
+   "name": "Plan de aseguramiento de la calidad",
+   "pts": 7.5,
+   "how": "15 puntos sobre 100",
+   "cite": "PCAP p.21"
+  },
+  {
+   "id": "apoyos",
+   "kind": "judgement",
+   "name": "Apoyos técnicos",
+   "pts": 7.5,
+   "how": "15 puntos sobre 100",
+   "cite": "PCAP p.21"
+  },
+  {
+   "id": "ambiente",
+   "kind": "judgement",
+   "name": "Medidas medioambientales",
+   "pts": 5,
+   "how": "10 puntos sobre 100",
+   "cite": "PCAP p.22"
+  },
+  {
+   "id": "programa",
+   "kind": "judgement",
+   "name": "Programa de trabajo y plazo",
+   "pts": 7.5,
+   "how": "15 puntos sobre 100",
+   "cite": "PCAP p.22–23"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 5,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.26",
+  "note": "Con dos licitadores, más de 20 puntos por debajo del otro; con tres o más, más de 5 puntos por debajo de la media."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 300,
+  "note": "Estimación: estudio del proyecto, memoria y programa de 100–200 páginas y visita"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "provisional_pct": 0,
+  "cite": "PCAP p.9"
+ },
+ "risk_flags": [
+  {
+   "id": "abnormal",
+   "label": "Baja anormal con umbral de 5 puntos sobre la media",
+   "cite": "PCAP p.26",
+   "weight": 3
+  },
+  {
+   "id": "adscripcion",
+   "label": "Adscripción de medios como obligación esencial",
+   "cite": "PCAP p.11 · PCAP p.32",
+   "weight": 3
+  },
+  {
+   "id": "revision",
+   "label": "Revisión de precios sin fórmula concreta",
+   "cite": "PCAP p.29",
+   "weight": 2
+  },
+  {
+   "id": "penalidad",
+   "label": "Penalidad por adscripción sin cuantificar",
+   "cite": "PCAP p.35",
+   "weight": 1
+  },
+  {
+   "id": "comite",
+   "label": "Comité de expertos no constituido pese a la ley",
+   "cite": "PCAP p.26–27",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con responsabilidad conjunta",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.10–11 · PCAP p.32"
+ },
+ "specific_checks": [
+  {
+   "text": "El equipo adscrito (jefe de obra y jefe de producción) debe tener dedicación del 100 %",
+   "cite": "PCAP p.11"
+  },
+  {
+   "text": "No se admite subcontratar los supuestos del art. 215.2.d y e",
+   "cite": "PCAP p.33"
+  },
+  {
+   "text": "Hay que declarar la pertenencia a grupo empresarial (Anexo IV)",
+   "cite": "PCAP p.27"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -5,
+   "task": "Comprobar clasificación C-2 y E-1 categoría 5 y los certificados ISO",
+   "cite": "PCAP p.12 · PCAP p.18"
+  },
+  {
+   "when": -4,
+   "task": "Rellenar el DEUC y los anexos III, IV y VII.1 (sobre 1)",
+   "cite": "PCAP p.27"
+  },
+  {
+   "when": -3,
+   "task": "Cerrar la memoria técnica, calidad, apoyos, ambiente y programa (sobre 2)",
+   "cite": "PCAP p.20–23"
+  },
+  {
+   "when": -1,
+   "task": "Rellenar el Anexo V y el Anejo XI y presentar (sobre 3)",
+   "cite": "PCAP p.28 · ANX p.1"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El apartado 1.5 marca «SÍ» y «NO» a fondos europeos",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "La revisión de precios se marca «SÍ» pero no se indica la fórmula",
+   "cite": "PCAP p.29"
+  },
+  {
+   "text": "La penalidad por adscripción aparece como «---------»",
+   "cite": "PCAP p.35"
+  },
+  {
+   "text": "El comité de expertos no se constituye aunque el juicio de valor pesa el 50 %",
+   "cite": "PCAP p.26–27"
+  }
+ ]
+}
