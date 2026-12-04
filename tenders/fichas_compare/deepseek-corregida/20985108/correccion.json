@@ -1,0 +1,32 @@
+{
+ "id": "20985108",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 17,
+ "diagnostico": [
+  {
+   "campo": "reglas.criteria",
+   "antes": "4 criterios con citas erróneas (PPT p.9 · PCAP p.24) y sin cita de la tabla",
+   "ahora": "Se mantienen los 4 criterios con los puntos del pliego (20+5+15+60=100), citando la tabla y el detalle",
+   "error": "E5",
+   "cita": "PCAP p.23 · PPT p.9"
+  },
+  {
+   "campo": "memoria[].limit",
+   "antes": "4 hojas A4 en total para los tres apartados",
+   "ahora": "vacío: el pliego no fija extensión en páginas",
+   "error": "E3",
+   "cita": "PPT p.8"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "2.500–5.000 €",
+   "ahora": "1.500–3.000 €: obra pequeña (73.589 €) con memoria corta sin límite de páginas",
+   "error": "E6",
+   "cita": "PPT p.8"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "20985108: OK · revisar: 10 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0014
+}
