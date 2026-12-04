@@ -601,7 +601,8 @@ lots[].budget sin IVA y que cuadre con la ficha, deadline igual que en la ficha.
 
 
 def rich_block():
-    ex = json.loads((RICH_EXAMPLE / "ficha.json").read_text(encoding="utf-8")) if "20705985" not in os.environ.get("FICHA_IDS", "") else {}
+    same = "20705985" in os.environ.get("FICHA_IDS", "")  # writing Ávila itself: show neither its ficha nor its rules
+    ex = json.loads((RICH_EXAMPLE / "ficha.json").read_text(encoding="utf-8")) if not same else {}
     for k in ("files", "pages_selected", "reviewed", "updated"):
         ex.pop(k, None)
     skip = set(re.split(r"[,\s]+", os.environ.get("FICHA_IDS", "")))  # never show the model a ficha of the tender it is writing
@@ -614,7 +615,7 @@ def rich_block():
                 forms += f"\n--- {what} ---\n" + json.dumps(ob, ensure_ascii=False) + "\n"
     return (RICH_PROMPT + (RICH_FORMS_PROMPT + forms if OBRAS else "") + "\n=== FICHA DE CALIDAD MÁXIMA (obra de Ávila 20705985, mismo formato que debes devolver en «ficha») ===\n"
             + json.dumps(ex, ensure_ascii=False, indent=1)
-            + "\n\n=== SUS REGLAS (reglas.json de Ávila 20705985) ===\n" + (RICH_EXAMPLE / "reglas.json").read_text(encoding="utf-8"))
+            + ("" if same else "\n\n=== SUS REGLAS (reglas.json de Ávila 20705985) ===\n" + (RICH_EXAMPLE / "reglas.json").read_text(encoding="utf-8")))
 
 
 def price(usage):
