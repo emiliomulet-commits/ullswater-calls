@@ -37,7 +37,10 @@ FORMATO DE RESPUESTA: SOLO un objeto JSON, sin texto antes ni después:
  "win_criteria": [{{"name": "...", "pts": número, "kind": "fórmula"|"juicio de valor", "how": "..."}}],
  "win_cite": "CÓDIGO p.N",
  "memoria": [{{"criterion": "...", "pts": número, "limit": "límite literal o vacío", "outline": ["4–8 apartados"], "evidence": ["..."]}}],
- "bid_cost": {{"eur_min": número, "eur_max": número, "text": "Estimación nuestra: cálculo en horas"}}}}
+ "bid_cost": {{"eur_min": número, "eur_max": número, "text": "Estimación nuestra: cálculo en horas"}},
+ "textos": {{"ruta": "texto corregido"}}}}
+«textos»: te doy también los TEXTOS de la ficha que hablan de puntos, criterios, memoria o coste. Si alguno repite un dato
+equivocado, devuélvelo corregido con la misma ruta, el mismo tono y una longitud parecida. Los que estén bien, no los devuelvas.
 Si un campo ya está bien, devuélvelo igual. Si no encuentras la tabla de criterios en las páginas, "sin_cambios": true y explica en diagnostico."""
 
 
@@ -49,6 +52,41 @@ def old_values(d):
     return f, r, {"criteria": r.get("criteria", []), "judgement_pts": r.get("judgement_pts"),
                   "win_criteria": win.get("criteria", []), "memoria": pro.get("memoria", []),
                   "bid_cost": (pro.get("exec") or {}).get("bid_cost")}
+
+
+TXT = re.compile(r"punt|criteri|memoria|precio|juicio|baja|oferta|p[aá]ginas|coste", re.I)
+
+
+def texts(f):
+    """Free text of the ficha that may repeat a wrong number: {path: text}."""
+    out = {}
+
+    def walk(x, path):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if k not in ("cite", "files", "docs", "pages_selected", "official_url", "crumbs", "tags", "criteria", "memoria", "bid_cost"):
+                    walk(v, path + [k])
+        elif isinstance(x, list):
+            for i, v in enumerate(x):
+                walk(v, path + [i])
+        elif isinstance(x, str) and len(x) > 25 and TXT.search(x):
+            out[".".join(map(str, path))] = x
+    walk({k: f.get(k) for k in ("verdict", "summary", "lede", "headline", "sections", "faq", "pro")}, [])
+    return out
+
+
+def set_path(f, path, value):
+    keys = [int(k) if k.isdigit() else k for k in path.split(".")]
+    x = f
+    try:
+        for k in keys[:-1]:
+            x = x[k]
+        if isinstance(x[keys[-1]], str) and isinstance(value, str) and value.strip():
+            x[keys[-1]] = value
+            return True
+    except (KeyError, IndexError, TypeError):
+        pass
+    return False
 
 
 def apply(f, r, c):
@@ -67,6 +105,8 @@ def apply(f, r, c):
         pro["memoria"] = c["memoria"]
     if c.get("bid_cost"):
         pro.setdefault("exec", {})["bid_cost"] = c["bid_cost"]
+    for path, v in (c.get("textos") or {}).items():
+        set_path(f, path, v)
     f["reviewed"] = date.today().isoformat()
     return f, r
 
@@ -79,7 +119,11 @@ def main():
             i, n = map(int, os.environ["FICHA_SHARD"].split("/"))
             ids = ids[i::n]
     out = F.FICHAS
-    ids = [x for x in ids if (SRC / x / "ficha.json").exists() and not (out / x / "correccion.json").exists()]
+    logdir = (ROOT / "tenders" / "obras" / "correccion") if out == SRC else None  # published fichas: keep the log out of the site folder
+
+    def logp(x):
+        return (logdir / f"{x}.json") if logdir else (out / x / "correccion.json")
+    ids = [x for x in ids if (SRC / x / "ficha.json").exists() and not logp(x).exists()]
     print(len(ids), "fichas to correct ->", out, flush=True)
     guide = GUIDE.read_text(encoding="utf-8") if GUIDE.exists() else ""
     if os.environ.get("FICHA_COLLECT_MINUTES"):
@@ -108,7 +152,8 @@ def main():
                 log.update(status="sin páginas de criterios: sin cambios")
             else:
                 msgs = [{"role": "user", "content": PROMPT.format(guide=guide) + "\n\n=== FICHA ACTUAL (campos a revisar) ===\n"
-                         + json.dumps(old, ensure_ascii=False, indent=1) + "\n\n=== PÁGINAS DEL PLIEGO ===" + block}]
+                         + json.dumps(old, ensure_ascii=False, indent=1) + "\n\n=== TEXTOS DE LA FICHA (ruta: texto) ===\n"
+                         + json.dumps(texts(f), ensure_ascii=False, indent=1) + "\n\n=== PÁGINAS DEL PLIEGO ===" + block}]
                 text, stop = F.call(None, "Responde solo con JSON válido.", msgs, usage)
                 if True:
                     t = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
@@ -167,7 +212,8 @@ def main():
         log["cost_usd"] = F.price(usage) if usage else 0
         tot += log["cost_usd"] or 0
         d.mkdir(parents=True, exist_ok=True)
-        (d / "correccion.json").write_text(json.dumps(log, ensure_ascii=False, indent=1), encoding="utf-8")
+        logp(eid).parent.mkdir(parents=True, exist_ok=True)
+        logp(eid).write_text(json.dumps(log, ensure_ascii=False, indent=1), encoding="utf-8")
         print(eid, log["status"], len(log.get("diagnostico", [])), "cambios", log["cost_usd"], "USD", flush=True)
         time.sleep(int(os.environ.get("CORREGIR_PACE", "20")))
     print("total", round(tot, 4), "USD", flush=True)
