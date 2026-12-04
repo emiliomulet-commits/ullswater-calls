@@ -155,7 +155,7 @@ def build(cache, out):
             "fecha_publicacion": r["published"], "fecha_limite": r["deadline"], "organismo": r["buyer"], "organismo_via": r["via"],
             "organismo_nif": next((s.get("codice_fiscale") for s in f.get("soggetti_sa") or [] if s.get("codice_fiscale")), ""),
             "nivel": LEVEL.get(r["level"], r["level"]), "comunidad": r["region"], "provincia": r["province"], "municipio": r["city"],
-            "tipo_contrato": NATURE.get(r["nature"], r["nature"]), "procedimiento": r["procedure"],
+            "tipo_contrato": NATURE.get(r["nature"], r["nature"]), "procedimiento": r["procedure"] if r["procedure"] not in (None, "", "?") else "Sin dato",
             "cpv_principal": r["cpv"][0] if r["cpv"] else "", "cpvs": ",".join(r["cpv"]), "cpv_nombres": " | ".join(r["cpv_it"]),
             "ti_senal": s, "ti_familias": ",".join(cats), "valor_estimado": r["value"], "presupuesto_sin_iva": r["value"], "num_lotes": r["lots"],
             "sistema_contratacion": "Acuerdo marco" if (f.get("accordo_quadro") or "Nulla") != "Nulla" else
@@ -209,12 +209,17 @@ def build(cache, out):
             bud = l.get("valore_complessivo_stimato")
             for res, sog, imp in groups or [("Sin adjudicatario publicado", [], None)]:
                 imp = imp if imp is not None else l.get("valore_offerta_vincente")
+                # Importes imposibles (errores de tecleo en ANAC: p. ej. 3.088 M€ por 2 licencias):
+                # más de 10 veces el presupuesto del lote, o más de 200 M€ sin presupuesto → se apartan.
+                dudoso = None
+                if imp and ((bud and imp > bud * 10) or (not bud and imp > 200e6)):
+                    dudoso, imp = imp, None
                 w = winner(sog)
                 tables["resultado"].append(dict(
                     {"licitacion": lid, "pais": "IT", "lote": cig, "resultado": res, "fecha_adjudicacion": (x.get("dataPubblicazione") or "")[:10],
                      "importe_sin_iva": imp, "presupuesto_lote": bud,
                      "baja_pct": round(100 * (1 - imp / bud), 2) if imp and bud and 0 < imp <= bud * 1.05 else None,
-                     "oferta_ganadora": l.get("valore_offerta_vincente"), "cpv_nombre": l.get("cpv") or "",
+                     "oferta_ganadora": l.get("valore_offerta_vincente"), "importe_dudoso": dudoso, "cpv_nombre": l.get("cpv") or "",
                      "ganador_pyme": None, "num_ofertas": None}, **w))
 
     db_path = out / "licitaciones_ti_it_2026.sqlite"

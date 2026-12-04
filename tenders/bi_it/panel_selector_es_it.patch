@@ -44,7 +44,7 @@ index 3906cd2e..047207bb 100644
 +    if it and Path(it).exists():
 +        main(it, str(Path(args[1]) / "it"), args[2] if len(args) > 2 else None, None, pais="IT")
 diff --git a/tenders/bi/panel/panel.html b/tenders/bi/panel/panel.html
-index 4103b2c6..b3f475a9 100644
+index 4103b2c6..683990f4 100644
 --- a/tenders/bi/panel/panel.html
 +++ b/tenders/bi/panel/panel.html
 @@ -100,12 +100,15 @@ dl.kv dt { color: var(--muted) }
@@ -64,7 +64,7 @@ index 4103b2c6..b3f475a9 100644
    <p id="src">Cargando datos…</p>
  </div></header>
  
-@@ -187,17 +190,22 @@ const catKey = (i, lvl) => lvl === "fam" ? CAT[i].fam : lvl === "sub" ? CAT[i].f
+@@ -187,17 +190,23 @@ const catKey = (i, lvl) => lvl === "fam" ? CAT[i].fam : lvl === "sub" ? CAT[i].f
  const keyLabel = (k, lvl) => lvl === "fam" ? (CAT.find(c => c.fam === k) || {}).famN : lvl === "sub" ? subLabel(k.split("|")[1]) + " (" + (CAT.find(c => c.fam === k.split("|")[0]) || {}).famN + ")" : catLabel(+k);
  const SELECTS = ["fam", "ccaa", "prov", "nivel", "estado", "tipo", "proc"];
  
@@ -72,7 +72,8 @@ index 4103b2c6..b3f475a9 100644
 +const PAIS = location.hash === "#it" ? "it" : "es", BASE = PAIS === "it" ? "it/" : "";
 +document.querySelectorAll(".pais-sel a").forEach(a => { if (a.dataset.p === PAIS) a.setAttribute("aria-current", "true");
 +  a.onclick = e => { e.preventDefault(); if (a.dataset.p !== PAIS) { location.hash = a.dataset.p; location.reload(); } }; });
-+if (PAIS === "it") { document.getElementById("paisT").textContent = "Italia"; const c = document.getElementById("ccaa"); if (c) c.closest("label").firstChild.textContent = "Región"; }
++if (PAIS === "it") { document.getElementById("paisT").textContent = "Italia"; const c = document.getElementById("ccaa"); if (c) c.closest("label").firstChild.textContent = "Región";
++  const cc = document.querySelector('a[href="#compra"]'); if (cc) cc.remove(); }
  async function load() {
 -  const r = await fetch("data.json"); D = await r.json();
 +  const r = await fetch(BASE + "data.json"); D = await r.json();
@@ -91,7 +92,7 @@ index 4103b2c6..b3f475a9 100644
    CAT = (D.cat || []).map(([fam, famN, sub, cl, nombre], i) => ({i, fam, famN, sub, cl, nombre, n: 0}));
    for (const l of L) { l.tec = l.tec || []; for (const i of l.tec) if (CAT[i]) CAT[i].n++; }
    for (const r of R) r.tec = r.tec || [];
-@@ -282,7 +290,7 @@ window.addEventListener("hashchange", route);
+@@ -282,7 +291,7 @@ window.addEventListener("hashchange", route);
  let CB = null, cbState = {am: "ti", q: "", cq: ""};
  async function compra() {
    if (!CB) { $("#view").innerHTML = `<div class="empty">Cargando compra centralizada…</div>`;
@@ -100,7 +101,7 @@ index 4103b2c6..b3f475a9 100644
        CB.C = d.con.map(a => { const o = {}; d.cols.forEach((c, i) => o[c] = a[i]); o.amN = d.am[o.am]; o.compN = d.comp[o.comprador];
          o.ganN = o.ganadores.map(i => d.emp[i]); o.ofN = o.ofertantes.map(i => d.emp[i]); o.k = norm(o.titulo + " " + o.compN + " " + o.ganN.join(" ")); return o; });
      } catch (e) { $("#view").innerHTML = `<div class="empty">No hay datos de compra centralizada.</div>`; return; } }
-@@ -602,7 +610,7 @@ async function openLic(l) {
+@@ -602,7 +611,7 @@ async function openLic(l) {
    if (!l) return;
    $("#dlgT").textContent = l.titulo; $("#dlgB").innerHTML = `<p class="note">Cargando…</p>`; $("#dlg").showModal();
    const s = /^\d+$/.test(l.id) ? +l.id % 20 : 0;
