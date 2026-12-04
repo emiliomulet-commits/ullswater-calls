@@ -100,12 +100,15 @@ dl.kv dt { color: var(--muted) }
 dl.kv dd { margin: 0; overflow-wrap: anywhere }
 h4 { font: 600 13px var(--f-body); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 6px 0 0 }
 a { color: var(--accent) }
+.pais-sel { margin: 4px 0 0; font-size: 14px }
+.pais-sel a[aria-current] { font-weight: 700; text-decoration: none }
 .empty { padding: 30px; text-align: center; color: var(--muted) }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }
 </style>
 
 <header class="top"><div class="wrap">
-  <h1>Observatorio de licitaciones <span>TI</span> · España 2026</h1>
+  <h1>Observatorio de licitaciones <span>TI</span> · <span id="paisT">España</span> 2026</h1>
+  <p class="pais-sel" role="group" aria-label="País"><a href="#es" data-p="es">España</a> · <a href="#it" data-p="it">Italia</a></p>
   <p id="src">Cargando datos…</p>
 </div></header>
 
@@ -187,17 +190,23 @@ const catKey = (i, lvl) => lvl === "fam" ? CAT[i].fam : lvl === "sub" ? CAT[i].f
 const keyLabel = (k, lvl) => lvl === "fam" ? (CAT.find(c => c.fam === k) || {}).famN : lvl === "sub" ? subLabel(k.split("|")[1]) + " (" + (CAT.find(c => c.fam === k.split("|")[0]) || {}).famN + ")" : catLabel(+k);
 const SELECTS = ["fam", "ccaa", "prov", "nivel", "estado", "tipo", "proc"];
 
+// País: «#it» en la dirección carga la base de Italia (carpeta it/, mismos ficheros); sin nada, España
+const PAIS = location.hash === "#it" ? "it" : "es", BASE = PAIS === "it" ? "it/" : "";
+document.querySelectorAll(".pais-sel a").forEach(a => { if (a.dataset.p === PAIS) a.setAttribute("aria-current", "true");
+  a.onclick = e => { e.preventDefault(); if (a.dataset.p !== PAIS) { location.hash = a.dataset.p; location.reload(); } }; });
+if (PAIS === "it") { document.getElementById("paisT").textContent = "Italia"; const c = document.getElementById("ccaa"); if (c) c.closest("label").firstChild.textContent = "Región";
+  const cc = document.querySelector('a[href="#compra"]'); if (cc) cc.remove(); }
 async function load() {
-  const r = await fetch("data.json"); D = await r.json();
+  const r = await fetch(BASE + "data.json"); D = await r.json();
   const C = D.cols_lic, CR = D.cols_res, d = D.dic;
   L = D.lic.map(a => { const o = {}; C.forEach((c, i) => o[c] = a[i]); o.orgN = d.org[o.org]; o.k = norm(o.titulo + " " + o.orgN); o.res = []; return o; });
   R = D.res.map(a => { const o = {}; CR.forEach((c, i) => o[c] = a[i]); o.ganN = d.gan[o.gan]; o.L = L[o.lic]; o.L.res.push(o); return o; });
   for (const l of L) l.k += " " + norm(l.res.map(r => r.ganN).join(" "));
   try {
-    const ix = await (await fetch("ia/index.json")).json();
-    const parts = await Promise.all([...Array(ix.partes).keys()].map(i => fetch(`ia/${i}.json`).then(r => r.json())));
+    const ix = await (await fetch(BASE + "ia/index.json")).json();
+    const parts = await Promise.all([...Array(ix.partes).keys()].map(i => fetch(`${BASE}ia/${i}.json`).then(r => r.json())));
     IA = Object.assign({}, ...parts);
-  } catch (e) { try { IA = await (await fetch("ia.json")).json(); } catch (e2) { IA = {}; } }
+  } catch (e) { try { IA = await (await fetch(BASE + "ia.json")).json(); } catch (e2) { IA = {}; } }
   CAT = (D.cat || []).map(([fam, famN, sub, cl, nombre], i) => ({i, fam, famN, sub, cl, nombre, n: 0}));
   for (const l of L) { l.tec = l.tec || []; for (const i of l.tec) if (CAT[i]) CAT[i].n++; }
   for (const r of R) r.tec = r.tec || [];
@@ -282,7 +291,7 @@ window.addEventListener("hashchange", route);
 let CB = null, cbState = {am: "ti", q: "", cq: ""};
 async function compra() {
   if (!CB) { $("#view").innerHTML = `<div class="empty">Cargando compra centralizada…</div>`;
-    try { const d = await (await fetch("cb.json")).json(); CB = d;
+    try { const d = await (await fetch(BASE + "cb.json")).json(); CB = d;
       CB.C = d.con.map(a => { const o = {}; d.cols.forEach((c, i) => o[c] = a[i]); o.amN = d.am[o.am]; o.compN = d.comp[o.comprador];
         o.ganN = o.ganadores.map(i => d.emp[i]); o.ofN = o.ofertantes.map(i => d.emp[i]); o.k = norm(o.titulo + " " + o.compN + " " + o.ganN.join(" ")); return o; });
     } catch (e) { $("#view").innerHTML = `<div class="empty">No hay datos de compra centralizada.</div>`; return; } }
@@ -602,7 +611,7 @@ async function openLic(l) {
   if (!l) return;
   $("#dlgT").textContent = l.titulo; $("#dlgB").innerHTML = `<p class="note">Cargando…</p>`; $("#dlg").showModal();
   const s = /^\d+$/.test(l.id) ? +l.id % 20 : 0;
-  try { shard[s] = shard[s] || await (await fetch(`detalle/${s}.json`)).json(); } catch (e) { shard[s] = {}; }
+  try { shard[s] = shard[s] || await (await fetch(`${BASE}detalle/${s}.json`)).json(); } catch (e) { shard[s] = {}; }
   const d = shard[s][l.id] || {}, f = d.ficha || {}, ia = IA[l.id];
   const kv = (o) => `<dl class="kv">${o.filter(([, v]) => v !== undefined && v !== null && v !== "").map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
   let h = kv([["Organismo", esc(f.organismo || l.orgN)], ["Depende de", esc(f.organismo_superior)], ["Lugar", esc([f.municipio, D.dic.prov[l.prov], D.dic.ccaa[l.ccaa]].filter(Boolean).join(", "))],

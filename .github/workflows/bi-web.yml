@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: read
+  actions: read   # download the Italian database artifact
 
 concurrency:
   group: bi-web
@@ -35,12 +36,21 @@ jobs:
       - name: Search index (AI Search)
         if: env.AZURE_SEARCH_ENDPOINT != '' && env.AZURE_SEARCH_KEY != ''
         run: python tenders/bi/search/push_search.py tenders/bi/data/licitaciones_ti_2026.sqlite tenders/bi/extract
+      - name: Italian database (latest artifact of bi-it-2026.yml, thread «panel BI Italia»; skipped if none)
+        if: env.SWA != ''
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p it
+          RUN=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/bi-it-2026.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].id' 2>/dev/null || true)
+          if [ -n "$RUN" ] && [ "$RUN" != "null" ]; then gh run download "$RUN" -n bi-it-2026 -D it || true; fi
+          find it -name '*.sqlite' | head -3
       - name: Build the panel
         if: env.SWA != ''
         run: |
           pip install -q openpyxl
+          IT=$(find it -name 'licitaciones_ti_it_2026.sqlite' | head -1)
           python tenders/bi/catalogo/contar.py tenders/bi/data/licitaciones_ti_2026.sqlite out
-          python tenders/bi/panel/build_panel.py tenders/bi/data/licitaciones_ti_2026.sqlite site tenders/bi/extract out/catalogo_ti_2026.json
+          python tenders/bi/panel/build_panel.py tenders/bi/data/licitaciones_ti_2026.sqlite site tenders/bi/extract out/catalogo_ti_2026.json ${IT:+--it=$IT}
           cp tenders/bi/panel/panel.html site/index.html
           cp tenders/bi/web/staticwebapp.config.json tenders/bi/web/sin-acceso.html site/
           du -sh site

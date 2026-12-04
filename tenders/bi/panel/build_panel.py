@@ -37,7 +37,7 @@ class Dict:
         return self.i[s]
 
 
-def main(db, out, extract=None, catalogo=None):
+def main(db, out, extract=None, catalogo=None, pais="ES"):
     out = Path(out)
     (out / "detalle").mkdir(parents=True, exist_ok=True)
     c = sqlite3.connect(db)
@@ -77,7 +77,8 @@ def main(db, out, extract=None, catalogo=None):
             row.append(lotmap.get((lid, row[1]), pl.get(lid, [])))
         data["cols_res"].append("tec")
     meta = json.loads((Path(db).parent / "resumen.json").read_text()) if (Path(db).parent / "resumen.json").exists() else {}
-    data["meta"] = {"generado": meta.get("generado") or __import__("datetime").date.today().strftime("%d-%m-%Y"), "fuente": "Plataforma de Contratación del Sector Público (datos abiertos)"}
+    data["meta"] = {"generado": meta.get("generado") or __import__("datetime").date.today().strftime("%d-%m-%Y"), "pais": pais,
+                    "fuente": "ANAC Pubblicità Legale (datos abiertos)" if pais == "IT" else "Plataforma de Contratación del Sector Público (datos abiertos)"}
     (out / "data.json").write_text(dumps(data))
     # details, sharded by id
     shards = [dict() for _ in range(SHARDS)]
@@ -120,7 +121,8 @@ def main(db, out, extract=None, catalogo=None):
             parts += 1
         (out / "ia" / "index.json").write_text(dumps({"partes": parts, "licitaciones": len(ia)}))
         (out / "ia.json").unlink(missing_ok=True)
-    compra_centralizada(out)
+    if pais == "ES":
+        compra_centralizada(out)
     (out / "index.html").write_text((HERE / "panel.html").read_text(encoding="utf-8"), encoding="utf-8")
     print(f"panel: {len(lic):,} licitaciones, {len(res):,} resultados -> {out}")
 
@@ -176,4 +178,10 @@ def compra_centralizada(out):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None, sys.argv[4] if len(sys.argv) > 4 else None)
+    args = [a for a in sys.argv[1:] if not a.startswith("--it=")]
+    main(args[0], args[1], args[2] if len(args) > 2 else None, args[3] if len(args) > 3 else None)
+    # Italy (thread «panel BI Italia»): --it=<licitaciones_ti_it_2026.sqlite> writes the same files under <out>/it/ for the
+    # España / Italia selector of panel.html (same tables, built by tenders/bi_it/build_db_it_2026.py); Spain is unchanged.
+    it = next((a[5:] for a in sys.argv[1:] if a.startswith("--it=")), "")
+    if it and Path(it).exists():
+        main(it, str(Path(args[1]) / "it"), args[2] if len(args) > 2 else None, None, pais="IT")
