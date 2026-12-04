@@ -1421,7 +1421,7 @@ let topicTableReady = false;
 function topicKey(b) {
   const q = String(b.q || "").replace(/\s+/g, " ").trim();
   if (!b.topic || !b.stream || (Array.isArray(b.history) && b.history.length) || q.length > 300) return null;
-  return "v2|" + (b.page && LANG_NAME[b.page.lang] ? b.page.lang : "en") + "|" + q; // v2: short answers + follow-up suggestions
+  return "v3|" + (b.page && LANG_NAME[b.page.lang] ? b.page.lang : "en") + "|" + q; // v2: short answers + follow-up suggestions
 }
 async function topicTable(env) {
   if (topicTableReady || !env.DB) return;
@@ -1439,7 +1439,7 @@ async function topicCacheGet(env, key, ttlH = TOPIC_TTL_H) {
 }
 async function topicCachePut(env, key, r) {
   // on a ficha the answer links the tender's own documents, which the link check does not know: that alone does not block saving
-  const linkOnly = key && key.startsWith("f1|") && /^unknown links:/.test(r && r.error || "");
+  const linkOnly = key && key.startsWith("f2|") && /^unknown links:/.test(r && r.error || "");
   if (!key || !env.DB || !r || r.engine !== "claude" || (r.error && !linkOnly) || !r.answer || r.answer.length < 80) return;
   try {
     await topicTable(env);
@@ -1808,10 +1808,10 @@ export default {
               logQuestion(req, env, ctx, b, r, Date.now());
               return sseOnce(req, r);
             }
-            tkey = "f1|" + fp.base + "|" + fp.id + "|" + (fi.reviewed || fi.updated || "") + "|" + normQ(b.q); fttl = FICHA_TTL_H;
+            tkey = "f2|" + fp.base + "|" + fp.id + "|" + (fi.reviewed || fi.updated || "") + "|" + normQ(b.q); fttl = FICHA_TTL_H;
           }
         }
-        if (tkey && !tkey.startsWith("f1|")) { try { const d = await loadData(); tkey += "|" + ["c", "w", "e"].map(k => (d.ver && d.ver[k]) || "").join("|"); } catch (e) { tkey = null; } }
+        if (tkey && !tkey.startsWith("f2|")) { try { const d = await loadData(); tkey += "|" + ["c", "w", "e"].map(k => (d.ver && d.ver[k]) || "").join("|"); } catch (e) { tkey = null; } }
         if (tkey && !qa) { const hit = await topicCacheGet(env, tkey, fttl); if (hit) { logQuestion(req, env, ctx, b, hit, Date.now()); return sseOnce(req, hit); } }
         if (!env.ANTHROPIC_API_KEY || (!qa && !(await claudeBudgetLeft(env)))) {
           const t0 = Date.now(), r = await legacyAnswer(env, b); logQuestion(req, env, ctx, b, r, t0);
