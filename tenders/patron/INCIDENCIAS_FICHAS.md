@@ -56,7 +56,7 @@ Solo una parte de los fallos es de razonamiento del modelo. La mayoría son del 
 - **Impacto:** fue la razón por la que la cola de obras pasó a Sonnet el 4-12 (Emilio, PR #56).
 - **Evidencia:** 9 primeros borradores con un «límite de la memoria sin cifra», y fichas con criterios inventados.
 - **Causa:** en parte es de lectura del modelo y en parte del proceso (ver INC-06).
-- **Solución en curso:** PR «Guía DeepSeek». Sonnet compara las fichas fallidas de DeepSeek con las de Sonnet de la misma obra y escribe `GUIA_DEEPSEEK.md` y el añadido de prompt `guia_deepseek_prompt.md`.
+- **Solución en curso:** PR #67 «Guía DeepSeek». Sonnet (a través de Fluence) comparó 5 fichas fallidas de DeepSeek con las de Sonnet de la misma obra y escribió `GUIA_DEEPSEEK.md` (unas 8.800 palabras) y el añadido de prompt `guia_deepseek_prompt.md` (unas 670 palabras, ya conectado a `ficha_ai.py` para DeepSeek en obras). Falta medirla: relanzar 10–15 obras que suspendieron, con y sin guía.
 
 ## INC-06 · No se enviaban las páginas de los criterios de adjudicación · PROCESO · 🟢
 - **Impacto:** en la muestra del 4-12, 2 de cada 10 fichas inventaron los criterios.
@@ -103,3 +103,9 @@ Solo una parte de los fallos es de razonamiento del modelo. La mayoría son del 
 
 ## INC-16 · Límite de salida de Sonnet a través de Fluence (~20.000 tokens) · PROVEEDOR · 🟢
 - Las respuestas se cortaban hacia los 16.700 o 20.000 tokens (pruebas del 29-11). Solucionado pegando las respuestas cortadas y pidiendo «reglas» aparte si faltan (PR #56).
+
+## INC-17 · Respuestas vacías y errores de Sonnet a través de Fluence al escribir la guía · PROVEEDOR · ⚪
+- **Fecha:** 5-12-2026 (workflow `guia-deepseek.yml`).
+- **Evidencia:** en la primera ejecución, 3 de 7 respuestas llegaron sin texto (la guía maestra vacía) y se gastaron 2,24 $ casi sin resultado: Sonnet consumió los tokens «pensando». En la segunda, Fluence rechazó una vez el parámetro `thinking: disabled` (400), devolvió un 502 tras 125 s y una «refusal» vacía, y lo resolvió reintentando.
+- **Mitigación:** el script reintenta las respuestas vacías, reutiliza los análisis ya buenos, no guarda guías de menos de 2.000 palabras y registra en el log los tipos de bloque de cada respuesta. Coste total de la guía: unos 3,20 $ (2,24 + 0,96).
+- **Pendiente:** confirmar con Fluence cómo desactivar el razonamiento en su ruta de Anthropic; el mismo problema puede encarecer las fichas de Sonnet de la cola.

@@ -4,7 +4,7 @@ Estas reglas corrigen fallos de lectura y razonamiento. Aplícalas en este orden
 
 **Método**
 
-1. Antes del JSON, apunta una línea por dato: `dato → valor → cita`. No lo busques otra vez.
+1. En tu razonamiento (nunca en la respuesta, que es solo el JSON), apunta una línea por dato: `dato → valor → cita`. No lo busques otra vez.
 2. Cada cita es «CÓDIGO página», tomada de la marca `--- [CÓDIGO p.N] ---`. Nunca «PCAP 13 · PCAP».
 3. Lee primero el cuadro de características. Si un anexo lo contradice, manda el cuadro y la diferencia va a `errors`.
 4. Escribe en este orden: datos duros (`pem`, plazo, clasificación, `criteria` con `pts`), tablas, sobres, trampas, hitos, y al final el veredicto.
