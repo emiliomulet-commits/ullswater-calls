@@ -41,6 +41,12 @@ def observe(q, r):
         notes.append(f"No menciona el código {q['subtema']}.")
     if re.search(r"(?<!\()https?://[^\s)\]]+", LINK_MD_RE.sub("", txt)):
         notes.append("Tiene direcciones web sueltas en lugar de enlaces con texto.")
-    if txt.rstrip()[-1:] not in ".!?)»*" and r["palabras"] > 30 and not re.search(r"https?://\S+$", txt.rstrip()):
+    # Cortada: la señal fiable es el motivo de parada del modelo (max_tokens). Si el chat no lo envía
+    # (caché, respuestas antiguas), se mira el final: punto, enlace o un elemento de lista completo.
+    parada = r.get("parada")
+    ultima = txt.rstrip().rsplit("\n", 1)[-1]
+    lista_completa = re.match(r"\s*([-*•]|\d+[.)])\s+\S.{15,}", ultima) is not None
+    if parada == "max_tokens" or (parada is None and txt.rstrip()[-1:] not in ".!?)»*" and r["palabras"] > 30
+                                   and not re.search(r"https?://\S+$", txt.rstrip()) and not lista_completa):
         notes.append("La respuesta parece cortada al final.")
     return notes
