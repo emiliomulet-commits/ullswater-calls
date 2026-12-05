@@ -1,0 +1,41 @@
+name: DeepSeek guide - Sonnet studies DeepSeek's failed works fichas
+
+# Sonnet (through Fluence) compares the works fichas DeepSeek got wrong with Sonnet's own on the same tenders and writes
+# tenders/patron/GUIA_DEEPSEEK.md (long guide) and guia_deepseek_prompt.md (the short add-on for DeepSeek's prompt).
+# Runs when the script changes on a claude/** branch, or by hand. Cost ~1-3 $ of Fluence credit.
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["tools/guia_deepseek.py", ".github/workflows/guia-deepseek.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: guia-deepseek-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  guide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q "anthropic>=1.0" json_repair
+      - name: Sonnet writes the guide
+        env:
+          PYTHONUNBUFFERED: "1"
+          FLUENCE_API_KEY: ${{ secrets.FLUENCE_API_KEY }}
+        run: python tools/guia_deepseek.py
+      - name: Keep the guide in the branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tenders/patron
+          git commit -q -m "Guía DeepSeek escrita por Sonnet (Fluence) [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin HEAD:"${GITHUB_REF_NAME}" && break; sleep 10; done
