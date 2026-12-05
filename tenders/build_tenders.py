@@ -110,7 +110,7 @@ T = {
         loading="Loading tenders…", empty="No tenders match these filters. Try a broader keyword or another country.",
         deadline="Deadline", opens="Opens", tbc="TBC", open="Open", fc="Forthcoming", value="Estimated value", lots="lots",
         details="Details →", portal="Official notice ↗", help="Apply with our support", orient="Summary of the official notice for guidance only: the notice and the tender documents always prevail.", help_next="<b>What happens next:</b> the form already includes this tender. Within 48 working hours we tell you whether it is worth bidding and what you need. If you go ahead, we send a fixed quote before we start; until then there is no cost.", buyer="Buyer", ref="Reference", proc="Procedure",
-        cpvl="CPV", published="Published", planned="Planned launch", nature="Contract type", source="Source", summary="Description",
+        cpvl="CPV", cpv_more="See open tenders of this type", cpv_abbr="Common Procurement Vocabulary: the EU code for what is being bought", published="Published", planned="Planned launch", nature="Contract type", source="Source", summary="Description",
         b_eu="EU Funding & Tenders Portal", b_ted="TED – Tenders Electronic Daily",
         crumbs_home="All tenders", why_h="How Ullswater helps you win public contracts",
         why=["<b>Bid / no-bid in 48 h.</b> We read the tender documents and tell you if it is worth bidding, what you need and the risks.",
@@ -139,7 +139,7 @@ T = {
         loading="Cargando licitaciones…", empty="Ninguna licitación con estos filtros. Prueba otra palabra u otro país.",
         deadline="Plazo", opens="Se abre", tbc="Por confirmar", open="Abierta", fc="Próxima", value="Valor estimado", lots="lotes",
         details="Ver ficha →", portal="Anuncio oficial ↗", help="Preséntate con nuestro apoyo", orient="Resumen orientativo del anuncio oficial: prevalecen siempre el anuncio y los pliegos.", help_next="<b>Qué pasa después:</b> el formulario ya lleva esta licitación. En 48 horas laborables te decimos si merece la pena presentarse y qué necesitas. Si decides seguir, te enviamos un presupuesto cerrado antes de empezar; hasta entonces no hay ningún coste.", buyer="Órgano de contratación", ref="Referencia", proc="Procedimiento",
-        cpvl="CPV", published="Publicada", planned="Lanzamiento previsto", nature="Tipo de contrato", source="Fuente", summary="Descripción",
+        cpvl="CPV", cpv_more="Ver licitaciones abiertas de este tipo", cpv_abbr="Vocabulario común de contratos públicos: el código europeo de lo que se compra", published="Publicada", planned="Lanzamiento previsto", nature="Tipo de contrato", source="Fuente", summary="Descripción",
         b_eu="Portal Funding & Tenders de la UE", b_ted="TED – Diario de licitaciones de la UE",
         crumbs_home="Todas las licitaciones", why_h="Cómo te ayuda Ullswater a ganar contratos públicos",
         why=["<b>Decisión de presentarse en 48 h.</b> Leemos los pliegos y te decimos si merece la pena, qué necesitas y qué riesgos hay.",
@@ -501,7 +501,9 @@ def tender_page(x, lang):
     if x.get("procedure"):
         rows.append((t["proc"], escape(PROC_ES.get(x["procedure"], x["procedure"]) if lang == "es" else x["procedure"])))
     if x.get("cpv"):
-        rows.append((t["cpvl"], f'{escape(x["cpv"])} · {escape(cpv_label(x["cpv"], lang))}'))
+        div = str(x["cpv"])[:2]  # audit item 50: the code leads to the open tenders of the same kind (finder filtered by CPV division)
+        more = f' · <a href="{t["home"]}?cpv={div}">{t["cpv_more"]}</a>' if div in CPV else ""
+        rows.append((t["cpvl"], f'<abbr title="{t["cpv_abbr"]}">{escape(x["cpv"])}</abbr> · {escape(cpv_label(x["cpv"], lang))}{more}'))
     if x.get("value"):
         rows.append((t["value"], money(x["value"], x.get("currency"))))
     if x.get("lots"):
