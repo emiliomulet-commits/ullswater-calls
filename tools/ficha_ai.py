@@ -631,7 +631,10 @@ def rich_block():
             ob = json.loads(fp.read_text(encoding="utf-8")).get("obras")
             if ob:
                 forms += f"\n--- {what} ---\n" + json.dumps(ob, ensure_ascii=False) + "\n"
-    return (RICH_PROMPT + (RICH_FORMS_PROMPT + forms if OBRAS else "") + "\n=== FICHA DE CALIDAD MÁXIMA (obra de Ávila 20705985, mismo formato que debes devolver en «ficha») ===\n"
+    guide = (PATRON / "guia_correctiva.md").read_text(encoding="utf-8") if OBRAS and (PATRON / "guia_correctiva.md").exists() else ""
+    if guide:  # 5-12: the corrective guide built from 20 DeepSeek vs Sonnet pairs, so new fichas avoid the same errors
+        guide = "\n=== GUÍA CORRECTIVA (errores que cometiste antes en fichas de obras: NO los repitas) ===\n" + guide + "\n"
+    return (RICH_PROMPT + guide + (RICH_FORMS_PROMPT + forms if OBRAS else "") + "\n=== FICHA DE CALIDAD MÁXIMA (obra de Ávila 20705985, mismo formato que debes devolver en «ficha») ===\n"
             + json.dumps(ex, ensure_ascii=False, indent=1)
             + ("" if same else "\n\n=== SUS REGLAS (reglas.json de Ávila 20705985) ===\n" + (RICH_EXAMPLE / "reglas.json").read_text(encoding="utf-8")))
 
