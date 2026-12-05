@@ -38,14 +38,14 @@
  "verdict": {
   "opportunity": "media",
   "difficulty": "alta",
-  "text": "Para instaladores de climatización y refrigeración con habilitación RD 552/2019 nivel 2 y experiencia en CPDs. Es un contrato pequeño (79.694,30 €) y de 5 meses, pero la ficha técnica del equipo es excluyente y la habilitación no se puede suplir. Se gana con precio y, si el Anexo VII lo puntúa, con plazo y ensayos; el control y el BMS son el 27,6 % del PEM, así que conviene un socio integrador."
+  "text": "Para instaladores de climatización y refrigeración con habilitación RD 552/2019 nivel 2 y experiencia en CPDs. Es un contrato pequeño (79.694,30 €) y de 5 meses, pero la ficha técnica del equipo es excluyente y la habilitación no se puede suplir. Se gana con precio (80 puntos), reducción de plazo (10) y ampliación de garantía (10); el control y el BMS son el 27,6 % del PEM, así que conviene un socio integrador."
  },
  "summary": [
   "AST amplía la refrigeración del CPD de Pignatelli con dos nuevas unidades de tratamiento de aire de agua fría, conductos, hidráulica, electricidad y control.",
   "El presupuesto es de 79.694,30 € sin IVA (96.430,10 € con IVA), en un máximo de 5 meses y sin lotes.",
   "Hay que estar habilitado en RD 552/2019 nivel 2 para instalaciones frigoríficas e inscrito en el Registro Industrial de Aragón; no se exige clasificación.",
   "La solvencia pide 80.000 € de facturación, un seguro de responsabilidad civil de 900.000 € y dos trabajos similares por 80.000 € en cinco años.",
-  "El PCAP dice que todos los criterios son por fórmula, pero el Anexo VII no está entre las páginas recibidas: solo consta la baja anormal (media + 10 puntos porcentuales).",
+  "El Anexo VII (p.36) reparte 100 puntos: oferta económica 80, reducción de plazo 10 y ampliación de garantía 10. Todos por fórmula. La baja anormal se mide como media + 10 puntos porcentuales.",
   "Las ofertas se presentan por GLIC hasta el 17 de diciembre de 2026 a las 13:00."
  ],
  "max_lots_per_bidder": 1,
@@ -228,21 +228,33 @@
    "criteria": [
     {
      "name": "Oferta económica",
-     "pts": 100,
+     "pts": 80,
      "kind": "fórmula",
-     "how": "El Anexo VII no está entre las páginas recibidas; el PCAP solo confirma que todos los criterios se aplican con fórmula. No consta el reparto de puntos. La calculadora usa el precio como único criterio confirmado."
+     "how": "80 * (PL - PO) / (PL - PME)"
+    },
+    {
+     "name": "Reducción del plazo de ejecución",
+     "pts": 10,
+     "kind": "fórmula",
+     "how": "1 semana de reducción = 10 puntos"
+    },
+    {
+     "name": "Ampliación del plazo de garantía",
+     "pts": 10,
+     "kind": "fórmula",
+     "how": "Ampliación de 1 año (total 2 años) = 10 puntos"
     }
    ],
-   "cite": "PCAP 7 · PCAP 37",
+   "cite": "PCAP p.36",
    "items": [
     [
      "Plazo de ejecución",
-     "El plazo de la oferta pasa a ser el plazo del contrato, con un máximo de 5 meses. No consta cuántos puntos vale porque el Anexo VII no está.",
+     "El plazo de la oferta pasa a ser el plazo del contrato, con un máximo de 5 meses. Reducir 1 semana vale 10 puntos.",
      "PCAP 8"
     ],
     [
      "Ensayos",
-     "Los ensayos corren por cuenta del contratista hasta el 1 % del presupuesto de adjudicación o el porcentaje superior que oferte. No consta cuántos puntos vale.",
+     "Los ensayos corren por cuenta del contratista hasta el 1 % del presupuesto de adjudicación o el porcentaje superior que oferte. No es criterio de adjudicación: el Anexo VII no lo puntúa.",
      "PCAP 18"
     ],
     [
@@ -257,11 +269,11 @@
     ],
     [
      "Juicio de valor",
-     "Ninguno: todos los criterios son por fórmula.",
+     "Todos los criterios son por fórmula: oferta económica 80, reducción de plazo 10 y ampliación de garantía 10.",
      "PCAP 7"
     ]
    ],
-   "insight": "Con lo publicado, el precio es el único criterio confirmado; el plazo y los ensayos son compromisos que se convierten en obligación, pero no consta su peso. Si el Anexo VII los puntúa, una bajada agresiva no basta: el plazo ofertado se queda en el contrato."
+   "insight": "El precio pesa 80 puntos, pero el plazo y la garantía suman 20 y son fáciles de ofertar: una baja agresiva sola no basta. Si ofreces menos plazo o más garantía, se convierten en obligación contractual."
   },
   {
    "key": "when",
@@ -416,7 +428,7 @@
    "items": [
     [
      "Anexo VII",
-     "Los criterios de adjudicación y su reparto de puntos no están entre las páginas recibidas; solo consta el umbral de baja anormal (media + 10 pp) y el desempate.",
+     "Los criterios están en el Anexo VII (p.36): oferta económica 80, reducción de plazo 10 y ampliación de garantía 10. También consta el umbral de baja anormal (media + 10 pp) y el desempate.",
      "PCAP 37"
     ],
     [
@@ -455,7 +467,7 @@
      "PCAP 1 · PCAP 23"
     ]
    ],
-   "advice": "Pregunta por GLIC antes del cierre por el reparto de puntos del Anexo VII, la garantía definitiva y las condiciones del Anexo VIII; son los datos que faltan para cerrar la oferta."
+   "advice": "Pregunta por GLIC antes del cierre por la garantía definitiva y las condiciones del Anexo VIII; son los datos que faltan para cerrar la oferta."
   }
  ],
  "headline": "79.694 € para ampliar la refrigeración del CPD de Pignatelli",
@@ -749,7 +761,7 @@
   },
   {
    "q": "¿Cómo se reparten los puntos?",
-   "a": "El PCAP dice que todos los criterios son por fórmula, pero el Anexo VII no está entre las páginas recibidas: no consta el reparto entre precio, plazo y ensayos. La baja anormal se mide como media + 10 puntos porcentuales.",
+   "a": "El Anexo VII (p.36) reparte 100 puntos: oferta económica 80, reducción de plazo 10 (1 semana menos) y ampliación de garantía 10 (1 año más, total 2). Todos por fórmula. La baja anormal se mide como media + 10 puntos porcentuales.",
    "cite": "PCAP 7 · PCAP 37"
   },
   {
@@ -787,11 +799,11 @@
   "exec": {
    "go": "depende",
    "for_whom": "Es un sí para instaladores de climatización y refrigeración con RD 552/2019 nivel 2 y experiencia en CPDs; un no para constructoras o instaladores sin esa habilitación.",
-   "why": "El contrato es pequeño (79.694,30 €) y corto (5 meses), pero la habilitación y la ficha técnica son excluyentes. El 27,6 % del PEM es control y BMS, así que conviene un socio integrador. Si el Anexo VII puntúa plazo y ensayos, una baja agresiva no basta: el plazo ofertado se convierte en obligación.",
+   "why": "El contrato es pequeño (79.694,30 €) y corto (5 meses), pero la habilitación y la ficha técnica son excluyentes. El 27,6 % del PEM es control y BMS, así que conviene un socio integrador. El plazo (10) y la garantía (10) sí puntúan: una baja agresiva no basta.",
    "bid_cost": {
-    "eur_min": 1500,
-    "eur_max": 3500,
-    "text": "Estimación: 30–70 horas de técnicos para visita, fichas técnicas, oferta económica y documentación; no hay garantía provisional conocida."
+    "eur_min": 900,
+    "eur_max": 3000,
+    "text": "Estimación: sin memoria técnica puntuada; solo oferta económica en GLIC, reducción de plazo, ampliación de garantía y referencias técnicas con ficha del equipo (unas 10–20 horas a 45–60 €/h), más visita y estudio de precios de la UTA y del BMS."
    },
    "margin": {
     "pct_min": 8,
@@ -934,7 +946,22 @@
     ]
    }
   ],
-  "memoria": [],
+  "memoria": [
+   {
+    "criterion": "Referencias técnicas (documentación excluyente, no puntuada)",
+    "pts": 0,
+    "limit": "",
+    "outline": [
+     "Índice de la oferta",
+     "Ficha técnica del equipamiento con fabricante y modelo",
+     "Justificación del cumplimiento del apartado 5.1 del PPT"
+    ],
+    "evidence": [
+     "Ficha técnica del fabricante",
+     "Documento que verifique inequívocamente el cumplimiento del apartado 5.1"
+    ]
+   }
+  ],
   "partners": {
    "needs": [
     {
@@ -964,7 +991,7 @@
    }
   }
  },
- "reviewed": "2026-12-03",
+ "reviewed": "2026-12-05",
  "updated": "2026-11-30",
  "files": [
   {

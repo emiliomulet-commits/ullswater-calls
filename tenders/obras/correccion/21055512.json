@@ -1,0 +1,61 @@
+{
+ "id": "21055512",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 11,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "[]",
+   "ahora": "Criterio de precio provisional con 100 pts y fórmula, porque el anexo 3 no consta en las páginas recibidas",
+   "error": "E1",
+   "cita": "PCAP p.29"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "null",
+   "ahora": "0",
+   "error": "E1",
+   "cita": "PCAP p.29"
+  },
+  {
+   "campo": "win_criteria.0",
+   "antes": "Precio y mejoras avaluables con fórmula (100 pts)",
+   "ahora": "Precio (oferta económica) 100 pts, fórmula; anexo 3 no recibido",
+   "error": "E1",
+   "cita": "PCAP p.29"
+  },
+  {
+   "campo": "threshold",
+   "antes": "",
+   "ahora": "Ofertas anormales según anexo 3 no recibido; justificación en 3 días hábiles",
+   "error": "E1",
+   "cita": "PCAP p.29"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "5.000–12.000 €; 120–250 h",
+   "ahora": "900–3.000 €; 20–50 h",
+   "error": "E6",
+   "cita": "PCAP p.29"
+  },
+  {
+   "campo": "fecha_cierre",
+   "antes": "",
+   "ahora": "2026-12-23",
+   "error": "E7",
+   "cita": "PCAP p.29"
+  },
+  {
+   "campo": "lotes",
+   "antes": "",
+   "ahora": "Lote único con presupuesto 941.094,52 € sin IVA",
+   "error": "E7",
+   "cita": "PCAP p.5"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21055512: ERROR falta la regla de baja anormal; algún lote no tiene presupuesto; fecha de cierre no válida; el cierre no coincide con la ficha (2026-12-23); la calculadora falla: Cannot read properties of undefined (reading '0')",
+ "segundo_intento": true,
+ "status": "corrección descartada: reglas no pasan el control",
+ "cost_usd": 0.0017
+}

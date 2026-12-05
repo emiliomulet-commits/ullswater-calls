@@ -92,7 +92,7 @@
    "name": "Oferta económica",
    "pts": 30,
    "formula": "log",
-   "how": "30 puntos a la oferta más baja; el resto, 30 × (1 + log10(mejor oferta / tu oferta)). Una bajada fuerte apenas suma y nunca resta.",
+   "how": "30 puntos a la oferta más baja; el resto, 30 × (1 + log10(mejor oferta / tu oferta)). La mejor oferta obtiene 30 y las demás, menos; el resultado nunca es negativo.",
    "cite": "PCAP p.29"
   },
   {
@@ -100,7 +100,7 @@
    "kind": "choice",
    "name": "Reducción del plazo de ejecución",
    "pts": 25,
-   "question": "¿En cuántos meses te comprometes a terminar la obra, sobre un máximo de 12?",
+   "question": "¿Cuántos meses ofreces para ejecutar la obra sobre un plazo máximo de 12?",
    "options": [
     {
      "label": "12 meses (sin reducción)",
@@ -132,15 +132,15 @@
      "pts": 0
     },
     {
-     "label": "2 años en total",
+     "label": "1 año adicional (2 años en total)",
      "pts": 5
     },
     {
-     "label": "3 años en total",
+     "label": "2 años adicionales (3 años en total)",
      "pts": 10
     },
     {
-     "label": "4 años en total (máximo valorado)",
+     "label": "3 años adicionales (4 años en total, máximo valorado)",
      "pts": 20
     }
    ],
@@ -148,33 +148,19 @@
   },
   {
    "id": "calidad",
-   "kind": "choice",
+   "kind": "formula",
    "name": "Control de calidad de la obra",
    "pts": 15,
-   "question": "¿Qué porcentaje extra del PEM destinas a ensayos por encima del 1 % legal?",
-   "options": [
-    {
-     "label": "Nada por encima del 1 % legal",
-     "pts": 0
-    },
-    {
-     "label": "+0,25 % del PEM",
-     "pts": 7.5
-    },
-    {
-     "label": "+0,5 % del PEM (máximo)",
-     "pts": 15
-    }
-   ],
-   "cite": "PCAP p.26–27",
-   "note": "El pliego reparte los puntos de forma proporcional a la mejor oferta (P = pm × O / mo); las opciones son una aproximación."
+   "formula": "P = 15 × O / mo",
+   "how": "Solo puntúa el incremento de ensayos sobre el 1 % legal del PEM, hasta un 0,5 % extra. La mejor oferta (mo) obtiene 15 puntos; el resto, proporcional a su importe (O): P = 15 × O / mo.",
+   "cite": "PCAP p.27"
   },
   {
    "id": "huella",
    "kind": "choice",
    "name": "Registro de huella de carbono",
    "pts": 3,
-   "question": "¿Está tu empresa inscrita en el Registro de huella de carbono, compensación y proyectos de absorción de CO2?",
+   "question": "¿Está tu empresa inscrita en el Registro de huella de carbono, compensación y proyectos de absorción de CO2 en la fecha de presentación?",
    "options": [
     {
      "label": "No inscrita",
@@ -185,14 +171,14 @@
      "pts": 3
     }
    ],
-   "cite": "PCAP p.27–28"
+   "cite": "PCAP p.27"
   },
   {
    "id": "eco",
    "kind": "choice",
    "name": "Materiales con certificación ECOLABEL",
    "pts": 7,
-   "question": "¿Qué porcentaje del coste total de materiales cubres con productos con ECOLABEL o declaración ambiental?",
+   "question": "¿Qué porcentaje del coste total de materiales cubres con productos con ECOLABEL o declaración ambiental de producto?",
    "options": [
     {
      "label": "Menos del 15 %",

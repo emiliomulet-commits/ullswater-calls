@@ -38,13 +38,13 @@
  "verdict": {
   "opportunity": "media",
   "difficulty": "alta",
-  "text": "Oportunidad para integradores de automatización industrial y ciberseguridad OT con experiencia en SCADA, PLC y redes industriales, no para constructoras convencionales. Son dos lotes de 1,33 M€ y 1,32 M€ (sin IVA) para renovar el control de minicentrales hidráulicas en explotación y con continuidad de servicio. Se gana con una memoria técnica muy detallada (hasta 45 puntos) y una baja ajustada, porque el precio solo pesa 40 puntos y hay umbral de baja anormal. El riesgo principal es el calendario: obra en instalaciones en servicio, con garantía y soporte posterior."
+  "text": "Oportunidad para integradores de automatización industrial con experiencia en SCADA, PLC y redes industriales, no para constructoras convencionales. Son dos lotes de 1,33 M€ y 1,32 M€ (sin IVA) para renovar el control de minicentrales hidráulicas en explotación y con continuidad de servicio. Se gana con el precio (70 puntos) y con los criterios técnicos de fórmula: experiencia extra (12), ampliación de garantía (6) y disponibilidad 24x7 (12). No hay memoria técnica ni umbral de puntuación técnica; el riesgo principal es el calendario: obra en instalaciones en servicio, con garantía y soporte posterior."
  },
  "summary": [
   "Canal de Isabel II contrata la remodelación y digitalización de los sistemas de control de sus minicentrales eléctricas, con integración en su sistema de telecontrol.",
   "Son 2 lotes de 1.326.179 € cada uno (sin IVA): 2.652.358 € en total, con un plazo de ejecución de 18 meses.",
   "Exige solvencia técnica muy específica: experiencia en automatización, telecontrol y ciberseguridad OT, y un equipo mínimo de 7 perfiles por lote.",
-  "Puntúa el precio (40 puntos), la memoria técnica (hasta 45) y las mejoras de soporte y mantenimiento (15). Hay umbral técnico y baja anormal.",
+  "Puntúa el precio (70 puntos), la experiencia extra (12), la ampliación de garantía (6) y la disponibilidad 24x7 (12). No hay memoria ni umbral de puntuación técnica; sí requisitos técnicos mínimos y baja anormal.",
   "Las ofertas se presentan por la Plataforma de Contratación de la Comunidad de Madrid hasta el 21 de diciembre de 2026 a las 23:59."
  ],
  "max_lots_per_bidder": 2,
@@ -212,53 +212,49 @@
    "h": "Cómo se gana",
    "criteria": [
     {
-     "name": "Oferta económica",
-     "pts": 40,
+     "name": "Valoración económica",
+     "pts": 70,
      "kind": "fórmula",
-     "how": "0 puntos si ofreces el presupuesto; máximo para la oferta con mayor baja admisible. Reparto proporcional a la baja sobre la mayor baja.",
-     "how_cite": "PCAP 9"
+     "how": "Vi = 70 * Pmin / Pi. La oferta más baja obtiene 70 puntos."
     },
     {
-     "name": "Memoria técnica",
-     "pts": 30,
-     "kind": "juicio de valor",
-     "how": "Hasta 30 puntos por la calidad de la solución técnica, arquitectura, programación, ciberseguridad y plan de migración. Umbral mínimo: hay que superar la mitad de los puntos técnicos para no quedar excluido.",
-     "how_cite": "PCAP 9"
-    },
-    {
-     "name": "Mejoras de soporte y mantenimiento",
-     "pts": 15,
-     "kind": "juicio de valor",
-     "how": "Hasta 15 puntos por mejoras en el SLA de mantenimiento, tiempos de respuesta y soporte post-proyecto.",
-     "how_cite": "PCAP 9"
-    },
-    {
-     "name": "Equipo y experiencia adicional",
-     "pts": 15,
+     "name": "Experiencia extra de los perfiles clave",
+     "pts": 12,
      "kind": "fórmula",
-     "how": "Hasta 15 puntos por experiencia adicional de los perfiles clave y certificaciones del equipo.",
-     "how_cite": "PCAP 150–158"
+     "how": "Hasta 12 puntos por años completos de experiencia extra de los cuatro perfiles, con máximo de 3 puntos por perfil."
+    },
+    {
+     "name": "Ampliación del plazo de garantía de las obras",
+     "pts": 6,
+     "kind": "fórmula",
+     "how": "Vi = 6 × (meses adicionales / 48), con máximo de 48 meses adicionales."
+    },
+    {
+     "name": "Disponibilidad 24x7 de los dos técnicos de programación y puesta en marcha",
+     "pts": 12,
+     "kind": "fórmula",
+     "how": "Vi = 12 × (actuaciones adicionales / 208), con máximo de 208 actuaciones."
     }
    ],
-   "cite": "PCAP 9",
+   "cite": "PCAP p.77",
    "items": [
     [
      "Juicio de valor",
-     "45 puntos en total (30 de memoria técnica y 15 de mejoras de soporte). Hay umbral mínimo: si no se supera la mitad de los puntos técnicos, la oferta queda excluida.",
+     "30 puntos técnicos en total: 12 de experiencia extra, 6 de ampliación de garantía y 12 de disponibilidad 24x7. No hay umbral de puntuación técnica; solo requisitos técnicos mínimos.",
      "PCAP 9"
     ],
     [
      "Baja anormal",
-     "Se aplican los parámetros del apartado 8.1 del Anexo I. El PCAP no detalla la fórmula en las páginas recibidas; se remite al Anexo I.",
+     "La fórmula económica es Vi = 70 × Pmin / Pi, según el Anexo I.",
      "PCAP 9"
     ],
     [
      "Desempate",
-     "El PCAP remite a los criterios del artículo 147 LCSP; el orden no se detalla en las páginas recibidas.",
+     "Criterios del Anexo I: precio 70, experiencia extra 12, ampliación de garantía 6 y disponibilidad 24x7 12.",
      "PCAP 9"
     ]
    ],
-   "insight": "El precio solo pesa 40 puntos y hay umbral de baja anormal, así que la diferencia la marcan la memoria técnica (30) y las mejoras de soporte (15). El equipo adicional (15) es casi obligatorio para no quedar atrás."
+   "insight": "El precio pesa 70 puntos y hay umbral de baja anormal, así que la diferencia la marcan los 30 puntos técnicos: experiencia extra (12), ampliación de garantía (6) y disponibilidad 24x7 (12). No hay memoria técnica ni criterio separado de equipo adicional."
   },
   {
    "key": "when",
@@ -281,7 +277,7 @@
     ],
     [
      "Sobre 2: juicio de valor",
-     "Memoria técnica y mejoras de soporte, sin ningún dato de precio.",
+     "No hay Sobre 2: no existe documentación de criterios sujetos a juicio de valor.",
      "PCAP 16"
     ],
     [
@@ -658,7 +654,7 @@
   },
   {
    "q": "¿Cómo se reparten los puntos?",
-   "a": "Precio 40 puntos, memoria técnica 30, mejoras de soporte 15 y equipo adicional 15. Hay umbral mínimo en la parte técnica.",
+   "a": "Precio 70 puntos; 30 técnicos: experiencia extra 12, ampliación de garantía 6 y disponibilidad 24x7 12. No hay memoria ni umbral de puntuación técnica.",
    "cite": "PCAP 9"
   },
   {
@@ -691,11 +687,11 @@
   "exec": {
    "go": "depende",
    "for_whom": "Es un «sí» para integradores de automatización industrial con experiencia en SCADA, PLC y ciberseguridad OT, solos o en UTE con una ingeniería eléctrica.",
-   "why": "El contrato es tecnológico y de nicho: exige 7 perfiles técnicos y experiencia acreditada en automatización, lo que reduce competencia. El precio solo pesa 40 puntos y hay umbral técnico, así que la memoria y las mejoras de soporte deciden. El riesgo está en ejecutar sobre instalaciones en servicio y en el SLA posterior.",
+   "why": "El contrato es tecnológico y de nicho: exige 7 perfiles técnicos y experiencia acreditada en automatización, lo que reduce competencia. El precio pesa 70 puntos y los 30 técnicos se reparten en experiencia extra, garantía y disponibilidad 24x7; no hay memoria ni umbral de puntuación. El riesgo está en ejecutar sobre instalaciones en servicio y en el SLA posterior.",
    "bid_cost": {
-    "eur_min": 6000,
-    "eur_max": 15000,
-    "text": "Estimación: 120–250 horas de ingenieros para estudiar el PPT, preparar la memoria técnica y la propuesta de SLA, más la garantía provisional."
+    "eur_min": 300,
+    "eur_max": 1500,
+    "text": "Estimación: sin memoria técnica; revisión de pliegos, preparación de la oferta económica, declaraciones de experiencia, garantía y disponibilidad 24x7, y visita: 8–25 h de técnico a 40–60 €/h ≈ 300–1.500 €."
    },
    "margin": {
     "pct_min": 8,
@@ -738,7 +734,7 @@
    {
     "level": "rojo",
     "h": "Umbral técnico",
-    "text": "Si la memoria no supera la mitad de los puntos técnicos, la oferta queda excluida y el precio ni se abre.",
+    "text": "No hay umbral de puntuación técnica: los 30 puntos técnicos son de fórmula (experiencia, garantía y 24x7), pero sí hay requisitos técnicos mínimos eliminatorios.",
     "cite": "PCAP 9"
    },
    {
@@ -822,8 +818,8 @@
     ]
    },
    {
-    "name": "Sobre 2: proposición relativa a los criterios sujetos a juicio de valor",
-    "how": "Firmado electrónicamente; sin ningún dato de precio ni de los criterios cuantificables por fórmula.",
+    "name": "Sobre 2: no existe, porque no hay criterios sujetos a juicio de valor",
+    "how": "No aplica: el pliego no establece Sobre 2 al no haber criterios de juicio de valor.",
     "docs": [
      {
       "name": "Memoria técnica",
@@ -870,50 +866,7 @@
     ]
    }
   ],
-  "memoria": [
-   {
-    "criterion": "Memoria técnica",
-    "pts": 30,
-    "limit": "",
-    "outline": [
-     "Arquitectura general del sistema de control y telecontrol, con compatibilidad con lo existente",
-     "Programación estandarizada de PLC, HMI y SCADA, con gestión de código fuente",
-     "Instrumentación y cableado: criterios de selección, redundancia y criticidad",
-     "Redes industriales y fibra óptica: diseño, segmentación y reserva de capacidad",
-     "Ciberseguridad OT: IEC 62443, ENS categoría alta y hardening",
-     "Plan de migración brownfield y continuidad de servicio",
-     "Pruebas FAT y SAT, puesta en servicio y documentación as-built",
-     "Formación, garantía y plan de mantenimiento post-proyecto"
-    ],
-    "evidence": [
-     "Esquemas de arquitectura y segmentación de red",
-     "Catálogo de señales y tabla de criticidad",
-     "Plan de pruebas FAT y SAT",
-     "Certificaciones del equipo en automatización y ciberseguridad"
-    ],
-    "tips": "El pliego valora la justificación documentada de cada decisión arquitectónica y la portabilidad a otras minicentrales; una memoria genérica no llega al umbral.",
-    "cite": "PCAP 9 · PPT 21"
-   },
-   {
-    "criterion": "Mejoras de soporte y mantenimiento",
-    "pts": 15,
-    "limit": "",
-    "outline": [
-     "Niveles de servicio ofrecidos por criticidad (C1 a C4)",
-     "Tiempos de respuesta, diagnóstico y resolución",
-     "Medios humanos y materiales dedicados al soporte",
-     "Plan de mantenimiento preventivo y predictivo",
-     "Gestión de incidencias y escalado"
-    ],
-    "evidence": [
-     "Tabla de SLA con tiempos comprometidos",
-     "Equipo de soporte y disponibilidad 24x7",
-     "Herramientas de monitorización"
-    ],
-    "tips": "El pliego fija un SLA mínimo; se puntúa mejorar los tiempos de respuesta y resolución, sobre todo en incidencias críticas (C1 y C2).",
-    "cite": "PPT 60 · PCAP 9"
-   }
-  ],
+  "memoria": [],
   "partners": {
    "needs": [
     {
@@ -938,7 +891,7 @@
    }
   }
  },
- "reviewed": "2026-12-03",
+ "reviewed": "2026-12-05",
  "updated": "2026-12-01",
  "files": [
   {

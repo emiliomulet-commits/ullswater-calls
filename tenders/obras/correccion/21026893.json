@@ -1,0 +1,54 @@
+{
+ "id": "21026893",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 45,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "[]",
+   "ahora": "Oferta económica (70) y Mejora del plazo de garantía (30)",
+   "error": "E7",
+   "cita": "PCAP p.9"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "null",
+   "ahora": "0",
+   "error": "E7",
+   "cita": "PCAP p.9"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "3000–7000 € (100–200 h)",
+   "ahora": "300–1500 € (8–25 h)",
+   "error": "E6",
+   "cita": "PCAP p.9"
+  },
+  {
+   "campo": "sections.4.items.2.1",
+   "antes": "Regla de baja anormal incompleta",
+   "ahora": "Regla completa de ofertas anormales según PCAP",
+   "error": "E7",
+   "cita": "PCAP p.10"
+  },
+  {
+   "campo": "sections.1.lots.0.budget",
+   "antes": "Sin presupuesto",
+   "ahora": "1.556.347,82 € sin IGIC",
+   "error": "E7",
+   "cita": "PCAP p.2"
+  },
+  {
+   "campo": "fecha_cierre",
+   "antes": "No incluida o no válida",
+   "ahora": "2027-01-04",
+   "error": "E7",
+   "cita": "PCAP p.13"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21026893: ERROR falta la regla de baja anormal; algún lote no tiene presupuesto; fecha de cierre no válida; el cierre no coincide con la ficha (2027-01-04); la calculadora falla: Cannot read properties of undefined (reading '0')",
+ "segundo_intento": true,
+ "status": "corrección descartada: reglas no pasan el control",
+ "cost_usd": 0.0034
+}

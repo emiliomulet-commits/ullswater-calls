@@ -59,7 +59,7 @@
   "El Ayuntamiento de Huesca contrata las obras del campo multideporte y del edificio de servicios de la Ciudad Deportiva José María Escriche, según el Proyecto Modificado 1 del proyecto básico y de ejecución.",
   "El presupuesto base es de 627.936,61 € sin IVA (759.803,30 € con IVA del 21 %) y el valor estimado coincide: no hay modificaciones previstas ni prórroga.",
   "Se exige clasificación G-6 categoría 3 (viales y pistas) porque el valor estimado supera los 500.000 €. El plazo es de cuatro meses desde el acta de replanteo.",
-  "Puntúan solo tres criterios automáticos: precio (70 puntos con la fórmula 70 × raíz de la baja relativa), ampliación del plazo de garantía (24) y suministro de material de reserva para las porterías (6). No hay juicio de valor.",
+  "Puntúan cuatro criterios automáticos: precio (70 puntos con la fórmula 70 × raíz de la baja relativa), ampliación del plazo de garantía (24 puntos, 1 por mes adicional hasta 24) y suministro de material de reserva, desglosado en seis redes (2 puntos) y dos porterías portátiles de fútbol 11 (4 puntos). No hay juicio de valor.",
   "Se presenta un sobre único por la Plataforma de Contratación del Sector Público hasta el 9 de diciembre de 2026 a las 23:59, con la declaración responsable única (DRU) que incorpora el DEUC."
  ],
  "max_lots_per_bidder": 1,
@@ -252,22 +252,28 @@
      "name": "Oferta económica",
      "pts": 70,
      "kind": "fórmula",
-     "how": "Pi = 70 × raíz cuadrada de (Bi / Bmáx). Bi es tu baja en euros (presupuesto menos importe ofertado) y Bmáx la mayor baja admitida. La mayor baja obtiene 70 puntos; ofertar el presupuesto da 0. Puntuaciones redondeadas a dos decimales."
+     "how": "Pi = 70 × raíz cuadrada de (Bi / Bmáx). Bi es tu baja en euros y Bmáx la mayor baja admitida. La mayor baja obtiene 70 puntos; ofertar el presupuesto da 0. Puntuaciones redondeadas a dos decimales."
     },
     {
      "name": "Ampliación del plazo de garantía",
      "pts": 24,
      "kind": "fórmula",
-     "how": "Se puntúa la ampliación en meses sobre el año mínimo de garantía. El pliego no detalla el reparto por tramos en las páginas revisadas: hay que preguntar o leer el Anexo XI completo."
+     "how": "1 punto por cada mes completo adicional sobre el año mínimo, hasta 24 puntos. 0 meses = 0; 24 meses = 24."
     },
     {
-     "name": "Suministro de material de reserva",
-     "pts": 6,
+     "name": "Suministro de seis redes de portería de reserva",
+     "pts": 2,
      "kind": "fórmula",
-     "how": "Entrega de seis redes de portería de reserva (dos de fútbol 11 y cuatro de fútbol 7) y de dos porterías portátiles de fútbol 11 reglamentarias, nuevas, con ruedas y antivuelco."
+     "how": "SÍ otorga 2 puntos; NO o en blanco, 0. Seis redes: dos de fútbol 11 y cuatro de fútbol 7."
+    },
+    {
+     "name": "Suministro de dos porterías portátiles de fútbol 11",
+     "pts": 4,
+     "kind": "fórmula",
+     "how": "SÍ otorga 4 puntos; NO o en blanco, 0. Dos porterías portátiles de fútbol 11 reglamentarias, con ruedas y antivuelco."
     }
    ],
-   "cite": "PCAP 42 · PCAP 35–36",
+   "cite": "PCAP p.42–43",
    "items": [
     [
      "Juicio de valor",
@@ -295,7 +301,7 @@
      "PCAP 51"
     ]
    ],
-   "insight": "El precio (70 puntos) se reparte con raíz cuadrada, así que una baja muy agresiva no se lleva toda la ventaja: pasar de una baja del 10 % a una del 20 % da muchos menos puntos que pasar del 0 al 5 %. Los 30 puntos restantes son mejoras fáciles de ofertar (garantía y material), así que casi todos los licitadores los conseguirán y la diferencia real está en la baja y en el coste de ampliar la garantía.",
+   "insight": "El precio (70 puntos) se reparte con raíz cuadrada, así que una baja muy agresiva no se lleva toda la ventaja: pasar de una baja del 10 % a una del 20 % da muchos menos puntos que pasar del 0 al 5 %. Los 30 puntos restantes son mejoras fáciles de ofertar (garantía 24, redes 2 y porterías 4), así que casi todos los licitadores los conseguirán y la diferencia real está en la baja y en el coste de ampliar la garantía.",
    "h_note": ""
   },
   {
@@ -476,13 +482,13 @@
    "h": "Incoherencias en los pliegos",
    "items": [
     [
-     "Criterio de garantía sin desarrollo",
-     "El Anexo XI asigna 24 puntos a la ampliación del plazo de garantía, pero en las páginas revisadas no se concreta cuántos meses dan cuántos puntos.",
+     "Garantía ampliable hasta 24 meses",
+     "El Anexo XI asigna 1 punto por cada mes completo adicional sobre el año mínimo, hasta 24 puntos (24 meses). La ausencia de ampliación obtiene 0 puntos.",
      "PCAP 42"
     ],
     [
      "Criterio de material",
-     "El criterio de suministro adicional (6 puntos) describe las redes y porterías como una opción sí/no del modelo, sin explicar si puntúa por tramos o solo si se acepta.",
+     "El suministro adicional se puntúa por compromisos cerrados: seis redes de reserva (2 puntos) y dos porterías portátiles de fútbol 11 (4 puntos), marcando SÍ o NO en el modelo.",
      "PCAP 35–36 · PCAP 42"
     ],
     [
@@ -506,7 +512,7 @@
      "PPT 1 · PCAP 26"
     ]
    ],
-   "advice": "Conviene preguntar por la Plataforma por la puntuación exacta de la ampliación de garantía y del material de reserva, y descargar del enlace todo el proyecto antes de valorar.",
+   "advice": "No hay que preguntar por esos puntos: el Anexo XI concreta el reparto. Conviene descargar el proyecto completo y revisar las tareas que no admiten subcontratación.",
    "h_note": ""
   }
  ],
@@ -757,12 +763,12 @@
   },
   {
    "q": "¿Cómo se reparten los puntos?",
-   "a": "Precio 70 puntos con la fórmula 70 × raíz de (baja / mayor baja), ampliación del plazo de garantía 24 puntos y suministro de material de reserva 6 puntos. No hay juicio de valor.",
+   "a": "Precio 70 puntos con la fórmula 70 × raíz de (baja / mayor baja); ampliación del plazo de garantía 24 puntos (1 por mes adicional hasta 24); seis redes de reserva 2 puntos y dos porterías portátiles de fútbol 11 4 puntos. No hay juicio de valor.",
    "cite": "PCAP 42"
   },
   {
    "q": "¿Qué mejora puntúa?",
-   "a": "Ampliar el plazo de garantía por encima del año mínimo (24 puntos) y entregar seis redes de reserva más dos porterías portátiles de fútbol 11 (6 puntos). Lo ofertado pasa a ser obligatorio.",
+   "a": "Ampliar el plazo de garantía por encima del año mínimo (1 punto por mes, hasta 24) y entregar seis redes de reserva (2 puntos) y dos porterías portátiles de fútbol 11 (4 puntos). Lo ofertado pasa a ser obligatorio.",
    "cite": "PCAP 2 · PCAP 35–36 · PCAP 42"
   },
   {
@@ -795,11 +801,11 @@
   "exec": {
    "go": "depende",
    "for_whom": "Es un «sí» para constructoras con clasificación G-6 categoría 3 en vigor y capacidad de ejecutar 628.000 € en cuatro meses; para el resto, solo en UTE o como subcontrata.",
-   "why": "La obra es de tamaño medio (627.936,61 € sin IVA) y el plazo, muy corto: cuatro meses con programa en 15 días. Al no haber juicio de valor, se decide en el precio (70) con una fórmula de raíz cuadrada y en dos mejoras que casi todos ofertarán (garantía 24 y material 6). La clasificación obligatoria reduce la competencia a constructoras de viales y pistas.",
+   "why": "La obra es de tamaño medio (627.936,61 € sin IVA) y el plazo, muy corto: cuatro meses con programa en 15 días. Al no haber juicio de valor, se decide en el precio (70) con una fórmula de raíz cuadrada y en tres mejoras que casi todos ofertarán (garantía 24, redes 2 y porterías 4). La clasificación obligatoria reduce la competencia a constructoras de viales y pistas.",
    "bid_cost": {
-    "eur_min": 2500,
-    "eur_max": 6000,
-    "text": "Estimación: estudio de costes del proyecto y precios de subcontratas, DRU y anexos, visita por cuenta propia y la garantía definitiva del 5 % no se inmoviliza hasta ganar."
+    "eur_min": 600,
+    "eur_max": 1250,
+    "text": "Estimación nuestra: sin memoria técnica; estudio del proyecto y precios de subcontratas, visita y preparación de la oferta (15–25 h de técnico a 40–50 €/h ≈ 600–1.250 €)."
    },
    "margin": {
     "pct_min": 6,
@@ -818,7 +824,7 @@
     },
     {
      "when": "2026-12-02",
-     "what": "Enviar preguntas por la Plataforma sobre la puntuación de la garantía y del material de reserva y sobre las tareas críticas de subcontratación"
+     "what": "Confirmar en la Plataforma las tareas críticas de subcontratación y descargar el proyecto completo"
     },
     {
      "when": "2026-12-03",
@@ -991,7 +997,7 @@
    }
   }
  },
- "reviewed": "2026-12-01",
+ "reviewed": "2026-12-05",
  "updated": "2026-11-30",
  "files": [
   {

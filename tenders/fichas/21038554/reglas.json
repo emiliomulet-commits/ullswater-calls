@@ -17,7 +17,7 @@
  "opening_cite": "PCAP p.20: la apertura del sobre 3 no es pública",
  "platform": "Plataforma de Contratación de la Comunidad de Madrid",
  "envelopes": 3,
- "judgement_pts": 45,
+ "judgement_pts": 0,
  "lots": [
   {
    "n": 1,
@@ -109,49 +109,38 @@
   {
    "id": "price",
    "kind": "price",
-   "name": "Oferta económica",
-   "pts": 40,
-   "formula": "proportional",
-   "how": "0 puntos si ofreces el presupuesto; el máximo para la mayor baja admisible; reparto proporcional a la baja",
-   "cite": "PCAP p.9"
+   "name": "Valoración económica",
+   "pts": 70,
+   "formula": "Vi = 70 * Pmin / Pi",
+   "how": "La oferta más baja obtiene 70 puntos; el resto se valora con 70 × precio mínimo / precio de la oferta.",
+   "cite": "PCAP p.77"
   },
   {
-   "id": "memory",
-   "kind": "judgement",
-   "name": "Memoria técnica",
-   "pts": 30,
-   "how": "Hasta 30 puntos por la calidad de la solución técnica; hay umbral mínimo.",
-   "cite": "PCAP p.9"
+   "id": "experience_extra",
+   "kind": "formula",
+   "name": "Experiencia extra de los perfiles clave",
+   "pts": 12,
+   "formula": "Pi = 3×(1−2^(−Exp1/1,5)) + 3×(1−2^(−Exp2/1,5)) + 3×(1−2^(−Exp3/1,5)) + 3×(1−2^(−Exp4/1,5))",
+   "how": "Hasta 12 puntos por años completos de experiencia extra del Jefe de Proyecto, Jefe de Obra, un técnico de programación y puesta en marcha y un técnico instalador, sobre el mínimo del apartado 5.2.1. Cada perfil aporta hasta 3 puntos; se ignoran decimales.",
+   "cite": "PCAP p.77"
   },
   {
-   "id": "support",
-   "kind": "judgement",
-   "name": "Mejoras de soporte y mantenimiento",
-   "pts": 15,
-   "how": "Hasta 15 puntos por mejoras del SLA y del soporte post-proyecto",
-   "cite": "PCAP p.9"
+   "id": "warranty_extension",
+   "kind": "formula",
+   "name": "Ampliación del plazo de garantía de las obras",
+   "pts": 6,
+   "formula": "Vi = 6 × (Mi / 48)",
+   "how": "Hasta 6 puntos por meses adicionales de garantía sobre los 12 meses base; máximo 48 meses adicionales, hasta 60 meses totales.",
+   "cite": "PCAP p.77"
   },
   {
-   "id": "team_excess",
-   "kind": "choice",
-   "name": "Equipo y experiencia adicional",
-   "pts": 15,
-   "question": "¿Qué experiencia y certificaciones adicionales aporta tu equipo sobre el mínimo?",
-   "options": [
-    {
-     "label": "Solo el mínimo exigido",
-     "pts": 0
-    },
-    {
-     "label": "Experiencia adicional moderada",
-     "pts": 8
-    },
-    {
-     "label": "Experiencia adicional alta y certificaciones",
-     "pts": 15
-    }
-   ],
-   "cite": "PCAP p.150–158"
+   "id": "support_247",
+   "kind": "formula",
+   "name": "Disponibilidad 24x7 de los dos técnicos de programación y puesta en marcha",
+   "pts": 12,
+   "formula": "Vi = 12 × (Ai / 208)",
+   "how": "Hasta 12 puntos por actuaciones adicionales dentro de la disponibilidad 24x7 de los dos técnicos de programación y puesta en marcha; máximo valorable 208 actuaciones.",
+   "cite": "PCAP p.77"
   }
  ],
  "judgement_threshold": {

@@ -1,0 +1,33 @@
+{
+ "id": "21038344",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 13,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "Sin criterio de precio; un único criterio 'Criterios no localizados en las páginas recibidas' de 100 pts",
+   "ahora": "Tabla completa con precio 50, garantía 10, puerta 16, bancos 6 y antigrafiti 18; suma 100",
+   "error": "E7",
+   "cita": "PCAP p.14–16"
+  },
+  {
+   "campo": "criteria.price.how",
+   "antes": "P = 50 × oferta más barata / tu oferta; la oferta más barata no anormal recibe 50 puntos",
+   "ahora": "Si no hay baja económica, 0 puntos; si hay baja, P = 50 × oferta más barata / tu oferta, con máximo 50 para la más barata no anormal",
+   "error": "E4",
+   "cita": "PCAP p.14"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "1500–4000 € (30–60 h)",
+   "ahora": "300–1500 € (sin memoria técnica, 6–20 h a 50 €/h)",
+   "error": "E6",
+   "cita": "G8"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21038344: OK · revisar: 7 contradicción(es) entre documentos: revisar",
+ "segundo_intento": true,
+ "status": "corregida",
+ "cost_usd": 0.0019
+}

@@ -85,19 +85,146 @@
   {
    "id": "price",
    "kind": "price",
-   "name": "Precio y otros criterios automáticos (Anexo 8)",
-   "pts": 75,
-   "formula": "proportional",
-   "how": "El Anexo 8 no se ha incluido; el pliego confirma que el juicio de valor suma 25 puntos y el resto (75) se reparte con fórmulas. La fórmula del precio no consta.",
-   "cite": "PCAP p.59"
+   "name": "Oferta económica",
+   "pts": 40,
+   "formula": "Px = MaxPuntos × [1 − ((Pof − Pb)/PBL) × (1/VP)], con VP=1,50",
+   "how": "Máximo 40 puntos a la mayor baja. La oferta igual al presupuesto base se puntúa con 0. Fórmula del Anexo 8 con VP=1,50.",
+   "cite": "PCAP p.60"
   },
   {
-   "id": "anexo7",
+   "id": "mantenimiento",
+   "kind": "formula",
+   "name": "Plan de mantenimiento técnico-legal",
+   "pts": 15,
+   "question": "Años de plan de mantenimiento técnico-legal ofertados",
+   "options": [
+    {
+     "label": "1 año",
+     "pts": 5
+    },
+    {
+     "label": "2 años",
+     "pts": 10
+    },
+    {
+     "label": "3 años",
+     "pts": 15
+    }
+   ],
+   "how": "Sin prorrateo para plazos intermedios: 1 año 5 puntos; 2 años 10; 3 años 15.",
+   "cite": "PCAP p.60"
+  },
+  {
+   "id": "control_calidad",
+   "kind": "formula",
+   "name": "Porcentaje ofertado de control de calidad",
+   "pts": 8,
+   "formula": "Lineal entre 1% y 3% del presupuesto de licitación: 1% = 0 puntos; 3% = 8 puntos.",
+   "how": "Se puntúa linealmente entre el 1% y el 3%, con 0 puntos al 1% y 8 puntos al 3%.",
+   "cite": "PCAP p.61"
+  },
+  {
+   "id": "garantia",
+   "kind": "formula",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 12,
+   "question": "Años adicionales de garantía ofertados",
+   "options": [
+    {
+     "label": "1 año adicional",
+     "pts": 4
+    },
+    {
+     "label": "2 años adicionales",
+     "pts": 8
+    },
+    {
+     "label": "3 años adicionales",
+     "pts": 12
+    }
+   ],
+   "how": "Sin prorrateo para plazos intermedios: 1 año adicional 4 puntos; 2 años 8; 3 años 12.",
+   "cite": "PCAP p.61"
+  },
+  {
+   "id": "ejecucion_1a",
    "kind": "judgement",
-   "name": "Documentación técnica del Anexo 7 (excepto BIM)",
-   "pts": 23,
-   "how": "El Anexo 7 no se ha incluido; forma parte de los 25 puntos de juicio de valor. No constan apartados, límites ni umbral.",
-   "cite": "PCAP p.59"
+   "name": "Memoria descriptiva y proceso de ejecución",
+   "pts": 4,
+   "how": "Hasta 4 puntos por conocimiento del proyecto, actividades complejas, metodología, procesos, medios y prescripciones.",
+   "cite": "PCAP p.55"
+  },
+  {
+   "id": "rendimientos_1b",
+   "kind": "judgement",
+   "name": "Rendimientos",
+   "pts": 2,
+   "how": "Hasta 2 puntos por relación de actividades y unidades, medición, forma de ejecución, mano de obra, maquinaria, medios auxiliares y justificación de rendimientos.",
+   "cite": "PCAP p.55"
+  },
+  {
+   "id": "graficos_1c",
+   "kind": "judgement",
+   "name": "Gráficos de actividades",
+   "pts": 2,
+   "how": "Hasta 2 puntos por actividades, duración, medios, precedencias, holguras, certificaciones y adecuación al plazo.",
+   "cite": "PCAP p.55"
+  },
+  {
+   "id": "implantacion_1d",
+   "kind": "judgement",
+   "name": "Memoria de implantación y planos de organización",
+   "pts": 2,
+   "how": "Hasta 2 puntos por implantación, organización general y elementos reseñables de la obra.",
+   "cite": "PCAP p.56"
+  },
+  {
+   "id": "mediciones_2a",
+   "kind": "judgement",
+   "name": "Análisis del estado de mediciones",
+   "pts": 3,
+   "how": "Hasta 3 puntos por comparativo de mediciones, justificación, observaciones y documentos explicativos.",
+   "cite": "PCAP p.56"
+  },
+  {
+   "id": "revision_2b",
+   "kind": "judgement",
+   "name": "Relación detallada de unidades de obra, revisión del proyecto y omisiones",
+   "pts": 3,
+   "how": "Hasta 3 puntos por relación detallada de unidades, justificación, omisiones e incidencias y cumplimiento normativo, sin valoración económica.",
+   "cite": "PCAP p.56"
+  },
+  {
+   "id": "ambiental_3a",
+   "kind": "judgement",
+   "name": "Programa de actuaciones medioambientales",
+   "pts": 1.5,
+   "how": "Hasta 1,5 puntos por medidas de gestión ambiental, reducción de impactos, residuos, vertidos y adaptación al cambio climático.",
+   "cite": "PCAP p.57"
+  },
+  {
+   "id": "seguridad_3b",
+   "kind": "judgement",
+   "name": "Memoria de Seguridad y Salud",
+   "pts": 1.5,
+   "how": "Hasta 1,5 puntos por revisión del estudio, deficiencias, mejoras, organización preventiva y coordinación con subcontratistas.",
+   "cite": "PCAP p.58"
+  },
+  {
+   "id": "complementaria_3c",
+   "kind": "judgement",
+   "name": "Otra documentación complementaria",
+   "pts": 1,
+   "how": "Hasta 1 punto por documentación complementaria que justifique conocimiento de la obra (legalización de grúas, andamios u otros).",
+   "cite": "PCAP p.58"
+  },
+  {
+   "id": "control_calidad_tecnico",
+   "kind": "judgement",
+   "name": "Características técnicas del control de calidad de la ejecución",
+   "pts": 3,
+   "how": "Hasta 3 puntos por plan de control de calidad específico, pruebas, instalaciones, ensayos y empresa homologada no vinculada.",
+   "cite": "PCAP p.58"
   },
   {
    "id": "bim",

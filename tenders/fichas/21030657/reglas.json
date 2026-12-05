@@ -17,7 +17,7 @@
  "opening_cite": "La apertura de las proposiciones con fórmula no es pública (PCAP p.19)",
  "platform": "Portal de Contratación Pública de la Comunidad de Madrid",
  "envelopes": 3,
- "judgement_pts": 40,
+ "judgement_pts": 0,
  "lots": [
   {
    "n": 1,
@@ -82,19 +82,47 @@
   {
    "id": "price",
    "kind": "price",
-   "name": "Precio",
-   "pts": 60,
-   "formula": "proportional",
-   "how": "Coeficiente de baja sobre el Cuadro de Precios; la fórmula de reparto está en el apartado 8 del Anexo I, no incluido",
-   "cite": "PCAP p.8 · PCAP p.16"
+   "name": "Valoración económica",
+   "pts": 70,
+   "formula": "Vi = 70 * Omin / Oi",
+   "how": "Vi = 70 × Omin/Oi, donde Oi = 100 − baja ofertada; la oferta con mayor baja obtiene 70 puntos.",
+   "cite": "PCAP p.78 · PCAP p.79"
   },
   {
-   "id": "memoria",
-   "kind": "judgement",
-   "name": "Memoria técnica",
-   "pts": 40,
-   "how": "Se valora en sobre aparte, sin precio; subcriterios y umbral en el apartado 8 del Anexo I, no incluido",
-   "cite": "PCAP p.15 · PCAP p.19"
+   "id": "jefe_obra",
+   "kind": "formula",
+   "name": "Experiencia del Jefe de Obra",
+   "pts": 10,
+   "formula": "Vi = 10 * Ni / Nmax",
+   "how": "Años completos de experiencia del Jefe de Obra que excedan el mínimo del Anexo I 5.2.1, hasta 10 años; la oferta con más años obtiene 10 puntos y cumplir el mínimo da 0.",
+   "cite": "PCAP p.79 · PCAP p.80"
+  },
+  {
+   "id": "garantia",
+   "kind": "formula",
+   "name": "Ampliación del período de garantía",
+   "pts": 10,
+   "formula": "Mi ≤ 12: Vi = 7 * Mi / 12; Mi > 12: Vi = 7 + 3 * Mi / Mmax",
+   "how": "Meses completos de ampliación sobre el plazo del Anexo I 10.6; sin ampliación, 0 puntos.",
+   "cite": "PCAP p.81 · PCAP p.82"
+  },
+  {
+   "id": "vehiculos",
+   "kind": "formula",
+   "name": "Vehículos con etiqueta Cero emisiones o ECO",
+   "pts": 8,
+   "formula": "Vi = 8 * Ni / Nmax",
+   "how": "Número de turismos, furgonetas y furgones con etiqueta Cero emisiones o ECO adscritos al contrato; máximo computable 20 vehículos.",
+   "cite": "PCAP p.83"
+  },
+  {
+   "id": "ens",
+   "kind": "formula",
+   "name": "Certificado de conformidad con el ENS",
+   "pts": 2,
+   "formula": "ALTA = 2; MEDIA = 1; sin certificado = 0",
+   "how": "Certificación ENS de los sistemas de información: categoría ALTA 2 puntos, MEDIA 1 punto, sin certificación 0.",
+   "cite": "PCAP p.84"
   }
  ],
  "judgement_threshold": null,

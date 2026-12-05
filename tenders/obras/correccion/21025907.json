@@ -1,0 +1,40 @@
+{
+ "id": "21025907",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 4,
+ "diagnostico": [
+  {
+   "campo": "reglas.baja_anormal",
+   "antes": "No incluida",
+   "ahora": "Se incorpora la regla de baja anormal del art. 85 RGLCAP con plazo de justificación de 5 días naturales",
+   "error": "E7",
+   "cita": "PCAP p.19"
+  },
+  {
+   "campo": "reglas.lotes",
+   "antes": "Sin lotes o lote sin presupuesto",
+   "ahora": "Lote único con presupuesto sin IVA 140.491,14 € y con IVA 169.994,29 €",
+   "error": "E7",
+   "cita": "PCAP p.4"
+  },
+  {
+   "campo": "reglas.fecha_cierre",
+   "antes": "No válida o ausente",
+   "ahora": "2026-12-21, hora 15:00",
+   "error": "E7",
+   "cita": "PCAP p.4"
+  },
+  {
+   "campo": "calculadora",
+   "antes": "Cannot read properties of undefined (reading '0')",
+   "ahora": "Se añade reglas.lotes[0].presupuesto para que la calculadora tenga el lote único",
+   "error": "E7",
+   "cita": "PCAP p.4"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21025907: ERROR falta la regla de baja anormal; algún lote no tiene presupuesto; fecha de cierre no válida; el cierre no coincide con la ficha (2026-12-21); la calculadora falla: Cannot read properties of undefined (reading '0')",
+ "segundo_intento": true,
+ "status": "corrección descartada: reglas no pasan el control",
+ "cost_usd": 0.0013
+}

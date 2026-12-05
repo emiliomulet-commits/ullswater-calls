@@ -1,0 +1,116 @@
+{
+ "id": "21026969",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 13,
+ "diagnostico": [
+  {
+   "campo": "reglas.criteria",
+   "antes": "Un único criterio: Oferta económica 100 puntos, alegando que el Anexo VII no está entre las páginas recibidas",
+   "ahora": "Tres criterios según el Anexo VII: Oferta económica 80, Reducción plazo 10, Ampliación garantía 10",
+   "error": "E1",
+   "cita": "PCAP p.36"
+  },
+  {
+   "campo": "reglas.criteria.price.pts",
+   "antes": "100",
+   "ahora": "80",
+   "error": "E2",
+   "cita": "PCAP p.36"
+  },
+  {
+   "campo": "reglas.criteria.price.how",
+   "antes": "Calculadora usa el precio como único criterio confirmado, sin fórmula",
+   "ahora": "Puntuación = 80 * (PL-PO)/(PL-PME)",
+   "error": "E4",
+   "cita": "PCAP p.36"
+  },
+  {
+   "campo": "reglas.win_criteria",
+   "antes": "Solo oferta económica 100",
+   "ahora": "Añadidos Reducción plazo 10 y Ampliación garantía 10, ambos fórmula",
+   "error": "E5",
+   "cita": "PCAP p.36"
+  },
+  {
+   "campo": "textos.verdict.text",
+   "antes": "Se gana con precio y, si el Anexo VII lo puntúa, con plazo y ensayos",
+   "ahora": "Se gana con precio (80), reducción de plazo (10) y ampliación de garantía (10)",
+   "error": "E1",
+   "cita": "PCAP p.36"
+  },
+  {
+   "campo": "textos.faq.3.a",
+   "antes": "No consta el reparto entre precio, plazo y ensayos",
+   "ahora": "Precio 80, reducción de plazo 10, ampliación de garantía 10",
+   "error": "E1",
+   "cita": "PCAP p.36"
+  },
+  {
+   "campo": "textos.sections.4.insight",
+   "antes": "El precio es el único criterio confirmado; plazo y ensayos no tienen peso",
+   "ahora": "Precio 80, reducción de plazo 10, ampliación de garantía 10",
+   "error": "E1",
+   "cita": "PCAP p.36"
+  },
+  {
+   "campo": "textos.sections.7.items.0.1",
+   "antes": "Los criterios y su reparto no están entre las páginas recibidas",
+   "ahora": "Criterios en Anexo VII p.36: precio 80, reducción plazo 10, ampliación garantía 10",
+   "error": "E1",
+   "cita": "PCAP p.36"
+  },
+  {
+   "campo": "textos.faq.3.q",
+   "antes": "¿Cómo se reparten los puntos?",
+   "ahora": "idéntica, pero la respuesta se corrige",
+   "error": "E1",
+   "cita": "PCAP p.36"
+  },
+  {
+   "campo": "textos.pro.exec.why",
+   "antes": "Si el Anexo VII puntúa plazo y ensayos, una baja agresiva no basta",
+   "ahora": "El plazo (10) y la garantía (10) sí puntúan; una baja agresiva no basta",
+   "error": "E1",
+   "cita": "PCAP p.36"
+  },
+  {
+   "campo": "textos.sections.4.items.0.1",
+   "antes": "No consta cuántos puntos vale porque el Anexo VII no está",
+   "ahora": "1 semana de reducción = 10 puntos",
+   "error": "E1",
+   "cita": "PCAP p.36"
+  },
+  {
+   "campo": "textos.sections.4.items.1.1",
+   "antes": "No consta cuántos puntos vale (ensayos)",
+   "ahora": "Los ensayos no son criterio de adjudicación; el Anexo VII no los puntúa",
+   "error": "E1",
+   "cita": "PCAP p.36"
+  },
+  {
+   "campo": "textos.sections.4.items.4.1",
+   "antes": "Ninguno: todos los criterios son por fórmula",
+   "ahora": "Todos los criterios son por fórmula: precio 80, reducción plazo 10, ampliación garantía 10",
+   "error": "E1",
+   "cita": "PCAP p.36"
+  },
+  {
+   "campo": "textos.bid_cost",
+   "antes": "1500–3500 €",
+   "ahora": "900–3000 € (1 semana de plazo y garantía = poca memoria; 10–20 h)",
+   "error": "E6",
+   "cita": "G8"
+  },
+  {
+   "campo": "reglas.memoria",
+   "antes": "vacío",
+   "ahora": "Referencias técnicas con índice y ficha técnica del equipo (apartado 5.1), no es memoria puntuada pero es excluyente",
+   "error": "E1",
+   "cita": "PPT p.32"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21026969: OK · revisar: 8 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0009
+}

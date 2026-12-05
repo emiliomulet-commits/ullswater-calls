@@ -211,25 +211,59 @@
    "h": "Cómo se gana",
    "criteria": [
     {
-     "name": "Mejoras en las condiciones del Anexo III",
-     "pts": 50,
+     "name": "Oferta económica",
+     "pts": 10,
+     "kind": "fórmula",
+     "how": "10 puntos a la oferta más baja; al resto, Pi = 10 × Om / Oi."
+    },
+    {
+     "name": "Asistencia para la mejora del Control de Calidad",
+     "pts": 18,
+     "kind": "fórmula",
+     "how": "1 % = 0 puntos; 1,5 % = 9 puntos; 2 % = 18 puntos."
+    },
+    {
+     "name": "Aumento del plazo de garantía de la obra",
+     "pts": 18,
+     "kind": "fórmula",
+     "how": "2 años de garantía = 9 puntos; 3 años = 18 puntos."
+    },
+    {
+     "name": "Visita de la obra",
+     "pts": 4,
+     "kind": "fórmula",
+     "how": "4 puntos solo con certificado de la Concejalía de Obras."
+    },
+    {
+     "name": "Mejoras: mobiliario urbano",
+     "pts": 5,
      "kind": "juicio de valor",
-     "how": "Se valoran según el Anexo III del PCAP, que no se incluye en las páginas recibidas. Hay que presentar memoria en el sobre 2.",
-     "cite": "PCAP 3 · PCAP 10"
+     "how": "Papeleras, bolardos y bancos sin coste, con definición técnica."
+    },
+    {
+     "name": "Mejoras: alumbrado público y legalización",
+     "pts": 5,
+     "kind": "juicio de valor",
+     "how": "Puntos de luz, canalizaciones y legalización, con fichas, planos y medición."
+    },
+    {
+     "name": "Mejoras: catas arqueológicas y documentación",
+     "pts": 5,
+     "kind": "juicio de valor",
+     "how": "Mínimo 3 catas y documentación final, con protocolos y presupuesto."
     },
     {
      "name": "Memoria de ejecución y programa de trabajo",
-     "pts": 50,
+     "pts": 35,
      "kind": "juicio de valor",
-     "how": "Se valoran según el Anexo III del PCAP, con límites de extensión. Hay que presentar memoria en el sobre 2.",
-     "cite": "PCAP 3 · PCAP 10"
+     "how": "Organización, procesos, plazos y coordinación arqueológica."
     }
    ],
-   "cite": "PCAP 3 · PCAP 10",
+   "cite": "PCAP p.24 · PCAP p.25 · PCAP p.26",
    "items": [
     [
      "Juicio de valor",
-     "Todos los criterios son de juicio de valor. El Anexo III, que detalla el reparto y los límites, no está entre las páginas recibidas.",
+     "Hay 50 puntos por fórmulas (precio 10, control de calidad 18, plazo de garantía 18 y visita 4) y 50 por juicio de valor (mejoras 15 y memoria de ejecución y programa de trabajo 35). El Anexo III está en las páginas 24 a 26 del PCAP.",
      "PCAP 3 · PCAP 10"
     ],
     [
@@ -248,7 +282,7 @@
      "PCAP 10"
     ]
    ],
-   "insight": "No hay criterios automáticos de precio en el sobre 3: todo se decide en la memoria técnica del sobre 2 (mejoras y programa de trabajo), aunque el Anexo III que concreta los puntos no se ha podido leer. El precio solo sirve para excluir por baja anormal."
+   "insight": "El sobre 3 lleva el precio (10 puntos) y los compromisos de control de calidad (18), plazo de garantía (18) y visita (4); el sobre 2 decide los otros 50 puntos con las mejoras (15) y la memoria de ejecución y programa de trabajo (35)."
   },
   {
    "key": "when",
@@ -383,7 +417,7 @@
     ],
     [
      "Anexo III",
-     "El PCAP remite al Anexo III para los criterios de adjudicación y los límites de extensión, pero no se incluye en las páginas recibidas.",
+     "El Anexo III del PCAP (páginas 24 a 26) fija 100 puntos: 50 por fórmulas y 50 por juicio de valor. No concreta el límite de páginas de la memoria.",
      "PCAP 3 · PCAP 10"
     ]
    ],
@@ -625,7 +659,7 @@
   },
   {
    "q": "¿Cómo se reparten los puntos?",
-   "a": "Todo es juicio de valor: mejoras y memoria de ejecución y programa de trabajo, según el Anexo III del PCAP, que no se incluye en las páginas recibidas.",
+   "a": "50 puntos por fórmulas: precio 10, control de calidad 18, plazo de garantía 18 y visita 4. Y 50 por juicio de valor: mejoras 15 (5 mobiliario, 5 alumbrado y 5 catas) y memoria de ejecución y programa de trabajo 35.",
    "cite": "PCAP 3 · PCAP 10"
   },
   {
@@ -658,11 +692,11 @@
   "exec": {
    "go": "depende",
    "for_whom": "Es un «sí» para empresas de restauración con clasificación K-7-1 o solvencia equivalente y experiencia en patrimonio.",
-   "why": "El contrato es pequeño (108.123,65 € sin IVA) y de 5 meses, pero exige clasificación K-7-1 o solvencia específica en restauración. Todo se decide en la memoria técnica (mejoras y programa de trabajo) y el precio solo sirve para excluir por baja anormal. El riesgo está en la coordinación arqueológica y en las penalidades del 3 % al 10 % por incumplir obligaciones esenciales.",
+   "why": "El contrato es pequeño (108.123,65 € sin IVA) y de 5 meses, pero exige clasificación K-7-1 o solvencia específica en restauración. La memoria técnica vale 50 puntos (mejoras 15 y programa de trabajo 35) y los otros 50 son automáticos: precio 10, control de calidad 18, plazo de garantía 18 y visita 4. El riesgo está en la coordinación arqueológica y en las penalidades del 3 % al 10 %.",
    "bid_cost": {
-    "eur_min": 3000,
-    "eur_max": 6000,
-    "text": "Estimación: unas 80–150 horas de técnicos para estudiar el proyecto, preparar la memoria y el programa de trabajo, y visitar la obra."
+    "eur_min": 1600,
+    "eur_max": 3300,
+    "text": "Estimación: unas 40–60 horas de técnico (estudio del proyecto y de precios, visita a la obra, memoria de mejoras de 10–15 páginas y programa de trabajo) a 40–55 €/h."
    },
    "margin": {
     "pct_min": 5,
@@ -671,7 +705,7 @@
    },
    "top_risks": [
     "No tener la clasificación K-7-1 ni poder acreditar la solvencia equivalente",
-    "Que la memoria técnica no convenza: todo el peso está en el juicio de valor",
+    "Que la memoria técnica no convenza: 50 puntos de juicio de valor frente a 50 automáticos",
     "Penalidades del 3 % al 10 % por incumplir condiciones especiales o criterios ofertados"
    ],
    "plan": [
@@ -714,8 +748,8 @@
    },
    {
     "level": "rojo",
-    "h": "Todo el peso en el juicio de valor",
-    "text": "No hay criterios automáticos de precio en el sobre 3; la memoria del sobre 2 decide la adjudicación y el Anexo III que la concreta no se incluye en las páginas recibidas.",
+    "h": "Medio contrato se decide en la memoria",
+    "text": "El juicio de valor son 50 puntos (mejoras 15 y memoria de ejecución y programa de trabajo 35); los otros 50 se puntúan por fórmulas: precio 10, control de calidad 18, plazo de garantía 18 y visita 4.",
     "cite": "PCAP 3 · PCAP 10"
    },
    {
@@ -825,33 +859,70 @@
   ],
   "memoria": [
    {
-    "criterion": "Mejoras en las condiciones del Anexo III",
-    "pts": 50,
+    "criterion": "Mejoras: suministro e instalación de mobiliario urbano",
+    "pts": 5,
     "limit": "",
     "outline": [
-     "Mejoras propuestas sobre las condiciones del pliego",
-     "Justificación técnica y económica",
-     "Impacto en la ejecución y en el patrimonio",
-     "Medios para llevarlas a cabo"
+     "Descripción de papeleras, bolardos y bancos",
+     "Fichas técnicas y acabados",
+     "Ubicación en planos",
+     "Medición y presupuesto a precios de mercado",
+     "Compromiso de suministro sin coste"
     ],
     "evidence": [
-     "Fichas de materiales y tratamientos",
-     "Certificados de experiencia en restauración"
+     "Fichas técnicas de mobiliario",
+     "Planos de ubicación",
+     "Presupuesto desglosado"
     ],
-    "tips": "El Anexo III que detalla las mejoras no se incluye en las páginas recibidas; hay que leerlo entero antes de redactar.",
-    "cite": "PCAP 3 · PCAP 10"
+    "cite": "PCAP p.26"
    },
    {
-    "criterion": "Memoria de ejecución y programa de trabajo",
-    "pts": 50,
+    "criterion": "Mejoras: suministro e instalación de alumbrado público y legalización",
+    "pts": 5,
+    "limit": "",
+    "outline": [
+     "Descripción de los nuevos puntos de luz",
+     "Canalizaciones, arquetas y cableado",
+     "Protecciones según REBT",
+     "Legalización de la instalación",
+     "Medición y presupuesto"
+    ],
+    "evidence": [
+     "Fichas de luminarias y mecanismos",
+     "Planos y esquema unifilar",
+     "Presupuesto desglosado"
+    ],
+    "cite": "PCAP p.26"
+   },
+   {
+    "criterion": "Mejoras: catas arqueológicas y documentación",
+    "pts": 5,
+    "limit": "",
+    "outline": [
+     "Número y dimensiones de las catas",
+     "Procedimiento de excavación y supervisión arqueológica",
+     "Protocolos de seguridad y medios auxiliares",
+     "Documentación técnica, histórica, planimétrica y fotográfica",
+     "Medición y presupuesto"
+    ],
+    "evidence": [
+     "Memoria de actuaciones arqueológicas",
+     "Planos de situación de catas",
+     "Presupuesto desglosado"
+    ],
+    "cite": "PCAP p.26"
+   },
+   {
+    "criterion": "Memoria de ejecución de las obras y programa de trabajo",
+    "pts": 35,
     "limit": "",
     "outline": [
      "Organización y medios humanos y materiales",
-     "Programa de trabajo con coordinación de la arqueología y la restauración",
+     "Programa de trabajo con hitos y coordinación de la arqueología",
      "Procesos constructivos y de restauración",
      "Control de calidad y gestión de residuos",
      "Seguridad y salud",
-     "Documentación final"
+     "Documentación final y garantía"
     ],
     "evidence": [
      "Programa de trabajo con hitos",
@@ -859,8 +930,7 @@
      "Medios auxiliares y maquinaria",
      "Plan de seguridad y salud"
     ],
-    "tips": "El Anexo III que detalla los límites y la ponderación no se incluye en las páginas recibidas; hay que leerlo entero antes de redactar.",
-    "cite": "PCAP 3 · PCAP 10"
+    "cite": "PCAP p.26"
    }
   ],
   "partners": {
@@ -887,7 +957,7 @@
    }
   }
  },
- "reviewed": "2026-12-02",
+ "reviewed": "2026-12-05",
  "updated": "2026-11-30",
  "files": [
   {

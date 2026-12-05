@@ -1,0 +1,82 @@
+{
+ "id": "21026867",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 21,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "[]",
+   "ahora": "2 criterios: Oferta económica 80 puntos (price) y Ampliación del plazo de garantía 20 puntos (formula); suma 100",
+   "error": "E1",
+   "cita": "PCAP p.18-19"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "null",
+   "ahora": "0 (no hay criterios de juicio de valor)",
+   "error": "E3",
+   "cita": "PCAP p.18-19"
+  },
+  {
+   "campo": "win_criteria[1].how",
+   "antes": "Meses ofertados / 24 × 20",
+   "ahora": "Meses de ampliación de garantía / 24 × 20; menos de 6 meses, 0",
+   "error": "E5",
+   "cita": "PCAP p.19"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "1.800–3.500 € y 50–80 horas",
+   "ahora": "600–1.200 € y 12–24 horas, sin memoria técnica",
+   "error": "E6",
+   "cita": "PCAP p.20-22"
+  },
+  {
+   "campo": "regla de baja anormal",
+   "antes": "no recogida en la ficha",
+   "ahora": "El pliego no fija umbrales: remite al art. 149 LCSP y al art. 85 RGLCAP sobre el importe de la propuesta; plazo máximo de justificación 5 días hábiles. No se puede calcular un umbral con las páginas recibidas",
+   "error": "E1",
+   "cita": "PCAP p.19 y p.23"
+  },
+  {
+   "campo": "lotes / presupuesto por lote",
+   "antes": "no consta",
+   "ahora": "Las páginas recibidas no contienen división en lotes ni presupuesto por lote; la ficha dice que no hay lotes. No hay dato que corregir sin inventarlo",
+   "error": "E1",
+   "cita": "PCAP p.8"
+  },
+  {
+   "campo": "fecha de cierre",
+   "antes": "21 de diciembre de 2026 a las 15:00",
+   "ahora": "Las páginas solo fijan 20 días naturales desde el día siguiente a la publicación del anuncio (PCAP p.22); no aparece fecha ni hora concretas. No se puede validar 2026-12-21 sin inventar",
+   "error": "E1",
+   "cita": "PCAP p.22"
+  },
+  {
+   "campo": "calculadora",
+   "antes": "fallo al leer criterios",
+   "ahora": "criteria con id, kind, name, pts, formula/how y cite; suma exacta 100; sin memoria técnica",
+   "error": "E7",
+   "cita": "PCAP p.18-19"
+  },
+  {
+   "campo": "textos.summary.3",
+   "antes": "80 puntos son para la oferta más barata",
+   "ahora": "80 puntos para la oferta económica según fórmula; máximo para la más baja solo si rebaja ≥20 %",
+   "error": "E4",
+   "cita": "PCAP p.18-19"
+  },
+  {
+   "campo": "textos.sections.4.insight",
+   "antes": "la oferta más barata se lleva los 80 puntos",
+   "ahora": "la oferta más barata se lleva hasta 80 puntos (80 solo si rebaja ≥20 %)",
+   "error": "E4",
+   "cita": "PCAP p.18-19"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21026867: ERROR falta la regla de baja anormal; algún lote no tiene presupuesto; fecha de cierre no válida; el cierre no coincide con la ficha (2026-12-21); la calculadora falla: Cannot read properties of undefined (reading '0')",
+ "segundo_intento": true,
+ "status": "corrección descartada: reglas no pasan el control",
+ "cost_usd": 0.0018
+}

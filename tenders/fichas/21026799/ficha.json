@@ -38,7 +38,7 @@
  "verdict": {
   "opportunity": "media",
   "difficulty": "media",
-  "text": "Para constructoras de urbanización y viales de Cádiz o del Campo de Gibraltar que puedan acreditar 444.766,69 € de facturación, tres obras de viales de 75.000 € cada una y un seguro de responsabilidad civil de 750.000 €. La obra es pequeña (PEM de 373.753,52 €) y muy cómoda de ofertar: los 100 puntos son fórmula, sin memoria técnica. Los 35 puntos del plazo de garantía los acabará ofertando todo el mundo en el tope de 96 meses, así que se gana por precio, pero el umbral de baja anormal es muy estrecho (6,67 puntos porcentuales sobre la media) y la horquilla de puntos por bajar es corta. El riesgo de verdad es comprometer 8 años de garantía y cargar con el amianto de la red de abastecimiento."
+  "text": "Para constructoras de urbanización y viales de Cádiz o del Campo de Gibraltar que puedan acreditar 444.766,69 € de facturación, tres obras de viales de 75.000 € cada una y un seguro de responsabilidad civil de 750.000 €. La obra es pequeña (PEM de 373.753,52 €) y muy cómoda de ofertar: los 100 puntos son fórmula, sin memoria técnica. Los 35 puntos del plazo de garantía dependen del plazo máximo que oferte la competencia, así que conviene ofertar cerca del tope de 96 meses; el precio decide, pero el umbral de baja anormal es muy estrecho (6,67 puntos porcentuales sobre la media). El riesgo de verdad es comprometer 8 años de garantía y cargar con el amianto de la red de abastecimiento."
  },
  "summary": [
   "El Ayuntamiento de Algeciras reforma las calles Salamanca y Salesianos para crear un itinerario peatonal accesible entre la calle María Auxiliadora y la calle Salamanca.",
@@ -229,16 +229,16 @@
      "name": "Precio",
      "pts": 65,
      "kind": "fórmula",
-     "how": "PO = 65 × (oferta más baja / tu oferta). Cuanto más baja sea tu oferta, más puntos, pero la oferta al presupuesto base recibe 0 puntos por decisión expresa del pliego. Con una oferta más baja del 10 % sobre el presupuesto, una oferta un 5 % por debajo del presupuesto saca unos 61,6 puntos."
+     "how": "PO = 65 × (oferta más baja / tu oferta); el presupuesto base recibe 0 puntos."
     },
     {
      "name": "Ampliación del plazo de garantía",
      "pts": 35,
      "kind": "fórmula",
-     "how": "PO = 35 × (tu plazo de garantía − 15) / (plazo más alto ofertado − 15). Puntúa hasta 96 meses en total (8 años); el exceso no suma pero queda como obligación del contrato."
+     "how": "PO = 35 × (PG.v − PG.e) / (PG.max − PG.e); tope valorado 96 meses."
     }
    ],
-   "cite": "PCAP 18–20",
+   "cite": "PCAP p.18–19",
    "items": [
     [
      "Juicio de valor",
@@ -261,7 +261,7 @@
      "PCAP 20"
     ]
    ],
-   "insight": "Con 96 meses de garantía todo el mundo se lleva los 35 puntos, así que ese criterio se neutraliza y el precio decide. Pero la horquilla real es pequeña: con una oferta más baja un 10 %, cada 5 puntos porcentuales de baja valen apenas 3,4 puntos, y el umbral de baja anormal salta a los 6,67 puntos porcentuales sobre la media. La oferta se decide por décimas de punto y por no pasarte del umbral."
+   "insight": "Como la fórmula de garantía se reparte entre el plazo mínimo y el máximo ofertado, si la competencia oferta 96 meses los 35 puntos se juegan en ese tramo. La horquilla del precio es corta y el umbral de baja anormal salta a los 6,67 puntos porcentuales sobre la media: la oferta se decide por décimas de punto y por no pasarte del umbral."
   },
   {
    "key": "when",
@@ -766,7 +766,7 @@
   },
   {
    "q": "¿Cómo se reparten los puntos?",
-   "a": "Precio, 65 puntos, con la fórmula PO = 65 × (oferta más baja / tu oferta), y ampliación del plazo de garantía, 35 puntos, con reparto lineal entre 15 meses y el plazo más alto ofertado. No hay juicio de valor.",
+   "a": "Precio, 65 puntos, con la fórmula PO = 65 × (oferta más baja / tu oferta), y ampliación del plazo de garantía, 35 puntos, con reparto proporcional entre 15 meses y el plazo máximo ofertado. No hay juicio de valor.",
    "cite": "PCAP 18–20"
   },
   {
@@ -809,11 +809,11 @@
   "exec": {
    "go": "depende",
    "for_whom": "Es un «sí» para una constructora de urbanización de Cádiz o del Campo de Gibraltar que facture 444.766,69 €, tenga tres obras de viales de 75.000 € y pueda ampliar su seguro de responsabilidad civil a 750.000 €.",
-   "why": "La obra es cómoda de ofertar: 100 puntos con fórmula, sin memoria, y un archivo único. Los 35 puntos de garantía los ofertará casi todo el mundo en 96 meses, así que el precio decide, pero el umbral de baja anormal (6,67 puntos porcentuales sobre la media) impide bajar mucho. El coste oculto está en los 8 años de garantía y en los 50 ml de amianto.",
+   "why": "La obra es cómoda de ofertar: 100 puntos con fórmula, sin memoria, y un archivo único. Los 35 puntos de garantía dependen del plazo máximo que oferte la competencia, así que el precio decide, pero el umbral de baja anormal (6,67 puntos porcentuales sobre la media) impide bajar mucho. El coste oculto está en los 8 años de garantía y en los 50 ml de amianto.",
    "bid_cost": {
-    "eur_min": 3000,
-    "eur_max": 7000,
-    "text": "Estimación: entre 80 y 150 horas de técnico para medir los 9 capítulos, pedir precios, visitar las calles y preparar la documentación; no hay memoria técnica. Incluye el coste de ampliar el seguro de responsabilidad civil a 750.000 €."
+    "eur_min": 800,
+    "eur_max": 1800,
+    "text": "Estimación: sin memoria técnica. Unas 20–35 horas de técnico (mediciones, precios, visita, oferta económica y anexos) a 40–50 €/h, más seguro de RC de 750.000 €."
    },
    "margin": {
     "pct_min": 5,
@@ -1010,7 +1010,7 @@
    }
   }
  },
- "reviewed": "2026-12-02",
+ "reviewed": "2026-12-05",
  "updated": "2026-11-30",
  "files": [
   {

@@ -1,0 +1,61 @@
+{
+ "id": "21027340",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 19,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "[]",
+   "ahora": "[Oferta económica 90 pts; Encargado de obra específico para instalaciones 10 pts]",
+   "error": "E7",
+   "cita": "PCAP p.25-26"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "null",
+   "ahora": "0",
+   "error": "E7",
+   "cita": "PCAP p.25-26"
+  },
+  {
+   "campo": "win_criteria[1].name",
+   "antes": "Encargado específico de instalaciones",
+   "ahora": "Encargado de obra específico para instalaciones",
+   "error": "E5",
+   "cita": "PCAP p.25"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "3500–7000 € (60–120 h)",
+   "ahora": "600–1500 € (15–25 h)",
+   "error": "E6",
+   "cita": "PCAP p.25-26 / Anexo III p.91"
+  },
+  {
+   "campo": "reglas.baja_anormal",
+   "antes": "No consta",
+   "ahora": "Regla de baja anormal del PCAP p.13 incorporada",
+   "error": "E1",
+   "cita": "PCAP p.13"
+  },
+  {
+   "campo": "reglas.lotes",
+   "antes": "No consta presupuesto por lote",
+   "ahora": "Lote único con presupuesto 1.249.721,83 € sin IVA",
+   "error": "E7",
+   "cita": "PCAP p.25"
+  },
+  {
+   "campo": "reglas.fecha_cierre",
+   "antes": "No válida/ausente",
+   "ahora": "2026-12-21, 14:00",
+   "error": "E7",
+   "cita": "PCAP p.25"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21027340: ERROR falta la regla de baja anormal; algún lote no tiene presupuesto; fecha de cierre no válida; el cierre no coincide con la ficha (2026-12-21); la calculadora falla: Cannot read properties of undefined (reading '0')",
+ "segundo_intento": true,
+ "status": "corrección descartada: reglas no pasan el control",
+ "cost_usd": 0.0023
+}

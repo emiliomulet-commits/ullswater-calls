@@ -1,0 +1,54 @@
+{
+ "id": "20982956",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 19,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "[]",
+   "ahora": "6 criterios: precio 35, CAEs 10, bolsa de horas 10, P1 15, P2-P3 10 y P4 20",
+   "error": "E7",
+   "cita": "PCAP p.19"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "null",
+   "ahora": "45",
+   "error": "E7",
+   "cita": "PCAP p.23"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "12000–30000 €",
+   "ahora": "4500–9000 €",
+   "error": "E6",
+   "cita": "PCAP p.22"
+  },
+  {
+   "campo": "reglas.baja_anormal",
+   "antes": "ausente",
+   "ahora": "regla incorporada con umbrales de 25/20/10 puntos porcentuales",
+   "error": "E7",
+   "cita": "PCAP p.19"
+  },
+  {
+   "campo": "reglas.lotes",
+   "antes": "ausente",
+   "ahora": "lote único con presupuesto de 4.406.075,94 € sin IVA",
+   "error": "E7",
+   "cita": "PCAP p.3"
+  },
+  {
+   "campo": "reglas.fecha_cierre",
+   "antes": "ausente",
+   "ahora": "2026-12-24 a las 14:30",
+   "error": "E7",
+   "cita": "ficha summary.5"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "20982956: ERROR falta la regla de baja anormal; algún lote no tiene presupuesto; fecha de cierre no válida; el cierre no coincide con la ficha (2026-12-24); la calculadora falla: Cannot read properties of undefined (reading '0')",
+ "segundo_intento": true,
+ "status": "corrección descartada: reglas no pasan el control",
+ "cost_usd": 0.0033
+}

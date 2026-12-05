@@ -1,0 +1,54 @@
+{
+ "id": "20985115",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 16,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "[]",
+   "ahora": "5 criterios: precio 46, representatividad femenina 5, memoria 34, programa de trabajo 10 y criterios medioambientales 5 (suma 100)",
+   "error": "E7",
+   "cita": "PCAP p.8"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "null",
+   "ahora": "49",
+   "error": "E7",
+   "cita": "PCAP p.8"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "6.000–14.000 €",
+   "ahora": "2.000–4.500 €",
+   "error": "E6",
+   "cita": "PCAP p.8"
+  },
+  {
+   "campo": "reglas.baja_anormal",
+   "antes": "ausente",
+   "ahora": "regla incorporada: art. 149 LCSP y art. 85 RGLCAP, con K = 10 si la mayor baja no supera el 10 % y K = 1/Bmax si lo supera; garantía complementaria de hasta el 5 %",
+   "error": "E7",
+   "cita": "PCAP p.9"
+  },
+  {
+   "campo": "reglas.lotes",
+   "antes": "ausente",
+   "ahora": "un único lote con presupuesto 1.070.466,49 € sin IVA",
+   "error": "E7",
+   "cita": "PCAP p.9"
+  },
+  {
+   "campo": "reglas.fecha_cierre",
+   "antes": "ausente",
+   "ahora": "2026-12-22T10:00:00+01:00",
+   "error": "E7",
+   "cita": "PCAP p.20"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "20985115: ERROR falta la regla de baja anormal; algún lote no tiene presupuesto; fecha de cierre no válida; el cierre no coincide con la ficha (2026-12-22); la calculadora falla: Cannot read properties of undefined (reading '0')",
+ "segundo_intento": true,
+ "status": "corrección descartada: reglas no pasan el control",
+ "cost_usd": 0.0053
+}

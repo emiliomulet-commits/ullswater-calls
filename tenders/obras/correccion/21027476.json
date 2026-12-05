@@ -1,0 +1,61 @@
+{
+ "id": "21027476",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 14,
+ "diagnostico": [
+  {
+   "campo": "criteria (suma)",
+   "antes": "52 puntos (50 + 2)",
+   "ahora": "100 puntos normalizados: 96,154 + 3,846",
+   "error": "E3",
+   "cita": "PCAP p.7–8"
+  },
+  {
+   "campo": "criteria[0].pts",
+   "antes": "50",
+   "ahora": "96,154 (50 de 52 normalizados a 100)",
+   "error": "E3",
+   "cita": "PCAP p.7"
+  },
+  {
+   "campo": "criteria[1].pts y options",
+   "antes": "2; opciones 0 / 1 / 2",
+   "ahora": "3,846; opciones 0 / 1,923 / 3,846",
+   "error": "E4",
+   "cita": "PCAP p.8"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "800–2.000 €",
+   "ahora": "400–1.200 € (10–20 h a 40–60 €/h), sin memoria técnica",
+   "error": "E6",
+   "cita": "PCAP p.6–8"
+  },
+  {
+   "campo": "textos.sections.4.items.1.1",
+   "antes": "52, no 100. Las cláusulas reparten 50 + 2 y no hay más criterios.",
+   "ahora": "El pliego reparte 52 puntos (50 + 2), no 100. La ficha los normaliza a 100 para poder comparar: 96,154 % precio y 3,846 % garantía.",
+   "error": "E3",
+   "cita": "PCAP p.7–8"
+  },
+  {
+   "campo": "textos.sections.4.items.2.1",
+   "antes": "El pliego reparte 52 puntos (50 + 2). El diagnóstico los normaliza a 100 para poder comparar con otras licitaciones: 96,15 % precio y 3,85 % garantía.",
+   "ahora": "El pliego reparte 52 puntos (50 + 2). La ficha los normaliza a 100 para poder comparar con otras licitaciones: 96,154 % precio y 3,846 % garantía.",
+   "error": "E3",
+   "cita": "PCAP p.7–8"
+  },
+  {
+   "campo": "contradicciones",
+   "antes": "7 avisos entre documentos",
+   "ahora": "Se mantienen los avisos en los textos de trampas: oferta igual a presupuesto con 0 puntos frente a fórmula positiva, y resúmenes de PEM/plazo distintos; no se alteran los criterios del pliego.",
+   "error": "E7",
+   "cita": "PCAP p.7–8"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21027476: OK · revisar: 7 contradicción(es) entre documentos: revisar",
+ "segundo_intento": true,
+ "status": "corregida",
+ "cost_usd": 0.0016
+}

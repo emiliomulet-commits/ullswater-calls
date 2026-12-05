@@ -1,0 +1,39 @@
+{
+ "id": "21025105",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 20,
+ "diagnostico": [
+  {
+   "campo": "criteria.calidad",
+   "antes": "choice con opciones +0,25 % = 7,5 y +0,5 % = 15",
+   "ahora": "fórmula P = 15 × O / mo; solo puntúa el incremento sobre el 1 % legal y hasta un 0,5 % extra del PEM",
+   "error": "E4",
+   "cita": "PCAP p.27"
+  },
+  {
+   "campo": "criteria.price.how y win_criteria[0].how",
+   "antes": "Una bajada fuerte apenas suma y nunca resta; bajar un 10 % sobre la mejor solo suma 1,37 puntos",
+   "ahora": "La mejor oferta obtiene 30; el resto, 30 × (1 + log10(mejor oferta / tu oferta)); una oferta un 10 % más cara que la mejor pierde 1,24 puntos y la fórmula nunca da negativo",
+   "error": "E4",
+   "cita": "PCAP p.29"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "12.000–30.000 €",
+   "ahora": "800–1.500 €",
+   "error": "E6",
+   "cita": "PCAP p.25-29"
+  },
+  {
+   "campo": "textos.pro.traps.9.text",
+   "antes": "Bajar un 10 % sobre la mejor oferta solo suma 1,37 puntos",
+   "ahora": "Una oferta un 10 % más cara que la mejor pierde 1,24 puntos; la fórmula no premia hundir el precio",
+   "error": "E4",
+   "cita": "PCAP p.29"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21025105: OK · revisar: 6 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0021
+}

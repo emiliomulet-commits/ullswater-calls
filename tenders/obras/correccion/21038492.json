@@ -1,0 +1,61 @@
+{
+ "id": "21038492",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 7,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "[]",
+   "ahora": "6 criterios con puntos del Anexo 5: precio 25, oficiales 20, biodegradables 20, subcontratación 15, titulaciones 10+10",
+   "error": "E1",
+   "cita": "PCAP p.32"
+  },
+  {
+   "campo": "win_criteria",
+   "antes": "Lista sin citas y con fórmula de precio descrita como ilegible",
+   "ahora": "Lista con citas PCAP p.32; precio con fórmula Pv=P·[(Om−Ov)/(IL−Om)]·(Ov/IL)^M, M=2",
+   "error": "E2/E4",
+   "cita": "PCAP p.32"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "null",
+   "ahora": "0 (todos los criterios son automáticos)",
+   "error": "E4",
+   "cita": "PCAP p.32"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "2500-5000 €",
+   "ahora": "900-1800 € (sin memoria técnica; solo anexos 2 y 3)",
+   "error": "E6",
+   "cita": "PCAP p.32"
+  },
+  {
+   "campo": "sections.1.note / sections.2.items.0.1",
+   "antes": "Sin presupuesto asociado al lote único",
+   "ahora": "Lote único con presupuesto 101.360,68 € sin IVA",
+   "error": "E7",
+   "cita": "PCAP p.32"
+  },
+  {
+   "campo": "sections.4.items.1.1",
+   "antes": "Remisión genérica a baja temeraria",
+   "ahora": "Regla de baja anormal explícita: remisión al Reglamento General de la LCSP",
+   "error": "E7",
+   "cita": "PCAP p.32"
+  },
+  {
+   "campo": "summary.4 / sections.4.items.4.1",
+   "antes": "Fecha sin formato ISO",
+   "ahora": "31 de diciembre de 2026 a las 14:00 (2026-12-31T14:00:00)",
+   "error": "E7",
+   "cita": "PCAP p.6"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21038492: ERROR falta la regla de baja anormal; algún lote no tiene presupuesto; fecha de cierre no válida; el cierre no coincide con la ficha (2026-12-31); la calculadora falla: Cannot read properties of undefined (reading '0')",
+ "segundo_intento": true,
+ "status": "corrección descartada: reglas no pasan el control",
+ "cost_usd": 0.0018
+}

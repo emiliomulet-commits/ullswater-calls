@@ -85,9 +85,9 @@
    "kind": "price",
    "name": "Oferta económica",
    "pts": 98,
-   "formula": "linear_min",
-   "how": "98 % de la nota. La cláusula 18 del PCAP, que no está entre las páginas recibidas, fija el reparto: la oferta más baja se lleva la máxima puntuación y el resto se reparte de forma proporcional. No se puede superar el presupuesto base",
-   "cite": "PCAP p.11 · PCAP p.13"
+   "formula": "parabolic",
+   "how": "98 puntos. Fórmula parabólica de la cláusula 18: PEj = 98 × [2·BOj/Bmáx − (BOj/Bmáx)^2], donde BOj es la baja de la oferta y Bmáx la baja de la oferta más económica; 0 puntos para una oferta igual al presupuesto base y 98 para la más baja. No se puede superar el presupuesto base",
+   "cite": "PCAP p.11 · PCAP p.34–35"
   },
   {
    "id": "cde",
@@ -105,7 +105,7 @@
      "pts": 2
     }
    ],
-   "cite": "PCAP p.12–13"
+   "cite": "PCAP p.13"
   }
  ],
  "abnormal": {
