@@ -106,6 +106,7 @@ jobs:
           FICHA_TI: ${{ github.event.inputs.ti || 'no' }}
           FICHA_OBRAS: ${{ github.event.inputs.obras || 'no' }}
           FICHA_RICH: ${{ github.event.inputs.rich || 'no' }}
+          FICHA_GUIA: ${{ github.event.inputs.rich == 'guia' && 'yes' || '' }}  # rich=guia: only the corrective guide (5-12)
           ASESOR_TEST: ${{ github.event.inputs.asesor || 'no' }}
           FICHA_REVISAR: ${{ github.event.inputs.revisar || 'no' }}
           FICHA_REDO: ${{ github.event.inputs.redo || 'no' }}

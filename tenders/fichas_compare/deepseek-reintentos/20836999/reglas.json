@@ -1,0 +1,289 @@
+{
+ "schema": 1,
+ "id": "20836999",
+ "reviewed": "2026-12-05",
+ "title": "Reacondicionamiento integral de dos pórticos birrail GH-35 en Navantia Puerto Real",
+ "buyer": "Navantia, S.A., S.M.E.",
+ "buyer_key": "Comité de Compras Central (CCC) de Navantia, S.A., S.M.E.",
+ "province": "Cádiz",
+ "cpv": "42000000",
+ "ref": "5100077031",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=hazgbMVNjfrzAq95uGTrDQ%3D%3D",
+ "deadline": "2026-12-11",
+ "deadline_time": "10:00",
+ "questions_until": "2026-12-08",
+ "questions_cite": "PCAP8 p.1",
+ "opening_days": null,
+ "opening_cite": "PCAP8 p.1",
+ "platform": "Ariba Commerce Cloud",
+ "envelopes": 3,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Reacondicionamiento integral de dos pórticos birrail GH-35",
+   "budget": 1000000,
+   "months": 10
+  }
+ ],
+ "lots_cite": "PCAP8 p.1",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: una sola oferta por licitador y no se puede figurar en más de una agrupación.",
+ "lots_rule_cite": "PCAP8 p.1",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 1500000,
+   "label": "Solvencia económica",
+   "rule": "Cifra de negocio del mejor de los tres últimos años de al menos 1.500.000 €; en UTE se suma el volumen de cada empresa, pero la cifra la cumple cada una",
+   "question": "¿Cuál fue tu facturación en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP8 p.1",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 3,
+   "label": "Obras similares",
+   "rule": "Tres contratos de retrofit o instalación de grúas o pórticos en los últimos cinco años, de 200.000 € o más cada uno, o 600.000 € acumulados",
+   "question": "¿Cuántos contratos de retrofit o instalación de grúas o pórticos de al menos 200.000 € has ejecutado en los últimos cinco años?",
+   "unit": "contratos",
+   "cite": "PCAP8 p.1",
+   "proof": "Relación de obras y certificados de buena ejecución"
+  },
+  {
+   "id": "iso",
+   "kind": "yesno",
+   "label": "ISO 9001",
+   "rule": "Certificado vigente UNE-EN ISO 9001-2015 para la actividad objeto de la licitación, o equivalente de la UE",
+   "question": "¿Tienes ISO 9001-2015 vigente para esta actividad?",
+   "cite": "PCAP8 p.1",
+   "proof": "Certificado vigente"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Medios personales",
+   "rule": "Gestor de contrato con 3 años de experiencia, personal certificado para trabajos en altura y técnico superior en Prevención de Riesgos Laborales",
+   "question": "¿Tienes un gestor con 3 años de experiencia, personal certificado en altura y un técnico superior en PRL?",
+   "cite": "PCAP8 p.1",
+   "proof": "CV, certificados de formación y declaración de medios"
+  }
+ ],
+ "classification": null,
+ "roles": [
+  {
+   "id": "gestor",
+   "label": "Gestor de contrato",
+   "short": "gestor de contrato"
+  }
+ ],
+ "roles_question": "¿Cuántos años de experiencia tiene tu gestor de contrato en obras de la misma naturaleza?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 70,
+   "formula": "linear_min",
+   "how": "70 × (1 − (tu oferta − la mejor oferta) / 1.000.000); la oferta que supere el presupuesto queda descalificada",
+   "cite": "PCAP8 p.1"
+  },
+  {
+   "id": "gestor",
+   "kind": "choice",
+   "name": "Experiencia del gestor de contrato",
+   "pts": 10,
+   "question": "¿Cuántos años de experiencia tiene tu gestor de contrato en obras de la misma naturaleza?",
+   "options": [
+    {
+     "label": "3 años o menos (el mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "Más de 3 y hasta 10 años",
+     "pts": 4
+    },
+    {
+     "label": "Más de 10 y hasta 15 años",
+     "pts": 7
+    },
+    {
+     "label": "Más de 15 años",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP8 p.1"
+  },
+  {
+   "id": "plazo",
+   "kind": "choice",
+   "name": "Reducción del plazo de ejecución",
+   "pts": 10,
+   "question": "¿Cuánto puedes reducir los 10 meses de plazo?",
+   "options": [
+    {
+     "label": "Menos de 1 mes",
+     "pts": 0
+    },
+    {
+     "label": "De 1 a menos de 2 meses",
+     "pts": 5
+    },
+    {
+     "label": "2 meses o más",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP8 p.1"
+  },
+  {
+   "id": "garantia",
+   "kind": "choice",
+   "name": "Aumento de la garantía",
+   "pts": 10,
+   "question": "¿Cuánto puedes ampliar los 2 años de garantía?",
+   "options": [
+    {
+     "label": "Nada",
+     "pts": 0
+    },
+    {
+     "label": "1 año más",
+     "pts": 5
+    },
+    {
+     "label": "2 años más",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP8 p.1"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 20,
+  "accept_rate": 0.5,
+  "cite": "PCAP8 p.1",
+  "note": "Con dos licitadores, la inferior en más de 20 puntos porcentuales a la otra; con tres o más, la inferior en más de 10 puntos a la media, con recálculo excluyendo la más alta. Se justifica en 3 días hábiles."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 1400,
+  "note": "Estimación: 10 meses de obra con equipo a pie de pórtico, incluidas pruebas, formación y garantía"
+ },
+ "guarantee": {
+  "definitive_pct": 7,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP8 p.1"
+ },
+ "risk_flags": [
+  {
+   "id": "access",
+   "label": "Control de acceso al astillero: declaraciones, plan preventivo, formación en altura y reconocimiento médico",
+   "cite": "PCAP5 p.13",
+   "weight": 3
+  },
+  {
+   "id": "aval",
+   "label": "Aval del 7 % durante obra y garantía, más 5 % si la oferta es anormalmente baja",
+   "cite": "PCAP8 p.1",
+   "weight": 2
+  },
+  {
+   "id": "commitments",
+   "label": "Plazo y garantía ofertados son obligación esencial; incumplirlos puede suponer penalidades o resolución",
+   "cite": "PCAP8 p.1",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": false,
+  "integration_note": "El pliego no prevé la integración de solvencia del art. 75 LCSP; sí la UTE con suma de volúmenes de negocio",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP8 p.1"
+ },
+ "specific_checks": [
+  {
+   "text": "Incluir el precio en el sobre 1 o en el sobre 2 supone la exclusión automática",
+   "cite": "PCAP8 p.1"
+  },
+  {
+   "text": "Solo se admiten ofertas de quien haya confirmado la participación antes del 25 de noviembre de 2026 a las 10:00",
+   "cite": "PCAP8 p.1"
+  },
+  {
+   "text": "Hay que firmar el acuerdo de confidencialidad para recibir el PPT y el anexo económico",
+   "cite": "PCAP8 p.1"
+  },
+  {
+   "text": "El adjudicatario y sus subcontratistas deben superar la evaluación de proveedor de Navantia antes de firmar",
+   "cite": "PCAP8 p.1"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -16,
+   "task": "Confirmar la participación por escrito con el Anexo I",
+   "cite": "PCAP8 p.1",
+   "help": "Modelo del Anexo I"
+  },
+  {
+   "when": -15,
+   "task": "Firmar el acuerdo de confidencialidad y recibir el PPT y el anexo económico",
+   "cite": "PCAP8 p.1",
+   "help": "Acuerdo de confidencialidad adjunto"
+  },
+  {
+   "when": -11,
+   "task": "Visitar las instalaciones y revisar los pórticos in situ (fecha por confirmar)",
+   "cite": "PCAP8 p.1",
+   "help": "Lista de comprobación de la visita"
+  },
+  {
+   "when": -3,
+   "task": "Enviar las preguntas por Ariba o por correo",
+   "cite": "PCAP8 p.1",
+   "help": "Borrador de preguntas"
+  },
+  {
+   "when": -2,
+   "task": "Reunir el aval del 7 %, la ISO 9001 y los certificados fiscales y de Seguridad Social",
+   "cite": "PCAP8 p.1",
+   "help": "Lo que te falta según este diagnóstico"
+  },
+  {
+   "when": -1,
+   "task": "Presentar los tres sobres en Ariba",
+   "cite": "PCAP8 p.1",
+   "help": "Revisión final del sobre económico"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El anuncio de la Plataforma marca como plazo el 25 de noviembre de 2026 a las 10:00, pero esa es la fecha límite de confirmación de participación; el plazo de ofertas es el 11 de diciembre de 2026 a las 10:00",
+   "cite": "PCAP8 p.1"
+  },
+  {
+   "text": "La fecha límite de confirmación de participación (25 de noviembre de 2026) es anterior al cierre de ofertas: conviene confirmar con Navantia si aún se admite la participación",
+   "cite": "PCAP8 p.1"
+  },
+  {
+   "text": "El PPT/ETC y el Anexo económico.xlsx no figuran entre los documentos leídos; se entregan tras firmar el acuerdo de confidencialidad, por lo que no se pueden verificar los importes por capítulo ni el porcentaje máximo de subcontratación",
+   "cite": "PCAP8 p.1"
+  },
+  {
+   "text": "El pliego no indica la fecha de publicación en la Plataforma",
+   "cite": "PCAP8 p.1"
+  },
+  {
+   "text": "El cuadro resumen dice «No aplica» en medios materiales y luego pide declaración de disponibilidad de medios materiales y humanos del punto 13.3, que solo enumera medios personales",
+   "cite": "PCAP8 p.1"
+  }
+ ]
+}
