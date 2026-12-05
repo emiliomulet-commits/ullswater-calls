@@ -616,7 +616,15 @@ lots[].budget sin IVA y que cuadre con la ficha, deadline igual que en la ficha.
 
 === EJEMPLO: reglas.json de la licitación 20957771 ===
 {ex_r}
-""" + (TI_PROMPT if TI else "") + (OBRAS_PROMPT if OBRAS else "") + (PRO_PROMPT if PRO else "") + (rich_block() if RICH else "")
+""" + (TI_PROMPT if TI else "") + (OBRAS_PROMPT if OBRAS else "") + (PRO_PROMPT if PRO else "") + (rich_block() if RICH else guide_block())
+
+
+def guide_block():
+    """5-12: the corrective guide alone, without the long Ávila example that left DeepSeek's answer empty (FICHA_GUIA=yes)."""
+    g = PATRON / "guia_correctiva.md"
+    if not (OBRAS and os.environ.get("FICHA_GUIA", "") == "yes" and g.exists()):
+        return ""
+    return "\n=== GUÍA CORRECTIVA (errores que cometiste antes en fichas de obras: NO los repitas) ===\n" + g.read_text(encoding="utf-8") + "\n"
 
 
 def rich_block():
