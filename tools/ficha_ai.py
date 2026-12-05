@@ -616,7 +616,15 @@ lots[].budget sin IVA y que cuadre con la ficha, deadline igual que en la ficha.
 
 === EJEMPLO: reglas.json de la licitación 20957771 ===
 {ex_r}
-""" + (TI_PROMPT if TI else "") + (OBRAS_PROMPT if OBRAS else "") + (PRO_PROMPT if PRO else "") + (rich_block() if RICH else "")
+""" + (TI_PROMPT if TI else "") + (OBRAS_PROMPT if OBRAS else "") + (PRO_PROMPT if PRO else "") + (rich_block() if RICH else guide_block())
+
+
+def guide_block():
+    """5-12: the corrective guide alone, without the long Ávila example that left DeepSeek's answer empty (FICHA_GUIA=yes)."""
+    g = PATRON / "guia_correctiva.md"
+    if not (OBRAS and os.environ.get("FICHA_GUIA", "") == "yes" and g.exists()):
+        return ""
+    return "\n=== GUÍA CORRECTIVA (errores que cometiste antes en fichas de obras: NO los repitas) ===\n" + g.read_text(encoding="utf-8") + "\n"
 
 
 def rich_block():
@@ -758,12 +766,14 @@ def call_kimi(system, messages, usage):
     req_body = {"model": model_id, "messages": flat, "max_tokens": max_out, "stream": True, "stream_options": {"include_usage": True}}
     if "kimi" in model_id.lower() and os.environ.get("KIMI_THINKING", "no") != "yes":
         req_body["thinking"] = {"type": "disabled"}  # Kimi K3 thinks by default and the thinking ate the whole answer (29-11 test: empty JSON, stop=length)
+    if "deepseek" in model_id.lower() and os.environ.get("DEEPSEEK_THINKING", "") == "no":
+        req_body["thinking"] = {"type": "disabled"}  # 5-12: with the long works prompt DeepSeek thought ~7k tokens and answered nothing (8 of 10)
     req_body.update(json.loads(os.environ.get("OA_EXTRA") or "{}"))
     body = json.dumps(req_body).encode()
     for attempt in range(8):
         try:
             req = urllib.request.Request(base + "/chat/completions", data=body, headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
-            text, u, stop = [], {}, "end"
+            text, u, stop, think = [], {}, "end", []
             with urllib.request.urlopen(req, timeout=1800) as r:
                 for line in r:
                     line = line.decode("utf-8", "replace").strip()
@@ -777,6 +787,7 @@ def call_kimi(system, messages, usage):
                         rc = (ch.get("delta") or {}).get("reasoning_content") or (ch.get("delta") or {}).get("reasoning")
                         if rc:
                             usage["reasoning_chars"] = usage.get("reasoning_chars", 0) + len(str(rc))
+                            think.append(str(rc))
                         if ch.get("finish_reason"):
                             stop = ch["finish_reason"]
                             u = ch.get("usage") or u
@@ -806,6 +817,10 @@ def call_kimi(system, messages, usage):
     if u.get("cost") is not None:  # some OpenAI-compatible routers report the charged amount
         usage["usd_reported"] = round(usage.get("usd_reported", 0) + float(u.get("cost") or 0), 6)
     print(name, "answer:", len("".join(text)), "characters, stop =", stop, "usage =", u, "reasoning chars =", usage.get("reasoning_chars", 0), flush=True)
+    if not "".join(text).strip() and '{"' in "".join(think):  # 5-12: DeepSeek sometimes leaves the JSON inside its reasoning and an empty answer
+        t = "".join(think)
+        print(name, "empty answer: using the JSON written in the reasoning", flush=True)
+        return t[t.find('{"'):], ("max_tokens" if stop == "length" else stop)
     return "".join(text), ("max_tokens" if stop == "length" else stop)
 
 
@@ -1095,7 +1110,8 @@ def process(client, system, item):
         msgs = [{"role": "user", "content": user}]
         out, stop = call(client, system, msgs, usage)
         problems = []
-        for rnd in range(2):
+        rounds = int(os.environ.get("FICHA_ROUNDS") or (4 if "deepseek" in MODEL.lower() else 2))  # 5-12 Emilio: DeepSeek up to 3 retries
+        for rnd in range(rounds):
             try:
                 j = parse(out)
                 if j.pop("_repaired", False):
@@ -1126,10 +1142,14 @@ def process(client, system, item):
                     usage["rules_check"] = log
                     if not ok:
                         problems = ["la hoja de reglas no pasa el control automático: " + log]
-            if not problems or rnd == 1:
+            if not problems or rnd == rounds - 1:
                 break
             print(eid, "repair:", problems, flush=True)
             usage["correction_rounds"] = usage.get("correction_rounds", 0) + 1
+            if f is None and "deepseek" in MODEL.lower():  # empty or broken JSON: ask again from scratch (sending the broken text back did not help)
+                usage["fresh_retries"] = usage.get("fresh_retries", 0) + 1
+                out, stop = call(client, system, msgs[:1], usage)
+                continue
             msgs = msgs[:1] + [{"role": "assistant", "content": out},
                                {"role": "user", "content": "Corrige estos problemas y devuelve el JSON completo otra vez, igual de detallado:\n- " + "\n- ".join(problems)}]
             out, stop = call(client, system, msgs, usage)
