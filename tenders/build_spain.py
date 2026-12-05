@@ -68,6 +68,28 @@ def _cut(s, n):
     return s if len(s) <= n else s[:n].rsplit(" ", 1)[0].rstrip(",;:") + "…"
 
 
+def ficha_titles(metas):
+    """Audit items 45 and 54: Google shows about 65 characters of a <title> and two fichas should not share one.
+    The headline written for each ficha (median 60 characters) goes first, with «· Ficha de licitación» when it fits;
+    if two fichas end up with the same title, the buyer is added. The h1 keeps the whole text."""
+    def one(t, extra=""):
+        t = _plain(t)
+        if not extra and len(t) + 22 <= 65:
+            return t + " · Ficha de licitación"
+        room = 65 - len(extra)
+        return (t if len(t) <= room else _cut(t, room - 1)) + extra
+    out = {m["id"]: one(m["headline"]) for m in metas}
+    seen = {}
+    for k, t in out.items():
+        seen.setdefault(t, []).append(k)
+    by_id = {m["id"]: m for m in metas}
+    for t, ks in seen.items():
+        if len(ks) > 1:
+            for k in ks:
+                who = _cut(by_id[k]["buyer"], 28) or k
+                out[k] = one(by_id[k]["headline"], " · " + who)
+    return out
+
 def _plain(s):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", str(s or ""))).strip()
 
@@ -823,6 +845,7 @@ def build_fichas(write, page, ctx):
     site = ctx["site_dir"]
     D.publish_assets(site)
     metas = [ficha_meta(i) for i in FICHAS]
+    titles = ficha_titles(metas)
     import tempfile
     tmp = Path(tempfile.mkdtemp())
     for i, d in [(x, FICHAS_DIR / x) for x in FICHAS] + COMPARE:
@@ -917,7 +940,7 @@ def build_fichas(write, page, ctx):
         if m:
             ld = ficha_ld(m, ctx["base"], D.diag_path(i) if has_diag else None)
             desc = _cut(m["lede"], 158)
-            title = f'{m["headline"]} | Ficha de licitación | Ullswater Investments'
+            title = titles.get(i) or ficha_titles([m])[i]
         else:  # comparison copies (other AI models): never indexed
             ld, desc, title = None, f["summary"][0][:300] if f.get("summary") else f["title"], f'{f["title"]} | Ficha de licitación | Ullswater Investments'
         write(ficha_path(i), page("es", title, desc, ficha_path(i), body, None, ld, None if m else "noindex,follow"), (f.get("updated") or f.get("reviewed")) if m else None)
