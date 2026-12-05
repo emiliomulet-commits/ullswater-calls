@@ -106,7 +106,7 @@ T = {
         cta1="Get help with a tender", cta2="Closing in the next 15 days",
         f_src="Where", f_q="Search", f_qph="Keyword, buyer, CPV code, e.g. software, cleaning, 72000000…", f_nat="Contract", f_all_nat="All contracts",
         f_cpv="Sector (CPV)", f_all_cpv="All sectors", f_dl="Deadline", f_any="Any deadline", f_d=["Within 7 days", "Within 15 days", "Within 30 days", "Within 60 days"],
-        f_val="Value", f_any_val="Any value", count="tenders match your filters", reset="Reset filters", more="Show more",
+        f_val="Value", f_any_val="Any value", count="tenders match your filters", list_h="Tender list", reset="Reset filters", more="Show more",
         loading="Loading tenders…", empty="No tenders match these filters. Try a broader keyword or another country.",
         deadline="Deadline", opens="Opens", tbc="TBC", open="Open", fc="Forthcoming", value="Estimated value", lots="lots",
         details="Details →", portal="Official notice ↗", help="Apply with our support", orient="Summary of the official notice for guidance only: the notice and the tender documents always prevail.", help_next="<b>What happens next:</b> the form already includes this tender. Within 48 working hours we tell you whether it is worth bidding and what you need. If you go ahead, we send a fixed quote before we start; until then there is no cost.", buyer="Buyer", ref="Reference", proc="Procedure",
@@ -135,7 +135,7 @@ T = {
         cta1="Quiero ayuda con una licitación", cta2="Cierran en los próximos 15 días",
         f_src="Dónde", f_q="Buscar", f_qph="Palabra clave, organismo, código CPV, p. ej. software, limpieza, 72000000…", f_nat="Contrato", f_all_nat="Todos los contratos",
         f_cpv="Sector (CPV)", f_all_cpv="Todos los sectores", f_dl="Plazo", f_any="Cualquier plazo", f_d=["En 7 días", "En 15 días", "En 30 días", "En 60 días"],
-        f_val="Importe", f_any_val="Cualquier importe", count="licitaciones con estos filtros", reset="Quitar filtros", more="Ver más",
+        f_val="Importe", f_any_val="Cualquier importe", count="licitaciones con estos filtros", list_h="Lista de licitaciones", reset="Quitar filtros", more="Ver más",
         loading="Cargando licitaciones…", empty="Ninguna licitación con estos filtros. Prueba otra palabra u otro país.",
         deadline="Plazo", opens="Se abre", tbc="Por confirmar", open="Abierta", fc="Próxima", value="Valor estimado", lots="lotes",
         details="Ver ficha →", portal="Anuncio oficial ↗", help="Preséntate con nuestro apoyo", orient="Resumen orientativo del anuncio oficial: prevalecen siempre el anuncio y los pliegos.", help_next="<b>Qué pasa después:</b> el formulario ya lleva esta licitación. En 48 horas laborables te decimos si merece la pena presentarse y qué necesitas. Si decides seguir, te enviamos un presupuesto cerrado antes de empezar; hasta entonces no hay ningún coste.", buyer="Órgano de contratación", ref="Referencia", proc="Procedimiento",
@@ -169,6 +169,7 @@ def base_css(shell):
     import re as _re
     return _re.sub(r"[^{}]+\{[^{}]*\}", lambda m: "" if any(k in m.group(0).split("{")[0] for k in OWN_CHROME) else m.group(0), B.CSS)
 EXTRA_CSS = """/* navy hero, same scheme as the www home */
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .orient{font-size:13px;opacity:.8;margin:8px 0 0}.dl-urgent{background:#b91c1c!important;color:#fff!important;border-color:#b91c1c!important}.dl-closed{background:#4b5563!important;color:#fff!important}dd .dl-urgent,dd .dl-closed{padding:2px 8px;border-radius:4px;font-weight:600}
 .dl-live{display:inline-block;font-size:12px;font-weight:800;border-radius:4px;padding:2px 8px;margin-right:8px}.dl-live[hidden],.dl-banner[hidden]{display:none}
 .help-next{max-width:720px;margin:16px 0 0;font-size:15px;line-height:1.5;color:#d5dcef}.help-next b{color:#fff}
@@ -410,7 +411,7 @@ def finder(lang, stats, src="EU"):
 <label>{t['f_dl']}<select id="f-dl"><option value="">{t['f_any']}</option>{dls}</select></label>
 <label>{t['f_val']}<select id="f-val"><option value="">{t['f_any_val']}</option>{vals}</select></label>
 </div></div>
-<div class="wrap" id="finder" data-lang="{lang}"><div class="resbar"><span><strong id="count">…</strong> {t['count']}</span><button class="linkbtn" id="reset" type="button">{t['reset']}</button></div>
+<div class="wrap" id="finder" data-lang="{lang}"><h2 class="vh">{t['list_h']}</h2><div class="resbar"><span><strong id="count">…</strong> {t['count']}</span><button class="linkbtn" id="reset" type="button">{t['reset']}</button></div>
 <div id="list"><p class="empty">{t['loading']}</p></div><button class="btn ghost loadmore" id="more" type="button" hidden>{t['more']}</button>
 <div class="empty" id="empty" hidden>{t['empty']}</div></div>"""
 
@@ -530,7 +531,7 @@ def list_page(lang, recs, h1, lead, path, alt, upd_s, src="EU", extra=""):
     body = (f'<main><section class="hero"><div class="wrap"><div class="crumbs"><a href="{t["home"]}">{t["crumbs_home"]}</a> › {escape(h1)}</div>'
             f'<p class="kicker">{t["kicker"].format(d=upd_s)}</p><h1>{escape(h1)}</h1><p class="lead">{lead}</p>'
             f'<div class="actions"><a class="btn" href="{t["home"]}?country={src}">{t["open_finder"]}</a></div></div></section>'
-            f'<div class="wrap"><div class="resbar"><span><strong>{len(recs):,}</strong> {t["count"]}</span></div>'
+            f'<div class="wrap"><h2 class="vh">{t["list_h"]}</h2><div class="resbar"><span><strong>{len(recs):,}</strong> {t["count"]}</span></div>'
             + "".join(card(x, lang) for x in shown)
             + (f'<p><a class="btn ghost" href="{t["home"]}?country={src}">{t["open_finder"]}</a></p>' if len(recs) > len(shown) else "")
             + extra + why_box(lang) + "</div></main>")
