@@ -1110,7 +1110,8 @@ def process(client, system, item):
         msgs = [{"role": "user", "content": user}]
         out, stop = call(client, system, msgs, usage)
         problems = []
-        for rnd in range(2):
+        rounds = int(os.environ.get("FICHA_ROUNDS") or (4 if "deepseek" in MODEL.lower() else 2))  # 5-12 Emilio: DeepSeek up to 3 retries
+        for rnd in range(rounds):
             try:
                 j = parse(out)
                 if j.pop("_repaired", False):
@@ -1141,10 +1142,14 @@ def process(client, system, item):
                     usage["rules_check"] = log
                     if not ok:
                         problems = ["la hoja de reglas no pasa el control automático: " + log]
-            if not problems or rnd == 1:
+            if not problems or rnd == rounds - 1:
                 break
             print(eid, "repair:", problems, flush=True)
             usage["correction_rounds"] = usage.get("correction_rounds", 0) + 1
+            if f is None and "deepseek" in MODEL.lower():  # empty or broken JSON: ask again from scratch (sending the broken text back did not help)
+                usage["fresh_retries"] = usage.get("fresh_retries", 0) + 1
+                out, stop = call(client, system, msgs[:1], usage)
+                continue
             msgs = msgs[:1] + [{"role": "assistant", "content": out},
                                {"role": "user", "content": "Corrige estos problemas y devuelve el JSON completo otra vez, igual de detallado:\n- " + "\n- ".join(problems)}]
             out, stop = call(client, system, msgs, usage)
