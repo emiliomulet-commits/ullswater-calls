@@ -87,7 +87,7 @@ def main():
         with cf.ThreadPoolExecutor(8) as ex: codes = list(ex.map(check, [u for _, _, u in L]))
         bad = [f"{u} → {c}" for (_, _, u), c in zip(L, codes) if not (isinstance(c, int) and c < 400)]
         R[q["id"]] = dict(estado="error" if (err or not txt) else "respondida",
-                          fecha=datetime.datetime.now().strftime("%Y-%m-%d %H:%M"), motor=done.get("engine"),
+                          fecha=datetime.datetime.now().strftime("%Y-%m-%d %H:%M"), motor=done.get("engine"), parada=done.get("stop"),
                           segundos=round(secs, 1), respuesta=txt.strip(), error=err,
                           enlaces=[dict(donde=d, texto=t, url=u, http=c) for (d, t, u), c in zip(L, codes)],
                           enlaces_rotos=bad, palabras=len(txt.split()), etiquetas=done.get("suggest") or [])
