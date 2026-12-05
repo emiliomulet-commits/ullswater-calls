@@ -43,6 +43,41 @@ const RETENTION_MONTHS = 12; // questions log kept 12 months (purged daily by th
 const HITS = new Map(); // best-effort per-isolate rate limit
 // test mode: requests carrying header X-QA-Key equal to the QA_KEY secret skip the visitor limits and the daily Claude cap,
 // and are logged with engine "<engine>-qa" so they never count against the 400 daily Claude answers
+// Audit item 89: daily copy of the assistant's D1 database to the private R2 bucket ullswater-ai-copias-eu (EU jurisdiction,
+// not public). One gzipped NDJSON file per table under d1/<date>/, plus manifest.json; copies older than BACKUP_DAYS are removed.
+// Runs from the every-30-minutes cron when today's manifest is missing, so a failed run is retried in half an hour.
+const BACKUP_DAYS = 35;
+const BACKUP_SKIP = /^(sqlite_|_cf_|d1_)|^(hits|topic_cache)$/;  // internal tables and 2-day caches
+async function backupD1(env) {
+  if (!env.BACKUP || !env.DB) return;
+  const day = new Date().toISOString().slice(0, 10);
+  if (await env.BACKUP.head(`d1/${day}/manifest.json`)) return;
+  const { results: tabs } = await env.DB.prepare("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name").all();
+  const manifest = { date: day, started: new Date().toISOString(), tables: {} };
+  for (const { name } of tabs) {
+    if (BACKUP_SKIP.test(name)) continue;
+    const lines = [];
+    for (let off = 0; ; off += 2000) {
+      const { results } = await env.DB.prepare(`SELECT * FROM "${name.replace(/"/g, '""')}" LIMIT 2000 OFFSET ?1`).bind(off).all();
+      for (const r of results) lines.push(JSON.stringify(r));
+      if (results.length < 2000) break;
+    }
+    const gz = new Response(new Blob([lines.join("\n")]).stream().pipeThrough(new CompressionStream("gzip")));
+    await env.BACKUP.put(`d1/${day}/${name}.ndjson.gz`, await gz.arrayBuffer(), { httpMetadata: { contentType: "application/x-ndjson", contentEncoding: "gzip" } });
+    manifest.tables[name] = lines.length;
+  }
+  manifest.finished = new Date().toISOString();
+  await env.BACKUP.put(`d1/${day}/manifest.json`, JSON.stringify(manifest, null, 1), { httpMetadata: { contentType: "application/json" } });
+  const limit = new Date(Date.now() - BACKUP_DAYS * 86400e3).toISOString().slice(0, 10);
+  let cursor;
+  do {
+    const l = await env.BACKUP.list({ prefix: "d1/", cursor });
+    const old = l.objects.map(o => o.key).filter(k => k.slice(3, 13) < limit);
+    if (old.length) await env.BACKUP.delete(old);
+    cursor = l.truncated ? l.cursor : undefined;
+  } while (cursor);
+  console.log("backup " + day + ": " + JSON.stringify(manifest.tables));
+}
 const QA_REQS = new WeakSet();
 function isQA(req, env) {
   const k = req.headers.get("X-QA-Key") || "", s = env.QA_KEY || "";
@@ -2094,7 +2129,11 @@ export default {
   async scheduled(event, env, ctx) {
     // keep the anonymous questions log for RETENTION_MONTHS only; purge old rate-limit counters too
     if (!env.DB) return;
-    if (event && event.cron === "*/30 * * * *") { ctx.waitUntil(syncLeads(env).catch(e => console.log("lead retry: " + (e.message || e)))); return; } // CRM retries
+    if (event && event.cron === "*/30 * * * *") {  // CRM retries; daily D1 copy to R2 if today's is missing
+      ctx.waitUntil(syncLeads(env).catch(e => console.log("lead retry: " + (e.message || e))));
+      ctx.waitUntil(backupD1(env).catch(e => console.log("backup: " + (e.message || e))));
+      return;
+    }
     ctx.waitUntil(Promise.all([
       env.DB.prepare(`DELETE FROM questions WHERE ts < datetime('now', '-${RETENTION_MONTHS} months')`).run(),
       env.DB.prepare(`DELETE FROM benchmark_contacts WHERE ts < datetime('now', '-${RETENTION_MONTHS} months')`).run(),

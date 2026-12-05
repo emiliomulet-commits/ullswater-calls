@@ -24,6 +24,12 @@ database_id = "8ba91fee-3162-4fb8-8040-f7f62620d5ff"
 # Secret (set in the dashboard or with `wrangler secret put`): ANTHROPIC_API_KEY
 # Optional vars: DAILY_CLAUDE_LIMIT (default 400 Claude answers per day), CLAUDE_MODEL
 
+# Audit item 89: daily copy of the DB database (private bucket, EU jurisdiction; see backupD1 in ullswater-ai.js)
+[[r2_buckets]]
+binding = "BACKUP"
+bucket_name = "ullswater-ai-copias-eu"
+jurisdiction = "eu"
+
 # Daily purge of the questions log older than 12 months (RETENTION_MONTHS in ullswater-ai.js)
 [triggers]
 crons = ["17 3 * * *", "*/30 * * * *"]  # daily purge; every 30 min: retry leads not yet sent to the CRM (no-op without the Graph secrets)
