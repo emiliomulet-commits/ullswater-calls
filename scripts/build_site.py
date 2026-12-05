@@ -350,7 +350,7 @@ def page(title, desc, path, body, jsonld=None, lang="en"):
 <nav class="top-links" aria-label="Ullswater Investments sites">{NETWORK_HTML}</nav></div></header>
 {body}
 <footer class="site"><div class="wrap"><div><strong>Ullswater Investments · EU Funding Advisors</strong><br>Madrid: Calle Ramírez de Arellano 17, 28043 Madrid · Brussels: Square de Meeûs 37, 1000 Brussels</div>
-<div>Data: <a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home" target="_blank" rel="noopener">EU Funding &amp; Tenders Portal</a> (European Commission), refreshed every day.<br>Always check the official call page before applying.</div>
+<div>Data: <a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home" target="_blank" rel="noopener">EU Funding &amp; Tenders Portal</a> (European Commission), refreshed weekly.<br>Always check the official call page before applying.</div>
 <div><a href="{MAIN}">ullswaterinvestments.com</a> · <a href="https://www.linkedin.com/company/ullswater-investments" target="_blank" rel="noopener me">LinkedIn</a> · <a href="https://www.youtube.com/@ullswaterinvestments" target="_blank" rel="noopener me">YouTube</a> · <a href="/data/calls.json">JSON</a> · © {date.today().year}</div></div></footer>
 <script src="/assets/ficha.js" defer></script><script src="/assets/app.js" defer></script>{ai_pages.CHAT_WIDGET}</body></html>"""
 
@@ -479,10 +479,6 @@ def main():
     for c in calls:
         counts[c["programme"]] = counts.get(c["programme"], 0) + 1
     progs = sorted(counts.items(), key=lambda kv: -kv[1])
-    open_by_prog = {}
-    for c in calls:
-        if c["status"] == "open":
-            open_by_prog[c["programme"]] = open_by_prog.get(c["programme"], 0) + 1
     import shutil
     for old in ("call", "programme", "closing-soon", "partners", "finder", "tools", "alerts", "directory", "spain", "review", "theme", "data/t"):  # drop pages of calls that have closed
         shutil.rmtree(SITE / old, ignore_errors=True)
@@ -493,13 +489,13 @@ def main():
     (SITE / "assets" / "ficha.js").write_text(ficha_widget.JS, encoding="utf-8")  # email-verified PDF factsheet download
 
     soon30 = [c for c in open_calls if c["deadline"] and 0 <= (date.fromisoformat(c["deadline"]) - upd).days <= 30]  # same rule as /closing-soon/ and the 30-day filter
-    chips = "".join(f'<a href="/programme/{slug(c)}/" title="{open_by_prog.get(c, 0)} open, {n - open_by_prog.get(c, 0)} forthcoming">{escape(label(c, ""))}<b>{open_by_prog.get(c, 0)}</b></a>' for c, n in progs)
+    chips = "".join(f'<a href="/programme/{slug(c)}/">{escape(label(c, ""))}<b>{n}</b></a>' for c, n in progs)
     hero = f"""<main><section class="hero"><div class="wrap"><p class="kicker">EU Funding Calls · updated {upd_s}</p>
 <h1>Open EU funding calls 2026–2027</h1>
-<p class="lead">Every open and forthcoming EU grant and cascade-funding call from the European Commission's Funding &amp; Tenders Portal, in one searchable list. Filter by programme, deadline or keyword. Refreshed automatically every day.</p>
+<p class="lead">Every open and forthcoming EU grant and cascade-funding call from the European Commission's Funding &amp; Tenders Portal, in one searchable list. Filter by programme, deadline or keyword. Refreshed automatically every week.</p>
 <ul class="stats"><li><a href="/open/"><strong>{stats['open']}</strong>calls open now</a></li><li><a href="/forthcoming/"><strong>{stats['forthcoming']}</strong>forthcoming calls</a></li><li><a href="/closing-soon/"><strong>{len(soon30)}</strong>closing in 30 days</a></li><li><a href="/programmes/"><strong>{stats['programmes']}</strong>EU programmes</a></li></ul>
 <div class="actions"><a class="btn" href="{MAIN}/eu-fund-matching">Find the right call for my project</a><a class="btn ghost" href="/closing-soon/">Deadlines in the next 30 days</a></div>
-<nav class="chips" id="programmes" aria-label="Programmes (calls open now)">{chips}</nav></div></section>"""
+<nav class="chips" id="programmes" aria-label="Programmes">{chips}</nav></div></section>"""
     about = """<section class="about"><h2>About this list</h2><p>The list is built from the European Commission's public Funding &amp; Tenders Portal search service and refreshed every Monday. Calls whose deadlines have passed are removed automatically, even if the portal still flags them as open. “Open” means you can submit now; “forthcoming” means the call has been announced but is not yet open. Budgets are the indicative topic budgets published by the Commission. Always read the official call documents before applying.</p></section></div></main>"""
 
     title = f"Open EU funding calls {upd.year}–{upd.year + 1}: {stats['open']} open, {stats['forthcoming']} forthcoming | Ullswater Investments"
