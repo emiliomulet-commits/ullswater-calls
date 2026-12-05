@@ -1,39 +1,43 @@
 /**
  * Ullswater · Conversaciones de los chats de la web
- * Apps Script pegado en la hoja de cálculo (Extensiones > Apps Script). Recibe cada pregunta y respuesta del
- * asistente de la web (Worker ullswater-ai) y la añade como una fila en la pestaña «Conversaciones».
- * Borra automáticamente las filas de más de 12 meses (función purgar, activada por instalar()).
- *
- * CLAVE: la misma que va al final de la dirección CHAT_LOG_URL del Worker (…/exec?k=CLAVE). No la publiques.
+ * Apps Script de la hoja (Extensiones > Apps Script). Cada 10 minutos trae del Worker ullswater-ai las preguntas y
+ * respuestas nuevas de todos los chats de la web y las añade a la pestaña «Conversaciones».
+ * Cada noche borra las filas de más de 12 meses (RGPD).
+ * Puesta en marcha: pegar este código, poner la CLAVE y ejecutar instalar() una vez.
  */
-const CLAVE = 'PEGA_AQUI_LA_CLAVE';
+const CLAVE = 'PEGA_AQUI_LA_CLAVE'; // la misma que la fila chatlog_key de la tabla config (D1). No la publiques.
+const ORIGEN = 'https://ullswater-ai.emilio-mulet-b52.workers.dev/chatlog';
 const PESTANA = 'Conversaciones';
 const MESES = 12;
 const CAMPOS = ['ts', 'sid', 'turn', 'site', 'lang', 'country', 'kind', 'page', 'title', 'code', 'topic', 'q', 'a', 'sources', 'engine', 'secs', 'error', 'lead'];
 
-function doPost(e) {
-  const clave = CLAVE;
-  if (!clave || clave === 'PEGA_AQUI_LA_CLAVE' || !e || !e.parameter || e.parameter.k !== clave) return salida({ ok: false });
-  let datos;
-  try { datos = JSON.parse(e.postData.contents); } catch (err) { return salida({ ok: false }); }
-  const filas = (Array.isArray(datos) ? datos : [datos]).slice(0, 50).map(function (r) {
-    return CAMPOS.map(function (c) {
-      if (c === 'ts') return r.ts ? new Date(r.ts) : new Date();
-      let v = r[c] === undefined || r[c] === null ? '' : r[c];
-      if (typeof v === 'string') { v = v.slice(0, 45000); if (/^[=+\-@]/.test(v)) v = "'" + v; } // nunca como fórmula
-      return v;
-    });
-  });
+/** Trae las conversaciones nuevas (se ejecuta sola cada 10 minutos). */
+function traer() {
   const lock = LockService.getScriptLock();
-  lock.waitLock(20000);
+  if (!lock.tryLock(5000)) return;
   try {
+    const props = PropertiesService.getScriptProperties();
     const hoja = SpreadsheetApp.getActive().getSheetByName(PESTANA);
-    hoja.getRange(hoja.getLastRow() + 1, 1, filas.length, CAMPOS.length).setValues(filas);
+    for (let vuelta = 0; vuelta < 20; vuelta++) {
+      const ultimo = Number(props.getProperty('ULTIMO') || 0);
+      const r = UrlFetchApp.fetch(ORIGEN + '?after=' + ultimo + '&k=' + encodeURIComponent(CLAVE), { muteHttpExceptions: true });
+      if (r.getResponseCode() !== 200) throw new Error('Worker ' + r.getResponseCode() + ': ' + r.getContentText().slice(0, 200));
+      const filas = JSON.parse(r.getContentText()).rows || [];
+      if (!filas.length) return;
+      const valores = filas.map(function (f) {
+        return CAMPOS.map(function (c) {
+          if (c === 'ts') return f.ts ? new Date(f.ts) : new Date();
+          let v = f[c] === undefined || f[c] === null ? '' : f[c];
+          if (typeof v === 'string') { v = v.slice(0, 45000); if (/^[=+\-@]/.test(v)) v = "'" + v; } // nunca como fórmula
+          return v;
+        });
+      });
+      hoja.getRange(hoja.getLastRow() + 1, 1, valores.length, CAMPOS.length).setValues(valores);
+      props.setProperty('ULTIMO', String(filas[filas.length - 1].id));
+      if (filas.length < 500) return;
+    }
   } finally { lock.releaseLock(); }
-  return salida({ ok: true });
 }
-
-function salida(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
 /** Borra las conversaciones de más de 12 meses (RGPD). Se ejecuta cada noche. */
 function purgar() {
@@ -47,14 +51,10 @@ function purgar() {
   if (viejas) hoja.deleteRows(2, viejas);
 }
 
-/** Ejecútala UNA vez: activa el borrado automático nocturno. */
+/** Ejecútala UNA vez: activa la copia cada 10 minutos y el borrado nocturno, y trae ya lo que haya. */
 function instalar() {
-  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'purgar') ScriptApp.deleteTrigger(t); });
+  ScriptApp.getProjectTriggers().forEach(function (t) { ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('traer').timeBased().everyMinutes(10).create();
   ScriptApp.newTrigger('purgar').timeBased().everyDays(1).atHour(4).create();
-}
-
-/** Prueba: añade una fila de ejemplo para comprobar que todo funciona (bórrala después). */
-function probar() {
-  doPost({ parameter: { k: CLAVE }, postData: { contents: JSON.stringify({ sid: 'prueba', turn: 1, site: 'www', lang: 'es', country: 'ES', kind: 'Portada',
-    page: 'www.ullswaterinvestments.com/es/', title: 'Prueba', topic: 'General', q: 'Pregunta de prueba', a: 'Respuesta de prueba', engine: 'prueba' }) } });
+  traer();
 }

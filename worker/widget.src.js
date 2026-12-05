@@ -1,5 +1,5 @@
 /* "Asistente de ayudas" chat widget for the Ullswater network. Served by the Worker at /widget.js.
-   Embed: <script src="https://ullswater-ai.emilio-mulet-b52.workers.dev/widget.js" defer data-site="www"></script>
+   Embed: <script src="https://api.ullswaterinvestments.com/widget.js" defer data-site="www"></script>
    data-site: www | calls | tenders | news | events | project (suggested questions); language from a /es/, /it/ or /pt/ path or <html lang> (es, it, pt; anything else is English).
    No backtick strings or dollar-brace sequences in this file: it is embedded in the Worker as String.raw. */
 (function () {
@@ -14,7 +14,7 @@
     en: { name: 'Funding Assistant', open: 'Ask about funding', ai: 'You are chatting with an AI assistant.', ph: 'Your question…', send: 'Send', expert: 'Talk to an expert',
       hi: 'Hi! I can help you with EU calls, public tenders across Europe, grants in Spain, our services, news and events. What are you looking for?',
       foot: 'AI answers can be wrong: always check the official source. Questions and answers are stored anonymously for 12 months to improve the service; do not include personal data.',
-      privacy: 'Privacy', rel: 'Related topics', fresh: 'New conversation', think: 'Thinking', prep: 'Preparing the answer', busy: 'The assistant is busy. Please try again.', cut: 'The answer was interrupted. Please try again.', close: 'Close', mn: 'Minimise', unmn: 'Restore', mx: 'Maximise', unmx: 'Restore size', nt: 'Open in a new tab', drag: 'Drag to move. Arrow keys move it; Shift + arrows change its size. Double-click to maximise.',
+      privacy: 'Privacy', srcs: 'Sources', rel: 'Related topics', fresh: 'New conversation', think: 'Thinking', prep: 'Preparing the answer', busy: 'The assistant is busy. Please try again.', cut: 'The answer was interrupted. Please try again.', close: 'Close', mn: 'Minimise', unmn: 'Restore', mx: 'Maximise', unmx: 'Restore size', nt: 'Open in a new tab', drag: 'Drag to move. Arrow keys move it; Shift + arrows change its size. Double-click to maximise.',
       q: { www: ['Which of your services fits a startup looking for EU funding?', 'How do you help with a Horizon Europe proposal?', 'Which European projects are open to new partners?'],
            calls: ['RIA calls in Cluster 4 on AI closing before April 2027', 'Calls open to SMEs on clean energy', 'EIC calls for deep-tech startups'],
            tenders: ['IT services tenders of the EU institutions', 'Public tenders in Spain closing this month', 'Consulting tenders in France and Belgium'],
@@ -28,7 +28,7 @@
     es: { name: 'Asistente de ayudas', open: 'Pregunta por ayudas', ai: 'Estás hablando con un asistente de IA.', ph: 'Tu pregunta…', send: 'Enviar', expert: 'Hablar con un experto',
       hi: '¡Hola! Te ayudo con convocatorias europeas, licitaciones públicas de toda Europa, ayudas en España, nuestros servicios, noticias y eventos. ¿Qué estás buscando?',
       foot: 'Las respuestas de la IA pueden contener errores: comprueba siempre la fuente oficial. Las preguntas y respuestas se guardan de forma anónima 12 meses para mejorar el servicio; no incluyas datos personales.',
-      privacy: 'Privacidad', rel: 'Temas relacionados', fresh: 'Nueva conversación', think: 'Pensando', prep: 'Preparando la respuesta', busy: 'El asistente está ocupado. Inténtalo de nuevo.', cut: 'La respuesta se interrumpió. Inténtalo de nuevo.', close: 'Cerrar', mn: 'Minimizar', unmn: 'Restaurar', mx: 'Maximizar', unmx: 'Tamaño normal', nt: 'Abrir en una pestaña nueva', drag: 'Arrastra para moverla. Con las flechas también se mueve; Mayús + flechas cambia el tamaño. Doble clic para maximizar.',
+      privacy: 'Privacidad', srcs: 'Fuentes', rel: 'Temas relacionados', fresh: 'Nueva conversación', think: 'Pensando', prep: 'Preparando la respuesta', busy: 'El asistente está ocupado. Inténtalo de nuevo.', cut: 'La respuesta se interrumpió. Inténtalo de nuevo.', close: 'Cerrar', mn: 'Minimizar', unmn: 'Restaurar', mx: 'Maximizar', unmx: 'Tamaño normal', nt: 'Abrir en una pestaña nueva', drag: 'Arrastra para moverla. Con las flechas también se mueve; Mayús + flechas cambia el tamaño. Doble clic para maximizar.',
       q: { www: ['Ayudas abiertas para pymes en mi comunidad', '¿Qué servicio vuestro encaja con una startup que busca fondos europeos?', '¿Qué proyectos europeos admiten nuevos socios?'],
            calls: ['Convocatorias RIA del Clúster 4 sobre IA que cierran antes de abril de 2027', 'Convocatorias abiertas a pymes sobre energía limpia', 'Convocatorias del EIC para startups deep-tech'],
            tenders: ['Licitaciones de servicios TI de las instituciones de la UE', 'Licitaciones públicas en España que cierran este mes', 'Licitaciones de consultoría en Francia y Bélgica'],
@@ -42,7 +42,7 @@
     it: { name: 'Assistente finanziamenti', open: 'Chiedi sui finanziamenti', ai: 'Stai parlando con un assistente di IA.', ph: 'La tua domanda…', send: 'Invia', expert: 'Parla con un esperto',
       hi: 'Ciao! Ti aiuto con i bandi europei, le gare pubbliche in tutta Europa, i nostri servizi, le notizie e gli eventi. Che cosa stai cercando?',
       foot: "Le risposte dell'IA possono contenere errori: verifica sempre la fonte ufficiale. Domande e risposte vengono conservate in forma anonima per 12 mesi per migliorare il servizio; non inserire dati personali.",
-      privacy: 'Privacy', rel: 'Argomenti correlati', fresh: 'Nuova conversazione', think: 'Sto pensando', prep: 'Preparo la risposta', busy: "L'assistente è occupato. Riprova.", cut: 'La risposta si è interrotta. Riprova.', close: 'Chiudi', mn: 'Riduci', unmn: 'Ripristina', mx: 'Ingrandisci', unmx: 'Dimensione normale', nt: 'Apri in una nuova scheda', drag: 'Trascina per spostarla. Anche le frecce la spostano; Maiusc + frecce cambia la dimensione. Doppio clic per ingrandire.',
+      privacy: 'Privacy', srcs: 'Fonti', rel: 'Argomenti correlati', fresh: 'Nuova conversazione', think: 'Sto pensando', prep: 'Preparo la risposta', busy: "L'assistente è occupato. Riprova.", cut: 'La risposta si è interrotta. Riprova.', close: 'Chiudi', mn: 'Riduci', unmn: 'Ripristina', mx: 'Ingrandisci', unmx: 'Dimensione normale', nt: 'Apri in una nuova scheda', drag: 'Trascina per spostarla. Anche le frecce la spostano; Maiusc + frecce cambia la dimensione. Doppio clic per ingrandire.',
       q: { www: ['Quale vostro servizio è adatto a una startup che cerca fondi europei?', 'Come aiutate con una proposta Horizon Europe?', 'Quali progetti europei accettano nuovi partner?'],
            calls: ['Bandi RIA del Cluster 4 sull\u2019IA che chiudono prima di aprile 2027', 'Bandi aperti alle PMI sull\u2019energia pulita', 'Bandi EIC per startup deep-tech'],
            tenders: ['Gare di servizi IT delle istituzioni UE', 'Gare pubbliche in Italia che chiudono questo mese', 'Gare di consulenza in Francia e Belgio'],
@@ -56,7 +56,7 @@
     pt: { name: 'Assistente de financiamento', open: 'Pergunte sobre financiamento', ai: 'Está a falar com um assistente de IA.', ph: 'A sua pergunta…', send: 'Enviar', expert: 'Falar com um especialista',
       hi: 'Olá! Ajudo-o com concursos europeus, concursos públicos em toda a Europa, Interreg Espanha-Portugal, os nossos serviços, notícias e eventos. O que procura?',
       foot: 'As respostas da IA podem conter erros: confirme sempre a fonte oficial. As perguntas e respostas são guardadas de forma anónima durante 12 meses para melhorar o serviço; não inclua dados pessoais.',
-      privacy: 'Privacidade', rel: 'Temas relacionados', fresh: 'Nova conversa', think: 'A pensar', prep: 'A preparar a resposta', busy: 'O assistente está ocupado. Tente novamente.', cut: 'A resposta foi interrompida. Tente novamente.', close: 'Fechar', mn: 'Minimizar', unmn: 'Restaurar', mx: 'Maximizar', unmx: 'Tamanho normal', nt: 'Abrir num novo separador', drag: 'Arraste para mover. As setas também a movem; Shift + setas muda o tamanho. Duplo clique para maximizar.',
+      privacy: 'Privacidade', srcs: 'Fontes', rel: 'Temas relacionados', fresh: 'Nova conversa', think: 'A pensar', prep: 'A preparar a resposta', busy: 'O assistente está ocupado. Tente novamente.', cut: 'A resposta foi interrompida. Tente novamente.', close: 'Fechar', mn: 'Minimizar', unmn: 'Restaurar', mx: 'Maximizar', unmx: 'Tamanho normal', nt: 'Abrir num novo separador', drag: 'Arraste para mover. As setas também a movem; Shift + setas muda o tamanho. Duplo clique para maximizar.',
       q: { www: ['Que serviço vosso se adequa a uma startup que procura fundos europeus?', 'Como ajudam numa candidatura ao Horizonte Europa?', 'Como funciona o Interreg Espanha-Portugal?'],
            calls: ['Concursos RIA do Cluster 4 sobre IA que encerram antes de abril de 2027', 'Concursos abertos a PME sobre energia limpa', 'Concursos do EIC para startups deep-tech'],
            tenders: ['Concursos de serviços de TI das instituições da UE', 'Concursos públicos em Portugal que encerram este mês', 'Concursos de consultoria em Espanha e França'],
@@ -91,7 +91,7 @@
     '#uaa-e{background:#c9a646;color:#233567;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer}' +
     '#uaa-m{flex:1;overflow:auto;padding:12px}#uaa-m .msg{margin-top:8px;border-radius:10px;padding:10px 12px;background:#f5f6f8;overflow-wrap:anywhere}#uaa-m .me{background:#233567;color:#fff;margin-left:34px}' +
     '#uaa-m a{color:#233567}#uaa-m .me a{color:#fff}#uaa-s{display:flex;flex-direction:column;gap:6px;margin-top:10px}#uaa-s button{text-align:left;background:#fff;border:1px solid #d7dbe6;border-radius:10px;padding:8px 10px;font:inherit;font-size:13px;color:#233567;cursor:pointer}' +
-    '#uaa-s button:hover{border-color:#233567}.uaa-st{color:#6b7280;font-style:italic;font-size:13px}.uaa-src{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px}.uaa-src a{font-size:11px;background:#fff;border:1px solid #e5e7eb;border-radius:999px;padding:2px 8px;text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+    '#uaa-s button:hover{border-color:#233567}.uaa-st{color:#6b7280;font-style:italic;font-size:13px}.uaa-src{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}.uaa-src small{font-size:11px;color:#6b7280;margin-right:2px}.uaa-src a{font-size:11px;background:#fff;border:1px solid #e5e7eb;border-radius:999px;padding:2px 8px;text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
     '#uaa-f{display:flex;gap:6px;padding:10px;border-top:1px solid #e5e7eb}#uaa-i{flex:1;font:inherit;border:1px solid #d7dbe6;border-radius:8px;padding:9px;min-width:0}#uaa-f button{background:#c9a646;color:#233567;border:0;border-radius:8px;padding:0 14px;font:inherit;font-weight:700;cursor:pointer}' +
     '.uaa-sg{margin-top:10px}.uaa-sg small{display:block;color:#6b7280;font-size:11px;margin-bottom:4px}.uaa-sg button{background:#fff;border:1px solid #c9a646;border-radius:999px;padding:5px 11px;margin:0 6px 6px 0;font:inherit;font-size:12.5px;color:#233567;cursor:pointer;text-align:left}.uaa-sg button:hover{background:#fbf6e6}' +
     '#uaa-n{font-size:11px;color:#6b7280;padding:0 12px 8px}#uaa-n a{color:#6b7280}' +
@@ -104,6 +104,7 @@
     '.uaa-cur{display:inline-block;width:.5em;height:1.05em;margin-left:1px;vertical-align:-.15em;background:#233567;animation:uaab 1s steps(1) infinite}@keyframes uaab{50%{opacity:0}}' +
     '@media (prefers-reduced-motion:reduce){#uaa-p{transition:none}.uaa-cur,.uaa-fi{animation:none}}' +
     '@media (max-width:600px){#uaa{right:10px;bottom:10px}#uaa.o{inset:0}#uaa.o #uaa-p{position:relative!important;left:auto!important;top:auto!important;width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0}' +
+    '#uaa:not(.o) #uaa-b{padding:12px;gap:0;font-size:0}#uaa:not(.o) #uaa-b span{font-size:22px;line-height:1}body{padding-bottom:76px}' +
     '#uaa-mx,.uaa-rz{display:none!important}#uaa-h{cursor:default}#uaa.o.mini{inset:auto 0 0 0}#uaa.o.mini #uaa-p{height:auto!important}#uaa.o.mini #uaa-h{cursor:pointer}}';
   var SV = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; };
   var ICO = { mn: SV('<path d="M5 18h14"/>'), mx: SV('<rect x="4" y="4" width="16" height="16" rx="2"/>'), un: SV('<rect x="4" y="9" width="11" height="11" rx="2"/><path d="M9 9V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-3"/>'),
@@ -121,6 +122,16 @@
   if (lang === 'en') w.innerHTML = w.innerHTML.replace('· IA', '· AI');
   document.body.appendChild(w);
   var $ = function (id) { return document.getElementById(id); };
+  // Audit item 65: on a page with its own big question box (www home, tenders home), the floating button hides while that box is on screen
+  (function () {
+    var box = document.getElementById('ai-q') || document.querySelector('.ask input');
+    if (!box || !window.IntersectionObserver) return;
+    var b = $('uaa-b');
+    new IntersectionObserver(function (es) {
+      if (!b || w.classList.contains('o')) return;
+      b.style.visibility = es[0].isIntersecting ? 'hidden' : '';
+    }).observe(box);
+  })();
   // «Open in a new tab»: the same page opens in a new tab with #uaa-tab and the chat maximised; the conversation is handed over through localStorage
   var TAB = location.hash === '#uaa-tab';
   if (TAB) {
@@ -128,6 +139,12 @@
       if (hx && Date.now() - hx.t < 120000) { sessionStorage.setItem('uaa-h', JSON.stringify(hx.h || [])); if (hx.s) sessionStorage.setItem('uaa-s', hx.s); } } catch (e) {}
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   }
+  $('uaa-e').addEventListener('click', function () {
+    var lq = '';
+    for (var i = H.length - 1; i >= 0; i--) if (H[i] && H[i].role === 'user') { lq = String(H[i].content || '').slice(0, 200); break; }
+    this.href = SUPPORT.replace('CALL', encodeURIComponent('Chat ' + SID + (lq ? ' · ' + lq : ''))).replace('PAGE', encodeURIComponent(location.href));
+    ev('experto_chat', lq);
+  });
   var b = $('uaa-b'), p = $('uaa-p'), m = $('uaa-m'), f = $('uaa-f'), inp = $('uaa-i'), busy = 0, H = [];
   try { H = JSON.parse(sessionStorage.getItem('uaa-h') || '[]'); } catch (e) { H = []; }
   // random code of this conversation (no personal data): groups the questions of one chat in the anonymous log
@@ -135,6 +152,25 @@
   function newSid() { SID = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); try { sessionStorage.setItem('uaa-s', SID); } catch (e) {} }
   try { SID = sessionStorage.getItem('uaa-s') || ''; } catch (e) {}
   if (!SID) newSid();
+  // Audit Dec 2026, items 38 and 66: «Talk to an expert» opens the support request form with this chat's code and the last
+  // question (the anonymous questions log in D1 keeps the conversation under the same code) and the click is counted in /evento.
+  var SUPPORT = 'https://docs.google.com/forms/d/e/1FAIpQLScK2yCvR62EAVc1pRxGHuv54TqkjV2zV7310pBoPqE0klQ94w/viewform?usp=pp_url&entry.841001766=CALL&entry.2085908736=PAGE';
+  function ev(type, ref) {
+    try {
+      var d = JSON.stringify({ type: type, sid: SID, page: location.href.slice(0, 300), lang: lang, site: site, ref: String(ref || '').slice(0, 200) });
+      if (navigator.sendBeacon) navigator.sendBeacon(API + '/evento', new Blob([d], { type: 'text/plain' }));
+      else fetch(API + '/evento', { method: 'POST', body: d, keepalive: true });
+    } catch (e) {}
+  }
+  window.UAA_EVENT = ev;
+  // Audit item 31: count clicks on any «Book a meeting» link (Outlook booking page) and on «Apply with our support», with the page they came from
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || a.id === 'uaa-e') return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('/bookwithme/') > -1) ev('reunion', (a.textContent || '').trim().slice(0, 60));
+    else if (a.classList.contains('help') || a.hasAttribute('data-presentate')) ev('presentate', (a.textContent || '').trim().slice(0, 60));
+  }, true);
   function save() { try { sessionStorage.setItem('uaa-h', JSON.stringify(H.slice(-12))); } catch (e) {} }
   var wide = 0, big = 0, topicQ = '';
   // big: the panel grows 30% once the assistant starts answering (easier reading); back to normal size when closed
@@ -241,7 +277,9 @@
       .replace(/\u0000(\d+)\u0000/g, function (_, n) { return L[n]; }).replace(/^[-*] /gm, '• ').replace(/\n{3,}/g, '\n\n').replace(/\n/g, '<br>');
   }
   function add(h, mine) { var d = document.createElement('div'); d.className = 'msg' + (mine ? ' me' : ''); d.innerHTML = h; m.appendChild(d); m.scrollTop = m.scrollHeight; return d; }
-  function src(a) { if (!a || !a.length) return ''; return '<div class="uaa-src">' + a.map(function (x) { return '<a href="' + esc(x.url) + '" title="' + esc(x.title || x.id) + '"' + (ext(x.url) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(x.id || x.title) + '</a>'; }).join('') + '</div>'; }
+  // audit Dec 2026, item 63: chips show the source title (shortened) instead of the bare code; the code stays in the tooltip
+  function short(t) { t = String(t || ''); return t.length > 46 ? t.slice(0, 44).replace(/\s+\S*$/, '') + '…' : t; }
+  function src(a) { if (!a || !a.length) return ''; return '<div class="uaa-src"><small>' + esc(T.srcs || '') + '</small>' + a.map(function (x) { return '<a href="' + esc(x.url) + '" title="' + esc((x.id ? x.id + ' · ' : '') + (x.title || '')) + '"' + (ext(x.url) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(short(x.title || x.id)) + '</a>'; }).join('') + '</div>'; }
   // follow-up suggestions under the last answer: buttons that ask the question
   function sugg(box, a) {
     if (!a || !a.length) return;

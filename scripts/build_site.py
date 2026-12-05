@@ -4,6 +4,7 @@
 Output (in site/): index.html, programme/<slug>/index.html, closing-soon/index.html,
 sitemap.xml, robots.txt, 404.html, CNAME, assets/app.js
 """
+import html
 import json
 from pathlib import Path
 import re
@@ -21,6 +22,24 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
+
+# Audit Dec 2026, item 84: Inter is served from /assets/fonts/ (same files as www) instead of Google Fonts,
+# so no visitor IP is sent to Google. Variable font, weights 100-900, latin + latin-ext.
+FONT_HEAD = ('<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>'
+             "<style>@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;"
+             "src:url(/assets/fonts/inter-latin-ext-wght-normal.woff2) format('woff2');"
+             "unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}"
+             "@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;"
+             "src:url(/assets/fonts/inter-latin-wght-normal.woff2) format('woff2');"
+             "unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>")
+
+
+def copy_fonts(site_dir):
+    import shutil
+    dst = Path(site_dir) / "assets" / "fonts"
+    dst.mkdir(parents=True, exist_ok=True)
+    for f in (ROOT / "content" / "fonts").iterdir():
+        shutil.copy(f, dst / f.name)
 BASE = "https://calls.ullswaterinvestments.com"
 MAIN = "https://www.ullswaterinvestments.com"
 
@@ -40,6 +59,7 @@ nav.cats a:hover,nav.cats a[aria-current]{background:rgba(255,255,255,.12);color
 .kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#8a6a1c;margin:0 0 8px}
 h1{font-size:36px;line-height:1.2;margin:0 0 12px;color:var(--navy)}
 .lead{font-size:18px;color:var(--muted);margin:0;max-width:780px}
+.showmore{display:block;margin:4px auto 28px;padding:12px 20px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);font:inherit;font-weight:600;cursor:pointer}.showmore:hover{border-color:var(--navy)}
 .stats{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0;padding:0;list-style:none}
 .stats li{background:#fff;border:1px solid var(--line);border-radius:8px;font-size:14px;color:var(--muted)}.stats a{display:block;padding:10px 16px;color:inherit;text-decoration:none;border-radius:8px}.stats a:hover,.stats a:focus-visible{background:#f5f6f8;box-shadow:inset 0 0 0 1px var(--navy)}#filters,#programmes{scroll-margin-top:12px}.stats strong{display:block;font-size:22px;color:var(--navy);line-height:1.2}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
@@ -54,7 +74,7 @@ h1{font-size:36px;line-height:1.2;margin:0 0 12px;color:var(--navy)}
 .filters input:focus,.filters select:focus{outline:2px solid var(--gold);outline-offset:0}
 .resbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 0 6px;color:var(--muted);font-size:14px}
 .resbar strong{color:var(--navy)}.linkbtn{background:none;border:0;color:var(--navy);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;padding:0}
-.call{display:grid;grid-template-columns:96px 1fr;gap:18px;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:0 0 14px;background:#fff}
+.call{display:grid;grid-template-columns:96px 1fr;gap:18px;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:0 0 14px;background:#fff}.call>*{min-width:0}.call h3,.call p,.call .facts{overflow-wrap:anywhere}
 .call[hidden]{display:none}
 .date{background:var(--navy);color:#fff;border-radius:8px;text-align:center;padding:10px 6px;align-self:start}
 .date small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#dbe2f5}
@@ -88,28 +108,30 @@ h1{font-size:36px;line-height:1.2;margin:0 0 12px;color:var(--navy)}
 @media(max-width:860px){.grid3{grid-template-columns:1fr}}
 footer.site{background:var(--navy);color:#dbe2f5;font-size:14px;margin-top:40px}footer.site .wrap{padding:28px 20px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}footer.site a{color:#fff}
 @media(max-width:860px){.filters .wrap{grid-template-columns:1fr 1fr}.filters .q{grid-column:1/-1}.filters{position:static}}
-@media(max-width:640px){h1{font-size:28px}.top-links{display:flex;overflow-x:auto;width:100%;padding-bottom:6px}.top-links a{margin:0 14px 0 0;white-space:nowrap}.call{grid-template-columns:72px 1fr;gap:12px;padding:14px}.date b{font-size:18px}}
+@media(max-width:640px){h1{font-size:28px}.top-links{display:flex;overflow-x:auto;width:100%;padding-bottom:6px}.top-links a{margin:0 14px 0 0;white-space:nowrap}.call{grid-template-columns:72px 1fr;gap:12px;padding:14px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stats a{padding:10px 12px}.date b{font-size:18px}}
 """
 
 JS = r"""(function(){
 var $=function(s){return document.querySelector(s)},cards=[].slice.call(document.querySelectorAll('.call')),
-q=$('#f-q'),st=$('#f-status'),pg=$('#f-prog'),dl=$('#f-dl'),tp=$('#f-type'),count=$('#count'),empty=$('#empty'),list=$('#list');
+q=$('#f-q'),st=$('#f-status'),pg=$('#f-prog'),dl=$('#f-dl'),tp=$('#f-type'),count=$('#count'),empty=$('#empty'),list=$('#list'),more=$('#more'),LIM=innerWidth<700?15:25,lim=LIM;
 if(!q)return;
 var today=new Date();today.setHours(0,0,0,0);
 cards.forEach(function(c){var d=c.getAttribute('data-deadline');if(d){var days=Math.round((new Date(d+'T00:00:00')-today)/864e5);c.setAttribute('data-days',days);
  var b=c.querySelector('.left');if(b&&c.getAttribute('data-status')==='open'){b.textContent=days<=0?'Closes today':days===1?'Closes tomorrow':'Closes in '+days+' days';b.hidden=false;if(days<=15)b.classList.add('urg');}}});
 function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
-function apply(){var words=norm(q.value).split(/\s+/).filter(Boolean),n=0,s=st.value,p=pg?pg.value:'',w=dl.value,t=tp.value;
+function apply(e){if(e)lim=LIM;var words=norm(q.value).split(/\s+/).filter(Boolean),n=0,s=st.value,p=pg?pg.value:'',w=dl.value,t=tp.value;
  cards.forEach(function(c){var ok=(s==='all'||c.getAttribute('data-status')===s)&&(!p||c.getAttribute('data-prog')===p)&&(!t||c.getAttribute('data-kind')===t);
   if(ok&&w){var days=c.getAttribute('data-days');ok=days!==null&&+days>=0&&+days<=+w;}
   if(ok&&words.length){var h=c._h||(c._h=norm(c.textContent));ok=words.every(function(x){return h.indexOf(x)>-1});}
-  c.hidden=!ok;if(ok)n++;});
+  c.hidden=!(ok&&n<lim);if(ok)n++;});
  count.textContent=n;empty.hidden=n>0;
+ if(more){more.hidden=n<=lim;more.textContent='Show '+Math.min(50,n-lim)+' more ('+(n-lim)+' not shown yet)';}
  var u=new URLSearchParams();if(q.value)u.set('q',q.value);if(s!=='open')u.set('status',s);if(p)u.set('programme',p);if(w)u.set('closing',w);if(t)u.set('type',t);
  history.replaceState(null,'',(u.toString()?'?'+u:location.pathname));}
 var u=new URLSearchParams(location.search);if(u.get('q'))q.value=u.get('q');if(u.get('status'))st.value=u.get('status');if(pg&&u.get('programme'))pg.value=u.get('programme');if(u.get('closing'))dl.value=u.get('closing');if(u.get('type'))tp.value=u.get('type');
 [q,st,pg,dl,tp].forEach(function(e){if(e)e.addEventListener(e===q?'input':'change',apply)});
-$('#reset').addEventListener('click',function(){q.value='';st.value='open';if(pg)pg.value='';dl.value='';tp.value='';apply();});
+if(more)more.addEventListener('click',function(){lim+=50;apply();});
+$('#reset').addEventListener('click',function(){lim=LIM;q.value='';st.value='open';if(pg)pg.value='';dl.value='';tp.value='';apply();});
 apply();})();
 """
 
@@ -242,6 +264,72 @@ def page_ld(title, desc, path, jsonld=None):
     return lds
 
 
+TITLE_MAX = 65
+
+
+def _cut(text, limit):
+    """Cut text to limit characters on a word boundary, with an ellipsis."""
+    if len(text) <= limit:
+        return text
+    cut = text[:limit - 1].rsplit(" ", 1)[0].rstrip(" ,.;:·–-(")
+    return cut + "…"
+
+
+def _short_title(title, ident=""):
+    """Google shows about 60-65 characters of a title: keep the call name, drop the brand and the legal preamble
+    of official Spanish titles, fold ALL-CAPS titles."""
+    t = re.sub(r"\s*\|\s*Ullswater Investments.*$", "", title).strip()
+    suffix = ""
+    m = re.match(r"^(.*?)\s*\(([^()]*)\): deadline, budget and potential partners$", t)
+    if m:
+        t = m.group(1)
+        suffix = f" ({m.group(2)})" if len(m.group(2)) <= 22 else ""
+    m = re.match(r"^(.*) · (Ayuda .*)$", t)
+    if m:
+        t, suffix = m.group(1), " · " + m.group(2)
+        pre = re.search(r"\b(?:por (?:la|el) )?que (?:se )?(?:aprueban?|convocan?|establecen?|regulan?),?\s+(?:para el ejercicio \d{4},?\s+)?(?:(?:las?|los?|el)\s+)?", t, re.I)
+        if pre and len(t) - pre.end() > 20:
+            t = t[pre.end():]
+        elif re.match(r"(?:resoluci[oó]n|orden|acuerdo|decreto|extracto)\b", t, re.I):
+            k = re.search(r"\bconvocatoria\b", t, re.I)
+            if k and len(t) - k.start() > 20:
+                t = t[k.start():]
+        t = t.rstrip(". ")
+    letters = [ch for ch in t if ch.isalpha()]
+    if letters and sum(ch.isupper() for ch in letters) / len(letters) > 0.6:
+        t = t.lower()
+    t = t[:1].upper() + t[1:]
+    if ident:
+        suffix = f" ({ident})"
+    if len(t) + len(suffix) > TITLE_MAX and TITLE_MAX - len(suffix) < 45 and not ident:
+        suffix = ""
+    return _cut(t, TITLE_MAX - len(suffix)) + suffix
+
+
+def trim_titles(site):
+    """Item 54/55 of the audit: every <title> within TITLE_MAX characters and no two pages with the same title.
+    The h1, og:title and description keep the full official title."""
+    pages = {}
+    for f in site.rglob("index.html"):
+        s = f.read_text(encoding="utf-8")
+        m = re.search(r"<title>(.*?)</title>", s, re.S)
+        if m:
+            pages[f] = (s, m)
+    new = {f: _short_title(html.unescape(m.group(1))) for f, (s, m) in pages.items()}
+    seen = {}
+    for f, t in new.items():
+        seen.setdefault(t, []).append(f)
+    for t, fs in seen.items():
+        if len(fs) > 1:
+            for f in fs:
+                new[f] = _short_title(html.unescape(pages[f][1].group(1)), f.parent.name.upper())
+    for f, (s, m) in pages.items():
+        if new[f] != html.unescape(m.group(1)):
+            f.write_text(s[:m.start(1)] + escape(new[f]) + s[m.end(1):], encoding="utf-8")
+    over = sum(len(t) > TITLE_MAX for t in new.values())
+    print(f"  titles: {len(new)} pages, {over} over {TITLE_MAX} characters, {len(new) - len(set(new.values()))} repeated")
+
+
 def page(title, desc, path, body, jsonld=None, lang="en"):
     canon = BASE + path
     lds = page_ld(title, desc, path, jsonld)
@@ -251,18 +339,18 @@ def page(title, desc, path, body, jsonld=None, lang="en"):
                 x["inLanguage"] = lang
     ld = f'<script type="application/ld+json">{json.dumps(lds, ensure_ascii=False)}</script>'
     return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{escape(title)}</title><meta name="description" content="{escape(desc)}"><link rel="canonical" href="{canon}">
+<title>{escape(title)}</title><meta name="description" content="{escape(desc)}"><link rel="canonical" href="{canon}"><link rel="alternate" hreflang="{lang}" href="{canon}"><link rel="alternate" hreflang="x-default" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{canon}"><meta property="og:site_name" content="Ullswater Investments · EU Funding Advisors">
 <meta property="og:image" content="{OG_IMAGE}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{OG_IMAGE}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23233567'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='%23c9a646'%3EU%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+{FONT_HEAD}
 <link rel="alternate" type="application/json" href="/data/calls.json" title="EU funding calls (JSON)">
 <style>{CSS}</style>{ld}</head><body>
 <header class="site"><div class="wrap"><a class="brand" href="/">Ullswater Investments <span>· EU Funding Calls</span></a>
 <nav class="top-links" aria-label="Ullswater Investments sites">{NETWORK_HTML}</nav></div></header>
 {body}
 <footer class="site"><div class="wrap"><div><strong>Ullswater Investments · EU Funding Advisors</strong><br>Madrid: Calle Ramírez de Arellano 17, 28043 Madrid · Brussels: Square de Meeûs 37, 1000 Brussels</div>
-<div>Data: <a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home" target="_blank" rel="noopener">EU Funding &amp; Tenders Portal</a> (European Commission), refreshed weekly.<br>Always check the official call page before applying.</div>
+<div>Data: <a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home" target="_blank" rel="noopener">EU Funding &amp; Tenders Portal</a> (European Commission), refreshed every day.<br>Always check the official call page before applying.</div>
 <div><a href="{MAIN}">ullswaterinvestments.com</a> · <a href="https://www.linkedin.com/company/ullswater-investments" target="_blank" rel="noopener me">LinkedIn</a> · <a href="https://www.youtube.com/@ullswaterinvestments" target="_blank" rel="noopener me">YouTube</a> · <a href="/data/calls.json">JSON</a> · © {date.today().year}</div></div></footer>
 <script src="/assets/ficha.js" defer></script><script src="/assets/app.js" defer></script>{ai_pages.CHAT_WIDGET}</body></html>"""
 
@@ -300,7 +388,7 @@ def listing(calls):
     return (f'<div class="wrap"><div class="resbar"><span><strong id="count">{len(calls)}</strong> funding opportunities match your filters</span>'
             f'<button class="linkbtn" id="reset" type="button">Reset filters</button></div><div id="list">'
             + "".join(card(c) for c in calls)
-            + '</div><div class="empty" id="empty" hidden>No calls match these filters. Try “Open + forthcoming” or a broader keyword.</div>'
+            + '</div><button class="showmore" id="more" type="button" hidden></button><div class="empty" id="empty" hidden>No calls match these filters. Try “Open + forthcoming” or a broader keyword.</div>'
             f'<div class="cta"><div><strong>Not sure which call fits your project?</strong><p>Ullswater Investments matches your company with the right EU instrument and builds the proposal with you.</p></div><a class="btn" href="{MAIN}/eu-fund-matching">EU Fund Matching →</a></div>')
 
 
@@ -395,6 +483,7 @@ def main():
     for old in ("call", "programme", "closing-soon", "partners", "finder", "tools", "alerts", "directory", "spain", "review", "theme", "data/t"):  # drop pages of calls that have closed
         shutil.rmtree(SITE / old, ignore_errors=True)
     (SITE / "assets").mkdir(parents=True, exist_ok=True)
+    copy_fonts(SITE)
     (SITE / "assets" / "app.js").write_text(JS, encoding="utf-8")
     import ficha_widget
     (SITE / "assets" / "ficha.js").write_text(ficha_widget.JS, encoding="utf-8")  # email-verified PDF factsheet download
@@ -403,10 +492,10 @@ def main():
     chips = "".join(f'<a href="/programme/{slug(c)}/">{escape(label(c, ""))}<b>{n}</b></a>' for c, n in progs)
     hero = f"""<main><section class="hero"><div class="wrap"><p class="kicker">EU Funding Calls · updated {upd_s}</p>
 <h1>Open EU funding calls 2026–2027</h1>
-<p class="lead">Every open and forthcoming EU grant and cascade-funding call from the European Commission's Funding &amp; Tenders Portal, in one searchable list. Filter by programme, deadline or keyword. Refreshed automatically every week.</p>
+<p class="lead">Every open and forthcoming EU grant and cascade-funding call from the European Commission's Funding &amp; Tenders Portal, in one searchable list. Filter by programme, deadline or keyword. Refreshed automatically every day.</p>
 <ul class="stats"><li><a href="/open/"><strong>{stats['open']}</strong>calls open now</a></li><li><a href="/forthcoming/"><strong>{stats['forthcoming']}</strong>forthcoming calls</a></li><li><a href="/closing-soon/"><strong>{len(soon30)}</strong>closing in 30 days</a></li><li><a href="/programmes/"><strong>{stats['programmes']}</strong>EU programmes</a></li></ul>
 <div class="actions"><a class="btn" href="{MAIN}/eu-fund-matching">Find the right call for my project</a><a class="btn ghost" href="/closing-soon/">Deadlines in the next 30 days</a></div>
-<nav class="chips" id="programmes" aria-label="Programmes">{chips}</nav></div></section>"""
+<p style="margin:22px 0 0;font-size:14px;color:var(--muted)">Calls per programme, open and forthcoming together:</p><nav class="chips" id="programmes" aria-label="Programmes">{chips}</nav></div></section>"""
     about = """<section class="about"><h2>About this list</h2><p>The list is built from the European Commission's public Funding &amp; Tenders Portal search service and refreshed every Monday. Calls whose deadlines have passed are removed automatically, even if the portal still flags them as open. “Open” means you can submit now; “forthcoming” means the call has been announced but is not yet open. Budgets are the indicative topic budgets published by the Commission. Always read the official call documents before applying.</p></section></div></main>"""
 
     title = f"Open EU funding calls {upd.year}–{upd.year + 1}: {stats['open']} open, {stats['forthcoming']} forthcoming | Ullswater Investments"
@@ -578,7 +667,7 @@ def main():
             print(f"  warning: call {c['id']} extracted content skipped ({err})")
             body = extra_pages.spain_call_html(c, None, money, fmt_date)
         (SITE / "spain" / c["id"] / "index.html").write_text(
-            page(f"{c['title'][:110]} · Ayuda {('estatal' if c.get('level') == 'State' else c.get('region', ''))} | Ullswater Investments", dsc, path,
+            page(f"{c['title']} · Ayuda {('estatal' if c.get('level') == 'State' else c.get('region', ''))} | Ullswater Investments", dsc, path,
                  nav(progs, "spain") + body, ld, lang="es"), encoding="utf-8")
         urls.append(path)
     print(f"  Spanish call pages: {len(spain['calls'])} ({sum(1 for c in spain['calls'] if c['id'] in spain_x)} with full content)")
@@ -622,6 +711,7 @@ def main():
     (SITE / ".nojekyll").write_text("", encoding="utf-8")
     (SITE / "404.html").write_text(page("Page not found | Ullswater Investments EU Funding Calls", "Page not found.", "/404.html",
         '<main><section class="hero"><div class="wrap"><h1>Page not found</h1><p class="lead">The call you are looking for may have closed.</p><div class="actions"><a class="btn" href="/">See all open calls</a></div></div></section></main>'), encoding="utf-8")
+    trim_titles(SITE)
     print(f"Built {len(urls)} pages, {len(calls)} calls")
 
 

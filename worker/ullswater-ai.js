@@ -43,6 +43,41 @@ const RETENTION_MONTHS = 12; // questions log kept 12 months (purged daily by th
 const HITS = new Map(); // best-effort per-isolate rate limit
 // test mode: requests carrying header X-QA-Key equal to the QA_KEY secret skip the visitor limits and the daily Claude cap,
 // and are logged with engine "<engine>-qa" so they never count against the 400 daily Claude answers
+// Audit item 89: daily copy of the assistant's D1 database to the private R2 bucket ullswater-ai-copias-eu (EU jurisdiction,
+// not public). One gzipped NDJSON file per table under d1/<date>/, plus manifest.json; copies older than BACKUP_DAYS are removed.
+// Runs from the every-30-minutes cron when today's manifest is missing, so a failed run is retried in half an hour.
+const BACKUP_DAYS = 35;
+const BACKUP_SKIP = /^(sqlite_|_cf_|d1_)|^(hits|topic_cache)$/;  // internal tables and 2-day caches
+async function backupD1(env) {
+  if (!env.BACKUP || !env.DB) return;
+  const day = new Date().toISOString().slice(0, 10);
+  if (await env.BACKUP.head(`d1/${day}/manifest.json`)) return;
+  const { results: tabs } = await env.DB.prepare("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name").all();
+  const manifest = { date: day, started: new Date().toISOString(), tables: {} };
+  for (const { name } of tabs) {
+    if (BACKUP_SKIP.test(name)) continue;
+    const lines = [];
+    for (let off = 0; ; off += 2000) {
+      const { results } = await env.DB.prepare(`SELECT * FROM "${name.replace(/"/g, '""')}" LIMIT 2000 OFFSET ?1`).bind(off).all();
+      for (const r of results) lines.push(JSON.stringify(r));
+      if (results.length < 2000) break;
+    }
+    const gz = new Response(new Blob([lines.join("\n")]).stream().pipeThrough(new CompressionStream("gzip")));
+    await env.BACKUP.put(`d1/${day}/${name}.ndjson.gz`, await gz.arrayBuffer(), { httpMetadata: { contentType: "application/x-ndjson", contentEncoding: "gzip" } });
+    manifest.tables[name] = lines.length;
+  }
+  manifest.finished = new Date().toISOString();
+  await env.BACKUP.put(`d1/${day}/manifest.json`, JSON.stringify(manifest, null, 1), { httpMetadata: { contentType: "application/json" } });
+  const limit = new Date(Date.now() - BACKUP_DAYS * 86400e3).toISOString().slice(0, 10);
+  let cursor;
+  do {
+    const l = await env.BACKUP.list({ prefix: "d1/", cursor });
+    const old = l.objects.map(o => o.key).filter(k => k.slice(3, 13) < limit);
+    if (old.length) await env.BACKUP.delete(old);
+    cursor = l.truncated ? l.cursor : undefined;
+  } while (cursor);
+  console.log("backup " + day + ": " + JSON.stringify(manifest.tables));
+}
 const QA_REQS = new WeakSet();
 function isQA(req, env) {
   const k = req.headers.get("X-QA-Key") || "", s = env.QA_KEY || "";
@@ -63,6 +98,107 @@ function cors(req) {
 function json(data, req, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...cors(req) } });
 }
+// ---------------------------------------------------------------------------------------------------------------
+// Audit Dec 2026, items 31, 38 and 66: /evento counts clicks (book a meeting, talk to an expert, topic chips) with the page
+// they come from, without cookies or personal data. Sent with navigator.sendBeacon (text/plain body, so no preflight).
+// Monthly view (D1 console): SELECT type, site, substr(ts,1,7) m, COUNT(*) n FROM eventos GROUP BY 1,2,3 ORDER BY m DESC, n DESC;
+const EVENT_TYPES = new Set(["reunion", "experto_chat", "tema", "presentate", "contacto", "alerta", "diagnostico", "lead_ok"]);
+async function evento(req, env) {
+  const b = JSON.parse(await req.text().catch(() => "{}") || "{}");
+  const type = String(b.type || "").slice(0, 30);
+  if (!EVENT_TYPES.has(type)) return json({ error: "Unknown event" }, req, 400);
+  const clean = (v, n) => String(v || "").replace(/[\u0000-\u001f]/g, " ").slice(0, n);
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS eventos (id INTEGER PRIMARY KEY AUTOINCREMENT, ts TEXT DEFAULT (datetime('now')), type TEXT, site TEXT, page TEXT, ref TEXT, sid TEXT, lang TEXT, country TEXT)").run();
+  await env.DB.prepare("INSERT INTO eventos (type, site, page, ref, sid, lang, country) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)")
+    .bind(type, clean(b.site, 20), clean(b.page, 300), clean(b.ref, 200), clean(b.sid, 20).replace(/[^a-z0-9]/gi, ""), clean(b.lang, 5), (req.cf && req.cf.country) || null).run();
+  return json({ ok: true }, req);
+}
+
+// CRM-1..8 (doc «Cambios GitHub Pages y Cloudflare», Dec 2026): POST /lead receives every web form (contact, diagnosis,
+// «Bid with our support», alerts, chat). It always stores the lead in D1 first (table leads), answers at once and then, only
+// when the Microsoft Graph secrets exist, creates the person in the «Contactos» list of the CRM (Microsoft Lists). Leads not yet
+// sent stay «pendiente» and the cron retries them. Without consent the request is kept but no commercial contact is created.
+// Secrets: GRAPH_TENANT_ID, GRAPH_CLIENT_ID, GRAPH_CLIENT_SECRET (Entra app with Sites.Selected on the CRM site only),
+// CRM_SITE_ID, CRM_LIST_CONTACTOS; optional TURNSTILE_SECRET. Optional var CRM_FIELDS: JSON map of our keys to the internal
+// column names of the list (SharePoint internal names differ from the display names when they have accents or spaces).
+const LEAD_TYPES = { contacto: "Formulario contacto", reunion: "Reserva reunión", presentate: "Formulario contacto", diagnostico: "Diagnóstico gratuito",
+  alerta: "Alertas/boletín", experto_chat: "Chat IA", alta_ti: "Otro" };
+const CRM_DEFAULT_FIELDS = { email: "Email", telefono: "Telefono", empresa: "EmpresaTextoWeb", idioma: "Idioma", origen: "Origen", estado: "Estado",
+  mensaje: "MensajeResumen", pagina: "PaginaOrigen", fecha: "FechaEntrada", consent: "ConsentimientoRGPD", consentFecha: "FechaConsentimiento", externo: "IDExterno" };
+async function lead(req, env, ctx) {
+  const b = await req.json().catch(() => ({}));
+  if (String(b.website || "")) return json({ ok: true }, req); // honeypot: bots fill the hidden field
+  const clean = (v, n) => String(v || "").replace(/[\u0000-\u0008\u000b-\u001f]/g, " ").trim().slice(0, n);
+  const tipo = clean(b.tipo, 20), email = clean(b.email, 200).toLowerCase(), nombre = clean(b.nombre, 120);
+  if (!LEAD_TYPES[tipo]) return json({ error: "Unknown form" }, req, 400);
+  if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) return json({ error: "Please write a valid email." }, req, 400);
+  if (b.consentimiento !== true) return json({ error: "Please accept the privacy policy." }, req, 400);
+  if (env.TURNSTILE_SECRET) {
+    const fd = new FormData(); fd.append("secret", env.TURNSTILE_SECRET); fd.append("response", String(b.turnstile_token || ""));
+    fd.append("remoteip", req.headers.get("CF-Connecting-IP") || "");
+    const v = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: fd }).then(r => r.json()).catch(() => ({}));
+    if (!v.success) return json({ error: "Please confirm you are not a robot and try again." }, req, 400);
+  }
+  const id = crypto.randomUUID(), now = new Date().toISOString();
+  const utm = ["utm_source", "utm_medium", "utm_campaign"].map(k => clean(b[k], 80)).join("|");
+  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS leads (id TEXT PRIMARY KEY, creado TEXT NOT NULL, tipo TEXT NOT NULL, nombre TEXT, email TEXT NOT NULL,
+    empresa TEXT, telefono TEXT, mensaje TEXT, idioma TEXT, pagina_origen TEXT, referrer TEXT, utm TEXT, licitacion_id TEXT, convocatoria_id TEXT,
+    sesion_chat TEXT, diagnostico TEXT, consentimiento INTEGER NOT NULL, version_texto_legal TEXT, country TEXT,
+    estado_crm TEXT NOT NULL DEFAULT 'pendiente', crm_id TEXT, intentos INTEGER DEFAULT 0, ultimo_error TEXT)`).run();
+  await env.DB.prepare(`INSERT INTO leads (id, creado, tipo, nombre, email, empresa, telefono, mensaje, idioma, pagina_origen, referrer, utm, licitacion_id,
+    convocatoria_id, sesion_chat, diagnostico, consentimiento, version_texto_legal, country) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,1,?17,?18)`)
+    .bind(id, now, tipo, nombre, email, clean(b.empresa, 160), clean(b.telefono, 40), clean(b.mensaje, 4000), clean(b.idioma, 5), clean(b.pagina_origen, 300),
+      clean(b.referrer, 300), utm, clean(b.licitacion_id, 60), clean(b.convocatoria_id, 60), clean(b.sesion_chat, 20).replace(/[^a-z0-9]/gi, ""),
+      clean(typeof b.diagnostico === "string" ? b.diagnostico : JSON.stringify(b.diagnostico || ""), 4000), clean(b.version_texto_legal, 20),
+      (req.cf && req.cf.country) || null).run();
+  ctx.waitUntil(syncLeads(env, id).catch(e => console.log("lead sync: " + (e.message || e))));
+  return json({ ok: true, id }, req);
+}
+let GRAPH_TOKEN = null;
+async function graphToken(env) {
+  if (GRAPH_TOKEN && GRAPH_TOKEN.exp > Date.now() + 60000) return GRAPH_TOKEN.t;
+  const body = new URLSearchParams({ client_id: env.GRAPH_CLIENT_ID, client_secret: env.GRAPH_CLIENT_SECRET, scope: "https://graph.microsoft.com/.default", grant_type: "client_credentials" });
+  const r = await fetch(`https://login.microsoftonline.com/${env.GRAPH_TENANT_ID}/oauth2/v2.0/token`, { method: "POST", body });
+  const j = await r.json(); if (!j.access_token) throw new Error("token " + r.status);
+  GRAPH_TOKEN = { t: j.access_token, exp: Date.now() + (j.expires_in || 3000) * 1000 };
+  return GRAPH_TOKEN.t;
+}
+async function syncLeads(env, onlyId) {
+  if (!env.DB || !env.GRAPH_TENANT_ID || !env.GRAPH_CLIENT_ID || !env.GRAPH_CLIENT_SECRET || !env.CRM_SITE_ID || !env.CRM_LIST_CONTACTOS) return 0;
+  const F = { ...CRM_DEFAULT_FIELDS, ...(() => { try { return JSON.parse(env.CRM_FIELDS || "{}"); } catch (e) { return {}; } })() };
+  const rows = onlyId
+    ? (await env.DB.prepare("SELECT * FROM leads WHERE id = ?1 AND estado_crm != 'enviado'").bind(onlyId).all()).results
+    : (await env.DB.prepare("SELECT * FROM leads WHERE estado_crm != 'enviado' AND intentos < 20 ORDER BY creado LIMIT 25").all()).results;
+  if (!rows || !rows.length) return 0;
+  const tok = await graphToken(env), base = `https://graph.microsoft.com/v1.0/sites/${env.CRM_SITE_ID}/lists/${env.CRM_LIST_CONTACTOS}/items`;
+  const H = { Authorization: "Bearer " + tok, "Content-Type": "application/json", Prefer: "HonorNonIndexedQueriesWarningMayFailRandomly" };
+  let n = 0;
+  for (const x of rows) {
+    try {
+      const q = `${base}?$filter=fields/${F.email} eq '${x.email.replace(/'/g, "''")}'&$select=id&$top=1`;
+      const found = await fetch(q, { headers: H }).then(r => r.json());
+      const msg = [x.mensaje, x.licitacion_id && "Licitación: " + x.licitacion_id, x.convocatoria_id && "Convocatoria: " + x.convocatoria_id,
+        x.sesion_chat && "Chat: " + x.sesion_chat, x.diagnostico && "Diagnóstico: " + x.diagnostico].filter(Boolean).join("\n");
+      let crmId;
+      if (found.value && found.value.length) {
+        crmId = found.value[0].id; // already in the CRM: leave the person as it is, record the new request in the message
+        await fetch(`${base}/${crmId}/fields`, { method: "PATCH", headers: H, body: JSON.stringify({ [F.mensaje]: `[${x.creado.slice(0, 10)} · ${LEAD_TYPES[x.tipo]}] ${msg}`.slice(0, 60000) }) });
+      } else {
+        const fields = { Title: x.nombre || x.email, [F.email]: x.email, [F.telefono]: x.telefono || undefined, [F.empresa]: x.empresa || undefined,
+          [F.idioma]: (x.idioma || "es").toUpperCase().slice(0, 2), [F.origen]: LEAD_TYPES[x.tipo], [F.estado]: "Nuevo", [F.mensaje]: msg || undefined,
+          [F.pagina]: x.pagina_origen || undefined, [F.fecha]: x.creado, [F.consent]: true, [F.consentFecha]: x.creado, [F.externo]: x.id };
+        const r = await fetch(base, { method: "POST", headers: H, body: JSON.stringify({ fields }) });
+        const j = await r.json(); if (!r.ok) throw new Error("graph " + r.status + " " + JSON.stringify(j.error || j).slice(0, 200));
+        crmId = j.id;
+      }
+      await env.DB.prepare("UPDATE leads SET estado_crm = 'enviado', crm_id = ?2, ultimo_error = NULL WHERE id = ?1").bind(x.id, String(crmId || "")).run(); n++;
+    } catch (e) {
+      await env.DB.prepare("UPDATE leads SET estado_crm = 'error', intentos = intentos + 1, ultimo_error = ?2 WHERE id = ?1").bind(x.id, String(e.message || e).slice(0, 300)).run();
+    }
+  }
+  return n;
+}
+
 let PREVIEW_SVC = null; // service binding to the tenders preview Worker: a Worker cannot fetch another workers.dev Worker of the same account by URL
 async function getJSON(url, ttl = 3600) {
   const r = PREVIEW_SVC && url.startsWith(TENDERS_PREVIEW) ? await PREVIEW_SVC.fetch(url) : await fetch(url, { cf: { cacheTtl: ttl, cacheEverything: true } });
@@ -120,8 +256,9 @@ function logQuestion(req, env, ctx, b, r, t0) {
   sheetLog(req, env, ctx, b, r, t0);
 }
 
-// ---- Copy of every chat exchange to Ullswater's Google Sheet ("Conversaciones de los chats de la web") ----
-// Secret CHAT_LOG_URL = the Apps Script web app URL with ?k=<key> (see worker/chat-log/README.md). Without it nothing is sent.
+// ---- Copy of every chat exchange for Ullswater's Google Sheet ("Conversaciones de los chats de la web") ----
+// Each exchange is stored in the D1 table chat_log (12 months); the sheet's Apps Script reads new rows every 10 minutes
+// from GET /chatlog?after=<id>&k=<key> (key in the D1 table config, k = 'chatlog_key'). See worker/chat-log/README.md.
 // Anonymous: random conversation code from the widget, no IP; emails, phone numbers and ID numbers are removed first.
 const PII = [[/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, "[email]"], [/\+?\d[\d ().-]{7,}\d/g, "[teléfono]"], [/\b\d{8}[A-HJ-NP-TV-Z]\b/gi, "[DNI]"], [/\b[XYZ]\d{7}[A-Z]\b/gi, "[NIE]"], [/\b[A-Z]{2}\d{2}(?: ?[\dA-Z]{4}){4,7}\b/g, "[IBAN]"]];
 function scrub(t, max) {
@@ -155,7 +292,7 @@ function topicOf(b, r, pi) {
   return "General";
 }
 function sheetLog(req, env, ctx, b, r, t0) {
-  if (!env.CHAT_LOG_URL || QA_REQS.has(req) || (b.page && b.page.site === "benchmark")) return;
+  if (!env.DB || QA_REQS.has(req) || (b.page && b.page.site === "benchmark")) return;
   const pi = pageInfo(b), p = b.page || {}, tools = (r && r.tools) || [];
   const lead = tools.includes("contact_expert") || /contratar|presupuesto|reuni[oó]n|ayuda para presentar|help (me )?(to )?(apply|bid)|book a meeting|\bquote\b/i.test(String(b.q || ""));
   const row = { ts: new Date().toISOString(), sid: String(b.sid || "").replace(/[^a-z0-9]/gi, "").slice(0, 20), turn: Math.floor((Array.isArray(b.history) ? b.history.length : 0) / 2) + 1,
@@ -163,9 +300,23 @@ function sheetLog(req, env, ctx, b, r, t0) {
     title: String(p.title || "").slice(0, 200), code: String(pi.code).slice(0, 60), topic: topicOf(b, r, pi), q: scrub(b.q, 3000), a: scrub(r && r.answer, 40000),
     sources: ((r && r.sources) || []).map(x => x.id || x.url || "").filter(Boolean).slice(0, 12).join(", "), engine: (r && r.engine) || "",
     secs: Math.round((Date.now() - t0) / 100) / 10, error: (r && r.error) || "", lead: lead ? "Sí" : "" };
-  const w = fetch(env.CHAT_LOG_URL, { method: "POST", redirect: "manual", headers: { "Content-Type": "application/json" }, body: JSON.stringify(row) })
-    .catch(e => console.log("sheet log: " + (e.message || e)));
+  const w = env.DB.prepare("INSERT INTO chat_log (ts, row) VALUES (datetime('now'), ?1)").bind(JSON.stringify(row)).run()
+    .catch(e => console.log("chat log: " + (e.message || e)));
   if (ctx && ctx.waitUntil) ctx.waitUntil(w);
+}
+async function chatLogExport(req, env) {
+  // GET /chatlog?after=<id>&k=<key>: up to 500 rows newer than <id>, for the Google Sheet's Apps Script
+  const u = new URL(req.url), k = u.searchParams.get("k") || "", after = Math.max(0, parseInt(u.searchParams.get("after") || "0", 10) || 0);
+  const no = () => new Response(JSON.stringify({ error: "Not allowed" }), { status: 403, headers: { "Content-Type": "application/json" } });
+  if (!env.DB || k.length < 20) return no();
+  const c = await env.DB.prepare("SELECT v FROM config WHERE k = 'chatlog_key'").first().catch(() => null);
+  const want = new TextEncoder().encode(String((c && c.v) || "")), got = new TextEncoder().encode(k);
+  if (!want.length || want.length !== got.length) return no();
+  let diff = 0; for (let i = 0; i < want.length; i++) diff |= want[i] ^ got[i];
+  if (diff) return no();
+  const r = await env.DB.prepare("SELECT id, row FROM chat_log WHERE id > ?1 ORDER BY id LIMIT 500").bind(after).all();
+  const rows = (r.results || []).map(x => { let o = {}; try { o = JSON.parse(x.row); } catch (e) {} return { id: x.id, ...o }; });
+  return new Response(JSON.stringify({ rows }), { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
 }
 
 async function llm(env, system, user, maxTokens) {
@@ -679,6 +830,9 @@ function kbFilters(a, t, binds, fts) {
   if (a.region) { w.push(`${t}.comunidad LIKE ?`); binds.push(`%${String(a.region).slice(0, 40)}%`); }
   if (a.buyer) { w.push(`${t}.organismo_n LIKE ?`); binds.push(`%${kbNorm(a.buyer).slice(0, 60)}%`); }
   if (a.it_family) { w.push(`${t}.familias LIKE ?`); binds.push(`%${String(a.it_family).slice(0, 20)}%`); }
+  const cpv = String(a.cpv || "").replace(/\D/g, "").slice(0, 8);
+  if (cpv) { w.push(`${t}.cpv LIKE ?`); binds.push(cpv + "%"); }
+  if (["works", "services", "supplies"].includes(a.contract_type)) { w.push(`${t}.tipo = ?`); binds.push(a.contract_type); }
   if (t === "l") {
     if (a.province) { w.push("l.provincia LIKE ?"); binds.push(`%${String(a.province).slice(0, 40)}%`); }
     if (a.level) { w.push("l.nivel = ?"); binds.push(String(a.level)); }
@@ -703,7 +857,7 @@ async function kbMeta(env) {
   KB_META = { at: Date.now(), v };
   return v;
 }
-const KB_SCOPE = "Coverage: Spanish public tenders whose CPV or title is IT / digital services (informática, telecomunicaciones, software, ciberseguridad, servicios digitales), published 2019-2026, all administrations, with their award results; plus the AI reading of the evaluation reports of the larger ones, and Hacienda's centralised purchasing (contratos basados DGRCC). Tenders of other sectors (works, cleaning, health...) are not in this base yet: for those use search_tenders_spain (open tenders only).";
+const KB_SCOPE = "Coverage: ALL Spanish public tenders (every sector: works, services, supplies; IT ones also tagged with an IT family) published 2019-2026 on the Plataforma de Contratación del Sector Público and the regional platforms it aggregates, all administrations, with their award results per lot (winner, amount, discount, number of offers); plus the AI reading of the evaluation reports of the larger IT ones, and Hacienda's centralised purchasing (contratos basados DGRCC). Minor contracts (contratos menores) are not included. Use cpv and contract_type to narrow a sector.";
 
 async function kbSearch(env, a) {
   const lim = Math.min(Math.max(a.limit || 10, 1), 20), binds = [];
@@ -788,7 +942,7 @@ async function kbCompany(env, a) {
 async function kbTender(env, a) {
   const id = String(a.id || "").trim();
   const l = (await kbAll(env, "SELECT * FROM kb_lic WHERE id = ?", [id]))[0];
-  if (!l) return { error: "Tender " + id + " is not in the base (only IT / digital tenders 2019-2026)." };
+  if (!l) return { error: "Tender " + id + " is not in the base (Spanish tenders first published 2019-2026 on the Plataforma de Contratación and the regional platforms; minor contracts are not included)." };
   const [adj, ofe, ia] = await Promise.all([kbAll(env, "SELECT * FROM kb_adj WHERE lic = ?", [id]), kbAll(env, "SELECT * FROM kb_ofe WHERE lic = ? ORDER BY lote, posicion", [id]),
     kbAll(env, "SELECT * FROM kb_ia WHERE lic = ?", [id])]);
   const x = ia[0] || {};
@@ -833,11 +987,12 @@ async function kbCompetition(env, a) {
   const q = kbFts(text, true);
   if (!q) return { error: "Give the tender id (from search_tenders_spain or search_past_tenders_spain) or a short description in query." };
   const buyerN = t ? t.organismo_n : a.buyer ? kbNorm(a.buyer) : null, prov = t ? t.provincia : null, me = t ? t.id : "";
+  const div = (t && t.cpv ? t.cpv : String(a.cpv || "").replace(/\D/g, "")).slice(0, 2) || null;
   const y0 = kbYear(a.year_from) || 2019;
-  const sim = await kbAll(env, `SELECT l.id, l.anio, l.fecha, l.titulo, l.organismo, l.organismo_n, l.provincia, l.comunidad, l.importe, l.url, bm25(kb_fts) AS s
+  const sim = await kbAll(env, `SELECT l.id, l.anio, l.fecha, l.titulo, l.organismo, l.organismo_n, l.provincia, l.comunidad, l.importe, l.url, l.cpv, bm25(kb_fts) AS s
     FROM kb_fts JOIN kb_lic l ON l.n = kb_fts.rowid WHERE kb_fts MATCH ? AND l.id != ? AND l.anio >= ? ORDER BY s LIMIT 150`, [q, me, y0]);
   // closeness: text score, +same buyer, +same province; keep the 40 closest that have a result
-  for (const x of sim) x.k = -x.s + (buyerN && x.organismo_n === buyerN ? 6 : 0) + (prov && x.provincia === prov ? 2 : 0);
+  for (const x of sim) x.k = -x.s + (buyerN && x.organismo_n === buyerN ? 6 : 0) + (prov && x.provincia === prov ? 2 : 0) + (div && (x.cpv || "").slice(0, 2) === div ? 3 : 0);
   const ids0 = sim.map(x => x.id);
   const adj0 = ids0.length ? await kbAll(env, `SELECT * FROM kb_adj WHERE lic IN (${ids0.map(() => "?").join(",")})`, ids0) : [];
   const done = new Set(adj0.filter(r => r.ganador).map(r => r.lic));
@@ -865,14 +1020,14 @@ async function kbCompetition(env, a) {
     GROUP BY ganador_n ORDER BY amount DESC LIMIT 8`, [buyerN]) : [];
   return { scope: KB_SCOPE,
     tender: t ? { id: t.id, title: t.titulo, buyer: t.organismo, place: [t.municipio, t.provincia].filter(Boolean).join(", "), value_eur: kbMoney(t.importe), status: t.estado, deadline: t.fecha_limite || undefined, official_page: t.url } : undefined,
-    method: `Similar = the ${top.length} past tenders (since ${y0}) with a known winner whose title, summary and technologies are closest, giving extra weight to the same buyer and province. ` +
+    method: `Similar = the ${top.length} past tenders (since ${y0}) with a known winner whose title, summary and technologies are closest, giving extra weight to the same buyer, province and CPV division. ` +
       `Bidder lists are known only for the ${nKnown} of them whose evaluation report the AI has read; for the rest only the winner is known. ` +
       `est_bid_rate_pct = share of those ${nKnown} where the company bid. est_win_rate_when_bidding_pct = (wins + 1) / (appearances + 2), a smoothed rate. ` +
       `Where there is no bidder list only the winner is known, so the win rate is overstated for companies that also lost without trace. ` +
       `These are historical frequencies on small samples, NOT predictions: say so, give the sample size, and never present them as certain.`,
     market: { similar_tenders: top.length, with_bidder_list: nKnown, avg_offers_per_lot: avg(offers), single_offer_lots: offers.filter(x => x === 1).length, avg_discount_pct: avg(bajas) },
     companies,
-    same_buyer_top_suppliers_all_it: buyerHist.map(x => ({ company: x.company, lots: x.lots, awarded_eur: kbMoney(x.amount) })),
+    same_buyer_top_suppliers: buyerHist.map(x => ({ company: x.company, lots: x.lots, awarded_eur: kbMoney(x.amount) })),
     similar: top.slice(0, 12).map(x => ({ id: x.id, year: x.anio, title: x.titulo, buyer: x.organismo, province: x.provincia, value_eur: kbMoney(x.importe), official_page: x.url,
       winners: adj.filter(r => r.lic === x.id && r.ganador).slice(0, 3).map(r => `${r.ganador} (${kbMoney(r.importe) ?? "?"} €, baja ${r.baja ?? "?"}%, ${r.ofertas ?? "?"} ofertas)`),
       bidders: withBidders.has(x.id) ? ofe.filter(o => o.lic === x.id).slice(0, 8).map(o => o.empresa + (o.posicion ? ` #${o.posicion}` : "")) : undefined })),
@@ -884,32 +1039,35 @@ const KB_FILTERS = {
   region: { type: "string", description: "Autonomous community as written in Spanish, e.g. Andalucía, Comunidad de Madrid, Cataluña, Comunitat Valenciana, País Vasco." },
   buyer: { type: "string", description: "Part of the contracting body's name, e.g. 'Ayuntamiento de Sevilla', 'Servicio Andaluz de Salud', 'Ministerio de Defensa'." },
   query: { type: "string", description: "Short Spanish keywords about the object (e.g. 'ciberseguridad', 'licencias microsoft', 'mantenimiento sap'). All words must appear; fewer words find more." },
-  it_family: { type: "string", description: "IT family code: hw (hardware), sw (software and licences), dev (development and IT services), tel (telecom), cloud, seg (security), con (consulting)." },
+  cpv: { type: "string", description: "CPV prefix of the main CPV to narrow a sector, e.g. 45 (construction works), 4523 (roads), 90 (cleaning, waste), 85 (health and social), 33 (medical supplies), 79 (business services), 71 (architecture, engineering), 72 (IT services), 48 (software), 34 (vehicles), 09 (fuel, energy), 55 (catering), 80 (education), 50 (repair and maintenance)." },
+  contract_type: { type: "string", enum: ["works", "services", "supplies", "any"], description: "Type of contract." },
+  it_family: { type: "string", description: "Only IT tenders of one IT family. Code: hw (hardware), sw (software and licences), dev (development and IT services), tel (telecom), cloud, seg (security), con (consulting)." },
   min_value: { type: "number", description: "Minimum amount in EUR without VAT." }, max_value: { type: "number", description: "Maximum amount in EUR without VAT." },
 };
 const KB_TOOLS = [
-  { name: "search_past_tenders_spain", description: "Spanish public tenders 2019-2026 (IT and digital services, all administrations) with their AWARD RESULTS: winner of each lot, amount awarded, discount, number of offers. Covers past (resolved, awarded) and current tenders. Use it for questions about past tenders, who won what, what a buyer has contracted, prices paid, or tenders of a company. " + KB_SCOPE,
+  { name: "search_past_tenders_spain", description: "Spanish public tenders 2019-2026 (all sectors and all administrations) with their AWARD RESULTS: winner of each lot, amount awarded, discount, number of offers. Covers past (resolved, awarded) and current tenders. Use it for questions about past tenders, who won what, what a buyer has contracted, prices paid, or tenders of a company. " + KB_SCOPE,
     input_schema: { type: "object", properties: { ...KB_FILTERS,
       winner: { type: "string", description: "Winning company name (part of it) or NIF." },
       province: { type: "string" }, level: { type: "string", enum: ["nacional", "autonomico", "diputacion", "comarca", "ayuntamiento", "otros"] },
       status: { type: "string", enum: ["any", "awarded", "open"], description: "awarded = has a winner; open = still accepting offers. Default any." },
       sort: { type: "string", enum: ["date", "value"] }, limit: { type: "integer", description: "1-20, default 10." } } } },
-  { name: "tender_stats_spain", description: "Rankings and totals of awarded Spanish IT / digital public contracts 2019-2026: top winning companies, top buyers, by region or by year, with number of lots, amount awarded, average discount (baja), average number of offers, single-offer lots and lots won by SMEs. Use it for 'who wins most', 'how much does X spend', 'average discount', 'market share', 'how many offers usually', trends by year. Combine the filters with group_by.",
+  { name: "tender_stats_spain", description: "Rankings and totals of awarded Spanish public contracts 2019-2026 (all sectors; narrow with cpv, contract_type, query): top winning companies, top buyers, by region or by year, with number of lots, amount awarded, average discount (baja), average number of offers, single-offer lots and lots won by SMEs. Use it for 'who wins most', 'how much does X spend', 'average discount', 'market share', 'how many offers usually', trends by year. Combine the filters with group_by.",
     input_schema: { type: "object", properties: { ...KB_FILTERS,
       group_by: { type: "string", enum: ["company", "buyer", "region", "year"], description: "Default company." },
       winner: { type: "string", description: "Only lots won by this company (name or NIF), e.g. group_by buyer to see who buys from it." },
       province: { type: "string", description: "Province of the buyer, e.g. Granada, Málaga, Barcelona." },
       sme: { type: "boolean", description: "true = only lots won by SMEs; false = only large companies." }, single_offer: { type: "boolean", description: "Only lots that received a single offer." },
       sort: { type: "string", enum: ["amount", "lots", "discount"] }, limit: { type: "integer", description: "1-25, default 10." } } } },
-  { name: "company_tenders_spain", description: "Profile of one company in Spanish IT / digital public procurement 2019-2026: contracts won by year, main buyers and regions, latest wins, bids found in evaluation reports (rank, points, strengths and weaknesses), frequent rivals, and Hacienda's centralised purchasing (DGRCC) invitations, bids and wins. Use it for any question about a specific company (competitor analysis, track record).",
+  { name: "company_tenders_spain", description: "Profile of one company in Spanish public procurement 2019-2026 (all sectors): contracts won by year, main buyers and regions, latest wins, bids found in evaluation reports (rank, points, strengths and weaknesses), frequent rivals, and Hacienda's centralised purchasing (DGRCC) invitations, bids and wins. Use it for any question about a specific company (competitor analysis, track record).",
     input_schema: { type: "object", properties: { name: { type: "string", description: "Company name (part of it) or NIF." },
       year_from: { type: "integer" }, year_to: { type: "integer" },
       include_similar: { type: "boolean", description: "Group up to 4 similar spellings of the name (default true). false = only the best match." } }, required: ["name"] } },
-  { name: "get_past_tender_spain", description: "Everything known about one Spanish IT / digital tender of the base (id from search_past_tender_spain or company_tenders_spain): official data, each lot's result (winner, amount, discount, offers), every bidder with points, offer, strengths and weaknesses from the evaluation report, and the AI reading of its documents (need, solution requested, why the winner won, technologies and brands, award criteria).",
+  { name: "get_past_tender_spain", description: "Everything known about one Spanish tender of the base (id from search_past_tender_spain or company_tenders_spain): official data, each lot's result (winner, amount, discount, offers), every bidder with points, offer, strengths and weaknesses from the evaluation report, and the AI reading of its documents (need, solution requested, why the winner won, technologies and brands, award criteria).",
     input_schema: { type: "object", properties: { id: { type: "string", description: "Tender id (Plataforma de Contratación id)." } }, required: ["id"] } },
-  { name: "analyze_competition_spain", description: "Competition analysis for one Spanish IT / digital tender (open or past): finds the most similar past tenders 2019-2026 (same object, with extra weight for the same buyer and province), who bid and who won them, average offers and discount, the buyer's usual suppliers, and for each company a history-based estimate of how often it bids in similar tenders and how often it wins when it bids. Use it for 'who will bid', 'who is likely to win', 'what are my chances', 'similar past tenders', 'competitors for this tender'. Then read the most relevant similar tenders with get_past_tender_spain to explain why the winners won. The estimates are historical frequencies, not predictions.",
+  { name: "analyze_competition_spain", description: "Competition analysis for one Spanish public tender of any sector (open or past): finds the most similar past tenders 2019-2026 (same object, with extra weight for the same buyer and province), who bid and who won them, average offers and discount, the buyer's usual suppliers, and for each company a history-based estimate of how often it bids in similar tenders and how often it wins when it bids. Use it for 'who will bid', 'who is likely to win', 'what are my chances', 'similar past tenders', 'competitors for this tender'. Then read the most relevant similar tenders with get_past_tender_spain to explain why the winners won. The estimates are historical frequencies, not predictions.",
     input_schema: { type: "object", properties: { id: { type: "string", description: "Tender id (Plataforma de Contratación id, e.g. from search_tenders_spain or the page)." },
       query: { type: "string", description: "Short Spanish description of the object, if there is no id or to refine it." }, buyer: { type: "string", description: "Contracting body, if there is no id." },
+      cpv: { type: "string", description: "CPV prefix of the object, if there is no id (e.g. 45 works, 90 cleaning)." },
       year_from: { type: "integer", description: "Oldest year of the similar tenders (default 2019)." }, max_similar: { type: "integer", description: "10-60, default 40." } } } },
   { name: "search_central_purchasing_spain", description: "Hacienda's centralised purchasing (Dirección General de Racionalización y Centralización de la Contratación, DGRCC), 2019-2026: contratos basados in the State framework agreements and dynamic purchasing systems (PCs, servers, software, cloud, telecom, IT services...), with buyer, invited companies, who bid and who won. Use it for questions about acuerdos marco / compra centralizada.",
     input_schema: { type: "object", properties: { query: { type: "string", description: "Spanish keywords about the object or the framework agreement, e.g. 'ordenadores', 'AM 13/2018', 'nube'." },
@@ -1325,7 +1483,7 @@ async function runAgent(env, b, emit) {
   // Spanish tenders knowledge base: only on Spanish pages (page.lang "es"), never on the EN/IT/PT sites
   const kbOn = page.lang === "es" && !!env.KB;
   const kbm = kbOn ? await kbMeta(env).catch(() => null) : null;
-  const kbCtx = kbm ? `\nSpanish public procurement knowledge base (only on the Spanish site): ${kbm.licitaciones || "?"} Spanish IT / digital tenders ${(kbm.anios || [])[0] || 2019}-${(kbm.anios || []).slice(-1)[0] || 2026} with ${kbm.lotes_con_resultado || "?"} lot results, ${kbm.empresas || "?"} companies, AI reading of ${kbm.lecturas_ia || 0} tenders and ${kbm.compra_centralizada || 0} centralised purchasing contracts (data of ${kbm.actualizado || "?"}). For past tenders, winners, bidders, amounts, discounts, buyers' spending, rankings and company track records use search_past_tenders_spain, tender_stats_spain, company_tenders_spain, get_past_tender_spain, search_central_purchasing_spain and analyze_competition_spain (for competitors and chances in a given tender); for tenders open now in any sector use search_tenders_spain. Give figures exactly as returned (amounts without VAT), say which years and sectors they cover, and link the official page of each tender you mention.` : "";
+  const kbCtx = kbm ? `\nSpanish public procurement knowledge base (only on the Spanish site): ${kbm.licitaciones || "?"} Spanish public tenders of ${kbm.sectores === "todos" ? "all sectors" : "IT / digital services"} ${(kbm.anios || [])[0] || 2019}-${(kbm.anios || []).slice(-1)[0] || 2026} with ${kbm.lotes_con_resultado || "?"} lot results, ${kbm.empresas || "?"} companies, AI reading of ${kbm.lecturas_ia || 0} tenders and ${kbm.compra_centralizada || 0} centralised purchasing contracts (data of ${kbm.actualizado || "?"}). For past tenders, winners, bidders, amounts, discounts, buyers' spending, rankings and company track records use search_past_tenders_spain, tender_stats_spain, company_tenders_spain, get_past_tender_spain, search_central_purchasing_spain and analyze_competition_spain (for competitors and chances in a given tender); for tenders open now in any sector use search_tenders_spain. Give figures exactly as returned (amounts without VAT), say which years and sectors they cover, and link the official page of each tender you mention.` : "";
   const tools = kbOn ? [...TOOLS, ...KB_TOOLS] : TOOLS;
   const system = [{ type: "text", text: AGENT_SYSTEM, cache_control: { type: "ephemeral" } }, { type: "text", text: ctx + focus + kbCtx }];
   const messages = [...cleanHistory(b.history), { role: "user", content: q }];
@@ -1472,7 +1630,7 @@ let topicTableReady = false;
 function topicKey(b) {
   const q = String(b.q || "").replace(/\s+/g, " ").trim();
   if (!b.topic || !b.stream || (Array.isArray(b.history) && b.history.length) || q.length > 300) return null;
-  return "v3|" + (b.page && LANG_NAME[b.page.lang] ? b.page.lang : "en") + "|" + q; // v2: short answers + follow-up suggestions
+  return "v4|" + (b.page && LANG_NAME[b.page.lang] ? b.page.lang : "en") + "|" + q; // v2: short answers + follow-up suggestions
 }
 async function topicTable(env) {
   if (topicTableReady || !env.DB) return;
@@ -1490,7 +1648,7 @@ async function topicCacheGet(env, key, ttlH = TOPIC_TTL_H) {
 }
 async function topicCachePut(env, key, r) {
   // on a ficha the answer links the tender's own documents, which the link check does not know: that alone does not block saving
-  const linkOnly = key && key.startsWith("f2|") && /^unknown links:/.test(r && r.error || "");
+  const linkOnly = key && key.startsWith("f3|") && /^unknown links:/.test(r && r.error || "");
   if (!key || !env.DB || !r || r.engine !== "claude" || (r.error && !linkOnly) || !r.answer || r.answer.length < 80) return;
   try {
     await topicTable(env);
@@ -1585,7 +1743,7 @@ async function search(req, env) {
 
 // WIDGET-START (generated from widget.src.js by embed_widget.py; do not edit here)
 const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswater network. Served by the Worker at /widget.js.
-   Embed: <script src="https://ullswater-ai.emilio-mulet-b52.workers.dev/widget.js" defer data-site="www"></script>
+   Embed: <script src="https://api.ullswaterinvestments.com/widget.js" defer data-site="www"></script>
    data-site: www | calls | tenders | news | events | project (suggested questions); language from a /es/, /it/ or /pt/ path or <html lang> (es, it, pt; anything else is English).
    No backtick strings or dollar-brace sequences in this file: it is embedded in the Worker as String.raw. */
 (function () {
@@ -1600,7 +1758,7 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
     en: { name: 'Funding Assistant', open: 'Ask about funding', ai: 'You are chatting with an AI assistant.', ph: 'Your question…', send: 'Send', expert: 'Talk to an expert',
       hi: 'Hi! I can help you with EU calls, public tenders across Europe, grants in Spain, our services, news and events. What are you looking for?',
       foot: 'AI answers can be wrong: always check the official source. Questions and answers are stored anonymously for 12 months to improve the service; do not include personal data.',
-      privacy: 'Privacy', rel: 'Related topics', fresh: 'New conversation', think: 'Thinking', prep: 'Preparing the answer', busy: 'The assistant is busy. Please try again.', cut: 'The answer was interrupted. Please try again.', close: 'Close', mn: 'Minimise', unmn: 'Restore', mx: 'Maximise', unmx: 'Restore size', nt: 'Open in a new tab', drag: 'Drag to move. Arrow keys move it; Shift + arrows change its size. Double-click to maximise.',
+      privacy: 'Privacy', srcs: 'Sources', rel: 'Related topics', fresh: 'New conversation', think: 'Thinking', prep: 'Preparing the answer', busy: 'The assistant is busy. Please try again.', cut: 'The answer was interrupted. Please try again.', close: 'Close', mn: 'Minimise', unmn: 'Restore', mx: 'Maximise', unmx: 'Restore size', nt: 'Open in a new tab', drag: 'Drag to move. Arrow keys move it; Shift + arrows change its size. Double-click to maximise.',
       q: { www: ['Which of your services fits a startup looking for EU funding?', 'How do you help with a Horizon Europe proposal?', 'Which European projects are open to new partners?'],
            calls: ['RIA calls in Cluster 4 on AI closing before April 2027', 'Calls open to SMEs on clean energy', 'EIC calls for deep-tech startups'],
            tenders: ['IT services tenders of the EU institutions', 'Public tenders in Spain closing this month', 'Consulting tenders in France and Belgium'],
@@ -1614,7 +1772,7 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
     es: { name: 'Asistente de ayudas', open: 'Pregunta por ayudas', ai: 'Estás hablando con un asistente de IA.', ph: 'Tu pregunta…', send: 'Enviar', expert: 'Hablar con un experto',
       hi: '¡Hola! Te ayudo con convocatorias europeas, licitaciones públicas de toda Europa, ayudas en España, nuestros servicios, noticias y eventos. ¿Qué estás buscando?',
       foot: 'Las respuestas de la IA pueden contener errores: comprueba siempre la fuente oficial. Las preguntas y respuestas se guardan de forma anónima 12 meses para mejorar el servicio; no incluyas datos personales.',
-      privacy: 'Privacidad', rel: 'Temas relacionados', fresh: 'Nueva conversación', think: 'Pensando', prep: 'Preparando la respuesta', busy: 'El asistente está ocupado. Inténtalo de nuevo.', cut: 'La respuesta se interrumpió. Inténtalo de nuevo.', close: 'Cerrar', mn: 'Minimizar', unmn: 'Restaurar', mx: 'Maximizar', unmx: 'Tamaño normal', nt: 'Abrir en una pestaña nueva', drag: 'Arrastra para moverla. Con las flechas también se mueve; Mayús + flechas cambia el tamaño. Doble clic para maximizar.',
+      privacy: 'Privacidad', srcs: 'Fuentes', rel: 'Temas relacionados', fresh: 'Nueva conversación', think: 'Pensando', prep: 'Preparando la respuesta', busy: 'El asistente está ocupado. Inténtalo de nuevo.', cut: 'La respuesta se interrumpió. Inténtalo de nuevo.', close: 'Cerrar', mn: 'Minimizar', unmn: 'Restaurar', mx: 'Maximizar', unmx: 'Tamaño normal', nt: 'Abrir en una pestaña nueva', drag: 'Arrastra para moverla. Con las flechas también se mueve; Mayús + flechas cambia el tamaño. Doble clic para maximizar.',
       q: { www: ['Ayudas abiertas para pymes en mi comunidad', '¿Qué servicio vuestro encaja con una startup que busca fondos europeos?', '¿Qué proyectos europeos admiten nuevos socios?'],
            calls: ['Convocatorias RIA del Clúster 4 sobre IA que cierran antes de abril de 2027', 'Convocatorias abiertas a pymes sobre energía limpia', 'Convocatorias del EIC para startups deep-tech'],
            tenders: ['Licitaciones de servicios TI de las instituciones de la UE', 'Licitaciones públicas en España que cierran este mes', 'Licitaciones de consultoría en Francia y Bélgica'],
@@ -1628,7 +1786,7 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
     it: { name: 'Assistente finanziamenti', open: 'Chiedi sui finanziamenti', ai: 'Stai parlando con un assistente di IA.', ph: 'La tua domanda…', send: 'Invia', expert: 'Parla con un esperto',
       hi: 'Ciao! Ti aiuto con i bandi europei, le gare pubbliche in tutta Europa, i nostri servizi, le notizie e gli eventi. Che cosa stai cercando?',
       foot: "Le risposte dell'IA possono contenere errori: verifica sempre la fonte ufficiale. Domande e risposte vengono conservate in forma anonima per 12 mesi per migliorare il servizio; non inserire dati personali.",
-      privacy: 'Privacy', rel: 'Argomenti correlati', fresh: 'Nuova conversazione', think: 'Sto pensando', prep: 'Preparo la risposta', busy: "L'assistente è occupato. Riprova.", cut: 'La risposta si è interrotta. Riprova.', close: 'Chiudi', mn: 'Riduci', unmn: 'Ripristina', mx: 'Ingrandisci', unmx: 'Dimensione normale', nt: 'Apri in una nuova scheda', drag: 'Trascina per spostarla. Anche le frecce la spostano; Maiusc + frecce cambia la dimensione. Doppio clic per ingrandire.',
+      privacy: 'Privacy', srcs: 'Fonti', rel: 'Argomenti correlati', fresh: 'Nuova conversazione', think: 'Sto pensando', prep: 'Preparo la risposta', busy: "L'assistente è occupato. Riprova.", cut: 'La risposta si è interrotta. Riprova.', close: 'Chiudi', mn: 'Riduci', unmn: 'Ripristina', mx: 'Ingrandisci', unmx: 'Dimensione normale', nt: 'Apri in una nuova scheda', drag: 'Trascina per spostarla. Anche le frecce la spostano; Maiusc + frecce cambia la dimensione. Doppio clic per ingrandire.',
       q: { www: ['Quale vostro servizio è adatto a una startup che cerca fondi europei?', 'Come aiutate con una proposta Horizon Europe?', 'Quali progetti europei accettano nuovi partner?'],
            calls: ['Bandi RIA del Cluster 4 sull\u2019IA che chiudono prima di aprile 2027', 'Bandi aperti alle PMI sull\u2019energia pulita', 'Bandi EIC per startup deep-tech'],
            tenders: ['Gare di servizi IT delle istituzioni UE', 'Gare pubbliche in Italia che chiudono questo mese', 'Gare di consulenza in Francia e Belgio'],
@@ -1642,7 +1800,7 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
     pt: { name: 'Assistente de financiamento', open: 'Pergunte sobre financiamento', ai: 'Está a falar com um assistente de IA.', ph: 'A sua pergunta…', send: 'Enviar', expert: 'Falar com um especialista',
       hi: 'Olá! Ajudo-o com concursos europeus, concursos públicos em toda a Europa, Interreg Espanha-Portugal, os nossos serviços, notícias e eventos. O que procura?',
       foot: 'As respostas da IA podem conter erros: confirme sempre a fonte oficial. As perguntas e respostas são guardadas de forma anónima durante 12 meses para melhorar o serviço; não inclua dados pessoais.',
-      privacy: 'Privacidade', rel: 'Temas relacionados', fresh: 'Nova conversa', think: 'A pensar', prep: 'A preparar a resposta', busy: 'O assistente está ocupado. Tente novamente.', cut: 'A resposta foi interrompida. Tente novamente.', close: 'Fechar', mn: 'Minimizar', unmn: 'Restaurar', mx: 'Maximizar', unmx: 'Tamanho normal', nt: 'Abrir num novo separador', drag: 'Arraste para mover. As setas também a movem; Shift + setas muda o tamanho. Duplo clique para maximizar.',
+      privacy: 'Privacidade', srcs: 'Fontes', rel: 'Temas relacionados', fresh: 'Nova conversa', think: 'A pensar', prep: 'A preparar a resposta', busy: 'O assistente está ocupado. Tente novamente.', cut: 'A resposta foi interrompida. Tente novamente.', close: 'Fechar', mn: 'Minimizar', unmn: 'Restaurar', mx: 'Maximizar', unmx: 'Tamanho normal', nt: 'Abrir num novo separador', drag: 'Arraste para mover. As setas também a movem; Shift + setas muda o tamanho. Duplo clique para maximizar.',
       q: { www: ['Que serviço vosso se adequa a uma startup que procura fundos europeus?', 'Como ajudam numa candidatura ao Horizonte Europa?', 'Como funciona o Interreg Espanha-Portugal?'],
            calls: ['Concursos RIA do Cluster 4 sobre IA que encerram antes de abril de 2027', 'Concursos abertos a PME sobre energia limpa', 'Concursos do EIC para startups deep-tech'],
            tenders: ['Concursos de serviços de TI das instituições da UE', 'Concursos públicos em Portugal que encerram este mês', 'Concursos de consultoria em Espanha e França'],
@@ -1677,7 +1835,7 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
     '#uaa-e{background:#c9a646;color:#233567;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer}' +
     '#uaa-m{flex:1;overflow:auto;padding:12px}#uaa-m .msg{margin-top:8px;border-radius:10px;padding:10px 12px;background:#f5f6f8;overflow-wrap:anywhere}#uaa-m .me{background:#233567;color:#fff;margin-left:34px}' +
     '#uaa-m a{color:#233567}#uaa-m .me a{color:#fff}#uaa-s{display:flex;flex-direction:column;gap:6px;margin-top:10px}#uaa-s button{text-align:left;background:#fff;border:1px solid #d7dbe6;border-radius:10px;padding:8px 10px;font:inherit;font-size:13px;color:#233567;cursor:pointer}' +
-    '#uaa-s button:hover{border-color:#233567}.uaa-st{color:#6b7280;font-style:italic;font-size:13px}.uaa-src{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px}.uaa-src a{font-size:11px;background:#fff;border:1px solid #e5e7eb;border-radius:999px;padding:2px 8px;text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+    '#uaa-s button:hover{border-color:#233567}.uaa-st{color:#6b7280;font-style:italic;font-size:13px}.uaa-src{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}.uaa-src small{font-size:11px;color:#6b7280;margin-right:2px}.uaa-src a{font-size:11px;background:#fff;border:1px solid #e5e7eb;border-radius:999px;padding:2px 8px;text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
     '#uaa-f{display:flex;gap:6px;padding:10px;border-top:1px solid #e5e7eb}#uaa-i{flex:1;font:inherit;border:1px solid #d7dbe6;border-radius:8px;padding:9px;min-width:0}#uaa-f button{background:#c9a646;color:#233567;border:0;border-radius:8px;padding:0 14px;font:inherit;font-weight:700;cursor:pointer}' +
     '.uaa-sg{margin-top:10px}.uaa-sg small{display:block;color:#6b7280;font-size:11px;margin-bottom:4px}.uaa-sg button{background:#fff;border:1px solid #c9a646;border-radius:999px;padding:5px 11px;margin:0 6px 6px 0;font:inherit;font-size:12.5px;color:#233567;cursor:pointer;text-align:left}.uaa-sg button:hover{background:#fbf6e6}' +
     '#uaa-n{font-size:11px;color:#6b7280;padding:0 12px 8px}#uaa-n a{color:#6b7280}' +
@@ -1690,6 +1848,7 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
     '.uaa-cur{display:inline-block;width:.5em;height:1.05em;margin-left:1px;vertical-align:-.15em;background:#233567;animation:uaab 1s steps(1) infinite}@keyframes uaab{50%{opacity:0}}' +
     '@media (prefers-reduced-motion:reduce){#uaa-p{transition:none}.uaa-cur,.uaa-fi{animation:none}}' +
     '@media (max-width:600px){#uaa{right:10px;bottom:10px}#uaa.o{inset:0}#uaa.o #uaa-p{position:relative!important;left:auto!important;top:auto!important;width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0}' +
+    '#uaa:not(.o) #uaa-b{padding:12px;gap:0;font-size:0}#uaa:not(.o) #uaa-b span{font-size:22px;line-height:1}body{padding-bottom:76px}' +
     '#uaa-mx,.uaa-rz{display:none!important}#uaa-h{cursor:default}#uaa.o.mini{inset:auto 0 0 0}#uaa.o.mini #uaa-p{height:auto!important}#uaa.o.mini #uaa-h{cursor:pointer}}';
   var SV = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; };
   var ICO = { mn: SV('<path d="M5 18h14"/>'), mx: SV('<rect x="4" y="4" width="16" height="16" rx="2"/>'), un: SV('<rect x="4" y="9" width="11" height="11" rx="2"/><path d="M9 9V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-3"/>'),
@@ -1707,6 +1866,16 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
   if (lang === 'en') w.innerHTML = w.innerHTML.replace('· IA', '· AI');
   document.body.appendChild(w);
   var $ = function (id) { return document.getElementById(id); };
+  // Audit item 65: on a page with its own big question box (www home, tenders home), the floating button hides while that box is on screen
+  (function () {
+    var box = document.getElementById('ai-q') || document.querySelector('.ask input');
+    if (!box || !window.IntersectionObserver) return;
+    var b = $('uaa-b');
+    new IntersectionObserver(function (es) {
+      if (!b || w.classList.contains('o')) return;
+      b.style.visibility = es[0].isIntersecting ? 'hidden' : '';
+    }).observe(box);
+  })();
   // «Open in a new tab»: the same page opens in a new tab with #uaa-tab and the chat maximised; the conversation is handed over through localStorage
   var TAB = location.hash === '#uaa-tab';
   if (TAB) {
@@ -1714,6 +1883,12 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
       if (hx && Date.now() - hx.t < 120000) { sessionStorage.setItem('uaa-h', JSON.stringify(hx.h || [])); if (hx.s) sessionStorage.setItem('uaa-s', hx.s); } } catch (e) {}
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   }
+  $('uaa-e').addEventListener('click', function () {
+    var lq = '';
+    for (var i = H.length - 1; i >= 0; i--) if (H[i] && H[i].role === 'user') { lq = String(H[i].content || '').slice(0, 200); break; }
+    this.href = SUPPORT.replace('CALL', encodeURIComponent('Chat ' + SID + (lq ? ' · ' + lq : ''))).replace('PAGE', encodeURIComponent(location.href));
+    ev('experto_chat', lq);
+  });
   var b = $('uaa-b'), p = $('uaa-p'), m = $('uaa-m'), f = $('uaa-f'), inp = $('uaa-i'), busy = 0, H = [];
   try { H = JSON.parse(sessionStorage.getItem('uaa-h') || '[]'); } catch (e) { H = []; }
   // random code of this conversation (no personal data): groups the questions of one chat in the anonymous log
@@ -1721,6 +1896,25 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
   function newSid() { SID = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); try { sessionStorage.setItem('uaa-s', SID); } catch (e) {} }
   try { SID = sessionStorage.getItem('uaa-s') || ''; } catch (e) {}
   if (!SID) newSid();
+  // Audit Dec 2026, items 38 and 66: «Talk to an expert» opens the support request form with this chat's code and the last
+  // question (the anonymous questions log in D1 keeps the conversation under the same code) and the click is counted in /evento.
+  var SUPPORT = 'https://docs.google.com/forms/d/e/1FAIpQLScK2yCvR62EAVc1pRxGHuv54TqkjV2zV7310pBoPqE0klQ94w/viewform?usp=pp_url&entry.841001766=CALL&entry.2085908736=PAGE';
+  function ev(type, ref) {
+    try {
+      var d = JSON.stringify({ type: type, sid: SID, page: location.href.slice(0, 300), lang: lang, site: site, ref: String(ref || '').slice(0, 200) });
+      if (navigator.sendBeacon) navigator.sendBeacon(API + '/evento', new Blob([d], { type: 'text/plain' }));
+      else fetch(API + '/evento', { method: 'POST', body: d, keepalive: true });
+    } catch (e) {}
+  }
+  window.UAA_EVENT = ev;
+  // Audit item 31: count clicks on any «Book a meeting» link (Outlook booking page) and on «Apply with our support», with the page they came from
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || a.id === 'uaa-e') return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('/bookwithme/') > -1) ev('reunion', (a.textContent || '').trim().slice(0, 60));
+    else if (a.classList.contains('help') || a.hasAttribute('data-presentate')) ev('presentate', (a.textContent || '').trim().slice(0, 60));
+  }, true);
   function save() { try { sessionStorage.setItem('uaa-h', JSON.stringify(H.slice(-12))); } catch (e) {} }
   var wide = 0, big = 0, topicQ = '';
   // big: the panel grows 30% once the assistant starts answering (easier reading); back to normal size when closed
@@ -1827,7 +2021,9 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
       .replace(/\u0000(\d+)\u0000/g, function (_, n) { return L[n]; }).replace(/^[-*] /gm, '• ').replace(/\n{3,}/g, '\n\n').replace(/\n/g, '<br>');
   }
   function add(h, mine) { var d = document.createElement('div'); d.className = 'msg' + (mine ? ' me' : ''); d.innerHTML = h; m.appendChild(d); m.scrollTop = m.scrollHeight; return d; }
-  function src(a) { if (!a || !a.length) return ''; return '<div class="uaa-src">' + a.map(function (x) { return '<a href="' + esc(x.url) + '" title="' + esc(x.title || x.id) + '"' + (ext(x.url) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(x.id || x.title) + '</a>'; }).join('') + '</div>'; }
+  // audit Dec 2026, item 63: chips show the source title (shortened) instead of the bare code; the code stays in the tooltip
+  function short(t) { t = String(t || ''); return t.length > 46 ? t.slice(0, 44).replace(/\s+\S*$/, '') + '…' : t; }
+  function src(a) { if (!a || !a.length) return ''; return '<div class="uaa-src"><small>' + esc(T.srcs || '') + '</small>' + a.map(function (x) { return '<a href="' + esc(x.url) + '" title="' + esc((x.id ? x.id + ' · ' : '') + (x.title || '')) + '"' + (ext(x.url) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(short(x.title || x.id)) + '</a>'; }).join('') + '</div>'; }
   // follow-up suggestions under the last answer: buttons that ask the question
   function sugg(box, a) {
     if (!a || !a.length) return;
@@ -1935,10 +2131,16 @@ export default {
   async scheduled(event, env, ctx) {
     // keep the anonymous questions log for RETENTION_MONTHS only; purge old rate-limit counters too
     if (!env.DB) return;
+    if (event && event.cron === "*/30 * * * *") {  // CRM retries; daily D1 copy to R2 if today's is missing
+      ctx.waitUntil(syncLeads(env).catch(e => console.log("lead retry: " + (e.message || e))));
+      ctx.waitUntil(backupD1(env).catch(e => console.log("backup: " + (e.message || e))));
+      return;
+    }
     ctx.waitUntil(Promise.all([
       env.DB.prepare(`DELETE FROM questions WHERE ts < datetime('now', '-${RETENTION_MONTHS} months')`).run(),
       env.DB.prepare(`DELETE FROM benchmark_contacts WHERE ts < datetime('now', '-${RETENTION_MONTHS} months')`).run(),
       env.DB.prepare(`DELETE FROM diagnosticos WHERE ts < datetime('now', '-${RETENTION_MONTHS} months')`).run().catch(() => null),
+      env.DB.prepare(`DELETE FROM chat_log WHERE ts < datetime('now', '-${RETENTION_MONTHS} months')`).run().catch(() => null),
       env.DB.prepare("DELETE FROM hits WHERE ts < ?1").bind(Math.floor(Date.now() / 1000) - 2 * 86400).run(),
       env.DB.prepare("DELETE FROM topic_cache WHERE ts < ?1").bind(Math.floor(Date.now() / 1000) - 2 * 86400).run().catch(() => null)]).catch(e => console.log("purge: " + (e.message || e))));
   },
@@ -1946,11 +2148,20 @@ export default {
     PREVIEW_SVC = env.PREVIEW || null;
     if (req.method === "OPTIONS") return new Response(null, { headers: cors(req) });
     const path = new URL(req.url).pathname;
+    if (req.method === "GET" && path === "/chatlog") { try { return await chatLogExport(req, env); } catch (e) { return new Response("{}", { status: 500 }); } }
     if (req.method === "GET" && path === "/widget.js")
       return new Response(WIDGET_JS, { headers: { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "public, max-age=600", "Access-Control-Allow-Origin": "*" } });
-    if (req.method === "GET" && path === "/") return json({ service: "Ullswater AI", endpoints: ["/review", "/ask", "/search", "/contact", "/diagnostico", "/widget.js"] }, req);
+    if (req.method === "GET" && path === "/") return json({ service: "Ullswater AI", endpoints: ["/review", "/ask", "/search", "/contact", "/diagnostico", "/evento", "/lead", "/widget.js"] }, req);
     if (req.method !== "POST") return json({ error: "Not found" }, req, 404);
     if (!okOrigin(req.headers.get("Origin") || "")) return json({ error: "Not allowed" }, req, 403); // only our own pages
+    if (path === "/evento") {
+      if (await overLimit(req, env, ctx, "search")) return json({ error: "Too many requests." }, req, 429);
+      try { return await evento(req, env); } catch (e) { return json({ error: "Service temporarily unavailable." }, req, 500); }
+    }
+    if (path === "/lead") {
+      if (await overLimit(req, env, ctx, "review")) return json({ error: "Too many requests." }, req, 429);
+      try { return await lead(req, env, ctx); } catch (e) { return json({ error: "Service temporarily unavailable." }, req, 500); }
+    }
     if (path === "/diagnostico") {
       if (req.headers.get("Origin") !== "https://tenders.ullswaterinvestments.com") return json({ error: "Not allowed" }, req, 403);
       if (await overLimit(req, env, ctx, "search")) return json({ error: "Too many requests." }, req, 429);
@@ -1989,10 +2200,10 @@ export default {
               logQuestion(req, env, ctx, b, r, Date.now());
               return sseOnce(req, r);
             }
-            tkey = "f2|" + fp.base + "|" + fp.id + "|" + (fi.reviewed || fi.updated || "") + "|" + normQ(b.q); fttl = FICHA_TTL_H;
+            tkey = "f3|" + fp.base + "|" + fp.id + "|" + (fi.reviewed || fi.updated || "") + "|" + normQ(b.q); fttl = FICHA_TTL_H;
           }
         }
-        if (tkey && !tkey.startsWith("f2|")) { try { const d = await loadData(); tkey += "|" + ["c", "w", "e"].map(k => (d.ver && d.ver[k]) || "").join("|"); } catch (e) { tkey = null; } }
+        if (tkey && !tkey.startsWith("f3|")) { try { const d = await loadData(); tkey += "|" + ["c", "w", "e"].map(k => (d.ver && d.ver[k]) || "").join("|"); } catch (e) { tkey = null; } }
         if (tkey && !qa) { const hit = await topicCacheGet(env, tkey, fttl); if (hit) { logQuestion(req, env, ctx, b, hit, Date.now()); return sseOnce(req, hit); } }
         if (!env.ANTHROPIC_API_KEY || (!qa && !(await claudeBudgetLeft(env)))) {
           const t0 = Date.now(), r = await legacyAnswer(env, b); logQuestion(req, env, ctx, b, r, t0);

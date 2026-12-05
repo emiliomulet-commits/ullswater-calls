@@ -68,6 +68,28 @@ def _cut(s, n):
     return s if len(s) <= n else s[:n].rsplit(" ", 1)[0].rstrip(",;:") + "…"
 
 
+def ficha_titles(metas):
+    """Audit items 45 and 54: Google shows about 65 characters of a <title> and two fichas should not share one.
+    The headline written for each ficha (median 60 characters) goes first, with «· Ficha de licitación» when it fits;
+    if two fichas end up with the same title, the buyer is added. The h1 keeps the whole text."""
+    def one(t, extra=""):
+        t = _plain(t)
+        if not extra and len(t) + 22 <= 65:
+            return t + " · Ficha de licitación"
+        room = 65 - len(extra)
+        return (t if len(t) <= room else _cut(t, room - 1)) + extra
+    out = {m["id"]: one(m["headline"]) for m in metas}
+    seen = {}
+    for k, t in out.items():
+        seen.setdefault(t, []).append(k)
+    by_id = {m["id"]: m for m in metas}
+    for t, ks in seen.items():
+        if len(ks) > 1:
+            for k in ks:
+                who = _cut(by_id[k]["buyer"], 28) or k
+                out[k] = one(by_id[k]["headline"], " · " + who)
+    return out
+
 def _plain(s):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", str(s or ""))).strip()
 
@@ -487,7 +509,7 @@ def ti_showcase():
 
 TIS_CSS = """.tis{background:#fff;border-top:4px solid #c9a646;border-bottom:1px solid #efe6d2}.tis .wrap{padding:40px 20px 34px}
 .tis-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin:0 0 18px}
-.tis-k{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a8862f}
+.tis-k{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#86681f}
 .tis-k span{background:#0b1f3a;color:#e2c46b;border-radius:4px;padding:4px 9px;letter-spacing:.08em}
 .tis h2{font-size:32px;line-height:1.2;color:var(--navy);margin:0 0 8px}.tis-l{margin:0;color:var(--muted);font-size:17px;max-width:760px}
 .tis-all{background:#c9a646;color:#0b1f3a;font-weight:800;font-size:18px;border-radius:10px;padding:14px 24px;text-decoration:none;white-space:nowrap}.tis-all:hover,.tis-all:focus-visible{background:#0b1f3a;color:#fff}
@@ -535,7 +557,7 @@ TI_CSS = """.tip{background:linear-gradient(135deg,#0b1f3a 0%,#16305c 60%,#0b1f3
 
 
 CSS = """.call.es .more.fch{background:#c9a227;color:#0b1f3a;padding:5px 14px;border-radius:999px;text-decoration:none;font-weight:700}.call.es .more.fch:hover{background:#0b1f3a;color:#fff}.esp{background:#fbf8f1;border-bottom:1px solid #efe6d2}.esp .wrap{padding:44px 20px 34px}
-.esp-k{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a8862f;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.esp-k{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#86681f;margin:0 0 14px;display:flex;align-items:center;gap:10px}
 .esp-new{background:var(--navy);color:#fff;border-radius:4px;padding:4px 9px;letter-spacing:.08em}
 .esp-g{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:center}.esp h1,.esp h2{font-size:38px;line-height:1.18;color:var(--navy);margin:0 0 16px}
 .esp .sub{font-size:18px;color:var(--muted);margin:0 0 22px}.esp-st{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -628,7 +650,7 @@ def card(x, lang, T, MON, money, cpv_label, help_url):
     facts = [f'<span class="tg {c}">{v}</span>' if c else f"<span>{v}</span>" for c, v in tag_list(x, lang, money, cpv_label)]
     where = ", ".join(filter(None, [x.get("city"), x.get("province") if x.get("province") != x.get("city") else "", rname(x["region"], lang) if x.get("region") and x.get("region") != x.get("province") else ""]))
     url = escape(x.get("url") or "https://contrataciondelsectorpublico.gob.es/")
-    return (f'<article class="call es">{dbox}<div><div class="meta"><span class="lvtag">{lvl_label(x["level"], lang, True)}</span>'
+    return (f'<article class="call es">{dbox}<div><div class="meta"><span class="dl-live" data-deadline="{escape(x["deadline"][:10])}" hidden></span><span class="lvtag">{lvl_label(x["level"], lang, True)}</span>'
             + (f'<span class="src">{escape(where)}</span>' if where else "") + f'<span class="code">{escape(x.get("ref") or "")}</span></div>'
             f'<h3><a href="{url}" target="_blank" rel="noopener">{escape(x["title"])}</a></h3><p><b>{escape(x.get("buyer") or "")}</b></p>'
             + (f'<div class="facts">{"".join(facts)}</div>' if facts else "")
@@ -690,7 +712,7 @@ function card(x){var d=new Date(x.deadline+'T00:00:00'),n=days(x.deadline),f=[],
  tags(x).forEach(function(t){f.push('<span'+(t[0]?' class="tg '+t[0]+'"':'')+'>'+t[1]+'</span>')});
  var where=[x.city,x.province!==x.city?x.province:'',x.region&&x.region!==x.province?(T.reg[x.region]||x.region):''].filter(Boolean).join(', '),url=esc(x.url||'https://contrataciondelsectorpublico.gob.es/');
  var help=SUPPORT.replace('CALL',encodeURIComponent('Licitación: '+(x.ref||x.id))).replace('PAGE',encodeURIComponent(location.href));
- return '<article class="call es"><div class="date'+(n<=7?' soon':'')+'"><small>'+T.deadline+'</small><b>'+d.getDate()+'</b><i>'+T.mon[d.getMonth()]+' '+d.getFullYear()+'</i></div><div><div class="meta"><span class="lvtag">'+T.lvl[x.level]+'</span>'
+ return '<article class="call es"><div class="date'+(n<=7?' soon':'')+'"><small>'+T.deadline+'</small><b>'+d.getDate()+'</b><i>'+T.mon[d.getMonth()]+' '+d.getFullYear()+'</i></div><div><div class="meta"><span class="dl-live" data-deadline="'+esc(x.deadline||'')+'" hidden></span><span class="lvtag">'+T.lvl[x.level]+'</span>'
   +(where?'<span class="src">'+esc(where)+'</span>':'')+'<span class="code">'+esc(x.ref||'')+'</span></div><h3><a href="'+url+'" target="_blank" rel="noopener">'+esc(x.title)+'</a></h3><p><b>'+esc(x.buyer)+'</b></p>'
   +(f.length?'<div class="facts">'+f.join('')+'</div>':'')+'<div class="links">'+(FICHAS.indexOf(x.id)>=0?'<a class="more fch" href="/es/espana/licitacion/'+x.id+'/">'+T.ficha+'</a>':'')+'<a class="more" href="'+url+'" target="_blank" rel="noopener">'+T.portal+'</a><a class="more ext" href="'+esc(help)+'" target="_blank" rel="noopener">'+T.help+'</a></div></div></article>';}
 function render(r){if(r){shown=0;list.innerHTML=''}var h='';for(var i=shown;i<Math.min(rows.length,shown+50);i++)h+=card(rows[i]);list.insertAdjacentHTML('beforeend',h);shown=Math.min(rows.length,shown+50);more.hidden=shown>=rows.length}
@@ -823,6 +845,7 @@ def build_fichas(write, page, ctx):
     site = ctx["site_dir"]
     D.publish_assets(site)
     metas = [ficha_meta(i) for i in FICHAS]
+    titles = ficha_titles(metas)
     import tempfile
     tmp = Path(tempfile.mkdtemp())
     for i, d in [(x, FICHAS_DIR / x) for x in FICHAS] + COMPARE:
@@ -904,6 +927,11 @@ def build_fichas(write, page, ctx):
         if m and m["closed"]:  # closed tenders stay published as a reference (no 404, no thin page), clearly marked
             body = body.replace('<section class="fx-ask"', f'<style>{HUB_CSS}</style><div class="fx-closed"><b>Plazo cerrado el {_fd(m["deadline"])}.</b> Esta ficha se mantiene como referencia de cómo licita {escape(m["buyer"])}. '
                                   f'<a href="{FICHAS_HUB}">Ver licitaciones abiertas analizadas</a> · <a href="/es/espana/">Buscar licitaciones abiertas</a></div><section class="fx-ask"', 1)
+        # audit item 99: the «for guidance only» notice also in the first screen, not only at the end of the ficha
+        body = body.replace("<main>", '<main><div style="background:#f3f5f9;border-bottom:1px solid #e1e5ee;color:#4b5563;font-size:13px;padding:6px 16px;text-align:center">'
+                            'Resumen orientativo hecho con IA a partir del expediente: prevalecen siempre los pliegos y el anuncio oficial.</div>', 1)
+        if f.get("deadline"):  # audit Dec 2026, item 43: «Cierra hoy / en N días / Plazo cerrado» from the visitor's date (tenders.js)
+            body = body.replace("<main>", f'<main><div class="dl-banner" data-deadline="{escape(str(f["deadline"])[:10])}" hidden></div>', 1)
         rel = related(m, metas) if m else ""
         if rel:
             head, tail = body.rsplit("</main>", 1)
@@ -912,7 +940,7 @@ def build_fichas(write, page, ctx):
         if m:
             ld = ficha_ld(m, ctx["base"], D.diag_path(i) if has_diag else None)
             desc = _cut(m["lede"], 158)
-            title = f'{m["headline"]} | Ficha de licitación | Ullswater Investments'
+            title = titles.get(i) or ficha_titles([m])[i]
         else:  # comparison copies (other AI models): never indexed
             ld, desc, title = None, f["summary"][0][:300] if f.get("summary") else f["title"], f'{f["title"]} | Ficha de licitación | Ullswater Investments'
         write(ficha_path(i), page("es", title, desc, ficha_path(i), body, None, ld, None if m else "noindex,follow"), (f.get("updated") or f.get("reviewed")) if m else None)

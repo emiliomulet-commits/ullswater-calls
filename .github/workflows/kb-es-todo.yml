@@ -1,0 +1,111 @@
+name: KB - todas las licitaciones de España (todos los sectores) para el chat en español
+
+# Lee, sin IA, cada zip mensual de la Plataforma de Contratación de 2019 a hoy (PLACSP y plataformas autonómicas agregadas),
+# con el mismo lector que el panel BI pero sin el filtro TI (tools/kb_es/todo_month.py), junta el último estado de cada licitación
+# (todo_merge.py), construye la base del chat (build_kb.py, con las lecturas IA y la compra centralizada de la rama BI), prueba el
+# chat sin desplegar y la carga en una base D1 NUEVA (licitaciones-es-todo), sin tocar la que usa la web. El cambio de la web a la
+# base nueva se hace después en worker/wrangler.toml. Se lanza con un push que cambia tools/kb_es/todo.json.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["tools/kb_es/todo.json"]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: kb-es-todo
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      ym: ${{ steps.p.outputs.ym }}
+    steps:
+      - id: p
+        run: python3 -c "import datetime as d;t=d.date.today();print('ym='+str([f'{y}{m:02d}' for y in range(2019,t.year+1) for m in range(1,13) if (y,m)<=(t.year,t.month)]).replace(\"'\",'\"'))" >> "$GITHUB_OUTPUT"
+
+  month:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        feed: [placsp, agregadas]
+        ym: ${{ fromJSON(needs.plan.outputs.ym) }}
+    env: { BI_YEARS: "2019-2026", BI_LIGHT: "1" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Reader of the BI branch
+        run: |
+          git fetch -q origin claude/project-thread-1a26ha
+          git archive FETCH_HEAD tenders/bi/build_db_2026.py tenders/fetch_spain.py tenders/ti | tar x -C /tmp
+      - run: python tools/kb_es/todo_month.py /tmp/tenders/bi/build_db_2026.py ${{ matrix.feed }} ${{ matrix.ym }} t-${{ matrix.feed }}-${{ matrix.ym }}.json.gz
+      - uses: actions/upload-artifact@v4
+        with: { name: "t-${{ matrix.feed }}-${{ matrix.ym }}", path: "t-*.json.gz", retention-days: 3 }
+
+  build:
+    needs: month
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Files of the BI branch (AI readings, centralised purchasing)
+        run: |
+          git fetch -q origin claude/project-thread-1a26ha
+          git archive FETCH_HEAD tenders/bi/extract tenders/bi/extract_hist tenders/bi/dgrcc | tar x -C /tmp
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/months, pattern: "t-*" }
+      - name: Merge the months (latest state of each tender)
+        run: |
+          mkdir -p out; ls /tmp/months | wc -l | tee out/meses.txt
+          python tools/kb_es/todo_merge.py /tmp/months /tmp/todo.sqlite 2>&1 | tail -5 | tee out/merge.log
+          rm -rf /tmp/months
+      - name: Build the knowledge base (no AI)
+        env: { KB_SECTORES: "todos", KB_PART_MB: "250" }
+        run: python tools/kb_es/build_kb.py files /tmp/todo.sqlite - /tmp/tenders/bi out 2>&1 | tee out/build.log; rm -f /tmp/todo.sqlite; ls -la out | tee out/tamanos.txt
+      - name: Ask the chat (no deployment)
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          KB_PREGUNTAS: tools/kb_es/preguntas_todo.json
+        run: |
+          mkdir -p tools/kb_es/prueba_todo
+          node tools/kb_es/prueba_chat.mjs out/kb_es.sqlite tools/kb_es/prueba_todo 2>&1 | grep -v ExperimentalWarning
+      - name: Load into the new D1 database licitaciones-es-todo (the web keeps using the old one)
+        run: |
+          set -o pipefail
+          mkdir -p d1 && cd d1
+          npx -y wrangler@4 d1 create licitaciones-es-todo --location weur 2>&1 | tail -5 || true
+          ID=$(npx -y wrangler@4 d1 list --json | python3 -c "import json,sys;print(next(d['uuid'] for d in json.load(sys.stdin) if d['name']=='licitaciones-es-todo'))")
+          echo "id $ID"
+          printf 'name = "kb-load"\ncompatibility_date = "2026-11-01"\n[[d1_databases]]\nbinding = "KB"\ndatabase_name = "licitaciones-es-todo"\ndatabase_id = "%s"\n' "$ID" > wrangler.toml
+          for F in $(ls ../out/kb_es*.sql | python3 -c "import sys,re;print(' '.join(sorted(sys.stdin.read().split(),key=lambda x:int((re.findall(r'\.(\d+)\.sql$',x) or ['1'])[0]))))"); do
+            echo "== $F"; for i in 1 2 3; do npx -y wrangler@4 d1 execute licitaciones-es-todo --remote --file "$F" -y 2>&1 | tail -6 && break; echo "retry $i"; sleep 30; done
+          done 2>&1 | tee ../out/d1.log
+          npx -y wrangler@4 d1 execute licitaciones-es-todo --remote --command "SELECT (SELECT count(*) FROM kb_lic) AS lic, (SELECT count(*) FROM kb_adj) AS adj, (SELECT v FROM kb_meta WHERE k='sectores') AS sec" 2>&1 | tail -12 | tee -a ../out/d1.log
+          cd .. && echo "$ID" > tools/kb_es/d1_todo_id.txt
+      - name: Save the report and the id on the branch
+        if: always()
+        run: |
+          mkdir -p tools/kb_es/prueba_todo
+          cp out/*.log out/*.txt tools/kb_es/prueba_todo/ 2>/dev/null || true
+          cat tools/kb_es/prueba_todo/informe.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add tools/kb_es/prueba_todo tools/kb_es/d1_todo_id.txt 2>/dev/null || true
+          git commit -qm "KB España todos los sectores: informe y base D1 [skip ci]" || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done

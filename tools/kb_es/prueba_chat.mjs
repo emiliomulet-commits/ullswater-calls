@@ -7,7 +7,7 @@ const [, , kbPath, out = "salida"] = process.argv;
 mkdirSync(out, { recursive: true });
 const w = await loadWorker();
 const env = { ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY, KB: d1(kbPath), CLAUDE_MODEL: process.env.CLAUDE_MODEL || undefined };
-const Q = JSON.parse(readFileSync(new URL("./preguntas.json", import.meta.url), "utf8"));
+const Q = JSON.parse(readFileSync(process.env.KB_PREGUNTAS || new URL("./preguntas.json", import.meta.url), "utf8"));
 const res = [];
 for (const x of Q) {
   const page = { lang: x.lang || "es", host: x.host || "www.ullswaterinvestments.com", path: x.path || "/es/", title: "" };

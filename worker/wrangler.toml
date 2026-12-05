@@ -18,15 +18,21 @@ database_id = "5d2c792c-7fb2-4f6a-91ef-5b717e216266"
 # Spanish tenders knowledge base (tools/kb_es/build_kb.py, loaded by kb-es.yml): used by the chat only on Spanish pages
 [[d1_databases]]
 binding = "KB"
-database_name = "licitaciones-es"
-database_id = "e10769a0-7dc2-4727-8d06-0105ae0230b5"
+database_name = "licitaciones-es-todo"
+database_id = "8ba91fee-3162-4fb8-8040-f7f62620d5ff"
 
 # Secret (set in the dashboard or with `wrangler secret put`): ANTHROPIC_API_KEY
 # Optional vars: DAILY_CLAUDE_LIMIT (default 400 Claude answers per day), CLAUDE_MODEL
 
+# Audit item 89: daily copy of the DB database (private bucket, EU jurisdiction; see backupD1 in ullswater-ai.js)
+[[r2_buckets]]
+binding = "BACKUP"
+bucket_name = "ullswater-ai-copias-eu"
+jurisdiction = "eu"
+
 # Daily purge of the questions log older than 12 months (RETENTION_MONTHS in ullswater-ai.js)
 [triggers]
-crons = ["17 3 * * *"]
+crons = ["17 3 * * *", "*/30 * * * *"]  # daily purge; every 30 min: retry leads not yet sent to the CRM (no-op without the Graph secrets)
 
 # Emails of the free tender diagnosis: sent by the ullswater-fichas Worker (it holds the Resend key) through its
 # DiagMail entrypoint, which is not reachable from the internet. Deploy ullswater-fichas first.
