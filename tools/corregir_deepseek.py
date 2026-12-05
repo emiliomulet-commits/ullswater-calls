@@ -47,7 +47,7 @@ Si un campo ya está bien, devuélvelo igual. Si no encuentras la tabla de crite
 def old_values(d):
     f = json.loads((d / "ficha.json").read_text(encoding="utf-8"))
     r = json.loads((d / "reglas.json").read_text(encoding="utf-8")) if (d / "reglas.json").exists() else {}
-    win = next((s for s in f.get("sections", []) if s.get("key") == "win"), {})
+    win = next((s for s in f.get("sections", []) if isinstance(s, dict) and s.get("key") == "win"), {})
     pro = f.get("pro") or {}
     return f, r, {"criteria": r.get("criteria", []), "judgement_pts": r.get("judgement_pts"),
                   "win_criteria": win.get("criteria", []), "memoria": pro.get("memoria", []),
@@ -96,7 +96,7 @@ def apply(f, r, c):
     if c.get("judgement_pts") is not None:
         r["judgement_pts"] = c["judgement_pts"]
     for s in f.get("sections", []):
-        if s.get("key") == "win" and c.get("win_criteria"):
+        if isinstance(s, dict) and s.get("key") == "win" and c.get("win_criteria"):
             s["criteria"] = c["win_criteria"]
             if c.get("win_cite"):
                 s["cite"] = c["win_cite"]
@@ -105,7 +105,8 @@ def apply(f, r, c):
         pro["memoria"] = c["memoria"]
     if c.get("bid_cost"):
         pro.setdefault("exec", {})["bid_cost"] = c["bid_cost"]
-    for path, v in (c.get("textos") or {}).items():
+    tx = c.get("textos") if isinstance(c.get("textos"), dict) else {}
+    for path, v in tx.items():
         set_path(f, path, v)
     f["reviewed"] = date.today().isoformat()
     return f, r
@@ -163,6 +164,10 @@ def main():
                     except json.JSONDecodeError:
                         import json_repair
                         c = json_repair.loads(t[a:b + 1])
+                if isinstance(c, list):  # 4-12: some answers came back as a list or a bare string
+                    c = next((x for x in c if isinstance(x, dict)), {})
+                if not isinstance(c, dict) or not (c.get("criteria") or c.get("sin_cambios")):
+                    raise ValueError("respuesta sin JSON de corrección")
                 log["diagnostico"] = c.get("diagnostico", [])
                 log["sin_cambios"] = bool(c.get("sin_cambios"))
                 if not c.get("sin_cambios"):
