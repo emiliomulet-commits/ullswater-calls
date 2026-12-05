@@ -17,19 +17,40 @@
   "band": "1-5M",
   "classification_likely": true
  },
- "protection_retries": 3,
- "reasoning_chars": 49503,
- "input_tokens": 167447,
+ "reasoning_chars": 80782,
+ "input_tokens": 192111,
  "cache_read_input_tokens": 0,
- "output_tokens": 15035,
+ "output_tokens": 53170,
  "calls": 2,
+ "json_repaired": 2,
+ "review": [
+  {
+   "score": 7.0,
+   "bad": [
+    "tecnología 25 con peso 22.0 % (esperado 60–80)"
+   ],
+   "warn": [
+    "7 de 7 partidas son estimación (falta presupuesto por capítulos)",
+    "coste de ofertar bajo (1800–4000 €) para 3.5 M€"
+   ]
+  },
+  {
+   "score": 9.0,
+   "bad": [],
+   "warn": [
+    "7 de 7 partidas son estimación (falta presupuesto por capítulos)",
+    "coste de ofertar bajo (1800–4000 €) para 3.5 M€"
+   ]
+  }
+ ],
  "correction_rounds": 1,
- "cost_usd": 0.0112,
- "seconds": 1152,
- "status": "error: el JSON no es válido (Expecting value: line 1 column 1 (char 0); stop=stop)",
+ "rules_check": "20891300: ERROR los criterios suman 30 puntos, no 100 · revisar: 6 contradicción(es) entre documentos: revisar",
+ "cost_usd": 0.0135,
+ "seconds": 212,
+ "status": "ok sin diagnóstico (reglas no superan el control)",
  "problems": [
-  "el JSON no es válido (Expecting value: line 1 column 1 (char 0); stop=stop)"
+  "la hoja de reglas no pasa el control automático: 20891300: ERROR los criterios suman 30 puntos, no 100 · revisar: 6 contradicción(es) entre documentos: revisar"
  ],
  "not_read": [],
- "cost_eur": 0.0103
+ "cost_eur": 0.0124
 }
