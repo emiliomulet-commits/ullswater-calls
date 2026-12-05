@@ -1,4 +1,4 @@
-name: Works queue - one AI ficha every 6 minutes (Claude Sonnet via Fluence)
+name: Works queue - one AI ficha every 6 minutes (Claude Sonnet on Bedrock EU)
 
 # Every 6 hours: take the next open works tenders without a ficha (biggest first) and write their fichas one by one,
 # a new one every 6 minutes, so Fluence never gets a burst. Every 10 fichas are pushed and the site is rebuilt.
@@ -34,7 +34,7 @@ jobs:
         with: { node-version: "22" }
       - run: |
           sudo apt-get install -y -q poppler-utils libpango-1.0-0 libpangoft2-1.0-0 fonts-inter >/dev/null || sudo apt-get install -y -q poppler-utils libpango-1.0-0 libpangoft2-1.0-0 >/dev/null
-          pip install -q "anthropic>=1.0" weasyprint json_repair || pip install -q anthropic weasyprint json_repair
+          pip install -q "anthropic[bedrock]>=1.0" weasyprint json_repair || pip install -q anthropic weasyprint json_repair
       - name: Next tenders in the queue
         run: |
           curl -sfL -o spain.json https://tenders.ullswaterinvestments.com/data/es/spain.json
@@ -47,7 +47,9 @@ jobs:
           PYTHONUNBUFFERED: "1"
           GH_TOKEN: ${{ github.token }}
           FLUENCE_API_KEY: ${{ secrets.FLUENCE_API_KEY }}
-          FICHA_MODEL: anthropic/claude-sonnet-5.5  # Emilio 4-12: Sonnet (DeepSeek misread page limits and points of the technical reports)
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}  # Claude on Bedrock EU (eu.anthropic.* models)
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          FICHA_MODEL: eu.anthropic.claude-sonnet-5-5  # Emilio 4-12: Sonnet (DeepSeek misread page limits…); 5-12: Claude on Bedrock EU, data stays in the EU
           FICHA_BATCH: "no"
           FICHA_OBRAS: pro
           FICHA_RICH: "no"
