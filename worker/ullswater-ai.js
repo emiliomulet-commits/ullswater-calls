@@ -1824,6 +1824,16 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
   if (lang === 'en') w.innerHTML = w.innerHTML.replace('· IA', '· AI');
   document.body.appendChild(w);
   var $ = function (id) { return document.getElementById(id); };
+  // Audit item 65: on a page with its own big question box (www home, tenders home), the floating button hides while that box is on screen
+  (function () {
+    var box = document.getElementById('ai-q') || document.querySelector('.ask input');
+    if (!box || !window.IntersectionObserver) return;
+    var b = $('uaa-b');
+    new IntersectionObserver(function (es) {
+      if (!b || w.classList.contains('o')) return;
+      b.style.visibility = es[0].isIntersecting ? 'hidden' : '';
+    }).observe(box);
+  })();
   // «Open in a new tab»: the same page opens in a new tab with #uaa-tab and the chat maximised; the conversation is handed over through localStorage
   var TAB = location.hash === '#uaa-tab';
   if (TAB) {

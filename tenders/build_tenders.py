@@ -109,7 +109,7 @@ T = {
         f_val="Value", f_any_val="Any value", count="tenders match your filters", reset="Reset filters", more="Show more",
         loading="Loading tenders…", empty="No tenders match these filters. Try a broader keyword or another country.",
         deadline="Deadline", opens="Opens", tbc="TBC", open="Open", fc="Forthcoming", value="Estimated value", lots="lots",
-        details="Details →", portal="Official notice ↗", help="Apply with our support", help_next="<b>What happens next:</b> the form already includes this tender. Within 48 working hours we tell you whether it is worth bidding and what you need. If you go ahead, we send a fixed quote before we start; until then there is no cost.", buyer="Buyer", ref="Reference", proc="Procedure",
+        details="Details →", portal="Official notice ↗", help="Apply with our support", orient="Summary of the official notice for guidance only: the notice and the tender documents always prevail.", help_next="<b>What happens next:</b> the form already includes this tender. Within 48 working hours we tell you whether it is worth bidding and what you need. If you go ahead, we send a fixed quote before we start; until then there is no cost.", buyer="Buyer", ref="Reference", proc="Procedure",
         cpvl="CPV", published="Published", planned="Planned launch", nature="Contract type", source="Source", summary="Description",
         b_eu="EU Funding & Tenders Portal", b_ted="TED – Tenders Electronic Daily",
         crumbs_home="All tenders", why_h="How Ullswater helps you win public contracts",
@@ -138,7 +138,7 @@ T = {
         f_val="Importe", f_any_val="Cualquier importe", count="licitaciones con estos filtros", reset="Quitar filtros", more="Ver más",
         loading="Cargando licitaciones…", empty="Ninguna licitación con estos filtros. Prueba otra palabra u otro país.",
         deadline="Plazo", opens="Se abre", tbc="Por confirmar", open="Abierta", fc="Próxima", value="Valor estimado", lots="lotes",
-        details="Ver ficha →", portal="Anuncio oficial ↗", help="Preséntate con nuestro apoyo", help_next="<b>Qué pasa después:</b> el formulario ya lleva esta licitación. En 48 horas laborables te decimos si merece la pena presentarse y qué necesitas. Si decides seguir, te enviamos un presupuesto cerrado antes de empezar; hasta entonces no hay ningún coste.", buyer="Órgano de contratación", ref="Referencia", proc="Procedimiento",
+        details="Ver ficha →", portal="Anuncio oficial ↗", help="Preséntate con nuestro apoyo", orient="Resumen orientativo del anuncio oficial: prevalecen siempre el anuncio y los pliegos.", help_next="<b>Qué pasa después:</b> el formulario ya lleva esta licitación. En 48 horas laborables te decimos si merece la pena presentarse y qué necesitas. Si decides seguir, te enviamos un presupuesto cerrado antes de empezar; hasta entonces no hay ningún coste.", buyer="Órgano de contratación", ref="Referencia", proc="Procedimiento",
         cpvl="CPV", published="Publicada", planned="Lanzamiento previsto", nature="Tipo de contrato", source="Fuente", summary="Descripción",
         b_eu="Portal Funding & Tenders de la UE", b_ted="TED – Diario de licitaciones de la UE",
         crumbs_home="Todas las licitaciones", why_h="Cómo te ayuda Ullswater a ganar contratos públicos",
@@ -169,7 +169,7 @@ def base_css(shell):
     import re as _re
     return _re.sub(r"[^{}]+\{[^{}]*\}", lambda m: "" if any(k in m.group(0).split("{")[0] for k in OWN_CHROME) else m.group(0), B.CSS)
 EXTRA_CSS = """/* navy hero, same scheme as the www home */
-.dl-urgent{background:#b91c1c!important;color:#fff!important;border-color:#b91c1c!important}.dl-closed{background:#4b5563!important;color:#fff!important}dd .dl-urgent,dd .dl-closed{padding:2px 8px;border-radius:4px;font-weight:600}
+.orient{font-size:13px;opacity:.8;margin:8px 0 0}.dl-urgent{background:#b91c1c!important;color:#fff!important;border-color:#b91c1c!important}.dl-closed{background:#4b5563!important;color:#fff!important}dd .dl-urgent,dd .dl-closed{padding:2px 8px;border-radius:4px;font-weight:600}
 .dl-live{display:inline-block;font-size:12px;font-weight:800;border-radius:4px;padding:2px 8px;margin-right:8px}.dl-live[hidden],.dl-banner[hidden]{display:none}
 .help-next{max-width:720px;margin:16px 0 0;font-size:15px;line-height:1.5;color:#d5dcef}.help-next b{color:#fff}
 .dl-banner{display:block;text-align:center;font-weight:700;font-size:15px;padding:10px 16px;border-radius:0}
@@ -253,6 +253,46 @@ def network(lang):
     return "".join(links)
 
 
+PROC_ES = {  # audit item 42: procedure names of the F&T portal and TED, in Spanish
+    "Open procedure": "Procedimiento abierto", "Restricted procedure": "Procedimiento restringido",
+    "Negotiated procedure (middle/low value)": "Procedimiento negociado (valor medio o bajo)", "Planned call for tenders": "Licitación prevista",
+    "Competitive procedure with negotiation": "Procedimiento de licitación con negociación", "Call for expression of interest": "Convocatoria de manifestación de interés",
+    "Call for expression of interest (vendor list)": "Manifestación de interés (lista de proveedores)", "Accelerated open procedure": "Procedimiento abierto acelerado",
+    "Competitive dialogue": "Diálogo competitivo", "Dynamic purchasing system": "Sistema dinámico de adquisición", "Design contest": "Concurso de proyectos",
+    "Innovation partnership": "Asociación para la innovación", "Other procedure": "Otro procedimiento", "Other single-stage procedure": "Otro procedimiento de una fase",
+    "Other multi-stage procedure": "Otro procedimiento de varias fases", "Negotiated without call": "Negociado sin publicidad",
+}
+_CSS_FILES = {}
+
+
+def shared_css(css):
+    """Audit Dec 2026, item 82: the ~54 KB of styles every page repeated now live in one cached file, /assets/css/tenders.<hash>.css."""
+    import hashlib
+    h = hashlib.sha1(css.encode("utf-8")).hexdigest()[:10]
+    if h not in _CSS_FILES:
+        (SITE / "assets" / "css").mkdir(parents=True, exist_ok=True)
+        (SITE / "assets" / "css" / f"tenders.{h}.css").write_text(css, encoding="utf-8")
+        _CSS_FILES[h] = f'<link rel="stylesheet" href="/assets/css/tenders.{h}.css">'
+    return _CSS_FILES[h]
+
+
+HEADERS_FILE = """/*
+  Cache-Control: public, max-age=600
+
+/assets/css/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/*
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+"""  # audit item 83: 10 minutes for pages, 1 year for versioned files; data keeps revalidating (version.json check)
+
+
 def page(lang, title, desc, path, body, alt=None, jsonld=None, robots=None):
     """alt = path of the twin page in the other language (hreflang). robots: e.g. "noindex,follow" (page left out of the sitemap)."""
     t = T[lang]
@@ -267,13 +307,15 @@ def page(lang, title, desc, path, body, alt=None, jsonld=None, robots=None):
         en, es = (path, alt) if lang == "en" else (alt, path)
         hre = (f'<link rel="alternate" hreflang="en" href="{BASE}{en}"><link rel="alternate" hreflang="es" href="{BASE}{es}">'
                f'<link rel="alternate" hreflang="x-default" href="{BASE}{en}">')
+    elif lang == "es":  # audit item 74: Spanish-only pages (Spain, Italy, Portugal sections, fichas) declare their language too
+        hre = f'<link rel="alternate" hreflang="es" href="{canon}">'
     sw = (f'<a class="lang" href="{alt}" hreflang="{"es" if lang == "en" else "en"}">{"ES" if lang == "en" else "EN"}</a>') if alt else ""
     sh = www_shell()
     if sh:
         en_p, es_p = (path, alt) if lang == "en" else (alt, path)
         sw_www = (f'<nav class="lang" aria-label="{"Language" if lang == "en" else "Idioma"}"><a href="{en_p or T["en"]["home"]}" hreflang="en" lang="en"{" aria-current=\"true\"" if lang == "en" else ""}>EN</a>'
                   f'<a href="{es_p or T["es"]["home"]}" hreflang="es" lang="es"{" aria-current=\"true\"" if lang == "es" else ""}>ES</a></nav>')
-        top = '<div class="uw">' + sh[lang]["header"].replace("<!--LANG-->", sw_www) + "</div>"
+        top = '<div class="uw">' + sh[lang]["header"].replace("<!--LANG-->", sw_www).replace(' class="nav-hl"', '') + "</div>"  # item 12: no www highlight here
         bottom = '<div class="uw">' + sh[lang]["footer"] + "</div>"
         shell_css, menu_js = SHELL_FIX + sh["css"], "<script>" + sh.get("js", "") + "</script>"
     else:
@@ -286,7 +328,7 @@ def page(lang, title, desc, path, body, alt=None, jsonld=None, robots=None):
 <meta property="og:image" content="{B.OG_IMAGE}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23233567'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='%23c9a646'%3EU%3C/text%3E%3C/svg%3E">
 {B.FONT_HEAD}
-<style>{base_css(sh)}{EXTRA_CSS}{build_spain.CSS}{shell_css}</style><script type="application/ld+json">{json.dumps(lds, ensure_ascii=False)}</script></head><body>
+{shared_css(base_css(sh) + EXTRA_CSS + build_spain.CSS + shell_css)}<script type="application/ld+json">{json.dumps(lds, ensure_ascii=False)}</script></head><body>
 {top}
 {body}
 {bottom}
@@ -456,7 +498,7 @@ def tender_page(x, lang):
     if x.get("nature"):
         rows.append((t["nature"], NATURE[x["nature"]][1 if lang == "es" else 0]))
     if x.get("procedure"):
-        rows.append((t["proc"], escape(x["procedure"])))
+        rows.append((t["proc"], escape(PROC_ES.get(x["procedure"], x["procedure"]) if lang == "es" else x["procedure"])))
     if x.get("cpv"):
         rows.append((t["cpvl"], f'{escape(x["cpv"])} · {escape(cpv_label(x["cpv"], lang))}'))
     if x.get("value"):
@@ -469,7 +511,7 @@ def tender_page(x, lang):
     body = f"""<main><section class="hero"><div class="wrap"><div class="crumbs"><a href="{t['home']}">{t['crumbs_home']}</a> › <a href="{t['ctry']}eu/">{escape(country('EU', lang))}</a></div>
 <p class="kicker">{escape(x.get('buyer') or '')}</p><h1>{escape(x['title'])}</h1>
 <div class="actions"><a class="btn" data-presentate href="{escape(hu)}" target="_blank" rel="noopener">{t['help']}</a><a class="btn ghost" href="{escape(x['url'])}" target="_blank" rel="noopener">{t['portal']}</a></div>
-<p class="help-next">{t['help_next']}</p></div></section>
+<p class="help-next">{t['help_next']}</p><p class="orient">{t['orient']}</p></div></section>
 <div class="wrap"><dl class="dl">{dl}</dl>{f'<section class="sec"><h2>{t["summary"]}</h2><p>{escape(x["summary"])}</p></section>' if x.get('summary') else ''}
 {why_box(lang)}<p class="disc">{t['about']}</p></div></main>"""
     desc = f'{x["title"][:120]} – {x.get("buyer") or ""}. ' + (f'{t["deadline"]}: {fdate(x["deadline"], lang)}.' if x.get("deadline") else "")
@@ -508,6 +550,7 @@ def main():
         shutil.rmtree(SITE / old, ignore_errors=True)
     (SITE / "assets").mkdir(parents=True, exist_ok=True)
     B.copy_fonts(SITE)  # audit Dec 2026, item 84: Inter served from this site, not from Google Fonts
+    (SITE / "_headers").write_text(HEADERS_FILE, encoding="utf-8")
     (SITE / "assets" / "tenders.js").write_text(JS.replace("__I18N__", i18n_js()).replace("__SUPPORT__", json.dumps(call_pages.SUPPORT_FORM)) + DEADLINE_JS, encoding="utf-8")
     urls = []
     lastmod = {}  # path -> date the content last changed (fichas); other pages change every day
