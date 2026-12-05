@@ -106,6 +106,7 @@ jobs:
           FICHA_TI: ${{ github.event.inputs.ti || 'no' }}
           FICHA_OBRAS: ${{ github.event.inputs.obras || 'no' }}
           FICHA_RICH: ${{ github.event.inputs.rich || 'no' }}
+          DEEPSEEK_THINKING: ${{ github.event.inputs.rich == 'yes' && 'no' || '' }}  # long works prompt: DeepSeek answers nothing if it thinks first (5-12)
           ASESOR_TEST: ${{ github.event.inputs.asesor || 'no' }}
           FICHA_REVISAR: ${{ github.event.inputs.revisar || 'no' }}
           FICHA_REDO: ${{ github.event.inputs.redo || 'no' }}

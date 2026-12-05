@@ -758,6 +758,8 @@ def call_kimi(system, messages, usage):
     req_body = {"model": model_id, "messages": flat, "max_tokens": max_out, "stream": True, "stream_options": {"include_usage": True}}
     if "kimi" in model_id.lower() and os.environ.get("KIMI_THINKING", "no") != "yes":
         req_body["thinking"] = {"type": "disabled"}  # Kimi K3 thinks by default and the thinking ate the whole answer (29-11 test: empty JSON, stop=length)
+    if "deepseek" in model_id.lower() and os.environ.get("DEEPSEEK_THINKING", "") == "no":
+        req_body["thinking"] = {"type": "disabled"}  # 5-12: with the long works prompt DeepSeek thought ~7k tokens and answered nothing (8 of 10)
     req_body.update(json.loads(os.environ.get("OA_EXTRA") or "{}"))
     body = json.dumps(req_body).encode()
     for attempt in range(8):
