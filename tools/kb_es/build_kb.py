@@ -19,6 +19,7 @@ Tablas (todas kb_*):
   kb_meta  fecha de la copia y recuentos
 """
 import datetime as dt
+import glob
 import json
 import os
 import re
@@ -31,7 +32,7 @@ CREATE TABLE kb_lic (n INTEGER PRIMARY KEY, id TEXT UNIQUE, anio INTEGER, fecha 
   nivel TEXT, comunidad TEXT, provincia TEXT, municipio TEXT, estado TEXT, tipo TEXT, procedimiento TEXT, cpv TEXT, familias TEXT,
   importe REAL, fondos TEXT, lotes INTEGER, url TEXT, resumen TEXT);
 CREATE TABLE kb_adj (lic TEXT, lote TEXT, resultado TEXT, fecha TEXT, anio INTEGER, ganador TEXT, ganador_n TEXT, nif TEXT, pyme INTEGER,
-  importe REAL, presupuesto REAL, baja REAL, ofertas INTEGER, organismo TEXT, organismo_n TEXT, comunidad TEXT, familias TEXT);
+  importe REAL, presupuesto REAL, baja REAL, ofertas INTEGER, organismo TEXT, organismo_n TEXT, comunidad TEXT, familias TEXT, cpv TEXT, tipo TEXT);
 CREATE TABLE kb_ofe (lic TEXT, lote TEXT, empresa TEXT, empresa_n TEXT, nif TEXT, admitida TEXT, puntos_tec REAL, puntos_eco REAL,
   puntos REAL, posicion INTEGER, oferta REAL, baja REAL, fuertes TEXT, debiles TEXT);
 CREATE TABLE kb_ia (lic TEXT PRIMARY KEY, necesidad TEXT, solucion TEXT, motivo TEXT, tecnologias TEXT, criterios TEXT);
@@ -239,10 +240,10 @@ def build(src, out):
         pyme = None if pyme in (None, "") else (1 if str(pyme).lower() in ("1", "true", "si", "sí") else 0)
         batch.append([i, short(r["lote"], 20), short(r["resultado"], 40), f, year(f) or l[1], short(r["ganador"], 200), norm(r["ganador"]) or None,
                       short(r["ganador_nif"], 20), pyme, num(r["importe_sin_iva"]), num(r["presupuesto_lote"]), num(r["baja_pct"]),
-                      int(num(r["num_ofertas"]) or 0) or None, l[5], l[6], l[8], l[15]])
+                      int(num(r["num_ofertas"]) or 0) or None, l[5], l[6], l[8], l[15], l[14], l[12]])
         if len(batch) >= 20000:
-            db.executemany("INSERT INTO kb_adj VALUES (" + ",".join("?" * 17) + ")", batch); n += len(batch); batch = []
-    db.executemany("INSERT INTO kb_adj VALUES (" + ",".join("?" * 17) + ")", batch); n += len(batch)
+            db.executemany("INSERT INTO kb_adj VALUES (" + ",".join("?" * 19) + ")", batch); n += len(batch); batch = []
+    db.executemany("INSERT INTO kb_adj VALUES (" + ",".join("?" * 19) + ")", batch); n += len(batch)
     stats["lotes_con_resultado"] = n
 
     # 4. Empresas que ofertaron (informes de valoración leídos por la IA)
@@ -277,6 +278,7 @@ def build(src, out):
     db.executescript(EMP_SQL)
     stats["empresas"] = db.execute("SELECT count(*) FROM kb_emp").fetchone()[0]
 
+    stats["sectores"] = os.environ.get("KB_SECTORES", "TI")
     stats["actualizado"] = dt.date.today().isoformat()
     stats["anios"] = [r[0] for r in db.execute("SELECT DISTINCT anio FROM kb_lic WHERE anio IS NOT NULL ORDER BY 1")]
     db.executemany("INSERT INTO kb_meta VALUES (?, ?)", [(k, json.dumps(v, ensure_ascii=False)) for k, v in stats.items()])
@@ -377,29 +379,61 @@ def lit(v):
     return "'" + str(v).replace("'", "''") + "'"
 
 
+class Parts:
+    """SQL split into files of about KB_PART_MB (default 250 MB), always at a statement boundary: kb_es.sql, kb_es.2.sql..."""
+    def __init__(self, sqlp, mb):
+        self.base, self.lim, self.k, self.size, self.names = sqlp[:-4], mb * 1_000_000, 0, 0, []
+        self.f = None
+        self.next()
+
+    def next(self):
+        if self.f:
+            self.f.close()
+        self.k += 1
+        name = self.base + (".sql" if self.k == 1 else f".{self.k}.sql")
+        self.names.append(name)
+        self.f, self.size = open(name, "w", encoding="utf-8"), 0
+
+    def write(self, stmt):
+        if self.size and self.size + len(stmt) > self.lim:
+            self.next()
+        self.f.write(stmt)
+        self.size += len(stmt.encode("utf-8"))
+
+    def close(self):
+        self.f.close()
+
+
 def write_sql(dbp, sqlp):
-    """D1 import file: drop + create + INSERTs of up to 200 rows (D1 limits one statement to 100 KB)."""
+    """D1 import files: drop + create + INSERTs of up to 200 rows (D1 limits one statement to 100 KB); the text indexes are
+    rebuilt inside D1 in slices of 50,000 rows so no single statement runs too long."""
+    for old in glob.glob(sqlp[:-4] + ".*.sql"):
+        os.remove(old)
     db = sqlite3.connect(dbp)
-    with open(sqlp, "w", encoding="utf-8") as f:
-        for t in ("kb_fts", "kb_emp_fts", "kb_emp", "kb_lic", "kb_adj", "kb_ofe", "kb_ia", "kb_cb", "kb_cb_ofe", "kb_meta"):
-            f.write(f"DROP TABLE IF EXISTS {t};\n")
-        f.write(SCHEMA.strip() + "\n")
-        for t in ("kb_lic", "kb_adj", "kb_ofe", "kb_ia", "kb_cb", "kb_cb_ofe", "kb_meta"):
-            buf, size = [], 0
-            for r in db.execute(f"SELECT * FROM {t}"):
-                s = "(" + ",".join(lit(v) for v in r) + ")"
-                if buf and (len(buf) >= 200 or size + len(s) > 90_000):
-                    f.write(f"INSERT INTO {t} VALUES " + ",".join(buf) + ";\n"); buf, size = [], 0
-                buf.append(s); size += len(s)
-            if buf:
-                f.write(f"INSERT INTO {t} VALUES " + ",".join(buf) + ";\n")
+    f = Parts(sqlp, int(os.environ.get("KB_PART_MB", "250")))
+    f.write("".join(f"DROP TABLE IF EXISTS {t};\n" for t in ("kb_fts", "kb_emp_fts", "kb_emp", "kb_lic", "kb_adj", "kb_ofe", "kb_ia", "kb_cb", "kb_cb_ofe", "kb_meta")))
+    f.write(SCHEMA.strip() + "\n")
+    for t in ("kb_lic", "kb_adj", "kb_ofe", "kb_ia", "kb_cb", "kb_cb_ofe", "kb_emp", "kb_meta"):
         buf, size = [], 0
-        # the index is rebuilt from kb_lic + kb_ia inside D1 (same text as in build())
-        f.write(EMP_SQL.split("INSERT INTO kb_emp_fts")[0].strip() + "\n")
-        f.write("INSERT INTO kb_emp_fts" + EMP_SQL.split("INSERT INTO kb_emp_fts")[1].strip() + "\n")
+        for r in db.execute(f"SELECT * FROM {t}"):
+            s = "(" + ",".join(lit(v) for v in r) + ")"
+            if buf and (len(buf) >= 200 or size + len(s) > 90_000):
+                f.write(f"INSERT INTO {t} VALUES " + ",".join(buf) + ";\n"); buf, size = [], 0
+            buf.append(s); size += len(s)
+        if buf:
+            f.write(f"INSERT INTO {t} VALUES " + ",".join(buf) + ";\n")
+    step = 50_000
+    top = db.execute("SELECT coalesce(max(n), 0) FROM kb_emp").fetchone()[0]
+    for a in range(0, top + 1, step):
+        f.write(f"INSERT INTO kb_emp_fts (rowid, nombre) SELECT n, nombre_n FROM kb_emp WHERE n > {a} AND n <= {a + step};\n")
+    # same text as in build()
+    top = db.execute("SELECT coalesce(max(n), 0) FROM kb_lic").fetchone()[0]
+    for a in range(0, top + 1, step):
         f.write("INSERT INTO kb_fts (rowid, texto) SELECT l.n, trim(coalesce(l.titulo, '') || ' ' || coalesce(l.organismo, '') || ' ' || "
-                "coalesce(l.resumen, '') || ' ' || coalesce(i.tecnologias, '')) FROM kb_lic l LEFT JOIN kb_ia i ON i.lic = l.id;\n")
-    print("sql", os.path.getsize(sqlp) // 1_000_000, "MB")
+                "coalesce(l.resumen, '') || ' ' || coalesce(i.tecnologias, '')) FROM kb_lic l LEFT JOIN kb_ia i ON i.lic = l.id "
+                f"WHERE l.n > {a} AND l.n <= {a + step};\n")
+    f.close()
+    print("sql", [(os.path.basename(x), os.path.getsize(x) // 1_000_000) for x in f.names], "MB")
 
 
 if __name__ == "__main__":
