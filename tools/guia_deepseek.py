@@ -156,7 +156,14 @@ def ask(client, user, usage, max_tokens=16000, parts=4):
     for _ in range(parts):
         for attempt in range(8):
             try:
-                m = client.messages.create(model=MODEL, max_tokens=max_tokens, system=SYSTEM, messages=msgs)
+                # thinking off: in the first run (5-12) Fluence's Sonnet spent the tokens thinking and 3 of 7 answers came back with no text
+                m = client.messages.create(model=MODEL, max_tokens=max_tokens, system=SYSTEM, messages=msgs,
+                                           extra_body={"thinking": {"type": "disabled"}})
+                txt = "".join(b.text for b in m.content if getattr(b, "type", "") == "text")
+                print("  answer:", m.stop_reason, [getattr(b, "type", "?") for b in m.content], len(txt), "chars", flush=True)
+                if not txt.strip() and attempt < 2:
+                    usage["empty_answers"] = usage.get("empty_answers", 0) + 1
+                    continue
                 break
             except Exception as e:  # noqa: BLE001
                 print("retry", attempt, type(e).__name__, str(e)[:200], flush=True)
@@ -166,7 +173,7 @@ def ask(client, user, usage, max_tokens=16000, parts=4):
         for k in ("input_tokens", "output_tokens", "cache_read_input_tokens"):
             usage[k] = usage.get(k, 0) + (getattr(m.usage, k, 0) or 0)
         usage["calls"] = usage.get("calls", 0) + 1
-        pieces.append("".join(b.text for b in m.content if getattr(b, "type", "") == "text"))
+        pieces.append(txt)
         if m.stop_reason != "max_tokens":
             break
         msgs = [{"role": "user", "content": user}, {"role": "assistant", "content": "".join(pieces)},
@@ -198,8 +205,15 @@ def main():
         sys.exit("FLUENCE_API_KEY is empty")
     client = anthropic.Anthropic(api_key=key, base_url=os.environ.get("FLUENCE_BASE_URL", "https://api.fluence.cloud"), max_retries=2, timeout=1800)
     usage = {"model": MODEL}
+    prev = load(WORK / "coste.json") or {}
+    usage["earlier_runs_usd"] = round(prev.get("cost_usd", 0) + prev.get("earlier_runs_usd", 0), 4)
     notes = []
     for p in ev["pairs"]:
+        done = WORK / f"pareja_{p['id']}.md"
+        if done.exists() and len(done.read_text(encoding="utf-8").split()) > 300:  # already analysed in an earlier run: reuse it
+            notes.append(f"## Pareja {p['id']}\n" + done.read_text(encoding="utf-8").split("\n", 2)[-1])
+            print(p["id"], "reused", flush=True)
+            continue
         q = f"""Licitación {p['id']}. Misma obra, mismos pliegos, dos modelos.
 
 DEEPSEEK — datos de la ejecución: {json.dumps(p['deepseek']['facts'], ensure_ascii=False)}
@@ -218,6 +232,9 @@ Analiza esta pareja en 900–1.400 palabras con estos apartados:
 3. Causa de cada fallo: (a) razonamiento/lectura, (b) instrucción o revisor, (c) proceso.
 4. Reglas concretas para DeepSeek que habrían evitado cada fallo de tipo (a), cada una con un ejemplo «Mal → Bien» sacado de esta pareja."""
         t = ask(client, q, usage, max_tokens=8000, parts=2)
+        if len(t.split()) < 300:
+            print(p["id"], "answer too short, not kept:", t[:200], flush=True)
+            continue
         (WORK / f"pareja_{p['id']}.md").write_text(f"# Pareja {p['id']}: DeepSeek frente a Sonnet\n\n{t}\n", encoding="utf-8")
         notes.append(f"## Pareja {p['id']}\n{t}")
         print(p["id"], "done, cost so far", usage["cost_usd"], flush=True)
@@ -248,6 +265,9 @@ Escribe «GUIA_DEEPSEEK.md», la guía maestra para que DeepSeek escriba fichas 
 ## 7. Lo que NO arregla una guía: cambios en el revisor, en el prompt general y en el proceso (con prioridad)
 ## 8. Cómo medir si la guía funciona"""
     master = ask(client, q, usage, max_tokens=16000, parts=4)
+    if len(master.split()) < 2000:
+        (WORK / "coste.json").write_text(json.dumps(usage, indent=1), encoding="utf-8")
+        sys.exit(f"the master guide came back too short ({len(master.split())} words): not written")
     (OUT / "GUIA_DEEPSEEK.md").write_text(master + "\n", encoding="utf-8")
     print("master done, cost so far", usage["cost_usd"], flush=True)
     q2 = f"""A partir de esta guía maestra, escribe el AÑADIDO DE PROMPT que se pega al final de las instrucciones de DeepSeek cuando escribe una ficha de obra.
