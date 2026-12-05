@@ -33,6 +33,7 @@ import ti_rules  # noqa: E402
 sys.path.insert(0, str(ROOT / "tenders" / "obras"))
 import obras_rules  # noqa: E402  (free labels of the 5 ways to read a works tender, given to the AI as hints)  (the selector's CPV/title rules keep the AI's «interés TI» score honest)  (feed reading and document download, already proven against PLACSP's WAF)
 import ficha_render as R  # noqa: E402
+import ficha_review  # noqa: E402  (its checks, and the arithmetic tidy_obras does before them)
 
 EXAMPLE = ROOT / "tenders" / "fichas" / "20957771"
 FICHAS = ROOT / os.environ.get("FICHA_OUT", "tenders/fichas")  # comparisons with other models go elsewhere
@@ -612,7 +613,55 @@ lots[].budget sin IVA y que cuadre con la ficha, deadline igual que en la ficha.
 
 === EJEMPLO: reglas.json de la licitación 20957771 ===
 {ex_r}
-""" + (TI_PROMPT if TI else "") + (OBRAS_PROMPT if OBRAS else "") + (PRO_PROMPT if PRO else "") + (rich_block() if RICH else "")
+""" + (TI_PROMPT if TI else "") + (OBRAS_PROMPT if OBRAS else "") + (PRO_PROMPT if PRO else "") + (rich_block() if RICH else "") + deepseek_guide()
+
+
+def deepseek_guide():
+    """Works fichas written by DeepSeek: add the short guide Sonnet wrote from DeepSeek's own failures (tenders/patron/guia_deepseek_prompt.md).
+    FICHA_DEEPSEEK_GUIDE=no leaves it out (to measure the difference)."""
+    g = PATRON / "guia_deepseek_prompt.md"
+    if OBRAS and "deepseek" in MODEL.lower() and os.environ.get("FICHA_DEEPSEEK_GUIDE", "yes") != "no" and g.exists():
+        return "\n\n" + g.read_text(encoding="utf-8").strip() + "\n"
+    return ""
+
+
+def tidy_obras(f):
+    """Arithmetic the program does better than any model (5-12, DeepSeek review): trade % from amount / PEM, the amount from
+    the % when only the % is given, the technology score inside the band of its weight in the PEM, and «limit» of the
+    technical report literal or empty. Returns the list of fixes, kept in ai_usage.json."""
+    fixes = []
+    o = f.get("obras") if isinstance(f.get("obras"), dict) else None
+    pem = ficha_review.num((o or {}).get("pem"))
+    if o and pem:
+        for t in o.get("trades") or []:
+            eur, pct = ficha_review.num(t.get("eur")), ficha_review.num(t.get("pct"))
+            if eur is None and pct is not None:
+                t["eur"], t["estimate"] = round(pem * pct / 100, 2), True
+                fixes.append(f"importe de «{str(t.get('label', ''))[:30]}» calculado del %")
+            elif eur is not None and (pct is None or abs(pct - 100 * eur / pem) > 1.5):
+                t["pct"] = round(100 * eur / pem, 1)
+                fixes.append(f"% de «{str(t.get('label', ''))[:30]}» recalculado")
+        tech = o.get("tech") if isinstance(o.get("tech"), dict) else None
+        sc = ficha_review.num((tech or {}).get("score"))
+        if tech and sc is not None:
+            w = sum(ficha_review.num(i.get("eur")) or 0 for i in tech.get("items") or []) / pem
+            if w == 0 and tech.get("items"):
+                w = 0.005
+            lo, hi = next(((lo, hi) for a, b, lo, hi in ficha_review.TECH_BANDS if (w == 0 and a == b == 0) or (a < w <= b)), (0, 100))
+            if not lo - 5 <= sc <= hi + 5:  # the reviewer's own tolerance: only scores it would fail are moved
+                tech["score"] = lo if sc < lo else hi
+                fixes.append(f"tecnología {sc:.0f} → {tech['score']} (peso {100 * w:.1f} % del PEM)")
+        for m in o.get("materials") or []:  # «m²» without a number says nothing: the prompt asks for «» then
+            q = str(m.get("qty") or "").strip()
+            if q and not re.search(r"\d", q):
+                m["qty"] = ""
+                fixes.append(f"cantidad sin número de «{str(m.get('label', ''))[:30]}» → vacía")
+    for m in ((f.get("pro") or {}).get("memoria") or []) if isinstance(f.get("pro"), dict) else []:
+        lim = str(m.get("limit") or "").strip()
+        if lim and not re.search(r"\d", lim):
+            m["limit"] = ""
+            fixes.append("límite de la memoria sin cifra → vacío")
+    return fixes
 
 
 def rich_block():
@@ -1099,6 +1148,10 @@ def process(client, system, item):
                 f, rules = None, None
             if f is not None:
                 f = finish_ficha(f, eid, idx, entry, cfs, parts, cut)
+                if OBRAS:
+                    tf = tidy_obras(f)
+                    if tf:
+                        usage.setdefault("tidy", []).extend(tf)
                 if sel:
                     f["pages_selected"] = sel  # shown in the disclaimer: which part of each long document was read
                 problems = check_ficha(f, idx)
