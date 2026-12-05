@@ -904,6 +904,9 @@ def build_fichas(write, page, ctx):
         if m and m["closed"]:  # closed tenders stay published as a reference (no 404, no thin page), clearly marked
             body = body.replace('<section class="fx-ask"', f'<style>{HUB_CSS}</style><div class="fx-closed"><b>Plazo cerrado el {_fd(m["deadline"])}.</b> Esta ficha se mantiene como referencia de cómo licita {escape(m["buyer"])}. '
                                   f'<a href="{FICHAS_HUB}">Ver licitaciones abiertas analizadas</a> · <a href="/es/espana/">Buscar licitaciones abiertas</a></div><section class="fx-ask"', 1)
+        # audit item 99: the «for guidance only» notice also in the first screen, not only at the end of the ficha
+        body = body.replace("<main>", '<main><div style="background:#f3f5f9;border-bottom:1px solid #e1e5ee;color:#4b5563;font-size:13px;padding:6px 16px;text-align:center">'
+                            'Resumen orientativo hecho con IA a partir del expediente: prevalecen siempre los pliegos y el anuncio oficial.</div>', 1)
         if f.get("deadline"):  # audit Dec 2026, item 43: «Cierra hoy / en N días / Plazo cerrado» from the visitor's date (tenders.js)
             body = body.replace("<main>", f'<main><div class="dl-banner" data-deadline="{escape(str(f["deadline"])[:10])}" hidden></div>', 1)
         rel = related(m, metas) if m else ""
