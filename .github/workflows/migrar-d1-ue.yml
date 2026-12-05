@@ -1,0 +1,56 @@
+name: Move the ullswater-ai D1 database to the EU (jurisdiction eu)
+
+# Emilio 5-12-2026: all data hosted in the EU. tools/d1_ue/migrar.py explains the steps.
+#  - push to the branch claude/datos-ue: dry run «copiar» (creates ullswater-ai-ue with jurisdiction eu, copies, checks,
+#    and commits the new id into both wrangler.toml on the branch). Production keeps using the old database.
+#  - after the PR is merged, each Worker deploy switches to the EU database and then «delta» copies what was written
+#    to the old database in between. It stops once tools/d1_ue/cerrado.txt exists (old database retired).
+#  - by hand: copiar | delta | contar.
+on:
+  push:
+    branches: [claude/datos-ue]
+    paths: ["tools/d1_ue/migrar.py", ".github/workflows/migrar-d1-ue.yml"]
+  workflow_run:
+    workflows:
+      - "Deploy the ullswater-ai Worker (chat assistant, AI pre-check, Fund Finder search)"
+      - "Deploy the ullswater-fichas Worker (email-verified PDF factsheet downloads)"
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      mode: { description: "copiar | delta | contar", required: true, default: "contar" }
+
+permissions:
+  contents: write
+
+concurrency:
+  group: d1-ue
+  cancel-in-progress: false
+
+jobs:
+  migrar:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      MODE: ${{ github.event.inputs.mode || (github.event_name == 'push' && 'copiar') || 'delta' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - id: go
+        run: |
+          if [ "$MODE" = delta ] && [ -f tools/d1_ue/cerrado.txt ]; then echo "Old database retired: nothing to do"; echo "go=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "$MODE" = delta ] && ! grep -q 'database_name = "ullswater-ai-ue"' worker/wrangler.toml; then echo "Workers still on the old database: no delta"; echo "go=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "go=1" >> "$GITHUB_OUTPUT"
+      - name: ${{ env.MODE }}
+        if: steps.go.outputs.go == '1'
+        run: python3 tools/d1_ue/migrar.py
+      - name: Save the new id on the branch
+        if: steps.go.outputs.go == '1' && env.MODE == 'copiar' && github.ref_name != 'main'
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add worker/wrangler.toml worker-fichas/wrangler.toml tools/d1_ue/d1_id.txt
+          git commit -qm "D1 UE: Workers apuntan a ullswater-ai-ue (copia verificada) [skip ci]" || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
