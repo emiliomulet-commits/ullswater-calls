@@ -763,7 +763,7 @@ def call_kimi(system, messages, usage):
     for attempt in range(8):
         try:
             req = urllib.request.Request(base + "/chat/completions", data=body, headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
-            text, u, stop = [], {}, "end"
+            text, u, stop, think = [], {}, "end", []
             with urllib.request.urlopen(req, timeout=1800) as r:
                 for line in r:
                     line = line.decode("utf-8", "replace").strip()
@@ -777,6 +777,7 @@ def call_kimi(system, messages, usage):
                         rc = (ch.get("delta") or {}).get("reasoning_content") or (ch.get("delta") or {}).get("reasoning")
                         if rc:
                             usage["reasoning_chars"] = usage.get("reasoning_chars", 0) + len(str(rc))
+                            think.append(str(rc))
                         if ch.get("finish_reason"):
                             stop = ch["finish_reason"]
                             u = ch.get("usage") or u
@@ -806,6 +807,10 @@ def call_kimi(system, messages, usage):
     if u.get("cost") is not None:  # some OpenAI-compatible routers report the charged amount
         usage["usd_reported"] = round(usage.get("usd_reported", 0) + float(u.get("cost") or 0), 6)
     print(name, "answer:", len("".join(text)), "characters, stop =", stop, "usage =", u, "reasoning chars =", usage.get("reasoning_chars", 0), flush=True)
+    if not "".join(text).strip() and '{"' in "".join(think):  # 5-12: DeepSeek sometimes leaves the JSON inside its reasoning and an empty answer
+        t = "".join(think)
+        print(name, "empty answer: using the JSON written in the reasoning", flush=True)
+        return t[t.find('{"'):], ("max_tokens" if stop == "length" else stop)
     return "".join(text), ("max_tokens" if stop == "length" else stop)
 
 
