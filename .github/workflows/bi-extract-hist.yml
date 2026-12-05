@@ -118,5 +118,5 @@ jobs:
           if [ ! -f tenders/bi/extract_hist_ids.json ]; then echo "go=no" >> "$GITHUB_OUTPUT"; echo "todavía no hay lista (bi-hist-raw.yml)";
           elif [ -f tenders/bi/fluence_sin_saldo.json ]; then echo "go=no" >> "$GITHUB_OUTPUT"; echo "Fluence sin saldo"; cat tenders/bi/fluence_sin_saldo.json
           elif [ -f tenders/bi/tope_alcanzado.json ]; then echo "tope alcanzado: no se lanzan más rondas"; exit 0; fi
-          AUTO=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/bi-extract-hist.yml/runs?created=>=$(date -u -d '72 hours ago' +%Y-%m-%dT%H:%M:%SZ)&per_page=100" --jq '.total_count')
-          if [ "$LEFT" -gt 0 ] && [ "$AUTO" -lt 12 ]; then gh workflow run bi-extract-hist.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"; fi
+          AUTO=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/bi-extract-hist.yml/runs?event=workflow_dispatch&created=>=$(date -u -d '72 hours ago' +%Y-%m-%dT%H:%M:%SZ)&per_page=100" --jq '.total_count')
+          if [ "$LEFT" -gt 0 ] && [ "$AUTO" -lt 20 ]; then gh workflow run bi-extract-hist.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"; fi
