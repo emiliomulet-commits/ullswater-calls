@@ -109,7 +109,7 @@ T = {
         f_val="Value", f_any_val="Any value", count="tenders match your filters", reset="Reset filters", more="Show more",
         loading="Loading tenders…", empty="No tenders match these filters. Try a broader keyword or another country.",
         deadline="Deadline", opens="Opens", tbc="TBC", open="Open", fc="Forthcoming", value="Estimated value", lots="lots",
-        details="Details →", portal="Official notice ↗", help="Apply with our support", help_next="<b>What happens next:</b> the form already includes this tender. Within 48 working hours we tell you whether it is worth bidding and what you need. If you go ahead, we send a fixed quote before we start; until then there is no cost.", buyer="Buyer", ref="Reference", proc="Procedure",
+        details="Details →", portal="Official notice ↗", help="Apply with our support", orient="Summary of the official notice for guidance only: the notice and the tender documents always prevail.", help_next="<b>What happens next:</b> the form already includes this tender. Within 48 working hours we tell you whether it is worth bidding and what you need. If you go ahead, we send a fixed quote before we start; until then there is no cost.", buyer="Buyer", ref="Reference", proc="Procedure",
         cpvl="CPV", published="Published", planned="Planned launch", nature="Contract type", source="Source", summary="Description",
         b_eu="EU Funding & Tenders Portal", b_ted="TED – Tenders Electronic Daily",
         crumbs_home="All tenders", why_h="How Ullswater helps you win public contracts",
@@ -138,7 +138,7 @@ T = {
         f_val="Importe", f_any_val="Cualquier importe", count="licitaciones con estos filtros", reset="Quitar filtros", more="Ver más",
         loading="Cargando licitaciones…", empty="Ninguna licitación con estos filtros. Prueba otra palabra u otro país.",
         deadline="Plazo", opens="Se abre", tbc="Por confirmar", open="Abierta", fc="Próxima", value="Valor estimado", lots="lotes",
-        details="Ver ficha →", portal="Anuncio oficial ↗", help="Preséntate con nuestro apoyo", help_next="<b>Qué pasa después:</b> el formulario ya lleva esta licitación. En 48 horas laborables te decimos si merece la pena presentarse y qué necesitas. Si decides seguir, te enviamos un presupuesto cerrado antes de empezar; hasta entonces no hay ningún coste.", buyer="Órgano de contratación", ref="Referencia", proc="Procedimiento",
+        details="Ver ficha →", portal="Anuncio oficial ↗", help="Preséntate con nuestro apoyo", orient="Resumen orientativo del anuncio oficial: prevalecen siempre el anuncio y los pliegos.", help_next="<b>Qué pasa después:</b> el formulario ya lleva esta licitación. En 48 horas laborables te decimos si merece la pena presentarse y qué necesitas. Si decides seguir, te enviamos un presupuesto cerrado antes de empezar; hasta entonces no hay ningún coste.", buyer="Órgano de contratación", ref="Referencia", proc="Procedimiento",
         cpvl="CPV", published="Publicada", planned="Lanzamiento previsto", nature="Tipo de contrato", source="Fuente", summary="Descripción",
         b_eu="Portal Funding & Tenders de la UE", b_ted="TED – Diario de licitaciones de la UE",
         crumbs_home="Todas las licitaciones", why_h="Cómo te ayuda Ullswater a ganar contratos públicos",
@@ -169,7 +169,7 @@ def base_css(shell):
     import re as _re
     return _re.sub(r"[^{}]+\{[^{}]*\}", lambda m: "" if any(k in m.group(0).split("{")[0] for k in OWN_CHROME) else m.group(0), B.CSS)
 EXTRA_CSS = """/* navy hero, same scheme as the www home */
-.dl-urgent{background:#b91c1c!important;color:#fff!important;border-color:#b91c1c!important}.dl-closed{background:#4b5563!important;color:#fff!important}dd .dl-urgent,dd .dl-closed{padding:2px 8px;border-radius:4px;font-weight:600}
+.orient{font-size:13px;opacity:.8;margin:8px 0 0}.dl-urgent{background:#b91c1c!important;color:#fff!important;border-color:#b91c1c!important}.dl-closed{background:#4b5563!important;color:#fff!important}dd .dl-urgent,dd .dl-closed{padding:2px 8px;border-radius:4px;font-weight:600}
 .dl-live{display:inline-block;font-size:12px;font-weight:800;border-radius:4px;padding:2px 8px;margin-right:8px}.dl-live[hidden],.dl-banner[hidden]{display:none}
 .help-next{max-width:720px;margin:16px 0 0;font-size:15px;line-height:1.5;color:#d5dcef}.help-next b{color:#fff}
 .dl-banner{display:block;text-align:center;font-weight:700;font-size:15px;padding:10px 16px;border-radius:0}
@@ -511,7 +511,7 @@ def tender_page(x, lang):
     body = f"""<main><section class="hero"><div class="wrap"><div class="crumbs"><a href="{t['home']}">{t['crumbs_home']}</a> › <a href="{t['ctry']}eu/">{escape(country('EU', lang))}</a></div>
 <p class="kicker">{escape(x.get('buyer') or '')}</p><h1>{escape(x['title'])}</h1>
 <div class="actions"><a class="btn" data-presentate href="{escape(hu)}" target="_blank" rel="noopener">{t['help']}</a><a class="btn ghost" href="{escape(x['url'])}" target="_blank" rel="noopener">{t['portal']}</a></div>
-<p class="help-next">{t['help_next']}</p></div></section>
+<p class="help-next">{t['help_next']}</p><p class="orient">{t['orient']}</p></div></section>
 <div class="wrap"><dl class="dl">{dl}</dl>{f'<section class="sec"><h2>{t["summary"]}</h2><p>{escape(x["summary"])}</p></section>' if x.get('summary') else ''}
 {why_box(lang)}<p class="disc">{t['about']}</p></div></main>"""
     desc = f'{x["title"][:120]} – {x.get("buyer") or ""}. ' + (f'{t["deadline"]}: {fdate(x["deadline"], lang)}.' if x.get("deadline") else "")
