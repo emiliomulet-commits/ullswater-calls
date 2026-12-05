@@ -135,6 +135,8 @@ def main():
         if short:
             sys.exit(f"rows missing in the EU database: {short}")
         idx = "SELECT name FROM sqlite_master WHERE type='index' AND sql IS NOT NULL ORDER BY name"
+        for r in query(OLD_NAME, "SELECT sql FROM sqlite_master WHERE type='index' AND sql IS NOT NULL"):  # a per-table export leaves indexes out
+            query(NEW_NAME, re.sub(r"^CREATE (UNIQUE )?INDEX ", lambda m: f"CREATE {m.group(1) or ''}INDEX IF NOT EXISTS ", r["sql"]))
         lost = sorted({r["name"] for r in query(OLD_NAME, idx)} - {r["name"] for r in query(NEW_NAME, idx)})
         if lost:
             sys.exit(f"indexes missing in the EU database: {lost}")
