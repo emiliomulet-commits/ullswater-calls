@@ -17,7 +17,7 @@
  "opening_cite": "El PCAP no fija la fecha de apertura; la Mesa se reúne según la cláusula 10 (PCAP p.12)",
  "platform": "Plataforma de Contratación del Sector Público",
  "envelopes": 2,
- "judgement_pts": 40,
+ "judgement_pts": 0,
  "lots": [
   {
    "n": 1,
@@ -86,36 +86,29 @@
   {
    "id": "price",
    "kind": "price",
-   "name": "Precio",
-   "pts": 60,
-   "formula": "proportional",
-   "how": "0 puntos si ofreces el presupuesto base; el máximo para la oferta más baja admitida; reparto proporcional según la baja",
-   "cite": "PCAP p.12–13",
-   "note": "El PCAP no detalla la fórmula exacta en las páginas recibidas; se interpreta reparto proporcional a la baja."
+   "name": "Oferta económica",
+   "pts": 75,
+   "formula": "Po = 75 × lic / Mo (lic = baja ofertada en %; Mo = mejor baja en %); 0 puntos si se oferta el tipo",
+   "how": "Máximo 75 puntos. La oferta que no practique baja se puntúa con 0. Se aplica la fórmula del PCAP con la baja de cada licitador sobre la mejor baja admitida.",
+   "cite": "PCAP p.45"
   },
   {
-   "id": "memoria",
-   "kind": "judgement",
-   "name": "Memoria técnica",
-   "pts": 30,
-   "how": "Se valora la calidad técnica de la oferta: metodología, organización, medios y programa de trabajos",
-   "cite": "PCAP p.12"
-  },
-  {
-   "id": "safety",
-   "kind": "judgement",
-   "name": "Plan de seguridad y salud",
+   "id": "start_reduction",
+   "kind": "formula",
+   "name": "Reducción del plazo de inicio",
    "pts": 5,
-   "how": "Se valora el plan de seguridad y salud adaptado a la obra",
-   "cite": "PCAP p.12"
+   "formula": "1 punto por cada día de reducción del inicio, máximo 5 puntos",
+   "how": "Se valoran los días naturales de acortamiento del plazo de inicio de 10 días, con un máximo ofertable de 5 días y 5 puntos.",
+   "cite": "PCAP p.46"
   },
   {
-   "id": "quality",
-   "kind": "judgement",
-   "name": "Plan de aseguramiento de la calidad",
-   "pts": 5,
-   "how": "Se valora el plan de calidad y los controles de ejecución",
-   "cite": "PCAP p.12"
+   "id": "execution_reduction",
+   "kind": "formula",
+   "name": "Reducción del plazo de ejecución",
+   "pts": 20,
+   "formula": "4 puntos por cada semana de reducción del plazo total, máximo 20 puntos",
+   "how": "Se valoran las semanas completas de reducción del plazo de ejecución de 5 meses, con un máximo ofertable de 5 semanas y 20 puntos.",
+   "cite": "PCAP p.46"
   }
  ],
  "judgement_threshold": null,

@@ -1,0 +1,25 @@
+{
+ "id": "21030558",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 3,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "Un solo criterio price 100, sin verificar la tabla de criterios en las páginas recibidas",
+   "ahora": "Se mantiene el criterio único de precio 100 porque el pliego solo puntúa precio, pero no se ha podido citar la tabla de criterios en las páginas entregadas (p.10, p.21 y p.22 no contienen la cláusula de criterios de adjudicación)",
+   "error": "E1",
+   "cita": "PCAP p.10, p.21, p.22 (no incluyen la tabla de criterios)"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "1000–2500 €",
+   "ahora": "300–1200 €",
+   "error": "E6",
+   "cita": "Sin memoria técnica; solo declaración responsable y proposición económica"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21030558: OK · revisar: 5 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0005
+}

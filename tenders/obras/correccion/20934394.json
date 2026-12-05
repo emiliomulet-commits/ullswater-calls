@@ -1,0 +1,45 @@
+{
+ "id": "20934394",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 7,
+ "diagnostico": [
+  {
+   "campo": "reglas.criteria",
+   "antes": "1 criterio inventado (Oferta económica 100 pts)",
+   "ahora": "Se mantiene 1 criterio provisional marcando que no se han localizado los criterios en las páginas recibidas",
+   "error": "E1",
+   "cita": "PCAP no aportado en las páginas recibidas (solo ANX10 p.2, ANX2 p.26/p.43, PPT p.201/224/231/295)"
+  },
+  {
+   "campo": "reglas.criteria[0].how",
+   "antes": "Se aplica el 100 % al precio a falta de confirmación",
+   "ahora": "Criterios no localizados; revisar el PCAP completo",
+   "error": "E7",
+   "cita": "ANX10 p.2"
+  },
+  {
+   "campo": "reglas.judgement_pts",
+   "antes": "0",
+   "ahora": "0 (no se pueden confirmar criterios de juicio de valor)",
+   "error": "E1",
+   "cita": "ANX10 p.2"
+  },
+  {
+   "campo": "reglas.memoria",
+   "antes": "[]",
+   "ahora": "[] (no consta memoria técnica ni límite de páginas en las páginas recibidas)",
+   "error": "E1",
+   "cita": "ANX10 p.2"
+  },
+  {
+   "campo": "reglas.bid_cost",
+   "antes": "15000–35000 €, 300–700 h",
+   "ahora": "900–3000 € (hasta 10 páginas de memoria aproximada; sin límite confirmado)",
+   "error": "E6",
+   "cita": "Guía G8 (tabla de costes)"
+  }
+ ],
+ "sin_cambios": true,
+ "status": "sin cambios",
+ "cost_usd": 0.0008
+}

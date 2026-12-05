@@ -1,0 +1,26 @@
+{
+ "id": "21030570",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 11,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "Criterios no localizados en las páginas recibidas (100 pts, juicio de valor, sin cita)",
+   "ahora": "Proposición económica como único criterio, 30 pts, fórmula proporcional, cita PCAP p.15",
+   "error": "E1",
+   "cita": "PCAP p.15"
+  },
+  {
+   "campo": "textos.sections.4.items.0.1",
+   "antes": "Ninguno: solo hay un criterio automático de 30 puntos sobre 30 (100 sobre 100 en nuestra escala).",
+   "ahora": "Ninguno: solo hay un criterio automático de precio de 30 puntos sobre 30.",
+   "error": "E4",
+   "cita": "PCAP p.15"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21030570: ERROR los criterios suman 30 puntos, no 100 · revisar: 3 contradicción(es) entre documentos: revisar",
+ "segundo_intento": true,
+ "status": "corrección descartada: reglas no pasan el control",
+ "cost_usd": 0.0017
+}

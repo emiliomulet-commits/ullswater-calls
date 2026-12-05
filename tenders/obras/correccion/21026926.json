@@ -1,0 +1,46 @@
+{
+ "id": "21026926",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 11,
+ "diagnostico": [
+  {
+   "campo": "criteria[0].name / win_criteria[0].name",
+   "antes": "Oferta económica",
+   "ahora": "Proposición económica",
+   "error": "E5",
+   "cita": "PCAP p.13"
+  },
+  {
+   "campo": "criteria[1]",
+   "antes": "kind choice con opciones fijas 0, 2, 4, 6, 8 y 10 puntos, suponiendo que alguien oferta el máximo de 5 años adicionales",
+   "ahora": "criterio de fórmula: 10 × (meses de garantía adicional ofertados ÷ mayor plazo de garantía adicional ofertado), con máximo 5 años adicionales",
+   "error": "E4",
+   "cita": "PCAP p.13"
+  },
+  {
+   "campo": "criteria[1].note",
+   "antes": "Los puntos son (meses ofertados ÷ meses del mayor plazo ofertado) × 10; aquí se supone que alguien oferta el máximo de 5 años adicionales",
+   "ahora": "Se elimina la nota y se aplica la fórmula del pliego al mayor plazo realmente ofertado",
+   "error": "E4",
+   "cita": "PCAP p.13"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "2.500–6.000 €; 80–150 horas de jefe de obra y técnico",
+   "ahora": "300–1.500 €; sin memoria técnica, solo precio y garantía: 8–20 horas a 40–60 €/h y revisión/logística insular",
+   "error": "E6",
+   "cita": "PCAP p.13"
+  },
+  {
+   "campo": "textos.faq.4.a",
+   "antes": "Los otros 10 puntos son para quien ofrezca más años de garantía, hasta 5 años adicionales sobre el año mínimo.",
+   "ahora": "Los otros 10 se reparten proporcionalmente: 10 × (meses adicionales ÷ mayor plazo ofertado), con máximo 5 años adicionales sobre el año mínimo.",
+   "error": "E4",
+   "cita": "PCAP p.13"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21026926: OK · revisar: 5 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0008
+}

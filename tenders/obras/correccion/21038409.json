@@ -1,0 +1,40 @@
+{
+ "id": "21038409",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 10,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "suma 80 puntos (price 25 + b.1 20 + b.2 20 + b.3 15)",
+   "ahora": "suma 100: se restituyen los dos criterios de 10 puntos del bloque b (cap d'obra y encarregat) que completan los 75 técnicos",
+   "error": "E5",
+   "cita": "PCAP p.3"
+  },
+  {
+   "campo": "criteria.cap",
+   "antes": "eliminado por error",
+   "ahora": "Cap d'obra con titulación de ingeniero forestal, 10 puntos",
+   "error": "E1",
+   "cita": "PCAP p.4"
+  },
+  {
+   "campo": "criteria.encarregat",
+   "antes": "eliminado por error",
+   "ahora": "Encarregat con ciclo formativo de gestión forestal y medio natural, 10 puntos",
+   "error": "E1",
+   "cita": "PCAP p.4"
+  },
+  {
+   "campo": "textos",
+   "antes": "textos corregidos que omitían las titulaciones y contradecían el reparto 25+20+20+15+10+10",
+   "ahora": "se devuelven sin cambios de fondo; el reparto correcto es 25+20+20+15+10+10",
+   "error": "E4",
+   "cita": "PCAP p.3"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21038409: OK · revisar: 7 contradicción(es) entre documentos: revisar",
+ "segundo_intento": true,
+ "status": "corregida",
+ "cost_usd": 0.0021
+}

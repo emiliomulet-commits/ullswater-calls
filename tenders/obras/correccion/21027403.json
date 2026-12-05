@@ -1,0 +1,96 @@
+{
+ "id": "21027403",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 16,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "[]",
+   "ahora": "[Precio 100 puntos]",
+   "error": "E1",
+   "cita": "PCAP p.37"
+  },
+  {
+   "campo": "win_criteria[0].how",
+   "antes": "El PCAP solo dice «criterios de adjudicación: único». El Anexo I con la fórmula no está. Lo habitual es 100 puntos a la oferta más baja y el resto en proporción.",
+   "ahora": "Pi = (Pm x Mo) / Oi; Pm=100; Mo=oferta más baja admitida sin IVA; Oi=oferta del licitador sin IVA. Único criterio, máximo 100 puntos.",
+   "error": "E1",
+   "cita": "PCAP p.37"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "[]",
+   "ahora": "[Precio 100 puntos]",
+   "error": "E1",
+   "cita": "PCAP p.37"
+  },
+  {
+   "campo": "win_criteria[0].how",
+   "antes": "El PCAP solo dice «criterios de adjudicación: único». El Anexo I con la fórmula no está. Lo habitual es 100 puntos a la oferta más baja y el resto en proporción.",
+   "ahora": "Pi = (Pm x Mo) / Oi; Pm=100; Mo=oferta más baja admitida sin IVA; Oi=oferta del licitador sin IVA. Único criterio, máximo 100 puntos.",
+   "error": "E1",
+   "cita": "PCAP p.37"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "null",
+   "ahora": "0",
+   "error": "E1",
+   "cita": "PCAP p.37"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "600–1500 €; texto con 30–60 horas",
+   "ahora": "400–900 €; 8–18 horas de técnico/administrativo",
+   "error": "E6",
+   "cita": "PCAP p.37"
+  },
+  {
+   "campo": "baja_anormal",
+   "antes": "No consta",
+   "ahora": "Art. 85 RD 1098/2001: ofertas inferiores en las unidades porcentuales señaladas respecto al precio del contrato.",
+   "error": "E7",
+   "cita": "PCAP p.38"
+  },
+  {
+   "campo": "lotes",
+   "antes": "No consta o sin presupuesto",
+   "ahora": "Lote 1: 35.983,09 €; Lote 2: 22.258,54 €; total 58.241,63 € sin IVA.",
+   "error": "E7",
+   "cita": "PCAP p.36"
+  },
+  {
+   "campo": "fecha_cierre",
+   "antes": "No válida o ausente",
+   "ahora": "2026-12-21 23:59",
+   "error": "E7",
+   "cita": "PCAP p.1"
+  },
+  {
+   "campo": "textos.sections.5.items.2.1",
+   "antes": "Oferta económica (Anexo IV)",
+   "ahora": "Oferta económica (Anexo III) y compromiso ambiental (Anexo IV)",
+   "error": "E7",
+   "cita": "PCAP p.37"
+  },
+  {
+   "campo": "textos.verdict.text",
+   "antes": "83.202,33 € en 2 lotes",
+   "ahora": "58.241,63 € en 2 lotes",
+   "error": "E7",
+   "cita": "PCAP p.36"
+  },
+  {
+   "campo": "textos.pro.partners.email.body",
+   "antes": "83.202,33 €; 51.404,42 € y 31.797,91 €",
+   "ahora": "58.241,63 €; 35.983,09 € y 22.258,54 €",
+   "error": "E7",
+   "cita": "PCAP p.36"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21027403: ERROR falta la regla de baja anormal; algún lote no tiene presupuesto; fecha de cierre no válida; el cierre no coincide con la ficha (2026-12-21); la calculadora falla: Cannot read properties of undefined (reading '0')",
+ "segundo_intento": true,
+ "status": "corrección descartada: reglas no pasan el control",
+ "cost_usd": 0.0025
+}

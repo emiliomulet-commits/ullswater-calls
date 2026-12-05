@@ -1,0 +1,53 @@
+{
+ "id": "21025367",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 20,
+ "diagnostico": [
+  {
+   "campo": "reglas.criteria.memory",
+   "antes": "un único criterio Memoria técnica de 46 puntos",
+   "ahora": "cuatro criterios de juicio de valor: 12 + 14 + 12 + 8 = 46",
+   "error": "E5",
+   "cita": "PCAP p.29"
+  },
+  {
+   "campo": "reglas.criteria.warranty.options",
+   "antes": "4 años = 7 puntos",
+   "ahora": "tramos de 6 meses: 3,75 / 7,50 / 11,25 / 15 puntos",
+   "error": "E4",
+   "cita": "PCAP p.43"
+  },
+  {
+   "campo": "reglas.memoria.limit",
+   "antes": "vacío",
+   "ahora": "20 páginas DIN A4 por lote, incluidas portada e índice",
+   "error": "E3",
+   "cita": "PCAP p.41"
+  },
+  {
+   "campo": "reglas.threshold",
+   "antes": "vacío",
+   "ahora": "30,50 puntos (50 % de 46 + 15)",
+   "error": "E5",
+   "cita": "PCAP p.44"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "3.000–9.000 €",
+   "ahora": "1.500–5.000 € para un lote de 20 páginas",
+   "error": "E6",
+   "cita": "PCAP p.41"
+  },
+  {
+   "campo": "sections.4.items.0.1 y sections.7.items.4.1",
+   "antes": "no detalla apartados ni umbrales",
+   "ahora": "sí detalla 12+14+12+8 y umbral de 30,50",
+   "error": "E1",
+   "cita": "PCAP p.29 · PCAP p.44"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21025367: OK · revisar: 6 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0035
+}

@@ -78,31 +78,69 @@
    "name": "Precio",
    "pts": 55,
    "formula": "linear_min",
-   "how": "0 puntos si tu oferta coincide con el presupuesto base; 55 puntos para la mayor baja, con reparto proporcional Pi = 55 × (tu baja / la mayor baja)",
+   "how": "0 puntos si tu oferta coincide con el presupuesto base; Pi = 55 × (Bi / Bmáx), donde Bi es tu baja en euros y Bmáx la baja de la oferta más económica",
    "cite": "ANX3 p.11"
   },
   {
-   "id": "otros_ll",
+   "id": "garantia",
    "kind": "choice",
-   "name": "Resto de criterios automáticos del Apartado LL",
-   "pts": 45,
-   "question": "El Anexo I anuncia 100 puntos evaluables con fórmulas pero solo publica el criterio de precio. ¿Puedes acreditar las mejoras que exija el Apartado LL completo?",
+   "name": "Compromiso de incremento del plazo de garantía",
+   "pts": 20,
+   "question": "¿Qué años adicionales de garantía ofreces sobre el mínimo del PCAP?",
    "options": [
     {
-     "label": "No las conozco o no puedo acreditarlas",
+     "label": "Ninguno",
      "pts": 0
     },
     {
-     "label": "Creo que cumplo lo que pide el pliego sin mejoras",
-     "pts": 22.5
+     "label": "1 año adicional",
+     "pts": 10
     },
     {
-     "label": "Puedo ofrecer la mejora máxima que fije el Apartado LL",
-     "pts": 45
+     "label": "2 años adicionales",
+     "pts": 20
     }
    ],
-   "cite": "ANX3 p.11",
-   "note": "Las páginas 12 a 16 del Anexo I, que detallan estos 45 puntos, no se han publicado. Las opciones son una aproximación para poder calcular; hay que confirmarlo en la Plataforma."
+   "how": "10 puntos por cada año adicional, máximo 20 por 2 años",
+   "cite": "ANX3 p.12"
+  },
+  {
+   "id": "iso14001",
+   "kind": "choice",
+   "name": "Certificación de sistema de gestión medioambiental (UNE-EN ISO 14001 o similar)",
+   "pts": 12.5,
+   "question": "¿Aportas el certificado ISO 14001? En UTE deben tenerlo todas las empresas",
+   "options": [
+    {
+     "label": "No se aporta",
+     "pts": 0
+    },
+    {
+     "label": "Se aporta el certificado",
+     "pts": 12.5
+    }
+   ],
+   "how": "12,5 puntos si se acredita la certificación; 0 si no",
+   "cite": "ANX3 p.12"
+  },
+  {
+   "id": "iso45001",
+   "kind": "choice",
+   "name": "Certificación de sistema de gestión de seguridad y salud en el trabajo (ISO 45001 o similar)",
+   "pts": 12.5,
+   "question": "¿Aportas el certificado ISO 45001? En UTE deben tenerlo todas las empresas",
+   "options": [
+    {
+     "label": "No se aporta",
+     "pts": 0
+    },
+    {
+     "label": "Se aporta el certificado",
+     "pts": 12.5
+    }
+   ],
+   "how": "12,5 puntos si se acredita la certificación; 0 si no",
+   "cite": "ANX3 p.12"
   }
  ],
  "abnormal": {

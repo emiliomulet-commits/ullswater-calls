@@ -1,0 +1,103 @@
+{
+ "id": "21038389",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 10,
+ "diagnostico": [
+  {
+   "campo": "criteria.price.pts",
+   "antes": "50",
+   "ahora": "56",
+   "error": "E4",
+   "cita": "PCAP p.16"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "50",
+   "ahora": "44",
+   "error": "E3",
+   "cita": "PCAP p.16"
+  },
+  {
+   "campo": "suma criteria",
+   "antes": "94",
+   "ahora": "100",
+   "error": "E4",
+   "cita": "PCAP p.16"
+  },
+  {
+   "campo": "textos.verdict.text",
+   "antes": "50 % precio y 50 % compromisos",
+   "ahora": "56 de precio y 44 de juicio de valor (compromisos y declaraciones)",
+   "error": "E3",
+   "cita": "PCAP p.16"
+  },
+  {
+   "campo": "textos.summary.3",
+   "antes": "precio (50) y compromisos (50)",
+   "ahora": "precio (56) y juicio de valor (44)",
+   "error": "E3",
+   "cita": "PCAP p.16"
+  },
+  {
+   "campo": "textos.sections.4.items.0.1",
+   "antes": "No hay: el 100 % de los criterios son automáticos",
+   "ahora": "Sí hay: 56 puntos automáticos (precio) y 44 de juicio de valor (compromisos y declaraciones)",
+   "error": "E3",
+   "cita": "PCAP p.16"
+  },
+  {
+   "campo": "textos.sections.4.insight",
+   "antes": "precio (50) y experiencia (24); 26 restantes",
+   "ahora": "precio (56) y 44 de juicio de valor; experiencia (24)",
+   "error": "E3",
+   "cita": "PCAP p.16"
+  },
+  {
+   "campo": "textos.faq.5.a",
+   "antes": "50 al precio y 50 a compromisos",
+   "ahora": "56 al precio y 44 a juicio de valor",
+   "error": "E3",
+   "cita": "PCAP p.16"
+  },
+  {
+   "campo": "textos.pro.traps.9.text",
+   "antes": "no hay juicio de valor; todo fórmulas",
+   "ahora": "sí hay juicio de valor; declaraciones y documentación acreditativa",
+   "error": "E3",
+   "cita": "PCAP p.16"
+  },
+  {
+   "campo": "textos.sections.4.items.1.1",
+   "antes": "omitido",
+   "ahora": "incluida la regla de baja anormal",
+   "error": "E7",
+   "cita": "PCAP p.16"
+  },
+  {
+   "campo": "textos.summary.2",
+   "antes": "omitido",
+   "ahora": "incluido: un solo contrato sin lotes",
+   "error": "E7",
+   "cita": "PCAP p.16"
+  },
+  {
+   "campo": "textos.sections.5.items.0.1",
+   "antes": "omitido",
+   "ahora": "incluida la fecha de cierre 12-01-2027",
+   "error": "E7",
+   "cita": "PCAP p.16"
+  },
+  {
+   "campo": "criteria.options",
+   "antes": "varias criterias sin options",
+   "ahora": "todas las criterias de juicio de valor incluyen options",
+   "error": "E7",
+   "cita": "PCAP p.16"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21038389: ERROR falta la regla de baja anormal; algún lote no tiene presupuesto; fecha de cierre no válida; el cierre no coincide con la ficha (2027-01-12); la calculadora falla: Cannot read properties of undefined (reading '0')",
+ "segundo_intento": true,
+ "status": "corrección descartada: reglas no pasan el control",
+ "cost_usd": 0.003
+}

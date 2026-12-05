@@ -1,0 +1,96 @@
+{
+ "id": "21026825",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 20,
+ "diagnostico": [
+  {
+   "campo": "reglas.criteria",
+   "antes": "[]",
+   "ahora": "Precio 60; Reducción del plazo 20; Ampliación de la garantía 20",
+   "error": "E1",
+   "cita": "PCAP p.43-44"
+  },
+  {
+   "campo": "reglas.judgement_pts",
+   "antes": "null",
+   "ahora": "0",
+   "error": "E3",
+   "cita": "PCAP p.43-44"
+  },
+  {
+   "campo": "reglas.win_criteria",
+   "antes": "Precio/plazo/garantía con fórmulas remitidas a Anexo I no incluido",
+   "ahora": "Mismos criterios con fórmulas y tramos del PCAP p.43-44",
+   "error": "E1",
+   "cita": "PCAP p.43-44"
+  },
+  {
+   "campo": "reglas.bid_cost",
+   "antes": "700–1.800 €",
+   "ahora": "450–1.200 €",
+   "error": "E6",
+   "cita": "PCAP p.46"
+  },
+  {
+   "campo": "textos.sections.7.items.0.1",
+   "antes": "PCAP remite al Anexo I para criterios... no incluido",
+   "ahora": "PCAP p.38-45 fija presupuesto, plazo, criterios...",
+   "error": "E1",
+   "cita": "PCAP p.43-44"
+  },
+  {
+   "campo": "textos.sections.7.items.1.1",
+   "antes": "fórmulas y tramos en Anexo I no incluido",
+   "ahora": "fórmulas y tramos en PCAP p.43-44",
+   "error": "E1",
+   "cita": "PCAP p.43-44"
+  },
+  {
+   "campo": "textos.sections.7.items.4.1",
+   "antes": "PCAP remite al Anexo I para plazo",
+   "ahora": "PCAP p.44 toma el plazo de 3 meses para la reducción",
+   "error": "E1",
+   "cita": "PCAP p.44"
+  },
+  {
+   "campo": "textos.sections.7.advice",
+   "antes": "pedir Anexo I para fórmulas",
+   "ahora": "fórmulas y tramos en PCAP p.43-44",
+   "error": "E1",
+   "cita": "PCAP p.43-44"
+  },
+  {
+   "campo": "textos.pro.traps.0.text",
+   "antes": "PCAP remite al Anexo I para criterios y fórmulas",
+   "ahora": "fórmulas de criterios en PCAP p.43-44",
+   "error": "E1",
+   "cita": "PCAP p.43-44"
+  },
+  {
+   "campo": "baja_anormal",
+   "antes": "no consta",
+   "ahora": "PCAP p.45: umbrales según número de licitadores; justificación en 5 días hábiles",
+   "error": "E1",
+   "cita": "PCAP p.45"
+  },
+  {
+   "campo": "lotes",
+   "antes": "no consta",
+   "ahora": "Lote único con presupuesto 52.469,95 € sin IVA",
+   "error": "E1",
+   "cita": "PCAP p.38"
+  },
+  {
+   "campo": "fecha_cierre",
+   "antes": "no consta",
+   "ahora": "2026-12-20",
+   "error": "E1",
+   "cita": "ficha"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21026825: ERROR falta la regla de baja anormal; algún lote no tiene presupuesto; fecha de cierre no válida; el cierre no coincide con la ficha (2026-12-20); la calculadora falla: Cannot read properties of undefined (reading '0')",
+ "segundo_intento": true,
+ "status": "corrección descartada: reglas no pasan el control",
+ "cost_usd": 0.0033
+}

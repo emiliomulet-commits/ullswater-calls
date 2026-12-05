@@ -67,41 +67,53 @@
   {
    "id": "price",
    "kind": "price",
-   "name": "Oferta económica",
-   "pts": 60,
+   "name": "Oferta económica: baja sobre presupuesto base de licitación sin IVA",
+   "pts": 55,
    "formula": "proportional",
-   "how": "Baja única sobre el presupuesto. El Anexo I fija la fórmula exacta (apartados L y M), que no está entre las páginas legibles; interpretamos reparto proporcional a la baja",
-   "cite": "PCAP p.9 · PCAP p.19"
+   "how": "Vi = 55 × Bi / Bmax. La oferta de mayor baja obtiene 55 puntos; las ofertas sin reducción se valoran con 0 puntos.",
+   "cite": "ANX2 p.17"
   },
   {
-   "id": "memoria",
-   "kind": "judgement",
-   "name": "Memoria técnica (calidad, programa y medio ambiente)",
-   "pts": 25,
-   "how": "Juicio de valor. El Anexo I fija los subcriterios y el reparto; no está entre las páginas legibles",
-   "cite": "PCAP p.9 · PCAP p.19"
-  },
-  {
-   "id": "plazo",
+   "id": "limpieza",
    "kind": "choice",
-   "name": "Reducción del plazo de ejecución",
-   "pts": 15,
-   "question": "¿En cuántos meses puedes ejecutar la obra, por debajo de los 4 meses del proyecto?",
+   "name": "Limpieza exhaustiva de la obra",
+   "pts": 20,
+   "question": "¿Ofreces la limpieza exhaustiva de la obra como mejora?",
    "options": [
     {
-     "label": "4 meses (el plazo del proyecto)",
+     "label": "No ofrece",
      "pts": 0
     },
     {
-     "label": "3,5 meses",
-     "pts": 7
-    },
-    {
-     "label": "3 meses o menos",
-     "pts": 15
+     "label": "Sí ofrece",
+     "pts": 20
     }
    ],
-   "cite": "PCAP p.9 · PCAP p.7"
+   "cite": "ANX2 p.18"
+  },
+  {
+   "id": "estudio",
+   "kind": "judgement",
+   "name": "Estudio del proyecto",
+   "pts": 10,
+   "how": "Hasta 10 puntos por el conocimiento demostrado del proyecto, identificación de puntos críticos, carencias y justificación de la metodología para minimizar incidencias.",
+   "cite": "ANX2 p.20"
+  },
+  {
+   "id": "programacion",
+   "kind": "judgement",
+   "name": "Programación y organización de los trabajos",
+   "pts": 10,
+   "how": "Hasta 10 puntos por la metodología de ejecución, su coherencia y el conocimiento de la organización de tajos y condicionantes externos.",
+   "cite": "ANX2 p.20"
+  },
+  {
+   "id": "ambiental",
+   "kind": "judgement",
+   "name": "Control de calidad y gestión medioambiental",
+   "pts": 5,
+   "how": "Hasta 5 puntos por la adecuación y viabilidad de la propuesta de gestión medioambiental y del programa de buenas prácticas ambientales.",
+   "cite": "ANX2 p.21"
   }
  ],
  "abnormal": {

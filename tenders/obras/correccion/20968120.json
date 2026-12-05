@@ -1,0 +1,68 @@
+{
+ "id": "20968120",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 18,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "[]",
+   "ahora": "7 criterios con la escala final: precio 36,4; experiencia 5,2; ensayos 5,2; garantía 5,2; memoria 33,6; programa 9,6; ambientales 4,8",
+   "error": "E3",
+   "cita": "PCAP p.18-22"
+  },
+  {
+   "campo": "win_criteria[0].pts",
+   "antes": "52",
+   "ahora": "36.4",
+   "error": "E3",
+   "cita": "PCAP p.20-22"
+  },
+  {
+   "campo": "win_criteria[0].how",
+   "antes": "52 % de la nota total; dentro del bloque automático vale hasta 70 puntos.",
+   "ahora": "70 puntos del bloque automático × 52 % = 36,4 puntos finales. Pmax 70; Pref 75; Bref = Bmed − 5.",
+   "error": "E3",
+   "cita": "PCAP p.20-22"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "null",
+   "ahora": "48",
+   "error": "E3",
+   "cita": "PCAP p.18"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "12000–25000",
+   "ahora": "6000–10000",
+   "error": "E6",
+   "cita": "PCAP p.25"
+  },
+  {
+   "campo": "regla_baja_anormal",
+   "antes": "no incluida",
+   "ahora": "regla 17.5 del PCAP con los cuatro supuestos y remisión a la cláusula 11",
+   "error": "E7",
+   "cita": "PCAP p.23"
+  },
+  {
+   "campo": "sections.2.items.0.1",
+   "antes": "no incluido",
+   "ahora": "11.979.773,09 € sin IVA (14.495.525,44 € con IVA) para el lote único",
+   "error": "E7",
+   "cita": "PCAP p.3"
+  },
+  {
+   "campo": "summary.4",
+   "antes": "16 de diciembre de 2026 a las 23:59",
+   "ahora": "16 de diciembre de 2026 (2026-12-16) a las 23:59",
+   "error": "E7",
+   "cita": "PCAP p.3"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "20968120: ERROR falta la regla de baja anormal; algún lote no tiene presupuesto; fecha de cierre no válida; el cierre no coincide con la ficha (2026-12-16); la calculadora falla: Cannot read properties of undefined (reading '0')",
+ "segundo_intento": true,
+ "status": "corrección descartada: reglas no pasan el control",
+ "cost_usd": 0.0091
+}

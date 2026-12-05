@@ -85,11 +85,20 @@
   {
    "id": "price",
    "kind": "price",
-   "name": "Oferta económica",
-   "pts": 100,
-   "formula": "linear_min",
-   "how": "El PCAP no incluye el Anexo I con el reparto de puntos; a los solos efectos del diagnóstico se modela el 100 % en el precio. No consta que haya juicio de valor.",
-   "cite": "PCAP p.1 · PCAP p.12–13 · PCAP p.18"
+   "name": "Oferta económica (precio)",
+   "pts": 80,
+   "formula": "Pi = (Pm × Mo) / Oi, con Pm = 80; la oferta más baja admitida (Mo) obtiene 80 puntos y la oferta igual al PBL obtiene 0",
+   "how": "Máximo 80 puntos (apartado 19.1): la oferta más baja admitida se lleva 80 puntos; la que iguala el presupuesto base, 0 puntos; el resto Pi = 80 × Mo / Oi, redondeo a 2 decimales. Se excluyen las ofertas por encima del PBL.",
+   "cite": "PCAP p.36"
+  },
+  {
+   "id": "plazo",
+   "kind": "formula",
+   "name": "Reducción del plazo de ejecución de las obras",
+   "pts": 20,
+   "formula": "1 punto por cada día de reducción por debajo de los 60 días de plazo, hasta un máximo de 20 puntos",
+   "how": "Máximo 20 puntos (apartado 19.2): 1 punto por cada día de reducción del plazo máximo de 2 meses (60 días), con tope de 20 puntos (20 días). Se declara en el Anexo III.",
+   "cite": "PCAP p.36"
   }
  ],
  "abnormal": {

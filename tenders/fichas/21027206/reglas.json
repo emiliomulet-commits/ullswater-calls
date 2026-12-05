@@ -17,7 +17,7 @@
  "opening_cite": "El pliego no indica fecha de apertura; la mesa valora el sobre AB en un plazo máximo de 7 días y después abre el C en acto público (PCAP p.9–10)",
  "platform": "Plataforma de Contratación del Sector Público",
  "envelopes": 2,
- "judgement_pts": 8,
+ "judgement_pts": 25,
  "lots": [
   {
    "n": 1,
@@ -74,41 +74,59 @@
    "id": "price",
    "kind": "price",
    "name": "Oferta económica",
-   "pts": 90,
+   "pts": 50,
    "formula": "linear_min",
-   "how": "El precio se valora sobre 100 puntos y se pondera al 90 %. La fórmula exacta está en el Anexo XI, que no viene entre las páginas recibidas: el reparto es provisional.",
-   "cite": "PCAP p.8–10"
+   "how": "Criterio precio del Anexo XI: 50 puntos. Se valora con la fórmula del Anexo XI: (% de baja de la oferta i / % de baja de la oferta más alta) × 50.",
+   "cite": "PCAP p.31"
   },
   {
    "id": "guarantee",
-   "kind": "choice",
+   "kind": "formula",
    "name": "Ampliación del plazo de garantía",
-   "pts": 2,
-   "question": "¿Cuántos años adicionales de garantía puedes ofrecer sobre los 2 previstos?",
-   "options": [
-    {
-     "label": "Sin ampliación (2 años)",
-     "pts": 0
-    },
-    {
-     "label": "+1 año",
-     "pts": 1
-    },
-    {
-     "label": "+2 años o más",
-     "pts": 2
-    }
-   ],
-   "cite": "PCAP p.28",
-   "note": "El reparto por año está en el Anexo XI, no recibido; los puntos son provisionales."
+   "pts": 25,
+   "formula": "proportional_max",
+   "how": "Máxima puntuación al licitador que oferte el mayor número de años adicionales de garantía; sin mejora, 0 puntos; el resto, proporcional.",
+   "cite": "PCAP p.31"
   },
   {
-   "id": "memory",
+   "id": "mem_conocimiento",
    "kind": "judgement",
-   "name": "Memoria técnica sujeta a juicio de valor",
-   "pts": 8,
-   "how": "Se presenta en el sobre AB conforme al Anexo X (no recibido). La valoran los servicios técnicos en un plazo máximo de 7 días.",
-   "cite": "PCAP p.8–10"
+   "name": "Conocimiento pormenorizado de la actuación y del proyecto",
+   "pts": 7,
+   "how": "Se valora el grado de conocimiento y el análisis crítico de la ubicación, el terreno, los servicios existentes y el proyecto.",
+   "cite": "PCAP p.30"
+  },
+  {
+   "id": "mem_proceso",
+   "kind": "judgement",
+   "name": "Descripción del proceso constructivo",
+   "pts": 3,
+   "how": "Se valoran las fases de obra, plazos de concatenación y descripciones específicas frente a generalistas.",
+   "cite": "PCAP p.30"
+  },
+  {
+   "id": "mem_infraestructura",
+   "kind": "judgement",
+   "name": "Grado de adecuación de la infraestructura de la empresa",
+   "pts": 3,
+   "how": "Se valoran la experiencia similar, la asignación de medios humanos y materiales y el control de subcontratas.",
+   "cite": "PCAP p.30"
+  },
+  {
+   "id": "mem_programa",
+   "kind": "judgement",
+   "name": "Programa de trabajo adecuado a la obra y a la infraestructura de la empresa",
+   "pts": 3,
+   "how": "Se valora la viabilidad razonada del programa, su desarrollo y la coordinación con la dirección facultativa.",
+   "cite": "PCAP p.30"
+  },
+  {
+   "id": "mem_mejoras",
+   "kind": "judgement",
+   "name": "Propuesta de mejoras",
+   "pts": 9,
+   "how": "Mejoras sin coste para el Ayuntamiento: alta incidencia hasta 5 puntos, media hasta 2 y baja 0,5; máximo 9.",
+   "cite": "PCAP p.30"
   }
  ],
  "abnormal": {

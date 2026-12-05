@@ -99,46 +99,20 @@
   {
    "id": "price",
    "kind": "price",
-   "name": "Oferta económica",
+   "name": "Proposición económica",
    "pts": 90,
    "formula": "proportional",
-   "how": "90 × (mejor precio ÷ tu precio). La oferta más barata se lleva los 90 puntos y el resto, en proporción directa",
+   "how": "90 × (mejor precio ÷ precio de tu oferta). La oferta más barata recibe 90 puntos; el resto en proporción directa.",
    "cite": "PCAP p.13"
   },
   {
    "id": "warranty",
-   "kind": "choice",
+   "kind": "formula",
    "name": "Ampliación del plazo de garantía",
    "pts": 10,
-   "question": "¿Cuántos meses de garantía adicional ofreces sobre el año mínimo?",
-   "options": [
-    {
-     "label": "Sin ampliación (1 año)",
-     "pts": 0
-    },
-    {
-     "label": "1 año adicional (2 años)",
-     "pts": 2
-    },
-    {
-     "label": "2 años adicionales (3 años)",
-     "pts": 4
-    },
-    {
-     "label": "3 años adicionales (4 años)",
-     "pts": 6
-    },
-    {
-     "label": "4 años adicionales (5 años)",
-     "pts": 8
-    },
-    {
-     "label": "5 años adicionales (6 años), el máximo",
-     "pts": 10
-    }
-   ],
-   "cite": "PCAP p.13",
-   "note": "Los puntos son (meses ofertados ÷ meses del mayor plazo ofertado) × 10; aquí se supone que alguien oferta el máximo de 5 años adicionales."
+   "formula": "10 × (meses de garantía adicional ofertados ÷ mayor plazo de garantía adicional ofertado), máximo 5 años adicionales",
+   "how": "10 × (meses de garantía adicional ofertados ÷ mayor plazo de garantía adicional ofertado). El mayor plazo ofertado recibe 10 puntos; el resto, en proporción. Máximo 5 años adicionales sobre el año mínimo.",
+   "cite": "PCAP p.13"
   }
  ],
  "abnormal": {

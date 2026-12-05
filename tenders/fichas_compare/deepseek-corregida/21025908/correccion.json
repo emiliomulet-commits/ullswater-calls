@@ -1,0 +1,81 @@
+{
+ "id": "21025908",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 12,
+ "diagnostico": [
+  {
+   "campo": "criteria[0].pts",
+   "antes": "40",
+   "ahora": "50",
+   "error": "E2",
+   "cita": "PCAP p.65"
+  },
+  {
+   "campo": "criteria[0].how",
+   "antes": "Baja sobre el banco de precios unitarios; 0 puntos si no se baja nada y el máximo para la mayor baja admitida. La fórmula exacta está en el Anexo 3 del PCAP, que no figura entre las páginas disponibles",
+   "ahora": "Hasta 50 puntos por porcentaje de descuento único sobre el cuadro de precios. La fórmula exacta no consta en las páginas recibidas.",
+   "error": "E1",
+   "cita": "PCAP p.65"
+  },
+  {
+   "campo": "criteria[1].pts",
+   "antes": "10",
+   "ahora": "5",
+   "error": "E2",
+   "cita": "PCAP p.65"
+  },
+  {
+   "campo": "criteria[1].options",
+   "antes": "90 minutos (0), 75 minutos (5), 60 minutos o menos (10)",
+   "ahora": "Fins a 45 minuts (0), Més de 45 i fins a 60 minuts (5), Més de 60 i fins a 75 minuts (0), Més de 75 minuts (0) — tramos sin puntos asignados en el pliego",
+   "error": "E1",
+   "cita": "PCAP p.65"
+  },
+  {
+   "campo": "criteria[2]",
+   "antes": "Tiempo de respuesta fuera del horario laboral, pts 5",
+   "ahora": "Eliminado: no consta en el pliego",
+   "error": "E1",
+   "cita": "PCAP p.65"
+  },
+  {
+   "campo": "criteria[3]",
+   "antes": "Disponibilidad y medios adicionales, pts 5",
+   "ahora": "Eliminado: no consta en el pliego",
+   "error": "E1",
+   "cita": "PCAP p.65"
+  },
+  {
+   "campo": "criteria[4].pts",
+   "antes": "40",
+   "ahora": "30",
+   "error": "E2",
+   "cita": "PCAP p.72-73"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "40",
+   "ahora": "30",
+   "error": "E2",
+   "cita": "PCAP p.72-73"
+  },
+  {
+   "campo": "win_criteria",
+   "antes": "5 criterios con puntos 40, 10, 5, 5, 40",
+   "ahora": "3 criterios: precio 50, tiempo de respuesta 5, memoria 30; total 85",
+   "error": "E2",
+   "cita": "PCAP p.65, p.72-73"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "3000-7000 €, 80-140 horas",
+   "ahora": "2500-5000 €, 60-100 horas",
+   "error": "E7",
+   "cita": "PCAP p.73"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21025908: ERROR los criterios suman 85 puntos, no 100 · revisar: 4 contradicción(es) entre documentos: revisar",
+ "status": "corrección descartada: reglas no pasan el control",
+ "cost_usd": 0.0009
+}

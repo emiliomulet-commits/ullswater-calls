@@ -1,0 +1,234 @@
+{
+ "schema": 1,
+ "id": "21027292",
+ "reviewed": "2026-12-02",
+ "title": "Transformación del hotel municipal en hotel temático y albergue, fase 1, en Fuente Obejuna",
+ "buyer": "Ayuntamiento de Fuente Obejuna",
+ "buyer_key": "Pleno del Ayuntamiento de Fuente Obejuna",
+ "province": "Córdoba",
+ "cpv": "45210000",
+ "ref": "GEX 7659/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Al8OjLgn9E39pbnDwlaUlg%3D%3D",
+ "deadline": "2026-12-28",
+ "deadline_time": "14:00",
+ "questions_until": "2026-12-16",
+ "questions_cite": "PCAP p.20",
+ "opening_days": null,
+ "opening_cite": "El pliego no indica la fecha de apertura del sobre C; se anuncia en el perfil de contratante (PCAP p.23)",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Fase 1: demolición, cimentación, estructura, cubiertas y fachada del hotel",
+   "budget": 691160.33,
+   "months": 6
+  }
+ ],
+ "lots_cite": "PPT p.16 · PPT p.209",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PPT p.209 · PCAP p.4",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación",
+   "rule": "C-2 (estructuras de fábrica u hormigón) categoría 3, sustitutiva de la solvencia económica y técnica",
+   "question": "¿Tiene tu empresa la clasificación C-2 categoría 3 o superior en vigor?",
+   "cite": "PPT p.211 · PCAP p.10",
+   "proof": "Certificado del ROLECSP o del registro autonómico, con declaración de vigencia"
+  },
+  {
+   "id": "jefe_obra",
+   "kind": "yesno",
+   "label": "Jefe de obra",
+   "rule": "Arquitecto técnico o ingeniero técnico con al menos 5 años de experiencia y adscripción a la obra",
+   "question": "¿Tienes un arquitecto técnico o ingeniero técnico con 5 años de experiencia para adscribir a la obra?",
+   "cite": "PPT p.209",
+   "proof": "Titulación, vida laboral o certificados de obras"
+  },
+  {
+   "id": "solvency_alt",
+   "kind": "yesno",
+   "label": "Solvencia alternativa",
+   "rule": "Si no tienes la clasificación, hay que acreditar la solvencia económica y técnica con los medios del Anexo 2, que no se ha recibido",
+   "question": "¿Puedes acreditar facturación y obras similares con los medios del Anexo 2 del PCAP?",
+   "cite": "PCAP p.11–12",
+   "proof": "Cuentas anuales y certificados de buena ejecución"
+  }
+ ],
+ "classification": {
+  "group": "C",
+  "subgroup": "2",
+  "category": "3",
+  "required": true,
+  "cite": "PPT p.211"
+ },
+ "roles": [
+  {
+   "id": "jefe",
+   "label": "Jefe de obra (arquitecto técnico o ingeniero técnico)",
+   "short": "jefe de obra"
+  }
+ ],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica (OE)",
+   "pts": 90,
+   "formula": "Pi = (IGPi / IGPmax) × 90; IGPi = 0,9 × (PBL − Oi)",
+   "how": "Hasta 90 puntos. La máxima puntuación corresponde al mayor IGP no incurso en anormalidad; la mínima, 0 puntos, a ofertas al tipo y sin mejoras. Puntuación con dos decimales.",
+   "cite": "PCAP p.74 · PCAP p.75"
+  },
+  {
+   "id": "garantia",
+   "kind": "formula",
+   "name": "Compromiso de ampliación del plazo de garantía (AG)",
+   "pts": 10,
+   "formula": "Interpolación lineal de 10 a 0 según meses adicionales ofertados; máximo ofertado entre licitadores = 10 puntos",
+   "how": "Se valoran meses adicionales al plazo mínimo de garantía de 12 meses, hasta un máximo de 12 meses más. La mayor ampliación ofertada obtiene 10 puntos; el resto, interpolación lineal de 10 a 0. Puntuación con dos decimales.",
+   "cite": "PCAP p.75"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 15,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.24",
+  "note": "El Anexo 3 debe fijar los criterios objetivos de anormalidad y no se ha recibido. El valor de 15 puntos porcentuales es una referencia orientativa, no un dato del pliego."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 120,
+  "note": "Estimación: estudio del proyecto y las mediciones, presupuesto de 14 capítulos, oferta técnica y modelos del Anexo 6"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "provisional_pct": null,
+  "cite": "PCAP p.29 · PCAP p.13"
+ },
+ "risk_flags": [
+  {
+   "id": "plazo",
+   "label": "Plazo de 6 meses para demoler, cimentar, estructurar y cubrir; penalidades en la cláusula 37, no recibida",
+   "cite": "PPT p.16 · PCAP p.3",
+   "weight": 3
+  },
+  {
+   "id": "subcontrata",
+   "label": "El pliego técnico dice que no procede subcontratar",
+   "cite": "PPT p.209",
+   "weight": 3
+  },
+  {
+   "id": "anexo3",
+   "label": "Faltan el Anexo 3 (criterios y fórmulas) y el Anexo 1 (garantías, anualidades, clasificación)",
+   "cite": "PCAP p.23–24",
+   "weight": 2
+  },
+  {
+   "id": "provisional",
+   "label": "No se puede confirmar si se exige garantía provisional",
+   "cite": "PCAP p.18",
+   "weight": 1
+  },
+  {
+   "id": "miteco",
+   "label": "Obra subvencionada por el MITECO con posibles obligaciones de publicidad y justificación",
+   "cite": "PPT p.530",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la integración de solvencia con medios externos (art. 75 LCSP) con compromiso de disponibilidad durante toda la ejecución",
+  "ute": true,
+  "subcontracting": false,
+  "cite": "PCAP p.12 · PPT p.209"
+ },
+ "specific_checks": [
+  {
+   "text": "El sobre B no puede contener ningún dato que permita deducir el precio: supone la exclusión",
+   "cite": "PCAP p.19"
+  },
+  {
+   "text": "En UTE, cada empresa presenta su propia declaración responsable del Anexo 4",
+   "cite": "PCAP p.18"
+  },
+  {
+   "text": "Si hay criterios de juicio de valor, hay que superar el 50 % de su puntuación para seguir",
+   "cite": "PCAP p.23"
+  },
+  {
+   "text": "La oferta económica no puede superar 691.160,33 € sin IVA",
+   "cite": "PPT p.16 · PCAP p.20"
+  },
+  {
+   "text": "El jefe de obra debe ser arquitecto técnico o ingeniero técnico con 5 años de experiencia",
+   "cite": "PPT p.209"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -20,
+   "task": "Comprueba la clasificación C-2 categoría 3 y decide si hace falta UTE o medios externos",
+   "cite": "PPT p.211 · PCAP p.12",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -14,
+   "task": "Envía las preguntas por la Plataforma (subcontratación, Anexo 3, garantía provisional)",
+   "cite": "PCAP p.20",
+   "help": "Borrador de preguntas"
+  },
+  {
+   "when": -10,
+   "task": "Pide precios a estructura, cubiertas, carpintería y demolición, y visita la obra",
+   "cite": "PPT p.16",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -6,
+   "task": "Rellena la declaración responsable del Anexo 4 y, si procede, el compromiso de medios externos (sobre A)",
+   "cite": "PCAP p.18 · PCAP p.28",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -3,
+   "task": "Cierra el precio, el plazo ofertado y los meses de garantía en los modelos del Anexo 6 (sobre C)",
+   "cite": "PCAP p.69",
+   "help": "Baja recomendada"
+  },
+  {
+   "when": -1,
+   "task": "Firma y presenta los tres sobres por la PLACSP y guarda el justificante",
+   "cite": "PCAP p.16",
+   "help": ""
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El pliego técnico dice «UNIDADES A SUBCONTRATAR: NO PROCEDE», pero el PCAP regula la subcontratación y la LCSP la permite salvo prohibición expresa",
+   "cite": "PPT p.209 · PCAP p.3"
+  },
+  {
+   "text": "No se ha recibido el Anexo 3: faltan los criterios, sus fórmulas, el umbral de anormalidad y el reparto exacto de los 100 puntos",
+   "cite": "PCAP p.23–24"
+  },
+  {
+   "text": "No se ha recibido el Anexo 1: faltan las anualidades, la garantía provisional, la clasificación exigida y las prórrogas",
+   "cite": "PCAP p.8–10"
+  },
+  {
+   "text": "Hay un Anexo 7 de subrogación de personal cuyo contenido no se ha recibido",
+   "cite": "PCAP p.3"
+  }
+ ]
+}

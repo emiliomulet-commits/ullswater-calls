@@ -1,0 +1,67 @@
+{
+ "id": "21017933",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 19,
+ "diagnostico": [
+  {
+   "campo": "criteria.price.formula",
+   "antes": "linear_min",
+   "ahora": "logarítmica: P = 30 × (1 + log10(mo/O))",
+   "error": "E4",
+   "cita": "PCAP p.32"
+  },
+  {
+   "campo": "criteria.garantia.options",
+   "antes": "solo 0 y 20 puntos",
+   "ahora": "0, 5, 10 y 20 puntos según 0, 1, 2 o 3 años adicionales",
+   "error": "E4",
+   "cita": "PCAP p.30"
+  },
+  {
+   "campo": "criteria.calidad.kind",
+   "antes": "judgement",
+   "ahora": "formula: P = 15 × O / mo sobre el incremento del 1% al 0,5% extra del PEM",
+   "error": "E4/E5",
+   "cita": "PCAP p.30–31"
+  },
+  {
+   "campo": "criteria.ambiental.kind",
+   "antes": "judgement",
+   "ahora": "formula: 3, 6 o 10 puntos según 15%, 30% o 45% de materiales certificados",
+   "error": "E4",
+   "cita": "PCAP p.31–32"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "25",
+   "ahora": "0: no hay criterios de juicio de valor, todos son automáticos",
+   "error": "E4",
+   "cita": "PCAP p.28–33"
+  },
+  {
+   "campo": "memoria",
+   "antes": "[]",
+   "ahora": "fichas para control de calidad y medioambiental, sin límite de páginas fijado",
+   "error": "E3",
+   "cita": "PCAP p.30–32"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "12000–25000 €",
+   "ahora": "600–1500 €",
+   "error": "E6",
+   "cita": "PCAP p.33"
+  },
+  {
+   "campo": "win_criteria",
+   "antes": "mezcla juicio de valor y fórmula",
+   "ahora": "todos los criterios son automáticos; no hay juicio de valor",
+   "error": "E4/E5",
+   "cita": "PCAP p.33"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21017933: OK · revisar: 5 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0032
+}

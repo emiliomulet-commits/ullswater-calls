@@ -96,59 +96,13 @@
    "name": "Oferta económica",
    "pts": 0,
    "formula": "linear_min",
-   "how": "El pliego no asigna puntos a la baja económica: los 100 puntos se reparten entre mejoras de medición (80), plazo de garantía (5), control de calidad (5) y plazo de ejecución (10). La competencia en precio se hace ofreciendo más unidades de obra al mismo importe",
+   "how": "El pliego no asigna puntos a la baja económica: los 100 puntos se reparten entre mejoras de medición (80), plazo de garantía (5), control de calidad (5) y plazo de ejecución (10). La oferta económica no puntúa; la competencia en precio se hace ofreciendo más unidades de obra al mismo importe.",
    "cite": "PCAP p.7–8"
-  },
-  {
-   "id": "mejora_rodadura",
-   "kind": "choice",
-   "name": "Mejora de capa de rodadura AC16-Surf-D (m²)",
-   "pts": 40,
-   "question": "¿Cuántos m² adicionales de capa de rodadura AC16-Surf-D ofertas?",
-   "options": [
-    {
-     "label": "Ninguna",
-     "pts": 0
-    },
-    {
-     "label": "Una mejora intermedia (la mitad de la mayor oferta)",
-     "pts": 20
-    },
-    {
-     "label": "La mayor mejora de las ofertas (máximo)",
-     "pts": 40
-    }
-   ],
-   "how": "Puntos = (tu mejora / la mayor mejora del apartado) × 40; hay que valorarla con PEM, gastos generales, beneficio industrial e IVA",
-   "cite": "PCAP p.7"
-  },
-  {
-   "id": "mejora_fresado",
-   "kind": "choice",
-   "name": "Mejora de fresado de firme (m²·cm)",
-   "pts": 12.5,
-   "question": "¿Cuántos m²·cm de fresado adicional ofertas?",
-   "options": [
-    {
-     "label": "Ninguno",
-     "pts": 0
-    },
-    {
-     "label": "Una mejora intermedia (la mitad de la mayor oferta)",
-     "pts": 6.25
-    },
-    {
-     "label": "La mayor mejora de las ofertas (máximo)",
-     "pts": 12.5
-    }
-   ],
-   "how": "Puntos = (tu mejora / la mayor mejora del apartado) × 12,5",
-   "cite": "PCAP p.7"
   },
   {
    "id": "mejora_barrido",
    "kind": "choice",
-   "name": "Mejora de barrido previo al riego (km)",
+   "name": "Ampliación de medición de barrido previo al riego (km)",
    "pts": 10,
    "question": "¿Cuántos km de barrido adicional ofertas?",
    "options": [
@@ -169,9 +123,55 @@
    "cite": "PCAP p.7"
   },
   {
+   "id": "mejora_fresado",
+   "kind": "choice",
+   "name": "Ampliación de medición de fresado de firme (m²·cm)",
+   "pts": 12.5,
+   "question": "¿Cuántos m²·cm de fresado adicional ofertas?",
+   "options": [
+    {
+     "label": "Ninguno",
+     "pts": 0
+    },
+    {
+     "label": "Una mejora intermedia (la mitad de la mayor oferta)",
+     "pts": 6.25
+    },
+    {
+     "label": "La mayor mejora de las ofertas (máximo)",
+     "pts": 12.5
+    }
+   ],
+   "how": "Puntos = (tu mejora / la mayor mejora del apartado) × 12,5",
+   "cite": "PCAP p.7"
+  },
+  {
+   "id": "mejora_rodadura",
+   "kind": "choice",
+   "name": "Ampliación de medición de capa de rodadura AC16-Surf-D (m²)",
+   "pts": 40,
+   "question": "¿Cuántos m² adicionales de capa de rodadura AC16-Surf-D ofertas?",
+   "options": [
+    {
+     "label": "Ninguna",
+     "pts": 0
+    },
+    {
+     "label": "Una mejora intermedia (la mitad de la mayor oferta)",
+     "pts": 20
+    },
+    {
+     "label": "La mayor mejora de las ofertas (máximo)",
+     "pts": 40
+    }
+   ],
+   "how": "Puntos = (tu mejora / la mayor mejora del apartado) × 40; hay que valorarla con PEM, gastos generales, beneficio industrial e IVA",
+   "cite": "PCAP p.7"
+  },
+  {
    "id": "mejora_marca_discontinua",
    "kind": "choice",
-   "name": "Mejora de marca vial discontinua de 10 cm (m)",
+   "name": "Ampliación de medición de marca vial discontinua de 10 cm (m)",
    "pts": 2.5,
    "question": "¿Cuántos metros de marca vial discontinua adicional ofertas?",
    "options": [
@@ -194,7 +194,7 @@
   {
    "id": "mejora_marca_continua",
    "kind": "choice",
-   "name": "Mejora de marca vial continua de 10 cm (m)",
+   "name": "Ampliación de medición de marca vial continua de 10 cm (m)",
    "pts": 2.5,
    "question": "¿Cuántos metros de marca vial continua adicional ofertas?",
    "options": [
@@ -207,7 +207,7 @@
      "pts": 1.25
     },
     {
-     "label": "La mayor mejora de las ofertas (mda (máximo)",
+     "label": "La mayor mejora de las ofertas (máximo)",
      "pts": 2.5
     }
    ],
@@ -217,7 +217,7 @@
   {
    "id": "mejora_marca_amarilla",
    "kind": "choice",
-   "name": "Mejora de marca vial amarilla continua de 10 cm (m)",
+   "name": "Ampliación de medición de marca vial amarilla continua de 10 cm (m)",
    "pts": 2.5,
    "question": "¿Cuántos metros de marca vial amarilla adicional ofertas?",
    "options": [
@@ -240,7 +240,7 @@
   {
    "id": "mejora_cebreado_termoplastico",
    "kind": "choice",
-   "name": "Mejora de cebreado termoplástico en frío (m²)",
+   "name": "Ampliación de medición de cebreado termoplástico en frío (m²)",
    "pts": 5,
    "question": "¿Cuántos m² de cebreado termoplástico adicional ofertas?",
    "options": [
@@ -258,12 +258,12 @@
     }
    ],
    "how": "Puntos = (tu mejora / la mayor mejora del apartado) × 5",
-   "cite": "PCAP p.8"
+   "cite": "PCAP p.7"
   },
   {
    "id": "mejora_cebreado_convencional",
    "kind": "choice",
-   "name": "Mejora de cebreado con pintura convencional (m²)",
+   "name": "Ampliación de medición de cebreado con pintura convencional (m²)",
    "pts": 5,
    "question": "¿Cuántos m² de cebreado con pintura adicional ofertas?",
    "options": [
@@ -286,7 +286,7 @@
   {
    "id": "garantia",
    "kind": "choice",
-   "name": "Plazo de garantía",
+   "name": "Plazo de garantía de las obras",
    "pts": 5,
    "question": "¿Qué plazo de garantía de la obra ofertas?",
    "options": [
@@ -320,12 +320,12 @@
     }
    ],
    "how": "Tabla del pliego; el plazo mínimo de garantía es de un año",
-   "cite": "PCAP p.8 · PPT p.47"
+   "cite": "PCAP p.8"
   },
   {
    "id": "control_calidad",
    "kind": "choice",
-   "name": "Control de calidad de los materiales",
+   "name": "Control de calidad de los materiales y unidades de obra e instalaciones",
    "pts": 5,
    "question": "¿Qué porcentaje del precio dedicas al control de calidad?",
    "options": [
@@ -348,7 +348,7 @@
   {
    "id": "plazo",
    "kind": "choice",
-   "name": "Reducción del plazo de ejecución",
+   "name": "Reducción del plazo de ejecución de las obras",
    "pts": 10,
    "question": "¿En cuánto reduces el plazo de 3 meses?",
    "options": [

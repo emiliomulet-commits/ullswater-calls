@@ -1,0 +1,60 @@
+{
+ "id": "21017774",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 18,
+ "diagnostico": [
+  {
+   "campo": "reglas.criteria",
+   "antes": "Un único criterio 'Oferta económica' con 100 puntos, inventado por no localizar la tabla",
+   "ahora": "Dos criterios: Baja económica 15 puntos y Aumento de potencia térmica en calefacción 85 puntos",
+   "error": "E1",
+   "cita": "ANX p.8"
+  },
+  {
+   "campo": "reglas.criteria[0].pts",
+   "antes": "100",
+   "ahora": "15",
+   "error": "E4",
+   "cita": "ANX p.8"
+  },
+  {
+   "campo": "reglas.criteria[1]",
+   "antes": "No existía: se omitió el criterio técnico automático de 85 puntos",
+   "ahora": "Aumento de potencia térmica en calefacción, hasta 200 kW, regla de tres directa, 85 puntos",
+   "error": "E1",
+   "cita": "ANX p.8"
+  },
+  {
+   "campo": "reglas.criteria[*].cite",
+   "antes": "PCAP p.12 · ANX p.9–10 (páginas sin la tabla)",
+   "ahora": "ANX p.8 (Anexo I L.1, criterios objetivos)",
+   "error": "E2",
+   "cita": "ANX p.8"
+  },
+  {
+   "campo": "win_criteria",
+   "antes": "Oferta económica 100 pts como único criterio de victoria",
+   "ahora": "Baja económica 15 pts y Aumento de potencia 85 pts",
+   "error": "E4",
+   "cita": "ANX p.8"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "1.200–3.000 € (40–80 h)",
+   "ahora": "900–1.800 € (20–35 h), sin memoria técnica y sin garantía provisional",
+   "error": "E6",
+   "cita": "ANX p.8"
+  },
+  {
+   "campo": "textos (verdict, insight, faq.4, pro.exec.why, traps.2, 7.1, 5.1, envelopes)",
+   "antes": "'Se gana solo por precio' y 'Anexo I L.1 no incluido'",
+   "ahora": "El precio vale 15 puntos y la mejora de potencia 85; el Anexo I L.1 sí consta en ANX p.7–8",
+   "error": "E1",
+   "cita": "ANX p.8"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21017774: OK · revisar: 6 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0012
+}

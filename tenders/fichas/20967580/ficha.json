@@ -269,13 +269,19 @@
      "name": "Oferta económica",
      "pts": 60,
      "kind": "fórmula",
-     "how": "P = 60 × (oferta mínima / tu oferta). La más baja se lleva 60 puntos; el resto, proporcionalmente."
+     "how": "P = (60 × oferta mínima) / tu oferta, redondeo al segundo decimal. La más baja se lleva 60 puntos."
     },
     {
-     "name": "Planificación de las obras",
-     "pts": 25,
+     "name": "Estudio de los plazos y planificación de la obra",
+     "pts": 13,
      "kind": "juicio de valor",
-     "how": "Estudio de plazos (13) y metodología (12). Mínimo 12,5 puntos para no quedar excluido. Máximo 10 páginas."
+     "how": "Planificación del desarrollo de los trabajos. Sobre B1 (25 puntos = 13 + 12 de metodología)."
+    },
+    {
+     "name": "Metodología de trabajo",
+     "pts": 12,
+     "kind": "juicio de valor",
+     "how": "Metodología general (máx. 2) y específica (máx. 10: coherencia y tareas críticas 5; equipos y recursos 5). Máximo 10 páginas, Arial 11, DIN A4, con índice."
     },
     {
      "name": "Ampliación de garantía",
@@ -284,7 +290,7 @@
      "how": "1 punto por cada mes adicional sobre los 2 años mínimos, hasta 15 meses (15 puntos)."
     }
    ],
-   "cite": "PCAP 28–32",
+   "cite": "PCAP p.30",
    "items": [
     [
      "Juicio de valor",
@@ -320,7 +326,7 @@
     ],
     [
      "Sobre B1",
-     "Planificación y metodología, máximo 10 páginas, Arial 11, DIN A4, con índice. Sin datos de precio.",
+     "Metodología de trabajo, máximo 10 páginas en total, Arial 11, DIN A4, con índice por subcriterio. Sin datos de precio.",
      "PCAP 28–31"
     ],
     [
@@ -768,9 +774,9 @@
    "for_whom": "Es un sí para empresas de restauración de patrimonio con clasificación K7 categoría 3 y equipo propio de arqueología y restauración.",
    "why": "Obra singular de 557.312 € en una isla, con traslados en barcaza y 20 meses. La clasificación K7 cat.3 es obligatoria y limita la competencia. Se gana con la planificación (25 puntos, mínimo 12,5) y la ampliación de garantía (15 puntos); el precio es el 60 %.",
    "bid_cost": {
-    "eur_min": 6000,
-    "eur_max": 12000,
-    "text": "Estimación: 120–250 horas de técnicos para estudiar el proyecto, preparar la planificación y la metodología, y visitar la isla."
+    "eur_min": 1800,
+    "eur_max": 3000,
+    "text": "Estimación nuestra: 45–65 horas de técnico (10 páginas de metodología a 6–8 h/página, estudio de precios y visita a la isla) a 40–50 €/h = 1.800–3.000 €."
    },
    "margin": {
     "pct_min": 8,
@@ -797,7 +803,7 @@
     },
     {
      "when": "2026-12-07",
-     "what": "Redactar la planificación y metodología (sobre B1) en 10 páginas"
+     "what": "Redactar el estudio de plazos y la metodología (sobre B1, 10 páginas)"
     },
     {
      "when": "2026-12-08",
@@ -878,7 +884,7 @@
   "envelopes": [
    {
     "name": "Sobre B1: Planificación de las obras",
-    "how": "PDF, DIN A4, Arial 11, espaciado simple, máximo 10 páginas, con índice. Sin datos de precio.",
+    "how": "PDF, DIN A4, Arial 11, espaciado simple, máximo 10 páginas para la metodología, con índice por subcriterio. Sin datos de precio.",
     "docs": [
      {
       "name": "Estudio de plazos y metodología",
@@ -909,28 +915,45 @@
   ],
   "memoria": [
    {
-    "criterion": "Planificación de las obras: estudio de los plazos y metodología de trabajo",
-    "pts": 25,
-    "limit": "Máximo 10 páginas para la metodología, DIN A4, Arial 11, espaciado simple, con índice",
+    "criterion": "Metodología de trabajo (sobre B1)",
+    "pts": 12,
+    "limit": "Máximo 10 páginas en total, DIN A4, Arial 11, espaciado simple, con índice por subcriterio",
     "outline": [
-     "Fases, actividades y tareas de la obra",
-     "Estimación de tiempos y costes",
-     "Fases de desarrollo",
-     "Estimación de esfuerzos y duración",
-     "Caminos críticos, semicríticos y marginales",
-     "Control de tiempo y coste",
-     "Metodología general de trabajo",
-     "Metodología específica: coherencia con las obras y equipos"
+     "Metodología general de trabajo (máx. 2 puntos)",
+     "Metodología específica: coherencia con las obras a ejecutar (hasta 5 puntos)",
+     "Identificación de tareas críticas",
+     "Definición de equipos de trabajo y recursos humanos",
+     "Recursos mecánicos y proporcionalidad con las unidades de obra",
+     "Índice que ordene cada subcriterio"
     ],
     "evidence": [
-     "Cronograma detallado (máximo 3 puntos)",
-     "Estudio de plazos justificado (máximo 10 puntos)",
-     "Definición de equipos de trabajo y recursos",
-     "Identificación de tareas críticas",
-     "Justificación con el plan de obra del proyecto (punto 4.0.3)"
+     "Descripción de tareas ligada a las especificaciones del proyecto",
+     "Coherencia metodología–obra y tareas críticas",
+     "Equipos y medios proporcionales a las unidades de obra",
+     "Sin datos de precio (exclusión)"
     ],
-    "tips": "El pliego valora el orden, la adecuación técnica, el grado de detalle y la coherencia. Hay que justificar los plazos con el plan de obra del proyecto y detallar los equipos.",
-    "cite": "PCAP 28–31"
+    "tips": "El pliego valora la coherencia con las obras a ejecutar, la identificación de tareas críticas y la proporcionalidad de equipos. Todo dentro de 10 páginas, con índice.",
+    "cite": "PCAP p.30"
+   },
+   {
+    "criterion": "Estudio de los plazos y planificación de la obra (sobre B1)",
+    "pts": 13,
+    "limit": "",
+    "outline": [
+     "Fases y actividades de la obra",
+     "Cronograma y duración (20 meses)",
+     "Camino crítico",
+     "Recursos por fase",
+     "Coherencia con el plan de obra del proyecto",
+     "Traslados a la isla y condicionantes"
+    ],
+    "evidence": [
+     "Cronograma detallado",
+     "Justificación de plazos",
+     "Identificación de tareas críticas"
+    ],
+    "tips": "No consta límite de páginas propio en las páginas recibidas; aplicar el formato del sobre B1 y no incluir datos de precio.",
+    "cite": "PCAP p.30"
    }
   ],
   "partners": {
@@ -962,7 +985,7 @@
    }
   }
  },
- "reviewed": "2026-12-03",
+ "reviewed": "2026-12-05",
  "updated": "2026-11-30",
  "files": [
   {

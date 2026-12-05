@@ -1,0 +1,46 @@
+{
+ "id": "21026952",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 18,
+ "diagnostico": [
+  {
+   "campo": "reglas.criteria",
+   "antes": "Un único criterio precio 100 provisional «hasta confirmar el CRC»",
+   "ahora": "Seis criterios automáticos del apartado 8.1.1: precio 60 + garantía 10 + control de calidad 5 + mejoras 7,5 + 7,5 + seguridad y salud 10 = 100",
+   "error": "E1",
+   "cita": "PCAP p.62"
+  },
+  {
+   "campo": "reglas.criteria[price].pts",
+   "antes": "100",
+   "ahora": "60",
+   "error": "E4",
+   "cita": "PCAP p.62"
+  },
+  {
+   "campo": "reglas.criteria (mejoras)",
+   "antes": "No figuran",
+   "ahora": "Dos criterios separados de 7,5 puntos cada uno (lana de roca y aislamiento reflexivo)",
+   "error": "E5",
+   "cita": "PCAP p.64"
+  },
+  {
+   "campo": "judgement_pts / memoria",
+   "antes": "Memoria de juicio de valor con 0 puntos y umbral del 50 %",
+   "ahora": "Sin criterios de juicio de valor: 8.1.2 «No Procede», no hay memoria técnica ni umbral cualitativo",
+   "error": "E1",
+   "cita": "PCAP p.65"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "2.000–4.500 €",
+   "ahora": "600–1.500 € (sin memoria técnica: 12–25 h de técnico)",
+   "error": "E6",
+   "cita": "PCAP p.65"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21026952: OK · revisar: 5 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0018
+}

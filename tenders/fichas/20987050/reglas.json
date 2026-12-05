@@ -115,43 +115,25 @@
    "kind": "price",
    "name": "Precio",
    "pts": 65,
-   "formula": "proportional",
-   "how": "P = (OB/OL) × 65; OB es la oferta más baja y OL la tuya; se valora sin IVA",
+   "formula": "P = (OB/OL) × 65",
+   "how": "OB es la oferta más baja y OL la tuya; se valora sin IVA",
    "cite": "PCAP p.21"
   },
   {
    "id": "warranty",
-   "kind": "choice",
+   "kind": "formula",
    "name": "Ampliación del plazo de garantía",
    "pts": 10,
-   "question": "¿Qué plazo de garantía ofreces?",
-   "options": [
-    {
-     "label": "1 año (mínimo)",
-     "pts": 1
-    },
-    {
-     "label": "3 años",
-     "pts": 3
-    },
-    {
-     "label": "5 años",
-     "pts": 5
-    },
-    {
-     "label": "10 años",
-     "pts": 10
-    }
-   ],
-   "cite": "PCAP p.21",
-   "note": "La puntuación real es P=(GL/GO)×10, donde GO es la mayor garantía ofertada; las opciones son una aproximación si el máximo es 10 años."
+   "formula": "P = (GL/GO) × 10",
+   "how": "GL es el plazo de garantía ofertado y GO el mayor ofertado; mínimo 1 año y máximo computable 10 años; si se ofrece más de 10, se puntúa como 10",
+   "cite": "PCAP p.21"
   },
   {
    "id": "memoria",
    "kind": "judgement",
    "name": "Memoria descriptiva del proceso de ejecución",
    "pts": 25,
-   "how": "25 puntos; mínimo 12,5 para pasar; máximo 10 páginas A4, letra mínimo 10",
+   "how": "25 puntos; mínimo 12,5 para pasar; máximo 10 páginas A4, letra mínimo 10; gráficos y planos no computan",
    "cite": "PCAP p.20"
   }
  ],

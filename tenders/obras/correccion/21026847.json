@@ -1,0 +1,96 @@
+{
+ "id": "21026847",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 16,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "[] (vacío)",
+   "ahora": "3 criterios: precio 70, ampliación de garantía 20 y control de calidad adicional 10; suma 100",
+   "error": "E1",
+   "cita": "PCAP p.33"
+  },
+  {
+   "campo": "win_criteria[0].how",
+   "antes": "70 puntos. El Anexo III no está entre las páginas recibidas: no se puede detallar la fórmula exacta. Se valorará la baja económica sobre el presupuesto.",
+   "ahora": "70 puntos. La mejor baja obtiene 70 puntos; el resto, proporcionalmente por P=(70×o)/mo, con o=baja sobre el PBL sin IVA y mo=mayor baja sobre el PBL sin IVA.",
+   "error": "E1",
+   "cita": "PCAP p.33"
+  },
+  {
+   "campo": "win_criteria[1].how",
+   "antes": "20 puntos por ampliar el plazo de garantía. El Anexo III no está incluido y no se pueden copiar los tramos exactos.",
+   "ahora": "20 puntos máximo: 10 puntos por cada año completo adicional sobre el año mínimo de garantía, hasta 2 años adicionales.",
+   "error": "E1",
+   "cita": "PCAP p.33"
+  },
+  {
+   "campo": "win_criteria[2].how",
+   "antes": "10 puntos por control de calidad adicional. El Anexo III no está incluido y no se pueden copiar los tramos exactos.",
+   "ahora": "10 puntos máximo: 1 % del PEM destinado a ensayos y control de calidad adicional = 10 puntos; 0,5 % = 5 puntos; sin compromiso = 0 puntos.",
+   "error": "E1",
+   "cita": "PCAP p.33"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "null",
+   "ahora": "0",
+   "error": "E7",
+   "cita": "PCAP p.33"
+  },
+  {
+   "campo": "baja_anormal",
+   "antes": "no definida",
+   "ahora": "20 % por debajo de la media de las ofertas o 25 % por debajo del PBL si solo hay un licitador, y más del 90 % de la puntuación de los criterios distintos al precio (27 de 30 puntos).",
+   "error": "E7",
+   "cita": "PCAP p.19"
+  },
+  {
+   "campo": "lotes",
+   "antes": "no informado",
+   "ahora": "[{\"nombre\":\"Único\",\"presupuesto\":269416.07}]",
+   "error": "E7",
+   "cita": "PCAP p.1"
+  },
+  {
+   "campo": "fecha_cierre",
+   "antes": "no válida",
+   "ahora": "2026-12-21T14:00:00",
+   "error": "E7",
+   "cita": "ficha (2026-12-21)"
+  },
+  {
+   "campo": "calculadora",
+   "antes": "undefined",
+   "ahora": "[]",
+   "error": "E7",
+   "cita": "PCAP p.33"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "2.500–6.000 €; 80–180 horas",
+   "ahora": "300–1.500 €; sin memoria técnica, solo preparación de proposición económica, garantía y compromiso de control de calidad",
+   "error": "E6",
+   "cita": "PCAP p.33"
+  },
+  {
+   "campo": "sections.7.items.6.1",
+   "antes": "No está entre las páginas recibidas. Faltan las fórmulas exactas de los 70, 20 y 10 puntos.",
+   "ahora": "Sí está en el Anexo III (PCAP p.33): precio 70 puntos con P=(70×o)/mo; garantía 20 puntos (10 por año adicional, máximo 2 años); control de calidad 10 puntos (1 % del PEM = 10; 0,5 % = 5).",
+   "error": "E1",
+   "cita": "PCAP p.33"
+  },
+  {
+   "campo": "pro.traps.6",
+   "antes": "Faltan las fórmulas exactas de los 70, 20 y 10 puntos. Sin ellas no se puede saber cuánto suma cada año de garantía o cada euro de control de calidad.",
+   "ahora": "Las fórmulas están en el Anexo III (PCAP p.33): el precio se puntúa con P=(70×o)/mo; la garantía da 10 puntos por año adicional hasta 20; el control de calidad da 10 puntos por el 1 % del PEM y 5 por el 0,5 %.",
+   "error": "E1",
+   "cita": "PCAP p.33"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21026847: ERROR falta la regla de baja anormal; algún lote no tiene presupuesto; fecha de cierre no válida; el cierre no coincide con la ficha (2026-12-21); la calculadora falla: Cannot read properties of undefined (reading '0')",
+ "segundo_intento": true,
+ "status": "corrección descartada: reglas no pasan el control",
+ "cost_usd": 0.003
+}

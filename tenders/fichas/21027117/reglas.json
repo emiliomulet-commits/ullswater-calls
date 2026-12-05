@@ -60,36 +60,18 @@
    "kind": "price",
    "name": "Oferta económica",
    "pts": 0,
-   "formula": "linear_min",
-   "how": "El PCAP no incluye el precio entre los criterios que puntúan: ofertar más bajo no da ni un punto. Se presenta en el Anexo II y no puede superar el presupuesto base",
-   "cite": "PCAP p.10–11"
+   "formula": "none",
+   "how": "El PCAP no asigna puntos al precio: la oferta económica se presenta en el Anexo II y no puede superar el presupuesto base, pero no puntúa.",
+   "cite": "PCAP p.10-11"
   },
   {
    "id": "m2",
-   "kind": "choice",
+   "kind": "formula",
    "name": "Más m² de mezcla bituminosa en calles adyacentes",
    "pts": 85,
-   "question": "¿Cuántos m² de extendido y compactado de AC 16 surf S 50/70 de 5 cm puedes ejecutar sin precio en calles adyacentes a la obra?",
-   "options": [
-    {
-     "label": "No ofertar mejora",
-     "pts": 0
-    },
-    {
-     "label": "1.000 m²",
-     "pts": 17
-    },
-    {
-     "label": "2.500 m²",
-     "pts": 43
-    },
-    {
-     "label": "5.000 m²",
-     "pts": 85
-    }
-   ],
-   "how": "85 puntos al que más m² oferte y 0 al que no oferte nada; el resto, proporcional. Las cifras de las opciones son orientativas: el resultado real es 85 × (tus m² ÷ los m² máximos ofertados)",
-   "cite": "PCAP p.11–12"
+   "formula": "proportional_max",
+   "how": "85 puntos al que más m² de extendido y compactado de AC 16 surf S 50/70 de 5 cm ofrezca; 0 al que no oferte nada; resto proporcional: 85 × (m² ofertados / m² máximos ofertados).",
+   "cite": "PCAP p.11-12"
   },
   {
    "id": "warranty",
@@ -154,7 +136,7 @@
      "pts": 1
     },
     {
-     "label": "No tengo planta",
+     "label": "No tengo planta acreditada",
      "pts": 0
     }
    ],

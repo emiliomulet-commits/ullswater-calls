@@ -17,7 +17,7 @@
  "opening_cite": "El PCAP no indica la fecha de apertura en las páginas recibidas",
  "platform": "Plataforma de Contratación del Sector Público",
  "envelopes": null,
- "judgement_pts": 10,
+ "judgement_pts": 0,
  "lots": [
   {
    "n": 1,
@@ -120,15 +120,6 @@
  "roles_question": "",
  "criteria": [
   {
-   "id": "price",
-   "kind": "price",
-   "name": "Oferta económica",
-   "pts": 30,
-   "formula": "linear_min",
-   "how": "El PCAP solo indica 30 puntos; no detalla la fórmula en las páginas recibidas. Se aplica reparto lineal desde el presupuesto hasta la mejor oferta, a confirmar.",
-   "cite": "PCAP p.29"
-  },
-  {
    "id": "deadline",
    "kind": "choice",
    "name": "Reducción del plazo de ejecución",
@@ -148,7 +139,7 @@
      "pts": 0
     }
    ],
-   "cite": "PCAP p.29–31"
+   "cite": "PCAP p.31"
   },
   {
    "id": "warranty",
@@ -196,15 +187,60 @@
      "pts": 0
     }
    ],
-   "cite": "PCAP p.31–32"
+   "cite": "PCAP p.31"
   },
   {
-   "id": "environment",
-   "kind": "judgement",
-   "name": "Criterio medioambiental",
-   "pts": 10,
-   "how": "El PCAP solo indica 10 puntos; no detalla el contenido en las páginas recibidas.",
-   "cite": "PCAP p.29"
+   "id": "carbon",
+   "kind": "choice",
+   "name": "Inscripción en el Registro de huella de carbono, compensación y proyectos de absorción de CO2",
+   "pts": 3,
+   "question": "¿La empresa está inscrita en el Registro de huella de carbono a la fecha de presentación?",
+   "options": [
+    {
+     "label": "Sí, inscrita",
+     "pts": 3
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.33"
+  },
+  {
+   "id": "ecolabel",
+   "kind": "choice",
+   "name": "Empleo de materiales o dispositivos con certificación ambiental ECOLABEL o declaración ambiental de producto",
+   "pts": 7,
+   "question": "¿Qué porcentaje del coste total de materiales representa el empleo de materiales con certificación ECOLABEL o DAP?",
+   "options": [
+    {
+     "label": "45% o más",
+     "pts": 7
+    },
+    {
+     "label": "30% o más y menos de 45%",
+     "pts": 5
+    },
+    {
+     "label": "15% o más y menos de 30%",
+     "pts": 3
+    },
+    {
+     "label": "Menos del 15%",
+     "pts": 0
+    }
+   ],
+   "cite": "PCAP p.34"
+  },
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 30,
+   "formula": "P = 30 × (1 + log10(mo / O))",
+   "how": "P = 30 × (1 + log10(mo / O)); máxima puntuación a la oferta más baja sin IGIC. mo = importe de la mejor oferta; O = oferta a valorar.",
+   "cite": "PCAP p.34"
   }
  ],
  "abnormal": {

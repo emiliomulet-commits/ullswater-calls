@@ -1,0 +1,46 @@
+{
+ "id": "20854504",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 16,
+ "diagnostico": [
+  {
+   "campo": "summary.4",
+   "antes": "Puntúan el precio (55), cinco mejoras valoradas con fórmula (25) y una memoria técnica de 20 puntos que se interpola al máximo para la mejor oferta.",
+   "ahora": "Puntúan el precio (55), cuatro mejoras valoradas con fórmula (25) y una memoria técnica de 20 puntos que se interpola al máximo para la mejor oferta.",
+   "error": "E5",
+   "cita": "PCAP p.32–34"
+  },
+  {
+   "campo": "sections.4.insight",
+   "antes": "El precio decide (55 puntos), pero la licitación se pierde en el paquete de mejoras con fórmula (25): 12 puntos por ofrecer 5 años de garantía, 5 por mejoras al proyecto pagadas de tu bolsillo y 5 por postventa. La memoria técnica solo separa 20 puntos y el mejor se lleva el máximo, así que la horquilla real está entre el precio y las mejoras. Con precio cerrado a 24 meses, la baja tiene que cubrir la subida de materiales y el 1,2 % de mejoras gratuitas.",
+   "ahora": "El precio decide (55 puntos), pero la licitación se pierde en el paquete de mejoras con fórmula (25): 12 puntos por garantías de 3 y 5 años, 5 por mejoras al proyecto pagadas de tu bolsillo, 5 por postventa y 3 por Ingeniero Industrial. La memoria técnica solo separa 20 puntos y el mejor se lleva el máximo, así que la horquilla real está entre el precio y las mejoras. Con precio cerrado a 24 meses, la baja tiene que cubrir la subida de materiales y el 1,2 % de mejoras gratuitas.",
+   "error": "E4",
+   "cita": "PCAP p.32–34"
+  },
+  {
+   "campo": "verdict.text",
+   "antes": "... hasta el 1,2 % del presupuesto base en mejoras al proyecto (264.737,30 €), cinco años de garantía y tres meses de seguimiento de repasos. ...",
+   "ahora": "... hasta el 1,2 % del presupuesto base en mejoras al proyecto (264.737,30 €), garantías de 3 años en acabados y 5 en habitabilidad y tres meses de seguimiento de repasos. ...",
+   "error": "E5",
+   "cita": "PCAP p.32"
+  },
+  {
+   "campo": "memoria[].limit",
+   "antes": "Máximo 60 folios a una cara · Times New Roman 12 · interlineado 1,15 (repetido en análisis crítico, sostenibilidad, planificación, seguridad y utilities)",
+   "ahora": "Dentro del máximo total de 60 folios de la memoria",
+   "error": "E3",
+   "cita": "PCAP p.26"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "15.000–35.000 €; 300–450 horas",
+   "ahora": "4.000–9.000 €; 100–150 horas",
+   "error": "E6",
+   "cita": "PCAP p.26 y p.34"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "20854504: OK · revisar: 5 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0038
+}

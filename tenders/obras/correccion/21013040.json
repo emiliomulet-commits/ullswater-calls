@@ -1,0 +1,47 @@
+{
+ "id": "21013040",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 4,
+ "diagnostico": [
+  {
+   "campo": "reglas.criteria",
+   "antes": "Se eliminó el criterio de precio al no localizar la tabla",
+   "ahora": "Se repone 'Precio' como criterio único provisional con 100 pts, indicando que la tabla de criterios no está localizada",
+   "error": "E1",
+   "cita": "PCAP p.13"
+  },
+  {
+   "campo": "reglas.judgement_pts",
+   "antes": "100 por criterio de juicio no localizado",
+   "ahora": "0: no hay criterios de juicio de valor confirmados",
+   "error": "E3",
+   "cita": "PCAP p.13"
+  },
+  {
+   "campo": "reglas.win_criteria",
+   "antes": "Criterio de juicio no localizado",
+   "ahora": "Precio, fórmula, 100 pts, coherente con criteria",
+   "error": "E3",
+   "cita": "PCAP p.13"
+  },
+  {
+   "campo": "reglas.memoria",
+   "antes": "Vacía",
+   "ahora": "Vacía: no consta memoria técnica ni límite de páginas",
+   "error": "E2",
+   "cita": "PCAP p.13-14"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "4.000–9.000 €",
+   "ahora": "300–1.500 €",
+   "error": "E6",
+   "cita": "G8"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21013040: OK · revisar: 5 contradicción(es) entre documentos: revisar",
+ "segundo_intento": true,
+ "status": "corregida",
+ "cost_usd": 0.0012
+}

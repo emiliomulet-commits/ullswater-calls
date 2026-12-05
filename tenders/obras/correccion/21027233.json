@@ -1,0 +1,53 @@
+{
+ "id": "21027233",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 16,
+ "diagnostico": [
+  {
+   "campo": "reglas.criteria",
+   "antes": "Un único criterio: Oferta económica 100 puntos, con la nota de que no consta el Anexo I",
+   "ahora": "Dos criterios objetivos: precio 80 puntos (Pi = 80 × Mo/Oi) y reducción del plazo 20 puntos (1 punto por día, máximo 20); sin juicio de valor",
+   "error": "E1",
+   "cita": "PCAP p.36"
+  },
+  {
+   "campo": "reglas.criteria[].cite / pts",
+   "antes": "PCAP p.1 · PCAP p.12–13 · PCAP p.18, sin página del reparto de puntos",
+   "ahora": "PCAP p.36 para ambos criterios (apartados 19.1 y 19.2 del Anexo I)",
+   "error": "E2",
+   "cita": "PCAP p.36"
+  },
+  {
+   "campo": "reglas.criteria[1]",
+   "antes": "No existía el criterio de reducción del plazo",
+   "ahora": "Reducción del plazo de ejecución: máximo 20 puntos, 1 punto por cada día por debajo de los 60 días",
+   "error": "E5",
+   "cita": "PCAP p.36"
+  },
+  {
+   "campo": "reglas.judgement_pts",
+   "antes": "0",
+   "ahora": "0 (confirmado: el apartado 18 del Anexo I está vacío, no hay criterios subjetivos ni memoria)",
+   "error": "E1",
+   "cita": "PCAP p.36"
+  },
+  {
+   "campo": "reglas.memoria",
+   "antes": "[]",
+   "ahora": "[] (apartado 22: documentación técnica «No prevista»); no hay páginas de memoria que estimar",
+   "error": "E3",
+   "cita": "PCAP p.36"
+  },
+  {
+   "campo": "reglas.bid_cost",
+   "antes": "1200–3000 €",
+   "ahora": "600–1200 € (sin memoria técnica: 15–25 h de técnico a 40–50 €/h)",
+   "error": "E6",
+   "cita": "PCAP p.36"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21027233: OK · revisar: 6 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0014
+}

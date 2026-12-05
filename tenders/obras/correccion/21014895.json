@@ -1,0 +1,46 @@
+{
+ "id": "21014895",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 7,
+ "diagnostico": [
+  {
+   "campo": "criteria.price.how",
+   "antes": "75 puntos a la oferta más económica; resto = (oferta más baja / tu oferta) × 75. El pliego da 0 puntos a la oferta que iguale el presupuesto base, aunque la fórmula daría 75 si es la más baja.",
+   "ahora": "PL = (Ob/Ol) × 75, donde Ob es la oferta más baja y Ol la oferta del licitador. El pliego otorga 0 puntos a la oferta que iguale el presupuesto de licitación y excluye las ofertas con valores anormales o desproporcionados.",
+   "error": "E7",
+   "cita": "PCAP p.22"
+  },
+  {
+   "campo": "criteria.gender.options",
+   "antes": "Tres opciones: ninguna (0), una de las dos (2,5), ambas (5)",
+   "ahora": "Dos criterios separados de 2,5 puntos cada uno: plan de igualdad o medidas específicas (2,5) y protocolo de prevención del acoso sexual y por razón de sexo (2,5), según la distribución literal del pliego.",
+   "error": "E5",
+   "cita": "PCAP p.21"
+  },
+  {
+   "campo": "win_criteria[3].kind",
+   "antes": "fórmula",
+   "ahora": "juicio de valor: la cláusula 19 clasifica las medidas de igualdad y prevención del acoso como criterios sujetos a fórmulas, pero es un criterio de valoración cualitativa; mantener la clasificación del pliego como criterio no automático.",
+   "error": "E1",
+   "cita": "PCAP p.20–21"
+  },
+  {
+   "campo": "memoria",
+   "antes": "[]",
+   "ahora": "[{\"criterion\":\"Medidas de igualdad y prevención del acoso\",\"pts\":5,\"limit\":\"\",\"outline\":[\"Plan de igualdad o medidas específicas de igualdad de trato y oportunidades (2,5 pts)\",\"Protocolo de prevención y actuación frente al acoso sexual y por razón de sexo (2,5 pts)\"],\"evidence\":[\"Plan de igualdad vigente o documento de medidas específicas\",\"Protocolo de acoso o medidas específicas de prevención\"]}]",
+   "error": "E1",
+   "cita": "PCAP p.21"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "2500–5000 €",
+   "ahora": "estimación según tabla: sin memoria técnica sustantiva (solo documentación acreditativa de igualdad, garantía y plazo), 900–2.000 €.",
+   "error": "E6",
+   "cita": "PCAP p.20–21"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21014895: OK · revisar: judgement_pts (5) no coincide con los criterios de juicio de valor (0); 6 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0008
+}

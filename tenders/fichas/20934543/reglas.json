@@ -82,49 +82,50 @@
   },
   {
    "id": "warranty",
-   "kind": "choice",
+   "kind": "formula",
    "name": "Ampliación del plazo de garantía",
    "pts": 24,
-   "question": "¿Cuántos meses amplías el plazo de garantía sobre el año mínimo?",
-   "options": [
-    {
-     "label": "Sin ampliación (1 año, el mínimo)",
-     "pts": 0
-    },
-    {
-     "label": "Ampliación intermedia",
-     "pts": 12
-    },
-    {
-     "label": "Ampliación máxima admitida",
-     "pts": 24
-    }
-   ],
-   "cite": "PCAP p.42",
-   "note": "El Anexo XI asigna 24 puntos a la ampliación, pero en las páginas revisadas no se concreta cuántos meses dan cuántos puntos: las opciones intermedias son una aproximación y conviene preguntar."
+   "formula": "1 punto por mes completo adicional, máximo 24",
+   "how": "Se valora la ampliación sobre el año mínimo: 1 punto por cada mes completo adicional, hasta un máximo de 24 puntos (24 meses). La ausencia de ampliación obtiene 0 puntos. La ampliación se incorpora al contrato sin coste adicional.",
+   "cite": "PCAP p.43"
   },
   {
-   "id": "material",
+   "id": "spare_nets",
    "kind": "choice",
-   "name": "Suministro de material de reserva",
-   "pts": 6,
-   "question": "¿Entregas las seis redes de reserva y las dos porterías portátiles de fútbol 11?",
+   "name": "Suministro de seis redes de portería de reserva",
+   "pts": 2,
+   "question": "¿Ofertas las seis redes de portería de reserva: dos de fútbol 11 y cuatro de fútbol 7?",
    "options": [
     {
-     "label": "No se oferta",
+     "label": "Sí",
+     "pts": 2
+    },
+    {
+     "label": "No",
      "pts": 0
-    },
-    {
-     "label": "Solo las redes de reserva",
-     "pts": 3
-    },
-    {
-     "label": "Redes de reserva y dos porterías portátiles",
-     "pts": 6
     }
    ],
-   "cite": "PCAP p.35–36 · PCAP p.42",
-   "note": "El modelo del Anexo VII plantea dos casillas sí/no (redes y porterías); el reparto de los 6 puntos entre ambas no se detalla en las páginas revisadas."
+   "how": "SÍ otorga 2 puntos; NO o casilla en blanco, 0. Incluye embalaje, identificación por tipo de portería y transporte al punto de acopio.",
+   "cite": "PCAP p.43"
+  },
+  {
+   "id": "portable_goals",
+   "kind": "choice",
+   "name": "Suministro de dos porterías portátiles de fútbol 11",
+   "pts": 4,
+   "question": "¿Ofertas dos porterías portátiles de fútbol 11 reglamentarias, con ruedas y sistema antivuelco?",
+   "options": [
+    {
+     "label": "Sí",
+     "pts": 4
+    },
+    {
+     "label": "No",
+     "pts": 0
+    }
+   ],
+   "how": "SÍ otorga 4 puntos; NO o casilla en blanco, 0. Deben ser nuevas, de aluminio, con ruedas, estabilidad antivuelco, redes y elementos de fijación, y cumplir la normativa UNE-EN aplicable.",
+   "cite": "PCAP p.43"
   }
  ],
  "judgement_threshold": null,

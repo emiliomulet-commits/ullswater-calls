@@ -1,0 +1,39 @@
+{
+ "id": "21027126",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 8,
+ "diagnostico": [
+  {
+   "campo": "criteria[warranty].options",
+   "antes": "La mitad de meses que la mejor oferta / Tantos meses como la mejor oferta",
+   "ahora": "Con fórmula Pti = 25 × (Oi / OMax) sobre meses de ampliación ofertados; se ajustan las opciones a 0, 5 y 10 meses de ampliación como referencia",
+   "error": "E4",
+   "cita": "PCAP p.10"
+  },
+  {
+   "campo": "win_criteria[1].kind",
+   "antes": "fórmula",
+   "ahora": "fórmula (10 puntos jardineras + 5 puntos focos, ambos sin juicio de valor; correcto como fórmula)",
+   "error": "E5",
+   "cita": "PCAP p.10"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "1500-3500 €",
+   "ahora": "900-2000 €",
+   "error": "E6",
+   "cita": "PCAP p.10"
+  },
+  {
+   "campo": "memoria",
+   "antes": "[]",
+   "ahora": "[] (sin memoria técnica: los criterios son fórmulas sobre Anexo II)",
+   "error": "E2",
+   "cita": "PCAP p.10"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21027126: OK · revisar: 8 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0007
+}

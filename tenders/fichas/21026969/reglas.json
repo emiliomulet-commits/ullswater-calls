@@ -88,10 +88,28 @@
    "id": "price",
    "kind": "price",
    "name": "Oferta económica",
-   "pts": 100,
-   "formula": "linear_min",
-   "how": "El Anexo VII no está entre las páginas recibidas; el PCAP solo dice que todos los criterios son por fórmula. No consta la fórmula ni el reparto. A falta del anexo, la calculadora usa el precio como único criterio.",
-   "cite": "PCAP p.7 · PCAP p.37"
+   "pts": 80,
+   "formula": "Puntuación = 80 * (PL - PO) / (PL - PME)",
+   "how": "PL: presupuesto de licitación; PO: presupuesto ofertado; PME: presupuesto más económico. Máximo 80 puntos.",
+   "cite": "PCAP p.36"
+  },
+  {
+   "id": "plazo",
+   "kind": "formula",
+   "name": "Reducción del plazo de ejecución",
+   "pts": 10,
+   "formula": "1 semana de reducción = 10 puntos",
+   "how": "Ofertar 1 semana menos sobre el plazo total del apartado 11 del PPT. Máximo 10 puntos.",
+   "cite": "PCAP p.36"
+  },
+  {
+   "id": "garantia",
+   "kind": "formula",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 10,
+   "formula": "Ampliación de 1 año (total 2 años) = 10 puntos",
+   "how": "Sobre la garantía base de 1 año del apartado 5.8 del PPT. Máximo 10 puntos.",
+   "cite": "PCAP p.36"
   }
  ],
  "abnormal": {

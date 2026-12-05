@@ -1,0 +1,39 @@
+{
+ "id": "21026795",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 20,
+ "diagnostico": [
+  {
+   "campo": "reglas.criteria",
+   "antes": "Precio 100 con fórmula 'proportional' y nota de que falta el Anexo I",
+   "ahora": "Precio 100 con fórmula de regla de tres simple directa y cita PCAP p.49",
+   "error": "E1",
+   "cita": "PCAP p.49"
+  },
+  {
+   "campo": "reglas.win_criteria",
+   "antes": "Criterio precio 100 sin fórmula concreta y citas PCAP pp.11/15/22",
+   "ahora": "Criterio precio 100 con fórmula de bajas y cita PCAP p.49",
+   "error": "E1",
+   "cita": "PCAP p.49"
+  },
+  {
+   "campo": "reglas.bid_cost",
+   "antes": "1.200–3.000 € y 30–60 h",
+   "ahora": "750–1.500 € y 15–30 h; sin memoria técnica",
+   "error": "E6",
+   "cita": "PCAP p.45 / PCAP p.49"
+  },
+  {
+   "campo": "textos",
+   "antes": "Varios textos dicen que faltan criterios, fórmula de precio y umbral de baja anormal",
+   "ahora": "Se corrigen para citar PCAP p.49 (precio 100 y fórmula) y p.50 (baja anormal y desempate)",
+   "error": "E1",
+   "cita": "PCAP p.49-50"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21026795: OK · revisar: 5 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0016
+}

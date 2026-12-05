@@ -113,11 +113,20 @@
   {
    "id": "price",
    "kind": "price",
-   "name": "Precio (supuesto de la calculadora; criterios reales no publicados)",
-   "pts": 100,
-   "formula": "linear_min",
-   "how": "El Anexo I L y M no está incluido: no se conoce el reparto. A efectos de la calculadora se usa precio 100 como hipótesis, pendiente de confirmar.",
-   "cite": "PCAP p.8"
+   "name": "Criterio A1: menor precio ofertado",
+   "pts": 80,
+   "formula": "POi = 80 × MOE / Oi",
+   "how": "Hasta 80 puntos. POi = 80 × MOE / Oi. Ofertas sin reducción sobre el presupuesto base: 0 puntos. Anormal: precio inferior en 10 puntos porcentuales a la media de ofertas admitidas.",
+   "cite": "ANX p.5-6"
+  },
+  {
+   "id": "garantia",
+   "kind": "formula",
+   "name": "Criterio A2: ampliación del plazo de garantía de la obra",
+   "pts": 20,
+   "formula": "0 / 10 / 20 puntos según ampliación",
+   "how": "Hasta 20 puntos: 0 si no amplía (garantía total 1 año); 10 si amplía 1 año (garantía total 2 años); 20 si amplía 2 años (garantía total 3 años).",
+   "cite": "ANX p.6"
   }
  ],
  "abnormal": {

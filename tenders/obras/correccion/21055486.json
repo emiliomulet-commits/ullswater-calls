@@ -1,0 +1,32 @@
+{
+ "id": "21055486",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 15,
+ "diagnostico": [
+  {
+   "campo": "criteria[dossier]",
+   "antes": "choice con opción inventada «Parcialmente (dos de los cuatro documentos) = 2 puntos»",
+   "ahora": "criterio binario 0 / 4 puntos (el pliego da «hasta 4 puntos» y se alcanzan o no, sin reparto parcial)",
+   "error": "E1",
+   "cita": "PCAP p.5"
+  },
+  {
+   "campo": "criteria[survey]",
+   "antes": "un solo criterio choice con combinaciones 0/2,5/5/7,5",
+   "ahora": "tres criterios binarios de 2,5 puntos cada uno (estudio topográfico, equipo topográfico, levantamiento taquimétrico), como los separa el pliego",
+   "error": "E5",
+   "cita": "PCAP p.5"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "1.500-4.000 € / «40-100 horas»",
+   "ahora": "400-1.500 € (10-25 h × 40-60 €/h); sin memoria técnica, encaja en el tramo 300-1.500 €",
+   "error": "E6",
+   "cita": "PCAP p.5"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21055486: OK · revisar: 5 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0013
+}

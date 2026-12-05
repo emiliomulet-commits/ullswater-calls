@@ -1,0 +1,68 @@
+{
+ "id": "21038446",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 21,
+ "diagnostico": [
+  {
+   "campo": "reglas.baja_anormal",
+   "antes": "ausente",
+   "ahora": "regla de baja anormal incluida con umbral único y múltiple",
+   "error": "E7",
+   "cita": "PCAP2 p.13-14"
+  },
+  {
+   "campo": "reglas.lotes",
+   "antes": "sin presupuesto",
+   "ahora": "lote único con presupuesto 1.068.211,92 € sin IVA",
+   "error": "E7",
+   "cita": "PCAP2 p.3"
+  },
+  {
+   "campo": "reglas.fechas.cierre",
+   "antes": "fecha no válida",
+   "ahora": "2026-12-28T23:59:00+01:00",
+   "error": "E7",
+   "cita": "PCAP2 p.8"
+  },
+  {
+   "campo": "criteria[].options",
+   "antes": "ausente en criterios de juicio de valor",
+   "ahora": "options incluidas para evitar el fallo de la calculadora",
+   "error": "E7",
+   "cita": "PCAP2 p.10-13"
+  },
+  {
+   "campo": "criteria",
+   "antes": "[]",
+   "ahora": "5 criterios: Propuesta económica 73; Cartel informativo 2; Conocimiento y análisis 12; Organización y programación 8; Mejoras 5",
+   "error": "E7",
+   "cita": "PCAP2 p.10-13"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "null",
+   "ahora": "25",
+   "error": "E3",
+   "cita": "PCAP2 p.10"
+  },
+  {
+   "campo": "memoria",
+   "antes": "límites no homogéneos",
+   "ahora": "todos los criterios comparten el límite total 8 A4 + 2 A3",
+   "error": "E2",
+   "cita": "PCAP2 p.12"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "6000–14000 €",
+   "ahora": "1800–3000 €",
+   "error": "E6",
+   "cita": "PCAP2 p.12"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21038446: ERROR falta la regla de baja anormal; algún lote no tiene presupuesto; fecha de cierre no válida; el cierre no coincide con la ficha (2026-12-28); la calculadora falla: Cannot read properties of undefined (reading '0')",
+ "segundo_intento": true,
+ "status": "corrección descartada: reglas no pasan el control",
+ "cost_usd": 0.0028
+}

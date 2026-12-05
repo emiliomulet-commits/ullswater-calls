@@ -134,9 +134,9 @@
    "kind": "price",
    "name": "Oferta económica",
    "pts": 65,
-   "formula": "proportional",
-   "how": "Fórmula inversa: 65 × (oferta más baja / tu oferta). 65 puntos a la más barata y 0 puntos si coincides con el presupuesto base",
-   "cite": "PCAP p.13–14"
+   "formula": "linear",
+   "how": "P = 65 × (PB − Po) / (PB − Pm). PB = presupuesto base; Pm = oferta económica más baja; Po = oferta valorada. 65 puntos a la más baja y 0 a la que coincida con el presupuesto base.",
+   "cite": "PCAP p.13"
   },
   {
    "id": "term",
@@ -166,6 +166,7 @@
      "pts": 10
     }
    ],
+   "how": "2,5 puntos por cada semana completa de reducción, máximo 4 semanas = 10 puntos.",
    "cite": "PCAP p.11–12"
   },
   {
@@ -196,6 +197,7 @@
      "pts": 10
     }
    ],
+   "how": "5 puntos por la garantía de acabados y 5 por la de habitabilidad, proporcional a meses/24 en cada supuesto; máximo 10.",
    "cite": "PCAP p.12"
   },
   {
@@ -203,7 +205,7 @@
    "kind": "choice",
    "name": "Certificados de calidad",
    "pts": 6,
-   "question": "¿Cuántos certificados de calidad de organismos acreditadores tienes además del primero?",
+   "question": "¿Cuántos certificados de calidad de organismos acreditadores tienes?",
    "options": [
     {
      "label": "Uno o ninguno",
@@ -211,17 +213,14 @@
     },
     {
      "label": "Dos",
-     "pts": 2
-    },
-    {
-     "label": "Tres",
      "pts": 4
     },
     {
-     "label": "Cuatro o más",
+     "label": "Tres o más",
      "pts": 6
     }
    ],
+   "how": "2 puntos por cada certificado de calidad otorgado por organismo acreditador, exigiendo más de uno y con máximo de 6: dos certificados = 4 puntos; tres o más = 6.",
    "cite": "PCAP p.12"
   },
   {
@@ -244,6 +243,7 @@
      "pts": 4
     }
    ],
+   "how": "2 puntos por cada medida implantada y acreditada, máximo 4; no valen compromisos genéricos ni futuros.",
    "cite": "PCAP p.12–13"
   },
   {
@@ -262,6 +262,7 @@
      "pts": 5
     }
    ],
+   "how": "5 puntos si la empresa tiene la condición de centro especial de empleo; 0 si no.",
    "cite": "PCAP p.13"
   }
  ],

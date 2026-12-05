@@ -17,7 +17,7 @@
  "opening_cite": "El PCAP no indica fecha de apertura; la mesa evalúa los sobres (PCAP p.33–35)",
  "platform": "Kontratazio Publikoa Euskadin / Contratación Pública en Euskadi",
  "envelopes": 2,
- "judgement_pts": 25,
+ "judgement_pts": 20,
  "lots": [
   {
    "n": 1,
@@ -159,17 +159,17 @@
    "id": "price",
    "kind": "price",
    "name": "Oferta económica",
-   "pts": 70,
+   "pts": 65,
    "formula": "linear_min",
-   "how": "0 puntos si ofreces el presupuesto base; máximo para la oferta válida más baja. PB es el mayor entre el presupuesto base y la media de las ofertas admitidas multiplicada por 1,10. P = ((PB - OV) / (PB - OB)) × 70. En lotes 3 y 4 vale 65 puntos.",
+   "how": "0 puntos si ofreces el presupuesto base; máximo para la oferta válida más baja. PB es el mayor entre el presupuesto base y la media de las ofertas admitidas multiplicada por 1,10. P = ((PB - OV) / (PB - OB)) × 65. En lotes 1 y 2 vale 70 puntos.",
    "cite": "PCAP p.16–17"
   },
   {
    "id": "planning",
    "kind": "judgement",
    "name": "Planificación de obra",
-   "pts": 13,
-   "how": "Claridad y concreción del planning; en lotes 3 y 4 vale 10 puntos",
+   "pts": 10,
+   "how": "Claridad y concreción del planning; en lotes 1 y 2 vale 13 puntos",
    "cite": "PCAP p.16"
   },
   {
@@ -184,8 +184,8 @@
    "id": "patio",
    "kind": "judgement",
    "name": "Minimización de la afección al patio y al tráfico",
-   "pts": 4,
-   "how": "En lotes 3 y 4 vale 2 puntos",
+   "pts": 2,
+   "how": "En lotes 1 y 2 vale 4 puntos",
    "cite": "PCAP p.16"
   },
   {
@@ -217,6 +217,15 @@
     }
    ],
    "cite": "PCAP p.17"
+  },
+  {
+   "id": "improvements",
+   "kind": "formula",
+   "name": "Mejoras (lotes 3 y 4)",
+   "pts": 10,
+   "formula": "mejoras",
+   "how": "Lote 3: 7 puntos por hojas oscilobatientes en pasillos de pisos inferiores y 3 por vierteaguas de 22 cm. Lote 4: 10 puntos por vierteaguas de 42 cm. No aplica en lotes 1 y 2.",
+   "cite": "PCAP p.17–18"
   }
  ],
  "criteria_note": "Los puntos de la lista suman 100 para los lotes 1 y 2. En los lotes 3 y 4 cambian: precio 65, planificación 10, patio 2, medioambiente 2, igualdad 5 y mejoras 10 (lote 3: 7+3; lote 4: 10).",

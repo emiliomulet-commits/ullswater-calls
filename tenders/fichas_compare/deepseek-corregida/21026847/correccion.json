@@ -1,0 +1,60 @@
+{
+ "id": "21026847",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 16,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "[]",
+   "ahora": "lista completa con 3 criterios del Anexo III (70+20+10)",
+   "error": "E7",
+   "cita": "PCAP p.33"
+  },
+  {
+   "campo": "criteria (control de calidad)",
+   "antes": "10 puntos como tramo único",
+   "ahora": "10 puntos con tramos 1%=10, 0,5%=5, sin compromiso=0",
+   "error": "E4",
+   "cita": "PCAP p.33"
+  },
+  {
+   "campo": "criteria (garantía)",
+   "antes": "20 puntos sin detallar",
+   "ahora": "10 puntos por año completo adicional, máx. 2 años = 20",
+   "error": "E4",
+   "cita": "PCAP p.33"
+  },
+  {
+   "campo": "criteria (precio)",
+   "antes": "fórmula no detallada por falta de Anexo III",
+   "ahora": "P = (pm × o) / mo, pm=70, sobre baja respecto al PBL",
+   "error": "E1",
+   "cita": "PCAP p.33"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "null",
+   "ahora": "0 (no hay criterios de juicio de valor; Anexo II en blanco)",
+   "error": "E1",
+   "cita": "PCAP p.32"
+  },
+  {
+   "campo": "memoria",
+   "antes": "[]",
+   "ahora": "[] (no hay memoria técnica: solo sobre único con criterios objetivos)",
+   "error": "E1",
+   "cita": "PCAP p.3"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "2500-6000 €",
+   "ahora": "1500-3500 €",
+   "error": "E6",
+   "cita": "PCAP p.3"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21026847: ERROR falta el criterio de precio; falta la regla de baja anormal; algún lote no tiene presupuesto; fecha de cierre no válida; el cierre no coincide con la ficha (2026-12-21); la calculadora falla: Cannot read properties of undefined (reading '0')",
+ "status": "corrección descartada: reglas no pasan el control",
+ "cost_usd": 0.0013
+}

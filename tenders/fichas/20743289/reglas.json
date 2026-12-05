@@ -131,17 +131,57 @@
    "kind": "price",
    "name": "Oferta económica",
    "pts": 40,
-   "formula": "linear_min",
-   "how": "PE hasta 100 puntos, ponderada al 40 %. Se compara el importe total sin IVA con el presupuesto base; la fórmula exacta está en el ANEJO 6, no incluido.",
-   "cite": "PCAP p.7 · PCAP p.108"
+   "formula": "PE = ((50 × baja de la oferta) / (baja de la oferta más económica)) + 50",
+   "how": "PE sobre 100 con esa fórmula y ponderada al 40 % = 40 puntos finales. Se suma el importe de los capítulos A+B del Anexo 8 y se compara con el presupuesto base sin IVA (98.018.049,33 €); no se hace ninguna operación aritmética en la proposición. Anormalidad: BO > BR + 4 si n ≥ 5; BO > BM + 4 si n < 5.",
+   "cite": "PCAP p.106 · PCAP p.7 · PCAP p.108"
   },
   {
-   "id": "technical",
+   "id": "memoria",
    "kind": "judgement",
-   "name": "Propuesta técnica",
-   "pts": 60,
-   "how": "PT hasta 100 puntos, ponderada al 60 %. Se reparte entre memoria constructiva (30 páginas), programa de trabajo (10), calidad (5), medioambiente (15), I+D+i (2) y Pre-BEP BIM (8); el reparto interno está en el ANEJO 6, no incluido.",
-   "cite": "PCAP p.6–7"
+   "name": "Memoria constructiva",
+   "pts": 39,
+   "how": "65 puntos de la valoración técnica (VT sobre 100) × 60 % = 39 puntos finales. Máximo 30 páginas.",
+   "cite": "PCAP p.98 · PCAP p.6"
+  },
+  {
+   "id": "programa",
+   "kind": "judgement",
+   "name": "Programa de trabajo",
+   "pts": 9,
+   "how": "15 puntos de VT × 60 % = 9 puntos finales. Máximo 10 páginas.",
+   "cite": "PCAP p.98 · PCAP p.6"
+  },
+  {
+   "id": "calidad",
+   "kind": "judgement",
+   "name": "Calidad",
+   "pts": 3,
+   "how": "5 puntos de VT × 60 % = 3 puntos finales. Máximo 5 páginas.",
+   "cite": "PCAP p.98 · PCAP p.6"
+  },
+  {
+   "id": "medioambiente",
+   "kind": "judgement",
+   "name": "Programa de actuaciones medioambientales",
+   "pts": 3,
+   "how": "5 puntos de VT × 60 % = 3 puntos finales. Máximo 15 páginas.",
+   "cite": "PCAP p.98 · PCAP p.6"
+  },
+  {
+   "id": "id_i",
+   "kind": "judgement",
+   "name": "Tecnología e I+D+i",
+   "pts": 1.2,
+   "how": "2 puntos de VT × 60 % = 1,2 puntos finales. Máximo 2 páginas.",
+   "cite": "PCAP p.98 · PCAP p.6"
+  },
+  {
+   "id": "bim",
+   "kind": "judgement",
+   "name": "Implantación BIM (Pre-BEP)",
+   "pts": 4.8,
+   "how": "8 puntos de VT × 60 % = 4,8 puntos finales. Pre-BEP según ANEJO 15, máximo 8 páginas.",
+   "cite": "PCAP p.98 · PCAP p.6 · PCAP p.17"
   }
  ],
  "abnormal": {

@@ -1,0 +1,67 @@
+{
+ "id": "21027499",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 11,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "price 100 + guarantee 0 + social 0 con puntos inventados/0",
+   "ahora": "Solo oferta económica 100 puntos; criterios sociales y garantía marcados NO APLICABLE en el Anexo IV.II",
+   "error": "E1",
+   "cita": "PCAP p.49"
+  },
+  {
+   "campo": "criteria.guarantee",
+   "antes": "Incremento del plazo de garantía como criterio con 0 puntos",
+   "ahora": "Eliminado: el Anexo IV.II no lo recoge como criterio puntuable",
+   "error": "E1",
+   "cita": "PCAP p.49"
+  },
+  {
+   "campo": "criteria.social",
+   "antes": "Criterios sociales (estabilidad, mujeres, plan igualdad) con 0 puntos",
+   "ahora": "Eliminados: estabilidad en el empleo e igualdad NO APLICABLE; porcentaje de mujeres dentro de un bloque también NO APLICABLE",
+   "error": "E1",
+   "cita": "PCAP p.47-49"
+  },
+  {
+   "campo": "win_criteria",
+   "antes": "Imputaba todo al precio sin fórmula y mantenía criterios a 0",
+   "ahora": "Un único criterio: oferta económica hasta 100 puntos mediante fórmula del Anexo VIII",
+   "error": "E4",
+   "cita": "PCAP p.47"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "800–2.000 €",
+   "ahora": "300–1.500 € (sin memoria técnica: solo precio y documentación)",
+   "error": "E6",
+   "cita": "PCAP p.49"
+  },
+  {
+   "campo": "textos.sections.4.items.3.1",
+   "antes": "El PCAP menciona estabilidad en el empleo, porcentaje de mujeres y plan de igualdad, pero no publica sus puntos.",
+   "ahora": "Estabilidad en el empleo e igualdad no son aplicables a este contrato; el porcentaje de mujeres tampoco se puntúa.",
+   "error": "E1",
+   "cita": "PCAP p.47-49"
+  },
+  {
+   "campo": "textos.sections.4.items.4.1",
+   "antes": "El PCAP lo menciona como criterio automático, pero no publica sus puntos.",
+   "ahora": "El incremento del plazo de garantía no figura entre los criterios puntuables del Anexo IV.II.",
+   "error": "E1",
+   "cita": "PCAP p.49"
+  },
+  {
+   "campo": "textos.summary.3",
+   "antes": "Puntúan el precio, el incremento del plazo de garantía y criterios sociales... pero el PCAP no publica los puntos.",
+   "ahora": "Solo puntúa la oferta económica, hasta 100 puntos, según la fórmula del Anexo VIII.",
+   "error": "E1",
+   "cita": "PCAP p.47-49"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21027499: OK · revisar: 6 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0008
+}

@@ -75,35 +75,16 @@
    "name": "Precio",
    "pts": 65,
    "formula": "proportional",
-   "how": "PO = 65 × (oferta más baja / tu oferta). La oferta al presupuesto base recibe 0 puntos por decisión expresa del pliego, aunque la fórmula le daría alguno.",
+   "how": "PO = 65 × (oferta más baja / tu oferta). La oferta al presupuesto base recibe 0 puntos por decisión expresa del pliego.",
    "cite": "PCAP p.19"
   },
   {
    "id": "warranty",
-   "kind": "choice",
+   "kind": "formula",
    "name": "Ampliación del plazo de garantía",
    "pts": 35,
-   "question": "¿Cuántos meses de garantía ofreces sobre los 15 exigidos?",
-   "options": [
-    {
-     "label": "15 meses (el mínimo, sin ampliación)",
-     "pts": 0
-    },
-    {
-     "label": "30 meses",
-     "pts": 6.5
-    },
-    {
-     "label": "48 meses",
-     "pts": 14.3
-    },
-    {
-     "label": "96 meses o más (tope que puntúa)",
-     "pts": 35
-    }
-   ],
-   "how": "PO = 35 × (tu plazo de garantía − 15) / (plazo más alto ofertado − 15). Los puntos de las opciones son una aproximación suponiendo que el plazo más alto ofertado sea 96 meses; lo que se oferte por encima de 96 no puntúa pero vincula.",
-   "cite": "PCAP p.19–20"
+   "how": "PO = 35 × (PG.v − PG.e) / (PG.max − PG.e). PG.e es el plazo mínimo exigido (15 meses según el proyecto); PG.max es el plazo total mayor ofertado entre todos los licitadores. Puntúa hasta 96 meses en total; el exceso no suma pero vincula.",
+   "cite": "PCAP p.20"
   }
  ],
  "abnormal": {

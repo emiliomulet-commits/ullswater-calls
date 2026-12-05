@@ -76,11 +76,56 @@
   {
    "id": "price",
    "kind": "price",
-   "name": "Precio (dato provisional)",
-   "pts": 100,
+   "name": "Precio (oferta económica)",
+   "pts": 60,
    "formula": "linear_min",
-   "how": "El PCAP remite al CRC (apartado 8), no incluido. No se conoce el reparto real; la calculadora usa precio 100 como valor provisional hasta confirmar el CRC",
-   "cite": "PCAP p.12–13"
+   "how": "Fórmula A del PCAP: la oferta con mayor baja sobre el PBL obtiene 60 puntos y el resto proporcionalmente a su baja; si todas ofertan al tipo, todas obtienen 60.",
+   "cite": "PCAP p.62"
+  },
+  {
+   "id": "garantia",
+   "kind": "formula",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 10,
+   "formula": "linear_max",
+   "how": "Proporcional directo al mayor plazo ofertado por encima del mínimo del PPT (apartado 1.5, 3 años). Umbral de saciedad: 2 años adicionales.",
+   "cite": "PCAP p.63"
+  },
+  {
+   "id": "control_calidad",
+   "kind": "formula",
+   "name": "Extensión del control de calidad",
+   "pts": 5,
+   "formula": "linear_max",
+   "how": "Hasta 5 puntos a la mayor aportación y proporcional al resto; se puede subir hasta un 1 % adicional del PEM sobre el 1 % mínimo. Umbral de saciedad: 1 % del PEM (156.991,20 €). Ensayo: estanqueidad al agua de carpintería metálica (1.497,57 €).",
+   "cite": "PCAP p.63"
+  },
+  {
+   "id": "mejora_lana",
+   "kind": "formula",
+   "name": "Mejora: panel sándwich con núcleo de lana de roca de 30 mm",
+   "pts": 7.5,
+   "formula": "binary",
+   "how": "7,5 puntos si se sustituye el núcleo de PUR de 30 mm por lana de roca de 30 mm, con iguales geometría y acabado (anexo 5.10.1 del PPT).",
+   "cite": "PCAP p.64"
+  },
+  {
+   "id": "mejora_reflexivo",
+   "kind": "formula",
+   "name": "Mejora: capa adicional de aislamiento térmico-reflexivo de 4 mm",
+   "pts": 7.5,
+   "formula": "binary",
+   "how": "7,5 puntos por implementar la capa adicional de aislamiento térmico-reflexivo de 4 mm (WÜRTH o equivalente) en la cubierta de los lucernarios.",
+   "cite": "PCAP p.64"
+  },
+  {
+   "id": "seguridad_salud",
+   "kind": "formula",
+   "name": "Medidas de prevención, seguridad y salud laboral",
+   "pts": 10,
+   "formula": "linear_max",
+   "how": "Máximo de puntos a la oferta de mayor importe destinado a la medida, hasta el 5 % del PBL (IVA excluido); al resto, proporcional con dos decimales.",
+   "cite": "PCAP p.65"
   }
  ],
  "abnormal": {

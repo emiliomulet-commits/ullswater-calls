@@ -1,7 +1,7 @@
 {
  "id": "21026972",
  "ref": "E[PHONE_3_FLUENCE_REDACTED]",
- "reviewed": "2026-12-02",
+ "reviewed": "2026-12-05",
  "updated": "2026-11-30",
  "title": "Obra de la Oficina de Información Turística de Fañabé, Costa Adeje, en Adeje",
  "title_official": "Ejecución de las obras comprendidas en el Proyecto de Ejecución de Oficina de Información Turística de Fañabé, Costa Adeje, término municipal de Adeje.",
@@ -246,34 +246,46 @@
      "name": "Precio",
      "pts": 40,
      "kind": "fórmula",
-     "how": "40 puntos a la oferta más baja admitida y 0 a la que iguale el presupuesto de licitación. El resto se reparte con una fórmula no lineal de raíz cúbica que concentra las mejores ofertas en el tramo alto."
+     "how": "40 puntos a la oferta más baja y 0 a la que iguale el presupuesto; resto con raíz cúbica sin umbral de saciedad."
     },
     {
      "name": "Mejora a la actuación",
      "pts": 20,
      "kind": "fórmula",
-     "how": "20 puntos por ejecutar sin coste para la Administración la mejora que detalla la cláusula 10. El contenido de la mejora no está incluido en las páginas recibidas."
+     "how": "20 puntos por mejora completa sin coste (14.100 €); 0 si no se oferta o es parcial."
     },
     {
      "name": "Mayor plazo de garantía",
      "pts": 5,
      "kind": "fórmula",
-     "how": "Puntos por ampliar el plazo de garantía. El Anexo XIV permite indicar entre 1 y 2 años, pero el reparto de puntos no está detallado en las páginas recibidas."
+     "how": "2,5 puntos por año adicional sobre 1 año, máximo 5 (2 años adicionales; 3 años totales)."
     },
     {
-     "name": "Estudio técnico del proyecto y programa de trabajo",
-     "pts": 30,
+     "name": "Análisis del proyecto",
+     "pts": 10,
      "kind": "juicio de valor",
-     "how": "30 puntos por el estudio técnico del proyecto y el programa de trabajo. No se fija límite de páginas en las páginas recibidas."
+     "how": "Máximo 10 puntos; análisis crítico y correspondencia planos-mediciones-presupuesto; dentro de 10 páginas del estudio técnico."
+    },
+    {
+     "name": "Descripción de actividades",
+     "pts": 10,
+     "kind": "juicio de valor",
+     "how": "10 puntos; actividades, medios, maquinaria, equipos y rendimientos; dentro de 10 páginas."
+    },
+    {
+     "name": "Programa de trabajos",
+     "pts": 10,
+     "kind": "juicio de valor",
+     "how": "10 puntos; planificación justificada y Gantt; máximo 5 páginas."
     },
     {
      "name": "Programación y planificación previa de eficiencia energética y gestión de residuos",
      "pts": 5,
      "kind": "juicio de valor",
-     "how": "5 puntos por la programación y planificación previa de eficiencia energética y gestión de residuos (criterio medioambiental)."
+     "how": "5 puntos (2 eficiencia + 3 residuos); máximo 5 páginas."
     }
    ],
-   "cite": "PCAP 8 · PCAP 26–27",
+   "cite": "PCAP p.26",
    "items": [
     [
      "Juicio de valor",
@@ -292,12 +304,12 @@
     ],
     [
      "Formato",
-     "No se fija límite de páginas en las páginas recibidas. El archivo 2 no puede contener el precio.",
+     "Estudio técnico: máximo 10 páginas; programa de trabajo: máximo 5 páginas; eficiencia energética y residuos: máximo 5 páginas. El archivo 2 no puede contener el precio.",
      "PCAP 9"
     ],
     [
      "Mejora",
-     "20 puntos por ejecutar sin coste la mejora que detalla la cláusula 10; el contenido no está incluido.",
+     "20 puntos por ejecutar completa la mejora sin coste (dos unidades, 14.100 €); no se admite ejecución parcial.",
      "PCAP 27"
     ]
    ],
@@ -481,7 +493,7 @@
     ],
     [
      "Mejora y plazo de garantía",
-     "Se puntúan 20 y 5 puntos, pero no se detalla el contenido de la mejora ni el reparto de puntos del plazo.",
+     "Se puntúan 20 puntos por la mejora completa (14.100 €) y 5 puntos por el plazo de garantía (2,5 por año adicional, máximo 2 años).",
      "PCAP 26–27 · PCAP 100"
     ],
     [
@@ -877,9 +889,9 @@
    "for_whom": "Es un «sí» para constructoras de Tenerife con C3 categoría 3 y experiencia en edificación singular en zona turística.",
    "why": "Es un contrato de 578.485,93 € sin IGIC, manejable en 12 meses, con el 40 % del precio y el 35 % en juicio de valor. La mejora de 20 puntos y la memoria técnica deciden, pero el umbral de 8 puntos excluye. El riesgo principal es que la mejora no esté detallada y que la obra se ejecute en un paseo marítimo con limitaciones de ruido y accesos.",
    "bid_cost": {
-    "eur_min": 4000,
-    "eur_max": 9000,
-    "text": "Estimación: horas de técnicos para estudiar el proyecto, preparar la memoria y el programa de trabajo, pedir precios y revisar la documentación administrativa."
+    "eur_min": 1500,
+    "eur_max": 5000,
+    "text": "Estimación: 20 páginas totales de memoria (10 de estudio técnico, 5 de programa y 5 de eficiencia/residuos), estudio de precios y visita; 1.500–5.000 € (tabla para 11–30 páginas)."
    },
    "margin": {
     "pct_min": 4,
@@ -932,7 +944,7 @@
    {
     "level": "rojo",
     "h": "Mejora de 20 puntos sin detalle",
-    "text": "Se puntúan 20 puntos por una mejora sin coste, pero el contenido no está incluido en las páginas recibidas. No se puede valorar el coste real.",
+    "text": "Se puntúan 20 puntos por una mejora sin coste valorada en 14.100 € (dos unidades). Debe ofertarse completa; no se admite parcial.",
     "cite": "PCAP 27"
    },
    {
@@ -955,8 +967,8 @@
    },
    {
     "level": "ámbar",
-    "h": "Fórmula de precio no incluida",
-    "text": "La fórmula del precio aparece como imagen y no se puede copiar; solo se describe como raíz cúbica sin umbral de saciedad.",
+    "h": "Fórmula de precio de raíz cúbica",
+    "text": "La fórmula es no lineal de raíz cúbica: 40 puntos a la oferta más baja y 0 a la que iguale el presupuesto; sin umbral de saciedad.",
     "cite": "PCAP 27"
    },
    {
@@ -1084,32 +1096,65 @@
   ],
   "memoria": [
    {
-    "criterion": "Estudio técnico del proyecto y programa de trabajo",
-    "pts": 30,
-    "limit": "",
+    "criterion": "Análisis del proyecto",
+    "pts": 10,
+    "limit": "10 páginas (conjunto Estudio Técnico)",
     "outline": [
-     "Conocimiento del proyecto y de la oficina tipo A de la Red Infoten",
-     "Metodología de ejecución y organización de la obra",
-     "Programa de trabajo y plazos parciales",
-     "Medios personales y materiales",
-     "Control de calidad y acopios",
-     "Seguridad y salud",
-     "Coordinación con el entorno turístico y los comercios",
-     "Gestión de residuos y eficiencia energética"
+     "Análisis crítico del proyecto",
+     "Correspondencia entre planos, mediciones y presupuesto",
+     "Incidencias detectadas y su impacto en la ejecución",
+     "Conclusiones y soluciones propuestas"
     ],
     "evidence": [
-     "Programa de trabajo con plazos parciales",
-     "Organigrama y dedicación del jefe de obra y del encargado",
-     "Planos y esquemas de organización",
-     "Plan de control de calidad y acopios"
+     "Tabla de correspondencias planos-mediciones-presupuesto",
+     "Listado de incidencias y soluciones",
+     "Justificación técnica de las soluciones"
     ],
-    "tips": "El pliego no fija límite de páginas. Una memoria de máxima puntuación debe responder al programa de trabajo y a la oficina tipo A, y no limitarse a repetir el proyecto.",
-    "cite": "PCAP 9 · PCAP 26"
+    "tips": "No repetir el proyecto; señalar discrepancias y su impacto real en obra.",
+    "cite": "PCAP p.29"
+   },
+   {
+    "criterion": "Descripción de actividades",
+    "pts": 10,
+    "limit": "10 páginas (conjunto Estudio Técnico)",
+    "outline": [
+     "Procesos constructivos significativos",
+     "Medios auxiliares y maquinaria por actividad",
+     "Equipos humanos adscritos",
+     "Rendimientos por actividad",
+     "Secuencia de ejecución"
+    ],
+    "evidence": [
+     "Fichas de actividad con rendimientos",
+     "Organigrama de equipos",
+     "Listado de maquinaria y medios auxiliares"
+    ],
+    "tips": "El pliego exige medios y rendimientos para cada actividad significativa.",
+    "cite": "PCAP p.29"
+   },
+   {
+    "criterion": "Programa de trabajos",
+    "pts": 10,
+    "limit": "5 páginas",
+    "outline": [
+     "Actividades representativas",
+     "Duración y precedencias",
+     "Diagrama Gantt",
+     "Plazos parciales",
+     "Justificación del plazo total"
+    ],
+    "evidence": [
+     "Diagrama Gantt",
+     "Tabla de rendimientos",
+     "Camino crítico"
+    ],
+    "tips": "No indicar plazo total inferior al del pliego; el Gantt debe ser legible.",
+    "cite": "PCAP p.29"
    },
    {
     "criterion": "Programación y planificación previa de eficiencia energética y gestión de residuos",
     "pts": 5,
-    "limit": "",
+    "limit": "5 páginas",
     "outline": [
      "Medidas de eficiencia energética en la oficina",
      "Gestión de residuos de construcción y demolición",
@@ -1123,7 +1168,7 @@
      "Medidas de protección de acopios y riegos"
     ],
     "tips": "El PPT exige maximizar la reutilización de residuos y justificar si no se usan; no vale alegar criterios económicos. Solo son 5 puntos.",
-    "cite": "PCAP 9 · PPT 4"
+    "cite": "PCAP p.29–30"
    }
   ],
   "partners": {

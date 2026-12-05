@@ -104,92 +104,73 @@
   {
    "id": "price",
    "kind": "price",
-   "name": "Oferta económica",
-   "pts": 40,
+   "name": "Oferta econòmica",
+   "pts": 50,
    "formula": "linear_min",
-   "how": "Baja sobre el banco de precios unitarios; 0 puntos si no se baja nada y el máximo para la mayor baja admitida. La fórmula exacta está en el Anexo 3 del PCAP, que no figura entre las páginas disponibles",
-   "cite": "PCAP p.10 · PCAP p.29"
+   "how": "Fins a 50 punts. Percentatge de descompte únic, amb dos decimals, aplicat proporcionalment i uniforme a tots els preus unitaris del Quadre de Preus de l'Annex I del PPT. La baixa negativa o amb discrepàncies no esmenables entre xifra i lletra és exclosa; en cas de discrepància preval l'import en lletres.",
+   "cite": "PCAP p.65"
   },
   {
    "id": "response_laboral",
    "kind": "choice",
-   "name": "Tiempo de respuesta en horario laboral",
-   "pts": 10,
-   "question": "¿En cuánto tiempo puede estar tu equipo en una avería en horario laboral?",
+   "name": "Millora del temps de resposta en horari laboral",
+   "pts": 5,
+   "question": "Quin temps de resposta pots comprometre en horari laboral davant actuacions urgents?",
    "options": [
     {
-     "label": "90 minutos (el máximo que pide el pliego)",
+     "label": "Més de 75 minuts",
      "pts": 0
     },
     {
-     "label": "75 minutos",
-     "pts": 5
+     "label": "Més de 60 i fins a 75 minuts",
+     "pts": 1
     },
     {
-     "label": "60 minutos o menos",
-     "pts": 10
+     "label": "Més de 45 i fins a 60 minuts",
+     "pts": 3
+    },
+    {
+     "label": "Fins a 45 minuts",
+     "pts": 5
     }
    ],
-   "cite": "PCAP p.10 · PCAP p.29",
-   "note": "Los tramos exactos están en el Anexo 3; los del pliego técnico son 90 minutos en horario laboral y 120 fuera de horario (PPT p.56)"
+   "cite": "PCAP p.65",
+   "note": "El model del Anexo 2 fixa quatre trams: fins a 45, més de 45 i fins a 60, més de 60 i fins a 75, i més de 75 minuts. El repartiment exacte dels 5 punts entre trams no consta a les pàgines llegides."
   },
   {
    "id": "response_fuera",
    "kind": "choice",
-   "name": "Tiempo de respuesta fuera del horario laboral",
+   "name": "Temps de resposta fora de l'horari laboral",
    "pts": 5,
-   "question": "¿En cuánto tiempo puede estar tu equipo en una urgencia fuera del horario laboral?",
+   "question": "Quin temps de resposta pots comprometre fora de l'horari laboral davant actuacions urgents?",
    "options": [
     {
-     "label": "Más de 90 minutos",
+     "label": "Més de 90 minuts",
      "pts": 0
     },
     {
-     "label": "Más de 75 y hasta 90 minutos",
+     "label": "Més de 75 i fins a 90 minuts",
      "pts": 1
     },
     {
-     "label": "Más de 60 y hasta 75 minutos",
+     "label": "Més de 60 i fins a 75 minuts",
      "pts": 3
     },
     {
-     "label": "Hasta 60 minutos",
+     "label": "Fins a 60 minuts",
      "pts": 5
     }
    ],
-   "cite": "PCAP p.66",
-   "note": "El modelo del Anexo 2 fija los cuatro tramos; el reparto exacto de los 5 puntos está en el Anexo 3"
-  },
-  {
-   "id": "disponibilidad",
-   "kind": "choice",
-   "name": "Disponibilidad y medios adicionales",
-   "pts": 5,
-   "question": "¿Qué compromisos adicionales de disponibilidad y medios puedes ofrecer?",
-   "options": [
-    {
-     "label": "Los mínimos del pliego",
-     "pts": 0
-    },
-    {
-     "label": "Medios adicionales parciales",
-     "pts": 2.5
-    },
-    {
-     "label": "Equipo y maquinaria adicionales permanentes",
-     "pts": 5
-    }
-   ],
-   "cite": "PCAP p.10 · PCAP p.29",
-   "note": "El detalle de qué compromisos puntúan está en el Anexo 3"
+   "cite": "PCAP p.65",
+   "note": "El model de la p.66 recull els quatre trams; el repartiment exacte dels 5 punts no consta a les pàgines llegides."
   },
   {
    "id": "memoria",
    "kind": "judgement",
-   "name": "Memoria técnica",
+   "name": "Memòria tècnica",
    "pts": 40,
-   "how": "Planteamiento global de la memoria y especificidades del PPT y del Anexo 3; hasta 40 puntos",
-   "cite": "PCAP p.10 · PCAP p.29"
+   "how": "Fins a 40 punts. Es valora el plantejament global i les especificitats del PPT i de l'Annex I; extensió màxima de 25 pàgines DIN A4, inclosos gràfics, esquemes i taules, sense comptar portada i índex, en Arial 10, interlineat mínim senzill i marges mínims de 2 cm. No es valora el contingut que excedeixi l'extensió.",
+   "cite": "PCAP p.73"
   }
  ],
  "abnormal": {

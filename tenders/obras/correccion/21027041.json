@@ -1,0 +1,53 @@
+{
+ "id": "21027041",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 14,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "Criterio único 'Oferta económica' 100 pts, con nota de que el Anexo VII no está publicado",
+   "ahora": "Criterio único 'Oferta económica' 100 pts, fórmula según Anexo VII p.36 (Vmax 40, Vi = Vmax × (Po-Pj)/Pmin, total 100)",
+   "error": "E1",
+   "cita": "PCAP p.36"
+  },
+  {
+   "campo": "criteria[0].how",
+   "antes": "El Anexo VII no está entre las páginas publicadas...",
+   "ahora": "Criterio único de valoración automática: oferta económica, 0 a 100 puntos según Anexo VII. Sin criterios de juicio de valor (el Anexo VII p.35 no fija ninguno).",
+   "error": "E1",
+   "cita": "PCAP p.35"
+  },
+  {
+   "campo": "win_criteria",
+   "antes": "Oferta económica 100 pts con nota de anexo no publicado",
+   "ahora": "Oferta económica 100 pts, fórmula del Anexo VII p.36",
+   "error": "E1",
+   "cita": "PCAP p.36"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "0",
+   "ahora": "0 (correcto: no hay criterios de juicio de valor con puntos)",
+   "error": "E5",
+   "cita": "PCAP p.35"
+  },
+  {
+   "campo": "memoria",
+   "antes": "[]",
+   "ahora": "[] (no se exige memoria técnica; Anexo V p.33 solo cita 'Memoria' genérica sin criterio ni extensión)",
+   "error": "E2",
+   "cita": "PCAP p.33"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "2000–4500 €, 60–120 h",
+   "ahora": "900–2000 €, sin memoria técnica (solo precio y documentación administrativa)",
+   "error": "E6",
+   "cita": "PCAP p.36"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21027041: OK · revisar: 8 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0009
+}

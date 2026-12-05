@@ -1,7 +1,7 @@
 {
  "id": "20767875",
  "ref": "35581/26",
- "reviewed": "2026-11-30",
+ "reviewed": "2026-12-05",
  "title": "Construcción del Centro Oceanográfico de Baleares (COB) en el puerto de Palma",
  "title_official": "Obras de construcción, conforme al proyecto básico y de ejecución, del Centro Oceanográfico de Baleares perteneciente a la Agencia Estatal Consejo Superior de Investigaciones Científicas, situado en la calle Moll Vell del puerto de Palma de Mallorca.",
  "buyer": "Secretaría General de la Agencia Estatal Consejo Superior de Investigaciones Científicas (CSIC)",
@@ -55,13 +55,13 @@
  "verdict": {
   "opportunity": "media",
   "difficulty": "alta",
-  "text": "Oportunidad para constructoras con clasificación de obras de edificación y experiencia en edificios dotacionales con instalaciones complejas, solas o en UTE. La obra es grande (15,49 M€ sin IVA) y muy técnica: el pliego considera similares las obras con instalaciones de más del 35 % del PEM y exige BIM LOD 500. Se gana con el precio (75 puntos, aunque el desglose no consta) y una memoria técnica de 25 puntos, de los que 2 son BIM. El riesgo principal es que faltan los anexos con la clasificación exacta y los criterios completos."
+  "text": "Oportunidad para constructoras con clasificación de obras de edificación y experiencia en edificios dotacionales con instalaciones complejas, solas o en UTE. La obra es grande (15,49 M€ sin IVA) y muy técnica: el pliego considera similares las obras con instalaciones de más del 35 % del PEM y exige BIM LOD 500. Se gana con el precio (40 puntos) y 35 puntos de criterios automáticos (mantenimiento 15, control de calidad 8 y garantía 12), más una memoria técnica de 25 puntos, de los que 2 son BIM. El riesgo principal es confirmar la clasificación exacta del Anexo 3."
  },
  "summary": [
   "El CSIC licita la construcción del Centro Oceanográfico de Baleares en el Moll Vell del puerto de Palma, conforme al proyecto básico y de ejecución.",
   "El presupuesto base es de 15.492.990,86 € sin IVA (18.746.518,94 € con IVA del 21 %) y el valor estimado es el mismo.",
   "La clasificación de contratista de obras es obligatoria por ser una obra de más de 500.000 €; el grupo, subgrupo y categoría exactos están en el Anexo 3, que no se ha incluido.",
-  "Puntúan 25 puntos de juicio de valor, de los que 2 son la propuesta BIM; los otros 75 se reparten con fórmulas, pero el Anexo 8 no se ha incluido.",
+  "Puntúan 25 puntos de juicio de valor, de los que 2 son la propuesta BIM; los otros 75 son automáticos: precio 40, mantenimiento 15, control de calidad 8 y garantía 12.",
   "El equipo mínimo es obligación esencial: delegado y jefe de obra con 10 años, jefe de producción, responsable de seguridad y salud, encargado y auxiliar.",
   "Las ofertas se presentan por la Plataforma de Contratación del Sector Público hasta el 16 de diciembre de 2026 a las 14:00, en 3 sobres electrónicos."
  ],
@@ -244,37 +244,106 @@
    "h": "Cómo se gana",
    "criteria": [
     {
-     "name": "Precio y otros criterios automáticos (Anexo 8)",
-     "pts": 75,
+     "name": "Oferta económica",
+     "pts": 40,
      "kind": "fórmula",
-     "how": "El Anexo 8 no se ha incluido. El pliego solo confirma que el juicio de valor suma 25 puntos; los 75 restantes se reparten con fórmulas, pero el desglose y la fórmula del precio no constan.",
-     "cite": "PCAP 59"
+     "how": "Fórmula del Anexo 8 con VP=1,50; máximo 40 puntos a la mayor baja."
     },
     {
-     "name": "Documentación técnica del Anexo 7 (excepto BIM)",
-     "pts": 23,
+     "name": "Plan de mantenimiento técnico-legal",
+     "pts": 15,
+     "kind": "fórmula",
+     "how": "1 año 5 puntos; 2 años 10; 3 años 15, sin prorrateo."
+    },
+    {
+     "name": "Porcentaje ofertado de control de calidad",
+     "pts": 8,
+     "kind": "fórmula",
+     "how": "Lineal entre 1% y 3%: 1% = 0 puntos; 3% = 8 puntos."
+    },
+    {
+     "name": "Ampliación del plazo de garantía",
+     "pts": 12,
+     "kind": "fórmula",
+     "how": "1 año adicional 4 puntos; 2 años 8; 3 años 12, sin prorrateo."
+    },
+    {
+     "name": "Memoria descriptiva y proceso de ejecución",
+     "pts": 4,
      "kind": "juicio de valor",
-     "how": "El Anexo 7 no se ha incluido. Forma parte de los 25 puntos de juicio de valor; no constan los apartados, los límites de páginas ni un posible umbral mínimo.",
-     "cite": "PCAP 59"
+     "how": "Hasta 4 puntos por conocimiento, metodología, procesos y medios."
+    },
+    {
+     "name": "Rendimientos",
+     "pts": 2,
+     "kind": "juicio de valor",
+     "how": "Hasta 2 puntos por actividades, mediciones, medios y justificación de rendimientos."
+    },
+    {
+     "name": "Gráficos de actividades",
+     "pts": 2,
+     "kind": "juicio de valor",
+     "how": "Hasta 2 puntos por actividades, precedencias, holguras y certificaciones."
+    },
+    {
+     "name": "Memoria de implantación y planos de organización",
+     "pts": 2,
+     "kind": "juicio de valor",
+     "how": "Hasta 2 puntos por implantación, organización y elementos reseñables."
+    },
+    {
+     "name": "Análisis del estado de mediciones",
+     "pts": 3,
+     "kind": "juicio de valor",
+     "how": "Hasta 3 puntos por comparativo, justificación, observaciones y documentos."
+    },
+    {
+     "name": "Relación detallada de unidades, revisión y omisiones",
+     "pts": 3,
+     "kind": "juicio de valor",
+     "how": "Hasta 3 puntos por unidades, justificación, omisiones y normativa."
+    },
+    {
+     "name": "Programa de actuaciones medioambientales",
+     "pts": 1.5,
+     "kind": "juicio de valor",
+     "how": "Hasta 1,5 puntos por medidas ambientales, residuos, vertidos y cambio climático."
+    },
+    {
+     "name": "Memoria de Seguridad y Salud",
+     "pts": 1.5,
+     "kind": "juicio de valor",
+     "how": "Hasta 1,5 puntos por revisión, mejoras y organización preventiva."
+    },
+    {
+     "name": "Otra documentación complementaria",
+     "pts": 1,
+     "kind": "juicio de valor",
+     "how": "Hasta 1 punto por documentación complementaria justificativa."
+    },
+    {
+     "name": "Características técnicas del control de calidad",
+     "pts": 3,
+     "kind": "juicio de valor",
+     "how": "Hasta 3 puntos por plan específico, pruebas, ensayos y empresa homologada."
     },
     {
      "name": "Propuesta de metodología BIM",
      "pts": 2,
      "kind": "juicio de valor",
-     "how": "Hasta 2 puntos por contenido y desarrollo de la metodología BIM, objetivos y requisitos, entorno de trabajo, procedimientos de intercambio y coherencia de la propuesta.",
-     "cite": "PCAP 59"
+     "how": "Hasta 2 puntos por contenido, objetivos, entorno, intercambio y coherencia BIM."
     }
    ],
-   "cite": "PCAP 59",
+   "cite": "PCAP p.54",
    "items": [
     [
      "Juicio de valor",
-     "25 puntos en total; la propuesta BIM vale como máximo 2. El Anexo 7 no se ha incluido.",
+     "25 puntos de juicio de valor, con umbral mínimo de 12,5 puntos. La propuesta BIM vale como máximo 2. El desglose está en el Anexo 7.",
      "PCAP 59"
     ],
     [
      "Umbral mínimo",
-     "El Anexo 7 puede fijar un umbral mínimo de puntuación técnica; no consta en las páginas recibidas.",
+     "Umbral mínimo de 12,5 puntos, el 50 % de los 25 puntos de juicio de valor (Anexo 7, p.54).",
      "PCAP 16–17"
     ],
     [
@@ -293,7 +362,7 @@
      "PCAP 17"
     ]
    ],
-   "insight": "Con 15,49 M€ y clasificación obligatoria, la competencia será de constructoras grandes. Los 25 puntos de juicio de valor, y dentro de ellos los 2 de BIM, pueden decidir si el precio se mueve poco; el desglose exacto está en los anexos que faltan."
+   "insight": "Con 15,49 M€ y clasificación obligatoria, la competencia será de constructoras grandes. Los 25 puntos de juicio de valor, y dentro de ellos los 2 de BIM, pueden decidir si el precio se mueve poco; el precio aporta 40 puntos y los automáticos restantes 35."
   },
   {
    "key": "when",
@@ -463,7 +532,7 @@
    "items": [
     [
      "Anexos no incluidos",
-     "Faltan el Anexo 1 (características), el Anexo 3 (solvencia y clasificación), el Anexo 7 (juicio de valor), el Anexo 8 (fórmulas), el Anexo 9 (proposición) y el Anexo 15 (compromiso de medios). Sin ellos no se pueden confirmar duración, clasificación exacta, criterios ni garantía provisional.",
+     "Faltan el Anexo 1 (características), el Anexo 3 (solvencia y clasificación), el Anexo 9 (proposición) y el Anexo 15 (compromiso de medios). Los Anexos 7 y 8 sí están incluidos; sin el Anexo 3 no puedes confirmar la clasificación exacta.",
      "PCAP 4"
     ],
     [
@@ -492,7 +561,7 @@
      ""
     ]
    ],
-   "advice": "Antes de decidir, descarga de la Plataforma el Anexo 1, el Anexo 3, el Anexo 7, el Anexo 8 y el Anexo 15. Sin el Anexo 3 no puedes confirmar la clasificación y sin el Anexo 8 no puedes calcular la baja."
+   "advice": "Antes de decidir, descarga de la Plataforma el Anexo 1, el Anexo 3, el Anexo`descarga de la Plataforma el Anexo 1, el Anexo 3, el Anexo 15 y confirma la clasificación exigida antes de invertir en la oferta."
   }
  ],
  "obras": {
@@ -772,7 +841,7 @@
   },
   {
    "q": "¿Cómo se reparten los puntos?",
-   "a": "25 puntos son de juicio de valor, de los que 2 son la propuesta BIM. Los otros 75 se reparten con fórmulas, pero el Anexo 8 no se ha incluido y no consta el desglose.",
+   "a": "25 puntos son de juicio de valor, de los que 2 son la propuesta BIM. Los otros 75 son automáticos: precio 40, mantenimiento 15, control de calidad 8 y garantía 12.",
    "cite": "PCAP 59"
   },
   {
@@ -815,11 +884,11 @@
   "exec": {
    "go": "depende",
    "for_whom": "Es un sí para constructoras con clasificación de obras de edificación, experiencia en edificios dotacionales con instalaciones de más del 35 % del PEM y capacidad para 15,49 M€, solas o en UTE.",
-   "why": "El contrato es grande (15,49 M€) y muy técnico: el pliego considera similares las obras con instalaciones de más del 35 % del PEM y exige BIM LOD 500. La clasificación es obligatoria y el Anexo 3 no está incluido, así que hay que confirmarla antes. Se gana con precio (75 puntos, desglose no consta) y una memoria de 25 puntos, de los que 2 son BIM.",
+   "why": "El contrato es grande (15,49 M€) y muy técnico: el pliego considera similares las obras con instalaciones de más del 35 % del PEM y exige BIM LOD 500. La clasificación es obligatoria y el Anexo 3 no está incluido, así que hay que confirmarla antes. Se gana con precio (40 puntos), automáticos (35) y una memoria de 25 puntos, de los que 2 son BIM.",
    "bid_cost": {
-    "eur_min": 25000,
-    "eur_max": 60000,
-    "text": "Estimación: 400–600 horas de técnicos, estudio de instalaciones, memoria BIM, visitas y avales."
+    "eur_min": 9000,
+    "eur_max": 15000,
+    "text": "Estimación: 180–300 horas de técnico y especialistas para unas 300 páginas totales de documentación técnica (memoria, rendimientos, mediciones, seguridad, ambiental, control de calidad y BIM), estudio de precios y visita, a 50 €/h."
    },
    "margin": {
     "pct_min": 4,
@@ -867,7 +936,7 @@
    {
     "level": "rojo",
     "h": "Faltan anexos clave",
-    "text": "El Anexo 3 (clasificación), el Anexo 7 (juicio de valor) y el Anexo 8 (fórmulas) no están en los documentos recibidos. Sin ellos no puedes saber si cumples ni cómo se calcula la baja.",
+    "text": "El Anexo 3 (clasificación) no está en los documentos recibidos. Sin él no puedes confirmar si cumples la clasificación exigida.",
     "cite": "PCAP 4"
    },
    {
@@ -1025,45 +1094,197 @@
   ],
   "memoria": [
    {
+    "criterion": "Memoria descriptiva y proceso de ejecución",
+    "pts": 4,
+    "limit": "40 páginas DIN A4",
+    "outline": [
+     "Concepción global y conocimiento del proyecto",
+     "Actividades complejas y metodología de ejecución",
+     "Suministros, acopios e instalaciones auxiliares",
+     "Cortes de suministros, desvíos y reposiciones",
+     "Subcontratación prevista y compromisos"
+    ],
+    "evidence": [
+     "Memoria descriptiva y proceso de ejecución",
+     "Relación de medios y procesos",
+     "Planos y esquemas de organización",
+     "Compromisos de subcontratación"
+    ]
+   },
+   {
+    "criterion": "Rendimientos",
+    "pts": 2,
+    "limit": "30 páginas DIN A4",
+    "outline": [
+     "Actividades y unidades relevantes",
+     "Mediciones y forma de ejecución",
+     "Mano de obra, maquinaria y medios auxiliares",
+     "Justificación de rendimientos",
+     "Duración y correspondencia con el plazo"
+    ],
+    "evidence": [
+     "Tabla de rendimientos",
+     "Cálculo de duraciones",
+     "Asignación de medios",
+     "Correspondencia con el programa"
+    ]
+   },
+   {
+    "criterion": "Gráficos de actividades",
+    "pts": 2,
+    "limit": "20 páginas DIN A3",
+    "outline": [
+     "Lista de actividades representativas",
+     "Duraciones y medios asignados",
+     "Precedencias, holguras y caminos críticos",
+     "Certificaciones mensuales y anualidades",
+     "Diagramas Gantt/PERT"
+    ],
+    "evidence": [
+     "Gráficos de actividades",
+     "Red de precedencias",
+     "Cuadro de holguras",
+     "Certificaciones previstas"
+    ]
+   },
+   {
+    "criterion": "Memoria de implantación y planos de organización",
+    "pts": 2,
+    "limit": "20 páginas DIN A3",
+    "outline": [
+     "Implantación general de la obra",
+     "Zonas de acopio y accesos",
+     "Organización de tajos y circulaciones",
+     "Planos de organización"
+    ],
+    "evidence": [
+     "Plano de implantación",
+     "Esquema de accesos y acopios",
+     "Organigrama de obra",
+     "Planos de organización"
+    ]
+   },
+   {
+    "criterion": "Análisis del estado de mediciones",
+    "pts": 3,
+    "limit": "40 páginas DIN A4",
+    "outline": [
+     "Comparativo entre medición del proyecto y revisión",
+     "Justificación de mediciones",
+     "Observaciones por unidad",
+     "Documentación ilustrativa"
+    ],
+    "evidence": [
+     "Cuadros comparativos",
+     "Justificación de mediciones",
+     "Observaciones reseñables",
+     "Documentos explicativos"
+    ]
+   },
+   {
+    "criterion": "Relación detallada de unidades, revisión y omisiones",
+    "pts": 3,
+    "limit": "40 páginas DIN A4",
+    "outline": [
+     "Relación detallada de unidades de obra",
+     "Justificación y medición",
+     "Omisiones e incidencias detectadas",
+     "Revisión de normativa",
+     "Unidades necesarias para completar la obra"
+    ],
+    "evidence": [
+     "Listado de unidades",
+     "Informe de omisiones",
+     "Revisión normativa",
+     "Unidades necesarias"
+    ]
+   },
+   {
+    "criterion": "Programa de actuaciones medioambientales",
+    "pts": 1.5,
+    "limit": "30 páginas DIN A4",
+    "outline": [
+     "Identificación de impactos ambientales",
+     "Medidas de reducción de ruido y emisiones",
+     "Gestión de residuos y vertidos",
+     "Adaptación al cambio climático",
+     "Productos y medidas ambientales"
+    ],
+    "evidence": [
+     "Programa ambiental",
+     "Plan de residuos y vertidos",
+     "Medidas de reducción",
+     "Productos reciclables o valorizables"
+    ]
+   },
+   {
+    "criterion": "Memoria de Seguridad y Salud",
+    "pts": 1.5,
+    "limit": "30 páginas DIN A4",
+    "outline": [
+     "Revisión del estudio de seguridad y salud",
+     "Deficiencias y mejoras propuestas",
+     "Organización preventiva y funciones",
+     "Coordinación con subcontratistas y autónomos",
+     "Elementos reseñables de la obra"
+    ],
+    "evidence": [
+     "Memoria de seguridad",
+     "Organigrama preventivo",
+     "Protocolo de coordinación",
+     "Relación de medios preventivos"
+    ]
+   },
+   {
+    "criterion": "Otra documentación complementaria",
+    "pts": 1,
+    "limit": "30 páginas DIN A4",
+    "outline": [
+     "Documentación complementaria justificativa",
+     "Legalización de grúas",
+     "Instalación de andamios",
+     "Otros elementos adecuados a la obra"
+    ],
+    "evidence": [
+     "Proyecto de legalización de grúas",
+     "Plan de andamios",
+     "Documentación técnica complementaria"
+    ]
+   },
+   {
+    "criterion": "Características técnicas del control de calidad",
+    "pts": 3,
+    "limit": "20 páginas DIN A4",
+    "outline": [
+     "Plan de control de calidad específico",
+     "Pruebas, instalaciones y ensayos",
+     "Puesta en servicio",
+     "Empresa homologada no vinculada"
+    ],
+    "evidence": [
+     "Plan de control de calidad",
+     "Listado de ensayos",
+     "Empresa homologada",
+     "Procedimiento de puesta en servicio"
+    ]
+   },
+   {
     "criterion": "Propuesta de metodología BIM",
     "pts": 2,
     "limit": "",
     "outline": [
-     "Objetivo y alcance de la metodología BIM en la obra",
-     "Plan de Ejecución BIM (BEP) y roles: BIM Manager y Coordinador BIM",
-     "Modelos, LOD 500 y LOI 300; coordinación entre disciplinas",
-     "CDE en ACC de Autodesk, formato IFC y procedimientos de intercambio",
-     "Entrega final: modelo federado, planos as-built y manual BIM"
+     "Objetivo y alcance de la metodología BIM",
+     "Plan de Ejecución BIM y roles",
+     "Modelos, LOD y LOI",
+     "CDE y procedimientos de intercambio IFC",
+     "Coherencia y entrega final"
     ],
     "evidence": [
-     "Organigrama BIM con funciones",
-     "Software y versiones previstas",
-     "Ejemplos de modelos LOD 500",
-     "Plan de entrega por hitos",
-     "Procedimiento de detección de colisiones"
-    ],
-    "tips": "El pliego valora contenido, objetivos, entorno de trabajo, intercambio y coherencia. No basta con decir que se usa Revit: hay que explicar cómo se gestiona el CDE y quién asume cada rol.",
-    "cite": "PCAP 59 · ANX 7"
-   },
-   {
-    "criterion": "Documentación técnica del Anexo 7 (23 puntos)",
-    "pts": 23,
-    "limit": "",
-    "outline": [
-     "Consultar el Anexo 7 en la Plataforma antes de redactar",
-     "Seguir el orden y los apartados que fije el Anexo 7",
-     "Aportar pruebas de cada apartado",
-     "Respetar los límites de páginas y el formato",
-     "Revisar la coherencia con el programa de obra y el equipo propuesto"
-    ],
-    "evidence": [
-     "Las que exija el Anexo 7",
-     "Certificados de obras y equipo",
-     "Programa de trabajo",
-     "Plan de calidad y medioambiente"
-    ],
-    "tips": "El Anexo 7 no se ha incluido, así que no se puede detallar el índice. Es la parte que más puntos puede mover después del precio: descárgalo y redacta exactamente lo que pide.",
-    "cite": "PCAP 59"
+     "Organigrama BIM",
+     "Plan de Ejecución BIM",
+     "Ejemplos de modelos",
+     "Procedimiento de intercambio"
+    ]
    }
   ],
   "partners": {

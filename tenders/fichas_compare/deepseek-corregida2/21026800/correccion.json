@@ -1,0 +1,74 @@
+{
+ "id": "21026800",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 23,
+ "diagnostico": [
+  {
+   "campo": "criteria.price.pts",
+   "antes": "60",
+   "ahora": "50",
+   "error": "E4",
+   "cita": "PCAP p.65"
+  },
+  {
+   "campo": "criteria.price.how",
+   "antes": "Reparto orientativo 60 de 75",
+   "ahora": "5 puntos por cada 1.000 € de baja, máximo 50 puntos (baja de 10.000 €)",
+   "error": "E2",
+   "cita": "PCAP p.65"
+  },
+  {
+   "campo": "criteria.deadline_reduction",
+   "antes": "6 pts tramos 15/30%",
+   "ahora": "10 pts, proporcional a la mayor reducción, tope 30% del plazo",
+   "error": "E4",
+   "cita": "PCAP p.65"
+  },
+  {
+   "campo": "criteria.warranty",
+   "antes": "6 pts con tramos 3/6",
+   "ahora": "10 pts, 3,33 por año completo, máximo 3 años",
+   "error": "E4",
+   "cita": "PCAP p.65-66"
+  },
+  {
+   "campo": "criteria.topography",
+   "antes": "3 pts",
+   "ahora": "5 pts binario",
+   "error": "E4",
+   "cita": "PCAP p.66"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "25",
+   "ahora": "25",
+   "error": "E5",
+   "cita": "PCAP p.64"
+  },
+  {
+   "campo": "criteria.work_program.pts/environment/quality/safety",
+   "antes": "10/5/5/5 orientativos",
+   "ahora": "10/5/5/5 confirmados en Anexo IV",
+   "error": "E1",
+   "cita": "PCAP p.61-64"
+  },
+  {
+   "campo": "memoria.limit",
+   "antes": "dentro de máximo 40 A4 + 5 A3",
+   "ahora": "40 páginas A4 compartidas + 5 A3 para planos",
+   "error": "E3",
+   "cita": "PCAP p.11-12"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "3000-6000",
+   "ahora": "1800-4000",
+   "error": "E6",
+   "cita": "PCAP p.11-12"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21026800: OK · revisar: judgement_pts (25) no coincide con los criterios de juicio de valor (50); 7 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0015
+}

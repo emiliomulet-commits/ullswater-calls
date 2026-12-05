@@ -87,7 +87,7 @@
    "kind": "judgement",
    "name": "Memoria técnica de la obra",
    "pts": 25,
-   "how": "Hasta 10 puntos por conocimiento y análisis del proyecto; hasta 15 puntos por organización, cronograma e implantación. Umbral mínimo de 12,50 puntos.",
+   "how": "Hasta 10 puntos por conocimiento de las obras, análisis del proyecto y planteamiento de ejecución; hasta 15 puntos por organización, secuencia, cronograma e implantación. Umbral mínimo de 12,50 puntos.",
    "cite": "PCAP p.23–26"
   },
   {
@@ -96,7 +96,7 @@
    "name": "Menor precio",
    "pts": 25,
    "formula": "proportional",
-   "how": "La oferta más baja obtiene 25 puntos; el resto, P = 25 × Pmin / Pofert, excluyendo el IVA",
+   "how": "La oferta más baja obtiene 25 puntos; el resto, P = 25 × Pmin / Pofert, excluyendo el IVA y redondeando a dos decimales",
    "cite": "PCAP p.27"
   },
   {
@@ -119,32 +119,11 @@
   },
   {
    "id": "guarantee",
-   "kind": "choice",
+   "kind": "formula",
    "name": "Aumento del plazo de garantía",
    "pts": 30,
-   "question": "¿Cuántos meses adicionales de garantía puedes ofrecer sobre los 5 años mínimos?",
-   "options": [
-    {
-     "label": "0 meses",
-     "pts": 0
-    },
-    {
-     "label": "12 meses",
-     "pts": 7.5
-    },
-    {
-     "label": "24 meses",
-     "pts": 15
-    },
-    {
-     "label": "36 meses",
-     "pts": 22.5
-    },
-    {
-     "label": "48 meses o más",
-     "pts": 30
-    }
-   ],
+   "formula": "P = meses adicionales × 30 / 48",
+   "how": "P = meses adicionales ofrecidos × 30 / 48, hasta un máximo de 48 meses adicionales; no se admiten fracciones inferiores a un mes. 0 meses = 0 puntos. La ampliación es contractualmente vinculante.",
    "cite": "PCAP p.28"
   }
  ],

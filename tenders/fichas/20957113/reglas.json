@@ -17,7 +17,7 @@
  "opening_cite": "Día y lugar se anuncian en el perfil de contratante (PCAP p.13)",
  "platform": "Plataforma de Contratación del Sector Público",
  "envelopes": 3,
- "judgement_pts": 50,
+ "judgement_pts": 48,
  "lots": [
   {
    "n": 1,
@@ -90,70 +90,60 @@
    "id": "price",
    "kind": "price",
    "name": "Oferta económica",
-   "pts": 45,
-   "formula": "linear_min",
-   "how": "Reparto automático en el sobre C; la baja se aplica a reducir la financiación de las últimas anualidades",
-   "cite": "PCAP p.13 · Anexo IV no incluido (puntos estimados)",
-   "note": "El Anexo IV, que fija la fórmula y los puntos exactos, no viene entre las páginas recibidas: los 45 puntos son una estimación nuestra"
+   "pts": 32,
+   "formula": "Anexo VIII (fórmula USC/Diputación no incluida)",
+   "how": "Sobre C. Fórmula del Anexo VIII enlazada en el PCAP p.49; no se incluye el desglose. Puntuación: 32 puntos.",
+   "cite": "PCAP p.49 · Anexo IV"
   },
   {
    "id": "works",
    "kind": "judgement",
    "name": "Programa de trabajo",
-   "pts": 15,
-   "how": "Se valora en el sobre B con memoria, planos y diagrama de Gantt; sin importes distintos del presupuesto de licitación",
-   "cite": "PCAP p.9–10",
-   "note": "Puntos estimados: el Anexo IV no está publicado"
+   "pts": 20,
+   "how": "Sobre B; memoria, planos y Gantt/PERT; no importes distintos del presupuesto ni reducción de plazo.",
+   "cite": "PCAP p.46–47 · Anexo IV"
   },
   {
    "id": "quality",
    "kind": "judgement",
    "name": "Plan de control interno de calidad",
-   "pts": 15,
-   "how": "Se valora en el sobre B; el plan pasa a ser contractual y su incumplimiento es obligación esencial",
-   "cite": "PCAP p.11",
-   "note": "Puntos estimados: el Anexo IV no está publicado"
+   "pts": 9,
+   "how": "Sobre B; recepción de materiales, procesos constructivos y estructura técnico-administrativa.",
+   "cite": "PCAP p.46 · Anexo IV"
   },
   {
    "id": "environment",
    "kind": "judgement",
    "name": "Programa de actuación medioambiental",
-   "pts": 10,
-   "how": "Se valora en el sobre B: reciclaje, vertederos autorizados, ahorro energético y certificados ambientales",
-   "cite": "PCAP p.10",
-   "note": "Puntos estimados: el Anexo IV no está publicado"
+   "pts": 9,
+   "how": "Sobre B; reciclaje, vertederos, ahorro energético, certificados y medios humanos.",
+   "cite": "PCAP p.47 · Anexo IV"
   },
   {
    "id": "safety",
    "kind": "judgement",
-   "name": "Plan de seguridad y salud",
+   "name": "Esquema del plan de seguridad y salud",
    "pts": 10,
-   "how": "Se valora en el sobre B: prevención, seguimiento, emergencias y auditoría periódica",
-   "cite": "PCAP p.11",
-   "note": "Puntos estimados: el Anexo IV no está publicado"
+   "how": "Sobre B; definición completa o parcial y adaptación a la obra.",
+   "cite": "PCAP p.47–48 · Anexo IV"
   },
   {
    "id": "warranty",
-   "kind": "choice",
+   "kind": "formula",
    "name": "Incremento del plazo de garantía",
-   "pts": 5,
-   "question": "¿Cuántos años de garantía adicional puedes ofrecer sobre el plazo del pliego?",
-   "options": [
-    {
-     "label": "Sin incremento",
-     "pts": 0
-    },
-    {
-     "label": "Un año más",
-     "pts": 2
-    },
-    {
-     "label": "Dos años más o más",
-     "pts": 5
-    }
-   ],
-   "cite": "PCAP p.12",
-   "note": "Escalado estimado: el plazo base de garantía está en la cláusula 37, que no viene en las páginas recibidas"
+   "pts": 10,
+   "formula": "proporcional al mayor incremento; máximo 5 años (1+4); >5 años 0 puntos",
+   "how": "Sobre C; máxima puntuación al mayor incremento y proporcional al resto; hasta 5 años.",
+   "cite": "PCAP p.49 · Anexo IV"
+  },
+  {
+   "id": "reduction",
+   "kind": "formula",
+   "name": "Reducción del plazo de ejecución",
+   "pts": 10,
+   "formula": "tramos según % de reducción; máximo 10; >50 % 0 puntos; 1 punto al plazo de proyecto, 80 % media y 100 % máxima",
+   "how": "Sobre C; aplicable porque el epígrafe 6 del Anexo I (p.41) lo marca. Solo reducciones justificadas.",
+   "cite": "PCAP p.49–50 · Anexo IV"
   }
  ],
  "judgement_threshold": {

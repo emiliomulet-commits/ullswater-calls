@@ -17,7 +17,7 @@
  "opening_cite": "El pliego no indica la fecha de apertura: el sobre B se abre en acto privado y el C en acto público, anunciados en el perfil del contratante (PCAP p.21–22)",
  "platform": "Plataforma de Contratación del Sector Público",
  "envelopes": 3,
- "judgement_pts": 30,
+ "judgement_pts": 25,
  "lots": [
   {
    "n": 1,
@@ -91,42 +91,36 @@
   {
    "id": "price",
    "kind": "price",
-   "name": "Oferta económica",
-   "pts": 60,
-   "formula": "linear_min",
-   "how": "Se oferta en el modelo del Anexo 6.1.A y se puntúa con la fórmula del Anexo 3, que no está entre las páginas recibidas. Los 60 puntos son provisionales: hay que confirmarlos.",
-   "cite": "PCAP p.18 · PCAP p.22–23"
+   "name": "Oferta económica (OE)",
+   "pts": 70,
+   "formula": "proporcional_inversa_corregida_K",
+   "how": "Sobre C, modelo Anexo 6.1.A. Fórmula de proporcional inversa corregida con coeficiente K del Anexo 3; máximo 70 puntos.",
+   "cite": "PCAP p.75"
   },
   {
    "id": "warranty",
-   "kind": "choice",
-   "name": "Mayor plazo de garantía",
-   "pts": 10,
-   "question": "¿Qué plazo de garantía puedes ofrecer por encima del que fija el pliego?",
-   "options": [
-    {
-     "label": "El plazo mínimo del pliego",
-     "pts": 0
-    },
-    {
-     "label": "Un año más",
-     "pts": 5
-    },
-    {
-     "label": "Dos años más o más",
-     "pts": 10
-    }
-   ],
-   "how": "Se oferta en el modelo del Anexo 6.1.B. La escala de puntos está en el Anexo 3, no disponible; las opciones de arriba son provisionales.",
-   "cite": "PCAP p.3 · PCAP p.18"
+   "kind": "formula",
+   "name": "Compromiso de ampliación del plazo de garantía (AG)",
+   "pts": 5,
+   "formula": "linear_max",
+   "how": "Sobre C, modelo Anexo 6.1.B. Ampliación sobre 12 meses, hasta 12 meses adicionales: 5 puntos a la mayor ampliación y resto interpolación lineal de 5 a 0.",
+   "cite": "PCAP p.76"
   },
   {
-   "id": "judgement",
+   "id": "memoria",
    "kind": "judgement",
-   "name": "Criterios de juicio de valor (sobre B)",
-   "pts": 30,
-   "how": "Se presentan en el sobre B y los valora la Mesa con informe técnico. Los 30 puntos son provisionales: el Anexo 3 no está entre las páginas recibidas.",
-   "cite": "PCAP p.18 · PCAP p.21"
+   "name": "Memoria descriptiva sobre la organización general de la obra",
+   "pts": 20,
+   "how": "Sobre B. Memoria descriptiva con referencia fotográfica fechada: Apartado 1 hasta 15, Apartado 2 hasta 2, Apartado 3 hasta 3; total 20, sin decimales. Máximo 5 folios + anejos hasta 5 (10 folios).",
+   "cite": "PCAP p.71–72"
+  },
+  {
+   "id": "programa",
+   "kind": "judgement",
+   "name": "Programa de trabajo con valoración mensual y acumulada a precios de proyecto",
+   "pts": 5,
+   "how": "Sobre B. Programa de trabajo: Gantt, actividades críticas y plazos parciales, valoración mensual y acumulada a precios de proyecto. Máximo 5 folios.",
+   "cite": "PCAP p.73–74"
   }
  ],
  "abnormal": {

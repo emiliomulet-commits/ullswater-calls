@@ -38,13 +38,13 @@
  "verdict": {
   "opportunity": "alta",
   "difficulty": "alta",
-  "text": "Para contratistas de redes de agua ya clasificadas, con brigadas propias y experiencia en órdenes de trabajo pequeñas y dispersas por la Comunidad de Madrid. Son 2 lotes de 23.205.076,23 € cada uno (46.410.152,46 € sin IVA), 3 años y un valor estimado de 61.880.203,30 €. Se gana con precio (60 puntos) y con una memoria técnica (40) que demuestre medios, organización y plazos de respuesta. Los riesgos son el volumen de órdenes, las penalidades por plazos, los precios cerrados y la subrogación de personal."
+  "text": "Para contratistas de redes de agua ya clasificadas, con brigadas propias y experiencia en órdenes de trabajo pequeñas y dispersas por la Comunidad de Madrid. Son 2 lotes de 23.205.076,23 € cada uno (46.410.152,46 € sin IVA), 3 años y un valor estimado de 61.880.203,30 €. Se gana con precio (70 puntos) y con criterios técnicos por fórmula (30): experiencia del Jefe de Obra (10), ampliación de garantía (10), vehículos ECO (8) y ENS (2). Los riesgos son el volumen de órdenes, las penalidades por plazos, los precios cerrados y la subrogación de personal."
  },
  "summary": [
   "Canal de Isabel II contrata las obras de acometida de agua de su red de distribución: acometidas completas, segundos tramos, condenas, restablecimientos, conjuntos de medida y prolongaciones de red.",
   "Son 2 lotes de 23.205.076,23 € sin IVA cada uno (46.410.152,46 € en total). El valor estimado es de 61.880.203,30 € sin IVA y el plazo es de 3 años.",
   "Se exige solvencia y, por el importe, es previsible que se exija clasificación de contratista de obras; el detalle está en el Anexo I del PCAP, que no viene entre los documentos recibidos.",
-  "Puntúan el precio (60 puntos) y la memoria técnica (40 puntos), que se presenta en un sobre aparte y no puede contener ningún dato de precio.",
+  "Puntúan el precio (70 puntos) y los criterios técnicos por fórmula (30 puntos): Jefe de Obra (10), ampliación de garantía (10), vehículos ECO (8) y ENS (2). No hay criterios de juicio de valor ni memoria técnica.",
   "Las ofertas se presentan por el Portal de Contratación Pública de la Comunidad de Madrid hasta el 18 de enero de 2027 a las 23:59."
  ],
  "max_lots_per_bidder": 2,
@@ -222,25 +222,41 @@
    "h": "Cómo se gana",
    "criteria": [
     {
-     "name": "Precio",
-     "pts": 60,
+     "name": "Valoración económica",
+     "pts": 70,
      "kind": "fórmula",
-     "how": "Oferta económica según el modelo del Anexo II, con el coeficiente de baja sobre los precios del Cuadro. La fórmula de reparto está en el apartado 8 del Anexo I, que no viene entre los documentos recibidos.",
-     "cite": "PCAP 8 · PCAP 16"
+     "how": "Vi = 70 × Omin/Oi, con Oi = 100 − baja ofertada."
     },
     {
-     "name": "Memoria técnica",
-     "pts": 40,
-     "kind": "juicio de valor",
-     "how": "Se valora en el Sobre nº 2, sin ningún dato de precio. Los subcriterios y el umbral mínimo están en el apartado 8 del Anexo I, no incluido.",
-     "cite": "PCAP 15 · PCAP 19"
+     "name": "Experiencia del Jefe de Obra",
+     "pts": 10,
+     "kind": "fórmula",
+     "how": "Años completos que excedan el mínimo del Anexo I 5.2.1, hasta 10 años."
+    },
+    {
+     "name": "Ampliación del período de garantía",
+     "pts": 10,
+     "kind": "fórmula",
+     "how": "Meses completos sobre el plazo del Anexo I 10.6; tramos de 12 meses."
+    },
+    {
+     "name": "Vehículos con etiqueta Cero emisiones o ECO",
+     "pts": 8,
+     "kind": "fórmula",
+     "how": "Número de vehículos adscritos, máximo computable 20."
+    },
+    {
+     "name": "Certificado de conformidad con el ENS",
+     "pts": 2,
+     "kind": "fórmula",
+     "how": "Categoría ALTA 2 puntos; MEDIA 1 punto; sin certificado 0."
     }
    ],
-   "cite": "PCAP 8 · PCAP 15–17",
+   "cite": "PCAP p.78 · PCAP p.84",
    "items": [
     [
      "Juicio de valor",
-     "40 puntos en sobre aparte. El Sobre nº 1 no puede adelantar ninguna información de los criterios de juicio de valor.",
+     "No hay criterios de juicio de valor ni Sobre nº 2. Los criterios técnicos por fórmula (30 puntos) van en el Sobre nº 3; el Sobre nº 1 no puede adelantar precio ni datos técnicos.",
      "PCAP 15"
     ],
     [
@@ -259,7 +275,7 @@
      "PCAP 17"
     ]
    ],
-   "insight": "Con 60 puntos de precio, la oferta económica es la que más pesa, pero la memoria técnica (40) decide entre las empresas que ya conocen el servicio. El umbral mínimo de la memoria y el conocimiento previo de las órdenes de trabajo son la verdadera barrera."
+   "insight": "Con 70 puntos de precio, la oferta económica es la que más pesa; los 30 puntos técnicos (Jefe de Obra, garantía, vehículos ECO y ENS) deciden entre empresas que ya conocen el servicio. No hay umbral mínimo de memoria; el conocimiento previo de las órdenes de trabajo es la verdadera barrera."
   },
   {
    "key": "when",
@@ -282,7 +298,7 @@
     ],
     [
      "Sobre 2",
-     "Proposición relativa a los criterios sujetos a juicio de valor (memoria técnica) y documentación de subcontratación.",
+     "No existe Sobre nº 2 por no haber criterios de juicio de valor; la proposición técnica del Anexo II bis y la documentación de subcontratación van en el Sobre nº 3.",
      "PCAP 15–16"
     ],
     [
@@ -404,7 +420,7 @@
    "items": [
     [
      "Anexo I no incluido",
-     "El PCAP remite al Anexo I para el objeto, el presupuesto, la habilitación, la solvencia, los criterios, el umbral de baja anormal, los sobres y la garantía provisional, pero ese anexo no viene entre los documentos recibidos.",
+     "El PCAP remite al Anexo I para el objeto, el presupuesto, la habilitación, la solvencia, los criterios, el umbral de baja anormal, los sobres y la garantía provisional; en las páginas 78-85 sí constan los criterios: 70 de precio y 30 técnicos por fórmula.",
      "PCAP 6–17"
     ],
     [
@@ -428,7 +444,7 @@
  ],
  "headline": "Canal de Isabel II licita 46,4 M€ en obras de acometidas de agua",
  "headline_em": "46,4 M€ en obras de acometidas",
- "lede": "Canal de Isabel II contrata en 2 lotes las obras de acometida de su red de agua en la Comunidad de Madrid: 46,4 M€ sin IVA y 3 años, con precio y memoria técnica.",
+ "lede": "Canal de Isabel II contrata en 2 lotes las obras de acometida de su red de agua en la Comunidad de Madrid: 46,4 M€ sin IVA y 3 años, con precio y criterios técnicos por fórmula.",
  "crumbs": "Licitaciones › España › Empresas públicas › Comunidad de Madrid",
  "obras": {
   "who": [
@@ -675,7 +691,7 @@
   },
   {
    "q": "¿Cómo se reparten los puntos?",
-   "a": "Precio 60 puntos y memoria técnica (juicio de valor) 40 puntos. Los subcriterios y el umbral mínimo están en el apartado 8 del Anexo I, no incluido.",
+   "a": "Precio 70 puntos y criterios técnicos por fórmula 30: Jefe de Obra 10, ampliación de garantía 10, vehículos ECO 8 y ENS 2. No hay juicio de valor.",
    "cite": "PCAP 8 · PCAP 15"
   },
   {
@@ -713,11 +729,11 @@
   "exec": {
    "go": "depende",
    "for_whom": "Es un «sí» para contratistas de redes de agua ya clasificadas, con brigadas propias y experiencia en la Comunidad de Madrid.",
-   "why": "Es un contrato grande (46,4 M€) y de 3 años que da carga de trabajo estable, pero exige organizar muchas órdenes pequeñas y dispersas. Se gana con precio (60 puntos) y una memoria técnica (40) que demuestre medios y plazos de respuesta. El riesgo principal son las penalidades por plazos, los precios cerrados y la subrogación de personal.",
+   "why": "Es un contrato grande (46,4 M€) y de 3 años que da carga de trabajo estable, pero exige organizar muchas órdenes pequeñas y dispersas. Se gana con precio (70 puntos) y criterios técnicos por fórmula (30): experiencia del Jefe de Obra, ampliación de garantía, vehículos ECO y ENS. El riesgo principal son las penalidades por plazos, los precios cerrados y la subrogación de personal.",
    "bid_cost": {
-    "eur_min": 6000,
-    "eur_max": 15000,
-    "text": "Estimación: unas 100–250 horas de técnicos para estudiar el Cuadro de Precios, preparar la memoria y los medios y constituir la garantía provisional."
+    "eur_min": 400,
+    "eur_max": 1500,
+    "text": "Estimación: sin memoria técnica; unas 10–25 horas de técnico para estudiar precios, cumplimentar el Anexo II bis (Jefe de Obra, garantía, vehículos y ENS) y preparar garantías, a 40–60 €/h = 400–1.500 €."
    },
    "margin": {
     "pct_min": 3,
@@ -725,7 +741,7 @@
     "text": "Estimación: depende del coeficiente de baja, de la productividad de las brigadas y del coste de la reposición de pavimentos."
    },
    "top_risks": [
-    "No superar el umbral mínimo de la memoria técnica",
+    "No acreditar la experiencia del Jefe de Obra o los compromisos técnicos del Anexo II bis",
     "Penalidades por incumplir los plazos de las órdenes de trabajo",
     "Asumir la subrogación de personal y las tasas de licencias"
    ],
@@ -748,7 +764,7 @@
     },
     {
      "when": "2027-01-15",
-     "what": "Cerrar la memoria técnica y el coeficiente de baja"
+     "what": "Cerrar el Anexo II bis (Jefe de Obra, garantía, vehículos y ENS) y el coeficiente de baja"
     },
     {
      "when": "2027-01-18",
@@ -759,14 +775,14 @@
   "traps": [
    {
     "level": "rojo",
-    "h": "Umbral mínimo de la memoria",
-    "text": "Si la memoria no alcanza el umbral que fija el apartado 8 del Anexo I, la oferta queda excluida y el precio ni se valora. El dato exacto no viene en los documentos recibidos.",
+    "h": "Criterios técnicos por fórmula",
+    "text": "La experiencia del Jefe de Obra, la ampliación de garantía, los vehículos ECO y el ENS se declaran en el Anexo II bis; si falta un valor o se consigna 0, se valora como 0.",
     "cite": "PCAP 8"
    },
    {
     "level": "rojo",
     "h": "Precio en el sobre 2",
-    "text": "El sobre de juicio de valor no puede contener ninguna información de precio ni de los criterios con fórmula; si la incluye, puede ser excluida.",
+    "text": "El Sobre nº 1 no puede contener ninguna información de precio ni de los criterios técnicos por fórmula; si la incluye, puede ser excluida.",
     "cite": "PCAP 15–16"
    },
    {
@@ -809,7 +825,7 @@
   "envelopes": [
    {
     "name": "Sobre nº 1: Documentación administrativa",
-    "how": "Firmado electrónicamente; no puede contener ninguna información de precio ni de los criterios de juicio de valor.",
+    "how": "Firmado electrónicamente; no puede contener ninguna información de precio ni de los criterios técnicos",
     "docs": [
      {
       "name": "DEUC",
@@ -856,8 +872,8 @@
     ]
    },
    {
-    "name": "Sobre nº 2: Proposición relativa a los criterios sujetos a juicio de valor",
-    "how": "Sin ningún dato de precio ni de los criterios con fórmula; incluye también la documentación de subcontratación.",
+    "name": "Sobre nº 2: no existe (no hay criterios sujetos a juicio de valor)",
+    "how": "No se presenta: todas las proposiciones (económica, criterios técnicos por fórmula, especificaciones técnicas y subcontratación) van en el Sobre nº 3.",
     "docs": [
      {
       "name": "Memoria técnica",
@@ -898,31 +914,7 @@
     ]
    }
   ],
-  "memoria": [
-   {
-    "criterion": "Memoria técnica",
-    "pts": 40,
-    "limit": "",
-    "outline": [
-     "Organización de las brigadas y del equipo de trabajo",
-     "Medios materiales, vehículos y maquinaria adscritos",
-     "Planificación y plazos de respuesta a las órdenes de trabajo",
-     "Gestión de licencias, permisos y relación con los ayuntamientos",
-     "Gestión de residuos y protección del arbolado",
-     "Prevención de riesgos laborales y recursos preventivos",
-     "Control de calidad y codificación en el Sistema de Gestión Comercial",
-     "Mejoras y compromisos adicionales"
-    ],
-    "evidence": [
-     "Relación de personal, vehículos y maquinaria con matrículas",
-     "Organigrama y experiencia en contratos similares",
-     "Plan de trabajo mensual tipo",
-     "Certificados de gestión de calidad y medio ambiente"
-    ],
-    "tips": "El Anexo I fija los subcriterios y el umbral mínimo, que no vienen en los documentos recibidos. Gana quien demuestra capacidad real de mover brigadas en toda la zona del lote y cumplir los plazos de las órdenes.",
-    "cite": "PCAP 15 · PPT 34"
-   }
-  ],
+  "memoria": [],
   "partners": {
    "needs": [
     {
@@ -948,11 +940,11 @@
    ],
    "email": {
     "subject": "Obras de acometidas de agua de Canal de Isabel II (46,4 M€): propuesta de colaboración",
-    "body": "Estimado/a [Nombre]:\nLe escribo desde [Empresa]. Preparamos oferta para las obras y actuaciones en la acometida de agua de la red de distribución de Canal de Isabel II (contrato 138/2026).\nPresupuesto: 46.410.152,46 € sin IVA en 2 lotes de 23.205.076,23 €, plazo de 3 años.\nEl cierre es el 18 de enero de 2027 a las 23:59.\nNosotros aportamos [clasificación / brigadas / memoria técnica] y buscamos [su clasificación / su equipo de excavación y reposición / su suministro de materiales].\n¿Podemos hablar esta semana para cerrar el reparto de trabajos y las condiciones?\nUn saludo,\n[Nombre]\n[Empresa]"
+    "body": "Estimado/a [Nombre]:\nLe escribo desde [Empresa]. Preparamos oferta para las obras y actuaciones en la acometida de agua de la red de distribución de Canal de Isabel II (contrato 138/2026).\nPresupuesto: 46.410.152,46 € sin IVA en 2 lotes de 23.205.076,23 €, plazo de 3 años.\nEl cierre es el 18 de enero de 2027 a las 23:59.\nNosotros aportamos [clasificación / brigadas / Jefe de Obra con experiencia] y buscamos [su clasificación / su equipo de excavación y reposición / su suministro de materiales].\n¿Podemos hablar esta semana para cerrar el reparto de trabajos y las condiciones?\nUn saludo,\n[Nombre]\n[Empresa]"
    }
   }
  },
- "reviewed": "2026-12-02",
+ "reviewed": "2026-12-05",
  "updated": "2026-11-30",
  "files": [
   {

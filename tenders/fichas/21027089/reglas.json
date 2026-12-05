@@ -78,32 +78,17 @@
    "name": "Oferta económica",
    "pts": 80,
    "formula": "proportional",
-   "how": "Px = 80 × (oferta más baja ÷ tu oferta): la más barata se lleva los 80 puntos y el resto baja en proporción inversa a su precio",
+   "how": "Px = 80 × (oferta más baja ÷ tu oferta): la más barata se lleva los 80 puntos y el resto baja en proporción inversa a su precio.",
    "cite": "PCAP p.48–49"
   },
   {
    "id": "plazo",
-   "kind": "choice",
+   "kind": "formula",
    "name": "Reducción del plazo de ejecución",
    "pts": 20,
-   "question": "¿Qué plazo de ejecución ofreces, sabiendo que el pliego fija 2 meses y que el plazo ofertado se convierte en obligación?",
-   "options": [
-    {
-     "label": "2 meses (sin reducción)",
-     "pts": 10
-    },
-    {
-     "label": "1,5 meses",
-     "pts": 13
-    },
-    {
-     "label": "1 mes",
-     "pts": 20
-    }
-   ],
-   "how": "Puntos = 20 × (menor plazo ofertado ÷ tu plazo). Los valores de las opciones suponen que la mejor oferta reduce a 1 mes; si nadie reduce, todos se llevan los 20.",
-   "note": "Los puntos dependen de las demás ofertas. El pliego considera anormal un plazo «menor de 1 mes».",
-   "cite": "PCAP p.48–50"
+   "formula": "Puntos = 20 × (menor plazo de ejecución ofertado ÷ plazo de ejecución ofertado)",
+   "how": "La mayor puntuación es para el menor plazo. Ejemplo: si la mejor oferta es 1 mes, ofrecer 2 meses da 10 puntos; 1,5 meses ≈ 13,33; 1 mes = 20. El plazo ofertado se convierte en obligación y «menor de 1 mes» puede considerarse anormal.",
+   "cite": "PCAP p.49"
   }
  ],
  "judgement_threshold": null,

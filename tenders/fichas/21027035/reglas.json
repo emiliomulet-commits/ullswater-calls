@@ -83,10 +83,19 @@
    "id": "price",
    "kind": "price",
    "name": "Oferta económica",
-   "pts": 100,
-   "formula": "linear_min",
-   "how": "El Anexo I con la fórmula no está incluido. Si el precio es el único criterio, gana la oferta más baja (PCAP p.18). A efectos del diagnóstico, asignamos 100 puntos al precio.",
-   "cite": "ANX2 p.6 · PCAP p.18"
+   "pts": 80,
+   "formula": "Ve = (PBL - Po) / (PBL - K) × 80; K = media de ofertas aceptadas - 20%, o la mejor oferta por debajo; con una sola oferta, PBL - 25%. 0 puntos si Po = PBL.",
+   "how": "Hasta 80 puntos. Fórmula del pliego: Ve=(PBL-Po)/(PBL-K)×80; K=media de ofertas aceptadas menos 20%, o la oferta más baja por debajo; con una sola oferta, PBL menos 25%. 0 puntos si se iguala el PBL.",
+   "cite": "ANX2 p.15-16"
+  },
+  {
+   "id": "garantia",
+   "kind": "formula",
+   "name": "Ampliación del plazo de garantía de la obra",
+   "pts": 20,
+   "formula": "18 meses de garantía total = 10 puntos; máximo 20 puntos. El resto de tramos no consta en las páginas recibidas.",
+   "how": "Se valoran los meses de garantía ofrecidos: 18 meses = 10 puntos; máximo 20 puntos. El detalle de los tramos restantes no aparece en las páginas recibidas.",
+   "cite": "ANX2 p.16"
   }
  ],
  "abnormal": {

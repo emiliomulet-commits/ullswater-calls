@@ -49,7 +49,7 @@
   "ACOSOL contrata la reparación de la cubierta del edificio de pretratamiento de la EDAR Cerro del Águila, entre Fuengirola y Mijas, en dos lotes: proyecto y obra (lote 1) y dirección facultativa (lote 2).",
   "El lote 1 tiene un presupuesto base de 413.659,04 € sin IVA (500.527,44 € con IVA), con un PEM de 321.863,56 € y la redacción del proyecto valorada en el 8 % del PEM.",
   "El lote 2 vale 45.962,12 € sin IVA (55.614,17 € con IVA) e incluye 60 días de supervisión del proyecto, 3 meses de obra y 1 mes para la medición general.",
-  "En el lote 1 puntúan el anteproyecto (30 puntos), el proceso constructivo y programa de trabajos (19), el precio (43) y la ampliación de la garantía (8), con dos umbrales mínimos de juicio de valor.",
+  "En el lote 1 puntúan el anteproyecto (30 puntos), el proceso constructivo y programa de trabajos (19), el precio (43) y la ampliación de la garantía (8); las páginas recibidas no detallan umbrales mínimos.",
   "En el lote 2 el juicio de valor vale 60 puntos, el precio 25 y la experiencia del personal técnico 15.",
   "Las ofertas se presentan por la Plataforma de Contratación del Sector Público hasta el 11 de enero de 2027 a las 09:00, en 3 sobres electrónicos (A, B y C)."
  ],
@@ -246,60 +246,78 @@
      "name": "Oferta económica (lote 1)",
      "pts": 43,
      "kind": "fórmula",
-     "how": "Hasta 43 puntos. El pliego no detalla la fórmula en las páginas recibidas; por el resto del documento se aplica un reparto proporcional a la baja."
+     "how": "Pi = 43 x (Bi / Bmax), con Bi = baja y Bmax = mayor baja admitida."
     },
     {
      "name": "Ampliación del plazo de garantía (lote 1)",
      "pts": 8,
      "kind": "fórmula",
-     "how": "Hasta 8 puntos por ampliar el plazo de garantía de las obras. El pliego no detalla los tramos en las páginas recibidas."
+     "how": "1 punto por cada año completo adicional de garantía, hasta 8 puntos (8 años)."
     },
     {
      "name": "Anteproyecto (lote 1)",
      "pts": 30,
      "kind": "juicio de valor",
-     "how": "Hasta 30 puntos por la memoria y anejos, planos y análisis de mediciones y presupuesto de referencia. Hay un umbral mínimo para no quedar excluido."
+     "how": "Profundidad y avance 10; trabajos de campo 2; calidad de la solución 2,5; planificación y fases 3,5; presupuesto y mediciones 6; planos 6."
     },
     {
      "name": "Proceso constructivo y programa de trabajos (lote 1)",
      "pts": 19,
      "kind": "juicio de valor",
-     "how": "Hasta 19 puntos por la memoria constructiva, el plan de obra y las medidas para minimizar las interferencias con la explotación de la EDAR."
+     "how": "Proceso constructivo 5; condicionantes externos 4; programa de trabajos 7; materiales y suministros 3."
     },
     {
-     "name": "Juicio de valor (lote 2)",
-     "pts": 60,
+     "name": "Análisis de la viabilidad de la obra (lote 2)",
+     "pts": 40,
      "kind": "juicio de valor",
-     "how": "Hasta 60 puntos por la oferta técnica de la dirección facultativa. El pliego no detalla el reparto en las páginas recibidas."
+     "how": "Viabilidad estructural 15; interferencias EDAR 8; viabilidad de programación 5; materiales y cubierta 4; control de calidad 3; seguridad y salud 5."
     },
     {
-     "name": "Oferta económica (lote 2)",
-     "pts": 25,
-     "kind": "fórmula",
-     "how": "Hasta 25 puntos por el precio."
+     "name": "Metodología de los trabajos (lote 2)",
+     "pts": 6,
+     "kind": "juicio de valor",
+     "how": "Fases y actividades 2; revisión y control 1; coordinación 1; seguimiento de seguridad y salud 2."
+    },
+    {
+     "name": "Programación de los trabajos (lote 2)",
+     "pts": 11,
+     "kind": "juicio de valor",
+     "how": "Adecuación, racionalidad y viabilidad de la programación del servicio."
+    },
+    {
+     "name": "Medios materiales e informáticos (lote 2)",
+     "pts": 3,
+     "kind": "juicio de valor",
+     "how": "Descripción y justificación de medios materiales, vehículos e informáticos."
     },
     {
      "name": "Experiencia del personal técnico (lote 2)",
      "pts": 15,
      "kind": "fórmula",
-     "how": "Hasta 15 puntos por la experiencia profesional del personal técnico propuesto (anexo XII del PCAP)."
+     "how": "Hasta 15 puntos según tramos del Anexo XII; no acumulables."
+    },
+    {
+     "name": "Oferta económica (lote 2)",
+     "pts": 25,
+     "kind": "fórmula",
+     "how": "Pi = 25 x (Ob / Oi), sobre importe sin IVA."
     }
    ],
-   "cite": "PPT 18–21 · ANX 2 · ANX 32–34",
+   "cite": "PCAP p.83–87",
    "items": [
     [
-     "Umbral de juicio de valor (lote 1)",
-     "El anteproyecto y el proceso constructivo tienen umbrales mínimos: si no se alcanzan, la oferta queda excluida, porque los puntos de juicio de valor suman 49 y el pliego exige superar un mínimo en cada uno (el detalle numérico no viene en las páginas recibidas).",
+     "Límite de hojas del sobre B (lote 1)",
+     "El PPT no fija umbral mínimo en las páginas recibidas. Regula el máximo de hojas por apartado: 50 hojas DIN A4 a una cara, letra mínima 10, salvo el anteproyecto, que queda abierto.",
      "PPT 18–19"
     ],
     [
      "Formato del sobre B (lote 1)",
-     "Máximo 40 hojas DIN A4 a dos caras (80 hojas en PDF), letra mínima de 12 puntos. Se admiten planos y fotografías de mayor tamaño dentro del cómputo.",
+     "El anteproyecto no tiene límite de hojas: el PPT lo deja abierto. Para el resto de apartados del sobre B, máximo 50 hojas DIN A4 a una cara, letra mínima de 10 puntos; planos y fotografías mayores computan.",
      "ANX 29 · PPT 13"
     ],
     [
      "Formato del sobre B (lote 2)",
-     "Máximo 40 hojas DIN A4 a dos caras (80 hojas en PDF), letra mínima de 12 puntos.",
+     "Máximo 50 hojas DIN A4 a una cara, letra mínima de 10 puntos. Planos y fotografías mayores computan dentro del cómputo.",
      "ANX 29"
     ],
     [
@@ -309,7 +327,7 @@
     ],
     [
      "Baja anormal",
-     "El PCAP remite al Anexo I-apartado 8, que no viene en las páginas recibidas, y al artículo 149 LCSP. No podemos confirmar el umbral exacto.",
+     "El PCAP regula los criterios en el Anexo I-apartado 8 (PCAP p.83–87) y la anormalidad en el artículo 149 LCSP; no consta umbral mínimo técnico en las páginas recibidas.",
      "PCAP 22"
     ],
     [
@@ -341,7 +359,7 @@
     ],
     [
      "Sobre B",
-     "Oferta técnica con los criterios de juicio de valor: anteproyecto y proceso constructivo (lote 1); memoria de la dirección facultativa (lote 2). Máximo 40 hojas a dos caras, letra 12.",
+     "Lote 1: anteproyecto sin límite y proceso hasta 50 hojas A4 a una cara, letra 10. Lote 2: máximo 40 hojas A4 a dos caras (80 en PDF), letra 12.",
      "PCAP 20 · ANX 29"
     ],
     [
@@ -482,7 +500,7 @@
      "PPT 6 · PCAP 15"
     ]
    ],
-   "advice": "Pregunta por la Plataforma antes del cierre: por el importe real del lote 1, por el límite de hojas del sobre B y por la fecha y el procedimiento de la visita obligatoria. Y revisa el Anexo I del PCAP (apartados 4, 7 y 8), que no viene en los documentos recibidos y contiene la solvencia, la garantía y los criterios exactos."
+   "advice": "Pregunta por la Plataforma antes del cierre: por el importe real del lote 1, por el límite de hojas del sobre B y por la fecha y el procedimiento de la visita obligatoria. Los criterios están en el Anexo I-apartado 8 (PCAP p.83–87); revisa también los apartados 4 y 7 del Anexo I, que no vienen en los documentos recibidos, para solvencia y garantía."
   }
  ],
  "headline": "Fuengirola licita la cubierta de su EDAR por 460.000 euros",
@@ -755,7 +773,7 @@
   },
   {
    "q": "¿Qué mejora puntúa?",
-   "a": "En el lote 1, ampliar el plazo de garantía de las obras vale hasta 8 puntos. El pliego no detalla los tramos en las páginas recibidas.",
+   "a": "En el lote 1, ampliar el plazo de garantía de las obras vale 1 punto por cada año completo adicional, hasta un máximo de 8 puntos (8 años).",
    "cite": "PPT 21"
   },
   {
@@ -780,9 +798,9 @@
    "for_whom": "Es un «sí» para una constructora de rehabilitación estructural con equipo propio y capacidad de redactar el proyecto (o con una ingeniería en UTE) para el lote 1, y para un estudio de ingeniería con equipo de dirección facultativa para el lote 2.",
    "why": "El lote 1 son 413.659,04 € sin IVA en 3 meses de obra, con un PEM de 321.863,56 € del que casi la mitad es reparación de vigas: es un contrato de tamaño medio, con margen razonable si controlas el mortero y los medios de elevación. Se gana en el anteproyecto (30 puntos) y el proceso constructivo (19): hay que demostrar que se conoce la EDAR y que se puede trabajar con la planta en marcha. El riesgo principal es que los errores de medición los asumes tú y que el plazo de 3 meses es ajustado.",
    "bid_cost": {
-    "eur_min": 6000,
-    "eur_max": 14000,
-    "text": "Estimación: entre 120 y 250 horas de técnicos para visitar la EDAR, levantar el anteproyecto con planos y mediciones, redactar la memoria constructiva y el programa de trabajos, y preparar los sobres A y C."
+    "eur_min": 3000,
+    "eur_max": 7000,
+    "text": "Estimación: 60–120 h de técnico (anteproyecto abierto, proceso hasta 50 hojas, visita y estudio de precios) a 40–60 €/h = 3.000–7.000 €."
    },
    "margin": {
     "pct_min": 6,
@@ -792,7 +810,7 @@
    "top_risks": [
     "Los errores u omisiones de las mediciones los asumes íntegramente en la oferta",
     "El plazo de 3 meses con la planta en funcionamiento: cualquier parada cuesta dinero",
-    "No superar los umbrales mínimos de juicio de valor supone la exclusión"
+    "No respetar el límite de hojas del sobre B deja el apartado correspondiente con 0 puntos"
    ],
    "plan": [
     {
@@ -809,7 +827,7 @@
     },
     {
      "when": "2026-12-28",
-     "what": "Enviar preguntas por la Plataforma (importe real del lote 1, límite de hojas y umbrales de juicio de valor)"
+     "what": "Enviar preguntas por la Plataforma (importe real del lote 1, límite de hojas y fórmula de la garantía)"
     },
     {
      "when": "2027-01-05",
@@ -834,8 +852,8 @@
    },
    {
     "level": "rojo",
-    "h": "Umbrales mínimos de juicio de valor",
-    "text": "El anteproyecto y el proceso constructivo tienen umbrales mínimos: si no los superas, la oferta queda excluida y no se abre el sobre C. El detalle numérico no viene en las páginas recibidas.",
+    "h": "Límite de hojas del sobre B",
+    "text": "En el lote 1, cada apartado del sobre B tiene un máximo de 50 hojas A4 a una cara, letra mínima 10 (el anteproyecto queda abierto); en el lote 2, 40 hojas a dos caras, letra 12. Pasarse deja el apartado con 0 puntos.",
     "cite": "PPT 18–19"
    },
    {
@@ -926,7 +944,7 @@
    },
    {
     "name": "Sobre electrónico nº 2: Sobre «B» - Documentación relativa a los criterios de adjudicación valorados mediante juicio de valor",
-    "how": "Máximo 40 hojas DIN A4 a dos caras (80 hojas en PDF), letra mínima de 12 puntos. Se admiten planos y fotografías mayores dentro del cómputo. Prohibido incluir precios o datos que permitan deducir la oferta económica.",
+    "how": "Lote 1: anteproyecto sin límite y proceso hasta 50 hojas A4 a una cara, letra 10. Lote 2: máximo 40 hojas A4 a dos caras (80 en PDF), letra 12. Prohibido incluir precios o datos que permitan deducir la oferta económica.",
     "docs": [
      {
       "name": "Anteproyecto (lote 1)",
@@ -977,7 +995,7 @@
    {
     "criterion": "Anteproyecto (lote 1)",
     "pts": 30,
-    "limit": "40 hojas DIN A4 a dos caras (80 en PDF), letra mínima de 12 puntos, dentro del sobre B",
+    "limit": "Sin límite de hojas para el anteproyecto; el resto del sobre B, máximo 50 hojas DIN A4 a una cara, letra mínima 10",
     "outline": [
      "Memoria descriptiva de la solución constructiva propuesta",
      "Anejos: cálculo estructural de la reparación de vigas y de la nueva cubierta",
@@ -990,14 +1008,12 @@
      "Cuadro resumen comparativo entre mediciones de la documentación base y mediciones corregidas",
      "Planos de reparación estructural y de la nueva cubierta",
      "Justificación de la solución para las singularidades más importantes"
-    ],
-    "tips": "El pliego avisa de que los errores y omisiones que detectes se asumen en la oferta: enseña en el anteproyecto que has medido bien y que la solución es viable con la planta en marcha. No incluyas precios ni tu oferta económica: es exclusión.",
-    "cite": "PPT 14–17 · PPT 19"
+    ]
    },
    {
     "criterion": "Proceso constructivo y programa de trabajos (lote 1)",
     "pts": 19,
-    "limit": "40 hojas DIN A4 a dos caras (80 en PDF), letra mínima de 12 puntos",
+    "limit": "Máximo 50 hojas DIN A4 a una cara, letra mínima de 10 puntos",
     "outline": [
      "Concepción global de la obra",
      "Descripción de las actividades importantes y de los procesos constructivos",
@@ -1013,14 +1029,12 @@
      "Compromisos firmados de los fabricantes de los materiales principales",
      "Currículums del personal técnico y mandos intermedios",
      "Plan de fases para mantener la planta en funcionamiento"
-    ],
-    "tips": "El pliego no valora programaciones con tiempos o rendimientos irreales o sin justificar con los medios propuestos. Gana quien demuestra con planos y fases que puede trabajar sin parar el tratamiento.",
-    "cite": "PPT 16–19"
+    ]
    },
    {
-    "criterion": "Oferta técnica de la dirección facultativa (lote 2)",
+    "criterion": "Juicio de valor lote 2 (viabilidad, metodología, programación y medios)",
     "pts": 60,
-    "limit": "40 hojas DIN A4 a dos caras (80 en PDF), letra mínima de 12 puntos",
+    "limit": "Máximo 40 hojas DIN A4 a dos caras (80 en PDF), letra mínima de 12 puntos",
     "outline": [
      "Organización de la dirección facultativa y de la asistencia técnica",
      "Metodología de supervisión del proyecto y de las obras",
@@ -1034,9 +1048,7 @@
      "Relación de la experiencia profesional del personal técnico (Anexo XII)",
      "Propuesta de informes y actas",
      "Medios materiales y oficina de obra"
-    ],
-    "tips": "El juicio de valor vale 60 de los 100 puntos: la memoria debe demostrar que el equipo conoce la EDAR y que puede supervisar la obra sin interferir en la explotación.",
-    "cite": "ANX 29–34"
+    ]
    }
   ],
   "partners": {
@@ -1068,7 +1080,7 @@
    }
   }
  },
- "reviewed": "2026-12-01",
+ "reviewed": "2026-12-05",
  "updated": "2026-11-30",
  "files": [
   {

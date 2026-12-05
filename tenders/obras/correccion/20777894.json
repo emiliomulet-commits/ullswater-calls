@@ -1,0 +1,46 @@
+{
+ "id": "20777894",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 14,
+ "diagnostico": [
+  {
+   "campo": "reglas.criteria",
+   "antes": "Un único criterio Precio 100 pts, formula proportional, como si fuera la tabla definitiva del contrato",
+   "ahora": "Se mantiene Precio 100 con la fórmula del pliego, pero se advierte que no hay tabla de criterios fija: es un SDA y los criterios se fijan en cada contrato derivado (máx. 30 % juicio de valor)",
+   "error": "E1",
+   "cita": "PCAP p.19 · PCAP p.22"
+  },
+  {
+   "campo": "reglas.criteria[0].how",
+   "antes": "Cada contrato derivado puede reservar hasta 30 puntos para criterios de calidad",
+   "ahora": "Hasta 30 puntos (30 %) de criterios subjetivos en cada contrato derivado; por defecto, precio con P = PM × (Mo/O)",
+   "error": "E3",
+   "cita": "PCAP p.19 · PCAP p.25"
+  },
+  {
+   "campo": "win_criteria[0].how",
+   "antes": "hasta 30 puntos para criterios de calidad",
+   "ahora": "hasta un 30 % de criterios de juicio de valor en cada invitación",
+   "error": "E3",
+   "cita": "PCAP p.19"
+  },
+  {
+   "campo": "memoria",
+   "antes": "vacía",
+   "ahora": "vacía: el SDA no exige memoria técnica en la adhesión; solo si la invitación del contrato derivado la pide",
+   "error": "E1",
+   "cita": "PCAP p.19 · PCAP p.22"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "600–1.500 €, 20–40 h administrativas",
+   "ahora": "300–900 €, 6–15 h administrativas para ROLECE, cuentas y solicitud; sin memoria técnica",
+   "error": "E6",
+   "cita": "PCAP p.13 · PCAP p.11"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "20777894: OK · revisar: 5 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.001
+}

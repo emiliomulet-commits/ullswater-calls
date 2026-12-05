@@ -1,0 +1,54 @@
+{
+ "id": "20858431",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 20,
+ "diagnostico": [
+  {
+   "campo": "criteria[13].kind",
+   "antes": "formula",
+   "ahora": "price",
+   "error": "E7",
+   "cita": "PCAP p.16"
+  },
+  {
+   "campo": "baja_anormal",
+   "antes": "no incluida",
+   "ahora": "regla del apartado 13 del cuadro: 5, 4, 3 y 3 puntos porcentuales según número de licitadores, con baja anormal en todo caso por encima de 5 puntos",
+   "error": "E7",
+   "cita": "PCAP p.25"
+  },
+  {
+   "campo": "lotes",
+   "antes": "no incluidos",
+   "ahora": "un único lote con presupuesto 633.364.263,35 € sin IVA",
+   "error": "E7",
+   "cita": "PCAP p.5"
+  },
+  {
+   "campo": "fecha_cierre",
+   "antes": "no incluida",
+   "ahora": "2026-12-11",
+   "error": "E7",
+   "cita": "PCAP p.26"
+  },
+  {
+   "campo": "win_criteria",
+   "antes": "8 criterios con la experiencia añadida agrupada en 20 puntos",
+   "ahora": "14 criterios, con los ocho perfiles de experiencia añadida desglosados y el precio con 51 puntos",
+   "error": "E5",
+   "cita": "PCAP p.16-17"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "60.000–150.000 €",
+   "ahora": "900–1.500 €",
+   "error": "E6",
+   "cita": "PCAP p.25-26"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "20858431: ERROR falta la regla de baja anormal; algún lote no tiene presupuesto; fecha de cierre no válida; el cierre no coincide con la ficha (2026-12-11); la calculadora falla: Cannot read properties of undefined (reading '0')",
+ "segundo_intento": true,
+ "status": "corrección descartada: reglas no pasan el control",
+ "cost_usd": 0.0061
+}

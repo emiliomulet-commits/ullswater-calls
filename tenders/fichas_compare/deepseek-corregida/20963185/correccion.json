@@ -1,0 +1,39 @@
+{
+ "id": "20963185",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 15,
+ "diagnostico": [
+  {
+   "campo": "reglas.criteria (B.1 memoria técnica)",
+   "antes": "Un único criterio 'Memoria técnica: organización, metodología y justificación de recursos (B.1)' de 33 pts",
+   "ahora": "Cuatro subcriterios con puntos propios: B.1.1 Capacidad organizativa y recursos adscritos (11), B.1.2 Modelo operativo y programación (8), B.1.3 Herramientas y procedimientos de control y seguimiento (6), B.1.4 Control energético y diagnosis (8)",
+   "error": "E5",
+   "cita": "PCAP p.33 · PCAP p.42"
+  },
+  {
+   "campo": "reglas.memoria[].limit",
+   "antes": "vacío en las dos memorias",
+   "ahora": "B.1: 40 páginas DIN-A4; B.2: 30 páginas DIN-A4 (portada e índice no computan)",
+   "error": "E3",
+   "cita": "PCAP p.33 · PCAP p.34 · PCAP p.57"
+  },
+  {
+   "campo": "reglas.bid_cost",
+   "antes": "4.000–10.000 €",
+   "ahora": "6.000–15.000 € (varias memorias: B.1 hasta 40 pág. + B.2 hasta 30 pág., estudio de precios unitarios y estudio lumínico de tres calles)",
+   "error": "E6",
+   "cita": "PCAP p.33 · PCAP p.57"
+  },
+  {
+   "campo": "reglas.criteria (A.1–A.3)",
+   "antes": "precio 35, precios unitarios 10, bolsa de horas 10",
+   "ahora": "se mantienen (35/10/10) sin poder re-verificarse: la tabla de criterios automáticos no figura en las páginas recibidas",
+   "error": "E1",
+   "cita": "PCAP p.28 (no aportada)"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "20963185: OK · revisar: 5 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0017
+}

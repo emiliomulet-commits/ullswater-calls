@@ -1,0 +1,32 @@
+{
+ "id": "21011460",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 10,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "Dos criterios: precio 90 pts y garantía 10 pts citados a PCAP p.17-18",
+   "ahora": "Sin cambios: no se ha localizado la tabla de criterios de adjudicación en las páginas recibidas (no están las páginas 17-18 del PCAP)",
+   "error": "E1",
+   "cita": "PCAP p.11 (plazo y sobre único; no hay tabla de criterios)"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "1500-4000 €",
+   "ahora": "300-1500 € (sin memoria técnica, solo precio y garantía)",
+   "error": "E6",
+   "cita": "PCAP p.20 (garantía provisional no exigida; sin memoria)"
+  },
+  {
+   "campo": "memoria",
+   "antes": "[]",
+   "ahora": "[] (no se ha verificado que no exista memoria técnica; el pliego no la menciona en las páginas leídas)",
+   "error": "E1",
+   "cita": "PCAP p.11"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21011460: OK · revisar: 4 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.001
+}

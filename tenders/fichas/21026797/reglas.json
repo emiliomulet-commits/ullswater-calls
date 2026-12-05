@@ -82,48 +82,30 @@
    "id": "price",
    "kind": "price",
    "name": "Oferta económica",
-   "pts": 60,
-   "formula": "linear_min",
-   "how": "El PCAP solo dice que se aplica el baremo del Anexo IV, que no viene entre los documentos. Estimamos 60 de los 75 puntos automáticos para el precio porque es el criterio principal del procedimiento",
-   "cite": "PCAP p.14 · PCAP p.16"
+   "pts": 50,
+   "formula": "5 puntos por cada 1.000,00 € de baja sobre el presupuesto base sin IVA; máximo 50 puntos (baja máxima valorada 10.000,00 €)",
+   "how": "Se aplica la escala del Anexo IV: 5 puntos por cada 1.000,00 € de baja; la puntuación máxima son 50 puntos con 10.000,00 € de baja. Las bajas superiores no suman.",
+   "cite": "PCAP p.66"
   },
   {
    "id": "warranty",
-   "kind": "choice",
+   "kind": "formula",
    "name": "Incremento del plazo de garantía",
-   "pts": 5,
-   "question": "¿Cuánto puedes ampliar el plazo de garantía de la obra?",
-   "options": [
-    {
-     "label": "No ofrecer ampliación",
-     "pts": 0
-    },
-    {
-     "label": "Ofrecer la ampliación máxima que permita el Anexo IV",
-     "pts": 5
-    }
-   ],
-   "cite": "PCAP p.14",
-   "note": "El PCAP no indica el plazo de garantía de partida ni el máximo de ampliación; el reparto exacto de puntos está en el Anexo IV, no incluido"
+   "pts": 10,
+   "formula": "3,33 puntos por cada año completo de incremento sobre el año mínimo; máximo 3 años adicionales y 10 puntos",
+   "how": "Solo se valoran años completos. Se parte de 1 año de garantía y se pueden ofertar hasta 3 años adicionales.",
+   "cite": "PCAP p.66",
+   "note": "Las fracciones de año no se tienen en cuenta."
   },
   {
    "id": "term",
-   "kind": "choice",
+   "kind": "formula",
    "name": "Reducción del plazo de ejecución",
-   "pts": 5,
-   "question": "¿Cuánto puedes reducir los 4 meses de plazo?",
-   "options": [
-    {
-     "label": "Mantener los 4 meses",
-     "pts": 0
-    },
-    {
-     "label": "Ofrecer la reducción máxima que permita el Anexo IV",
-     "pts": 5
-    }
-   ],
-   "cite": "PCAP p.14",
-   "note": "La reducción ofertada pasa a ser obligatoria; el reparto de puntos está en el Anexo IV, no incluido"
+   "pts": 10,
+   "formula": "10 × (reducción ofertada en días / mayor reducción ofertada en días); la reducción no puede superar el 30 % de 4 meses (36 días)",
+   "how": "Se valoran de forma proporcional a la mayor reducción válida. Si se superan 36 días, la oferta no se valora en este criterio.",
+   "cite": "PCAP p.66",
+   "note": "El plazo máximo de ejecución es de 4 meses (120 días naturales)."
   },
   {
    "id": "topo",
@@ -141,39 +123,39 @@
      "pts": 5
     }
    ],
-   "cite": "PCAP p.14"
+   "cite": "PCAP p.67"
   },
   {
    "id": "work_program",
    "kind": "judgement",
    "name": "Programa de trabajo",
    "pts": 10,
-   "how": "Dentro de los 25 puntos de juicio de valor, con un mínimo de 12,5 entre los cuatro documentos; baremo en el Anexo IV, no incluido",
-   "cite": "PCAP p.10 · PCAP p.16"
+   "how": "Anexo IV, 12.B.1: hasta 10 puntos; planificación 4, medios humanos y materiales 3 y control/riesgos 3.",
+   "cite": "PCAP p.62"
   },
   {
    "id": "environment_program",
    "kind": "judgement",
    "name": "Programa de actuación ambiental",
-   "pts": 6,
-   "how": "Dentro de los 25 puntos de juicio de valor; reciclaje, vertederos autorizados, ahorro energético y certificados ambientales",
-   "cite": "PCAP p.11"
+   "pts": 5,
+   "how": "Anexo IV, 12.B.2: hasta 5 puntos; medidas ambientales 3 y plan de residuos/estructura organizativa 2.",
+   "cite": "PCAP p.63"
   },
   {
    "id": "quality_plan",
    "kind": "judgement",
    "name": "Plan de control de calidad",
    "pts": 5,
-   "how": "Dentro de los 25 puntos de juicio de valor; control de materiales, de ejecución y de pruebas finales",
-   "cite": "PCAP p.11"
+   "how": "Anexo IV, 12.B.3: hasta 5 puntos; suficiencia técnica 3 y estructura/medios adscritos 2.",
+   "cite": "PCAP p.64"
   },
   {
    "id": "safety_plan",
    "kind": "judgement",
    "name": "Esquema del plan de seguridad y salud",
-   "pts": 4,
-   "how": "Dentro de los 25 puntos de juicio de valor; prevención, seguimiento, emergencias y auditorías",
-   "cite": "PCAP p.11"
+   "pts": 5,
+   "how": "Anexo IV, 12.B.4: hasta 5 puntos; medidas preventivas 3 y estructura/sistemas de control 2.",
+   "cite": "PCAP p.64"
   }
  ],
  "judgement_threshold": {

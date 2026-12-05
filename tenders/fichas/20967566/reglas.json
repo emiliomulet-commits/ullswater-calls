@@ -17,7 +17,7 @@
  "opening_cite": "PCAP p.12",
  "platform": "Plataforma de Contratación del Sector Público",
  "envelopes": 3,
- "judgement_pts": 100,
+ "judgement_pts": 50,
  "lots": [
   {
    "n": 1,
@@ -86,27 +86,67 @@
   {
    "id": "price",
    "kind": "price",
-   "name": "Precio",
-   "pts": 0,
+   "name": "Oferta económica",
+   "pts": 10,
    "formula": "linear_min",
-   "how": "El Anexo III no consta en las páginas recibidas; no se puede confirmar que el precio puntúe. Se incluye con 0 puntos para el diagnóstico.",
-   "cite": "PCAP p.3 · PCAP p.10"
+   "how": "10 puntos a la oferta más baja y 0 al tipo de licitación; al resto, proporcionalmente: Pi = Pm × Om / Oi (Pm = 10).",
+   "cite": "PCAP p.24"
   },
   {
-   "id": "improvements",
+   "id": "quality_control",
+   "kind": "formula",
+   "name": "Asistencia para la mejora del Control de Calidad",
+   "pts": 18,
+   "how": "Compromiso de contratar el plan con empresa homologada y no vinculada: 1 % del presupuesto = 0 puntos; 1,5 % = 9 puntos; 2 % = 18 puntos.",
+   "cite": "PCAP p.24 · PCAP p.25"
+  },
+  {
+   "id": "warranty",
+   "kind": "formula",
+   "name": "Aumento del plazo de garantía de la obra",
+   "pts": 18,
+   "how": "1 año adicional (2 años de garantía) = 9 puntos; 2 años adicionales (3 años) = 18 puntos.",
+   "cite": "PCAP p.25"
+  },
+  {
+   "id": "site_visit",
+   "kind": "formula",
+   "name": "Visita de la obra",
+   "pts": 4,
+   "how": "4 puntos con el documento de la Concejalía de Obras que certifique la visita; sin él no puntúa.",
+   "cite": "PCAP p.25"
+  },
+  {
+   "id": "improvements_furniture",
    "kind": "judgement",
-   "name": "Mejoras en las condiciones del Anexo III",
-   "pts": 50,
-   "how": "Según el Anexo III del PCAP, que no se incluye en las páginas recibidas",
-   "cite": "PCAP p.3 · PCAP p.10"
+   "name": "Mejoras: suministro e instalación de mobiliario urbano",
+   "pts": 5,
+   "how": "Papeleras (2 ud), bolardos metálicos (30 ud) y bancos (2 ud) sin coste para la Administración; se valora la propuesta y su definición técnica.",
+   "cite": "PCAP p.26"
+  },
+  {
+   "id": "improvements_lighting",
+   "kind": "judgement",
+   "name": "Mejoras: suministro e instalación de alumbrado público y legalización",
+   "pts": 5,
+   "how": "Nuevos puntos de luz, tubo soterrado, arquetas, cableado y legalización según REBT, con fichas técnicas, planos, medición y presupuesto, sin coste.",
+   "cite": "PCAP p.26"
+  },
+  {
+   "id": "improvements_archaeology",
+   "kind": "judgement",
+   "name": "Mejoras: catas arqueológicas y documentación",
+   "pts": 5,
+   "how": "Mínimo 3 catas de 1,20×1,20×1,00 m con supervisión arqueológica y documentación final técnica, histórica, planimétrica y fotográfica, sin coste.",
+   "cite": "PCAP p.26"
   },
   {
    "id": "work_plan",
    "kind": "judgement",
-   "name": "Memoria de ejecución y programa de trabajo",
-   "pts": 50,
-   "how": "Según el Anexo III del PCAP, con límites de extensión, que no se incluye en las páginas recibidas",
-   "cite": "PCAP p.3 · PCAP p.10"
+   "name": "Memoria de ejecución de las obras y programa de trabajo",
+   "pts": 35,
+   "how": "Se valora la memoria de ejecución y el programa de trabajo; el Anexo III no concreta en las páginas leídas el reparto interno ni el límite de extensión.",
+   "cite": "PCAP p.26"
   }
  ],
  "abnormal": {

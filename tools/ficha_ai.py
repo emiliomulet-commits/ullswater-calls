@@ -362,7 +362,11 @@ def by_ids(ids):
             url, pages = feed, 0
             t1 = time.time()
             while url and want and pages < maxp and not over_budget():
-                raw, _, _ = S.get(url); pages += 1
+                try:
+                    raw, _, _ = S.get(url); pages += 1
+                except RuntimeError as e:  # official feed down (4-12: timeouts): go on with what was found
+                    print("feed unreachable, skipped:", e, flush=True)
+                    break
                 root = ET.fromstring(raw)
                 for entry in (e for e in root if S.local(e.tag) == "entry"):
                     eid = S.first(entry, "id").rsplit("/", 1)[-1]
@@ -628,7 +632,10 @@ def rich_block():
             ob = json.loads(fp.read_text(encoding="utf-8")).get("obras")
             if ob:
                 forms += f"\n--- {what} ---\n" + json.dumps(ob, ensure_ascii=False) + "\n"
-    return (RICH_PROMPT + (RICH_FORMS_PROMPT + forms if OBRAS else "") + "\n=== FICHA DE CALIDAD MÁXIMA (obra de Ávila 20705985, mismo formato que debes devolver en «ficha») ===\n"
+    guide = (PATRON / "guia_correctiva.md").read_text(encoding="utf-8") if OBRAS and (PATRON / "guia_correctiva.md").exists() else ""
+    if guide:  # 5-12: the corrective guide built from 20 DeepSeek vs Sonnet pairs, so new fichas avoid the same errors
+        guide = "\n=== GUÍA CORRECTIVA (errores que cometiste antes en fichas de obras: NO los repitas) ===\n" + guide + "\n"
+    return (RICH_PROMPT + guide + (RICH_FORMS_PROMPT + forms if OBRAS else "") + "\n=== FICHA DE CALIDAD MÁXIMA (obra de Ávila 20705985, mismo formato que debes devolver en «ficha») ===\n"
             + json.dumps(ex, ensure_ascii=False, indent=1)
             + ("" if same else "\n\n=== SUS REGLAS (reglas.json de Ávila 20705985) ===\n" + (RICH_EXAMPLE / "reglas.json").read_text(encoding="utf-8")))
 
@@ -1231,6 +1238,9 @@ def paced(client, system, items):
 
 def main():
     global MAX_CHARS
+    if os.environ.get("FICHA_REVISAR", "") in ("1", "true", "yes") and not os.environ.get("FICHA_COLLECT"):  # check published criteria (tools/revisar_criterios.py)
+        import revisar_criterios
+        return revisar_criterios.main()
     if os.environ.get("ASESOR_TEST", "") in ("1", "true", "yes"):  # free-advisor chat test: same questions, two models (tools/asesor_test.py)
         import asesor_test
         return asesor_test.main()
@@ -1238,7 +1248,8 @@ def main():
     ids = [x.strip() for x in os.environ.get("FICHA_IDS", "").split(",") if x.strip()]
     if os.environ.get("FICHA_IDS_FILE"):  # a JSON list of ids; FICHA_SHARD="i/n" keeps every n-th one from i
         ids = [str(x) for x in json.loads(Path(os.environ["FICHA_IDS_FILE"]).read_text(encoding="utf-8"))]
-        ids = [x for x in ids if not ((FICHAS / x / "ficha.json").exists() and (FICHAS / x / "ficha.pdf").exists())]
+        if all(os.environ.get(k, "") not in ("1", "true", "yes") for k in ("FICHA_REVISAR", "FICHA_REDO", "FICHA_CORREGIR")):
+            ids = [x for x in ids if not ((FICHAS / x / "ficha.json").exists() and (FICHAS / x / "ficha.pdf").exists())]
         if os.environ.get("FICHA_SHARD"):
             i, n = map(int, os.environ["FICHA_SHARD"].split("/"))
             ids = ids[i::n]
@@ -1333,6 +1344,9 @@ def main():
             sys.exit("The Claude API rejects ANTHROPIC_API_KEY (401): the key in GitHub secrets is not valid")
     if ids and os.environ.get("FICHA_COLLECT_MINUTES"):  # do not spend the whole run looking for tenders: go with what was found
         BUDGET_END[0] = time.time() + 60 * float(os.environ["FICHA_COLLECT_MINUTES"])
+    if os.environ.get("FICHA_CORREGIR", "") in ("1", "true", "yes"):  # DeepSeek corrects its old fichas (tools/corregir_deepseek.py)
+        import corregir_deepseek
+        return corregir_deepseek.main()
     items = by_ids(ids) if ids else candidates(int(os.environ.get("FICHA_N", "10")))
     system = system_prompt()
     if os.environ.get("FICHA_PACE_SECONDS"):

@@ -1,0 +1,53 @@
+{
+ "id": "21008566",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 25,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "Precio 55 + 'Resto de criterios automáticos del Apartado LL' 45 inventado",
+   "ahora": "Precio 55 + garantía 20 + ISO 14001 12,5 + ISO 45001 12,5 = 100",
+   "error": "E1",
+   "cita": "ANX3 p.12"
+  },
+  {
+   "campo": "criteria[1]",
+   "antes": "Un solo criterio de 45 puntos con opciones 0/22,5/45 'aproximadas'",
+   "ahora": "Un criterio por cada línea del Apartado LL.2, con sus puntos literales",
+   "error": "E5",
+   "cita": "ANX3 p.12"
+  },
+  {
+   "campo": "criteria[1].note",
+   "antes": "'Las páginas 12 a 16 no se han publicado'",
+   "ahora": "Eliminado: la tabla está en ANX3 p.12",
+   "error": "E1",
+   "cita": "ANX3 p.12"
+  },
+  {
+   "campo": "threshold",
+   "antes": "no indicado",
+   "ahora": "vacío: el pliego dice que no hay umbral",
+   "error": "E1",
+   "cita": "ANX3 p.13"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "1.500–4.000 € (40–80 h)",
+   "ahora": "400–1.200 € (sin memoria técnica: 10–20 h a 40–60 €/h)",
+   "error": "E6",
+   "cita": "ANX3 p.11"
+  },
+  {
+   "campo": "textos (varias rutas)",
+   "antes": "'faltan 45 de los 100 puntos' y 'Apartado M no publicado'",
+   "ahora": "Los 45 puntos son garantía e ISO; el Apartado M sí está en ANX3 p.13",
+   "error": "E1",
+   "cita": "ANX3 p.13"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21008566: OK · revisar: 6 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0036
+}

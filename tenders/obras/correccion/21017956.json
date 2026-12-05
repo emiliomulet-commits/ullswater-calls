@@ -1,0 +1,47 @@
+{
+ "id": "21017956",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 21,
+ "diagnostico": [
+  {
+   "campo": "reglas.baja_anormal",
+   "antes": "ausente",
+   "ahora": "cláusula 21 del PCAP2 con los tres supuestos",
+   "error": "E7",
+   "cita": "PCAP2 p.19"
+  },
+  {
+   "campo": "reglas.lotes",
+   "antes": "lotes sin presupuesto",
+   "ahora": "dos lotes con presupuesto sin IVA y con IVA",
+   "error": "E7",
+   "cita": "PCAP2 p.6"
+  },
+  {
+   "campo": "reglas.fecha_cierre",
+   "antes": "ausente",
+   "ahora": "2026-12-28 a las 10:00",
+   "error": "E7",
+   "cita": "PCAP2 p.6"
+  },
+  {
+   "campo": "reglas.criteria",
+   "antes": "vacío",
+   "ahora": "9 criterios: 45 de juicio de valor y 55 automáticos",
+   "error": "E1",
+   "cita": "PCAP2 p.13"
+  },
+  {
+   "campo": "calculadora",
+   "antes": "Cannot read properties of undefined (reading '0')",
+   "ahora": "reglas.criteria[0] definido con la oferta económica",
+   "error": "E7",
+   "cita": "PCAP2 p.16"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21017956: ERROR falta la regla de baja anormal; algún lote no tiene presupuesto; fecha de cierre no válida; el cierre no coincide con la ficha (2026-12-28); la calculadora falla: Cannot read properties of undefined (reading '0')",
+ "segundo_intento": true,
+ "status": "corrección descartada: reglas no pasan el control",
+ "cost_usd": 0.0041
+}

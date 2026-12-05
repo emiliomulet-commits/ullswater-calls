@@ -1,0 +1,53 @@
+{
+ "id": "21038413",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 10,
+ "diagnostico": [
+  {
+   "campo": "criteria[1].pts / criteria[1].options",
+   "antes": "20 puntos, con opciones 2 oficiales=0, 3 oficiales=5, 4 oficiales=10, 5 oficiales=15, 6 o más=20",
+   "ahora": "El pliego otorga 5 puntos por cada oficial a partir del tercero, con un mínimo de 2 oficiales adscritos. Con 2 oficiales (mínimo) se obtienen 0 puntos; 3 oficiales=5, 4=10, 5=15, 6=20. La estructura de opciones es correcta, pero se ha verificado que el criterio no supera los 20 puntos ni otorga puntos por el segundo oficial. Se ajusta la descripción.",
+   "error": "E2",
+   "cita": "PCAP p.3"
+  },
+  {
+   "campo": "criteria[5].name / criteria[5].cite",
+   "antes": "Titulación del encargado, cite PCAP p.4",
+   "ahora": "El encargado de obra debe ser titulado de ciclo formativo de gestión forestal y medio natural. La cita correcta es PCAP p.4 (donde aparece la cláusula b.4 que otorga 10 puntos). Se mantiene el nombre y la cita, pero se ha verificado que la suma de puntos de los criterios de titulación (jefe de obra y encargado) coincide con el total del pliego.",
+   "error": "E5",
+   "cita": "PCAP p.4"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "0",
+   "ahora": "0",
+   "error": "E4",
+   "cita": "PCAP p.3"
+  },
+  {
+   "campo": "win_criteria",
+   "antes": "Los criterios de adjudicación se presentan como 'fórmula' aunque son criterios automáticos (no juicio de valor).",
+   "ahora": "Se mantienen como 'fórmula' porque el pliego los califica como automáticos y no hay juicio de valor. La suma de puntos es 100 (25+20+20+15+10+10).",
+   "error": "E2",
+   "cita": "PCAP p.3"
+  },
+  {
+   "campo": "memoria",
+   "antes": "[]",
+   "ahora": "No hay memoria técnica porque todos los criterios son automáticos. El pliego no pide memoria técnica, solo la oferta según el modelo del Anexo 2.",
+   "error": "E2",
+   "cita": "PCAP p.3"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "1500-3000 €",
+   "ahora": "900-3000 € (sin memoria técnica, solo precio, plazos, garantía y compromisos automáticos). Se ajusta a la tabla: sin memoria técnica, 300-1500 €; pero como hay que preparar documentación y compromisos, se estima 900-3000 €.",
+   "error": "E6",
+   "cita": "PCAP p.3"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21038413: OK · revisar: 4 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0011
+}

@@ -90,7 +90,7 @@
    "pts": 38,
    "formula": "proportional",
    "k_index": 1.5,
-   "how": "La oferta más baja recibe 38 puntos; el resto se reparte de forma proporcional con índice corrector 1,5. Superar el presupuesto con IPSI excluye.",
+   "how": "La oferta más baja recibe 38 puntos; el resto se reparte de forma proporcional con índice corrector 1,5. Superar el presupuesto con IPSI incluido excluye.",
    "cite": "PCAP p.32"
   },
   {
@@ -98,72 +98,43 @@
    "kind": "judgement",
    "name": "Propuesta arquitectónica",
    "pts": 25,
-   "how": "Hasta 12 puntos de calidad y funcionalidad, 5 de integración y fachadas, 4 de durabilidad y materiales y 4 de soluciones bioclimáticas. Máximo 20 páginas A4 y 8 láminas A2.",
-   "cite": "PCAP p.27–30"
+   "how": "Hasta 12 puntos de calidad y funcionalidad, 5 de integración urbana y fachadas, 4 de durabilidad y materiales y 4 de soluciones bioclimáticas. Máximo 20 páginas A4 vertical y 8 láminas DIN A2.",
+   "cite": "PCAP p.27–29"
   },
   {
    "id": "industrialisation",
    "kind": "judgement",
    "name": "Propuesta de industrialización",
    "pts": 10,
-   "how": "Hasta 4 puntos de alcance, 2 de integración, 2 de logística en Ceuta y 2 de beneficios. Se valora industrializar elementos no estructurales.",
+   "how": "Hasta 4 puntos de alcance y calidad de las soluciones, 2 de integración con la estructura convencional, 2 de viabilidad logística y suministro en Ceuta y 2 de beneficios. Se valora industrializar elementos no estructurales.",
    "cite": "PCAP p.30–32"
   },
   {
    "id": "energy",
-   "kind": "choice",
-   "name": "Mejora de eficiencia energética",
+   "kind": "formula",
+   "name": "Mejora de la eficiencia energética del edificio",
    "pts": 15,
-   "question": "¿Acreditas calificación energética A y cuánta energía primaria no renovable reduces frente a los 35 kWh/m² año de referencia?",
-   "options": [
-    {
-     "label": "No acredito clase A o la documentación no es correcta",
-     "pts": 0
-    },
-    {
-     "label": "Acredito clase A (hasta 15 puntos según la reducción; escala no incluida en las páginas recibidas)",
-     "pts": 15
-    }
-   ],
-   "cite": "PCAP p.33–34",
-   "note": "El pliego no incluye en las páginas recibidas la escala exacta de los 15 puntos. La clase A es condición mínima para puntuar."
+   "formula": "Pi = 15 × Ri / 0,40; Pi = 0 si Ri ≤ 0; Pi = 15 si Ri ≥ 0,40; Ri = (Eref − Ei) / Eref con Eref = 35 kWh/m²·año; límite computable 100 % y, si Ri > 0,70 sin justificación reforzada, se limita a 0,70",
+   "how": "Solo puntúa si se acredita calificación energética A. Hasta 15 puntos por reducir energía primaria no renovable frente a los 35 kWh/m²·año de referencia: escala lineal hasta el 40 % de reducción. Documentación incorrecta o insuficiente = 0 puntos.",
+   "cite": "PCAP p.33–35"
   },
   {
    "id": "guarantee_extension",
-   "kind": "choice",
-   "name": "Ampliación del plazo de garantía",
+   "kind": "formula",
+   "name": "Ampliación del plazo de garantía de la obra",
    "pts": 10,
-   "question": "¿Amplías el plazo de garantía de la obra?",
-   "options": [
-    {
-     "label": "No amplío el plazo",
-     "pts": 0
-    },
-    {
-     "label": "Amplío el plazo de garantía (hasta 10 puntos; escala no incluida en las páginas recibidas)",
-     "pts": 10
-    }
-   ],
-   "cite": "PCAP p.26",
-   "note": "El pliego no incluye en las páginas recibidas la escala de los 10 puntos."
+   "formula": "1 año adicional = 2 puntos; 2 años = 5 puntos; 3 años = 10 puntos (máximo 3 años adicionales)",
+   "how": "Baremo cerrado por años completos de ampliación sobre el mínimo legal, con tope de 3 años adicionales.",
+   "cite": "PCAP p.36–37"
   },
   {
    "id": "bim",
-   "kind": "choice",
-   "name": "Metodología BIM en la redacción",
+   "kind": "formula",
+   "name": "Definición de la metodología BIM en la redacción del proyecto",
    "pts": 2,
-   "question": "¿Defines la metodología BIM en la redacción del proyecto?",
-   "options": [
-    {
-     "label": "No la defino",
-     "pts": 0
-    },
-    {
-     "label": "Sí, defino la metodología BIM",
-     "pts": 2
-    }
-   ],
-   "cite": "PCAP p.26"
+   "formula": "Cumple/no cumple: 6 ítems del BEP × 0,20 (máx. 1,20) + 4 ítems de definición del modelo × 0,20 (máx. 0,80)",
+   "how": "2 puntos por cumplir los 10 ítems: BEP y organización del proceso (1,20) y definición del modelo, LOD, IFC e interferencias (0,80). Cada ítem vale 0,20 y no hay graduación intermedia. Solo fase de redacción.",
+   "cite": "PCAP p.38–39"
   }
  ],
  "abnormal": {

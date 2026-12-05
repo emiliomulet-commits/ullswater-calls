@@ -1,0 +1,223 @@
+{
+ "schema": 1,
+ "id": "21026869",
+ "reviewed": "2026-12-04",
+ "title": "Mejora de la seguridad vial en la CV-723 de Denia a Avesana",
+ "buyer": "Diputación de Alicante",
+ "buyer_key": "Presidencia de la Diputación Provincial de Alicante",
+ "province": "Alicante",
+ "cpv": "45233140",
+ "ref": "O6S-194/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=j3hDCOv78P9Whbmkna2nXQ%3D%3D",
+ "deadline": "2026-12-22",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "PCAP p.19–20",
+ "opening_days": null,
+ "opening_cite": "PCAP p.20",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 25,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Obra completa CV-723 p.k. 1+000 a 5+000",
+   "budget": 591533.14,
+   "months": 4
+  }
+ ],
+ "lots_cite": "PCAP p.6 · PCAP p.10",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: una única oferta por la totalidad de la obra.",
+ "lots_rule_cite": "PCAP p.10",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación",
+   "rule": "Grupo G, subgrupo 4, categoría 3, obligatoria",
+   "question": "¿Tu empresa tiene clasificación G-4 categoría 3 (o superior) vigente?",
+   "cite": "PCAP p.30",
+   "proof": "Certificado del Registro Oficial de Licitadores y Empresas Clasificadas"
+  },
+  {
+   "id": "rolece",
+   "kind": "yesno",
+   "label": "Inscripción en el registro",
+   "rule": "Estar inscrito en el ROLECE o en el registro de la Comunitat Valenciana al cierre, o haber pedido la inscripción antes",
+   "question": "¿Estás inscrito en el ROLECE o en el registro de contratistas de la Comunitat Valenciana?",
+   "cite": "PCAP p.31",
+   "proof": "Certificado de inscripción o acuse de la solicitud"
+  }
+ ],
+ "classification": {
+  "group": "G",
+  "subgroup": "4",
+  "category": 3,
+  "required": true,
+  "cite": "PCAP p.30"
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Mejor oferta económica",
+   "pts": 70,
+   "formula": "proportional",
+   "how": "Puntos = máximo × raíz cuarta de (tu baja / baja máxima). El máximo depende de la baja máxima: llega al 100 % con una baja del 6 % o más",
+   "cite": "PCAP p.11–12",
+   "note": "La fórmula real usa raíz cuarta y tramos de puntuación máxima; se aproxima como proporcional."
+  },
+  {
+   "id": "warranty",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 5,
+   "question": "¿Cuánto puedes ampliar el plazo de garantía de 12 meses?",
+   "options": [
+    {
+     "label": "Ninguna ampliación",
+     "pts": 0
+    },
+    {
+     "label": "6 meses más",
+     "pts": 2.5
+    },
+    {
+     "label": "12 meses más",
+     "pts": 5
+    }
+   ],
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "jv_project",
+   "kind": "judgement",
+   "name": "Estudio del proyecto y propuesta de ejecución",
+   "pts": 10,
+   "how": "Descripción de las obras, organización con Gantt y detección de deficiencias del proyecto",
+   "cite": "PCAP p.12"
+  },
+  {
+   "id": "jv_means",
+   "kind": "judgement",
+   "name": "Medios personales y materiales",
+   "pts": 10,
+   "how": "Jefe de obra, encargado y topógrafo (3 puntos) y planta de aglomerado y oficina (7 puntos)",
+   "cite": "PCAP p.12–14"
+  },
+  {
+   "id": "jv_env",
+   "kind": "judgement",
+   "name": "Medidas medioambientales",
+   "pts": 5,
+   "how": "Medidas contra emisiones y residuos, ISO 14001 o DAP",
+   "cite": "PCAP p.14"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 5,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.16–17",
+  "note": "Con 4 o más ofertas: baja superior en más de 5 puntos a la media, recalculando la media si alguna queda 10 puntos por debajo."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 120,
+  "note": "Estimación de horas de preparación de la oferta con memoria de 25 páginas"
+ },
+ "guarantee": {
+  "definitive_pct": null,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.86",
+  "note": "El texto disponible no indica el porcentaje de la garantía definitiva."
+ },
+ "risk_flags": [
+  {
+   "id": "no_revision",
+   "label": "Sin revisión de precios con plazo de 4 meses",
+   "cite": "PCAP p.66",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidad por demora de 0,60 € por cada 1.000 € y día",
+   "cite": "PCAP p.47",
+   "weight": 2
+  },
+  {
+   "id": "threshold",
+   "label": "Umbral mínimo de 15 puntos en garantía y juicio de valor",
+   "cite": "PCAP p.15",
+   "weight": 3
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con el Anexo VI y un DEUC de la empresa que presta los medios",
+  "ute": true,
+  "subcontracting": null,
+  "cite": "PCAP p.28 · PCAP p.32–33"
+ },
+ "specific_checks": [
+  {
+   "text": "No incluir precio ni ampliación de garantía en el sobre de juicio de valor: causa de rechazo",
+   "cite": "PCAP p.15–16"
+  },
+  {
+   "text": "Memoria de máximo 25 páginas A4 más 2 A3: lo que exceda se descarta",
+   "cite": "PCAP p.14"
+  },
+  {
+   "text": "La planta de aglomerado debe ser propia o tener carta de compromiso firmada digitalmente, con marcado CE de las mezclas",
+   "cite": "PCAP p.14"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -14,
+   "task": "Confirma tu clasificación G-4 categoría 3 y tu inscripción en el registro",
+   "cite": "PCAP p.30–31",
+   "help": "Revisión de requisitos"
+  },
+  {
+   "when": -8,
+   "task": "Envía tus preguntas por la Plataforma (límite 8 días antes del cierre)",
+   "cite": "PCAP p.19–20",
+   "help": "Preguntas al órgano"
+  },
+  {
+   "when": -5,
+   "task": "Cierra la memoria técnica (25 páginas) y el Gantt, con la planta y el equipo",
+   "cite": "PCAP p.12–14",
+   "help": "Guía de la memoria"
+  },
+  {
+   "when": -2,
+   "task": "Prepara el sobre automático con el precio y la ampliación de garantía",
+   "cite": "PCAP p.38",
+   "help": "Rebaja recomendada"
+  },
+  {
+   "when": -1,
+   "task": "Firma electrónicamente y presenta ambos sobres",
+   "cite": "PCAP p.38–39",
+   "help": "Lista de comprobación"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El pliego dice que la solvencia «no procede» pero describe también la solvencia supletoria; se entiende que basta la clasificación",
+   "cite": "PCAP p.30"
+  },
+  {
+   "text": "El texto disponible no incluye el porcentaje de la garantía definitiva ni la cláusula completa de subcontratación",
+   "cite": "PCAP p.55 · PCAP p.86"
+  }
+ ]
+}

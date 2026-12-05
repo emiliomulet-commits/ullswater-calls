@@ -1,0 +1,54 @@
+{
+ "id": "21017629",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 18,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "[]",
+   "ahora": "2 criterios: Número de pantallas (85) y Menor precio (15)",
+   "error": "E5",
+   "cita": "PCAP p.9"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "null",
+   "ahora": "0",
+   "error": "E3",
+   "cita": "PCAP p.9"
+  },
+  {
+   "campo": "bid_cost.text",
+   "antes": "Estimación: horas de un técnico para preparar la oferta y pedir precios a proveedores de tótems y pantallas; no hay visita obligatoria ni garantía provisional.",
+   "ahora": "Estimación: sin memoria técnica; 8–25 h de técnico a 40–60 €/h (aprox. 300–1.500 €) para preparar la documentación y pedir precios a proveedores.",
+   "error": "E6",
+   "cita": "PCAP p.9"
+  },
+  {
+   "campo": "reglas.baja_anormal",
+   "antes": "no definida",
+   "ahora": "Ofertas con puntuación total superior a 60 puntos (60% de la puntuación máxima).",
+   "error": "E1",
+   "cita": "PCAP p.11"
+  },
+  {
+   "campo": "lotes",
+   "antes": "no definido",
+   "ahora": "1 lote único con presupuesto 28.925,62 € sin IVA (35.000,00 € con IVA).",
+   "error": "E1",
+   "cita": "PCAP p.9"
+  },
+  {
+   "campo": "fecha_cierre",
+   "antes": "no definida",
+   "ahora": "2026-12-15T23:59:00",
+   "error": "E1",
+   "cita": "ficha (textos)"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21017629: ERROR falta la regla de baja anormal; algún lote no tiene presupuesto; fecha de cierre no válida; el cierre no coincide con la ficha (2026-12-15); la calculadora falla: Cannot read properties of undefined (reading '0')",
+ "segundo_intento": true,
+ "status": "corrección descartada: reglas no pasan el control",
+ "cost_usd": 0.0014
+}

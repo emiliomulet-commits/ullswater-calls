@@ -1,0 +1,53 @@
+{
+ "id": "20816193",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 24,
+ "diagnostico": [
+  {
+   "campo": "criteria[3].formula/how",
+   "antes": "Criterio tipo choice: 'hasta 15 puntos según reducción; escala no incluida en las páginas recibidas'",
+   "ahora": "Fórmula lineal: 0 puntos si Ri≤0; 15 puntos si Ri≥40%; resto proporcional; límite computable 100%; si Ri>70% sin justificación reforzada se limita a 70%. Condición mínima: calificación A.",
+   "error": "E4",
+   "cita": "PCAP p.33–35"
+  },
+  {
+   "campo": "criteria[4].formula/how",
+   "antes": "Criterio tipo choice: 'hasta 10 puntos; escala no incluida en las páginas recibidas'",
+   "ahora": "Baremo objetivo: 1 año adicional=2 puntos; 2 años=5 puntos; 3 años=10 puntos. Límite máximo 3 años adicionales.",
+   "error": "E4",
+   "cita": "PCAP p.36–37"
+  },
+  {
+   "campo": "criteria[5].formula/how",
+   "antes": "Criterio tipo choice: 'sí/no, 2 puntos por definir metodología BIM'",
+   "ahora": "Checklist cumple/no cumple: B.1 6 ítems×0,20=máx. 1,20; B.2 4 ítems×0,20=máx. 0,80; total máx. 2,00. Solo fase de redacción.",
+   "error": "E4",
+   "cita": "PCAP p.38–39"
+  },
+  {
+   "campo": "win_criteria",
+   "antes": "Energía, garantía y BIM sin escala o con escala incompleta",
+   "ahora": "Energía con fórmula lineal hasta 15; garantía con baremo 2/5/10; BIM con checklist de 10 ítems",
+   "error": "E4",
+   "cita": "PCAP p.37–39"
+  },
+  {
+   "campo": "criteria[3..5].kind/options",
+   "antes": "Tres criterios automáticos modelados como 'choice' con opciones 0/máximo",
+   "ahora": "Modelados como fórmula, con el baremo y la escala graduada que fija el pliego",
+   "error": "E4",
+   "cita": "PCAP p.34–39"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "18.000–45.000 € (300–500 horas en 3 días)",
+   "ahora": "1.500–5.000 €",
+   "error": "E6",
+   "cita": "PCAP p.29–30"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "20816193: OK · revisar: 6 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0038
+}

@@ -1,0 +1,33 @@
+{
+ "id": "21021497",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 8,
+ "diagnostico": [
+  {
+   "campo": "criteria.price.formula",
+   "antes": "P = 5 × b / bmax",
+   "ahora": "P = 30 × b / bmax",
+   "error": "E4",
+   "cita": "PCAP p.7"
+  },
+  {
+   "campo": "criteria",
+   "antes": "faltaba el criterio de precio",
+   "ahora": "incluido price con 30 puntos",
+   "error": "E1",
+   "cita": "PCAP p.7"
+  },
+  {
+   "campo": "textos.verdict.text",
+   "antes": "60 puntos de garantía ampliada",
+   "ahora": "20 puntos de garantía ampliada",
+   "error": "E4",
+   "cita": "PCAP p.7"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21021497: OK · revisar: 4 contradicción(es) entre documentos: revisar",
+ "segundo_intento": true,
+ "status": "corregida",
+ "cost_usd": 0.0019
+}

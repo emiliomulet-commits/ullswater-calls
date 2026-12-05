@@ -17,7 +17,7 @@
  "opening_cite": "PCAP p.23",
  "platform": "Perfil del Contratante del Ayuntamiento de Oñati",
  "envelopes": 2,
- "judgement_pts": 0,
+ "judgement_pts": 5,
  "lots": [
   {
    "n": 1,
@@ -81,7 +81,7 @@
    "name": "Oferta económica",
    "pts": 75,
    "formula": "proportional",
-   "how": "75 puntos a la oferta más económica; resto = (oferta más baja / tu oferta) × 75. El pliego da 0 puntos a la oferta que iguale el presupuesto base, aunque la fórmula daría 75 si es la más baja.",
+   "how": "PL = (Ob/Ol) × 75, siendo Ob la oferta más baja y Ol la del licitador. 0 puntos a la oferta que iguale el presupuesto de licitación. Se excluyen ofertas con valores anormales o desproporcionados.",
    "cite": "PCAP p.22"
   },
   {
@@ -129,26 +129,40 @@
    "cite": "PCAP p.20"
   },
   {
-   "id": "gender",
+   "id": "gender_equality",
    "kind": "choice",
-   "name": "Medidas de igualdad y prevención del acoso",
-   "pts": 5,
-   "question": "¿Qué medidas de igualdad y prevención del acoso puedes acreditar?",
+   "name": "Igualdad de trato y oportunidades entre mujeres y hombres",
+   "pts": 2.5,
+   "question": "¿Dispones de plan de igualdad o medidas específicas de igualdad en el ámbito laboral?",
    "options": [
     {
-     "label": "Ninguna",
+     "label": "No",
      "pts": 0
     },
     {
-     "label": "Plan de igualdad o protocolo de acoso (una de las dos)",
+     "label": "Sí, plan de igualdad o medidas específicas",
      "pts": 2.5
-    },
-    {
-     "label": "Plan de igualdad y protocolo de acoso",
-     "pts": 5
     }
    ],
-   "cite": "PCAP p.20–21"
+   "cite": "PCAP p.21"
+  },
+  {
+   "id": "gender_harassment",
+   "kind": "choice",
+   "name": "Prevención del acoso sexual y por razón de sexo",
+   "pts": 2.5,
+   "question": "¿Dispones de protocolo escrito o medidas específicas frente al acoso sexual y por razón de sexo?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
+    },
+    {
+     "label": "Sí, protocolo o medidas específicas",
+     "pts": 2.5
+    }
+   ],
+   "cite": "PCAP p.21"
   }
  ],
  "abnormal": {

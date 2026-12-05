@@ -1,0 +1,61 @@
+{
+ "id": "20972118",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 16,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "No había criterio de precio; solo un criterio de criterios no localizados",
+   "ahora": "Se incluye Oferta económica como criterio price con 100 puntos provisionales hasta localizar la tabla",
+   "error": "E1",
+   "cita": "PCAP pp.8-158 (no consta tabla de criterios)"
+  },
+  {
+   "campo": "criteria",
+   "antes": "7 criterios con puntos 45/37/3/8/5/1/1 y baremos orientativos",
+   "ahora": "Criterio único de precio con 100 puntos provisionales; no se reconstruyen los demás puntos",
+   "error": "E1",
+   "cita": "PCAP pp.8-158 (no consta tabla de criterios)"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "40",
+   "ahora": "0",
+   "error": "E3",
+   "cita": "PCAP pp.8-158 (no consta tabla de criterios)"
+  },
+  {
+   "campo": "win_criteria",
+   "antes": "lista con 7 criterios y puntos",
+   "ahora": "un único criterio de precio provisional",
+   "error": "E1",
+   "cita": "PCAP pp.8-158 (no consta tabla de criterios)"
+  },
+  {
+   "campo": "memoria",
+   "antes": "2 fichas con memoria de 25 páginas y metodologías",
+   "ahora": "[]; no consta en las páginas recibidas",
+   "error": "E1",
+   "cita": "PCAP pp.8-158 (no consta tabla de criterios)"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "12000–25000 €",
+   "ahora": "300–1500 € como rango mínimo sin memoria localizada",
+   "error": "E6",
+   "cita": "G8"
+  },
+  {
+   "campo": "textos",
+   "antes": "varias rutas repetían 45/37/3/8/5/1/1 y memoria de 25 páginas",
+   "ahora": "corregidos para indicar que la tabla de criterios no consta y que el precio es provisional",
+   "error": "E1",
+   "cita": "PCAP pp.8-158 (no consta tabla de criterios)"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "20972118: OK · revisar: 4 contradicción(es) entre documentos: revisar",
+ "segundo_intento": true,
+ "status": "corregida",
+ "cost_usd": 0.0048
+}

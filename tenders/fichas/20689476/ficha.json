@@ -270,16 +270,16 @@
      "name": "Precio",
      "pts": 98,
      "kind": "fórmula",
-     "how": "98 % de la nota. Se valora según la cláusula 18 del PCAP, que no está entre las páginas recibidas; por analogía con el resto del pliego, la mejor oferta económica se lleva los 98 puntos y el resto se reparte proporcionalmente. Hay que ofertar sobre el presupuesto base y no superarlo."
+     "how": "98 puntos. Fórmula parabólica: PEj = 98 × [2·BOj/Bmáx − (BOj/Bmáx)^2], con 0 puntos para la oferta igual al presupuesto base y 98 para la oferta más baja."
     },
     {
      "name": "Compromiso de utilización del CDE de ADIF-AV",
      "pts": 2,
      "kind": "fórmula",
-     "how": "0 puntos si no te comprometes; 2 puntos si te comprometes a usar el entorno común de datos (Autodesk Construction Cloud) de ADIF-AV."
+     "how": "0 puntos si no te comprometes; 2 puntos si te comprometes a usar el CDE de ADIF-AV (Autodesk Construction Cloud)."
     }
    ],
-   "cite": "PCAP 10–13",
+   "cite": "PCAP p.11",
    "items": [
     [
      "Juicio de valor",
@@ -293,7 +293,7 @@
     ],
     [
      "Desempate",
-     "El pliego no lo detalla en las páginas recibidas; remite a la cláusula 19.B.",
+     "El desempate está en la cláusula 20.C (p. 36): mayor porcentaje de trabajadores con discapacidad, menor temporalidad, mayor porcentaje de mujeres y sorteo. La cláusula 19.B regula la anormalidad.",
      "PCAP 12"
     ],
     [
@@ -457,12 +457,12 @@
     ],
     [
      "Cláusula 18",
-     "La valoración del precio remite a la cláusula 18 del PCAP, que no está entre las páginas recibidas. No se puede confirmar la fórmula exacta de reparto de los 98 puntos.",
+     "La valoración del precio está en la cláusula 18 del PCAP (p. 34–35): fórmula parabólica PEj = 98 × [2·BOj/Bmáx − (BOj/Bmáx)^2], con 0 puntos para la oferta igual al presupuesto base y 98 para la más baja.",
      "PCAP 13"
     ],
     [
      "Desempate",
-     "La cláusula 19.B no está entre las páginas recibidas.",
+     "La cláusula 19.B sí está en las páginas 11 y 35: regula la presunción de anormalidad cuando hay varios criterios, con BO > BR + UT o BM + UT según el número de ofertas.",
      "PCAP 12"
     ],
     [
@@ -471,7 +471,7 @@
      "PCAP 5"
     ]
    ],
-   "advice": "Conviene preguntar por la cláusula 18 (fórmula de precio) y por la cláusula 19.B (desempate) antes del 30 de diciembre de 2026."
+   "advice": "No hace falta preguntar por la fórmula de precio: cláusula 18, p. 34–35, parabólica. El desempate está en la cláusula 20.C, p. 36; la anormalidad, en la 19.B, p. 11 y 35."
   }
  ],
  "headline": "1,67 M€ para blindar la alimentación eléctrica de los túneles de Barcelona",
@@ -771,9 +771,9 @@
    "for_whom": "Es un «sí» para instaladores eléctricos de alta tensión con clasificación D-4 categoría 4 y acceso a una dresina y una plataforma de tendido homologadas por ADIF/ADIF-AV.",
    "why": "La obra es pequeña para la clasificación que se exige (1,67 M€ sin IVA frente a una categoría 4 que cubre hasta 2,4 M€ al año), así que el número de rivales será corto: solo instaladores eléctricos de subestaciones con medios ferroviarios. El 98 % de la nota es precio, de modo que la oferta se decide con una baja ajustada y sin caer en presunción de anormalidad. El riesgo no está en la competencia sino en la ejecución: penalidades de hasta el 10 % del contrato por cada tipo de incidencia y trabajos nocturnos en túnel con la línea en servicio.",
    "bid_cost": {
-    "eur_min": 6000,
-    "eur_max": 12000,
-    "text": "Estimación nuestra: unas 120–220 horas de técnicos para estudiar el proyecto y los cuadros de precios, cerrar precios con cabinas y cable, comprobar habilitaciones del personal y la documentación de la dresina, y preparar el DEUC y los anexos."
+    "eur_min": 500,
+    "eur_max": 1500,
+    "text": "Estimación nuestra: sin memoria técnica; 10–25 horas de técnico a 40–60 €/h para revisar proyecto y cuadros de precios, comprobar solvencia y habilitaciones, preparar DEUC y firmar el compromiso CDE."
    },
    "margin": {
     "pct_min": 4,
@@ -800,7 +800,7 @@
     },
     {
      "when": "2026-12-30",
-     "what": "Enviar las preguntas por correo (cláusula 18 de precio y cláusula 19.B de desempate): es el último día con respuesta garantizada"
+     "what": "Comprobar la fórmula parabólica de precio (cláusula 18, p. 34–35) y el desempate (cláusula 20.C, p. 36); no hay consulta pendiente sobre esto"
     },
     {
      "when": "2027-01-05",
@@ -849,8 +849,8 @@
    },
    {
     "level": "ámbar",
-    "h": "Fórmula de precio no publicada",
-    "text": "Los 98 puntos de precio remiten a la cláusula 18 del PCAP, que no está entre las páginas recibidas. No se puede confirmar si el reparto es lineal, proporcional o con tope de baja.",
+    "h": "Fórmula de precio parabólica",
+    "text": "Los 98 puntos de precio se reparten con la fórmula parabólica de la cláusula 18 (p. 34–35): PEj = 98 × [2·BOj/Bmáx − (BOj/Bmáx)^2], con 0 puntos para el presupuesto base y 98 para la oferta más baja.",
     "cite": "PCAP 13"
    },
    {
@@ -958,7 +958,7 @@
    }
   }
  },
- "reviewed": "2026-12-02",
+ "reviewed": "2026-12-05",
  "updated": "2026-11-30",
  "files": [
   {

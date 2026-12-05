@@ -1,0 +1,54 @@
+{
+ "id": "21026880",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 11,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "[]",
+   "ahora": "2 criterios: Oferta económica 70 pts y Ampliación del plazo de garantía 30 pts",
+   "error": "E5",
+   "cita": "PCAP p.11"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "null",
+   "ahora": "0",
+   "error": "E5",
+   "cita": "PCAP p.11"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "1500–3500 €",
+   "ahora": "600–1500 €",
+   "error": "E6",
+   "cita": "PCAP p.10"
+  },
+  {
+   "campo": "baja_anormal",
+   "antes": "no incluida",
+   "ahora": "Art. 85 RGLCAP: con 4 o más ofertas, más de 10 puntos por debajo de la media; con una sola, más del 25 % del presupuesto; 5 días hábiles para justificar",
+   "error": "E7",
+   "cita": "PCAP p.11"
+  },
+  {
+   "campo": "lotes",
+   "antes": "sin presupuesto",
+   "ahora": "único lote con presupuesto 239.669,42 € sin IVA",
+   "error": "E7",
+   "cita": "PCAP p.10"
+  },
+  {
+   "campo": "fecha_cierre",
+   "antes": "no válida",
+   "ahora": "2026-12-21",
+   "error": "E7",
+   "cita": "ficha summary.4"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21026880: ERROR falta la regla de baja anormal; algún lote no tiene presupuesto; fecha de cierre no válida; el cierre no coincide con la ficha (2026-12-21); la calculadora falla: Cannot read properties of undefined (reading '0')",
+ "segundo_intento": true,
+ "status": "corrección descartada: reglas no pasan el control",
+ "cost_usd": 0.0011
+}

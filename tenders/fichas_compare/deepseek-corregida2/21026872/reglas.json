@@ -1,0 +1,223 @@
+{
+ "schema": 1,
+ "id": "21026872",
+ "reviewed": "2026-12-02",
+ "title": "Alquitranado del camino de acceso norte a Corumbela (Sayalonga)",
+ "buyer": "Ayuntamiento de Sayalonga",
+ "buyer_key": "Junta de Gobierno Local del Ayuntamiento de Sayalonga",
+ "province": "Málaga",
+ "cpv": "45233222",
+ "ref": "638/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=pCw3qFaJ4fJVkTabT%2FRM8A%3D%3D",
+ "deadline": "2026-12-21",
+ "deadline_time": "18:00",
+ "questions_until": "2026-12-09",
+ "questions_cite": "PCAP p.7–8",
+ "opening_days": 5,
+ "opening_cite": "PCAP p.12",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 2,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Alquitranado del camino de acceso norte a Corumbela",
+   "budget": 125619.82,
+   "months": 5
+  }
+ ],
+ "lots_cite": "PCAP p.2 · PCAP p.29",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta la obra completa.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "registry",
+   "kind": "yesno",
+   "label": "Inscripción en el registro de licitadores",
+   "rule": "Estar inscrito en el ROLECE o en el Registro de Licitadores de Andalucía con la clasificación como contratista, o presentar la solicitud registrada más la declaración responsable del Anexo IV",
+   "question": "¿Está tu empresa inscrita en el Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público o en el Registro de Licitadores de la Comunidad Autónoma de Andalucía?",
+   "cite": "PCAP p.6 · PCAP p.9",
+   "proof": "Certificado de inscripción del registro o solicitud registrada con la declaración del Anexo IV"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguro de responsabilidad civil",
+   "rule": "Seguro de responsabilidad civil o de riesgos profesionales derivados de la ejecución del contrato (el pliego no fija importe)",
+   "question": "¿Tienes un seguro de responsabilidad civil o de riesgos profesionales en vigor para ejecutar obra?",
+   "cite": "PCAP p.9",
+   "proof": "Póliza y recibo"
+  },
+  {
+   "id": "not_banned",
+   "kind": "yesno",
+   "label": "No estar incurso en prohibiciones",
+   "rule": "No estar en las prohibiciones del artículo 71 LCSP y estar al corriente de las obligaciones tributarias y con la Seguridad Social",
+   "question": "¿Puedes firmar la declaración responsable de no estar incurso en prohibiciones para contratar y estar al corriente con Hacienda y la Seguridad Social?",
+   "cite": "PCAP p.31–32",
+   "proof": "Declaración responsable del Anexo II"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Precio",
+   "pts": 100,
+   "formula": "linear_min",
+   "how": "100 puntos a la oferta económica más ventajosa (sin baja anormal). 1 punto a las ofertas sin baja alguna. Resto: P = (PM − 1) × (B − O) / (B − OMB) + 1",
+   "cite": "PCAP p.9-10"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 25,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.10",
+  "note": "Aquí el umbral no se calcula sobre la media de las ofertas sino sobre el presupuesto de licitación: se rechazan directamente las bajas iguales o superiores al 25 %. Por debajo, la mesa puede pedir justificación en 5 días hábiles según el artículo 85 del RGLCAP."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 40,
+  "note": "Estimación: mediciones, precios descompuestos, oferta, sobre A y visita a la obra"
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "provisional_pct": 0,
+  "cite": "PCAP p.14 · PCAP p.30"
+ },
+ "risk_flags": [
+  {
+   "id": "cap25",
+   "label": "Rechazo directo si la baja es igual o superior al 25 % del presupuesto",
+   "cite": "PCAP p.10",
+   "weight": 3
+  },
+  {
+   "id": "special",
+   "label": "Incumplir la condición especial de bajas emisiones cuesta el 20 % del precio",
+   "cite": "PCAP p.16 · PCAP p.23–24",
+   "weight": 3
+  },
+  {
+   "id": "declaration",
+   "label": "La declaración responsable del Anexo II no admite subsanación si está mal cumplimentada",
+   "cite": "PCAP p.31–32",
+   "weight": 2
+  },
+  {
+   "id": "costs",
+   "label": "Anuncios, formalización, permisos, tasas de replanteo y ensayos a cargo del contratista sin cuantía fija",
+   "cite": "PCAP p.20 · PPT p.45",
+   "weight": 2
+  },
+  {
+   "id": "program",
+   "label": "Sin programa de trabajo en 30 días, la dirección de obra puede no dar curso a las certificaciones",
+   "cite": "PCAP p.18",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite si se presenta declaración responsable de cada medio externo adscrito",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.8 · PCAP p.20–21"
+ },
+ "specific_checks": [
+  {
+   "text": "Cada empresa solo puede presentar una oferta y no puede figurar en más de una UTE: si se incumple, se rechazan todas sus propuestas",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "Los dos archivos (sobre A y sobre B) van firmados electrónicamente y con la leyenda del objeto del contrato",
+   "cite": "PCAP p.8"
+  },
+  {
+   "text": "Hay que comprobar el alta en la Seguridad Social de los trabajadores de cada subcontrata antes de que empiecen",
+   "cite": "PCAP p.21"
+  },
+  {
+   "text": "El Plan de Seguridad y Salud debe estar aprobado antes del inicio de la obra",
+   "cite": "PCAP p.17"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -18,
+   "task": "Comprueba la inscripción en el registro de licitadores y el seguro de responsabilidad civil",
+   "cite": "PCAP p.6 · PCAP p.9",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -17,
+   "task": "Recorre el camino y mide el fresado, los 5.029,37 m² de firme y las 18 arquetas",
+   "cite": "PPT p.104–105",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -12,
+   "task": "Envía las preguntas por la Plataforma (IVA, plazo y revisión de precios): último día con respuesta garantizada",
+   "cite": "PCAP p.7–8",
+   "help": "Borrador de preguntas"
+  },
+  {
+   "when": -11,
+   "task": "Pide precios en firme a la planta de aglomerado, al transporte y al gestor de RCD",
+   "cite": "PPT p.105–106",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -6,
+   "task": "Rellena y firma la declaración responsable y el certificado de registro (sobre A)",
+   "cite": "PCAP p.31–34",
+   "help": "Checklist del sobre A"
+  },
+  {
+   "when": -4,
+   "task": "Cierra la baja y rellena el Anexo III con el importe y el IVA (sobre B)",
+   "cite": "PCAP p.33",
+   "help": "Baja recomendada"
+  },
+  {
+   "when": -1,
+   "task": "Revisa que los dos archivos están firmados y presenta en la Plataforma antes de las 18:00",
+   "cite": "PCAP p.7–8",
+   "help": "Checklist de la oferta"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El cuadro de características pone 20.380,16 € de IVA, pero el 21 % de 125.619,82 € son 26.380,16 € (como figura en el resumen del presupuesto)",
+   "cite": "PCAP p.4 · PPT p.103"
+  },
+  {
+   "text": "La cláusula 6 dice que no hay revisión de precios por ser inferior a un año, pero el cuadro resumen marca «SÍ» y no hay fórmula publicada",
+   "cite": "PCAP p.5 · PCAP p.30"
+  },
+  {
+   "text": "El valor estimado fija 0 € de modificaciones, pero el cuadro resumen marca «SÍ» en modificaciones previstas",
+   "cite": "PCAP p.4 · PCAP p.22 · PCAP p.30"
+  },
+  {
+   "text": "El cuadro resumen marca que no hay prórroga y a la vez fija una «duración máxima: 2,5 meses» frente a los 5 meses de plazo",
+   "cite": "PCAP p.30"
+  },
+  {
+   "text": "La ficha del proyecto mezcla importes de mano de obra, materiales y precios descompuestos que no cuadran con el PEM de 105.562,88 €",
+   "cite": "PPT p.4"
+  },
+  {
+   "text": "Se cita la Ley 30/2007 (derogada) y el Real Decreto 817/2009 para la revisión de precios y el régimen jurídico",
+   "cite": "PCAP p.5 · PCAP p.28"
+  }
+ ]
+}

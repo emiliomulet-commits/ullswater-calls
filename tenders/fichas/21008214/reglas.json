@@ -104,23 +104,31 @@
    "pts": 51,
    "formula": "mean_k",
    "k_pct": 5,
-   "how": "100 puntos ponderados al 51 %. 100 puntos a la oferta más baja no rechazada. Baja de referencia = media de bajas − 5 puntos. Puntuación de referencia = 75.",
+   "how": "100 puntos (Pmax) a la oferta más baja no rechazada; ponderación 51 % → 51 puntos finales. Bref = media de bajas − 5; Pref = 75. Si BOi < Bref: PE = 75 × (BOi/Bref). Si BOi > Bref: PE = [75 + (BOi − Bref) × 25 / (Bmáx − Bref)]. Si BOi = Bref: PE = 75. La puntuación final es PE × 51/100.",
    "cite": "PCAP p.20–21"
   },
   {
-   "id": "memoria_general",
+   "id": "memoria_1a1",
    "kind": "judgement",
-   "name": "Memoria técnica - Concepción general",
-   "pts": 19.6,
-   "how": "40 de 100 puntos técnicos ponderados al 49 %: planificación y descripción de trabajos (20) y organización y medios (20)",
+   "name": "Memoria técnica - Planificación y descripción de los trabajos",
+   "pts": 9.8,
+   "how": "20 de 100 puntos técnicos × 49 % = 9,8. Grado de detalle de la planificación y descripción de los trabajos, adecuación de procedimientos y relación entre unidades de obra y cadencia.",
    "cite": "PCAP p.18"
   },
   {
-   "id": "memoria_procedimientos",
+   "id": "memoria_1a2",
+   "kind": "judgement",
+   "name": "Memoria técnica - Organización general y medios",
+   "pts": 9.8,
+   "how": "20 de 100 puntos técnicos × 49 % = 9,8. Calidad de la organización general y medios: equipo humano (estructura, funciones y experiencia), medios materiales, equipos, suministros e instalaciones.",
+   "cite": "PCAP p.18"
+  },
+  {
+   "id": "memoria_1b",
    "kind": "judgement",
    "name": "Memoria técnica - Procedimientos constructivos específicos",
    "pts": 14.7,
-   "how": "30 de 100 puntos técnicos ponderados al 49 %: auscultación, juntas, impermeabilización, hormigones, modelo de elementos finitos y destensado de anclajes",
+   "how": "30 de 100 puntos técnicos × 49 % = 14,7. Equipos y procedimientos para auscultación, juntas, impermeabilización, hormigones, modelo de elementos finitos y destensado de anclajes. Se usa 30 porque 1.B.1 dice «veinte (0-30)» pero el total de la memoria es 70.",
    "cite": "PCAP p.18"
   },
   {
@@ -128,7 +136,7 @@
    "kind": "judgement",
    "name": "Programa de trabajos",
    "pts": 4.9,
-   "how": "10 de 100 puntos técnicos ponderados al 49 %",
+   "how": "10 de 100 puntos técnicos × 49 % = 4,9. Detalle y calidad del programa, justificación del desglose y prelación de actividades y asignación de medios. Si se deducen importes de la oferta económica, exclusión.",
    "cite": "PCAP p.19"
   },
   {
@@ -136,15 +144,23 @@
    "kind": "judgement",
    "name": "Control de calidad",
    "pts": 2.45,
-   "how": "5 de 100 puntos técnicos ponderados al 49 %",
+   "how": "5 de 100 puntos técnicos × 49 % = 2,45. Adecuación del plan de aseguramiento y detalle de los procedimientos específicos de ejecución, seguimiento y evaluación.",
    "cite": "PCAP p.19"
   },
   {
-   "id": "ambiental",
+   "id": "ambiental_4a",
    "kind": "judgement",
-   "name": "Calidad ambiental",
-   "pts": 2.45,
-   "how": "5 de 100 puntos técnicos ponderados al 49 %: 2,5 por impactos y 2,5 por medidas y residuos",
+   "name": "Calidad ambiental - Aspectos ambientales e impactos",
+   "pts": 1.225,
+   "how": "2,5 de 100 puntos técnicos × 49 % = 1,225. Estudio e identificación de aspectos ambientales, posibles impactos y medidas correctoras.",
+   "cite": "PCAP p.19"
+  },
+  {
+   "id": "ambiental_4b",
+   "kind": "judgement",
+   "name": "Calidad ambiental - Medidas y residuos",
+   "pts": 1.225,
+   "how": "2,5 de 100 puntos técnicos × 49 % = 1,225. Medidas de reducción de emisiones y consumo de recursos y plan de gestión de residuos.",
    "cite": "PCAP p.19"
   },
   {
@@ -152,7 +168,7 @@
    "kind": "judgement",
    "name": "Innovaciones tecnológicas",
    "pts": 4.9,
-   "how": "10 de 100 puntos técnicos ponderados al 49 %",
+   "how": "10 de 100 puntos técnicos × 49 % = 4,9. Innovaciones de aplicación directa a la ejecución de los trabajos del proyecto.",
    "cite": "PCAP p.19"
   }
  ],
