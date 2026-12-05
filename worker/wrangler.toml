@@ -22,7 +22,8 @@ database_name = "licitaciones-es-todo"
 database_id = "8ba91fee-3162-4fb8-8040-f7f62620d5ff"
 
 # Secret (set in the dashboard or with `wrangler secret put`): ANTHROPIC_API_KEY
-# Optional vars: DAILY_CLAUDE_LIMIT (default 400 Claude answers per day), CLAUDE_MODEL
+# Optional vars: DAILY_CLAUDE_LIMIT (default 400 Claude answers per day), CLAUDE_MODEL,
+# QA_MODEL (model for QA requests with X-QA-Key, default claude-haiku-5-5), QA_DAILY_LIMIT (default 120 QA questions per day)
 
 # Audit item 89: daily copy of the DB database (private bucket, EU jurisdiction; see backupD1 in ullswater-ai.js)
 [[r2_buckets]]

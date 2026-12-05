@@ -10,7 +10,8 @@
  * Data comes from the public JSON files of calls.ullswaterinvestments.com (calls, Spanish R&D calls) and www (kb.json: pages of www,
  * news, events and project landings; /es/ayudas/ayudas.json: Spanish State and regional grants; /pt/apoios/apoios.json: Portugal 2030 notices; data/projects.json).
  * D1 binding DB (database ullswater-ai): table questions (anonymous log of chat questions) and table hits (rate limiting,
- * keyed by a daily hash of the IP, purged after 2 days). Optional variables: DAILY_CLAUDE_LIMIT (default 400), CLAUDE_MODEL, QA_KEY (secret: test mode via header X-QA-Key, no limits, logged as "-qa").
+ * keyed by a daily hash of the IP, purged after 2 days). Optional variables: DAILY_CLAUDE_LIMIT (default 400), CLAUDE_MODEL, QA_KEY (secret: test mode via header X-QA-Key, no visitor limits, logged as "-qa"),
+ * QA_MODEL (default claude-haiku-5-5), QA_DAILY_LIMIT (default 120 QA questions per day).
  */
 const SITE = "https://calls.ullswaterinvestments.com";
 const WWW = "https://www.ullswaterinvestments.com";
@@ -41,7 +42,8 @@ const EMAIL = "eufunding@ullswaterinvestments.com";
 const SUPPORT_FORM = "https://docs.google.com/forms/d/e/1FAIpQLScK2yCvR62EAVc1pRxGHuv54TqkjV2zV7310pBoPqE0klQ94w/viewform?usp=pp_url&entry.841001766=CALL&entry.2085908736=PAGE";
 const RETENTION_MONTHS = 12; // questions log kept 12 months (purged daily by the cron trigger)
 const HITS = new Map(); // best-effort per-isolate rate limit
-// test mode: requests carrying header X-QA-Key equal to the QA_KEY secret skip the visitor limits and the daily Claude cap,
+// test mode: requests carrying header X-QA-Key equal to the QA_KEY secret skip the visitor limits and the daily Claude cap
+// (they have their own cap, QA_DAILY_LIMIT, and use QA_MODEL),
 // and are logged with engine "<engine>-qa" so they never count against the 400 daily Claude answers
 // Audit item 89: daily copy of the assistant's D1 database to the private R2 bucket ullswater-ai-copias-eu (EU jurisdiction,
 // not public). One gzipped NDJSON file per table under d1/<date>/, plus manifest.json; copies older than BACKUP_DAYS are removed.
@@ -79,6 +81,18 @@ async function backupD1(env) {
   console.log("backup " + day + ": " + JSON.stringify(manifest.tables));
 }
 const QA_REQS = new WeakSet();
+// QA requests answer with a cheaper model (QA_MODEL, default Claude Haiku) and have their own daily cap
+// (QA_DAILY_LIMIT, default 120 questions, about 2-3 runs of qa-chat.yml), so test batches cannot run up the bill
+const QA_BODIES = new WeakSet();
+const QA_MODEL = "claude-haiku-5-5";
+function modelFor(env, b) { return QA_BODIES.has(b) ? (env.QA_MODEL || QA_MODEL) : (env.CLAUDE_MODEL || CLAUDE_MODEL); }
+async function qaBudgetLeft(env) {
+  if (!env.DB) return true;
+  try {
+    const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM questions WHERE engine LIKE '%-qa' AND ts >= date('now')").first();
+    return (r && r.n || 0) < (+env.QA_DAILY_LIMIT || 120);
+  } catch (e) { return true; }
+}
 function isQA(req, env) {
   const k = req.headers.get("X-QA-Key") || "", s = env.QA_KEY || "";
   if (!s || k.length !== s.length) return false;
@@ -1487,7 +1501,7 @@ async function runAgent(env, b, emit) {
   const tools = kbOn ? [...TOOLS, ...KB_TOOLS] : TOOLS;
   const system = [{ type: "text", text: AGENT_SYSTEM, cache_control: { type: "ephemeral" } }, { type: "text", text: ctx + focus + kbCtx }];
   const messages = [...cleanHistory(b.history), { role: "user", content: q }];
-  const model = env.CLAUDE_MODEL || CLAUDE_MODEL, seen = new Set(), used = [];
+  const model = modelFor(env, b), seen = new Set(), used = [];
   let answer = "", resp, pendingBreak = false;
   const total = { input_tokens: 0, output_tokens: 0, cache_read_input_tokens: 0 };
   let raw = "", shown = 0;
@@ -1615,7 +1629,7 @@ ${facts}`;
   const messages = [...cleanHistory(b.history), { role: "user", content: q }];
   if (env.ANTHROPIC_API_KEY && (await claudeBudgetLeft(env))) {
     let answer = "";
-    await claudeStream(env, { model: env.CLAUDE_MODEL || CLAUDE_MODEL, max_tokens: 700, system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }, { type: "text", text: meeting + visitor }], messages }, t => { answer += t; }, () => {});
+    await claudeStream(env, { model: modelFor(env, b), max_tokens: 700, system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }, { type: "text", text: meeting + visitor }], messages }, t => { answer += t; }, () => {});
     return { answer: answer.trim(), sources: [], engine: "claude" };
   }
   const answer = await llm(env, system + meeting + visitor, q, 500);
@@ -2180,6 +2194,10 @@ export default {
       if (path === "/search") return await search(req, env);
       if (path === "/ask") {
         const b = await req.json().catch(() => ({}));
+        if (qa) {
+          if (!(await qaBudgetLeft(env))) return json({ error: "QA daily limit reached (QA_DAILY_LIMIT). Try again tomorrow." }, req, 429);
+          QA_BODIES.add(b);
+        }
         if (!String(b.q || "").trim()) return json({ error: "Please write a question." }, req, 400); // short greetings ("hi", "ok") go to the assistant
         if (b.page && b.page.site === "benchmark") {
           const t0 = Date.now();
