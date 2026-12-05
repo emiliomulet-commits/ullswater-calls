@@ -4,6 +4,7 @@
 Output (in site/): index.html, programme/<slug>/index.html, closing-soon/index.html,
 sitemap.xml, robots.txt, 404.html, CNAME, assets/app.js
 """
+import html
 import json
 from pathlib import Path
 import re
@@ -106,7 +107,7 @@ h1{font-size:36px;line-height:1.2;margin:0 0 12px;color:var(--navy)}
 @media(max-width:860px){.grid3{grid-template-columns:1fr}}
 footer.site{background:var(--navy);color:#dbe2f5;font-size:14px;margin-top:40px}footer.site .wrap{padding:28px 20px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}footer.site a{color:#fff}
 @media(max-width:860px){.filters .wrap{grid-template-columns:1fr 1fr}.filters .q{grid-column:1/-1}.filters{position:static}}
-@media(max-width:640px){h1{font-size:28px}.top-links{display:flex;overflow-x:auto;width:100%;padding-bottom:6px}.top-links a{margin:0 14px 0 0;white-space:nowrap}.call{grid-template-columns:72px 1fr;gap:12px;padding:14px}.date b{font-size:18px}}
+@media(max-width:640px){h1{font-size:28px}.top-links{display:flex;overflow-x:auto;width:100%;padding-bottom:6px}.top-links a{margin:0 14px 0 0;white-space:nowrap}.call{grid-template-columns:72px 1fr;gap:12px;padding:14px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stats a{padding:10px 12px}.date b{font-size:18px}}
 """
 
 JS = r"""(function(){
@@ -260,6 +261,72 @@ def page_ld(title, desc, path, jsonld=None):
     return lds
 
 
+TITLE_MAX = 65
+
+
+def _cut(text, limit):
+    """Cut text to limit characters on a word boundary, with an ellipsis."""
+    if len(text) <= limit:
+        return text
+    cut = text[:limit - 1].rsplit(" ", 1)[0].rstrip(" ,.;:·–-(")
+    return cut + "…"
+
+
+def _short_title(title, ident=""):
+    """Google shows about 60-65 characters of a title: keep the call name, drop the brand and the legal preamble
+    of official Spanish titles, fold ALL-CAPS titles."""
+    t = re.sub(r"\s*\|\s*Ullswater Investments.*$", "", title).strip()
+    suffix = ""
+    m = re.match(r"^(.*?)\s*\(([^()]*)\): deadline, budget and potential partners$", t)
+    if m:
+        t = m.group(1)
+        suffix = f" ({m.group(2)})" if len(m.group(2)) <= 22 else ""
+    m = re.match(r"^(.*) · (Ayuda .*)$", t)
+    if m:
+        t, suffix = m.group(1), " · " + m.group(2)
+        pre = re.search(r"\b(?:por (?:la|el) )?que (?:se )?(?:aprueban?|convocan?|establecen?|regulan?),?\s+(?:para el ejercicio \d{4},?\s+)?(?:(?:las?|los?|el)\s+)?", t, re.I)
+        if pre and len(t) - pre.end() > 20:
+            t = t[pre.end():]
+        elif re.match(r"(?:resoluci[oó]n|orden|acuerdo|decreto|extracto)\b", t, re.I):
+            k = re.search(r"\bconvocatoria\b", t, re.I)
+            if k and len(t) - k.start() > 20:
+                t = t[k.start():]
+        t = t.rstrip(". ")
+    letters = [ch for ch in t if ch.isalpha()]
+    if letters and sum(ch.isupper() for ch in letters) / len(letters) > 0.6:
+        t = t.lower()
+    t = t[:1].upper() + t[1:]
+    if ident:
+        suffix = f" ({ident})"
+    if len(t) + len(suffix) > TITLE_MAX and TITLE_MAX - len(suffix) < 45 and not ident:
+        suffix = ""
+    return _cut(t, TITLE_MAX - len(suffix)) + suffix
+
+
+def trim_titles(site):
+    """Item 54/55 of the audit: every <title> within TITLE_MAX characters and no two pages with the same title.
+    The h1, og:title and description keep the full official title."""
+    pages = {}
+    for f in site.rglob("index.html"):
+        s = f.read_text(encoding="utf-8")
+        m = re.search(r"<title>(.*?)</title>", s, re.S)
+        if m:
+            pages[f] = (s, m)
+    new = {f: _short_title(html.unescape(m.group(1))) for f, (s, m) in pages.items()}
+    seen = {}
+    for f, t in new.items():
+        seen.setdefault(t, []).append(f)
+    for t, fs in seen.items():
+        if len(fs) > 1:
+            for f in fs:
+                new[f] = _short_title(html.unescape(pages[f][1].group(1)), f.parent.name.upper())
+    for f, (s, m) in pages.items():
+        if new[f] != html.unescape(m.group(1)):
+            f.write_text(s[:m.start(1)] + escape(new[f]) + s[m.end(1):], encoding="utf-8")
+    over = sum(len(t) > TITLE_MAX for t in new.values())
+    print(f"  titles: {len(new)} pages, {over} over {TITLE_MAX} characters, {len(new) - len(set(new.values()))} repeated")
+
+
 def page(title, desc, path, body, jsonld=None, lang="en"):
     canon = BASE + path
     lds = page_ld(title, desc, path, jsonld)
@@ -280,7 +347,7 @@ def page(title, desc, path, body, jsonld=None, lang="en"):
 <nav class="top-links" aria-label="Ullswater Investments sites">{NETWORK_HTML}</nav></div></header>
 {body}
 <footer class="site"><div class="wrap"><div><strong>Ullswater Investments · EU Funding Advisors</strong><br>Madrid: Calle Ramírez de Arellano 17, 28043 Madrid · Brussels: Square de Meeûs 37, 1000 Brussels</div>
-<div>Data: <a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home" target="_blank" rel="noopener">EU Funding &amp; Tenders Portal</a> (European Commission), refreshed weekly.<br>Always check the official call page before applying.</div>
+<div>Data: <a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home" target="_blank" rel="noopener">EU Funding &amp; Tenders Portal</a> (European Commission), refreshed every day.<br>Always check the official call page before applying.</div>
 <div><a href="{MAIN}">ullswaterinvestments.com</a> · <a href="https://www.linkedin.com/company/ullswater-investments" target="_blank" rel="noopener me">LinkedIn</a> · <a href="https://www.youtube.com/@ullswaterinvestments" target="_blank" rel="noopener me">YouTube</a> · <a href="/data/calls.json">JSON</a> · © {date.today().year}</div></div></footer>
 <script src="/assets/ficha.js" defer></script><script src="/assets/app.js" defer></script>{ai_pages.CHAT_WIDGET}</body></html>"""
 
@@ -409,6 +476,10 @@ def main():
     for c in calls:
         counts[c["programme"]] = counts.get(c["programme"], 0) + 1
     progs = sorted(counts.items(), key=lambda kv: -kv[1])
+    open_by_prog = {}
+    for c in calls:
+        if c["status"] == "open":
+            open_by_prog[c["programme"]] = open_by_prog.get(c["programme"], 0) + 1
     import shutil
     for old in ("call", "programme", "closing-soon", "partners", "finder", "tools", "alerts", "directory", "spain", "review", "theme", "data/t"):  # drop pages of calls that have closed
         shutil.rmtree(SITE / old, ignore_errors=True)
@@ -419,13 +490,13 @@ def main():
     (SITE / "assets" / "ficha.js").write_text(ficha_widget.JS, encoding="utf-8")  # email-verified PDF factsheet download
 
     soon30 = [c for c in open_calls if c["deadline"] and 0 <= (date.fromisoformat(c["deadline"]) - upd).days <= 30]  # same rule as /closing-soon/ and the 30-day filter
-    chips = "".join(f'<a href="/programme/{slug(c)}/">{escape(label(c, ""))}<b>{n}</b></a>' for c, n in progs)
+    chips = "".join(f'<a href="/programme/{slug(c)}/" title="{open_by_prog.get(c, 0)} open, {n - open_by_prog.get(c, 0)} forthcoming">{escape(label(c, ""))}<b>{open_by_prog.get(c, 0)}</b></a>' for c, n in progs)
     hero = f"""<main><section class="hero"><div class="wrap"><p class="kicker">EU Funding Calls · updated {upd_s}</p>
 <h1>Open EU funding calls 2026–2027</h1>
-<p class="lead">Every open and forthcoming EU grant and cascade-funding call from the European Commission's Funding &amp; Tenders Portal, in one searchable list. Filter by programme, deadline or keyword. Refreshed automatically every week.</p>
+<p class="lead">Every open and forthcoming EU grant and cascade-funding call from the European Commission's Funding &amp; Tenders Portal, in one searchable list. Filter by programme, deadline or keyword. Refreshed automatically every day.</p>
 <ul class="stats"><li><a href="/open/"><strong>{stats['open']}</strong>calls open now</a></li><li><a href="/forthcoming/"><strong>{stats['forthcoming']}</strong>forthcoming calls</a></li><li><a href="/closing-soon/"><strong>{len(soon30)}</strong>closing in 30 days</a></li><li><a href="/programmes/"><strong>{stats['programmes']}</strong>EU programmes</a></li></ul>
 <div class="actions"><a class="btn" href="{MAIN}/eu-fund-matching">Find the right call for my project</a><a class="btn ghost" href="/closing-soon/">Deadlines in the next 30 days</a></div>
-<nav class="chips" id="programmes" aria-label="Programmes">{chips}</nav></div></section>"""
+<nav class="chips" id="programmes" aria-label="Programmes (calls open now)">{chips}</nav></div></section>"""
     about = """<section class="about"><h2>About this list</h2><p>The list is built from the European Commission's public Funding &amp; Tenders Portal search service and refreshed every Monday. Calls whose deadlines have passed are removed automatically, even if the portal still flags them as open. “Open” means you can submit now; “forthcoming” means the call has been announced but is not yet open. Budgets are the indicative topic budgets published by the Commission. Always read the official call documents before applying.</p></section></div></main>"""
 
     title = f"Open EU funding calls {upd.year}–{upd.year + 1}: {stats['open']} open, {stats['forthcoming']} forthcoming | Ullswater Investments"
@@ -597,7 +668,7 @@ def main():
             print(f"  warning: call {c['id']} extracted content skipped ({err})")
             body = extra_pages.spain_call_html(c, None, money, fmt_date)
         (SITE / "spain" / c["id"] / "index.html").write_text(
-            page(f"{c['title'][:110]} · Ayuda {('estatal' if c.get('level') == 'State' else c.get('region', ''))} | Ullswater Investments", dsc, path,
+            page(f"{c['title']} · Ayuda {('estatal' if c.get('level') == 'State' else c.get('region', ''))} | Ullswater Investments", dsc, path,
                  nav(progs, "spain") + body, ld, lang="es"), encoding="utf-8")
         urls.append(path)
     print(f"  Spanish call pages: {len(spain['calls'])} ({sum(1 for c in spain['calls'] if c['id'] in spain_x)} with full content)")
@@ -641,6 +712,7 @@ def main():
     (SITE / ".nojekyll").write_text("", encoding="utf-8")
     (SITE / "404.html").write_text(page("Page not found | Ullswater Investments EU Funding Calls", "Page not found.", "/404.html",
         '<main><section class="hero"><div class="wrap"><h1>Page not found</h1><p class="lead">The call you are looking for may have closed.</p><div class="actions"><a class="btn" href="/">See all open calls</a></div></div></section></main>'), encoding="utf-8")
+    trim_titles(SITE)
     print(f"Built {len(urls)} pages, {len(calls)} calls")
 
 
