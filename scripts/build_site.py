@@ -59,6 +59,7 @@ nav.cats a:hover,nav.cats a[aria-current]{background:rgba(255,255,255,.12);color
 .kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#8a6a1c;margin:0 0 8px}
 h1{font-size:36px;line-height:1.2;margin:0 0 12px;color:var(--navy)}
 .lead{font-size:18px;color:var(--muted);margin:0;max-width:780px}
+.showmore{display:block;margin:4px auto 28px;padding:12px 20px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);font:inherit;font-weight:600;cursor:pointer}.showmore:hover{border-color:var(--navy)}
 .stats{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0;padding:0;list-style:none}
 .stats li{background:#fff;border:1px solid var(--line);border-radius:8px;font-size:14px;color:var(--muted)}.stats a{display:block;padding:10px 16px;color:inherit;text-decoration:none;border-radius:8px}.stats a:hover,.stats a:focus-visible{background:#f5f6f8;box-shadow:inset 0 0 0 1px var(--navy)}#filters,#programmes{scroll-margin-top:12px}.stats strong{display:block;font-size:22px;color:var(--navy);line-height:1.2}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
@@ -73,7 +74,7 @@ h1{font-size:36px;line-height:1.2;margin:0 0 12px;color:var(--navy)}
 .filters input:focus,.filters select:focus{outline:2px solid var(--gold);outline-offset:0}
 .resbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 0 6px;color:var(--muted);font-size:14px}
 .resbar strong{color:var(--navy)}.linkbtn{background:none;border:0;color:var(--navy);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;padding:0}
-.call{display:grid;grid-template-columns:96px 1fr;gap:18px;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:0 0 14px;background:#fff}
+.call{display:grid;grid-template-columns:96px 1fr;gap:18px;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:0 0 14px;background:#fff}.call>*{min-width:0}.call h3,.call p,.call .facts{overflow-wrap:anywhere}
 .call[hidden]{display:none}
 .date{background:var(--navy);color:#fff;border-radius:8px;text-align:center;padding:10px 6px;align-self:start}
 .date small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#dbe2f5}
@@ -112,23 +113,25 @@ footer.site{background:var(--navy);color:#dbe2f5;font-size:14px;margin-top:40px}
 
 JS = r"""(function(){
 var $=function(s){return document.querySelector(s)},cards=[].slice.call(document.querySelectorAll('.call')),
-q=$('#f-q'),st=$('#f-status'),pg=$('#f-prog'),dl=$('#f-dl'),tp=$('#f-type'),count=$('#count'),empty=$('#empty'),list=$('#list');
+q=$('#f-q'),st=$('#f-status'),pg=$('#f-prog'),dl=$('#f-dl'),tp=$('#f-type'),count=$('#count'),empty=$('#empty'),list=$('#list'),more=$('#more'),LIM=innerWidth<700?15:25,lim=LIM;
 if(!q)return;
 var today=new Date();today.setHours(0,0,0,0);
 cards.forEach(function(c){var d=c.getAttribute('data-deadline');if(d){var days=Math.round((new Date(d+'T00:00:00')-today)/864e5);c.setAttribute('data-days',days);
  var b=c.querySelector('.left');if(b&&c.getAttribute('data-status')==='open'){b.textContent=days<=0?'Closes today':days===1?'Closes tomorrow':'Closes in '+days+' days';b.hidden=false;if(days<=15)b.classList.add('urg');}}});
 function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
-function apply(){var words=norm(q.value).split(/\s+/).filter(Boolean),n=0,s=st.value,p=pg?pg.value:'',w=dl.value,t=tp.value;
+function apply(e){if(e)lim=LIM;var words=norm(q.value).split(/\s+/).filter(Boolean),n=0,s=st.value,p=pg?pg.value:'',w=dl.value,t=tp.value;
  cards.forEach(function(c){var ok=(s==='all'||c.getAttribute('data-status')===s)&&(!p||c.getAttribute('data-prog')===p)&&(!t||c.getAttribute('data-kind')===t);
   if(ok&&w){var days=c.getAttribute('data-days');ok=days!==null&&+days>=0&&+days<=+w;}
   if(ok&&words.length){var h=c._h||(c._h=norm(c.textContent));ok=words.every(function(x){return h.indexOf(x)>-1});}
-  c.hidden=!ok;if(ok)n++;});
+  c.hidden=!(ok&&n<lim);if(ok)n++;});
  count.textContent=n;empty.hidden=n>0;
+ if(more){more.hidden=n<=lim;more.textContent='Show '+Math.min(50,n-lim)+' more ('+(n-lim)+' not shown yet)';}
  var u=new URLSearchParams();if(q.value)u.set('q',q.value);if(s!=='open')u.set('status',s);if(p)u.set('programme',p);if(w)u.set('closing',w);if(t)u.set('type',t);
  history.replaceState(null,'',(u.toString()?'?'+u:location.pathname));}
 var u=new URLSearchParams(location.search);if(u.get('q'))q.value=u.get('q');if(u.get('status'))st.value=u.get('status');if(pg&&u.get('programme'))pg.value=u.get('programme');if(u.get('closing'))dl.value=u.get('closing');if(u.get('type'))tp.value=u.get('type');
 [q,st,pg,dl,tp].forEach(function(e){if(e)e.addEventListener(e===q?'input':'change',apply)});
-$('#reset').addEventListener('click',function(){q.value='';st.value='open';if(pg)pg.value='';dl.value='';tp.value='';apply();});
+if(more)more.addEventListener('click',function(){lim+=50;apply();});
+$('#reset').addEventListener('click',function(){lim=LIM;q.value='';st.value='open';if(pg)pg.value='';dl.value='';tp.value='';apply();});
 apply();})();
 """
 
@@ -385,7 +388,7 @@ def listing(calls):
     return (f'<div class="wrap"><div class="resbar"><span><strong id="count">{len(calls)}</strong> funding opportunities match your filters</span>'
             f'<button class="linkbtn" id="reset" type="button">Reset filters</button></div><div id="list">'
             + "".join(card(c) for c in calls)
-            + '</div><div class="empty" id="empty" hidden>No calls match these filters. Try “Open + forthcoming” or a broader keyword.</div>'
+            + '</div><button class="showmore" id="more" type="button" hidden></button><div class="empty" id="empty" hidden>No calls match these filters. Try “Open + forthcoming” or a broader keyword.</div>'
             f'<div class="cta"><div><strong>Not sure which call fits your project?</strong><p>Ullswater Investments matches your company with the right EU instrument and builds the proposal with you.</p></div><a class="btn" href="{MAIN}/eu-fund-matching">EU Fund Matching →</a></div>')
 
 
