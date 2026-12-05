@@ -1,0 +1,82 @@
+{
+ "id": "21048320",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 14,
+ "diagnostico": [
+  {
+   "campo": "criteria / win_criteria",
+   "antes": "Precio 50, Memoria 35, Mejoras 15",
+   "ahora": "Precio 75, Análisis del proyecto 15, Organización y planning 10",
+   "error": "E1",
+   "cita": "PCAP p.53"
+  },
+  {
+   "campo": "win_criteria (mejoras)",
+   "antes": "Mejoras 15 puntos (juicio de valor)",
+   "ahora": "No existe criterio de mejoras: el apartado 19 solo tiene análisis del proyecto y planning",
+   "error": "E1",
+   "cita": "PCAP p.53"
+  },
+  {
+   "campo": "criterio de precio",
+   "antes": "50 puntos, reparto proporcional a la baja",
+   "ahora": "75 puntos con la fórmula R = 75 – 1,5 × (Baja K – Baja R); 0 puntos a la oferta que iguala el presupuesto",
+   "error": "E3",
+   "cita": "PCAP p.54"
+  },
+  {
+   "campo": "criterios de juicio de valor",
+   "antes": "Un bloque único de memoria de 35 puntos",
+   "ahora": "Dos criterios con puntos propios: análisis del proyecto 15 y organización/planning 10",
+   "error": "E5",
+   "cita": "PCAP p.53"
+  },
+  {
+   "campo": "memoria",
+   "antes": "Sin límite de páginas y con un apartado de mejoras",
+   "ahora": "7 páginas para el análisis del proyecto y 3 para el planning (10 en total); sin mejoras",
+   "error": "E3",
+   "cita": "PCAP p.53"
+  },
+  {
+   "campo": "threshold",
+   "antes": "vacío",
+   "ahora": "Mínimo 13 puntos en los criterios no valorables en cifras",
+   "error": "E1",
+   "cita": "PCAP p.53"
+  },
+  {
+   "campo": "sections.4.items.2.1 / sections.3.items.8.1",
+   "antes": "Solo «inferior al coste laboral del convenio»",
+   "ahora": "Regla de baja anormal del p.54: 20 % sobre el presupuesto con una sola licitadora; 20 % respecto a la otra oferta con dos; 10 % sobre la media con tres o más; en todo caso, baja superior al 25 %",
+   "error": "E1",
+   "cita": "PCAP p.54"
+  },
+  {
+   "campo": "sections.1.note (lote)",
+   "antes": "No indicaba presupuesto del lote",
+   "ahora": "Único lote con presupuesto 355.217,13 € sin IVA (PEM 298.501,79 € + 6 % GG 17.910,11 € + 13 % BI 38.805,23 €)",
+   "error": "E1",
+   "cita": "PCAP p.4"
+  },
+  {
+   "campo": "fecha de cierre",
+   "antes": "28 de diciembre de 2026, sin regla de cómputo",
+   "ahora": "2026-12-28 12:00, como 25 días naturales desde el día siguiente a la publicación del anuncio en el perfil del contratante",
+   "error": "E1",
+   "cita": "PCAP p.53"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "1.500–3.500 € (40–80 h)",
+   "ahora": "900–2.500 € (unas 35–50 h para 10 páginas de memoria, mediciones, precios y visita)",
+   "error": "E6",
+   "cita": "PCAP p.53"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21048320: ERROR falta la regla de baja anormal; algún lote no tiene presupuesto; fecha de cierre no válida; el cierre no coincide con la ficha (2026-12-28); la calculadora falla: Cannot read properties of undefined (reading '0')",
+ "segundo_intento": true,
+ "status": "corrección descartada: reglas no pasan el control",
+ "cost_usd": 0.0022
+}

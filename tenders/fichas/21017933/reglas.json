@@ -17,7 +17,7 @@
  "opening_cite": "El pliego regula la apertura en la cláusula 19 (PCAP p.42), no recibida",
  "platform": "Plataforma de Contratación del Sector Público",
  "envelopes": 3,
- "judgement_pts": 25,
+ "judgement_pts": 0,
  "lots": [
   {
    "n": 1,
@@ -97,19 +97,19 @@
    "kind": "price",
    "name": "Oferta económica",
    "pts": 30,
-   "formula": "linear_min",
-   "how": "30 puntos al único criterio económico. El pliego no incluye la fórmula en las páginas recibidas (PCAP 30–33); lo habitual es dar el máximo a la oferta más baja y repartir el resto de forma proporcional",
-   "cite": "PCAP p.28–29"
+   "formula": "logarithmic",
+   "how": "30 puntos a la oferta económica más baja, sin IGIC. Resto: P = 30 × (1 + log10(mo/O)), donde mo es la oferta más baja y O la oferta valorada.",
+   "cite": "PCAP p.32"
   },
   {
    "id": "plazo",
    "kind": "choice",
    "name": "Reducción del plazo de ejecución",
    "pts": 25,
-   "question": "¿Cuántos meses puedes reducir el plazo máximo (18 meses en el lote 1 y 14 en el lote 2)?",
+   "question": "¿Cuántos meses reduces el plazo máximo de ejecución (18 meses en el lote 1 y 14 en el lote 2)?",
    "options": [
     {
-     "label": "Sin reducción",
+     "label": "0 meses",
      "pts": 0
     },
     {
@@ -131,32 +131,41 @@
    "question": "¿Cuántos años adicionales de garantía ofreces sobre el año mínimo?",
    "options": [
     {
-     "label": "Solo el año mínimo (no puntúa)",
+     "label": "0 años adicionales (solo el año obligatorio)",
      "pts": 0
     },
     {
-     "label": "Ampliar al máximo valorado: 3 años adicionales (4 en total)",
+     "label": "1 año adicional (2 en total)",
+     "pts": 5
+    },
+    {
+     "label": "2 años adicionales (3 en total)",
+     "pts": 10
+    },
+    {
+     "label": "3 años adicionales (4 en total)",
      "pts": 20
     }
    ],
-   "cite": "PCAP p.29",
-   "note": "El pliego solo dice que se valora lo que supere el año mínimo y hasta 3 años adicionales; la escala intermedia está en la página 30, no recibida."
+   "cite": "PCAP p.30"
   },
   {
    "id": "calidad",
-   "kind": "judgement",
+   "kind": "formula",
    "name": "Control de calidad de la obra",
    "pts": 15,
-   "how": "15 puntos. El contenido valorado está en la cláusula 12.2 (PCAP 30–33), no recibida; el capítulo 18 del presupuesto del lote 1 está a 0,00 €",
-   "cite": "PCAP p.28"
+   "formula": "proportional_best",
+   "how": "Solo puntúa el incremento del importe destinado al control de calidad sobre el 1% legal del PEM, hasta un máximo de 0,5% extra. La mejor oferta recibe 15 puntos; el resto P = 15 × O / mo, donde O es el importe del incremento y mo el mayor incremento ofertado.",
+   "cite": "PCAP p.30–31"
   },
   {
    "id": "ambiental",
-   "kind": "judgement",
+   "kind": "formula",
    "name": "Criterio medioambiental",
    "pts": 10,
-   "how": "10 puntos. El contenido valorado está en la cláusula 12.2 (PCAP 30–33), no recibida",
-   "cite": "PCAP p.28"
+   "formula": "step",
+   "how": "Materiales o dispositivos con certificación ECOLABEL o declaración ambiental de producto: 3 puntos si los materiales certificados representan el 15% del coste total de materiales; 6 puntos si representan el 30%; 10 puntos si representan el 45%. Debe incluirse declaración responsable en el archivo electrónico número 2.",
+   "cite": "PCAP p.31–32"
   }
  ],
  "abnormal": {

@@ -80,56 +80,19 @@
    "id": "price",
    "kind": "price",
    "name": "Precio",
-   "pts": 60,
-   "formula": "linear_min",
-   "how": "A mayor baja sobre el presupuesto base, más puntos; la fórmula exacta está en el Anexo 3, que no se ha recibido",
-   "cite": "PCAP p.23 · PCAP p.69"
-  },
-  {
-   "id": "plazo",
-   "kind": "choice",
-   "name": "Reducción del plazo de ejecución",
-   "pts": 20,
-   "question": "¿En cuántos meses puedes ejecutar la obra, por debajo de los 6 meses del pliego?",
-   "options": [
-    {
-     "label": "6 meses (sin reducción)",
-     "pts": 0
-    },
-    {
-     "label": "5 meses",
-     "pts": 10
-    },
-    {
-     "label": "4 meses o menos",
-     "pts": 20
-    }
-   ],
-   "cite": "PPT p.209 · PCAP p.69",
-   "note": "La escala real de puntos está en el Anexo 3, que no se ha recibido; estos valores son orientativos."
+   "pts": 90,
+   "formula": "IGPi=0,9×(PBL−Oi); Pi=(IGPi/IGPmax)×90",
+   "how": "OE hasta 90 puntos: IGPi=0,9×(PBL−Oi); Pi=(IGPi/IGPmax)×90. La oferta con mayor IGP no anormal obtiene 90 y el resto proporcional.",
+   "cite": "PCAP p.74"
   },
   {
    "id": "garantia",
-   "kind": "choice",
-   "name": "Plazo de garantía",
-   "pts": 20,
-   "question": "¿Cuántos meses adicionales de garantía puedes ofrecer sobre el plazo del pliego?",
-   "options": [
-    {
-     "label": "Sin ampliación",
-     "pts": 0
-    },
-    {
-     "label": "6 meses más",
-     "pts": 10
-    },
-    {
-     "label": "12 meses más (el máximo)",
-     "pts": 20
-    }
-   ],
-   "cite": "PPT p.209 · PCAP p.69",
-   "note": "El máximo es 12 meses. La escala real de puntos está en el Anexo 3, que no se ha recibido."
+   "kind": "formula",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 10,
+   "formula": "Máximo ofertado hasta 12 meses adicionales: 10 puntos; resto interpolación lineal de 10 a 0.",
+   "how": "Hasta 12 meses adicionales sobre los 12 legales: al máximo ofertado 10 puntos; resto por interpolación lineal de 10 a 0.",
+   "cite": "PCAP p.75"
   }
  ],
  "abnormal": {

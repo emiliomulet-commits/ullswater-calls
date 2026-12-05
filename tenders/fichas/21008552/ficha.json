@@ -49,7 +49,7 @@
   "FGV contrata la renovación de la plataforma y la superestructura de vía del tranvía de Metrovalencia en las líneas 4, 6 y 8, en Valencia y Burjassot: carril, aparatos de vía, acabado de la plataforma, cruces a nivel, drenaje y prisma de instalaciones.",
   "Presupuesto base de 26.719.871,81 € sin IVA (32.331.044,89 € con IVA del 21 %), en un único contrato sin lotes y con 36 meses de ejecución.",
   "El valor estimado sube a 28.810.534,24 € porque incluye una modificación prevista de 2.090.662,43 € (7,83 %), que hay que estudiar en el apartado 1.3 de la memoria técnica.",
-  "Se puntúa con fórmula el precio (55 puntos) y con juicio de valor la oferta técnica (45): 24 de memoria, 12 de programa de trabajos y 6 de calidad, medio ambiente y gestión RAMS; si no llegas al 50 % de la nota técnica, la oferta se rechaza y no se abre el precio.",
+  "Se puntúa con fórmula el precio (55 puntos) y con juicio de valor la oferta técnica (45): 24 de memoria, 12 de programa de trabajos, 6 de calidad, medio ambiente y gestión RAMS y 3 de medidas de seguridad y salud; si no llegas al 50 % de la nota técnica, la oferta se rechaza y no se abre el precio.",
   "Las ofertas se presentan solo por PLACE hasta el 15 de enero de 2027 a las 12:00, en 3 sobres electrónicos; antes hay que firmar el acuerdo de confidencialidad para recibir el pliego técnico."
  ],
  "max_lots_per_bidder": 1,
@@ -224,39 +224,34 @@
      "name": "Oferta económica",
      "pts": 55,
      "kind": "fórmula",
-     "how": "0 puntos si ofreces el presupuesto base; los 55 puntos son para la oferta más baja. Reparto lineal: PE = 55 × (presupuesto base − tu oferta) / (presupuesto base − oferta más baja).",
-     "cite": "PCAP 46 · PCAP 65"
+     "how": "PEi = 55 × [1 − ((OVi − OBmin)² / (PB − OBmin)²)^(1/2)]; 0 puntos si OVi = PB y 55 si OVi = OBmin."
     },
     {
      "name": "Memoria técnica",
      "pts": 24,
      "kind": "juicio de valor",
-     "how": "Concepción, enfoque y estrategia de la obra (8: 4 + 4); análisis del proyecto, interferencias y condicionantes (9: 5 + 4); y unidades de obra más representativas y complejas (7). La modificación prevista va como subapartado 1.3.",
-     "cite": "PCAP 63 · PCAP 67"
+     "how": "Concepción, enfoque y estrategia: 8 (4+4); análisis del proyecto e interferencias: 9 (5+4); unidades de obra complejas y procedimientos: 7, incluida la modificación prevista del Anexo VIII."
     },
     {
      "name": "Programa de trabajos",
      "pts": 12,
      "kind": "juicio de valor",
-     "how": "Planificación y rendimientos que justifiquen el plazo (6: 3 + 3) y lista de actividades con red de precedencias, diagrama de Gantt, espacio-tiempo, camino crítico, hitos y holguras (6: 3 + 3).",
-     "cite": "PCAP 63"
+     "how": "Planificación y rendimientos: 6 (3+3); lista de actividades, red de precedencias, Gantt, espacio-tiempo, camino crítico, hitos y holguras: 6 (3+3)."
     },
     {
-     "name": "Plan de calidad, medio ambiente y gestión RAMS",
+     "name": "Plan de calidad y medio ambiente. Gestión RAMS",
      "pts": 6,
      "kind": "juicio de valor",
-     "how": "Plan de calidad y medio ambiente: 4 puntos. Los otros 2 puntos de gestión RAMS están en la página siguiente de la tabla, que no viene entre las páginas recibidas.",
-     "cite": "PCAP 63"
+     "how": "Plan de Calidad y Medio Ambiente: 4 (2+2); Gestión RAMS: 2."
     },
     {
-     "name": "Metodología BIM y BEP pre-contractual",
+     "name": "Medidas de Seguridad y Salud",
      "pts": 3,
      "kind": "juicio de valor",
-     "how": "Es lo que falta hasta los 45 puntos de oferta técnica que fija el cuadro-resumen: el Anexo IX exige presentar un plan de ejecución BIM (BEP) pre-contractual con la estrategia para cada uso BIM.",
-     "cite": "PCAP 46 · PCAP 68 · PCAP 76"
+     "how": "Avance del Plan de Seguridad y Salud a desarrollar en fase de construcción: 3."
     }
    ],
-   "cite": "PCAP 46 · PCAP 63 · PCAP 65",
+   "cite": "PCAP p.60 · PCAP p.64",
    "items": [
     [
      "Corte técnico",
@@ -474,7 +469,7 @@
     ],
     [
      "Puntos de la oferta técnica",
-     "El cuadro-resumen fija 45 puntos de juicio de valor, pero la tabla visible del Anexo VII solo suma 42 (24 + 12 + 6); los 3 puntos restantes están en una página que no se ha publicado.",
+     "El cuadro-resumen fija 45 puntos de juicio de valor y el Anexo VII los desglosa: 24 de memoria técnica, 12 de programa de trabajos, 6 de plan de calidad, medio ambiente y RAMS y 3 de medidas de seguridad y salud.",
      "PCAP 46 · PCAP 63"
     ],
     [
@@ -498,7 +493,7 @@
      "PCAP 46"
     ]
    ],
-   "advice": "Antes de invertir en la oferta, firma el DRAC y descarga el pliego técnico y el proyecto, y pregunta por PLACE por la clasificación y solvencia del Apartado G, por las penalidades del Apartado K y por los 3 puntos que faltan de la oferta técnica."
+   "advice": "Antes de invertir en la oferta, firma el DRAC y descarga el pliego técnico y el proyecto, y pregunta por PLACE por la clasificación y solvencia del Apartado G, por las penalidades del Apartado K y por el Anexo IV de mejoras."
   }
  ],
  "obras": {
@@ -757,7 +752,7 @@
   },
   {
    "q": "¿Cómo se reparten los puntos?",
-   "a": "55 puntos para el precio, con fórmula que da el máximo a la oferta más baja, y 45 de juicio de valor: 24 de memoria técnica, 12 de programa de trabajos, 6 de calidad, medio ambiente y RAMS y 3 de metodología BIM. Si no llegas a 22,5 puntos técnicos, te excluyen.",
+   "a": "55 puntos para el precio, con fórmula que da el máximo a la oferta más baja, y 45 de juicio de valor: 24 de memoria técnica, 12 de programa de trabajos, 6 de calidad, medio ambiente y RAMS y 3 de medidas de seguridad y salud. Si no llegas a 22,5 puntos técnicos, te excluyen.",
    "cite": "PCAP 46 · PCAP 63 · PCAP 65"
   },
   {
@@ -792,9 +787,9 @@
    "for_whom": "Es un sí para constructoras ferroviarias y de vía en placa con capacidad de ejecutar 26,7 M€ en 36 meses, equipo BIM propio y experiencia en tranvía urbano en servicio.",
    "why": "Es un contrato de 26,72 M€ con revisión de precios, lo que quita el riesgo del carril y el acero, y con una modificación prevista que se paga a precios del proyecto. El precio pesa 55 puntos y la fórmula da todo a la oferta más baja, así que la bajada será agresiva, pero antes hay que superar un corte técnico de 22,5 sobre 45. La barrera real es la solvencia del Apartado G, que no hemos podido leer, y la carga de trabajo BIM y de seguridad ferroviaria durante 36 meses.",
    "bid_cost": {
-    "eur_min": 25000,
-    "eur_max": 55000,
-    "text": "Estimación: 500 a 1.000 horas de técnicos, equipo BIM y oficinas técnicas para estudiar 26,7 M€ de obra, redactar unos 40 folios de memoria y programa y preparar el BEP pre-contractual, más visitas y la garantía definitiva del 5 % si ganas."
+    "eur_min": 6000,
+    "eur_max": 10000,
+    "text": "Estimación: 60 páginas de oferta técnica; según la tabla de referencia para más de 30 páginas, 3.000–10.000 €. Ajustamos a 6.000–10.000 € por el BEP pre-contractual, la visita y el estudio de precios."
    },
    "margin": {
     "pct_min": 3,
@@ -817,7 +812,7 @@
     },
     {
      "when": "2026-12-10",
-     "what": "Enviar preguntas por PLACE: clasificación, penalidades, garantía complementaria y los 3 puntos que faltan del Anexo VII"
+     "what": "Enviar preguntas por PLACE: clasificación, penalidades, garantía complementaria y mejoras del Anexo IV"
     },
     {
      "when": "2026-12-18",
@@ -989,30 +984,28 @@
    {
     "criterion": "Memoria técnica",
     "pts": 24,
-    "limit": "",
+    "limit": "60 páginas A4 (recomendado no exceder; oferta técnica completa)",
     "outline": [
      "Concepción global de la obra, del contrato y de sus fases",
      "Dificultades técnicas y propuesta de soluciones",
-     "Análisis formal y técnico del proyecto",
+     "Análisis formal y técnico del proyecto y comprobaciones",
      "Análisis de interferencias, afecciones y condicionantes externos y climatológicos",
-     "Subapartado independiente: estudio de la modificación prevista del Anexo VIII",
+     "Subapartado 1.3: estudio de la modificación prevista del Anexo VIII",
      "Descripción y análisis de las unidades de obra principales",
      "Metodología de ejecución y procesos constructivos por fases",
      "Justificación de la adecuación del procedimiento a cada fase"
     ],
     "evidence": [
-     "Planos de fases y de afecciones al tranvía en servicio",
+     "Planos de fases y afecciones al tranvía en servicio",
      "Separata valorada de la modificación prevista",
      "Fichas de procesos constructivos con rendimientos",
-     "Relación de medios y de subcontratas por unidad de obra"
-    ],
-    "tips": "El pliego pide análisis propio, no copiar el proyecto: pesa más justificar cómo se resuelven las interferencias y las unidades complejas que la descripción genérica, y la modificación prevista debe ir como subapartado independiente del punto 1.3.",
-    "cite": "PCAP 63 · PCAP 67"
+     "Relación de medios y subcontratas por unidad de obra"
+    ]
    },
    {
     "criterion": "Programa de trabajos",
     "pts": 12,
-    "limit": "",
+    "limit": "60 páginas A4 (recomendado no exceder; oferta técnica completa)",
     "outline": [
      "Planificación general con rendimientos medios que justifiquen el plazo de 36 meses",
      "Plan de medios por fase",
@@ -1027,52 +1020,44 @@
      "Diagrama espacio-tiempo de los tajos",
      "Rendimientos por unidad de obra principal",
      "Cargas de trabajo por equipo"
-    ],
-    "tips": "Se puntúa dos veces lo mismo desde dos ópticas: rendimientos que justifiquen el plazo (6) y red de precedencias con holguras y camino crítico (6). Aportar ambos con números coherentes es lo que separa una memoria normal de una de máxima puntuación.",
-    "cite": "PCAP 63"
+    ]
    },
    {
-    "criterion": "Plan de calidad, medio ambiente y gestión RAMS",
+    "criterion": "Plan de calidad y medio ambiente. Gestión RAMS",
     "pts": 6,
-    "limit": "",
+    "limit": "60 páginas A4 (recomendado no exceder; oferta técnica completa)",
     "outline": [
      "Organización de la calidad y del medio ambiente en obra",
      "Control de carril, aparatos de vía, sujeciones y hormigón",
      "Plan de recogida selectiva y gestión de residuos",
      "Responsable ambiental e informes semestrales",
-     "Gestión RAMS: fiabilidad, disponibilidad, mantenibilidad y seguridad",
+     "Gestión RAMS: seguimiento, registro, validación y gestión del cambio",
      "Integración con el sistema de gestión de seguridad de FGV"
     ],
     "evidence": [
      "Procedimientos de control y laboratorio previsto",
      "Plan de residuos con gestores autorizados",
      "Registros RAMS y de seguridad ferroviaria"
-    ],
-    "tips": "Los 2 puntos de RAMS están en una página de la tabla que no se ha publicado: hay que leer el Anexo VII completo en PLACE antes de redactar.",
-    "cite": "PCAP 63 · PCAP 46"
+    ]
    },
    {
-    "criterion": "Metodología BIM y BEP pre-contractual",
+    "criterion": "Medidas de Seguridad y Salud",
     "pts": 3,
-    "limit": "",
+    "limit": "60 páginas A4 (recomendado no exceder; oferta técnica completa)",
     "outline": [
-     "Estrategia de respuesta a cada uso BIM requerido por FGV",
-     "Entorno común de datos propuesto y custodia",
-     "Equipo BIM: BIM Manager y Oficina Técnica BIM",
-     "Estructura de modelos, división y clasificación FGV_CLASS",
-     "Sets de propiedades PSET de FGV y formatos OpenBIM (IFC)",
-     "Estrategia de mediciones desde el modelo (mínimo 75 %)",
-     "Controles de calidad y auditorías de modelos",
-     "Entregables BIM e hitos"
+     "Avance del Plan de Seguridad y Salud a desarrollar en fase de construcción",
+     "Identificación de riesgos en una red en servicio",
+     "Medidas de protección colectiva e individual",
+     "Coordinación con seguridad ferroviaria y permisos de trabajo",
+     "Formación y habilitación del personal",
+     "Protocolos de emergencia y evacuación"
     ],
     "evidence": [
-     "BEP pre-contractual según la plantilla del Manual BIM de FGV",
-     "Organigrama del equipo BIM con experiencia",
-     "Propuesta de CDE y de visor OpenBIM",
-     "Plan de auditorías internas y externas"
-    ],
-    "tips": "El BEP no es un anexo decorativo: FGV lo usa para evaluar la idoneidad del planteamiento y luego condiciona las certificaciones. Propón CDE, nomenclatura y control de calidad concretos.",
-    "cite": "PCAP 68 · PCAP 76 · PCAP 88 · PCAP 90"
+     "Avance del Plan de Seguridad y Salud",
+     "Análisis de riesgos por tajo y fase",
+     "Plan de formación y habilitación",
+     "Procedimientos de emergencia y coordinación con FGV"
+    ]
    }
   ],
   "partners": {
@@ -1104,7 +1089,7 @@
    }
   }
  },
- "reviewed": "2026-11-30",
+ "reviewed": "2026-12-05",
  "updated": "2026-11-26",
  "files": [
   {

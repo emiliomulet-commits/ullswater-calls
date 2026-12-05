@@ -83,67 +83,34 @@
    "id": "price",
    "kind": "price",
    "name": "Oferta económica",
-   "pts": 60,
-   "formula": "proportional",
-   "how": "Baja sobre el presupuesto sin IVA. La fórmula exacta y el peso del precio están en el Anexo IV, que no viene en los documentos revisados: 60 de los 75 puntos automáticos es un reparto orientativo",
-   "cite": "PCAP p.13 · PCAP p.16",
-   "note": "Reparto estimado por nosotros; hay que confirmarlo con el Anexo IV antes de fijar la baja"
+   "pts": 50,
+   "formula": "5 puntos por cada 1.000 € de baja sobre el presupuesto sin IVA; máximo 50 puntos (baja máxima 10.000 €)",
+   "how": "Baja sobre el presupuesto base sin IVA. Se otorgan 5 puntos por cada 1.000 € de baja, hasta un máximo de 50 puntos con 10.000 € de baja. Las bajas superiores no suman.",
+   "cite": "PCAP p.65"
   },
   {
    "id": "warranty",
-   "kind": "choice",
+   "kind": "formula",
    "name": "Incremento del plazo de garantía",
-   "pts": 6,
-   "question": "¿Cuánto quieres ampliar los 12 meses de garantía?",
-   "options": [
-    {
-     "label": "Sin ampliación (12 meses)",
-     "pts": 0
-    },
-    {
-     "label": "Ampliación intermedia",
-     "pts": 3
-    },
-    {
-     "label": "Ampliación máxima que fije el Anexo IV",
-     "pts": 6
-    }
-   ],
-   "cite": "PCAP p.14 · PCAP p.16",
-   "note": "Los tramos exactos están en el Anexo IV, no incluido"
+   "pts": 10,
+   "formula": "3,33 puntos por cada año completo de incremento sobre 1 año; máximo 10 puntos (3 años adicionales)",
+   "how": "Garantía mínima de 1 año. Se valoran solo años completos: 3,33 puntos por año adicional, hasta 3 años (máximo 10 puntos).",
+   "cite": "PCAP p.65–66"
   },
   {
    "id": "deadline_reduction",
-   "kind": "choice",
+   "kind": "formula",
    "name": "Reducción del plazo de ejecución",
-   "pts": 6,
-   "question": "¿Qué porcentaje de los 2 meses de plazo puedes reducir?",
-   "options": [
-    {
-     "label": "Sin reducción",
-     "pts": 0
-    },
-    {
-     "label": "Hasta un 15 %",
-     "pts": 2
-    },
-    {
-     "label": "Hasta un 30 %",
-     "pts": 4
-    },
-    {
-     "label": "Más del 30 %",
-     "pts": 6
-    }
-   ],
-   "cite": "PCAP p.14 · PCAP p.46",
-   "note": "Los tramos de puntuación están en el Anexo IV; los de penalización, en PCAP p.46"
+   "pts": 10,
+   "formula": "10 × (días de reducción ofertados / mayor reducción ofertada); reducción máxima 30 % de 2 meses (18 días)",
+   "how": "Plazo máximo 2 meses. Se puntúa proporcionalmente a la mayor reducción ofertada, con el límite del 30 % del plazo (18 días).",
+   "cite": "PCAP p.65"
   },
   {
    "id": "topography",
    "kind": "choice",
-   "name": "Levantamiento topográfico",
-   "pts": 3,
+   "name": "Compromiso de realización del levantamiento topográfico",
+   "pts": 5,
    "question": "¿Te comprometes a entregar el levantamiento topográfico en DWG y SIG con la certificación final?",
    "options": [
     {
@@ -152,42 +119,43 @@
     },
     {
      "label": "Sí, con la certificación final",
-     "pts": 3
+     "pts": 5
     }
    ],
-   "cite": "PCAP p.14"
+   "how": "Criterio binario: 5 puntos si te comprometes; 0 si no.",
+   "cite": "PCAP p.66"
   },
   {
    "id": "work_program",
    "kind": "judgement",
    "name": "Programa de trabajo",
    "pts": 10,
-   "how": "Dentro de los 25 puntos del sobre B, con un mínimo global de 12,5. El peso exacto de este documento está en el Anexo IV, no incluido",
-   "cite": "PCAP p.10 · PCAP p.16"
+   "how": "Máximo 10 puntos. Se valoran planificación temporal (4), medios técnicos y humanos (3) y control y gestión de riesgos (3), según el Anexo IV.",
+   "cite": "PCAP p.61"
   },
   {
    "id": "environment",
    "kind": "judgement",
    "name": "Programa de actuación ambiental",
    "pts": 5,
-   "how": "Dentro de los 25 puntos del sobre B. Reparto orientativo",
-   "cite": "PCAP p.10–11"
+   "how": "Máximo 5 puntos. Se valoran medidas ambientales (3) y plan de gestión de residuos y estructura organizativa (2), según el Anexo IV.",
+   "cite": "PCAP p.62"
   },
   {
    "id": "quality",
    "kind": "judgement",
    "name": "Plan de control de calidad",
    "pts": 5,
-   "how": "Dentro de los 25 puntos del sobre B. Reparto orientativo",
-   "cite": "PCAP p.11"
+   "how": "Máximo 5 puntos. Se valoran suficiencia técnica del plan (3) y estructura y medios adscritos (2), según el Anexo IV.",
+   "cite": "PCAP p.63"
   },
   {
    "id": "safety",
    "kind": "judgement",
    "name": "Esquema del plan de seguridad y salud",
    "pts": 5,
-   "how": "Dentro de los 25 puntos del sobre B. Reparto orientativo",
-   "cite": "PCAP p.11"
+   "how": "Máximo 5 puntos. Se valoran medidas preventivas (3) y estructura organizativa y sistemas de control (2), según el Anexo IV.",
+   "cite": "PCAP p.63"
   }
  ],
  "judgement_threshold": {

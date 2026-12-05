@@ -1,0 +1,54 @@
+{
+ "id": "20997554",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 16,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "Se eliminó el criterio de precio y se dejó solo un criterio genérico de juicio de valor",
+   "ahora": "Se restaura un criterio de precio (kind price) con 100 pts como única referencia publicada, indicando que el reparto de puntos no está en las páginas recibidas",
+   "error": "E1",
+   "cita": "PCAP p.11 y p.17"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "100",
+   "ahora": "0: no hay puntos de juicio de valor publicados",
+   "error": "E1",
+   "cita": "PCAP p.17"
+  },
+  {
+   "campo": "win_criteria",
+   "antes": "Solo criterio genérico de juicio de valor",
+   "ahora": "Criterio de precio con 100 pts y nota de reparto no publicado",
+   "error": "E1",
+   "cita": "PCAP p.11"
+  },
+  {
+   "campo": "memoria",
+   "antes": "Índice técnico inventado",
+   "ahora": "Vacía: no hay contenido ni límite de memoria publicados",
+   "error": "E1",
+   "cita": "PCAP p.17"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "2.500–6.000 €",
+   "ahora": "400–1.200 €",
+   "error": "E6",
+   "cita": "PCAP p.17"
+  },
+  {
+   "campo": "errors",
+   "antes": "",
+   "ahora": "No se han encontrado los criterios de adjudicación en las páginas leídas; se incluye precio por ser el único sobre económico identificado",
+   "error": "E1",
+   "cita": "PCAP p.11"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "20997554: OK · revisar: 5 contradicción(es) entre documentos: revisar",
+ "segundo_intento": true,
+ "status": "corregida",
+ "cost_usd": 0.0019
+}

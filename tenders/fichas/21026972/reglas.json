@@ -120,27 +120,27 @@
    "name": "Precio",
    "pts": 40,
    "formula": "cube_root",
-   "how": "40 puntos a la oferta más baja admitida y 0 a la que iguale el presupuesto de licitación; el resto con una fórmula no lineal de raíz cúbica",
-   "cite": "PCAP p.26–27"
+   "how": "40 puntos a la oferta más baja admitida y 0 a la que iguale el presupuesto de licitación; el resto con fórmula no lineal de raíz cúbica, sin umbral de saciedad.",
+   "cite": "PCAP p.27"
   },
   {
    "id": "improvement",
    "kind": "choice",
    "name": "Mejora a la actuación",
    "pts": 20,
-   "question": "¿Ofertas la mejora sin coste para la Administración?",
+   "question": "¿Ofertas la mejora completa sin coste para la Administración?",
    "options": [
     {
      "label": "No",
      "pts": 0
     },
     {
-     "label": "Sí, ejecuto la mejora sin coste",
+     "label": "Sí, mejora completa (14.100 €)",
      "pts": 20
     }
    ],
-   "cite": "PCAP p.27",
-   "note": "El contenido de la mejora no está incluido en las páginas recibidas."
+   "how": "20 puntos por ejecutar completa la mejora descrita en el pliego (mezcla bituminosa y pulido superficial, total 14.100 €) sin coste; no se admite ejecución parcial.",
+   "cite": "PCAP p.28"
   },
   {
    "id": "warranty",
@@ -150,32 +150,52 @@
    "question": "¿Amplías el plazo de garantía?",
    "options": [
     {
-     "label": "No amplío",
+     "label": "Sin ampliación (1 año)",
      "pts": 0
     },
     {
-     "label": "Amplío hasta 2 años",
+     "label": "1 año adicional (2 años total)",
+     "pts": 2.5
+    },
+    {
+     "label": "2 años adicionales (3 años total)",
      "pts": 5
     }
    ],
-   "cite": "PCAP p.26 · PCAP p.100",
-   "note": "El Anexo XIV permite indicar entre 1 y 2 años; el reparto de puntos no está detallado."
+   "how": "2,5 puntos por cada año adicional sobre el mínimo legal de 1 año, hasta un máximo de 5 puntos (2 años adicionales; 3 años totales).",
+   "cite": "PCAP p.28"
   },
   {
-   "id": "technical",
+   "id": "technical_analysis",
    "kind": "judgement",
-   "name": "Estudio técnico del proyecto y programa de trabajo",
-   "pts": 30,
-   "how": "30 puntos; sin límite de páginas en las páginas recibidas",
-   "cite": "PCAP p.26"
+   "name": "Análisis del proyecto",
+   "pts": 10,
+   "how": "Análisis crítico del proyecto y correspondencia entre planos, mediciones y presupuesto; máximo 10 puntos. Incluido en el Estudio Técnico con límite de 10 páginas.",
+   "cite": "PCAP p.29"
+  },
+  {
+   "id": "technical_activities",
+   "kind": "judgement",
+   "name": "Descripción de actividades",
+   "pts": 10,
+   "how": "Descripción de actividades y procesos constructivos, medios auxiliares, maquinaria, equipos y rendimientos; 10 puntos. Incluido en el Estudio Técnico con límite de 10 páginas.",
+   "cite": "PCAP p.29"
+  },
+  {
+   "id": "technical_program",
+   "kind": "judgement",
+   "name": "Programa de trabajos",
+   "pts": 10,
+   "how": "Planificación justificada con actividades, rendimientos y diagrama Gantt; máximo 10 puntos; límite de 5 páginas.",
+   "cite": "PCAP p.29"
   },
   {
    "id": "environment",
    "kind": "judgement",
    "name": "Programación y planificación previa de eficiencia energética y gestión de residuos",
    "pts": 5,
-   "how": "5 puntos; criterio medioambiental",
-   "cite": "PCAP p.26"
+   "how": "Máximo 5 puntos: 2 por eficiencia energética y 3 por residuos; límite de 5 páginas.",
+   "cite": "PCAP p.29–30"
   }
  ],
  "judgement_threshold": {

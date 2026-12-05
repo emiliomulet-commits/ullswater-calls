@@ -1,0 +1,32 @@
+{
+ "id": "20886856",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 20,
+ "diagnostico": [
+  {
+   "campo": "criteria.plazo",
+   "antes": "Menú choice con 0/10/20/30 puntos fijos para 180/150/120/90 días, suponiendo que la mejor oferta es 90 días.",
+   "ahora": "Criterio de fórmula P = 30 × (Of − 180) / (Omin − 180), dependiente del mejor plazo presentado y del plazo ofertado.",
+   "error": "E4",
+   "cita": "PCAP p.6"
+  },
+  {
+   "campo": "criteria.garantia.question",
+   "antes": "¿Cuántos años de garantía adicional ofreces sobre el mínimo de 1 año?",
+   "ahora": "¿Qué período total de garantía ofreces (mínimo 1 año)?",
+   "error": "E5",
+   "cita": "PCAP p.6"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "3.000–7.000 € y 80–150 horas para estudiar 651 páginas y preparar Anexos.",
+   "ahora": "600–1.500 € y 15–25 horas; sin memoria técnica que puntúe, solo visita, estudio de precios y Anexos 2 y 3.",
+   "error": "E6",
+   "cita": "PCAP p.5"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "20886856: OK · revisar: 5 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0021
+}

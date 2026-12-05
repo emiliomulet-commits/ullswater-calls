@@ -1,0 +1,25 @@
+{
+ "id": "21027089",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 13,
+ "diagnostico": [
+  {
+   "campo": "criteria[1] (Reducción del plazo de ejecución)",
+   "antes": "criterio tipo choice con opciones cerradas 2 meses=10, 1,5 meses=13, 1 mes=20",
+   "ahora": "criterio de fórmula con máximo 20 puntos: 20 × (menor plazo ofertado ÷ tu plazo); los puntos dependen de las ofertas",
+   "error": "E4",
+   "cita": "PCAP p.49"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "3.000–8.000 € y 60–120 horas",
+   "ahora": "600–1.500 € y 15–25 horas, sin memoria técnica",
+   "error": "E6",
+   "cita": "PCAP p.48–49"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21027089: OK · revisar: 7 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0015
+}

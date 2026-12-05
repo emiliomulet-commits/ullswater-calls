@@ -1,0 +1,46 @@
+{
+ "id": "21021399",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 21,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "Dos criterios: precio 75 y memoria 25, con supuestos por falta de anexos",
+   "ahora": "Seis criterios reales: precio 50, reducción de plazo 15, aumento de garantía 10, metodología 16,75, calidad de materiales 6,75 y señalética/seguridad 1,5",
+   "error": "E5",
+   "cita": "PCAP p.33 · PCAP p.35 · PCAP p.37"
+  },
+  {
+   "campo": "criteria.price.pts",
+   "antes": "75 puntos con fórmula proporcional supuesta",
+   "ahora": "50 puntos con fórmula por tramos del Anexo XII",
+   "error": "E4",
+   "cita": "PCAP p.35"
+  },
+  {
+   "campo": "memoria.limit",
+   "antes": "Sin límite de páginas",
+   "ahora": "16 páginas (caras) A4 sin contar portada e índice",
+   "error": "E2",
+   "cita": "PCAP p.33"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "2.500–6.000 €",
+   "ahora": "1.500–5.000 €",
+   "error": "E6",
+   "cita": "PCAP p.33"
+  },
+  {
+   "campo": "textos",
+   "antes": "Varios textos remitían a anexos no recibidos y a un reparto desconocido",
+   "ahora": "Actualizados con el reparto real y el límite de 16 páginas",
+   "error": "E5",
+   "cita": "PCAP p.33 · PCAP p.35 · PCAP p.37"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21021399: OK · revisar: 5 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0028
+}

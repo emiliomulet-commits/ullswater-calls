@@ -249,25 +249,37 @@
    "h": "Cómo se gana",
    "criteria": [
     {
-     "name": "Oferta económica",
-     "pts": 60,
+     "name": "Oferta económica: baja sobre presupuesto base de licitación sin IVA",
+     "pts": 55,
      "kind": "fórmula",
-     "how": "Baja única sobre el presupuesto. El PCAP remite al Anexo I (apartados L y M) para la fórmula exacta; esa página no está entre las legibles. Interpretamos un reparto proporcional a la baja, con el máximo para la mayor baja admitida."
+     "how": "Vi = 55 × Bi / Bmax: la mayor baja obtiene 55 puntos y las ofertas sin reducción, 0 puntos."
     },
     {
-     "name": "Memoria técnica (calidad, programa y medio ambiente)",
-     "pts": 25,
+     "name": "Limpieza exhaustiva de la obra",
+     "pts": 20,
+     "kind": "fórmula",
+     "how": "20 puntos si se ofrece la limpieza exhaustiva; 0 si no se ofrece."
+    },
+    {
+     "name": "Estudio del proyecto",
+     "pts": 10,
      "kind": "juicio de valor",
-     "how": "Juicio de valor. El Anexo I fija los subcriterios y los puntos; no está entre las páginas legibles. El proyecto exige definir calidades, plan de obra y medidas ambientales."
+     "how": "Hasta 10 puntos por el conocimiento del proyecto e identificación de puntos críticos y carencias."
     },
     {
-     "name": "Reducción del plazo de ejecución",
-     "pts": 15,
-     "kind": "fórmula",
-     "how": "Se puntúa acortar los 4 meses del proyecto. El Anexo I fija los tramos; no está entre las páginas legibles."
+     "name": "Programación y organización de los trabajos",
+     "pts": 10,
+     "kind": "juicio de valor",
+     "how": "Hasta 10 puntos por metodología, coherencia y organización de tajos."
+    },
+    {
+     "name": "Control de calidad y gestión medioambiental",
+     "pts": 5,
+     "kind": "juicio de valor",
+     "how": "Hasta 5 puntos por la propuesta de gestión medioambiental y buenas prácticas."
     }
    ],
-   "cite": "PCAP 9 · PCAP 11–12",
+   "cite": "ANX2 p.17",
    "items": [
     [
      "Juicio de valor",
@@ -904,8 +916,23 @@
    "why": "El importe es pequeño (125.226,89 € sin IVA), así que el coste de ofertar pesa mucho en relación con el margen. No se exige clasificación y la solvencia es asequible, lo que atrae a muchas pymes de la comarca. Se gana con precio (60 puntos) y, sobre todo, con la memoria (25) y un plazo inferior a 4 meses (15). El riesgo está en el plazo corto, las penalidades y los errores de medición del proyecto, que van a cargo del contratista.",
    "bid_cost": {
     "eur_min": 1200,
-    "eur_max": 3000,
-    "text": "Estimación: 40–80 horas de técnico para revisar las mediciones, pedir precios a instaladores y subcontratas, redactar la memoria y preparar el DEUC y el modelo L-1."
+    "eur_max": 2700,
+    "text": "Estimación nuestra: memoria de 6 páginas × 6–10 h/página = 36–60 h de técnico, más 10–20 h de mediciones y petición de precios a instaladores; unas 45–60 h a 40–60 €/h.",
+    "textos": {
+     "verdict.text": "Para contratistas de reforma pequeños de la zona de Alcoy (o empresas de Alicante dispuestas a desplazarse) que puedan ejecutar 105.232,68 € de PEM en 4 meses. Es una reforma de interior muy troceada: instalaciones (35.291,91 €), acabados (28.809,41 €) y carpintería (10.958,75 €) son el grueso. Se gana con el precio (55 puntos), ofertando la limpieza exhaustiva (20 puntos) y con una memoria técnica de 6 páginas bien trabajada (25 puntos); no se puntúa el plazo y la clasificación no se exige. El riesgo principal es el plazo de 4 meses con penalidades diarias y el ruido de un local en planta baja en un edificio con vecinos.",
+     "summary.2": "Plazo de ejecución de 4 meses según el proyecto, sin prórrogas, sin revisión de precios y sin modificaciones previstas. El plazo no es criterio de adjudicación: no se puntúa acortarlo.",
+     "summary.4": "Se puntúa el precio (55 puntos), la limpieza exhaustiva de la obra (20) y una memoria de juicio de valor (25: estudio del proyecto 10, programación 10 y gestión medioambiental 5). Las ofertas se presentan por la Plataforma hasta el 21 de diciembre de 2026 a las 12:00.",
+     "lede": "El Ayuntamiento de Alcoy reforma un local de la calle El Camí 66 para consultorio médico: 105.232,68 € de PEM en 4 meses, sin clasificación y con precio, limpieza y memoria técnica como criterios.",
+     "sections.4.items.0.1": "Hay un sobre nº 2 con la documentación de juicio de valor (memoria técnica de 6 páginas como máximo, 25 puntos) y un sobre nº 3 con la oferta económica y la limpieza exhaustiva.",
+     "sections.4.insight": "El precio pesa 55 puntos y el umbral de anormalidad (10 puntos sobre la media con 3 o más ofertas) es amplio: hay margen para bajar sin caer en temeraria. La limpieza exhaustiva son 20 puntos casi regalados si se oferta. La diferencia real la marca la memoria técnica (25 puntos: 10 de estudio del proyecto, 10 de programación y 5 de gestión medioambiental), limitada a 6 páginas.",
+     "faq.3.q": "¿Cómo se reparten los puntos?",
+     "faq.3.a": "Precio (55 puntos), limpieza exhaustiva de la obra (20) y memoria técnica de juicio de valor (25: estudio del proyecto 10, programación y organización 10 y control de calidad y gestión medioambiental 5). Total 100 puntos.",
+     "faq.4.a": "Ofertando la limpieza exhaustiva de la obra (20 puntos) y trabajando la memoria técnica (25 puntos), donde se valoran el estudio del proyecto, la programación y la gestión medioambiental. El plazo no se puntúa.",
+     "pro.exec.why": "El importe es pequeño (125.226,89 € sin IVA), así que el coste de ofertar pesa mucho en relación con el margen. No se exige clasificación y la solvencia es asequible, lo que atrae a muchas pymes de la comarca. Se gana con precio (55 puntos), con la limpieza exhaustiva (20) y con la memoria (25, en solo 6 páginas). El riesgo está en el plazo de 4 meses, las penalidades y los errores de medición del proyecto, que van a cargo del contratista.",
+     "pro.traps.1.text": "El plazo es de 4 meses y no es criterio de adjudicación: si ofreces menos, ese es el plazo del contrato y no te dan puntos por ello. El PCAP regula penalidades por incumplimiento (cláusula 26ª) y el detalle no está legible.",
+     "pro.traps.8.text": "El plazo es de 4 meses, no hay revisión de precios y no hay personal que subrogar. El plazo no se puntúa.",
+     "sections.6.groups.0.items.1.0": "Limpieza exhaustiva de la obra (20 puntos si se ofrece)"
+    }
    },
    "margin": {
     "pct_min": 6,
@@ -1073,26 +1100,24 @@
   ],
   "memoria": [
    {
-    "criterion": "Memoria técnica (calidad, programa y medio ambiente)",
+    "criterion": "Memoria técnica de juicio de valor (estudio del proyecto, programación y gestión medioambiental)",
     "pts": 25,
-    "limit": "",
+    "limit": "6 páginas DIN A-4 por el total de la oferta técnica (letra mínima de 9; DIN A-3 cuenta como 2 DIN A-4)",
     "outline": [
-     "Conocimiento del local y del estado actual (falsos techos, instalaciones existentes, acceso)",
-     "Soluciones constructivas y calidades propuestas para particiones, acabados e instalaciones",
-     "Programa de trabajo con tajos, rendimientos y coordinación de instalaciones en 4 meses",
-     "Plan de gestión de residuos y medidas ambientales (ruido, polvo, horarios)",
-     "Organización del equipo, jefe de obra y encargado",
-     "Control de calidad y de seguridad y salud",
-     "Plan de relación con el centro sanitario y los vecinos durante la obra"
+     "Estudio del proyecto: conocimiento del proyecto de ejecución y concepción global de la obra",
+     "Análisis de puntos críticos y carencias del proyecto para minimizar incidencias",
+     "Metodología de ejecución justificada y coordinación con instalaciones",
+     "Programa de trabajo con tajos, rendimientos y plazo de 4 meses",
+     "Organización de la obra y condicionantes externos (planta baja con viviendas encima)",
+     "Propuesta de gestión medioambiental y programa de buenas prácticas",
+     "Control de calidad y su integración con el resto de tareas"
     ],
     "evidence": [
-     "Programa de obra en Gantt con el plazo ofertado",
-     "Fichas técnicas de materiales y marcas equivalentes",
-     "Plan de gestión de residuos con gestor autorizado",
-     "Organigrama con dedicación del jefe de obra"
-    ],
-    "tips": "El pliego no está legible para el reparto exacto, pero con 25 puntos y un plazo muy corto, gana quien demuestra que conoce el local y justifica rendimientos reales, no quien copia el proyecto. Cita las marcas del proyecto y sus equivalentes con ficha técnica.",
-    "cite": "PCAP 9 · PPT 9"
+     "Programa de obra con tajos y rendimientos",
+     "Análisis escrito de puntos críticos del proyecto",
+     "Programa de buenas prácticas ambientales (ruido, polvo, horarios, residuos)",
+     "Plan de control de calidad integrado en la ejecución"
+    ]
    }
   ],
   "partners": {
@@ -1124,7 +1149,7 @@
    }
   }
  },
- "reviewed": "2026-12-02",
+ "reviewed": "2026-12-05",
  "updated": "2026-11-30",
  "files": [
   {

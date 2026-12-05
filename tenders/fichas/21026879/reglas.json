@@ -76,16 +76,16 @@
   {
    "id": "price",
    "kind": "price",
-   "name": "Oferta económica",
+   "name": "Mayor baja económica",
    "pts": 50,
    "formula": "proportional",
-   "how": "50 × (tu baja / la baja más alta ofertada). La oferta con mayor baja se lleva los 50 puntos; el resto, proporcionalmente.",
+   "how": "Pi = 50 × (Bi / Bmax), donde Bi es el porcentaje de baja de la oferta y Bmax el porcentaje de baja máximo ofertado, redondeados a dos decimales. La oferta con mayor baja obtiene los 50 puntos; el resto, proporcionalmente.",
    "cite": "PCAP p.10"
   },
   {
    "id": "guarantee",
    "kind": "choice",
-   "name": "Ampliación de la garantía",
+   "name": "Ampliación del plazo de garantía",
    "pts": 15,
    "question": "¿Cuántos meses adicionales de garantía ofreces sobre el plazo legalmente establecido?",
    "options": [
@@ -102,11 +102,11 @@
      "pts": 10
     },
     {
-     "label": "15 meses o más",
+     "label": "15 meses",
      "pts": 15
     }
    ],
-   "how": "1 punto por mes adicional, máximo 15 meses.",
+   "how": "1 punto por cada mes de ampliación del plazo de garantía, máximo 15 meses. Sin ampliación: 0 puntos.",
    "cite": "PCAP p.10"
   },
   {
@@ -125,11 +125,11 @@
      "pts": 5
     },
     {
-     "label": "10 días o más",
+     "label": "10 días",
      "pts": 10
     }
    ],
-   "how": "1 punto por día de reducción, máximo 10 días.",
+   "how": "1 punto por cada día de reducción del plazo de ejecución, máximo 10 días. Sin reducción: 0 puntos.",
    "cite": "PCAP p.10"
   },
   {
@@ -137,7 +137,7 @@
    "kind": "judgement",
    "name": "Memoria constructiva",
    "pts": 15,
-   "how": "0 o 15 puntos: metodología, conocimiento del proyecto y del lugar y reportaje fotográfico detallado y personalizado.",
+   "how": "0 o 15 puntos: presentar memoria constructiva con metodología de ejecución, coherencia y adecuación al proyecto, conocimiento del lugar y condicionantes externos, y reportaje fotográfico detallado y personalizado del entorno.",
    "cite": "PCAP p.10"
   },
   {
@@ -145,8 +145,8 @@
    "kind": "judgement",
    "name": "Programa de trabajo",
    "pts": 10,
-   "how": "0 o 10 puntos: planificación detallada, plazos parciales, equipos materiales y humanos y coherencia con el plazo ofertado.",
-   "cite": "PCAP p.10–11"
+   "how": "0 o 10 puntos: planificación detallada, plazos parciales coherentes con el plazo ofertado, equipos materiales y humanos por actividad y justificación de la viabilidad del cronograma.",
+   "cite": "PCAP p.10-11"
   }
  ],
  "abnormal": {

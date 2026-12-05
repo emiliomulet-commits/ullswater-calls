@@ -17,7 +17,7 @@
  "opening_cite": "PCAP p.30 (sin fecha)",
  "platform": "Plataforma de Contratación del Sector Público",
  "envelopes": 3,
- "judgement_pts": 0,
+ "judgement_pts": 25,
  "lots": [
   {
    "n": 1,
@@ -87,14 +87,87 @@
  "roles_question": "",
  "criteria": [
   {
+   "id": "plan_trabajo",
+   "kind": "judgement",
+   "name": "Plan de trabajo",
+   "pts": 5,
+   "how": "Hasta 5 puntos: memoria clara, completa y detallada; 2,5 si es genérica o incompleta; 0 si no se aporta o no se relaciona.",
+   "cite": "PCAP p.93"
+  },
+  {
+   "id": "proceso_ejecucion",
+   "kind": "judgement",
+   "name": "Proceso de ejecución",
+   "pts": 5,
+   "how": "Hasta 5 puntos: memoria clara, completa y detallada; 2,5 si es genérica o incompleta; 0 si no se aporta o no se relaciona.",
+   "cite": "PCAP p.93"
+  },
+  {
+   "id": "control_calidad",
+   "kind": "judgement",
+   "name": "Programa de control de calidad",
+   "pts": 5,
+   "how": "Hasta 5 puntos: memoria clara, completa y detallada; 2,5 si es genérica o incompleta; 0 si no se aporta o no se relaciona.",
+   "cite": "PCAP p.93"
+  },
+  {
+   "id": "medidas_seguridad",
+   "kind": "judgement",
+   "name": "Medidas de seguridad",
+   "pts": 5,
+   "how": "Hasta 5 puntos: memoria clara, completa y detallada; 2,5 si es genérica o incompleta; 0 si no se aporta o no se relaciona.",
+   "cite": "PCAP p.93"
+  },
+  {
+   "id": "reduccion_emisiones",
+   "kind": "judgement",
+   "name": "Medidas para la reducción de emisiones y contaminantes atmosféricos",
+   "pts": 1,
+   "how": "Hasta 1 punto; 0,5 si es genérica o incompleta; 0 si no se aporta.",
+   "cite": "PCAP p.95"
+  },
+  {
+   "id": "eliminacion_residuos",
+   "kind": "judgement",
+   "name": "Medidas para la eliminación de residuos",
+   "pts": 1,
+   "how": "Hasta 1 punto; 0,5 si es genérica o incompleta; 0 si no se aporta.",
+   "cite": "PCAP p.95"
+  },
+  {
+   "id": "ahorro_energetico",
+   "kind": "judgement",
+   "name": "Medidas de ahorro energético",
+   "pts": 3,
+   "how": "Hasta 3 puntos; 1,5 si es genérica o incompleta; 0 si no se aporta.",
+   "cite": "PCAP p.95"
+  },
+  {
    "id": "price",
    "kind": "price",
-   "name": "Baja sobre la base de precios",
-   "pts": 100,
-   "formula": "linear_min",
-   "how": "Baja sobre la base de precios; el Anexo I con los criterios y pesos no está incluido, así que no se puede verificar el reparto",
-   "cite": "PCAP p.16 · PCAP p.29",
-   "note": "El anuncio indica una pluralidad de criterios, pero no se han recibido las páginas del Anexo I. Este 100 % es una aproximación para que el diagnóstico funcione; hay que confirmarlo."
+   "name": "Oferta económica",
+   "pts": 35,
+   "formula": "baja_lineal",
+   "how": "Baja lineal única sobre todos los precios; fórmula del PCAP con Vmax, Bmax, Bmin y Bi; máximo 35 puntos.",
+   "cite": "PCAP p.96"
+  },
+  {
+   "id": "ensayos",
+   "kind": "formula",
+   "name": "Ensayos y análisis específicos",
+   "pts": 20,
+   "formula": "Vi = 10 × (porcentaje ofertado - 1 %)",
+   "how": "20 puntos al 3 %, 10 puntos al 2 %, 0 puntos al 1 %; valores intermedios por la fórmula.",
+   "cite": "PCAP p.97"
+  },
+  {
+   "id": "otras_mejoras",
+   "kind": "formula",
+   "name": "Otras ofertas de mejora de contrato",
+   "pts": 20,
+   "formula": "P = (M / 2.000) × 20",
+   "how": "Máximo 20 puntos a 2.000 m² de pintura de cerrajería; 0 si no se incluye. En Lote 2: 19 puntos por 5 pistas y Mejoras ambientales 1 punto.",
+   "cite": "PCAP p.97"
   }
  ],
  "abnormal": {

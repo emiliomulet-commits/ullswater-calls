@@ -1,7 +1,7 @@
 {
  "id": "21021399",
  "ref": "10032/2026",
- "reviewed": "2026-12-03",
+ "reviewed": "2026-12-05",
  "title": "Asfaltado de calles y caminos rurales de Galdakao",
  "title_official": "Obras de asfaltado de diversas zonas urbanas y caminos rurales. Expte. 10032/2026",
  "buyer": "Ayuntamiento de Galdakao-Alcaldía",
@@ -39,13 +39,13 @@
  "verdict": {
   "opportunity": "media",
   "difficulty": "media",
-  "text": "Para quién: constructoras vascas de viales y firmes con planta de aglomerado cerca de Galdakao y capacidad para una obra de 275.080,88 € en 12 semanas. Es un contrato cómodo de papeleo: sin garantía provisional, sin subrogación de personal, sin revisión de precios y sin modificaciones previstas. Se gana con el precio, pero el Anexo XII que fija la fórmula y los puntos y el Anexo XI de la memoria no vienen en las páginas recibidas: sin ellos no se puede calcular la baja. El riesgo principal es que el betún sube y el precio es cerrado, y que el 40 % de material reciclado hay que justificarlo con números."
+  "text": "Para quién: constructoras vascas de viales y firmes con planta de aglomerado cerca de Galdakao y capacidad para una obra de 275.080,88 € en 12 semanas. Es un contrato cómodo de papeleo: sin garantía provisional, sin subrogación de personal, sin revisión de precios y sin modificaciones previstas. Se gana con el precio (50 puntos), la reducción de plazo (15) y la garantía (10), más una memoria técnica de 25 puntos limitada a 16 páginas. El riesgo principal es que el betún sube y el precio es cerrado, y que el 40 % de material reciclado hay que justificarlo con números."
  },
  "summary": [
   "El Ayuntamiento de Galdakao contrata el asfaltado de varias zonas urbanas y caminos rurales: fresado donde haga falta, saneo de blandones, reposición de firmes y limpieza de cunetas para reconducir las aguas pluviales.",
   "El presupuesto es de 275.080,88 € sin IVA (332.847,86 € con IVA), con un presupuesto de ejecución material de 231.160,41 €, en un único contrato sin lotes.",
   "El plazo es de 12 semanas, mejorable a la baja por los licitadores: el plazo que ofertes pasa a ser el del contrato. La garantía es de 1 año, mejorable al alza.",
-  "Puntúan el precio y una memoria técnica, pero el reparto exacto está en los anexos XI y XII, que no vienen en las páginas recibidas; solo consta que el juicio de valor no puede pasar del 25 % de la nota.",
+  "Puntúan el precio (50 puntos), la reducción del plazo (15), el aumento de garantía (10) y una memoria técnica (25) repartida en metodología (16,75), calidad de materiales (6,75) y señalética/seguridad (1,5). La memoria se limita a 16 páginas A4 sin contar portada e índice.",
   "Las ofertas se presentan por la licitación electrónica de la Plataforma de Contratación Pública de Euskadi hasta el 17 de diciembre de 2026 a las 18:00, en dos sobres (A y B)."
  ],
  "max_lots_per_bidder": 1,
@@ -217,38 +217,62 @@
    "h": "Cómo se gana",
    "criteria": [
     {
-     "name": "Precio",
-     "pts": 75,
+     "name": "Oferta económica",
+     "pts": 50,
      "kind": "fórmula",
-     "how": "El Anexo XII, que fija la fórmula, no está entre las páginas recibidas. Suponemos 75 puntos por ser el mínimo que deja el pliego al precio si se usan los 25 de juicio de valor que permite el artículo 159.4 (PCAP 10)."
+     "how": "Fórmula por tramos del Anexo XII sobre la baja: A=0,20·Bmax; C=0,50·Bmax; hasta A, 38,75·Bi/A; entre A y C, 38,75+6,25·(Bi−A)/(C−A); por encima de C, 45+5·(Bi−C)/(Bmax−C)"
     },
     {
-     "name": "Memoria técnica",
-     "pts": 25,
+     "name": "Reducción del plazo de ejecución de las obras",
+     "pts": 15,
+     "kind": "fórmula",
+     "how": "5 puntos por cada semana de reducción sobre las 12 semanas previstas, con un máximo de 15 puntos (3 semanas)."
+    },
+    {
+     "name": "Aumento del plazo de garantía",
+     "pts": 10,
+     "kind": "fórmula",
+     "how": "2 puntos por cada año adicional sobre el año previsto, con un máximo de 10 puntos (5 años)."
+    },
+    {
+     "name": "Metodología y organización de la obra",
+     "pts": 16.75,
      "kind": "juicio de valor",
-     "how": "Va en el sobre A y se valora antes de abrir el precio. El pliego limita los criterios de juicio de valor a un máximo del 25 % de la puntuación total; el detalle está en el Anexo XI, que no viene en las páginas recibidas."
+     "how": "Sobre A. Metodología y organización de los trabajos y de los cortes de tráfico, dentro del límite conjunto de 16 páginas A4 sin contar portada e índice."
+    },
+    {
+     "name": "Superior calidad de los materiales, acabado y prestaciones",
+     "pts": 6.75,
+     "kind": "juicio de valor",
+     "how": "Sobre A. Soluciones concretas de durabilidad y menor mantenimiento, con materiales y unidades afectadas y justificación técnica. Dentro del límite conjunto de 16 páginas A4."
+    },
+    {
+     "name": "Actuaciones adicionales sobre señalética, comunicaciones y seguridad durante la obra",
+     "pts": 1.5,
+     "kind": "juicio de valor",
+     "how": "Sobre A. Medidas adicionales de señalización, información y seguridad, viables y concretas, para reducir afecciones al tráfico. Dentro del límite conjunto de 16 páginas A4."
     }
    ],
-   "cite": "PCAP 3 · PCAP 10",
+   "cite": "PCAP p.35 · PCAP p.37 · PCAP p.33",
    "items": [
     [
      "Juicio de valor",
-     "Existe: el pliego marca el Anexo XI y describe el proceso de dos sobres con informe técnico en un plazo máximo de 7 días. El contenido y los puntos no vienen en las páginas recibidas.",
+     "Existe: el pliego marca el Anexo XI y describe el proceso de dos sobres con informe técnico en un plazo máximo de 7 días. La memoria se limita a 16 páginas A4 sin contar portada e índice y se reparte en metodología (16,75), calidad de materiales (6,75) y señalética/seguridad (1,5).",
      "PCAP 3 · PCAP 9"
     ],
     [
      "Mejoras que se pueden ofertar",
-     "Plazo de ejecución a la baja (parte de 12 semanas), plazo de garantía al alza (parte de 1 año) y ensayos por encima del 1 % del presupuesto de adjudicación. Sus puntos están en el Anexo XII.",
+     "Plazo de ejecución a la baja (5 puntos por semana sobre 12 semanas, hasta 15), plazo de garantía al alza (2 puntos por año sobre 1 año, hasta 10) y ensayos por encima del 1 % del presupuesto de adjudicación. Los puntos de cada mejora están en el Anexo XII.",
      "PCAP 2 · PCAP 17"
     ],
     [
      "Baja anormal",
-     "Los parámetros objetivos están en el Anexo XII, que no viene en las páginas recibidas. Antes de rechazar una oferta por anormalmente baja, la mesa da audiencia al licitador.",
+     "Los parámetros objetivos están en el Anexo XII: fórmula de precio por tramos, reducción de plazo y aumento de garantía. Antes de rechazar una oferta por anormalmente baja, la mesa da audiencia al licitador.",
      "PCAP 10"
     ],
     [
      "Desempate",
-     "Los criterios están en el Anexo XII y no vienen en las páginas recibidas.",
+     "Los criterios están en los Anexos XI y XII: precio 50, reducción de plazo 15, garantía 10 y memoria técnica 25.",
      "PCAP 10"
     ],
     [
@@ -257,7 +281,7 @@
      "PCAP 9"
     ]
    ],
-   "insight": "No se puede decir dónde se decide sin los anexos XI y XII: el pliego solo confirma que hay varios criterios y que la memoria no pasa del 25 % (25 puntos). Lo primero es descargar ambos anexos del perfil y recalcular la baja con la fórmula real."
+   "insight": "La partida se decide en el sobre B: precio (50), plazo (15) y garantía (10) suman 75 puntos. La memoria del sobre A aporta 25 puntos y está limitada a 16 páginas A4 sin contar portada e índice. Lo primero es calcular la baja con la fórmula por tramos del Anexo XII."
   },
   {
    "key": "when",
@@ -437,11 +461,11 @@
     ],
     [
      "Anexos anunciados sin contenido",
-     "El índice marca los anexos VI (adscripción de medios), VII (subcontratación), XI (memoria), XII (criterios y baja anormal) y XIV (penalidades), pero sus páginas no están entre las recibidas.",
+     "El índice marca los anexos VI (adscripción de medios), VII (subcontratación), XI (memoria), XII (criterios y baja anormal) y XIV (penalidades). Los criterios de los Anexos XI y XII sí están en las páginas recibidas: precio 50, plazo 15, garantía 10 y memoria 25.",
      "PCAP 3"
     ]
    ],
-   "advice": "Pide por la plataforma el desglose exacto de puntos del Anexo XII y el índice del Anexo XI, y confirma por escrito cuál es el presupuesto base y si la clasificación G-4 categoría 2 es exigible o solo acreditable."
+   "advice": "Ya tienes el desglose de puntos en los Anexos XI y XII. Confirma por escrito cuál es el presupuesto base y si la clasificación G-4 categoría 2 es exigible o solo acreditable."
   }
  ],
  "headline": "275.000 € para reasfaltar calles y caminos de Galdakao",
@@ -740,12 +764,12 @@
   },
   {
    "q": "¿Cómo se reparten los puntos?",
-   "a": "El pliego se anuncia con varios criterios y dos sobres, pero el reparto está en los Anexos XI y XII, que no vienen en las páginas recibidas. Solo consta que el juicio de valor no puede pasar del 25 % de la puntuación total, es decir, 25 puntos como máximo.",
+   "a": "El pliego reparte 100 puntos: precio 50, reducción del plazo de ejecución 15, aumento del plazo de garantía 10 y memoria técnica 25. La memoria se limita a 16 páginas A4 sin contar portada e índice y se desglosa en metodología (16,75), calidad de materiales (6,75) y señalética/seguridad (1,5).",
    "cite": "PCAP 3 · PCAP 10"
   },
   {
    "q": "¿Qué mejoras puedo ofertar?",
-   "a": "El plazo de ejecución a la baja (parte de 12 semanas), el plazo de garantía al alza (parte de 1 año) y ensayos por encima del 1 % del presupuesto de adjudicación. Los puntos de cada mejora están en el Anexo XII.",
+   "a": "El plazo de ejecución a la baja (5 puntos por semana sobre 12 semanas, hasta 15), el plazo de garantía al alza (2 puntos por año sobre 1 año, hasta 10) y ensayos por encima del 1 % del presupuesto de adjudicación.",
    "cite": "PCAP 2 · PCAP 17"
   },
   {
@@ -768,11 +792,11 @@
   "exec": {
    "go": "depende",
    "for_whom": "Es un sí para una constructora vasca de viales con planta de aglomerado cerca de Galdakao y capacidad para ejecutar 231.160,41 € de PEM en 12 semanas.",
-   "why": "275.080,88 € sin IVA, 12 semanas y un pliego cómodo: sin garantía provisional, sin subrogación de personal y sin revisión de precios. El único requisito técnico diferenciador es el 40 % de material reciclado, que exige mezclas con RAP o áridos reciclados y una memoria de balance de masas. El riesgo es doble: el precio es cerrado ante una subida del betún y no sabemos cuánto pesan la memoria y el precio porque faltan los Anexos XI y XII.",
+   "why": "275.080,88 € sin IVA, 12 semanas y un pliego cómodo: sin garantía provisional, sin subrogación de personal y sin revisión de precios. El único requisito técnico diferenciador es el 40 % de material reciclado, que exige mezclas con RAP o áridos reciclados y una memoria de balance de masas. El riesgo es doble: el precio es cerrado ante una subida del betún y el reparto de puntos ya está claro: precio 50, plazo 15, garantía 10 y memoria 25 (16,75 + 6,75 + 1,5).",
    "bid_cost": {
-    "eur_min": 2500,
-    "eur_max": 6000,
-    "text": "Estimación nuestra: entre 40 y 90 horas de técnico para pedir precios de aglomerado, montar el balance de masas del 40 % reciclado, redactar la memoria y recorrer las zonas de obra."
+    "eur_min": 1500,
+    "eur_max": 5000,
+    "text": "Estimación nuestra: memoria de 16 páginas (tramo 11-30 páginas) → 1.500-5.000 €, incluyendo visita, estudio de precios, balance de masas del 40 % reciclado y redacción (unas 40-80 horas a 40-60 €/h)."
    },
    "margin": {
     "pct_min": 4,
@@ -843,7 +867,7 @@
    {
     "level": "ámbar",
     "h": "Faltan los anexos de criterios",
-    "text": "El Anexo XI (memoria) y el Anexo XII (fórmulas, desempate y baja anormal) no vienen en las páginas recibidas: sin ellos no se puede calcular la baja ni saber cuánto pesa cada cosa.",
+    "text": "El reparto de puntos está en los Anexos XI y XII: precio 50, reducción de plazo 15, aumento de garantía 10 y memoria técnica 25 (metodología 16,75, calidad de materiales 6,75 y señalética/seguridad 1,5). La memoria se limita a 16 páginas A4 sin contar portada e índice.",
     "cite": "PCAP 3 · PCAP 10"
    },
    {
@@ -955,24 +979,21 @@
    {
     "criterion": "Memoria técnica (Anexo XI)",
     "pts": 25,
-    "limit": "",
+    "limit": "16 páginas (caras) en A4 sin contar la portada e índice",
     "outline": [
-     "Conocimiento de las zonas de actuación y estado actual de los viales",
-     "Organización en 12 semanas: tajos, fases y cortes de tráfico por calle y camino",
-     "Medios humanos y maquinaria adscritos, coherentes con el Anexo VI",
-     "Dosificación de mezclas y justificación numérica del 40 % de material reciclado",
-     "Plan de gestión de residuos y limpieza de cunetas",
-     "Control de calidad con laboratorio homologado (1 % del presupuesto)",
-     "Seguridad y salud y coordinación con el Ayuntamiento"
+     "Metodología y organización de la obra y de los cortes de tráfico",
+     "Soluciones de superior calidad de materiales, acabado y durabilidad",
+     "Menor mantenimiento a medio-largo plazo para la Administración",
+     "Actuaciones adicionales de señalética, comunicación y seguridad",
+     "Justificación técnica de cada solución y unidades afectadas",
+     "Coherencia con el proyecto y las prescripciones técnicas"
     ],
     "evidence": [
-     "Balance de masas del material reciclado (toneladas de RAP y áridos reciclados)",
-     "Diagrama de fases por calle y camino con los cortes de tráfico previstos",
-     "Ficha de la planta de aglomerado y de la dosificación de la mezcla",
-     "Programa de ensayos del laboratorio homologado"
-    ],
-    "tips": "El índice y el límite de páginas están en el Anexo XI, que no viene en las páginas recibidas: descárgalo antes de escribir. En obras de asfaltado, lo que separa una memoria normal de una buena son las fases de tráfico y la justificación numérica del reciclado.",
-    "cite": "PCAP 8 · PPT 5"
+     "Descripción concreta de materiales y unidades de obra afectadas",
+     "Justificación técnica de la durabilidad y del menor mantenimiento",
+     "Plan de cortes de tráfico e interrupciones puntuales",
+     "Medidas adicionales de señalización y comunicación a la ciudadanía"
+    ]
    }
   ]
  },

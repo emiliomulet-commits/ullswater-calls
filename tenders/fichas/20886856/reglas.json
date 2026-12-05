@@ -92,55 +92,38 @@
   },
   {
    "id": "plazo",
-   "kind": "choice",
+   "kind": "formula",
    "name": "Mejora del plazo de ejecución",
    "pts": 30,
-   "question": "¿En cuántos días naturales puedes ejecutar la obra (máximo 180)?",
-   "options": [
-    {
-     "label": "180 días (sin mejora)",
-     "pts": 0
-    },
-    {
-     "label": "150 días",
-     "pts": 10
-    },
-    {
-     "label": "120 días",
-     "pts": 20
-    },
-    {
-     "label": "90 días o menos (máximo, riesgo de anormal)",
-     "pts": 30
-    }
-   ],
-   "cite": "PCAP p.6",
-   "note": "La fórmula real es P = 30 × (Of − 180) / (Omin − 180): los puntos dependen del mejor plazo presentado, no de una escala fija. Los valores de las opciones suponen que la mejor oferta es de 90 días."
+   "formula": "P = 30 × (Of − 180) / (Omin − 180)",
+   "how": "Of y Omin en días naturales. 0 puntos si Of = 180; máximo para el menor plazo no anormal (no inferior a 90 días). Omin es la oferta de plazo más bajo presentada.",
+   "cite": "PCAP p.6"
   },
   {
    "id": "garantia",
    "kind": "choice",
    "name": "Mejora del período de garantía",
    "pts": 30,
-   "question": "¿Cuántos años de garantía adicional ofreces sobre el mínimo de 1 año?",
+   "question": "¿Qué período total de garantía ofreces (mínimo 1 año)?",
    "options": [
     {
-     "label": "1 año (mínimo, sin mejora)",
+     "label": "1 año (mínimo exigido, sin mejora)",
      "pts": 0
     },
     {
-     "label": "2 años",
+     "label": "2 años (1 + 1)",
      "pts": 5
     },
     {
-     "label": "3 años",
+     "label": "3 años (1 + 2)",
      "pts": 15
     },
     {
-     "label": "4 años",
+     "label": "4 años (1 + 3)",
      "pts": 30
     }
    ],
+   "how": "Escala cerrada del pliego: 2 años = 5 puntos; 3 años = 15 puntos; 4 años = 30 puntos. Sin fracciones.",
    "cite": "PCAP p.6"
   }
  ],

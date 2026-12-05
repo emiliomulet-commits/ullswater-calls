@@ -323,38 +323,44 @@
      "name": "Reducción del plazo de ejecución",
      "pts": 25,
      "kind": "fórmula",
-     "how": "≥2 meses: 25 puntos; 1 mes: 12; 0: 0. Plazo superior al máximo se rechaza. Meses completos."
+     "how": "≥2 meses: 25; 1 mes: 12; 0: 0. Plazo superior al máximo se rechaza. Meses completos."
     },
     {
      "name": "Ampliación del plazo de garantía",
      "pts": 20,
      "kind": "fórmula",
-     "how": "3 años extra: 20 puntos; 2 años: 10; 1 año: 5; 0: 0. Máximo total 4 años."
+     "how": "3 años extra: 20; 2 años: 10; 1 año: 5; 0: 0. Máximo total 4 años."
     },
     {
      "name": "Control de calidad de la obra",
      "pts": 15,
      "kind": "fórmula",
-     "how": "Subir sobre el 1% legal hasta 0,5% extra del PEM. P = pm × O / mo. Máximos: 12.933,85 € (lote 1), 11.540,86 € (lote 2), 10.358,05 € (lote 3), 4.491,88 € (lote 4), 4.145,92 € (lote 5)."
+     "how": "Hasta 0,5% extra sobre el 1% legal del PEM; P = 15 × extra / 0,5. Máximos: 12.933,85 € (lote 1), 11.540,86 € (lote 2), 10.358,05 € (lote 3), 4.491,88 € (lote 4), 4.145,92 € (lote 5)."
     },
     {
-     "name": "Criterio medioambiental",
-     "pts": 10,
-     "kind": "juicio de valor",
-     "how": "El PCAP solo indica 10 puntos; no detalla el reparto en las páginas recibidas."
+     "name": "Inscripción en el Registro de huella de carbono",
+     "pts": 3,
+     "kind": "fórmula",
+     "how": "Inscripción acreditada a la fecha de presentación: 3 puntos; no inscripción: 0."
+    },
+    {
+     "name": "Empleo de materiales con certificación ECOLABEL o DAP",
+     "pts": 7,
+     "kind": "fórmula",
+     "how": "15%: 3; 30%: 5; 45% o más: 7; menos del 15%: 0. Debe incluirse declaración responsable."
     },
     {
      "name": "Oferta económica",
      "pts": 30,
      "kind": "fórmula",
-     "how": "El PCAP solo indica 30 puntos; no detalla la fórmula en las páginas recibidas."
+     "how": "P = 30 × (1 + log10(mo / O)); máxima puntuación a la oferta más baja sin IGIC."
     }
    ],
-   "cite": "PCAP 29–32",
+   "cite": "PCAP p.35",
    "items": [
     [
      "Juicio de valor",
-     "Criterio medioambiental: 10 puntos. El PCAP no detalla el contenido en las páginas recibidas.",
+     "Criterio medioambiental: 10 puntos. Se divide en inscripción en el Registro de huella de carbono (3 puntos) y empleo de materiales con certificación ECOLABEL o declaración ambiental (hasta 7 puntos: 15% = 3; 30% = 5; 45% = 7).",
      "PCAP 29"
     ],
     [
@@ -485,7 +491,7 @@
       ],
       [
        "Medioambiente",
-       "Criterio medioambiental de 10 puntos sin detalle en las páginas recibidas.",
+       "Criterio medioambiental de 10 puntos: 3 por inscripción en huella de carbono y 7 por materiales ECOLABEL (15% = 3; 30% = 5; 45% = 7).",
        "PCAP 29"
       ]
      ]
@@ -852,7 +858,7 @@
   },
   {
    "q": "¿Cómo se reparten los 100 puntos?",
-   "a": "70 puntos cualitativos: reducción del plazo 25, ampliación de garantía 20, control de calidad 15 y criterio medioambiental 10. La oferta económica vale 30 puntos.",
+   "a": "70 puntos cualitativos: reducción del plazo 25, ampliación de garantía 20, control de calidad 15 y criterio medioambiental 10 (huella de carbono 3 + materiales ECOLABEL 7). La oferta económica vale 30 puntos.",
    "cite": "PCAP 29"
   },
   {
@@ -877,9 +883,9 @@
    "for_whom": "Para una constructora mediana con clasificación C-9 y C-4 categoría 2, o para una UTE de constructora y especialistas en rehabilitación energética.",
    "why": "Son 11,35 M€ con IGIC en cinco lotes y puedes ganar hasta tres. Los lotes 1, 2, 3 y 5 no exigen clasificación porque quedaron desiertos, así que la barrera es la solvencia económica (1,0–3,2 M€ de facturación) y las obras similares. Se gana con 70 puntos cualitativos: reducir 2 meses el plazo (25) y ampliar 3 años la garantía (20) son los bloques que casi todos pueden ofertar, pero luego son obligación contractual. El precio solo pesa 30.",
    "bid_cost": {
-    "eur_min": 12000,
-    "eur_max": 30000,
-    "text": "Estimación: 200–400 horas de técnicos y estudio de costes de cinco lotes, visitas, memoria medioambiental y avales; no incluye la garantía definitiva."
+    "eur_min": 600,
+    "eur_max": 1500,
+    "text": "Estimación nuestra: 15–30 horas de técnico a 40–50 €/h para revisar pliegos, preparar la oferta económica de cinco lotes y las declaraciones de huella y ECOLABEL; no hay memoria técnica."
    },
    "margin": {
     "pct_min": 4,
@@ -1010,17 +1016,7 @@
     ]
    }
   ],
-  "memoria": [
-   {
-    "criterion": "Criterio medioambiental",
-    "pts": 10,
-    "limit": "",
-    "outline": [],
-    "evidence": [],
-    "tips": "El PCAP solo indica «Criterio medioambiental 10 puntos» en la p.29; no se incluyen las páginas de desarrollo, así que no se puede saber qué apartados ni qué pruebas piden. Pregunta por la Plataforma y descarga el PCAP completo antes de redactar.",
-    "cite": "PCAP 29"
-   }
-  ],
+  "memoria": [],
   "partners": {
    "needs": [
     {
@@ -1050,7 +1046,7 @@
    }
   }
  },
- "reviewed": "2026-11-29",
+ "reviewed": "2026-12-05",
  "updated": "2026-11-29",
  "files": [
   {

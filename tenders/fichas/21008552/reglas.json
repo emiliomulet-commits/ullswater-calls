@@ -70,8 +70,8 @@
    "kind": "price",
    "name": "Oferta económica",
    "pts": 55,
-   "formula": "linear_min",
-   "how": "0 puntos si ofreces el presupuesto base y 55 para la oferta más baja; reparto lineal: PE = 55 × (presupuesto base − tu oferta) / (presupuesto base − oferta más baja)",
+   "formula": "PE = P × [1 − ((OVi − OBmin)² / (PB − OBmin)²)^(1/2)]; P = 55",
+   "how": "0 puntos si OVi = PB; 55 puntos si OVi = OBmin. Fórmula del PCAP: PEi = 55 × [1 − ((OVi − OBmin)² / (PB − OBmin)²)^(1/2)]. La valoración se ajusta al segundo decimal.",
    "cite": "PCAP p.46 · PCAP p.65"
   },
   {
@@ -79,32 +79,32 @@
    "kind": "judgement",
    "name": "Memoria técnica",
    "pts": 24,
-   "how": "8 puntos de concepción y estrategia, 9 de análisis del proyecto e interferencias y 7 de unidades de obra complejas; la modificación prevista va como subapartado 1.3",
-   "cite": "PCAP p.63 · PCAP p.67"
+   "how": "1.1 Concepción, enfoque y estrategia de la obra: 8 (4+4); 1.2 Análisis del proyecto y aspectos fundamentales: 9 (5+4); 1.3 Unidades de obra más representativas o complejas y procedimiento constructivo de cada fase: 7. La modificación prevista del Anexo VIII se desarrolla en el punto 1.3.",
+   "cite": "PCAP p.60 · PCAP p.63"
   },
   {
    "id": "programa",
    "kind": "judgement",
    "name": "Programa de trabajos",
    "pts": 12,
-   "how": "6 puntos de planificación y rendimientos y 6 de lista de actividades, Gantt, espacio-tiempo, camino crítico y holguras",
-   "cite": "PCAP p.63"
+   "how": "2.1 Planificación de la obra justificando rendimientos medios: 6 (3+3); 2.2 Lista de actividades, red de precedencias, Gantt, espacio-tiempo, camino crítico, hitos y holguras: 6 (3+3).",
+   "cite": "PCAP p.60 · PCAP p.63"
   },
   {
    "id": "calidad_rams",
    "kind": "judgement",
-   "name": "Plan de calidad, medio ambiente y gestión RAMS",
+   "name": "Plan de calidad y medio ambiente. Gestión RAMS",
    "pts": 6,
-   "how": "4 puntos de plan de calidad y medio ambiente; los 2 de RAMS están en la página siguiente de la tabla, no publicada",
-   "cite": "PCAP p.63"
+   "how": "3.1 Plan de Calidad y Medio Ambiente: 4 (2 de aseguramiento de calidad y 2 de gestión ambiental); 3.2 Gestión RAMS: 2.",
+   "cite": "PCAP p.60 · PCAP p.63 · PCAP p.64"
   },
   {
-   "id": "bim",
+   "id": "seguridad_salud",
    "kind": "judgement",
-   "name": "Metodología BIM y BEP pre-contractual",
+   "name": "Medidas de Seguridad y Salud",
    "pts": 3,
-   "how": "Los 3 puntos que faltan hasta los 45 de la oferta técnica: el Anexo IX exige presentar un BEP pre-contractual con la estrategia de cada uso BIM",
-   "cite": "PCAP p.46 · PCAP p.68 · PCAP p.76"
+   "how": "4.1 Medidas de Seguridad y Salud: 3 puntos por el avance del Plan de Seguridad y Salud a desarrollar en fase de construcción.",
+   "cite": "PCAP p.60 · PCAP p.64"
   }
  ],
  "judgement_threshold": {

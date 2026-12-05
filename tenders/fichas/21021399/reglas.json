@@ -91,19 +91,53 @@
   {
    "id": "price",
    "kind": "price",
-   "name": "Precio",
-   "pts": 75,
-   "formula": "proportional",
-   "how": "El Anexo XII fija la fórmula y no viene en las páginas recibidas. Supuesto de trabajo: 75 puntos y reparto proporcional a la baja respecto de la mejor oferta.",
-   "cite": "PCAP p.10"
+   "name": "Oferta económica",
+   "pts": 50,
+   "formula": "Anexo XII por tramos: A=0,20·Bmax; C=0,50·Bmax; si Bi≤A, Pi=38,75·Bi/A; si A<Bi≤C, Pi=38,75+6,25·(Bi−A)/(C−A); si Bi>C, Pi=45+5·(Bi−C)/(Bmax−C)",
+   "how": "Hasta 50 puntos. Se toma la baja Bi respecto al presupuesto base y la baja máxima Bmax. La fórmula tiene tres tramos: hasta A, entre A y C, y por encima de C.",
+   "cite": "PCAP p.35"
   },
   {
-   "id": "memoria",
+   "id": "plazo",
+   "kind": "formula",
+   "name": "Reducción del plazo de ejecución de las obras",
+   "pts": 15,
+   "formula": "5 puntos por cada semana de reducción sobre las 12 semanas, máximo 15",
+   "how": "Hasta 15 puntos. Cada semana de reducción sobre las 12 semanas vale 5 puntos; el máximo se alcanza con 3 semanas menos.",
+   "cite": "PCAP p.37"
+  },
+  {
+   "id": "garantia",
+   "kind": "formula",
+   "name": "Aumento del plazo de garantía",
+   "pts": 10,
+   "formula": "2 puntos por cada año adicional sobre 1 año, máximo 10",
+   "how": "Hasta 10 puntos. Cada año de garantía adicional sobre el año previsto vale 2 puntos; el máximo se alcanza con 5 años más.",
+   "cite": "PCAP p.37"
+  },
+  {
+   "id": "metodologia",
    "kind": "judgement",
-   "name": "Memoria técnica",
-   "pts": 25,
-   "how": "Va en el sobre A y se valora antes de abrir el precio; el pliego limita el juicio de valor al 25 % de la puntuación total. El desglose y el índice están en el Anexo XI, que no viene en las páginas recibidas.",
-   "cite": "PCAP p.3 · PCAP p.8 · PCAP p.10"
+   "name": "Metodología y organización de la obra",
+   "pts": 16.75,
+   "how": "Criterio subjetivo del sobre A: metodología y organización de los trabajos y de los cortes de carretera e interrupciones puntuales del tráfico, sin datos del sobre B. Memoria limitada a 16 páginas A4",
+   "cite": "PCAP p.33"
+  },
+  {
+   "id": "calidad",
+   "kind": "judgement",
+   "name": "Superior calidad de los materiales, acabado y prestaciones",
+   "pts": 6.75,
+   "how": "Criterio subjetivo del sobre A: soluciones concretas sobre durabilidad y menor mantenimiento, con materiales, unidades afectadas y justificación técnica. No se valoran propuestas genéricas ni el mero cumplimiento de mínimos. Dentro de las 16 páginas A4 totales.",
+   "cite": "PCAP p.33"
+  },
+  {
+   "id": "senaletica",
+   "kind": "judgement",
+   "name": "Actuaciones adicionales sobre señalética, comunicaciones y seguridad durante la obra",
+   "pts": 1.5,
+   "how": "Criterio subjetivo del sobre A: medidas adicionales de señalización, información y seguridad, viables y concretas, que reduzcan afecciones al tráfico peatonal y rodado. Dentro de las 16 páginas A4 totales.",
+   "cite": "PCAP p.33"
   }
  ],
  "abnormal": {

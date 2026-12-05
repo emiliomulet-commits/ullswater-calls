@@ -1,0 +1,32 @@
+{
+ "id": "20909954",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 7,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "price 40 + length 15 + brinell 15 + warranty 10 + certs 20 (sin cita de puntos verificable)",
+   "ahora": "Criterios reescritos: solo se confirman puntos de precio (40) y que el bloque de fórmulas es hasta 100; el desglose 15/15/10/20 proviene de páginas (p.6–7) no incluidas en las páginas recibidas",
+   "error": "E2",
+   "cita": "PCAP p.5"
+  },
+  {
+   "campo": "criteria.length.how/options",
+   "antes": "tramos 0/5/10/15 y fórmula (longitud/máx)×15",
+   "ahora": "se mantiene criterio pero se advierte que el reparto por tramos es aproximación; la fórmula concreta y los 15 puntos no se pueden verificar en las páginas leídas",
+   "error": "E4",
+   "cita": "PCAP p.5"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "1500–4000 €",
+   "ahora": "900–2000 €: sin memoria técnica (no hay juicio de valor), solo oferta económica, fichas técnicas y certificados",
+   "error": "E6",
+   "cita": "PCAP p.5"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "20909954: OK · revisar: 9 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0009
+}
