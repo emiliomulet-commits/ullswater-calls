@@ -1,0 +1,40 @@
+{
+ "id": "21014909",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 4,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "sin criterio con kind 'price'",
+   "ahora": "criterio de precio (baja única sobre BEDEC) con 100 pts provisionales y aviso de que falta la tabla de puntos",
+   "error": "E1",
+   "cita": "PPT p.4 · PPT p.10 (fórmula de baja; tabla de puntos no localizada)"
+  },
+  {
+   "campo": "contradicciones",
+   "antes": "4 textos afirmaban que la baja decidía la puntuación y que era la única palanca cuantificable, mientras la ficha decía que no constaban criterios",
+   "ahora": "todos los textos alineados: la baja única sobre BEDEC es la fórmula documentada, pero el reparto de puntos del anexo 4 no está en las páginas leídas",
+   "error": "E7",
+   "cita": "PCAP p.10-12 · PCAP p.41"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "0",
+   "ahora": "0 (no hay criterios de juicio de valor localizados)",
+   "error": "E4",
+   "cita": "PCAP p.10-12 · PCAP p.41"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "1500-4000",
+   "ahora": "900-2500 (sin memoria técnica puntuable; visita, certificados, estudio de baja y documentación)",
+   "error": "E6",
+   "cita": "PCAP p.10-12 · PCAP p.41"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21014909: OK · revisar: 4 contradicción(es) entre documentos: revisar",
+ "segundo_intento": true,
+ "status": "corregida",
+ "cost_usd": 0.0012
+}

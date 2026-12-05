@@ -86,33 +86,11 @@
   },
   {
    "id": "deadline_reduction",
-   "kind": "choice",
+   "kind": "formula",
    "name": "Reducción del plazo de ejecución",
    "pts": 30,
-   "question": "¿En cuántos días puedes ejecutar la obra (el plazo del proyecto es de 60 días)?",
-   "options": [
-    {
-     "label": "60 días (el plazo del proyecto), sin reducción",
-     "pts": 0
-    },
-    {
-     "label": "50 días",
-     "pts": 10
-    },
-    {
-     "label": "45 días",
-     "pts": 15
-    },
-    {
-     "label": "40 días",
-     "pts": 20
-    },
-    {
-     "label": "30 días o menos",
-     "pts": 30
-    }
-   ],
-   "note": "El pliego solo dice que se da la máxima puntuación al plazo más corto y que «el resto se otorgará proporcionalmente», sin fórmula ni plazo mínimo: estos tramos son nuestra interpretación. Conviene preguntar antes de fijar el plazo.",
+   "formula": "max_shortest_rest_proportional",
+   "how": "30 puntos al plazo ofertado más corto respecto a los 60 días del proyecto; el resto se otorga proporcionalmente. El pliego no fija fórmula ni plazo mínimo, por lo que no se fijan tramos.",
    "cite": "PCAP p.11"
   }
  ],

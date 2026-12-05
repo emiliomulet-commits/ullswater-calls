@@ -1,0 +1,53 @@
+{
+ "id": "21026808",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 3,
+ "diagnostico": [
+  {
+   "campo": "criteria[1].options",
+   "antes": "Escala de 10/20 días con 10/20 puntos",
+   "ahora": "Escala 1 punto por día natural de reducción, tope 20 puntos",
+   "error": "E4",
+   "cita": "PCAP p.4"
+  },
+  {
+   "campo": "win_criteria[1].how",
+   "antes": "1 punto por día, con 20 días se agotan (sin referencia al tope de 20)",
+   "ahora": "1 punto por día natural, máximo 20 puntos (20 días); citado",
+   "error": "E4",
+   "cita": "PCAP p.4"
+  },
+  {
+   "campo": "criteria[2].name",
+   "antes": "Proximidad de la base o almacén",
+   "ahora": "Proximidad de la empresa licitadora (base/almacén)",
+   "error": "E5",
+   "cita": "PCAP p.2"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "900–2.500 €",
+   "ahora": "900–3.000 € (sin memoria técnica, pero con mediciones y presupuesto de obra pequeña)",
+   "error": "E6",
+   "cita": "PCAP p.4"
+  },
+  {
+   "campo": "textos.faq.4.a",
+   "antes": "reducción del plazo 20 puntos (1 por día natural)",
+   "ahora": "reducción del plazo 20 puntos (1 punto por día natural, máximo 20 días)",
+   "error": "E4",
+   "cita": "PCAP p.4"
+  },
+  {
+   "campo": "textos.summary.4",
+   "antes": "reducción del plazo 20 (1 punto por día natural)",
+   "ahora": "reducción del plazo 20 (1 punto por día natural, tope 20 días)",
+   "error": "E4",
+   "cita": "PCAP p.4"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21026808: OK · revisar: 9 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0005
+}

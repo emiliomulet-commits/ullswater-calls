@@ -80,7 +80,7 @@
    "name": "Oferta económica",
    "pts": 60,
    "formula": "linear_min",
-   "how": "Pti = [(precio máximo − tu precio) / (precio máximo − precio mínimo)] × 60: 0 puntos a la oferta más cara y 60 a la más barata",
+   "how": "Pti = [(PrMax − Pri) / (PrMax − Prmin)] × 60: 60 puntos a la oferta más barata, 0 a la más cara, reparto lineal entre ambas",
    "cite": "PCAP p.10"
   },
   {
@@ -113,25 +113,25 @@
   {
    "id": "warranty",
    "kind": "choice",
-   "name": "Ampliación del plazo de garantía",
+   "name": "Ampliación del plazo legal de garantía",
    "pts": 25,
    "question": "¿Cuántos meses amplías el plazo de garantía sobre los 12 legales?",
    "options": [
     {
-     "label": "Ninguna ampliación (12 meses)",
+     "label": "Sin ampliación (0 meses)",
      "pts": 0
     },
     {
-     "label": "La mitad de meses que la mejor oferta",
-     "pts": 12
+     "label": "5 meses de ampliación",
+     "pts": 12.5
     },
     {
-     "label": "Tantos meses como la mejor oferta",
+     "label": "10 meses de ampliación",
      "pts": 25
     }
    ],
-   "cite": "PCAP p.10–11",
-   "note": "La fórmula es 25 × (tus meses / los meses máximos ofertados) y el pliego no fija tope. Las opciones reflejan la posición relativa, no meses concretos."
+   "cite": "PCAP p.10",
+   "note": "Fórmula Pti = 25 × (Oi / OMax), sin tope de meses en el pliego. Las opciones son orientativas: la puntuación real depende de los meses máximos ofertados por el conjunto de licitadores."
   }
  ],
  "abnormal": {

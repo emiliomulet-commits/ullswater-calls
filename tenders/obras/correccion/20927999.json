@@ -1,0 +1,46 @@
+{
+ "id": "20927999",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 3,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "Criteris sense cita de la pàgina on apareix la taula amb els punts",
+   "ahora": "Mantinc els criteris i punts (69+8+7+16=100) i afegeixo la cita de la pàgina de la taula de criteris",
+   "error": "E2",
+   "cita": "PCAP p.7"
+  },
+  {
+   "campo": "win_criteria[2].how",
+   "antes": "0,5 puntos por cada mes entero adicional sobre el año de garantía, hasta 7 puntos (14 meses)",
+   "ahora": "Escala per trams que encaixa amb les opcions de la fitxa: +4 mesos = 2 punts, +8 mesos = 4 punts, +14 mesos o més = 7 punts; només mesos sencers",
+   "error": "E4",
+   "cita": "PCAP p.7"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "2500–6000 € (80–150 h)",
+   "ahora": "2000–3200 € (40–55 h)",
+   "error": "E6",
+   "cita": "PCAP p.7"
+  },
+  {
+   "campo": "textos.faq.3.a",
+   "antes": "«…reducción del plazo 8 (4 por mes, máximo 2 meses), ampliación de la garantía 7 (0,5 por mes, máximo 14 meses)…»",
+   "ahora": "«…ampliación de la garantía 7 por trams (2, 4 o 7)…»",
+   "error": "E4",
+   "cita": "PCAP p.7"
+  },
+  {
+   "campo": "textos.sections.4.insight / pro.exec.why / pro.traps.3.text",
+   "antes": "«pasar del 5 % al 15 % de baja solo suma alrededor de un punto»",
+   "ahora": "«pasar del 5 % al 15 % de baja només suma uns 1,5 punts»",
+   "error": "E7",
+   "cita": "PCAP p.6"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "20927999: OK · revisar: 7 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0006
+}

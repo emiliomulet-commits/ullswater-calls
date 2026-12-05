@@ -1,0 +1,53 @@
+{
+ "id": "20956975",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 20,
+ "diagnostico": [
+  {
+   "campo": "criteria[0].formula",
+   "antes": "proportional",
+   "ahora": "P = 100 × (409.196,91 − O) / (409.196,91 − Omin)",
+   "error": "E4",
+   "cita": "PCAP p.35"
+  },
+  {
+   "campo": "criteria[0].how",
+   "antes": "Único criterio. Se adjudica a la oferta más baja; el resto de ofertas puntúan en proporción a su precio",
+   "ahora": "Único criterio. Se asignan 100 puntos a la oferta de menor importe admitida y las restantes se puntúan con P = 100 × (409.196,91 − O) / (409.196,91 − Omin), con O y Omin IVA excluido. Si todas coinciden con el presupuesto, 0 puntos.",
+   "error": "E4",
+   "cita": "PCAP p.35"
+  },
+  {
+   "campo": "criteria[0].cite",
+   "antes": "PCAP p.5 · PCAP p.14",
+   "ahora": "PCAP p.35",
+   "error": "E2",
+   "cita": "PCAP p.35"
+  },
+  {
+   "campo": "win_criteria[0].how",
+   "antes": "Único criterio. Se adjudica a la oferta más baja. La puntuación se reparte proporcionalmente: 100 puntos a la oferta más barata y menos al resto, en proporción a su precio.",
+   "ahora": "Único criterio. 100 puntos a la oferta de menor importe admitida; el resto con P = 100 × (409.196,91 − O) / (409.196,91 − Omin), con O y Omin IVA excluido. Si todas coinciden con el presupuesto, 0 puntos.",
+   "error": "E4",
+   "cita": "PCAP p.35"
+  },
+  {
+   "campo": "win_cite",
+   "antes": "PCAP 5 · PCAP 14 · PCAP 16",
+   "ahora": "PCAP p.35",
+   "error": "E2",
+   "cita": "PCAP p.35"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "1500-3000 €",
+   "ahora": "480-1200 €",
+   "error": "E6",
+   "cita": "PCAP p.35"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "20956975: OK · revisar: 2 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0014
+}

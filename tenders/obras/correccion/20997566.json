@@ -1,0 +1,54 @@
+{
+ "id": "20997566",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 14,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "[]",
+   "ahora": "8 criterios con 50+10+5+5+10+10+5+5 = 100 puntos",
+   "error": "E7",
+   "cita": "PCAP p.18"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "null",
+   "ahora": "20",
+   "error": "E7",
+   "cita": "PCAP p.18"
+  },
+  {
+   "campo": "reglas.anormal",
+   "antes": "ausente",
+   "ahora": "Regla de baja anormal incluida (doble condición técnica + económica y umbrales BR/BM)",
+   "error": "E7",
+   "cita": "PCAP p.22 (ficha sections.4.items.2.1)"
+  },
+  {
+   "campo": "reglas.lotes",
+   "antes": "ausente",
+   "ahora": "5 lotes con presupuesto; cifras tomadas del resumen de la ficha (367.000–1.580.000 €, total 4,66 M€), no de la tabla del PCAP, que no aparece en las páginas leídas",
+   "error": "E1",
+   "cita": "PCAP p.6"
+  },
+  {
+   "campo": "reglas.fecha_cierre",
+   "antes": "ausente",
+   "ahora": "2027-01-11 13:00",
+   "error": "E7",
+   "cita": "ficha summary.4"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "6000–15000 €",
+   "ahora": "3500–8000 €",
+   "error": "E6",
+   "cita": "PCAP p.18"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "20997566: ERROR falta la regla de baja anormal; algún lote no tiene presupuesto; fecha de cierre no válida; el cierre no coincide con la ficha (2027-01-11); la calculadora falla: Cannot read properties of undefined (reading '0')",
+ "segundo_intento": true,
+ "status": "corrección descartada: reglas no pasan el control",
+ "cost_usd": 0.002
+}

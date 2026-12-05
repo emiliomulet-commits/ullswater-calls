@@ -53,14 +53,14 @@
  "verdict": {
   "opportunity": "media",
   "difficulty": "baja",
-  "text": "PARA QUIÉN: constructoras locales o de la comarca con solvencia de unos 324.000 € y experiencia en urbanización, pavimentos y obras deportivas o de piscinas. Se gana con una oferta económica ajustada y un plazo de ejecución corto (hay que bajar de los 3 meses), con una memoria técnica sencilla. El riesgo principal es que el PCAP y los anexos publicados no concretan la solvencia, los criterios ni el plazo de presentación: todo remite a apartados del Anexo I que no están en los documentos revisados. Para una pyme sin experiencia en piscinas, la vía realista es la subcontrata de la constructora que gane."
+  "text": "PARA QUIÉN: constructoras locales o de la comarca con solvencia de unos 324.000 € y experiencia en urbanización, pavimentos y obras deportivas o de piscinas. Se gana con una oferta económica ajustada (30 puntos), una memoria técnica que convenza (45 puntos) y mejoras automáticas en materiales y penalidades (25 puntos). El riesgo principal es la memoria: hay que superar el 50 % de 45 puntos (22,5) para seguir. Para una pyme sin experiencia en piscinas, la vía realista es la subcontrata de la constructora que gane."
  },
  "summary": [
   "El Ayuntamiento de Alcàntera de Xúquer contrata la reforma de la urbanización de la piscina de verano: pavimentos, drenaje, zonas splash, almacén, vestuarios y sala de máquinas.",
   "Presupuesto de ejecución material: 272.671,05 €. Con 13 % de gastos generales y 6 % de beneficio industrial, el valor estimado es 324.478,55 € sin IVA; con el 21 % de IVA, 392.619,05 €.",
   "Plazo de ejecución: 3 meses. Sin revisión de precios. Sin garantía provisional. Garantía definitiva del 5 % (más otro 5 % si la oferta es anormalmente baja).",
   "No se exige clasificación (el valor estimado queda por debajo de 500.000 €), aunque el proyecto propone la clasificación G-6 categoría 2 para facilitar la licitación.",
-  "Los criterios de adjudicación y la solvencia concreta se remiten a apartados del Anexo I del PCAP que no vienen en los documentos revisados: hay que consultarlos antes de ofertar.",
+  "Criterios: memoria técnica 45 puntos (con umbral de 22,5), provisión de materiales 15, incremento de penalidades 10 y baja económica 30. Total 100 puntos.",
   "El cierre del plazo es el 28 de diciembre de 2026 a las 23:59, solo por la Plataforma de Contratación del Sector Público."
  ],
  "max_lots_per_bidder": 1,
@@ -212,22 +212,70 @@
    "h": "Cómo se gana",
    "criteria": [
     {
-     "name": "Oferta económica",
-     "pts": 100,
+     "name": "Memoria: Descripción de la organización y desarrollo de las obras que se licitan",
+     "pts": 10,
+     "kind": "juicio de valor",
+     "how": "Baremo 8+2; límite 5 páginas."
+    },
+    {
+     "name": "Memoria: Planificación temporal de las obras mediante diagrama de Gantt",
+     "pts": 3,
+     "kind": "juicio de valor",
+     "how": "Hasta 3; límite 1 página."
+    },
+    {
+     "name": "Memoria: Análisis de las particularidades de la obra que se licita",
+     "pts": 20,
+     "kind": "juicio de valor",
+     "how": "Hasta 20; límite 5 páginas."
+    },
+    {
+     "name": "Memoria: Implantación de fases de obra, circulaciones, etc.",
+     "pts": 6,
+     "kind": "juicio de valor",
+     "how": "Hasta 6; límite 2 páginas."
+    },
+    {
+     "name": "Memoria: Programa de actuaciones medioambientales",
+     "pts": 3,
+     "kind": "juicio de valor",
+     "how": "Hasta 3."
+    },
+    {
+     "name": "Memoria: Seguridad y salud",
+     "pts": 3,
+     "kind": "juicio de valor",
+     "how": "Hasta 3."
+    },
+    {
+     "name": "Provisión de materiales",
+     "pts": 15,
      "kind": "fórmula",
-     "how": "El PCAP no concreta los puntos ni la fórmula en las páginas revisadas; remite al apartado L.1 del Anexo I, que no viene. Lo habitual es que el precio sea el criterio principal y que el plazo de ejecución (mejora sobre los 3 meses) puntúe como criterio automático."
+     "how": "Hasta 15; Anexo III."
+    },
+    {
+     "name": "Incremento de penalidades por día de retraso",
+     "pts": 10,
+     "kind": "fórmula",
+     "how": "Hasta 10."
+    },
+    {
+     "name": "Baja de la oferta económica",
+     "pts": 30,
+     "kind": "fórmula",
+     "how": "Hasta 30; baja económica."
     }
    ],
-   "cite": "PCAP 8",
+   "cite": "ANX2 p.8",
    "items": [
     [
      "Juicio de valor",
-     "El PCAP describe 3 sobres, lo que supone que hay criterios de juicio de valor, pero no los concreta: remite al apartado L.1 del Anexo I, que no viene.",
+     "Juicio de valor: memoria técnica de ejecución, hasta 45 puntos, con desglose 10+3+20+6+3+3. Se presenta en el sobre 2.",
      "PCAP 8 · PCAP 12–13"
     ],
     [
      "Baja anormal",
-     "Se aplica el artículo 85 del Reglamento General de la LCAP si el único criterio es el precio, o el artículo 149 LCSP si hay varios. El umbral concreto está en el apartado L.3 del Anexo I, que no viene.",
+     "Criterios automáticos: provisión de materiales 15 puntos, incremento de penalidades por retraso 10 puntos y baja económica 30 puntos. Total 55 puntos.",
      "PCAP 8–9"
     ],
     [
@@ -236,7 +284,7 @@
      "PCAP 8"
     ]
    ],
-   "insight": "Con los documentos revisados no se puede saber dónde se decide la adjudicación: falta el apartado L del Anexo I. Por la práctica habitual en obras de este tamaño, el precio pesará la mayor parte y el plazo de ejecución ofertado puede ser el segundo criterio. Hay que descargar el Anexo I completo antes de preparar la oferta."
+   "insight": "La adjudicación se decide sobre 100 puntos: 45 de memoria técnica (con umbral de 22,5) y 55 automáticos (15 materiales, 10 penalidades y 30 baja). La memoria es decisiva; el precio solo pesa 30. Antes de ofertar, revisa el Anexo III para el compromiso de materiales."
   },
   {
    "key": "when",
@@ -376,7 +424,7 @@
    "items": [
     [
      "Criterios de adjudicación",
-     "El PCAP remite los criterios y los puntos al apartado L.1 del Anexo I, que no viene en los documentos revisados. No se pueden saber los criterios ni sus pesos.",
+     "Criterios del Anexo I, apartado L: memoria técnica 45 puntos (10+3+20+6+3+3) y automáticos 55 puntos (materiales 15, penalidades 10, baja económica 30). Total 100.",
      "PCAP 8"
     ],
     [
@@ -400,12 +448,12 @@
      "Anuncio"
     ]
    ],
-   "advice": "Antes de ofertar, descarga el Anexo I completo desde la Plataforma: contiene la solvencia, los criterios, el plazo y el número de lotes. Sin él no se puede preparar una oferta fiable. Si el Anexo I no está publicado, pregunta por la Plataforma."
+   "advice": "Prepara la memoria técnica con los límites de páginas: 5 para 1.1, 1 para 1.2, 5 para 1.3 y 2 para 1.4. Supera el umbral de 22,5 puntos. Para los automáticos, revisa el Anexo III de materiales y calcula la baja económica."
   }
  ],
  "headline": "324.000 € para reformar la piscina de verano de Alcàntera",
  "headline_em": "reformar la piscina de verano",
- "lede": "El Ayuntamiento de Alcàntera de Xúquer licita la reforma de la urbanización de la piscina de verano: 324.478,55 € sin IVA y 3 meses de obra. No exige clasificación, pero los criterios están en un anexo que falta.",
+ "lede": "El Ayuntamiento de Alcàntera de Xúquer licita la reforma de la urbanización de la piscina de verano: 324.478,55 € sin IVA y 3 meses de obra. No exige clasificación. Se adjudica por 100 puntos: 45 de memoria técnica, 15 de materiales, 10 de penalidades y 30 de baja económica.",
  "crumbs": "Licitaciones › España › Ayuntamientos › Comunidad Valenciana",
  "obras": {
   "who": [
@@ -669,7 +717,7 @@
   },
   {
    "q": "¿Cómo se reparten los puntos?",
-   "a": "El PCAP no lo concreta: remite al apartado L.1 del Anexo I, que no viene en los documentos revisados. Hay 3 sobres, así que hay criterios de juicio de valor, pero no se pueden saber sus pesos.",
+   "a": "Memoria técnica 45 puntos (10+3+20+6+3+3) y criterios automáticos 55 puntos: provisión de materiales 15, incremento de penalidades 10 y baja económica 30. Total 100.",
    "cite": "PCAP 8"
   },
   {
@@ -707,11 +755,11 @@
   "exec": {
    "go": "depende",
    "for_whom": "Es un «sí» para constructoras locales con solvencia de unos 324.000 € y experiencia en urbanización o piscinas; un «no» para empresas de fuera sin experiencia en obra deportiva.",
-   "why": "Es una obra pequeña (324.478,55 € sin IVA) y de plazo corto (3 meses), sin revisión de precios, lo que limita el riesgo de materiales. La competencia será local y el precio pesará mucho. El riesgo principal es que los documentos publicados no incluyen el Anexo I con los criterios, la solvencia y el plazo: sin él no se puede preparar una oferta fiable.",
+   "why": "Es una obra pequeña (324.478,55 € sin IVA) y de plazo corto (3 meses), sin revisión de precios. La competencia será local. La memoria técnica vale 45 puntos y tiene umbral de 22,5; el precio solo 30. El riesgo principal es no superar el umbral técnico o pasarse de páginas.",
    "bid_cost": {
-    "eur_min": 1500,
-    "eur_max": 4000,
-    "text": "Estimación: 40–80 horas de técnicos para visitar la obra, medir y preparar la oferta, más el coste de la garantía definitiva (5 % de 324.478,55 € = 16.223,93 €) si se gana."
+    "eur_min": 1800,
+    "eur_max": 4500,
+    "text": "Estimación nuestra: memoria de 13-20 páginas (5+1+5+2 más apartados 1.5 y 1.6) a 6-10 h/página y 40-60 €/h, más visita y estudio de precios. No incluye la garantía definitiva (5 % = 16.223,93 €)."
    },
    "margin": {
     "pct_min": 4,
@@ -719,14 +767,14 @@
     "text": "Estimación: margen bruto habitual en obra municipal pequeña, depende de la baja que se oferte y del precio de los pavimentos y juegos splash."
    },
    "top_risks": [
-    "Falta el Anexo I con los criterios, la solvencia y el plazo: hay que descargarlo antes de ofertar",
+    "No superar el umbral de 22,5 puntos de la memoria técnica",
     "Penalidades por retraso no concretadas en las páginas revisadas",
     "Obligación de folleto informativo a los vecinos y de maquinaria de bajas emisiones"
    ],
    "plan": [
     {
      "when": "2026-12-04",
-     "what": "Descargar el Anexo I completo de la Plataforma y revisar criterios, solvencia y plazo"
+     "what": "Revisar el Anexo I (criterios) y el Anexo III (materiales) antes de preparar la memoria"
     },
     {
      "when": "2026-12-07",
@@ -758,7 +806,7 @@
    {
     "level": "rojo",
     "h": "Falta el Anexo I",
-    "text": "El PCAP remite la solvencia, los criterios y el plazo al Anexo I, que no viene en los documentos revisados. Sin él no se puede saber si tu empresa cumple ni cuántos puntos da cada cosa.",
+    "text": "La memoria técnica tiene límites de páginas: 5 para 1.1, 1 para 1.2, 5 para 1.3 y 2 para 1.4. Lo que pase de ahí no se valora. Además, hay que superar 22,5 puntos sobre 45 para seguir.",
     "cite": "PCAP 8 · PCAP 21"
    },
    {
@@ -884,7 +932,102 @@
     ]
    }
   ],
-  "memoria": [],
+  "memoria": [
+   {
+    "criterion": "Memoria: Descripción de la organización y desarrollo de las obras que se licitan",
+    "pts": 10,
+    "limit": "5 páginas",
+    "outline": [
+     "Recursos humanos y maquinaria",
+     "Equipos específicos y personal técnico",
+     "Adecuación a partidas significativas",
+     "Medidas innovadoras o sostenibles",
+     "Organización y desarrollo de la obra"
+    ],
+    "evidence": [
+     "Memoria técnica",
+     "Relación de medios",
+     "Fichas de equipos",
+     "Medidas sostenibles"
+    ]
+   },
+   {
+    "criterion": "Memoria: Planificación temporal de las obras mediante diagrama de Gantt",
+    "pts": 3,
+    "limit": "1 página",
+    "outline": [
+     "Diagrama de Gantt",
+     "Recursos por fase",
+     "Hitos y plazos"
+    ],
+    "evidence": [
+     "Gantt",
+     "Planificación de recursos"
+    ]
+   },
+   {
+    "criterion": "Memoria: Análisis de las particularidades de la obra que se licita",
+    "pts": 20,
+    "limit": "5 páginas",
+    "outline": [
+     "Particularidades de la obra",
+     "Problemas previsibles",
+     "Soluciones propuestas",
+     "Riesgos y medidas"
+    ],
+    "evidence": [
+     "Análisis técnico",
+     "Plan de contingencia"
+    ]
+   },
+   {
+    "criterion": "Memoria: Implantación de fases de obra, circulaciones, etc.",
+    "pts": 6,
+    "limit": "2 páginas",
+    "outline": [
+     "Métodos de ejecución",
+     "Fases de obra",
+     "Circulaciones y accesos",
+     "Seguridad y funcionalidad",
+     "Minimizar interrupción a residentes"
+    ],
+    "evidence": [
+     "Plan de implantación",
+     "Esquemas de fases"
+    ]
+   },
+   {
+    "criterion": "Memoria: Programa de actuaciones medioambientales",
+    "pts": 3,
+    "limit": "",
+    "outline": [
+     "Sistema de gestión ambiental",
+     "Medidas ambientales",
+     "Programa de vigilancia",
+     "Identificación de impactos",
+     "Medidas correctoras",
+     "Certificados"
+    ],
+    "evidence": [
+     "Certificados ambientales",
+     "Programa de vigilancia"
+    ]
+   },
+   {
+    "criterion": "Memoria: Seguridad y salud",
+    "pts": 3,
+    "limit": "",
+    "outline": [
+     "Plan de seguridad y salud",
+     "Riesgos laborales",
+     "Medidas preventivas",
+     "Coordinación"
+    ],
+    "evidence": [
+     "Plan de seguridad y salud"
+    ]
+   }
+  ],
   "partners": {
    "needs": [
     {
@@ -914,7 +1057,7 @@
    }
   }
  },
- "reviewed": "2026-12-02",
+ "reviewed": "2026-12-05",
  "updated": "2026-11-30",
  "files": [
   {

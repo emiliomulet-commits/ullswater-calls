@@ -1,0 +1,61 @@
+{
+ "id": "21048312",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 21,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "citas «PCAP p.22» para precio, garantía, experiencia y mejoras, página no incluida en las páginas leídas",
+   "ahora": "se mantiene el desglose 25/10/10/10/10/10/25 pero citado donde sí consta el reparto: PCAP p.19 (memoria 25 por lote y sobre B 75 por lote); las escalas internas quedan marcadas como no localizadas",
+   "error": "E1",
+   "cita": "PCAP p.19"
+  },
+  {
+   "campo": "criteria[price]",
+   "antes": "how y note decían que la fórmula estaba en el cuadro no recibido, sin citar el agregado",
+   "ahora": "se conserva el criterio de precio con 25 pts (encaja con los 75 automáticos de p.19 y con las mejoras del anexo X) y se advierte de que la fórmula exacta y el desglose de esos 75 puntos no constan en las páginas leídas",
+   "error": "E1",
+   "cita": "PCAP p.19"
+  },
+  {
+   "campo": "criteria[improvements]",
+   "antes": "«Mejoras según anexo X (máximo)» sin referencia verificable",
+   "ahora": "10 pts coherentes con el anexo X (1,5 pts/fanal hasta 3, 1,5 por las dos banques, 0,5 por las dos fuentes y el bloque de documentación y difusión)",
+   "error": "E5",
+   "cita": "PCAP p.66"
+  },
+  {
+   "campo": "memoria",
+   "antes": "cite «PCAP 19 · PCAP 22»",
+   "ahora": "cite «PCAP p.19»; 25 pts y máximo de 10 páginas DIN A4 por lote, Arial 11, interlineado sencillo",
+   "error": "E2",
+   "cita": "PCAP p.19"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "25",
+   "ahora": "25 (solo la memoria es juicio de valor; el resto es automático de sobre B)",
+   "error": "E3",
+   "cita": "PCAP p.19"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "4.000–9.000 €",
+   "ahora": "1.500–5.000 €",
+   "error": "E6",
+   "cita": "PCAP p.19"
+  },
+  {
+   "campo": "errors",
+   "antes": "",
+   "ahora": "No se ha localizado la tabla de criterios con sus escalas (cuadro de características, p.22) en las páginas leídas: se conserva el reparto de la ficha anterior porque cuadra con los 75/25 de la p.19, pero hay que confirmarlo con el cuadro",
+   "error": "E1",
+   "cita": "PCAP p.19"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21048312: OK · revisar: 5 contradicción(es) entre documentos: revisar",
+ "segundo_intento": true,
+ "status": "corregida",
+ "cost_usd": 0.0035
+}

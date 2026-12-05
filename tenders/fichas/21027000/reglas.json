@@ -69,10 +69,10 @@
    "kind": "price",
    "name": "Oferta económica",
    "pts": 100,
-   "formula": "proportional",
-   "how": "PE = 100 × (1 − ((Bmax − Bi)² / Bmax²)): cero puntos si ofreces el presupuesto base, 100 a la mayor baja, y el resto cae muy rápido (la mitad de la mayor baja da 75 puntos)",
+   "formula": "quadratic",
+   "how": "PE = 100 × (1 − ((Bmax − Bi)² / Bmax²)): cero puntos si ofreces el presupuesto base, 100 a la mayor baja, y el resto cae muy rápido (la mitad de la mayor baja da 75 puntos).",
    "cite": "PCAP p.16–17 · ANX p.14–15",
-   "note": "El PCAP p.16 dice «se ponderarán proporcionalmente», pero la fórmula publicada en el ANX p.15 y en el PPT p.14 es cuadrática. El motor debe usar la cuadrática."
+   "note": "El PCAP p.16 dice «se ponderarán proporcionalmente», pero la fórmula publicada en el ANX p.14–15 y en el PPT p.14 es cuadrática. El motor debe usar la cuadrática."
   }
  ],
  "abnormal": {

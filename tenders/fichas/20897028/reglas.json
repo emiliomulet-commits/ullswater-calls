@@ -116,47 +116,135 @@
    "kind": "price",
    "name": "Oferta económica (lote 1)",
    "pts": 43,
-   "formula": "proportional",
-   "how": "Hasta 43 puntos por la baja sobre el presupuesto base; el pliego no detalla la fórmula en las páginas recibidas",
-   "cite": "PPT p.20"
+   "formula": "Pi = 43 x (Bi / Bmax)",
+   "how": "Baja sobre el presupuesto base (IVA excluido); Bi = baja del licitador; Bmax = mayor baja admitida.",
+   "cite": "PCAP p.87 · PPT p.20"
   },
   {
    "id": "warranty_l1",
    "kind": "choice",
    "name": "Ampliación del plazo de garantía (lote 1)",
    "pts": 8,
-   "question": "¿Cuánto amplías el plazo de garantía de las obras?",
+   "question": "¿Cuántos años completos adicionales de garantía ofreces?",
    "options": [
     {
      "label": "Sin ampliación",
      "pts": 0
     },
     {
-     "label": "Ampliación intermedia",
+     "label": "1 año",
+     "pts": 1
+    },
+    {
+     "label": "2 años",
+     "pts": 2
+    },
+    {
+     "label": "3 años",
+     "pts": 3
+    },
+    {
+     "label": "4 años",
      "pts": 4
     },
     {
-     "label": "Ampliación máxima",
+     "label": "5 años",
+     "pts": 5
+    },
+    {
+     "label": "6 años",
+     "pts": 6
+    },
+    {
+     "label": "7 años",
+     "pts": 7
+    },
+    {
+     "label": "8 años",
      "pts": 8
     }
    ],
-   "cite": "PPT p.21"
+   "cite": "PCAP p.87 · PPT p.21"
   },
   {
-   "id": "anteproyecto",
+   "id": "anteproyecto_1",
    "kind": "judgement",
-   "name": "Anteproyecto (lote 1)",
-   "pts": 30,
-   "how": "Memoria y anejos, planos y análisis de mediciones y presupuesto de referencia; umbral mínimo no detallado en las páginas recibidas",
-   "cite": "PPT p.14–16 · PPT p.19"
+   "name": "Profundidad, claridad, exposición y detalle del documento y grado de avance respecto al proyecto de ejecución",
+   "pts": 10,
+   "how": "Subcriterio del anteproyecto.",
+   "cite": "PCAP p.83 · PPT p.19–20"
   },
   {
-   "id": "proceso",
+   "id": "anteproyecto_2",
    "kind": "judgement",
-   "name": "Proceso constructivo y programa de trabajos (lote 1)",
-   "pts": 19,
-   "how": "Memoria constructiva, programa de trabajos y medidas para minimizar las interferencias con la EDAR; umbral mínimo no detallado",
-   "cite": "PPT p.16–19"
+   "name": "Trabajos de campo para comprobación y verificación de la documentación de ACOSOL (mediciones, patologías, elementos estructurales, accesos e interferencias)",
+   "pts": 2,
+   "how": "Subcriterio del anteproyecto.",
+   "cite": "PCAP p.83 · PPT p.19–20"
+  },
+  {
+   "id": "anteproyecto_3",
+   "kind": "judgement",
+   "name": "Calidad y optimización de la solución propuesta (durabilidad, estanqueidad, evacuación de pluviales, seguridad, mantenibilidad, accesibilidad e iluminación natural)",
+   "pts": 2.5,
+   "how": "Subcriterio del anteproyecto.",
+   "cite": "PCAP p.83 · PPT p.19–20"
+  },
+  {
+   "id": "anteproyecto_4",
+   "kind": "judgement",
+   "name": "Planificación y fases de ejecución; estrategia para minimizar afecciones al edificio de pretratamiento",
+   "pts": 3.5,
+   "how": "Subcriterio del anteproyecto.",
+   "cite": "PCAP p.83 · PPT p.20"
+  },
+  {
+   "id": "anteproyecto_5",
+   "kind": "judgement",
+   "name": "Desarrollo y claridad del presupuesto; comprobación y justificación de mediciones y coherencia entre documentos",
+   "pts": 6,
+   "how": "Subcriterio del anteproyecto.",
+   "cite": "PCAP p.83 · PPT p.20"
+  },
+  {
+   "id": "anteproyecto_6",
+   "kind": "judgement",
+   "name": "Desarrollo y claridad de los planos (estado actual y reformado, plantas, secciones, detalles, apoyos, canalones, encuentros, remates y fijaciones)",
+   "pts": 6,
+   "how": "Subcriterio del anteproyecto.",
+   "cite": "PCAP p.83 · PPT p.20"
+  },
+  {
+   "id": "proceso_1",
+   "kind": "judgement",
+   "name": "Desarrollo del proceso constructivo, descripción de actividades, especificidad y coherencia con el plazo",
+   "pts": 5,
+   "how": "Subcriterio del proceso constructivo y programa de trabajos.",
+   "cite": "PCAP p.84 · PPT p.20"
+  },
+  {
+   "id": "proceso_2",
+   "kind": "judgement",
+   "name": "Análisis de condicionantes externos (climatológicos, servicios afectados, movilidad en la EDAR) evitando paradas",
+   "pts": 4,
+   "how": "Subcriterio del proceso constructivo y programa de trabajos.",
+   "cite": "PCAP p.84 · PPT p.20"
+  },
+  {
+   "id": "proceso_3",
+   "kind": "judgement",
+   "name": "Programa de trabajos: claridad, coherencia con el plazo y estudio de rendimientos y equipos",
+   "pts": 7,
+   "how": "Subcriterio del proceso constructivo y programa de trabajos.",
+   "cite": "PCAP p.84 · PPT p.20"
+  },
+  {
+   "id": "proceso_4",
+   "kind": "judgement",
+   "name": "Evaluación de necesidades de materiales y equipos, fuentes de suministro, proveedores/fabricantes y garantía de suministro",
+   "pts": 3,
+   "how": "Subcriterio del proceso constructivo y programa de trabajos.",
+   "cite": "PCAP p.84 · PPT p.20"
   }
  ],
  "criteria_lot2": [

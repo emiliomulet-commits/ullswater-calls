@@ -1,0 +1,46 @@
+{
+ "id": "21025919",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 3,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "price 20, streetlight 40, extra_pavement 40",
+   "ahora": "se mantienen los mismos criterios y puntos (no se ha localizado en las páginas recibidas la tabla con los 100 puntos)",
+   "error": "E1",
+   "cita": "PCAP p.10 (no aportada)"
+  },
+  {
+   "campo": "criteria[extra_pavement]",
+   "antes": "opciones con pts 10/20/40 y nota asumiendo 400 m²",
+   "ahora": "opciones sin inventar topes: se indica que los puntos reales son 40 × (Mi/Mmáx); las opciones son escenarios, con nota explícita",
+   "error": "E8(criterio automático con puntos inventados en opciones)",
+   "cita": "PCAP p.9–11"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "0",
+   "ahora": "0",
+   "error": "",
+   "cita": "PCAP p.10"
+  },
+  {
+   "campo": "memoria",
+   "antes": "[]",
+   "ahora": "[] (no hay juicio de valor ni memoria técnica según la ficha; sin páginas en el pliego)",
+   "error": "",
+   "cita": "PCAP p.10"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "1200–2500 €",
+   "ahora": "900–3000 €",
+   "error": "E6 (estaba bajo el rango; se ajusta a la tabla para hasta 10 páginas)",
+   "cita": "guía G8"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21025919: OK · revisar: 6 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0006
+}

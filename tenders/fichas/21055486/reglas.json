@@ -82,31 +82,59 @@
    "name": "Oferta económica",
    "pts": 88.5,
    "formula": "linear_min",
-   "how": "0 puntos si ofreces el presupuesto base; la puntuación es 88,5 × (% de tu baja ÷ K), donde K es el mayor de estos dos valores: la baja del artículo 85 del RGLCAP o la baja de la mejor oferta",
+   "how": "Puntos = 88,5 × (% de tu baja ÷ K), donde K es el mayor de estos dos valores: la baja del artículo 85 del RGLCAP o la baja de la mejor oferta. 0 puntos si ofreces el presupuesto base.",
    "cite": "PCAP p.5"
   },
   {
-   "id": "survey",
+   "id": "survey_study",
    "kind": "choice",
-   "name": "Levantamiento taquimétrico de la zona",
-   "pts": 7.5,
-   "question": "¿Qué parte del trabajo topográfico puedes comprometer?",
+   "name": "Estudio topográfico y comprobación del trazado y cotas de la nueva red de saneamiento y drenaje",
+   "pts": 2.5,
+   "question": "¿Te comprometes a realizar el estudio topográfico y la comprobación del trazado y cotas de la nueva red de saneamiento y drenaje?",
    "options": [
     {
-     "label": "Ninguna",
+     "label": "No me comprometo",
      "pts": 0
     },
     {
-     "label": "Una de las tres partes (estudio, equipo o levantamiento)",
+     "label": "Sí, me comprometo",
      "pts": 2.5
+    }
+   ],
+   "cite": "PCAP p.5"
+  },
+  {
+   "id": "survey_equipment",
+   "kind": "choice",
+   "name": "Disponibilidad completa de equipo topográfico",
+   "pts": 2.5,
+   "question": "¿Dispones de equipo topográfico propio completo para la obra?",
+   "options": [
+    {
+     "label": "No",
+     "pts": 0
     },
     {
-     "label": "Dos de las tres partes",
-     "pts": 5
+     "label": "Sí, disponibilidad completa",
+     "pts": 2.5
+    }
+   ],
+   "cite": "PCAP p.5"
+  },
+  {
+   "id": "survey_fieldwork",
+   "kind": "choice",
+   "name": "Levantamiento taquimétrico de la zona afectada (incluidos servicios urbanos) antes, después, durante y al final de las obras",
+   "pts": 2.5,
+   "question": "¿Te comprometes al levantamiento taquimétrico de la zona afectada, con servicios urbanos, antes, después, durante y al final de las obras?",
+   "options": [
+    {
+     "label": "No me comprometo",
+     "pts": 0
     },
     {
-     "label": "Las tres: estudio topográfico y cotas de la red de saneamiento, equipo topográfico propio y levantamiento antes, durante y al final",
-     "pts": 7.5
+     "label": "Sí, me comprometo",
+     "pts": 2.5
     }
    ],
    "cite": "PCAP p.5"
@@ -114,20 +142,16 @@
   {
    "id": "dossier",
    "kind": "choice",
-   "name": "Dossier o informe final de obra",
+   "name": "Entrega de dossier o informe de documentación final de obra",
    "pts": 4,
-   "question": "¿Puedes entregar el documento final de obra completo?",
+   "question": "¿Entregarás el documento final de obra completo (reportaje fotográfico diario, dosier de ensayos y certificados, planos As Built en MicroStation y PDF, e informe final de gestión de RCD)?",
    "options": [
     {
      "label": "No me comprometo",
      "pts": 0
     },
     {
-     "label": "Parcialmente (dos de los cuatro documentos)",
-     "pts": 2
-    },
-    {
-     "label": "Completo: fotos diarias, dosier de ensayos y certificados, planos As Built en MicroStation y PDF e informe final de residuos",
+     "label": "Sí, completo",
      "pts": 4
     }
    ],

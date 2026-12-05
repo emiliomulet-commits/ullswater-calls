@@ -39,7 +39,7 @@
  "verdict": {
   "opportunity": "media",
   "difficulty": "alta",
-  "text": "PARA QUIÉN: constructora o editora con clasificación C-4 cat. 4 e I-6 cat. 3, más J-2 cat. 4 y J-4 cat. 2, y un equipo con experiencia en obras de reforma de hospitales con quirófanos (o una UTE que las sume). Se gana con el precio (65 puntos, fórmula inversa pura) y con las rebajas de plazo y ampliación de garantía (10+10), que casi todos ofertarán al máximo, así que el margen real está en ajustar la baja sin caer en anormalidad (más del 20 % bajo la media o más del 25 % bajo el presupuesto, PCAP 14). El riesgo principal: obra en un hospital en funcionamiento, con turnos nocturnos y festivos a petición del responsable del contrato, penalidad de hasta el 20 % del coste de la obra y sin revisión de precios. Descartable para una pyme sin clasificación: es obligatoria y no se sustituye por solvencia cuando se tiene la clasificación exigida."
+  "text": "PARA QUIÉN: constructora o editora con clasificación C-4 cat. 4 e I-6 cat. 3, más J-2 cat. 4 y J-4 cat. 2, y un equipo con experiencia en obras de reforma de hospitales con quirófanos (o una UTE que las sume). Se gana con el precio (65 puntos, fórmula lineal entre la mejor oferta y el presupuesto base) y con las rebajas de plazo y ampliación de garantía (10+10), que casi todos ofertarán al máximo, así que el margen real está en ajustar la baja sin caer en anormalidad (más del 20 % bajo la media o más del 25 % bajo el presupuesto, PCAP 14). El riesgo principal: obra en un hospital en funcionamiento, con turnos nocturnos y festivos a petición del responsable del contrato, penalidad de hasta el 20 % del coste de la obra y sin revisión de precios. Descartable para una pyme sin clasificación: es obligatoria y no se sustituye por solvencia cuando se tiene la clasificación exigida."
  },
  "summary": [
   "La Fundación para la Investigación Biomédica del Hospital Universitario La Paz (FIBHULP) contrata la redacción del proyecto, la dirección y las obras de reforma de la antigua zona quirúrgica de Traumatología (623,79 m², planta 4ª) para la nueva Unidad de Diagnóstico Rápido e Investigación de Cáncer de Pulmón.",
@@ -237,25 +237,25 @@
      "name": "Oferta económica",
      "pts": 65,
      "kind": "fórmula",
-     "how": "Fórmula inversa: P = M × (Pm / Po), con M = 65, Pm = importe de la oferta más económica y Po = la oferta valorada. 65 puntos a la más barata; 0 puntos si coincides con el presupuesto base."
+     "how": "P = 65 × (PB − Po) / (PB − Pm). PB = presupuesto base; Pm = oferta más baja; Po = oferta valorada. 65 puntos a la más baja y 0 a la que coincida con el presupuesto base."
     },
     {
      "name": "Reducción del plazo de ejecución de la obra",
      "pts": 10,
      "kind": "fórmula",
-     "how": "2,5 puntos por cada semana completa de reducción, máximo 4 semanas = 10 puntos. El plazo reducido es contractual y de obligado cumplimiento."
+     "how": "2,5 puntos por cada semana completa de reducción, máximo 4 semanas = 10 puntos. El plazo reducido es contractual."
     },
     {
      "name": "Ampliación del plazo de garantía",
      "pts": 10,
      "kind": "fórmula",
-     "how": "Hasta 24 meses adicionales en cada supuesto: 5 puntos para defectos de acabados y 5 para habitabilidad, de forma proporcional (meses ofertados / 24 × 5)."
+     "how": "5 puntos para defectos de acabados y 5 para habitabilidad, de forma proporcional (meses ofertados / 24 × 5) en cada supuesto."
     },
     {
      "name": "Certificados de calidad",
      "pts": 6,
      "kind": "fórmula",
-     "how": "2 puntos por cada certificado de calidad otorgado por organismo acreditador, más allá del primero (es decir, 2 puntos con el segundo, hasta 6 con el cuarto)."
+     "how": "2 puntos por cada certificado de calidad otorgado por organismo acreditador, exigiendo más de uno; dos certificados = 4 puntos y tres o más = 6."
     },
     {
      "name": "Cumplimiento ODS",
@@ -270,7 +270,7 @@
      "how": "5 puntos si la empresa tiene la condición de centro especial de empleo; 0 si no."
     }
    ],
-   "cite": "PCAP 11–14 · PCAP 69",
+   "cite": "PCAP p.11–13",
    "items": [
     [
      "Juicio de valor",
@@ -289,11 +289,11 @@
     ],
     [
      "Criterios de calidad en la solicitud",
-     "El pliego cita los certificados de calidad con el criterio «más de 1»: hay ambigüedad sobre si el primero puntúa; lo interpretamos como 2 puntos desde el segundo certificado.",
+     "El pliego exige «más de 1» certificado y otorga 2 puntos por cada uno hasta 6: interpretamos 4 puntos con dos certificados y 6 con tres o más; conviene aclararlo si solo tienes dos.",
      "PCAP 12"
     ]
    ],
-   "insight": "Como no hay juicio de valor, todo depende de números. Los 35 puntos de compromisos (plazo + garantía) los obtendrá casi todo el mundo al máximo, y los certificados de calidad y las medidas ODS, también quien tenga ISO y procedimientos. Por tanto, la adjudicación se decide en el precio (65 puntos) dentro del margen de baja anormal: más del 20 % bajo la media o más del 25 % bajo el presupuesto."
+   "insight": "Como no hay juicio de valor, todo depende de números. Los 20 puntos de plazo y garantía los obtendrá casi todo el mundo al máximo, y los 15 de certificados de calidad, medidas ODS y centro especial de empleo, también quien tenga ISO y procedimientos. Por tanto, la adjudicación se decide en el precio (65 puntos) dentro del margen de baja anormal: más del 20 % bajo la media o más del 25 % bajo el presupuesto."
   },
   {
    "key": "when",
@@ -474,7 +474,7 @@
     ],
     [
      "Criterio de certificados de calidad",
-     "Dice «más de 1 Certificados de Calidad» y otorga 2 puntos por cada uno: no está claro si el primer certificado puntúa.",
+     "Dice «más de 1 Certificados de Calidad» y otorga 2 puntos por cada uno hasta 6: interpretamos 4 puntos con dos certificados y 6 con tres o más.",
      "PCAP 12"
     ],
     [
@@ -855,11 +855,11 @@
   "exec": {
    "go": "depende",
    "for_whom": "Es un sí para una constructora con las cuatro clasificaciones en vigor y capacidad de trabajar por turnos en un hospital activo; o para una UTE que las sume con un estudio de arquitectura hospitalario.",
-   "why": "El contrato son 1.734.453,00 € sin IVA en 12 meses, con honorarios y obra separados y sin revisión de precios. Los 35 puntos de compromisos (plazo y garantía) los obtendrá casi todo el mundo, así que se gana con el precio: 65 puntos de fórmula inversa y un margen de baja limitado por el doble umbral de anormalidad (20 % sobre la media y 25 % sobre el presupuesto). El riesgo real es la ejecución: hospital en funcionamiento, turnos nocturnos a petición del responsable y penalidad de hasta el 20 % del coste de la obra.",
+   "why": "El contrato son 1.734.453,00 € sin IVA en 12 meses, con honorarios y obra separados y sin revisión de precios. Los 20 puntos de plazo y garantía los obtendrá casi todo el mundo; los 15 de calidad, ODS y centro especial de empleo también están al alcance de quien tenga ISO y procedimientos. Así que se gana con el precio: 65 puntos de fórmula lineal entre la mejor oferta y el presupuesto base y un margen de baja limitado por el doble umbral de anormalidad (20 % sobre la media y 25 % sobre el presupuesto). El riesgo real es la ejecución: hospital en funcionamiento, turnos nocturnos a petición del responsable y penalidad de hasta el 20 % del coste de la obra.",
    "bid_cost": {
-    "eur_min": 6000,
-    "eur_max": 15000,
-    "text": "Estimación nuestra: 120–250 horas de técnicos y equipo de estudio para leer el anteproyecto, medir sobre planos, pedir precios de instalaciones y preparar los anexos I.1 a VII, con firma electrónica y sin garantía provisional que inmovilizar."
+    "eur_min": 1500,
+    "eur_max": 5000,
+    "text": "Estimación nuestra: 30–80 horas de técnico (memoria técnica y anexos, estudio de precios de instalaciones hospitalarias y revisión de documentación; sin visita previa) a 50–60 €/h = 1.500–4.800 €; redondeamos a 1.500–5.000 €."
    },
    "margin": {
     "pct_min": 5,
@@ -1032,7 +1032,27 @@
     ]
    }
   ],
-  "memoria": [],
+  "memoria": [
+   {
+    "criterion": "Documentación técnica (memoria técnica no puntuable)",
+    "pts": 0,
+    "limit": "",
+    "outline": [
+     "Conocimiento del anteproyecto y de la zona de actuación",
+     "Plan de ejecución y organización de turnos en hospital activo",
+     "Instalaciones críticas: climatización, gases medicinales, electricidad, PCI y control",
+     "Plan de seguridad y salud y coordinación de actividades empresariales",
+     "Control de calidad, residuos y medidas ODS",
+     "Planos as built, documentación final, mantenimiento y formación"
+    ],
+    "evidence": [
+     "Declaración responsable de cumplimiento del PPT",
+     "Memoria técnica descriptiva",
+     "Compromisos de plazo y garantía",
+     "Certificados y procedimientos de calidad/ODS"
+    ]
+   }
+  ],
   "partners": {
    "needs": [
     {
@@ -1062,7 +1082,7 @@
    }
   }
  },
- "reviewed": "2026-12-02",
+ "reviewed": "2026-12-05",
  "files": [
   {
    "name": "Pliego de cláusulas jurídicas particulares (PCAP), con cuadro de características y anexos I a VII",

@@ -67,12 +67,29 @@
   {
    "id": "price",
    "kind": "price",
-   "name": "Oferta económica",
-   "pts": 100,
-   "formula": "linear_min",
-   "how": "El PCAP anuncia «Criterio: VARIOS», pero el apartado 14 del Anexo I no está publicado. Nuestro modelo supone, hasta confirmarlo, que todo el peso va al precio y que obtiene el máximo la oferta más baja",
-   "note": "Estimación: el reparto real de puntos está en el Anexo I (apartado 14), no publicado. Si hay criterios de juicio de valor, su peso no puede superar el 25 % (PCAP p.6)",
-   "cite": "PCAP p.1 · PCAP p.6"
+   "name": "Precio",
+   "pts": 70,
+   "formula": "P = 70 x OB / OE",
+   "how": "Máxima puntuación a la oferta más económica; P = 70 x OB/OE, donde OB es la oferta más económica y OE la oferta a valorar.",
+   "cite": "PCAP p.45"
+  },
+  {
+   "id": "garantia",
+   "kind": "formula",
+   "name": "Ampliación del periodo de garantía",
+   "pts": 15,
+   "formula": "5 puntos por cada año adicional al periodo inicial mínimo de 1 año, hasta 15 puntos.",
+   "how": "2 años de garantía total = 5 puntos; 3 años = 10; 4 años = 15.",
+   "cite": "PCAP p.45"
+  },
+  {
+   "id": "plazo",
+   "kind": "formula",
+   "name": "Reducción del plazo de ejecución",
+   "pts": 15,
+   "formula": "7,5 puntos por reducir el plazo a 2,5 meses; 15 puntos por reducir el plazo a 2 meses.",
+   "how": "Reducción de medio mes = 7,5 puntos; reducción de 1 mes = 15 puntos.",
+   "cite": "PCAP p.45"
   }
  ],
  "abnormal": {

@@ -17,7 +17,7 @@
  "opening_cite": "PCAP p.14–15 (primero se abre el sobre 1; el sobre 2, tras el informe técnico)",
  "platform": "Plataforma de Contratación del Sector Público",
  "envelopes": 2,
- "judgement_pts": 10,
+ "judgement_pts": 25,
  "lots": [
   {
    "n": 1,
@@ -74,26 +74,35 @@
    "id": "price",
    "kind": "price",
    "name": "Precio",
-   "pts": 90,
-   "formula": "linear_min",
-   "how": "El Anexo I fija la fórmula exacta, pero esa página no está entre las recibidas. El precio es el criterio principal y las ofertas por encima del presupuesto se desechan.",
-   "cite": "PCAP p.6 · PCAP p.43 · PCAP p.5"
+   "pts": 60,
+   "formula": "P = 60 x OB / OE",
+   "how": "Máxima puntuación a la oferta más económica; el resto se puntúa proporcionalmente. OB = oferta más económica, OE = oferta a valorar.",
+   "cite": "PCAP p.43"
   },
   {
-   "id": "plan",
-   "kind": "judgement",
-   "name": "Plan de obra",
-   "pts": 5,
-   "how": "Criterio de juicio de valor; la rúbrica está en el Anexo I, apartado 14, no recibido",
-   "cite": "PCAP p.13 · PCAP p.43"
+   "id": "guarantee",
+   "kind": "formula",
+   "name": "Ampliación del periodo de garantía",
+   "pts": 15,
+   "formula": "5 puntos por cada 2 años adicionales al periodo mínimo de 1 año, hasta un máximo de 15 puntos (3, 5 y 7 años).",
+   "how": "Se otorgan 5 puntos por 2 años adicionales de garantía, 10 por 4 y 15 por 6, con el máximo de 15.",
+   "cite": "PCAP p.43"
   },
   {
-   "id": "safety",
+   "id": "technical_memory",
    "kind": "judgement",
-   "name": "Memoria de seguridad y salud",
-   "pts": 5,
-   "how": "Criterio de juicio de valor; la rúbrica está en el Anexo I, apartado 14, no recibido",
-   "cite": "PCAP p.13 · PCAP p.43"
+   "name": "Memoria técnica de ejecución",
+   "pts": 15,
+   "how": "Se valoran conocimiento del proyecto y proceso constructivo (hasta 4), implantación y adaptación al emplazamiento (hasta 4), materiales y soluciones técnicas (hasta 3), organigrama y equipo técnico (hasta 2) y calidad, seguridad y entorno (hasta 2).",
+   "cite": "PCAP p.43-45"
+  },
+  {
+   "id": "work_program",
+   "kind": "judgement",
+   "name": "Programa y planificación de los trabajos",
+   "pts": 10,
+   "how": "Se valoran coherencia global de la planificación y cronograma (hasta 4), análisis del camino crítico y control del plazo (hasta 3) y justificación de rendimientos y recursos (hasta 3).",
+   "cite": "PCAP p.45-47"
   }
  ],
  "judgement_threshold": {

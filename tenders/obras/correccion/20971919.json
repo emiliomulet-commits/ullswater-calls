@@ -1,0 +1,40 @@
+{
+ "id": "20971919",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 15,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "[]",
+   "ahora": "Precio del contrato, 100 puntos normalizados (50 del PCAP)",
+   "error": "E7",
+   "cita": "PCAP p.14"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "null",
+   "ahora": "0",
+   "error": "E7",
+   "cita": "PCAP p.13"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "1.200–2.500 €",
+   "ahora": "600–1.200 €",
+   "error": "E6",
+   "cita": "PCAP p.13"
+  },
+  {
+   "campo": "reglas.baja_anormal",
+   "antes": "no consta",
+   "ahora": "art. 149 LCSP y 85 RGLCAP; el PCAP no fija umbral numérico",
+   "error": "E7",
+   "cita": "PCAP p.34"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "20971919: ERROR falta la regla de baja anormal; algún lote no tiene presupuesto; fecha de cierre no válida; el cierre no coincide con la ficha (2026-12-14); la calculadora falla: Cannot read properties of undefined (reading '0')",
+ "segundo_intento": true,
+ "status": "corrección descartada: reglas no pasan el control",
+ "cost_usd": 0.0022
+}

@@ -1,0 +1,39 @@
+{
+ "id": "21038411",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 10,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "10 puntos para 'Cap d'obra' y 10 para 'Encarregado' como criterios separados; falta el desglose de b.4",
+   "ahora": "Se separan como en el pliego: cap d'obra 10 pts (b.4) y encarregat 10 pts (b.4), citando PCAP p.3–4",
+   "error": "E5",
+   "cita": "PCAP p.3"
+  },
+  {
+   "campo": "criteria[].kind",
+   "antes": "Todos los técnicos marcados como 'fórmula' y en win_criteria como 'fórmula'",
+   "ahora": "Son juicio de valor automático; se mantiene choice en criteria y se etiqueta como 'juicio de valor' en win_criteria",
+   "error": "E3",
+   "cita": "PCAP p.3"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "0",
+   "ahora": "75 (suma de criterios de juicio de valor: 20+20+15+10+10)",
+   "error": "E3",
+   "cita": "PCAP p.3"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "1200–3000 € con 40–80 h",
+   "ahora": "600–1500 € con 15–25 h; no hay memoria técnica que preparar, solo declaraciones y datos automáticos",
+   "error": "E6",
+   "cita": "PCAP p.11"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21038411: OK · revisar: judgement_pts (75) no coincide con los criterios de juicio de valor (0); 8 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.001
+}

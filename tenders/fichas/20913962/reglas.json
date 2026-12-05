@@ -17,7 +17,7 @@
  "opening_cite": "El PCAP no está entre los documentos (ANX9 p.1)",
  "platform": "Plataforma de Contratación del Sector Público",
  "envelopes": null,
- "judgement_pts": 100,
+ "judgement_pts": 45,
  "lots": [
   {
    "n": 1,
@@ -55,19 +55,28 @@
   {
    "id": "price",
    "kind": "price",
-   "name": "Precio (peso no confirmado)",
-   "pts": 0,
-   "formula": "linear_min",
-   "how": "El PCAP no está entre los documentos revisados: no se puede confirmar el peso ni la fórmula. Se deja a 0 para no inventar.",
-   "cite": "ANX9 p.1"
+   "name": "Precio",
+   "pts": 50,
+   "formula": "Puntos totales = (50 × Pme) / P0; Pme = oferta más económica no anormal; P0 = precio ofertado",
+   "how": "Fórmula lineal: 50 × precio más económico no anormal / precio de la oferta. Cita ANX9 p.11-12.",
+   "cite": "ANX9 p.11"
   },
   {
-   "id": "unknown",
+   "id": "garantia",
+   "kind": "formula",
+   "name": "Plazo de garantía",
+   "pts": 5,
+   "formula": "Garantía <2 años = 0; 2 años = 1,25; 3 años = 2,5; 4 años = 3,75; ≥5 años = 5. No se admiten fracciones de año.",
+   "how": "Puntuación discreta según la ampliación del plazo de garantía ofertado. Cita ANX9 p.12.",
+   "cite": "ANX9 p.12"
+  },
+  {
+   "id": "memoria_tecnica",
    "kind": "judgement",
-   "name": "Criterios no publicados",
-   "pts": 100,
-   "how": "El PCAP no está entre los documentos y el cuadro de características está vacío. No se puede confirmar el reparto de puntos, los umbrales ni el juicio de valor.",
-   "cite": "ANX9 p.1"
+   "name": "Memoria técnica",
+   "pts": 45,
+   "how": "Juicio de valor sobre la memoria técnica: análisis del proyecto, procedimiento constructivo, equipo técnico y personal especializado, control de calidad, seguridad y salud y gestión medioambiental. Umbral: 50 % de la puntuación máxima, 22,5 puntos.",
+   "cite": "ANX9 p.12"
   }
  ],
  "abnormal": {

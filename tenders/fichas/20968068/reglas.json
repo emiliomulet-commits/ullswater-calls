@@ -110,16 +110,16 @@
    "pts": 35,
    "formula": "concave_55",
    "k_pct": 55,
-   "how": "Px = 30 × (1 − 0,55^b) + 5 × b/100, con b = baja en %; después se reescala para que la mejor oferta tenga 35 puntos. 1 % de baja da 13,55 de 30; 2 % da 21,02; 5 % da 28,74; 10 % da 30,42",
+   "how": "Paso 1: Px = 30 × (1 − 0,55^b) + 5 × b/100, con b = baja en % (tres decimales). Paso 2: la mejor Px recibe 35 puntos y el resto se reparte en proporción (P'x = Px × 35 / Pmáx), redondeando a 3 decimales. Curva cóncava: 1 % de baja da 13,55 sobre 30; 2 % da 21,02; 5 % da 28,74; 10 % da 30,42. Si el motor no tiene esta fórmula, calcula la puntuación a mano con estas dos expresiones.",
    "cite": "PCAP p.5–6",
-   "note": "La fórmula no es lineal ni una regla de tres: es cóncava y se aplana, para desincentivar bajas desproporcionadas. Si el motor no tiene esta fórmula, calcula la puntuación a mano con la expresión de arriba."
+   "note": "No es lineal ni una regla de tres: se aplana para desincentivar bajas desproporcionadas. El paso 2 es obligatorio para que la mejor oferta tenga exactamente 35 puntos."
   },
   {
    "id": "team_chief",
    "kind": "choice",
-   "name": "Equipo técnico: jefe de obra",
+   "name": "Equipo técnico: jefe de obra (arquitecto o arquitecto técnico)",
    "pts": 5,
-   "question": "¿Cuántos certificados de obras similares de más de 5 M€ puedes aportar del jefe de obra?",
+   "question": "¿Cuántos certificados de obras docentes, sanitarias o terciarias de más de 5.000.000 € (IVA excluido), ejecutadas en los últimos 15 años, puedes aportar del jefe de obra (arquitecto o arquitecto técnico)?",
    "options": [
     {
      "label": "Ninguno",
@@ -146,14 +146,15 @@
      "pts": 5
     }
    ],
-   "cite": "PCAP p.7"
+   "how": "1 punto por certificado, hasta 5. Sin CV y título universitario del profesional asignado, este apartado vale 0.",
+   "cite": "PCAP p.6"
   },
   {
    "id": "team_engineer",
    "kind": "choice",
-   "name": "Equipo técnico: ingeniero",
+   "name": "Equipo técnico: ingeniero (grado/máster/ingeniero técnico o superior)",
    "pts": 5,
-   "question": "¿Cuántos certificados de obras similares de más de 5 M€ puedes aportar del ingeniero?",
+   "question": "¿Cuántos certificados de obras docentes, sanitarias o terciarias de más de 5.000.000 € (IVA excluido), ejecutadas en los últimos 15 años, puedes aportar del ingeniero?",
    "options": [
     {
      "label": "Ninguno",
@@ -180,6 +181,7 @@
      "pts": 5
     }
    ],
+   "how": "1 punto por certificado, hasta 5. Sin CV y título universitario del profesional asignado, este apartado vale 0.",
    "cite": "PCAP p.7"
   },
   {
@@ -187,10 +189,10 @@
    "kind": "choice",
    "name": "Ampliación del plazo de garantía",
    "pts": 2,
-   "question": "¿Cuántos años adicionales de garantía puedes ofrecer sobre el año mínimo?",
+   "question": "¿Cuántos años completos de ampliación de la garantía ofreces sobre el mínimo del pliego?",
    "options": [
     {
-     "label": "Ninguno (1 año, el mínimo)",
+     "label": "Ninguno (el mínimo)",
      "pts": 0
     },
     {
@@ -210,6 +212,7 @@
      "pts": 2
     }
    ],
+   "how": "0,5 puntos por cada año completo de ampliación, hasta 2 puntos.",
    "cite": "PCAP p.7"
   },
   {
@@ -217,7 +220,7 @@
    "kind": "choice",
    "name": "Mejoras de reducción del consumo energético",
    "pts": 4,
-   "question": "¿Cuántas de las cuatro mejoras energéticas vas a ofertar?",
+   "question": "¿Cuántas de las cuatro mejoras energéticas del Anexo II vas a marcar «SÍ»?",
    "options": [
     {
      "label": "Ninguna",
@@ -240,14 +243,15 @@
      "pts": 4
     }
    ],
-   "cite": "PCAP p.8–9"
+   "how": "1 punto por cada mejora marcada «SÍ»: paneles ≥600 Wp, aislamiento de conductos de 80 mm o elastómero de 50 mm, UTAs con envolvente T1/TB1 y bombas de calor COP ≥2,80 y EER ≥3,10. Se ejecutan sin subir el precio (valor estimado 112.000 €).",
+   "cite": "PCAP p.8"
   },
   {
    "id": "a1",
    "kind": "judgement",
    "name": "2A.1 Análisis técnico del proyecto",
    "pts": 8,
-   "how": "Dos subcriterios de 4 puntos con escala de 0, 25, 50, 75 y 100 %",
+   "how": "Dos subcriterios de 4 puntos con escala 0/25/50/75/100 %: análisis técnico del proyecto (4) y condicionantes y afecciones con medidas (4)",
    "cite": "PCAP p.10"
   },
   {
@@ -255,7 +259,7 @@
    "kind": "judgement",
    "name": "2A.2 Programación de los trabajos",
    "pts": 8,
-   "how": "Plan con rendimientos (4), actividades críticas y riesgos (2) y certificaciones mensuales (2), con escala de 0 a 100 %",
+   "how": "Plan de obra con rendimientos (4), actividades críticas y riesgos (2) y previsión de certificaciones mensuales con % de ejecución acumulada, sobre el presupuesto del proyecto (2); escala 0/25/50/75/100 %",
    "cite": "PCAP p.10–11"
   },
   {
@@ -263,7 +267,7 @@
    "kind": "judgement",
    "name": "2A.3 Propuesta de planificación de la obra",
    "pts": 6,
-   "how": "Análisis de las plantas y del edificio nuevo (3) y proceso constructivo y metodología (3)",
+   "how": "Análisis de las plantas existentes y del edificio nuevo (3) y proceso constructivo y metodología de ejecución (3); escala 0/25/50/75/100 %",
    "cite": "PCAP p.11–12"
   },
   {
@@ -271,31 +275,31 @@
    "kind": "judgement",
    "name": "2A.4 Ejecución del hormigón visto",
    "pts": 6,
-   "how": "Tajos y métodos constructivos (3) y materiales, encofrados, juntas y controles (3)",
+   "how": "Tajos y métodos constructivos (3) y materiales, encofrados, juntas, controles y acabados (3); escala 0/25/50/75/100 %",
    "cite": "PCAP p.12"
   },
   {
    "id": "b1",
    "kind": "judgement",
-   "name": "2B.1 Integración con las instalaciones existentes",
+   "name": "2B.1 Soluciones constructivas que integren la obra con las instalaciones existentes del edificio",
    "pts": 9,
-   "how": "Tres subcriterios de 3 puntos: afecciones, soluciones de integración y continuidad de funcionamiento",
+   "how": "Tres subcriterios de 3 puntos: afecciones e interferencias, soluciones constructivas de integración y continuidad de funcionamiento con minimización de afecciones",
    "cite": "PCAP p.13–14"
   },
   {
    "id": "b2",
    "kind": "judgement",
-   "name": "2B.2 Conocimiento de las instalaciones proyectadas",
+   "name": "2B.2 Evidencia del conocimiento de las instalaciones planteadas en el proyecto",
    "pts": 6,
-   "how": "Dos subcriterios de 3 puntos: identificación de instalaciones y coordinación entre especialidades",
+   "how": "Dos subcriterios de 3 puntos: identificación de las instalaciones proyectadas y análisis de condicionantes, interferencias y coordinación entre instalaciones",
    "cite": "PCAP p.14"
   },
   {
    "id": "b3",
    "kind": "judgement",
-   "name": "2B.3 Conocimiento de las instalaciones actuales del edificio en uso",
+   "name": "2B.3 Evidencia de conocimiento de las instalaciones actuales del edificio en uso",
    "pts": 6,
-   "how": "Dos subcriterios de 3 puntos: identificación de lo existente y análisis de sus condicionantes",
+   "how": "Dos subcriterios de 3 puntos: identificación de las instalaciones existentes y análisis de sus condicionantes y afecciones sobre la ejecución",
    "cite": "PCAP p.14–15"
   }
  ],

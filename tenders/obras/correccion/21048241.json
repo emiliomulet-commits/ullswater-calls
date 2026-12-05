@@ -1,0 +1,40 @@
+{
+ "id": "21048241",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 4,
+ "diagnostico": [
+  {
+   "campo": "reglas.criteria",
+   "antes": "precio 70 + garantía 5 = 75 puntos",
+   "ahora": "precio 93,33 + garantía 6,67 = 100 puntos (normalizados desde 75)",
+   "error": "E3",
+   "cita": "PCAP p.16-17"
+  },
+  {
+   "campo": "reglas.criteria[price].pts",
+   "antes": "70",
+   "ahora": "93.33",
+   "error": "E3",
+   "cita": "PCAP p.16"
+  },
+  {
+   "campo": "reglas.criteria[warranty].pts",
+   "antes": "5",
+   "ahora": "6.67",
+   "error": "E3",
+   "cita": "PCAP p.17"
+  },
+  {
+   "campo": "win_criteria y textos",
+   "antes": "referencias a 70/5 sobre 75 y a suma 75",
+   "ahora": "referencias coherentes a 93,33/6,67 sobre 100, indicando equivalencia 70/5 sobre 75",
+   "error": "E3",
+   "cita": "PCAP p.16-17"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21048241: OK · revisar: 4 contradicción(es) entre documentos: revisar",
+ "segundo_intento": true,
+ "status": "corregida",
+ "cost_usd": 0.0012
+}

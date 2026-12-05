@@ -17,7 +17,7 @@
  "opening_cite": "El PCAP no fija fecha de apertura; se abren los sobres 1, 2 y 3 por ese orden (PCAP p.18–19)",
  "platform": "Plataforma de Contratación del Sector Público",
  "envelopes": 3,
- "judgement_pts": 0,
+ "judgement_pts": 45,
  "lots": [
   {
    "n": 1,
@@ -80,14 +80,85 @@
  "roles_question": "",
  "criteria": [
   {
+   "id": "mem_1_1",
+   "kind": "judgement",
+   "name": "Memoria: Descripción de la organización y desarrollo de las obras que se licitan",
+   "pts": 10,
+   "question": "Recursos humanos y materiales, maquinaria, equipos específicos y personal técnico; medidas innovadoras o sostenibles.",
+   "how": "Hasta 10 puntos: 8 por recursos y 2 por medidas innovadoras o sostenibles.",
+   "cite": "ANX2 p.9"
+  },
+  {
+   "id": "mem_1_2",
+   "kind": "judgement",
+   "name": "Memoria: Planificación temporal de las obras mediante diagrama de Gantt",
+   "pts": 3,
+   "question": "Diagrama de Gantt con recursos empleados en cada fase.",
+   "how": "Hasta 3 puntos; límite de 1 página.",
+   "cite": "ANX2 p.10"
+  },
+  {
+   "id": "mem_1_3",
+   "kind": "judgement",
+   "name": "Memoria: Análisis de las particularidades de la obra que se licita",
+   "pts": 20,
+   "question": "Problemas previsibles y soluciones propuestas.",
+   "how": "Hasta 20 puntos; límite de 5 páginas.",
+   "cite": "ANX2 p.10"
+  },
+  {
+   "id": "mem_1_4",
+   "kind": "judgement",
+   "name": "Memoria: Implantación de fases de obra, circulaciones, etc.",
+   "pts": 6,
+   "question": "Métodos de ejecución, fases con mínima interrupción a residentes y seguridad/funcionalidad de accesos.",
+   "how": "Hasta 6 puntos; límite de 2 páginas.",
+   "cite": "ANX2 p.10"
+  },
+  {
+   "id": "mem_1_5",
+   "kind": "judgement",
+   "name": "Memoria: Programa de actuaciones medioambientales",
+   "pts": 3,
+   "question": "Sistemas de gestión ambiental, medidas, certificados, programa de vigilancia ambiental, identificación de impactos y medidas correctoras.",
+   "how": "Hasta 3 puntos.",
+   "cite": "ANX2 p.10"
+  },
+  {
+   "id": "mem_1_6",
+   "kind": "judgement",
+   "name": "Memoria: Seguridad y salud",
+   "pts": 3,
+   "question": "Contenido de seguridad y salud de la memoria técnica.",
+   "how": "Hasta 3 puntos.",
+   "cite": "ANX2 p.8"
+  },
+  {
+   "id": "prov_materiales",
+   "kind": "formula",
+   "name": "Provisión de materiales",
+   "pts": 15,
+   "formula": "según Anexo III",
+   "how": "Hasta 15 puntos; se valorará el compromiso de provisión de materiales conforme al Anexo III.",
+   "cite": "ANX2 p.8"
+  },
+  {
+   "id": "penalidades",
+   "kind": "formula",
+   "name": "Incremento de penalidades por día de retraso",
+   "pts": 10,
+   "formula": "según oferta",
+   "how": "Hasta 10 puntos; se valorará el incremento de penalidades por día de retraso ofertado.",
+   "cite": "ANX2 p.8"
+  },
+  {
    "id": "price",
    "kind": "price",
-   "name": "Oferta económica",
-   "pts": 100,
+   "name": "Baja de la oferta económica",
+   "pts": 30,
    "formula": "linear_min",
-   "how": "El PCAP no concreta los puntos ni la fórmula: remite al apartado L.1 del Anexo I, que no viene en los documentos revisados. Este diagnóstico supone, de forma provisional, que todo el peso es del precio.",
-   "cite": "PCAP p.8",
-   "note": "Provisional: el PCAP describe 3 sobres, lo que supone que hay criterios de juicio de valor. Hay que descargar el Anexo I y corregir esta hoja antes de usarla."
+   "how": "Hasta 30 puntos; se valorará la baja económica ofertada.",
+   "cite": "ANX2 p.8"
   }
  ],
  "judgement_threshold": null,

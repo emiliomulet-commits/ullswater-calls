@@ -58,13 +58,13 @@
  "verdict": {
   "opportunity": "media",
   "difficulty": "media",
-  "text": "Oportunidad para constructoras de urbanización y obras lineales de tamaño pequeño-medio, con solvencia de 304.742,54 € de facturación y de obras similares, o con clasificación G-6 categoría 3. Es un contrato de 435.346,48 € sin IVA, en 5 meses y sin revisión de precios, con mucho peso de las redes eléctricas: media tensión, baja tensión y alumbrado suman 152.401,68 €, el 41,7 % del PEM conjunto. Se gana con precio (60 puntos) y una memoria técnica de 40 puntos de juicio de valor; la baja anormal salta solo al 3 % por debajo de la media. El riesgo principal es que el capítulo de media tensión (73.891,83 €) depende de la solución de Endesa y puede ajustarse a la baja."
+  "text": "Oportunidad para constructoras de urbanización y obras lineales de tamaño pequeño-medio, con solvencia de 304.742,54 € de facturación y de obras similares, o con clasificación G-6 categoría 3. Es un contrato de 435.346,48 € sin IVA, en 5 meses y sin revisión de precios, con mucho peso de las redes eléctricas: media tensión, baja tensión y alumbrado suman 152.401,68 €, el 41,7 % del PEM conjunto. Se gana con precio (75 puntos) y reducción de plazos (25 puntos: 5 de inicio y 20 de ejecución); no hay memoria técnica puntuada. La baja anormal salta por encima del 20 % sobre el tipo. El riesgo principal es que el capítulo de media tensión (73.891,83 €) depende de la solución de Endesa y puede ajustarse a la baja."
  },
  "summary": [
   "El Ayuntamiento de Punta Umbría contrata la urbanización complementaria del entorno de la manzana M5 y los trabajos previos de excavación y acondicionamiento del terreno donde irán 48 viviendas de protección oficial.",
   "El presupuesto base es de 435.346,48 € sin IVA (478.881,13 € con IVA), en un único contrato sin lotes y con un plazo de ejecución de 5 meses.",
   "No se exige clasificación (el contrato no llega a 500.000 €), pero se admite la G-6 categoría 3 como medio de acreditar la solvencia.",
-  "Puntúa el precio (60 puntos), la memoria técnica (30) y los planes de seguridad y salud y de calidad (5 + 5); la baja anormal se dispara al 3 % por debajo de la media.",
+  "Puntúa el precio (75 puntos) y la reducción de plazos (25: 5 por inicio y 20 por ejecución); no hay memoria técnica. La baja anormal se dispara por encima del 20 % sobre el tipo de licitación.",
   "Las ofertas se presentan por la Plataforma de Contratación del Sector Público hasta el 9 de diciembre de 2026 a las 23:59, en 2 sobres electrónicos."
  ],
  "max_lots_per_bidder": 1,
@@ -227,53 +227,43 @@
    "h": "Cómo se gana",
    "criteria": [
     {
-     "name": "Precio",
-     "pts": 60,
+     "name": "Oferta económica",
+     "pts": 75,
      "kind": "fórmula",
-     "how": "0 puntos si ofreces el presupuesto base; el máximo para la oferta más baja admitida; reparto proporcional según la baja.",
-     "cite": "PCAP 12–13"
+     "how": "Po = 75 × lic / Mo; 0 puntos si se oferta el tipo."
     },
     {
-     "name": "Memoria técnica",
-     "pts": 30,
-     "kind": "juicio de valor",
-     "how": "Se valora la calidad técnica de la oferta: metodología, organización, medios y programa de trabajos. El PCAP no detalla los apartados ni el límite de páginas en las páginas recibidas.",
-     "cite": "PCAP 12"
-    },
-    {
-     "name": "Plan de seguridad y salud",
+     "name": "Reducción del plazo de inicio",
      "pts": 5,
-     "kind": "juicio de valor",
-     "how": "Se valora el plan de seguridad y salud adaptado a la obra.",
-     "cite": "PCAP 12"
+     "kind": "fórmula",
+     "how": "1 punto por cada día de reducción del inicio, máximo 5 puntos y 5 días."
     },
     {
-     "name": "Plan de calidad",
-     "pts": 5,
-     "kind": "juicio de valor",
-     "how": "Se valora el plan de aseguramiento de la calidad.",
-     "cite": "PCAP 12"
+     "name": "Reducción del plazo de ejecución",
+     "pts": 20,
+     "kind": "fórmula",
+     "how": "4 puntos por cada semana de reducción del plazo total, máximo 20 puntos y 5 semanas."
     }
    ],
-   "cite": "PCAP 12–13",
+   "cite": "PCAP p.45–46",
    "items": [
     [
      "Juicio de valor",
-     "40 puntos de 100. El PCAP no fija umbral mínimo ni límite de páginas en las páginas recibidas.",
+     "Criterios: oferta económica 75 puntos y mejora de plazos 25 puntos (5 por reducción del inicio y 20 por reducción de la ejecución). No hay umbral mínimo ni memoria técnica en las páginas recibidas.",
      "PCAP 12–13"
     ],
     [
      "Baja anormal",
-     "Se presumen anormalmente bajas las ofertas con una baja superior en 3 puntos porcentuales a la media de las ofertas. Hay 3 días hábiles para justificarla.",
+     "Se presumen anormalmente bajas las ofertas con una baja superior al 20 % sobre el tipo de licitación. Hay 3 días hábiles para justificarla.",
      "PCAP 13"
     ],
     [
      "Desempate",
-     "El PCAP remite al Anexo I, que no viene en las páginas recibidas.",
+     "El PCAP fija los criterios en la cláusula 8 (p.45–46): oferta económica 75 puntos y mejora de plazos 25.",
      "PCAP 13"
     ]
    ],
-   "insight": "El precio (60 puntos) es lo que más pesa y el umbral de baja anormal es muy estrecho (3 puntos sobre la media), así que las bajas tenderán a agruparse. La diferencia real la marca la memoria técnica (30 puntos): quien mejor explique cómo organiza las redes y la coordinación con Endesa y con la obra del edificio se lleva la adjudicación."
+   "insight": "El precio (75 puntos) es lo que más pesa y el umbral de baja anormal es una baja superior al 20 % sobre el tipo. La diferencia real la marcan las reducciones de plazo (25 puntos): quien mejor comprometa inicio y ejecución sin incumplir los hitos de la ayuda se lleva la adjudicación."
   },
   {
    "key": "when",
@@ -418,7 +408,7 @@
    "items": [
     [
      "Anexo I no incluido",
-     "El PCAP remite constantemente al Anexo I (plazo, criterios, garantías, condiciones especiales) pero las páginas recibidas no lo incluyen.",
+     "El PCAP remite al Anexo I para garantías y condiciones especiales, pero los criterios y el plazo sí constan en las páginas recibidas (PCAP p.45–46 y PPT p.4).",
      "PCAP 2–19"
     ],
     [
@@ -779,12 +769,12 @@
   },
   {
    "q": "¿Cómo se reparten los puntos?",
-   "a": "Precio 60 puntos, memoria técnica 30, plan de seguridad y salud 5 y plan de calidad 5. El juicio de valor suma 40 puntos.",
+   "a": "Precio 75 puntos y reducción de plazos 25: 5 por acortar el inicio y 20 por acortar la ejecución. No hay memoria técnica puntuada.",
    "cite": "PCAP 12"
   },
   {
    "q": "¿Cuándo se considera mi baja anormalmente baja?",
-   "a": "Cuando tu baja supera en 3 puntos porcentuales la media de las ofertas. Tienes 3 días hábiles para justificarla.",
+   "a": "Cuando tu baja supera el 20 % sobre el tipo de licitación. Tienes 3 días hábiles para justificarla.",
    "cite": "PCAP 13"
   },
   {
@@ -807,11 +797,11 @@
   "exec": {
    "go": "depende",
    "for_whom": "Es un «sí» para constructoras de urbanización y obra civil con solvencia de 304.742,54 € y capacidad para coordinar las redes eléctricas con Endesa.",
-   "why": "El contrato es pequeño (435.346,48 € sin IVA, 5 meses) y la solvencia es asequible: 304.742,54 € de facturación y de obras similares, o la clasificación G-6 categoría 3. El precio pesa 60 puntos, pero la baja anormal salta solo 3 puntos por debajo de la media, así que las bajas se agruparán y se decidirá en la memoria técnica (30 puntos). El riesgo principal es que el capítulo de media tensión (73.891,83 €, el 20,20 % del PEM conjunto) depende de la solución de Endesa y no hay revisión de precios.",
+   "why": "El contrato es pequeño (435.346,48 € sin IVA, 5 meses) y la solvencia es asequible: 304.742,54 € de facturación y de obras similares, o la clasificación G-6 categoría 3. El precio pesa 75 puntos y las reducciones de plazo 25, pero la baja anormal salta por encima del 20 % sobre el tipo, así que las bajas se agruparán y se decidirá en los compromisos de plazo. El riesgo principal es que el capítulo de media tensión (73.891,83 €, el 20,20 % del PEM conjunto) depende de la solución de Endesa y no hay revisión de precios.",
    "bid_cost": {
-    "eur_min": 3500,
-    "eur_max": 8000,
-    "text": "Estimación nuestra: 100–200 horas de técnicos para medir en campo, pedir precios a Endesa y a los instaladores, y redactar la memoria técnica y los planes de seguridad y calidad."
+    "eur_min": 300,
+    "eur_max": 1500,
+    "text": "Estimación nuestra: sin memoria técnica. Solo preparar la oferta económica y los compromisos de reducción de plazos: 8–20 horas de técnico a 40–60 €/h, unos 300–1.200 €, dentro de la horquilla de 300–1.500 €."
    },
    "margin": {
     "pct_min": 4,
@@ -820,7 +810,7 @@
    },
    "top_risks": [
     "El ajuste del capítulo de media tensión a la solución de Endesa puede recortar el margen",
-    "Una baja por encima de la media más 3 puntos entra en presunción de anormalidad",
+    "Una baja superior al 20 % sobre el tipo entra en presunción de anormalidad",
     "5 meses y 12 operarios para urbanización, redes y movimiento de tierras: el plazo aprieta"
    ],
    "plan": [
@@ -838,7 +828,7 @@
     },
     {
      "when": "2026-12-05",
-     "what": "Cerrar la memoria técnica (30 puntos) y los planes de seguridad y calidad (5 + 5)"
+     "what": "Preparar la oferta económica (75 puntos) y los compromisos de reducción de plazos (25 puntos)"
     },
     {
      "when": "2026-12-07",
@@ -864,13 +854,13 @@
    {
     "level": "rojo",
     "h": "Baja anormal muy estrecha",
-    "text": "Se presume anormalidad con solo 3 puntos porcentuales por debajo de la media. Con un margen de 4–9 %, una baja agresiva te deja fuera o te obliga a justificarla en 3 días hábiles.",
+    "text": "Se presume anormalidad con una baja superior al 20 % sobre el tipo. Una baja agresiva por encima de ese umbral te obliga a justificarla en 3 días hábiles.",
     "cite": "PCAP 13"
    },
    {
     "level": "rojo",
-    "h": "Sobre 2 mezcla precio y memoria",
-    "text": "El PCAP describe el sobre 2 solo para criterios «cuantificables mediante fórmulas», pero los 40 puntos de juicio de valor (memoria, seguridad y calidad) no tienen sobre propio. Cualquier dato de precio en la memoria es motivo de exclusión.",
+    "h": "Sobre 2: precio y plazos",
+    "text": "El PCAP incluye en el sobre 2 la proposición económica y los compromisos de reducción de plazos, que son los únicos criterios de adjudicación. No mezcles datos de precio en el sobre 1.",
     "cite": "PCAP 12"
    },
    {
@@ -894,7 +884,7 @@
    {
     "level": "ámbar",
     "h": "Anexo I sin publicar",
-    "text": "El PCAP remite al Anexo I para el plazo, los criterios, el desempate y las condiciones especiales, pero ese anexo no viene en las páginas recibidas.",
+    "text": "El PCAP y el PPT ya fijan plazo (5 meses), criterios (75 + 25) y desempate; revisa el Anexo I solo para garantías o condiciones que no consten.",
     "cite": "PCAP 2–19"
    },
    {
@@ -906,7 +896,7 @@
    {
     "level": "verde",
     "h": "40 puntos de juicio de valor",
-    "text": "La memoria y los planes suman 40 puntos sin umbral mínimo, así que una pyme con buena documentación puede compensar una baja moderada.",
+    "text": "El precio suma 75 puntos y los plazos 25 (5 por inicio y 20 por ejecución). Quien no ofrezca reducción no se excluye, pero parte con 0 en ese bloque.",
     "cite": "PCAP 12"
    }
   ],
@@ -949,7 +939,7 @@
    },
    {
     "name": "Sobre electrónico nº 2: proposición económica y criterios de adjudicación",
-    "how": "Firmado electrónicamente. Aquí van el precio y los documentos de los criterios; revisa que la memoria no contenga cifras que permitan deducir la oferta.",
+    "how": "Firmado electrónicamente. Aquí van el precio y los compromisos de reducción de plazos; revisa que no haya cifras en el sobre 1.",
     "docs": [
      {
       "name": "Proposición económica",
@@ -978,64 +968,7 @@
     ]
    }
   ],
-  "memoria": [
-   {
-    "criterion": "Memoria técnica",
-    "pts": 30,
-    "limit": "",
-    "outline": [
-     "Conocimiento de la obra y del entorno de la manzana M5",
-     "Organización de los tajos y compatibilidad con la obra del edificio",
-     "Programa de trabajos de 5 meses con hitos de redes y pavimentos",
-     "Medios humanos y maquinaria, con los 12 operarios previstos",
-     "Coordinación con Endesa para el CT4 y el capítulo de media tensión",
-     "Pruebas, legalizaciones y puesta en servicio de las redes",
-     "Plan de accesibilidad del itinerario peatonal"
-    ],
-    "evidence": [
-     "Cronograma con fechas de apertura de sectores y pruebas",
-     "Relación de maquinaria y equipo de topografía",
-     "Propuesta de coordinación con la distribuidora",
-     "Planos de detalle de encuentros y arquetas"
-    ],
-    "tips": "El PCAP no detalla los apartados ni el límite de páginas: conviene preguntarlo. Lo que distingue es demostrar que se controla la dependencia de Endesa y el plazo de 5 meses.",
-    "cite": "PCAP 12"
-   },
-   {
-    "criterion": "Plan de seguridad y salud",
-    "pts": 5,
-    "limit": "",
-    "outline": [
-     "Riesgos de excavación y zanjas",
-     "Circulación de maquinaria y acopios",
-     "Protecciones colectivas e individuales",
-     "Coordinación de actividades empresariales"
-    ],
-    "evidence": [
-     "Planos de vallado y señalización",
-     "Registro de formación preventiva"
-    ],
-    "tips": "El Estudio de Seguridad y Salud de la separata prevé 12 operarios y 6 simultáneos: adáptalo a esa cifra real.",
-    "cite": "PCAP 12 · ANX 45"
-   },
-   {
-    "criterion": "Plan de aseguramiento de la calidad",
-    "pts": 5,
-    "limit": "",
-    "outline": [
-     "Control de materiales y de ejecución de redes",
-     "Pruebas de presión y estanqueidad",
-     "Control de compactación del terraplén",
-     "Recepción y documentación final"
-    ],
-    "evidence": [
-     "Programa de ensayos y laboratorio",
-     "Protocolos de pruebas eléctricas"
-    ],
-    "tips": "El PPT detalla los controles de cada capítulo: copiarlos literalmente en el plan demuestra que se ha leído el pliego.",
-    "cite": "PCAP 12 · PPT 12"
-   }
-  ],
+  "memoria": [],
   "partners": {
    "needs": [
     {
@@ -1060,7 +993,7 @@
    }
   }
  },
- "reviewed": "2026-12-01",
+ "reviewed": "2026-12-05",
  "updated": "2026-11-30",
  "files": [
   {

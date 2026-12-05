@@ -1,0 +1,60 @@
+{
+ "id": "21027371",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 20,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "Un único criterio: Oferta económica 100 pts, suponiendo que todo el peso va al precio porque el Anexo I no estaba publicado",
+   "ahora": "Tres criterios del PCAP: Precio 70 pts, Ampliación garantía 15 pts y Reducción plazo 15 pts",
+   "error": "E1",
+   "cita": "PCAP p.45"
+  },
+  {
+   "campo": "criteria[0].pts",
+   "antes": "100",
+   "ahora": "70",
+   "error": "E4",
+   "cita": "PCAP p.45"
+  },
+  {
+   "campo": "criteria[1] y criteria[2]",
+   "antes": "No existían; se omitían los criterios automáticos de garantía y plazo",
+   "ahora": "Ampliación de garantía 15 pts y reducción de plazo 15 pts",
+   "error": "E5",
+   "cita": "PCAP p.45"
+  },
+  {
+   "campo": "win_criteria",
+   "antes": "Oferta económica 100 pts",
+   "ahora": "Precio 70; garantía 15; plazo 15",
+   "error": "E1",
+   "cita": "PCAP p.45"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "700–1.800 €",
+   "ahora": "400–1.200 €",
+   "error": "E6",
+   "cita": "PCAP p.45"
+  },
+  {
+   "campo": "textos.sections.4.items.0.1 / faq.2.a / verdict.text / sections.4.insight",
+   "antes": "Decían que los criterios estaban en un Anexo I no publicado y que no se podía saber el reparto",
+   "ahora": "Citan el reparto publicado: precio 70, garantía 15 y plazo 15, sin juicio de valor",
+   "error": "E1",
+   "cita": "PCAP p.45"
+  },
+  {
+   "campo": "textos.sections.4.items.1.1",
+   "antes": "El pliego no incluye la fórmula",
+   "ahora": "P = 70 x OB/OE",
+   "error": "E1",
+   "cita": "PCAP p.45"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "21027371: OK · revisar: 5 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.002
+}
