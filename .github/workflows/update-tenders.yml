@@ -32,6 +32,14 @@ jobs:
       - name: Fetch tenders (EU Funding & Tenders Portal + TED)
         run: python tenders/fetch_tenders.py
 
+      - name: Spanish title and description of EU tenders (DeepSeek via Fluence, cached; audit item 41)
+        continue-on-error: true
+        timeout-minutes: 30
+        env:
+          PYTHONUNBUFFERED: "1"
+          FLUENCE_API_KEY: ${{ secrets.FLUENCE_API_KEY }}
+        run: python tenders/translate_eu.py
+
       - name: Fetch Spanish tenders by level of government (Plataforma de Contratación del Sector Público)
         continue-on-error: true
         timeout-minutes: 120
