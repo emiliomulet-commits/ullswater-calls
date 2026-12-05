@@ -49,11 +49,8 @@ def tables(db):
 
 
 def counts(db, names):
-    out = {}
-    for i in range(0, len(names), 8):  # D1 refuses long compound SELECTs
-        sql = " UNION ALL ".join(f"SELECT '{t}' AS t, count(*) AS n FROM \"{t}\"" for t in names[i:i + 8])
-        out.update({r["t"]: r["n"] for r in query(db, sql)})
-    return out
+    # one query per table: D1 refuses compound SELECTs with more than a few terms
+    return {t: query(db, f'SELECT count(*) AS n FROM "{t}"')[0]["n"] for t in names}
 
 
 def new_db():
