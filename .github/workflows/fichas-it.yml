@@ -5,7 +5,7 @@ on:
     inputs:
       n: { description: "How many open IT tenders without ficha (largest first; ignored if ids is set)", required: false, default: "5" }
       ids: { description: "ANAC notice ids (idAvviso), comma separated (optional)", required: false }
-      model: { description: "Model (eu.anthropic.claude-haiku-5-5 = Claude on Bedrock EU, Emilio 5-12-2026: data stays in the EU; or another eu.anthropic.* id)", required: false, default: "eu.anthropic.claude-haiku-5-5" }
+      model: { description: "Model (fluence:deepseek/deepseek-v4.1-flash = DeepSeek through Fluence, Emilio 30-11-2026; or a Claude model id)", required: false, default: "fluence:deepseek/deepseek-v4.1-flash" }
       effort: { description: "Effort (low | medium | high)", required: false, default: "medium" }
       batch: { description: "Use the Batch API (Claude only, half price, slower): yes | no", required: false, default: "no" }
       workers: { description: "Tenders sent to the model at the same time", required: false, default: "1" }
@@ -32,7 +32,7 @@ jobs:
       - name: Tools (pdftotext, openssl, weasyprint, Playwright + Chromium)
         run: |
           sudo apt-get install -y -q poppler-utils libpango-1.0-0 libpangoft2-1.0-0 fonts-inter >/dev/null || sudo apt-get install -y -q poppler-utils libpango-1.0-0 libpangoft2-1.0-0 >/dev/null
-          pip install -q "anthropic[bedrock]>=1.0" weasyprint json_repair || pip install -q anthropic weasyprint json_repair
+          pip install -q "anthropic>=1.0" weasyprint json_repair || pip install -q anthropic weasyprint json_repair
           mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i -q playwright@1.49.1 >/dev/null && npx playwright install --with-deps chromium >/dev/null
       - name: 1. Pick the tenders and save the official notice (ANAC + TED)
         env:
@@ -52,11 +52,9 @@ jobs:
           IT_STEP: fichas
           IT_WORK: /tmp/itdocs
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          FICHA_MODEL: ${{ github.event.inputs.model || 'eu.anthropic.claude-haiku-5-5' }}
+          FICHA_MODEL: ${{ github.event.inputs.model || 'fluence:deepseek/deepseek-v4.1-flash' }}
           FICHA_RICH: "yes"
           FLUENCE_API_KEY: ${{ secrets.FLUENCE_API_KEY }}
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}  # Claude on Bedrock EU (eu.anthropic.* models)
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           FICHA_EFFORT: ${{ github.event.inputs.effort || 'medium' }}
           FICHA_BATCH: ${{ github.event.inputs.batch || 'no' }}
           FICHA_WORKERS: ${{ github.event.inputs.workers || '1' }}

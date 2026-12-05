@@ -271,8 +271,6 @@ def client_for_model():
         print("fluence:", model_id, "prices $/M", os.environ.get("FLUENCE_PRICES"), flush=True)
         A.MAX_CHARS = min(A.MAX_CHARS, int(os.environ.get("FICHA_FLUENCE_MAX_CHARS", "520000")))
         return None
-    if A.BEDROCK_EU:  # Claude on Bedrock, EU geo profile (data stays in the EU)
-        return A.bedrock_client()
     import anthropic
     if A.FLUENCE_A:
         return anthropic.Anthropic(api_key=os.environ["FLUENCE_API_KEY"].strip(), base_url=os.environ.get("FLUENCE_BASE_URL", "https://api.fluence.cloud"),

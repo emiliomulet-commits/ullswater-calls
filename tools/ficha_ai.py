@@ -43,22 +43,14 @@ MAX_CHARS = int(os.environ.get("FICHA_MAX_CHARS", "2400000"))  # ~700k tokens of
 PRICES = {  # $ per million tokens: input, output, cache read (cache write = 1.25 x input)
     "claude-opus-5-5": (4.0, 20.0, 0.20), "claude-sonnet-5-5": (2.0, 10.0, 0.10), "claude-haiku-5-5": (0.10, 0.50, 0.01),
 }
-# Claude on Amazon Bedrock through the EU geo inference profile (model ids «eu.anthropic.…»): the request is served only by
-# EU regions, so the documents never leave the EU (Emilio 5-12-2026: all data in the EU; Fluence gives no region guarantee and
-# the Claude API itself offers only «us» or «global» inference). Estimate = Anthropic list price x 1.1 (Bedrock regional
-# profiles); the real spend is on the AWS bill. Needs AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY with Bedrock access.
-BEDROCK_EU = MODEL.startswith("eu.anthropic.")
-BEDROCK_REGION = os.environ.get("FICHA_AWS_REGION") or "eu-south-2"  # Spain; London (eu-west-2) and Zurich (eu-central-2) are refused below
-for _m, (_i, _o, _c) in list(PRICES.items()):
-    PRICES["eu.anthropic." + _m] = (_i * 1.1, _o * 1.1, _c * 1.1)
 FLUENCE = MODEL.startswith("fluence:")  # FICHA_MODEL="fluence:<catalog id>": any model through Fluence Inference (OpenAI-compatible)
 FLUENCE_A = MODEL.startswith("anthropic/")  # Fluence's Anthropic-compatible API (model ids like anthropic/claude-opus-5.5): answers cut at ~20k tokens are glued together
 FLUENCE_A_PRICES = {  # $ per million tokens quoted on 29-11-2026 (input, output, cache read); quoted, the bill can differ
     "anthropic/claude-opus-5.5": (0.90, 4.50, 0.045), "anthropic/claude-sonnet-5.5": (0.45, 2.25, 0.0225), "anthropic/claude-haiku-5.5": (0.0554, 0.277, 0.0055),
 }
-if FLUENCE or FLUENCE_A or BEDROCK_EU:
+if FLUENCE or FLUENCE_A:
     BATCH = False  # the Batch API is Anthropic's; Fluence answers each request directly
-LONG = {"claude-haiku-5-5": (100_000, 5.0), "eu.anthropic.claude-haiku-5-5": (100_000, 5.0)}  # Haiku 5.5: prompts over 100k tokens cost 5x ($0.50 / $2.50 per M)
+LONG = {"claude-haiku-5-5": (100_000, 5.0)}  # Haiku 5.5: prompts over 100k tokens cost 5x ($0.50 / $2.50 per M)
 EUR_PER_USD = float(os.environ.get("EUR_PER_USD", "0.92"))
 CODE = {"Legal": "PCAP", "Technical": "PPT", "General": "ANU"}
 TI = os.environ.get("FICHA_TI", "") in ("1", "true", "yes")  # add the «Servicios TI, IA y digitales» section (V-Valley partners)
@@ -679,22 +671,6 @@ def price(usage):
     return round(usd, 4)
 
 
-def bedrock_client():
-    """Claude on Amazon Bedrock, EU geo profile (BEDROCK_EU). One tiny call first, so bad credentials stop the run before any download."""
-    import anthropic
-    if BEDROCK_REGION in ("eu-west-2", "eu-central-2") or not BEDROCK_REGION.startswith("eu-"):
-        sys.exit(f"FICHA_AWS_REGION={BEDROCK_REGION}: use a region inside the EU (eu-south-2, eu-central-1, eu-west-1, eu-west-3…); London and Zurich can route outside the EU")
-    if not os.environ.get("AWS_ACCESS_KEY_ID", "").strip() or not os.environ.get("AWS_SECRET_ACCESS_KEY", "").strip():
-        sys.exit("AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY are empty: add them in GitHub › Settings › Secrets › Actions (IAM user with Bedrock access)")
-    client = anthropic.AnthropicBedrock(aws_region=BEDROCK_REGION, max_retries=4, timeout=1800)
-    try:
-        client.messages.create(model=MODEL, max_tokens=16, messages=[{"role": "user", "content": "ok"}])
-    except anthropic.APIStatusError as e:
-        sys.exit(f"Bedrock {BEDROCK_REGION} rejects {MODEL} ({e.status_code}): check the IAM keys and that the model is enabled in Bedrock › Model access. {str(e)[:300]}")
-    print("bedrock:", MODEL, "from", BEDROCK_REGION, "(EU geo profile)", flush=True)
-    return client
-
-
 def call_batch(client, params, usage):
     """One request through the Message Batches API (50 % off). Each tender runs in its own thread, so many wait in parallel."""
     import uuid
@@ -933,10 +909,6 @@ def call(client, system, messages, usage):
             msg = call_batch(client, params, usage)
             break
         try:
-            if BEDROCK_EU:  # Bedrock has no server-side fallbacks: plain stream
-                with client.messages.stream(**params) as st:
-                    msg = st.get_final_message()
-                break
             try:
                 with client.beta.messages.stream(betas=["server-side-fallback-2026-07-01"], fallbacks="default", **params) as st:
                     msg = st.get_final_message()
@@ -1359,8 +1331,6 @@ def main():
             print("fluence claude models:", ", ".join(sorted(names)), flush=True)
         except Exception as e:  # noqa: BLE001
             print("fluence /v1/models:", type(e).__name__, str(e)[:200], flush=True)
-    elif BEDROCK_EU:
-        client = bedrock_client()
     else:
         import anthropic
         key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
