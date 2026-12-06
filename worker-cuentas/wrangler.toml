@@ -1,0 +1,44 @@
+name = "ullswater-cuentas"
+main = "ullswater-cuentas.js"
+compatibility_date = "2026-11-01"
+keep_vars = true
+
+# Dominio de la cuenta (pendiente de confirmar por Emilio). Al descomentarlo, `wrangler deploy` crea el registro DNS
+# y el certificado de cuenta.ullswaterinvestments.com. Hasta entonces el Worker responde en *.workers.dev.
+# routes = [{ pattern = "cuenta.ullswaterinvestments.com", custom_domain = true }]
+
+# Misma base D1 de la UE que ullswater-ai y ullswater-fichas; este Worker solo usa las tablas cta_* (creadas en el primer uso)
+# y lee ficha_leads para enlazar a quien ya descargó fichas con su nueva cuenta.
+[[d1_databases]]
+binding = "DB"
+database_name = "ullswater-ai-ue"
+database_id = "eff842d1-d81a-4168-a139-10664b5c1d67"
+
+# Descifrado de fichas y envío de emails: los hace ullswater-fichas (tiene FICHAS_KEY y RESEND_API_KEY). Desplegar ese primero.
+[[services]]
+binding = "FICHAS"
+service = "ullswater-fichas"
+entrypoint = "FichaPdf"
+
+[[services]]
+binding = "CORREO"
+service = "ullswater-fichas"
+entrypoint = "Correo"
+
+[vars]
+VENTAS_EMAIL = "eufunding@ullswaterinvestments.com"
+PRIVACIDAD_URL = "https://www.ullswaterinvestments.com/privacy/"
+# Cuando estén publicadas las condiciones de contratación (PR www #41), poner su URL: el panel pedirá aceptarlas antes de pagar.
+CONDICIONES_URL = ""
+# "1" cuando la URL de condiciones esté también configurada en Stripe (Settings → Public details): Checkout pedirá aceptarlas.
+CHECKOUT_TERMS = "0"
+
+# Secretos (wrangler secret put …, o panel de Cloudflare → Worker → Settings → Variables):
+#   STRIPE_SECRET_KEY      sk_test_… mientras se prueba
+#   STRIPE_WEBHOOK_SECRET  whsec_… del endpoint https://<dominio>/stripe/webhook
+#   SESSION_KEY            32 bytes aleatorios en base64
+#   ADMIN_KEY              opcional, para /admin/ajuste, /admin/plan y /admin/empresa
+
+# Tarea diaria: caducidad de créditos, limpieza de enlaces y sesiones, reintento de VIES
+[triggers]
+crons = ["23 3 * * *"]

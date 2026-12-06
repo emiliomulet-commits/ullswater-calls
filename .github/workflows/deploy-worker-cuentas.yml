@@ -1,0 +1,48 @@
+name: Deploy the ullswater-cuentas Worker (cuentas, créditos y pagos)
+
+# De momento solo se despliega a mano (Actions → Run workflow), porque las cuentas aún están en modo prueba.
+# Cuando se lance, añadir el disparador push a main con paths: ["worker-cuentas/**"], como los otros Workers.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["worker-cuentas/**", "worker-fichas/**"]
+
+concurrency:
+  group: worker-cuentas
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check the code parses
+        run: |
+          node --check worker-cuentas/ullswater-cuentas.js
+          node --check worker-fichas/ullswater-fichas.js
+          python3 -m py_compile tools/stripe_preparar.py
+      - name: End-to-end test in local (Stripe, VIES and fichas simulated)
+        run: |
+          npm i --no-save --prefix /tmp/w wrangler@4
+          WRANGLER=/tmp/w/node_modules/.bin/wrangler node worker-cuentas/prueba/prueba_local.mjs
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch'
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy with wrangler (needs the CLOUDFLARE_API_TOKEN secret; deploy ullswater-fichas first)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker-cuentas
+          wranglerVersion: "4"
+      - name: Smoke test
+        run: |
+          sleep 10
+          curl -fsS https://ullswater-cuentas.emilio-mulet-b52.workers.dev/salud | tee /dev/stderr | grep -q '"ok":true'

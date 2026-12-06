@@ -131,7 +131,7 @@ function mailBody(lang, link, title, unsub) {
 </table></td></tr></table></body></html>`;
 }
 async function sendMail(env, to, subject, html, opts = {}) {
-  if (env.MAIL_DRY_RUN === "1") { console.log("DRY RUN mail to", to, html.match(/href="([^"]+verify[^"]+)"/)?.[1]); return; } // local tests only
+  if (env.MAIL_DRY_RUN === "1") { console.log("DRY RUN mail to", to, html.match(/href="([^"]+(?:verify|confirmar)[^"]+)"/)?.[1]); return; } // local tests only
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST", headers: { "Authorization": "Bearer " + env.RESEND_API_KEY, "Content-Type": "application/json" },
     body: JSON.stringify({ from: opts.from || env.MAIL_FROM || "Ullswater Investments <fichas@ullswaterinvestments.com>", to: [to], subject, html,
@@ -226,22 +226,30 @@ async function pdf(req, env) {
   const lead = await access(env, q.get("a"));
   if (!lead) return page("Validación necesaria · Verification needed", "Para descargar la ficha, introduzca su email en la página de la ayuda y confirme el enlace que le enviaremos.<br><br>To download the factsheet, enter your email on the call page and confirm the link we send you.");
   if (await overLimit(env, "dl:" + lead.id, LIMITS.pdf)) return page("Límite diario · Daily limit", "Ha alcanzado el número máximo de descargas por hoy. Inténtelo mañana.<br><br>You have reached today's download limit.");
-  const f = (await fichaIndex(env))[id];
-  if (!f || f.dl === 0) return page("Ficha no disponible · Not available", "Esta ficha ya no está disponible (la convocatoria puede haber cerrado).<br><br>This factsheet is no longer available (the call may have closed).");
-  const r = await fetch(`${env.FICHAS_BASE || SITE}/fichas/${f.f}.bin`, { cf: { cacheTtl: 3600, cacheEverything: true } });
-  if (!r.ok) return page("Error", "No se pudo recuperar la ficha. Inténtelo de nuevo en unos minutos.");
-  const data = new Uint8Array(await r.arrayBuffer());
-  const key = await crypto.subtle.importKey("raw", fromB64(env.FICHAS_KEY), "AES-GCM", false, ["decrypt"]);
-  let plain;
-  try { plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: data.slice(0, 12) }, key, data.slice(12)); }
-  catch { return page("Error", "No se pudo descifrar la ficha (clave no coincidente)."); }
+  const r = await fichaPdf(env, id);
+  if (r.error === "unknown") return page("Ficha no disponible · Not available", "Esta ficha ya no está disponible (la convocatoria puede haber cerrado).<br><br>This factsheet is no longer available (the call may have closed).");
+  if (r.error === "fetch") return page("Error", "No se pudo recuperar la ficha. Inténtelo de nuevo en unos minutos.");
+  if (r.error) return page("Error", "No se pudo descifrar la ficha (clave no coincidente).");
   const t = now();
   await env.DB.batch([
     env.DB.prepare("INSERT INTO ficha_downloads (lead, call, ts) VALUES (?1, ?2, ?3)").bind(lead.id, id, t),
     env.DB.prepare("UPDATE ficha_leads SET last_seen = ?2 WHERE id = ?1").bind(lead.id, t),
   ]);
-  const name = (f.k === "es" ? "Ficha_Ullswater_" : "Factsheet_Ullswater_") + slug(id).slice(0, 80) + ".pdf";
-  return new Response(plain, { headers: { "Content-Type": "application/pdf", "Content-Disposition": `attachment; filename="${name}"`, "Cache-Control": "private, no-store" } });
+  return new Response(r.pdf, { headers: { "Content-Type": "application/pdf", "Content-Disposition": `attachment; filename="${r.name}"`, "Cache-Control": "private, no-store" } });
+}
+
+// Decrypts one factsheet. Shared by /pdf (email-verified access) and the FichaPdf entrypoint (ullswater-cuentas, paid credits).
+async function fichaPdf(env, id) {
+  const f = (await fichaIndex(env))[id];
+  if (!f || f.dl === 0) return { error: "unknown" };
+  const r = await fetch(`${env.FICHAS_BASE || SITE}/fichas/${f.f}.bin`, { cf: { cacheTtl: 3600, cacheEverything: true } });
+  if (!r.ok) return { error: "fetch" };
+  const data = new Uint8Array(await r.arrayBuffer());
+  const key = await crypto.subtle.importKey("raw", fromB64(env.FICHAS_KEY), "AES-GCM", false, ["decrypt"]);
+  try {
+    const pdf = await crypto.subtle.decrypt({ name: "AES-GCM", iv: data.slice(0, 12) }, key, data.slice(12));
+    return { pdf, name: (f.k === "es" ? "Ficha_Ullswater_" : "Factsheet_Ullswater_") + slug(id).slice(0, 80) + ".pdf", lang: f.k || "" };
+  } catch { return { error: "key" }; }
 }
 
 async function unsubscribe(req, env) {
@@ -271,6 +279,27 @@ export class DiagMail extends WorkerEntrypoint {
       + `</table><p style="font-size:12px;color:#4b5563;margin-top:16px">Responde a este email para contestar directamente a la empresa. Si otra empresa ya contrató el servicio de pago para esta licitación, solo podemos ofrecerle el diagnóstico gratuito.</p></div>`;
     const subject = `${kind}: ${d.org || ""} · ${d.ref || d.tender}${r.verdict ? " · " + r.verdict : ""}`.slice(0, 200);
     await sendMail(this.env, DIAG_TO, subject, html, { from: "Ullswater Licitaciones <diagnostico@ullswaterinvestments.com>", replyTo: EMAIL_RE.test(d.email || "") ? d.email : undefined });
+    return true;
+  }
+}
+
+// ---------------------------------------------------------------- entrypoints for the ullswater-cuentas Worker
+// Reachable only through service bindings (not from the internet). ullswater-cuentas charges the credit first and
+// calls FichaPdf.get(id); if the result has an error it writes the refund movement itself.
+export class FichaPdf extends WorkerEntrypoint {
+  async exists(id) { const f = (await fichaIndex(this.env).catch(() => ({})))[String(id)]; return !!f && f.dl !== 0; }
+  async get(id) {
+    if (!this.env.FICHAS_KEY) return { error: "not_configured" };
+    return fichaPdf(this.env, String(id));
+  }
+}
+// Transactional email for ullswater-cuentas (login links, notices to sales), so the Resend key lives in one Worker only.
+const CUENTA_FROM = ["Ullswater Investments <cuenta@ullswaterinvestments.com>", "Ullswater Investments <ventas@ullswaterinvestments.com>"];
+export class Correo extends WorkerEntrypoint {
+  async send({ to, subject, html, from, replyTo }) {
+    if (!EMAIL_RE.test(String(to || ""))) throw new Error("bad recipient");
+    await sendMail(this.env, to, String(subject).slice(0, 200), html, {
+      from: CUENTA_FROM.includes(from) ? from : CUENTA_FROM[0], replyTo: EMAIL_RE.test(replyTo || "") ? replyTo : undefined });
     return true;
   }
 }
