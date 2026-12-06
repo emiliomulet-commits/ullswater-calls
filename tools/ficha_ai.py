@@ -214,7 +214,7 @@ if (PATRON / "cinco_formas.md").exists():
 OBRAS_HINT_WORDS = {  # page selection: words that make a page worth sending (lower case, no accents)
     "budget": r"resumen (general )?de(l)? presupuesto|presupuesto de ejecucion material|ejecucion material|resumen por capitulos|capitulo [0-9ivx]+|total capitulo|p\.?e\.?m\b|gastos generales|beneficio industrial",
     "capacity": r"clasificacion|grupo [a-k]\b|subgrupo|categoria [1-6]\b|solvencia|volumen anual de negocios|obras (de igual o similar|similares)|jefe de obra|subcontrat",
-    "award": r"criterios? de adjudicacion|puntuacion|puntos|formula|oferta anormal|desproporcionad|mejoras",
+    "award": r"criterios? de adjudicacion|criteris d.adjudicacio|puntuacion|puntuacio\b|puntos|punts\b|formula|oferta anormal|desproporcionad|mejoras",
     "funds": r"next ?generation|prtr|mrr|plan de recuperacion|feder|feader|fondos europeos|dnsh|danos significativos|etiquetado (verde|digital)",
     "green": r"calificacion energetica|certificado de eficiencia|demanda energetica|emisiones|co2|kwh|residuos de construccion|economia circular",
     "tech": r"domotic|bms\b|gestion tecnica|cableado estructurado|red de datos|wifi|fibra optica|videovigilancia|cctv|control de accesos|intrusion|megafonia|\bbim\b|sensor|telegestion|scada|knx|ict\b",
@@ -222,7 +222,7 @@ OBRAS_HINT_WORDS = {  # page selection: words that make a page worth sending (lo
     "time": r"plazo de ejecucion|plazo de garantia|programa de trabajo|revision de precios|penalidad|visita",
 }
 
-AWARD_STRONG = r"criterios? de (adjudicacion|valoracion)|ponderacion|juicio de valor|xuizo de valor|cuantificables? (automaticamente|mediante formula)|\b[0-9]+(,[0-9]+)?\)? puntos\b(?! porcentua)"
+AWARD_STRONG = r"criterios? de (adjudicacion|valoracion)|criteris? d.(adjudicacio|valoracio)|criterios? de adxudicacion|ponderacion|ponderacio\b|juicio de valor|judici de valor|xuizo de valor|cuantificables? (automaticamente|mediante formula)|\b[0-9]+(,[0-9]+)?\)? (puntos|punts)\b(?! porcentua)"  # Catalan/Galician too (6-12: a Barcelona PCAP lost its «Annex 3. Criteris d'adjudicació»)
 CORE_NAME = r"anexo i\b|anexo 1\b|cuadro (resumen|de caracteristicas)|caratula|clausulas administrativas|\bpcap\b|administrativ"
 
 
