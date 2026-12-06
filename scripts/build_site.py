@@ -73,7 +73,7 @@ h1{font-size:36px;line-height:1.2;margin:0 0 12px;color:var(--navy)}
 .filters input,.filters select{font:inherit;font-size:14px;text-transform:none;letter-spacing:0;font-weight:400;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:#fff;width:100%}
 .filters input:focus,.filters select:focus{outline:2px solid var(--gold);outline-offset:0}
 .resbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 0 6px;color:var(--muted);font-size:14px}
-.resbar strong{color:var(--navy)}.linkbtn{background:none;border:0;color:var(--navy);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;padding:0}
+.resbar h2{font:inherit;margin:0;color:inherit;letter-spacing:normal}.resbar strong{color:var(--navy)}.linkbtn{background:none;border:0;color:var(--navy);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;padding:0}
 .call{display:grid;grid-template-columns:96px 1fr;gap:18px;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:0 0 14px;background:#fff}.call>*{min-width:0}.call h3,.call p,.call .facts{overflow-wrap:anywhere}
 .call[hidden]{display:none}
 .date{background:var(--navy);color:#fff;border-radius:8px;text-align:center;padding:10px 6px;align-self:start}
@@ -330,6 +330,24 @@ def trim_titles(site):
     print(f"  titles: {len(new)} pages, {over} over {TITLE_MAX} characters, {len(new) - len(set(new.values()))} repeated")
 
 
+DESC_MAX = 160
+
+
+def trim_descriptions(site):
+    """Item 72 of the audit: meta description within DESC_MAX characters, cut on a word boundary.
+    og:description and the page text keep the full summary."""
+    n = 0
+    for f in site.rglob("index.html"):
+        s = f.read_text(encoding="utf-8")
+        m = re.search(r'<meta name="description" content="([^"]*)">', s)
+        if not m or len(html.unescape(m.group(1))) <= DESC_MAX:
+            continue
+        new = escape(_cut(html.unescape(m.group(1)), DESC_MAX))
+        f.write_text(s[:m.start(1)] + new + s[m.end(1):], encoding="utf-8")
+        n += 1
+    print(f"  descriptions: {n} cut to {DESC_MAX} characters")
+
+
 def page(title, desc, path, body, jsonld=None, lang="en"):
     canon = BASE + path
     lds = page_ld(title, desc, path, jsonld)
@@ -385,7 +403,7 @@ def filters(progs, show_prog=True, default_status="open", default_dl=""):
 
 
 def listing(calls):
-    return (f'<div class="wrap"><div class="resbar"><span><strong id="count">{len(calls)}</strong> funding opportunities match your filters</span>'
+    return (f'<div class="wrap"><div class="resbar"><h2><strong id="count">{len(calls)}</strong> funding opportunities match your filters</h2>'
             f'<button class="linkbtn" id="reset" type="button">Reset filters</button></div><div id="list">'
             + "".join(card(c) for c in calls)
             + '</div><button class="showmore" id="more" type="button" hidden></button><div class="empty" id="empty" hidden>No calls match these filters. Try “Open + forthcoming” or a broader keyword.</div>'
@@ -712,6 +730,7 @@ def main():
     (SITE / "404.html").write_text(page("Page not found | Ullswater Investments EU Funding Calls", "Page not found.", "/404.html",
         '<main><section class="hero"><div class="wrap"><h1>Page not found</h1><p class="lead">The call you are looking for may have closed.</p><div class="actions"><a class="btn" href="/">See all open calls</a></div></div></section></main>'), encoding="utf-8")
     trim_titles(SITE)
+    trim_descriptions(SITE)
     print(f"Built {len(urls)} pages, {len(calls)} calls")
 
 

@@ -124,7 +124,7 @@ def spain_html(data, money, fmt_date):
 <label>Region<select id="es-r"><option value="">All</option>{opts}</select></label>
 <label>Purpose<select id="es-p"><option value="">All</option>{popts}</select></label>
 <label>Status<select id="es-s"><option value="">Open + upcoming</option><option value="1">Open now</option></select></label></div></div>
-<div class="wrap"><div class="resbar"><span><strong id="es-n">{len(calls)}</strong> calls</span></div>{"".join(items) or '<div class="empty">No calls right now.</div>'}
+<div class="wrap"><div class="resbar"><h2><strong id="es-n">{len(calls)}</strong> calls</h2></div>{"".join(items) or '<div class="empty">No calls right now.</div>'}
 <p class="disc">Source: Sistema Nacional de Publicidad de Subvenciones y Ayudas Públicas (BDNS, IGAE), public API. Data are dynamic and may be corrected by the issuing bodies: always check the official call. Titles are shown in the original language.</p></div></main>
 <script>(function(){{var q=document.getElementById('es-q'),r=document.getElementById('es-r'),pu=document.getElementById('es-p'),s=document.getElementById('es-s'),n=document.getElementById('es-n'),a=[].slice.call(document.querySelectorAll('article.call'));
 function f(){{var t=q.value.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,''),k=0;a.forEach(function(e){{var ok=(!r.value||e.dataset.region===r.value)&&(!pu.value||e.dataset.purpose===pu.value)&&(!s.value||e.dataset.open==='1')&&(!t||e.textContent.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').indexOf(t)>-1);e.hidden=!ok;if(ok)k++}});n.textContent=k}}
