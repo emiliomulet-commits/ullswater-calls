@@ -68,15 +68,20 @@ jobs:
         env:
           STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
         run: |
-          case "$STRIPE_SECRET_KEY" in
+          K=$(printf '%s' "$STRIPE_SECRET_KEY" | tr -d '[:space:]"'"'")
+          [ "$K" != "$STRIPE_SECRET_KEY" ] && echo "::warning::El secreto tenía espacios, saltos de línea o comillas; se usan sin ellos"
+          case "$K" in
             sk_test_*|rk_test_*) echo "Clave de prueba: OK" ;;
             "") echo "::error::Falta el secreto STRIPE_SECRET_KEY en GitHub"; exit 1 ;;
-            *) echo "::error::STRIPE_SECRET_KEY no es una clave de prueba; este workflow solo trabaja en modo prueba"; exit 1 ;;
+            sk_live_*|rk_live_*) echo "::error::STRIPE_SECRET_KEY es una clave de PRODUCCIÓN (sk_live_/rk_live_). Para probar, guarde la Secret key del modo prueba (sk_test_…)"; exit 1 ;;
+            pk_*) echo "::error::STRIPE_SECRET_KEY es la clave PUBLICABLE (pk_…). Hace falta la Secret key (sk_test_…)"; exit 1 ;;
+            whsec_*) echo "::error::STRIPE_SECRET_KEY es un secreto de webhook (whsec_…). Hace falta la Secret key (sk_test_…)"; exit 1 ;;
+            *) echo "::error::STRIPE_SECRET_KEY no parece una clave de Stripe (empieza por '${K:0:3}', ${#K} caracteres)"; exit 1 ;;
           esac
+          echo "::add-mask::$K"; echo "STRIPE_KEY_LIMPIA=$K" >> "$GITHUB_ENV"
       - name: Productos, precios, portal y webhook en Stripe
-        env:
-          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
         run: |
+          export STRIPE_SECRET_KEY="$STRIPE_KEY_LIMPIA"
           python3 tools/stripe_preparar.py --url "$URL_CUENTAS" --recrear-webhook --secreto-webhook "$RUNNER_TEMP/whsec"
           W=$(cat "$RUNNER_TEMP/whsec"); echo "::add-mask::$W"; echo "STRIPE_WEBHOOK_SECRET=$W" >> "$GITHUB_ENV"
           S=$(openssl rand -base64 32); echo "::add-mask::$S"; echo "SESSION_KEY=$S" >> "$GITHUB_ENV"
@@ -84,7 +89,7 @@ jobs:
       - name: Desplegar ullswater-cuentas con sus secretos
         uses: cloudflare/wrangler-action@v3
         env:
-          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          STRIPE_SECRET_KEY: ${{ env.STRIPE_KEY_LIMPIA }}
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
