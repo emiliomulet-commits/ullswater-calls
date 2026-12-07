@@ -4,6 +4,11 @@ name: Deploy the ullswater-cuentas Worker (cuentas, créditos y pagos)
 # Cuando se lance, añadir el disparador push a main con paths: ["worker-cuentas/**"], como los otros Workers.
 on:
   workflow_dispatch:
+    inputs:
+      preparar:
+        description: "Modo prueba: crear productos/webhook en Stripe y poner los secretos (STRIPE_SECRET_KEY de GitHub debe ser sk_test_)"
+        type: boolean
+        default: false
   pull_request:
     paths: ["worker-cuentas/**", "worker-fichas/**"]
 
@@ -30,7 +35,7 @@ jobs:
           WRANGLER=/tmp/w/node_modules/.bin/wrangler node worker-cuentas/prueba/prueba_local.mjs
 
   deploy:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && !inputs.preparar
     needs: test
     runs-on: ubuntu-latest
     steps:
@@ -46,3 +51,50 @@ jobs:
         run: |
           sleep 10
           curl -fsS https://ullswater-cuentas.emilio-mulet-b52.workers.dev/salud | tee /dev/stderr | grep -q '"ok":true'
+
+# Preparación del modo prueba (Run workflow con «preparar» marcado): una sola ejecución, sin que nadie vea las claves.
+#   1. comprueba que STRIPE_SECRET_KEY (secreto de GitHub) es de PRUEBA; si no, se detiene;
+#   2. crea en Stripe productos, precios, portal y webhook (tools/stripe_preparar.py; renueva el secreto del webhook);
+#   3. despliega ullswater-cuentas con los secretos STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET y SESSION_KEY.
+  preparar:
+    if: github.event_name == 'workflow_dispatch' && inputs.preparar
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      URL_CUENTAS: https://ullswater-cuentas.emilio-mulet-b52.workers.dev
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comprobar que la clave de Stripe es de prueba
+        env:
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+        run: |
+          case "$STRIPE_SECRET_KEY" in
+            sk_test_*|rk_test_*) echo "Clave de prueba: OK" ;;
+            "") echo "::error::Falta el secreto STRIPE_SECRET_KEY en GitHub"; exit 1 ;;
+            *) echo "::error::STRIPE_SECRET_KEY no es una clave de prueba; este workflow solo trabaja en modo prueba"; exit 1 ;;
+          esac
+      - name: Productos, precios, portal y webhook en Stripe
+        env:
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+        run: |
+          python3 tools/stripe_preparar.py --url "$URL_CUENTAS" --recrear-webhook --secreto-webhook "$RUNNER_TEMP/whsec"
+          W=$(cat "$RUNNER_TEMP/whsec"); echo "::add-mask::$W"; echo "STRIPE_WEBHOOK_SECRET=$W" >> "$GITHUB_ENV"
+          S=$(openssl rand -base64 32); echo "::add-mask::$S"; echo "SESSION_KEY=$S" >> "$GITHUB_ENV"
+          rm -f "$RUNNER_TEMP/whsec"
+      - name: Desplegar ullswater-cuentas con sus secretos
+        uses: cloudflare/wrangler-action@v3
+        env:
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker-cuentas
+          wranglerVersion: "4"
+          secrets: |
+            STRIPE_SECRET_KEY
+            STRIPE_WEBHOOK_SECRET
+            SESSION_KEY
+      - name: Comprobación
+        run: |
+          sleep 10
+          curl -fsS "$URL_CUENTAS/salud" | tee /dev/stderr | grep -q '"webhook":true'
