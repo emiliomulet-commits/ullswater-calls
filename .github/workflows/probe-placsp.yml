@@ -1,0 +1,54 @@
+name: Probe PLACSP feeds (diagnóstico temporal)
+on:
+  push:
+    branches: [claude/project-thread-ju9ar6]
+    paths: [".github/workflows/probe-placsp.yml"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe
+        run: |
+          python3 - <<'PY'
+          import urllib.request, re, time
+          UA = "UllswaterTendersBot/1.0 (+https://tenders.ullswaterinvestments.com/es/espana/)"
+          BROWSER = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          base = "https://contrataciondelsectorpublico.gob.es/sindicacion/"
+          feeds = {"placsp": base + "sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+                   "agregadas": base + "sindicacion_1044/PlataformasAgregadasSinMenores.atom"}
+          def show(label, url, ua, extra=None, n=200000):
+              h = {"User-Agent": ua}
+              h.update(extra or {})
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=120) as r:
+                      body = r.read(n)
+                      hd = {k: v for k, v in r.headers.items() if k.lower() in ("date", "last-modified", "etag", "cache-control", "age", "x-cache", "via", "server", "content-length", "expires")}
+                      ups = re.findall(rb"<updated>([^<]+)</updated>", body)[:4]
+                      nxt = re.findall(rb'<link[^>]*rel="next"[^>]*href="([^"]+)"', body)[:1] or re.findall(rb'href="([^"]+)"[^>]*rel="next"', body)[:1]
+                      print(f"[{label}] {r.status} {url[-70:]}\n   headers={hd}\n   updated={ups}\n   next={nxt}")
+              except Exception as e:
+                  print(f"[{label}] ERROR {url[-70:]}: {e}")
+          for name, url in feeds.items():
+              show(name + " bot", url, UA)
+              show(name + " nocache", url, UA, {"Cache-Control": "no-cache", "Pragma": "no-cache"})
+              show(name + " buster", url + f"?t={int(time.time())}", UA)
+              show(name + " browser", url, BROWSER)
+              for ym in ("202611", "202612"):
+                  z = url.replace(".atom", f"_{ym}.zip")
+                  try:
+                      req = urllib.request.Request(z, headers={"User-Agent": UA}, method="HEAD")
+                      with urllib.request.urlopen(req, timeout=60) as r:
+                          print(f"[{name} zip {ym}] {r.status} len={r.headers.get('Content-Length')} lm={r.headers.get('Last-Modified')}")
+                  except Exception as e:
+                      print(f"[{name} zip {ym}] ERROR {e}")
+          # directory listing
+          for d in ("sindicacion_643/", "sindicacion_1044/"):
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(base + d, headers={"User-Agent": BROWSER}), timeout=60) as r:
+                      t = r.read(300000).decode("utf-8", "ignore")
+                      print(f"[dir {d}] {r.status}", re.findall(r'href="([^"]+)"', t)[:60])
+              except Exception as e:
+                  print(f"[dir {d}] ERROR {e}")
+          PY
