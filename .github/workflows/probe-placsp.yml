@@ -12,45 +12,27 @@ jobs:
       - name: Probe
         run: |
           python3 - <<'PY'
-          import urllib.request, re, time
-          UA = "UllswaterTendersBot/1.0 (+https://tenders.ullswaterinvestments.com/es/espana/)"
-          BROWSER = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-          base = "https://contrataciondelsectorpublico.gob.es/sindicacion/"
-          base2 = "https://contrataciondelestado.es/sindicacion/"
-          feeds = {"placsp-nuevo": base2 + "sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
-                   "agregadas-nuevo": base2 + "sindicacion_1044/PlataformasAgregadasSinMenores.atom",
-                   "placsp-viejo": base + "sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom"}
-          def show(label, url, ua, extra=None, n=200000):
-              h = {"User-Agent": ua}
-              h.update(extra or {})
+          import urllib.request, re
+          B = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          def get(label, url, rng=None, n=400000, accept=None):
+              h = {"User-Agent": B}
+              if rng: h["Range"] = rng
+              if accept: h["Accept"] = accept
               try:
-                  with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=120) as r:
+                  with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=180) as r:
                       body = r.read(n)
-                      hd = {k: v for k, v in r.headers.items() if k.lower() in ("date", "last-modified", "etag", "cache-control", "age", "x-cache", "via", "server", "content-length", "expires")}
-                      ups = re.findall(rb"<updated>([^<]+)</updated>", body)[:4]
-                      nxt = re.findall(rb'<link[^>]*rel="next"[^>]*href="([^"]+)"', body)[:1] or re.findall(rb'href="([^"]+)"[^>]*rel="next"', body)[:1]
-                      print(f"[{label}] {r.status} {url[-70:]}\n   headers={hd}\n   updated={ups}\n   next={nxt}")
+                      print(f"[{label}] {r.status} len={r.headers.get('Content-Length')} range={r.headers.get('Content-Range')} lm={r.headers.get('Last-Modified')} type={r.headers.get('Content-Type')}")
+                      return body
               except Exception as e:
-                  print(f"[{label}] ERROR {url[-70:]}: {e}")
-          for name, url in feeds.items():
-              show(name + " bot", url, UA)
-              show(name + " nocache", url, UA, {"Cache-Control": "no-cache", "Pragma": "no-cache"})
-              show(name + " buster", url + f"?t={int(time.time())}", UA)
-              show(name + " browser", url, BROWSER)
-              for ym in ("202612",):
-                  z = url.replace(".atom", f"_{ym}.zip")
-                  try:
-                      req = urllib.request.Request(z, headers={"User-Agent": UA}, method="HEAD")
-                      with urllib.request.urlopen(req, timeout=60) as r:
-                          print(f"[{name} zip {ym}] {r.status} len={r.headers.get('Content-Length')} lm={r.headers.get('Last-Modified')}")
-                  except Exception as e:
-                      print(f"[{name} zip {ym}] ERROR {e}")
-          # directory listing
-          for d in ():
-              try:
-                  with urllib.request.urlopen(urllib.request.Request(base + d, headers={"User-Agent": BROWSER}), timeout=60) as r:
-                      t = r.read(300000).decode("utf-8", "ignore")
-                      print(f"[dir {d}] {r.status}", re.findall(r'href="([^"]+)"', t)[:60])
-              except Exception as e:
-                  print(f"[dir {d}] ERROR {e}")
+                  print(f"[{label}] ERROR {url}: {e}")
+          for host in ("https://contrataciondelsectorpublico.gob.es", "https://contrataciondelestado.es"):
+              for f in ("sindicacion_643/licitacionesPerfilesContratanteCompleto3_202612.zip", "sindicacion_1044/PlataformasAgregadasSinMenores_202612.zip", "sindicacion_643/licitacionesPerfilesContratanteCompleto3_202611.zip"):
+                  get(host[8:30] + " " + f[-12:], f"{host}/sindicacion/{f}", rng="bytes=0-1023")
+          t = get("hacienda datos abiertos", "https://www.hacienda.gob.es/es-ES/GobiernoAbierto/Datos%20Abiertos/Paginas/LicitacionesContratante.aspx")
+          if t: print("   links:", sorted(set(re.findall(rb'href="([^"]*(?:zip|atom)[^"]*)"', t)))[:30])
+          for d in ("20261204", "20261207"):
+              t = get("BOE sumario " + d, f"https://www.boe.es/datosabiertos/api/boe/sumario/{d}", accept="application/json", n=3000000)
+              if t:
+                  s = t.decode("utf-8", "ignore")
+                  print("   anuncios licitacion (V-A aprox):", s.count("Anuncio de licitación"), "| items:", s.count('"identificador"'), "| 'licitación':", s.lower().count("licitación"))
           PY
