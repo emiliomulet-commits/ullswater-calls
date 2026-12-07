@@ -381,6 +381,14 @@ async function prices(env) {
   priceCache = Object.fromEntries((j.data || []).map(p => [p.lookup_key, p.id])); priceCacheAt = Date.now();
   return priceCache;
 }
+// Stripe Tax solo se activa en Checkout cuando su configuración está completa (si no, Stripe rechaza la sesión).
+let taxCache = null, taxCacheAt = 0;
+async function taxActive(env) {
+  if (taxCache !== null && Date.now() - taxCacheAt < 600_000) return taxCache;
+  const j = await stripe(env, "GET", "/v1/tax/settings").catch(() => ({}));
+  taxCache = j.status === "active"; taxCacheAt = Date.now();
+  return taxCache;
+}
 // Firma del webhook: cabecera Stripe-Signature "t=…,v1=…"; HMAC-SHA256 de "t.cuerpo" con el secreto whsec_…; 5 min de tolerancia.
 export async function verifyStripe(secret, header, body, tolerance = 300) {
   let t = "", sigs = [];
@@ -642,7 +650,7 @@ async function comprar(req, env, lang, user, emp) {
     mode: p.mode, customer, client_reference_id: emp.id, locale: lang === "en" ? "en" : lang,
     line_items: { 0: { price, quantity: 1 } },
     success_url: `${origin}/?lang=${lang}&pago=ok`, cancel_url: `${origin}/?lang=${lang}&pago=cancelado`,
-    automatic_tax: { enabled: "true" }, billing_address_collection: "required",
+    automatic_tax: { enabled: (await taxActive(env)) ? "true" : "false" }, billing_address_collection: "required",
     customer_update: { address: "auto", name: "auto" }, tax_id_collection: { enabled: "true" },
     metadata: { empresa: emp.id, producto, usuario: user.id }, expires_at: expires,
   };
@@ -850,7 +858,7 @@ export default {
     const url = new URL(req.url), path = url.pathname;
     if (path === "/estilo.css") return new Response(CSS, { headers: { "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
     if (path === "/salud") return Response.json({ service: "ullswater-cuentas", ok: true, stripe: !!env.STRIPE_SECRET_KEY, webhook: !!env.STRIPE_WEBHOOK_SECRET, correo: !!env.CORREO, fichas: !!env.FICHAS,
-      modo: String(env.STRIPE_SECRET_KEY || "").startsWith("sk_live") || String(env.STRIPE_SECRET_KEY || "").startsWith("rk_live") ? "produccion" : "prueba" });
+      iva: env.STRIPE_SECRET_KEY ? await taxActive(env) : false, modo: String(env.STRIPE_SECRET_KEY || "").startsWith("sk_live") || String(env.STRIPE_SECRET_KEY || "").startsWith("rk_live") ? "produccion" : "prueba" });
     if (req.method === "OPTIONS") return json({}, req);
     const lang = pickLang(req, url);
     try {

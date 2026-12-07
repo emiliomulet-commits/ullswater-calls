@@ -68,6 +68,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", required=True, help="URL pública del Worker ullswater-cuentas (sin barra final)")
     ap.add_argument("--produccion", action="store_true", help="permitir una clave de producción")
+    ap.add_argument("--recrear-webhook", action="store_true", help="borra y vuelve a crear el webhook (para obtener de nuevo su secreto)")
+    ap.add_argument("--secreto-webhook", help="escribe el secreto whsec_… en este fichero en lugar de mostrarlo")
     a = ap.parse_args()
     key = os.environ.get("STRIPE_SECRET_KEY", "")
     if not key:
@@ -109,12 +111,24 @@ def main():
 
     destino = a.url + "/stripe/webhook"
     hooks = [w for w in call("GET", "/v1/webhook_endpoints", {"limit": 100})["data"] if w["url"] == destino]
+    if hooks and a.recrear_webhook:
+        for w in hooks:
+            call("DELETE", f"/v1/webhook_endpoints/{w['id']}")
+        print(f"  - webhook anterior borrado ({len(hooks)})")
+        hooks = []
     if hooks:
         call("POST", f"/v1/webhook_endpoints/{hooks[0]['id']}", {"enabled_events": EVENTOS})
         print(f"  = webhook ya existía ({hooks[0]['id']}); su secreto whsec_… está en el panel de Stripe → Developers → Webhooks")
     else:
         w = call("POST", "/v1/webhook_endpoints", {"url": destino, "enabled_events": EVENTOS, "description": "ullswater-cuentas"})
-        print(f"  + webhook {w['id']}\n\nSecreto del webhook (guárdelo como STRIPE_WEBHOOK_SECRET del Worker):\n  {w['secret']}")
+        if a.secreto_webhook:
+            with open(a.secreto_webhook, "w") as f:
+                f.write(w["secret"])
+            print(f"  + webhook {w['id']} (secreto guardado en {a.secreto_webhook})")
+        else:
+            print(f"  + webhook {w['id']}\n\nSecreto del webhook (guárdelo como STRIPE_WEBHOOK_SECRET del Worker):\n  {w['secret']}")
+    tax = call("GET", "/v1/tax/settings")
+    print("Stripe Tax:", tax.get("status"), "(el IVA se calculará en Checkout cuando esté 'active')")
     print(f"\nListo. Precio Básico: {basico['id']}. Siguiente paso: README de worker-cuentas, punto 5.")
 
 

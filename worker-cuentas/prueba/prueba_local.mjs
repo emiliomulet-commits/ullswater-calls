@@ -38,6 +38,7 @@ http.createServer((req, res) => {
     if (u.pathname.startsWith("/v1/subscriptions/")) return send({ id: "sub_old" });
     if (u.pathname === "/v1/customers") return send({ id: "cus_" + nextId++ });
     if (u.pathname === "/v1/checkout/sessions") { const id = "cs_test_" + nextId++; return send({ id, url: "https://checkout.stripe.com/c/pay/" + id }); }
+    if (u.pathname === "/v1/tax/settings") return send({ status: "active" });
     if (u.pathname === "/v1/billing_portal/sessions") return send({ url: "https://billing.stripe.com/p/session/test" });
     send({ error: { message: "no simulado " + u.pathname } }, 404);
   });
