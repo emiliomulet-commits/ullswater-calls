@@ -20,6 +20,7 @@ import tempfile
 import time
 import traceback
 import xml.etree.ElementTree as ET
+import shutil
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
@@ -392,10 +393,27 @@ def pdf_pages(data):
         p = Path(t) / "d.pdf"
         p.write_bytes(data)
         out = subprocess.run(["pdftotext", "-layout", str(p), "-"], capture_output=True).stdout.decode("utf-8", "replace")
-    pages = out.split("\f")
-    if pages and not pages[-1].strip():
-        pages = pages[:-1]
+        pages = out.split("\f")
+        if pages and not pages[-1].strip():
+            pages = pages[:-1]
+        if pages and sum(len(x.strip()) for x in pages) < 40 * len(pages) and shutil.which("tesseract"):
+            pages = ocr_pages(p, len(pages), t) or pages  # no text layer (scanned or «Print to PDF»): read it with OCR (7-12: a 25 M€ Valencia PCAP had none)
     return pages
+
+
+def ocr_pages(pdf, n, tmp, limit=int(os.environ.get("FICHA_OCR_PAGES") or 80)):
+    """Text of an image-only PDF with tesseract (Spanish + Catalan), page by page, at most `limit` pages."""
+    res = []
+    for i in range(1, min(n, limit) + 1):
+        base = Path(tmp) / f"o{i}"
+        subprocess.run(["pdftoppm", "-r", "200", "-gray", "-png", "-f", str(i), "-l", str(i), "-singlefile", str(pdf), str(base)], capture_output=True)
+        img = base.with_suffix(".png")
+        if not img.exists():
+            res.append(""); continue
+        r = subprocess.run(["tesseract", str(img), "-", "-l", "spa+cat", "--psm", "4"], capture_output=True, timeout=120)
+        res.append(r.stdout.decode("utf-8", "replace")); img.unlink()
+    print(f"ocr: {len(res)} of {n} pages", flush=True)
+    return res if any(x.strip() for x in res) else None
 
 
 def office_text(data):
