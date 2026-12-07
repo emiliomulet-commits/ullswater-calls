@@ -303,6 +303,20 @@ function cuestHtml(summary, sends, when) {
 <tr><td style="border-top:3px solid #c9a646;padding:14px 28px;font-size:11px;color:#6b7280">Ullswater Investments S.L. · CIF B10740942 · Formulario privado, no indexado.</td></tr>
 </table></td></tr></table></body></html>`;
 }
+function cuestMail(env, subject, html, replyTo) {
+  return sendMail(env, CUEST_TO, subject, html, { from: "Ullswater Investments <cuestionarios@ullswaterinvestments.com>", replyTo: replyTo || undefined });
+}
+async function cuestRetry(env) {  // daily: send the questionnaire emails that failed (e.g. while the Resend key was invalid)
+  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS cuest_mail (id INTEGER PRIMARY KEY AUTOINCREMENT, subject TEXT NOT NULL, html TEXT NOT NULL,
+    reply TEXT, created INTEGER NOT NULL)`).run();
+  const { results } = await env.DB.prepare("SELECT id, subject, html, reply FROM cuest_mail ORDER BY id LIMIT 20").all();
+  let sent = 0;
+  for (const m of results || []) {
+    try { await cuestMail(env, m.subject, m.html, m.reply); await env.DB.prepare("DELETE FROM cuest_mail WHERE id = ?1").bind(m.id).run(); sent++; }
+    catch (e) { console.log("cuest retry failed", e.message); break; }
+  }
+  return { pending: (results || []).length - sent, sent };
+}
 async function cuest(req, env) {
   if (!ORIGINS.includes(req.headers.get("Origin") || "")) return json({ error: "not_allowed" }, req, 403);
   let b; try { b = await req.json(); } catch { return json({ error: "bad_request" }, req, 400); }
@@ -310,6 +324,7 @@ async function cuest(req, env) {
   if (!who) return json({ error: "forbidden" }, req, 403);
   await env.DB.prepare(`CREATE TABLE IF NOT EXISTS cuest_respuestas (id TEXT PRIMARY KEY, data TEXT NOT NULL, updated INTEGER NOT NULL,
     sent INTEGER, sends INTEGER NOT NULL DEFAULT 0)`).run();
+  if (b.action === "retry") return json({ ok: true, ...(await cuestRetry(env)) }, req);
   if (b.action === "load") {
     const r = await env.DB.prepare("SELECT data, updated, sent, sends FROM cuest_respuestas WHERE id = ?1").bind(who).first();
     return json(r ? { ok: true, data: JSON.parse(r.data), updated: r.updated, sent: r.sent, sends: r.sends } : { ok: true, data: null }, req);
@@ -326,14 +341,24 @@ async function cuest(req, env) {
   const sends = (row?.sends || 0) + 1;
   const when = new Date(t * 1000).toLocaleString("es-ES", { timeZone: "Europe/Madrid", dateStyle: "long", timeStyle: "short" });
   const reply = String(b.data?.q9b || "").trim().toLowerCase();
-  await sendMail(env, CUEST_TO, (who === "prueba-interna" ? "[PRUEBA] " : "") + (sends > 1 ? "Cuestionario actualizado" : "Cuestionario recibido") + " · Gianluca Tomasello",
-    cuestHtml(b.summary, sends, when), { from: "Ullswater Investments <cuestionarios@ullswaterinvestments.com>", replyTo: EMAIL_RE.test(reply) ? reply : undefined });
+  const subject = (who === "prueba-interna" ? "[PRUEBA] " : "") + (sends > 1 ? "Cuestionario actualizado" : "Cuestionario recibido") + " · Gianluca Tomasello";
+  const html = cuestHtml(b.summary, sends, when);
+  const replyTo = EMAIL_RE.test(reply) ? reply : "";
   await env.DB.prepare("UPDATE cuest_respuestas SET sent = ?2, sends = ?3 WHERE id = ?1").bind(who, t, sends).run();
-  return json({ ok: true, sent: t, sends }, req);
+  let mail = true;
+  try { await cuestMail(env, subject, html, replyTo); }
+  catch (e) {  // keep the email and retry it from the daily cron, so the answers are never lost
+    console.log("cuest mail failed", e.message); mail = false;
+    await env.DB.prepare(`CREATE TABLE IF NOT EXISTS cuest_mail (id INTEGER PRIMARY KEY AUTOINCREMENT, subject TEXT NOT NULL, html TEXT NOT NULL,
+      reply TEXT, created INTEGER NOT NULL)`).run();
+    await env.DB.prepare("INSERT INTO cuest_mail (subject, html, reply, created) VALUES (?1, ?2, ?3, ?4)").bind(subject, html, replyTo, t).run();
+  }
+  return json({ ok: true, sent: t, sends, mail }, req);
 }
 
 export default {
   async scheduled(event, env) {
+    try { console.log("cuest retry", JSON.stringify(await cuestRetry(env))); } catch (e) { console.log("cuest retry error", e.message); }
     await schema(env);
     const t = now();
     await env.DB.batch([
