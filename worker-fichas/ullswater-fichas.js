@@ -275,6 +275,63 @@ export class DiagMail extends WorkerEntrypoint {
   }
 }
 
+
+// ---------------------------------------------------------------- private questionnaire (Gianluca Tomasello, Dec 2026)
+// Unlisted page www.ullswaterinvestments.com/privado/cuestionario-tjp7byrhdxbz/#k=<key>. Only the SHA-256 of the key is here.
+// POST /cuest {k, action: "load" | "save" | "send", data, summary}. Answers are kept in D1 (table cuest_respuestas)
+// so the respondent can save, come back from another device, edit and send; "send" emails the answers to CUEST_TO.
+const CUEST_KEYS = { "4da93c664205d060939a62a932c2ea1587b328bf70b176b4e446fe5de6d5f717": "gianluca-tomasello" };
+const CUEST_TO = "emilio.mulet@ullswaterinvestments.com";
+async function sha256hex(s) {
+  const d = await crypto.subtle.digest("SHA-256", enc.encode(s));
+  return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+function cuestHtml(summary, sends, when) {
+  const e = v => String(v ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const secs = (Array.isArray(summary) ? summary : []).slice(0, 20).map(sec => {
+    const rows = (Array.isArray(sec.items) ? sec.items : []).slice(0, 80).map(it =>
+      `<tr><td style="padding:8px 10px;border-bottom:1px solid #e5e7eb;vertical-align:top;width:45%;font-size:13px;color:#374151"><b>${e(it.n)}.</b> ${e(it.q)}</td>` +
+      `<td style="padding:8px 10px;border-bottom:1px solid #e5e7eb;vertical-align:top;font-size:13px;color:#111827;white-space:pre-wrap">${it.a ? e(it.a) : '<span style="color:#9ca3af">Sin respuesta</span>'}</td></tr>`).join("");
+    return `<h2 style="font-size:16px;color:#233567;margin:24px 0 8px;border-bottom:2px solid #c9a646;padding-bottom:4px">${e(sec.t)}</h2><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows}</table>`;
+  }).join("");
+  return `<!doctype html><html><body style="margin:0;background:#f4f5f7;font-family:Arial,Helvetica,sans-serif;color:#1f2937">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="680" cellpadding="0" cellspacing="0" style="max-width:680px;background:#ffffff;border-radius:10px;overflow:hidden">
+<tr><td style="background:#233567;padding:22px 28px;color:#ffffff;font-size:20px;font-weight:bold">Ullswater Investments<div style="color:#edbc6c;font-size:12px;font-weight:normal;letter-spacing:1px;margin-top:4px">CUESTIONARIO PREVIO · CONFIDENCIAL</div></td></tr>
+<tr><td style="padding:24px 28px"><p style="margin:0 0 4px;font-size:15px"><b>Gianluca Tomasello</b> ha ${sends > 1 ? "enviado una versión actualizada (envío nº " + sends + ")" : "enviado"} su cuestionario previo.</p>
+<p style="margin:0;font-size:12px;color:#6b7280">${e(when)} (hora de Madrid)</p>${secs}</td></tr>
+<tr><td style="border-top:3px solid #c9a646;padding:14px 28px;font-size:11px;color:#6b7280">Ullswater Investments S.L. · CIF B10740942 · Formulario privado, no indexado.</td></tr>
+</table></td></tr></table></body></html>`;
+}
+async function cuest(req, env) {
+  if (!ORIGINS.includes(req.headers.get("Origin") || "")) return json({ error: "not_allowed" }, req, 403);
+  let b; try { b = await req.json(); } catch { return json({ error: "bad_request" }, req, 400); }
+  const who = CUEST_KEYS[await sha256hex(String(b.k || ""))];
+  if (!who) return json({ error: "forbidden" }, req, 403);
+  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS cuest_respuestas (id TEXT PRIMARY KEY, data TEXT NOT NULL, updated INTEGER NOT NULL,
+    sent INTEGER, sends INTEGER NOT NULL DEFAULT 0)`).run();
+  if (b.action === "load") {
+    const r = await env.DB.prepare("SELECT data, updated, sent, sends FROM cuest_respuestas WHERE id = ?1").bind(who).first();
+    return json(r ? { ok: true, data: JSON.parse(r.data), updated: r.updated, sent: r.sent, sends: r.sends } : { ok: true, data: null }, req);
+  }
+  if (b.action !== "save" && b.action !== "send") return json({ error: "bad_request" }, req, 400);
+  const data = JSON.stringify(b.data || {});
+  if (data.length > 100000) return json({ error: "too_large" }, req, 413);
+  const t = now();
+  await env.DB.prepare(`INSERT INTO cuest_respuestas (id, data, updated, sends) VALUES (?1, ?2, ?3, 0)
+    ON CONFLICT(id) DO UPDATE SET data = excluded.data, updated = excluded.updated`).bind(who, data, t).run();
+  if (b.action === "save") return json({ ok: true, updated: t }, req);
+  const row = await env.DB.prepare("SELECT sends FROM cuest_respuestas WHERE id = ?1").bind(who).first();
+  if ((row?.sends || 0) >= 30) return json({ error: "limit" }, req, 429);
+  const sends = (row?.sends || 0) + 1;
+  const when = new Date(t * 1000).toLocaleString("es-ES", { timeZone: "Europe/Madrid", dateStyle: "long", timeStyle: "short" });
+  const reply = String(b.data?.q9b || "").trim().toLowerCase();
+  await sendMail(env, CUEST_TO, (sends > 1 ? "Cuestionario actualizado" : "Cuestionario recibido") + " · Gianluca Tomasello",
+    cuestHtml(b.summary, sends, when), { from: "Ullswater Investments <cuestionarios@ullswaterinvestments.com>", replyTo: EMAIL_RE.test(reply) ? reply : undefined });
+  await env.DB.prepare("UPDATE cuest_respuestas SET sent = ?2, sends = ?3 WHERE id = ?1").bind(who, t, sends).run();
+  return json({ ok: true, sent: t, sends }, req);
+}
+
 export default {
   async scheduled(event, env) {
     await schema(env);
@@ -288,6 +345,9 @@ export default {
     const url = new URL(req.url);
     if (req.method === "OPTIONS") return new Response(null, { headers: cors(req) });
     if (url.pathname === "/") return json({ service: "ullswater-fichas", ok: true, configured: !!(env.FICHAS_KEY && env.RESEND_API_KEY) }, req);
+    if (url.pathname === "/cuest" && req.method === "POST") {
+      try { return await cuest(req, env); } catch (e) { console.log("error /cuest", e.message); return json({ error: "server" }, req, 500); }
+    }
     if (!env.FICHAS_KEY) return json({ error: "not_configured" }, req, 503);
     try {
       if (url.pathname === "/request" && req.method === "POST") return await request(req, env);
