@@ -289,9 +289,9 @@ function codeHtml(code) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="520" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:10px;overflow:hidden">
 <tr><td style="background:#233567;padding:20px 26px;color:#ffffff;font-size:20px;font-weight:bold">Ullswater Investments<div style="color:#edbc6c;font-size:12px;font-weight:normal;letter-spacing:1px;margin-top:4px">CUESTIONARIO PREVIO · CONFIDENCIAL</div></td></tr>
-<tr><td style="padding:26px"><p style="margin:0 0 14px;font-size:15px">Su código para acceder al cuestionario es:</p>
+<tr><td style="padding:26px"><p style="margin:0 0 14px;font-size:15px">Gianluca, tu código para acceder al cuestionario es:</p>
 <p style="margin:0 0 18px;font-size:32px;font-weight:bold;letter-spacing:6px;color:#233567">${code}</p>
-<p style="margin:0 0 6px;font-size:13px;color:#6b7280">Es válido durante 30 minutos. Si no lo ha pedido usted, ignore este correo.</p>
+<p style="margin:0 0 6px;font-size:13px;color:#6b7280">Es válido durante 30 minutos. Si no lo has pedido tú, ignora este correo.</p>
 <p style="margin:0;font-size:13px"><a href="https://www.ullswaterinvestments.com/privado/cuestionario-tjp7byrhdxbz/" style="color:#233567">Abrir el cuestionario</a></p></td></tr>
 <tr><td style="border-top:3px solid #c9a646;padding:14px 26px;font-size:11px;color:#6b7280">Ullswater Investments S.L. · CIF B10740942</td></tr>
 </table></td></tr></table></body></html>`;
@@ -346,7 +346,7 @@ async function cuest(req, env) {
       if ((recent?.n || 0) >= 6) return json({ error: "limit" }, req, 429);
       const code = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000));
       await env.DB.prepare("INSERT INTO cuest_codes (email, h, exp, created) VALUES (?1, ?2, ?3, ?4)").bind(email, await sha256hex(email + ":" + code), t0 + 1800, t0).run();
-      await sendMail(env, email, "Su código de acceso: " + code + " · Ullswater Investments", codeHtml(code),
+      await sendMail(env, email, "Tu código de acceso: " + code + " · Ullswater Investments", codeHtml(code),
         { from: "Ullswater Investments <cuestionarios@ullswaterinvestments.com>", replyTo: CUEST_TO });
     }
     return json({ ok: true }, req);
