@@ -16,8 +16,10 @@ jobs:
           UA = "UllswaterTendersBot/1.0 (+https://tenders.ullswaterinvestments.com/es/espana/)"
           BROWSER = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
           base = "https://contrataciondelsectorpublico.gob.es/sindicacion/"
-          feeds = {"placsp": base + "sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
-                   "agregadas": base + "sindicacion_1044/PlataformasAgregadasSinMenores.atom"}
+          base2 = "https://contrataciondelestado.es/sindicacion/"
+          feeds = {"placsp-nuevo": base2 + "sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+                   "agregadas-nuevo": base2 + "sindicacion_1044/PlataformasAgregadasSinMenores.atom",
+                   "placsp-viejo": base + "sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom"}
           def show(label, url, ua, extra=None, n=200000):
               h = {"User-Agent": ua}
               h.update(extra or {})
@@ -35,7 +37,7 @@ jobs:
               show(name + " nocache", url, UA, {"Cache-Control": "no-cache", "Pragma": "no-cache"})
               show(name + " buster", url + f"?t={int(time.time())}", UA)
               show(name + " browser", url, BROWSER)
-              for ym in ("202611", "202612"):
+              for ym in ("202612",):
                   z = url.replace(".atom", f"_{ym}.zip")
                   try:
                       req = urllib.request.Request(z, headers={"User-Agent": UA}, method="HEAD")
@@ -44,7 +46,7 @@ jobs:
                   except Exception as e:
                       print(f"[{name} zip {ym}] ERROR {e}")
           # directory listing
-          for d in ("sindicacion_643/", "sindicacion_1044/"):
+          for d in ():
               try:
                   with urllib.request.urlopen(urllib.request.Request(base + d, headers={"User-Agent": BROWSER}), timeout=60) as r:
                       t = r.read(300000).decode("utf-8", "ignore")
