@@ -346,7 +346,7 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { headers: cors(req) });
     if (url.pathname === "/") return json({ service: "ullswater-fichas", ok: true, configured: !!(env.FICHAS_KEY && env.RESEND_API_KEY) }, req);
     if (url.pathname === "/cuest" && req.method === "POST") {
-      try { return await cuest(req, env); } catch (e) { console.log("error /cuest", e.message); return json({ error: "server" }, req, 500); }
+      try { return await cuest(req, env); } catch (e) { console.log("error /cuest", e.message); return json({ error: "server", detail: String(e.message).slice(0, 160) }, req, 500); }
     }
     if (!env.FICHAS_KEY) return json({ error: "not_configured" }, req, 503);
     try {
