@@ -278,10 +278,23 @@ export class DiagMail extends WorkerEntrypoint {
 
 // ---------------------------------------------------------------- private questionnaire (Gianluca Tomasello, Dec 2026)
 // Unlisted page www.ullswaterinvestments.com/privado/cuestionario-tjp7byrhdxbz/#k=<key>. Only the SHA-256 of the key is here.
-// POST /cuest {k, action: "load" | "save" | "send", data, summary}. Answers are kept in D1 (table cuest_respuestas)
+// POST /cuest {k | s, action: "load" | "save" | "send", data, summary}; sign-in by email: {action: "code", email} then {action: "verify", email, code} -> {s}. Answers are kept in D1 (table cuest_respuestas)
 // so the respondent can save, come back from another device, edit and send; "send" emails the answers to CUEST_TO.
 const CUEST_KEYS = { "4da93c664205d060939a62a932c2ea1587b328bf70b176b4e446fe5de6d5f717": "gianluca-tomasello", "0b2ea4fe2ae5921bf123ccc21c3813eece9f02e640cd102e373371209c730c4a": "prueba-interna" };
 const CUEST_TO = "emilio.mulet@ullswaterinvestments.com";
+const CUEST_EMAILS = { "gianluca.tomasello@ullswaterinvestments.com": "gianluca-tomasello" };  // who may sign in with an emailed code
+function codeHtml(code) {
+  return `<!doctype html><html><body style="margin:0;background:#f4f5f7;font-family:Arial,Helvetica,sans-serif;color:#1f2937">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="520" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:10px;overflow:hidden">
+<tr><td style="background:#233567;padding:20px 26px;color:#ffffff;font-size:20px;font-weight:bold">Ullswater Investments<div style="color:#edbc6c;font-size:12px;font-weight:normal;letter-spacing:1px;margin-top:4px">CUESTIONARIO PREVIO · CONFIDENCIAL</div></td></tr>
+<tr><td style="padding:26px"><p style="margin:0 0 14px;font-size:15px">Su código para acceder al cuestionario es:</p>
+<p style="margin:0 0 18px;font-size:32px;font-weight:bold;letter-spacing:6px;color:#233567">${code}</p>
+<p style="margin:0 0 6px;font-size:13px;color:#6b7280">Es válido durante 30 minutos. Si no lo ha pedido usted, ignore este correo.</p>
+<p style="margin:0;font-size:13px"><a href="https://www.ullswaterinvestments.com/privado/cuestionario-tjp7byrhdxbz/" style="color:#233567">Abrir el cuestionario</a></p></td></tr>
+<tr><td style="border-top:3px solid #c9a646;padding:14px 26px;font-size:11px;color:#6b7280">Ullswater Investments S.L. · CIF B10740942</td></tr>
+</table></td></tr></table></body></html>`;
+}
 async function sha256hex(s) {
   const d = await crypto.subtle.digest("SHA-256", enc.encode(s));
   return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, "0")).join("");
@@ -320,7 +333,43 @@ async function cuestRetry(env) {  // daily: send the questionnaire emails that f
 async function cuest(req, env) {
   if (!ORIGINS.includes(req.headers.get("Origin") || "")) return json({ error: "not_allowed" }, req, 403);
   let b; try { b = await req.json(); } catch { return json({ error: "bad_request" }, req, 400); }
-  const who = CUEST_KEYS[await sha256hex(String(b.k || ""))];
+  await env.DB.batch([
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS cuest_codes (email TEXT NOT NULL, h TEXT NOT NULL, exp INTEGER NOT NULL, tries INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL)`),
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS cuest_sessions (h TEXT PRIMARY KEY, who TEXT NOT NULL, exp INTEGER NOT NULL)`),
+  ]);
+  const t0 = now();
+  if (b.action === "code") {  // step 1 of the email login: a 6-digit code to the allowed mailbox (same answer for any address)
+    const email = String(b.email || "").trim().toLowerCase();
+    if (CUEST_EMAILS[email]) {
+      const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM cuest_codes WHERE email = ?1 AND created > ?2").bind(email, t0 - 3600).first();
+      if ((recent?.n || 0) >= 6) return json({ error: "limit" }, req, 429);
+      const code = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000));
+      await env.DB.prepare("INSERT INTO cuest_codes (email, h, exp, created) VALUES (?1, ?2, ?3, ?4)").bind(email, await sha256hex(email + ":" + code), t0 + 1800, t0).run();
+      await sendMail(env, email, "Su código de acceso: " + code + " · Ullswater Investments", codeHtml(code),
+        { from: "Ullswater Investments <cuestionarios@ullswaterinvestments.com>", replyTo: CUEST_TO });
+    }
+    return json({ ok: true }, req);
+  }
+  if (b.action === "verify") {  // step 2: code -> session token (60 days), kept by the page in localStorage
+    const email = String(b.email || "").trim().toLowerCase();
+    const c = await env.DB.prepare("SELECT rowid AS id, h, exp, tries FROM cuest_codes WHERE email = ?1 ORDER BY created DESC LIMIT 1").bind(email).first();
+    if (!c || !CUEST_EMAILS[email] || c.exp < t0 || c.tries >= 5) return json({ error: "code" }, req, 403);
+    if (c.h !== await sha256hex(email + ":" + String(b.code || "").trim())) {
+      await env.DB.prepare("UPDATE cuest_codes SET tries = tries + 1 WHERE rowid = ?1").bind(c.id).run();
+      return json({ error: "code" }, req, 403);
+    }
+    const tok = [...crypto.getRandomValues(new Uint8Array(24))].map(x => x.toString(16).padStart(2, "0")).join("");
+    await env.DB.batch([
+      env.DB.prepare("INSERT INTO cuest_sessions (h, who, exp) VALUES (?1, ?2, ?3)").bind(await sha256hex(tok), CUEST_EMAILS[email], t0 + 60 * 86400),
+      env.DB.prepare("DELETE FROM cuest_codes WHERE email = ?1").bind(email),
+    ]);
+    return json({ ok: true, s: tok }, req);
+  }
+  let who = b.k ? CUEST_KEYS[await sha256hex(String(b.k))] : null;
+  if (!who && b.s) {
+    const ss = await env.DB.prepare("SELECT who, exp FROM cuest_sessions WHERE h = ?1").bind(await sha256hex(String(b.s))).first();
+    if (ss && ss.exp > t0) who = ss.who;
+  }
   if (!who) return json({ error: "forbidden" }, req, 403);
   await env.DB.prepare(`CREATE TABLE IF NOT EXISTS cuest_respuestas (id TEXT PRIMARY KEY, data TEXT NOT NULL, updated INTEGER NOT NULL,
     sent INTEGER, sends INTEGER NOT NULL DEFAULT 0)`).run();
