@@ -459,7 +459,7 @@ def main():
     today = now.date().isoformat()
     CACHE.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
-    allrecs = {}
+    allrecs, newest_by_feed = {}, {}
     if RAW_F.exists():
         try:
             import gzip
@@ -498,6 +498,7 @@ def main():
             print(f"::warning::{name} feed failed ({e}); using the cache of the previous run")
         cache = {k: v for k, v in cache.items() if v.get("deadline", "") >= today}
         st["records"] = cache
+        newest_by_feed[name] = st.get("newest")
         if not PROBE:
             cf.write_text(json.dumps(st, ensure_ascii=False), encoding="utf-8")
         for k, v in cache.items():
@@ -531,6 +532,11 @@ def main():
         "splitIntoLots": sum(1 for x in recs if (x.get("lots") or 0) > 1),
         "concessions": sum(1 for x in recs if x.get("concession")),
         "duplicatesDropped": dup,
+        # newest entry each PLACSP feed has published: the feeds can stop on the source side while our run still succeeds
+        # (30 Nov 2026: national feed frozen at 20:15, regional one at 3 Dec 18:41). build_spain.py shows a notice and
+        # update-tenders.yml turns red after deploying when a feed is older than STALE_HOURS.
+        "sources": newest_by_feed,
+        "sourceStale": stale_feeds(newest_by_feed, now),
         "source": "Plataforma de Contratación del Sector Público (Ministerio de Hacienda), incl. plataformas autonómicas agregadas",
     }
     print(json.dumps({k: v for k, v in stats.items() if k not in ("provinces", "regionLevels")}, ensure_ascii=False, indent=1))
@@ -554,6 +560,23 @@ def main():
     save_raw(recs)
     (OUT / "spain.json").write_text(json.dumps(recs, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (OUT / "stats.json").write_text(json.dumps(stats, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+STALE_HOURS = int(os.environ.get("SPAIN_STALE_HOURS", "48"))
+
+
+def stale_feeds(newest_by_feed, now):
+    """{feed: newest entry} for the feeds whose newest entry is older than STALE_HOURS (or unknown)."""
+    out = {}
+    for name, newest in newest_by_feed.items():
+        try:
+            age = now - datetime.fromisoformat(newest)
+        except (TypeError, ValueError):
+            age = None
+        if age is None or age > timedelta(hours=STALE_HOURS):
+            out[name] = newest
+            print(f"::warning::PLACSP feed «{name}» has published nothing new since {newest} (more than {STALE_HOURS} h)")
+    return out
 
 
 def save_raw(recs):

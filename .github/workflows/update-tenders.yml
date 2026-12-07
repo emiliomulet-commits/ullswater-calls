@@ -140,3 +140,16 @@ jobs:
         run: |
           python scripts/indexnow.py site-tenders/sitemap-fichas.xml tenders.ullswaterinvestments.com .cache/tenders/indexnow_seen.txt
           python scripts/indexnow.py site-tenders/sitemap.xml tenders.ullswaterinvestments.com .cache/tenders/indexnow_seen.txt
+
+      - name: Spanish sources still publishing (the site is already deployed; this only turns the run red so someone notices)
+        # PLACSP can stop publishing on its side while every step above succeeds (30 Nov 2026). fetch_spain.py lists in
+        # stats.sourceStale the feeds with nothing new for more than SPAIN_STALE_HOURS (48 h); the Spain page shows a notice.
+        run: |
+          python - <<'PY'
+          import json, sys
+          st = json.load(open("site-tenders/data/es/stats.json", encoding="utf-8"))
+          stale = st.get("sourceStale") or {}
+          for k, v in stale.items():
+              print(f"::error::PLACSP feed «{k}» has published nothing new since {v}. Check https://contrataciondelsectorpublico.gob.es/ (the site shows a notice).")
+          sys.exit(1 if stale else 0)
+          PY

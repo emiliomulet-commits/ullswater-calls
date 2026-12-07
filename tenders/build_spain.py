@@ -640,7 +640,28 @@ def spain_band(lang, st, fdate, h="h2", crumbs="", ask=""):
 <ul class="esp-st"><li><a href="{t['home']}#finder"><strong>{fmt(st['total'], lang)}</strong>{t['s_open']}</a></li><li><a href="{lvl_path('nacional', lang)}"><strong>{fmt(lv.get('nacional', 0), lang)}</strong>{t['s_nat']}</a></li>
 <li><a href="{lvl_path('autonomico', lang)}"><strong>{fmt(lv.get('autonomico', 0), lang)}</strong>{t['s_aut']}</a></li><li><a href="{t['home']}#niveles"><strong>{fmt(local, lang)}</strong>{t['s_loc']}</a></li>
 <li class="hl" style="grid-column:1/-1"><a href="{t['home']}?closing=7#finder"><strong>{fmt(st['closingIn7Days'], lang)}</strong>{t['s_soon']}</a></li></ul></div>
-<nav class="esp-rg" aria-label="{t['regions_h']}">{chips}</nav>{hub_link(lang)}<p class="esp-src">{t['src'].format(d=upd)}</p></div></section>"""
+<nav class="esp-rg" aria-label="{t['regions_h']}">{chips}</nav>{hub_link(lang)}<p class="esp-src">{t['src'].format(d=upd)}</p>{stale_note(st, lang, fdate)}</div></section>"""
+
+
+def stale_note(st, lang, fdate):
+    """Notice when a PLACSP feed has stopped publishing on the source side (stats «sourceStale», see fetch_spain.py)."""
+    stale = (st or {}).get("sourceStale") or {}
+    if not stale:
+        return ""
+    names = {"placsp": ("the national feed", "el feed nacional"), "agregadas": ("the regional platforms", "las plataformas autonómicas")}
+    i = 0 if lang == "en" else 1
+    parts = [(fdate(v[:10], lang) if v else "?", names.get(k, (k, k))[i]) for k, v in sorted(stale.items(), key=lambda kv: kv[1] or "")]
+    if len(parts) == 1 or len({p[0] for p in parts}) == 1:
+        d = parts[0][0]
+    else:
+        d = (" and " if lang == "en" else " y el ").join(f"{w} ({n})" for w, n in parts)
+    txt = (f"Notice: the Public Sector Procurement Platform has not published new tenders since {d}. "
+           "We keep showing the ones still open; new tenders will appear here as soon as the official source resumes."
+           if lang == "en" else
+           f"Aviso: la Plataforma de Contratación del Sector Público no publica licitaciones nuevas desde el {d}. "
+           "Seguimos mostrando las que están en plazo; las nuevas aparecerán aquí en cuanto la fuente oficial se reanude.")
+    return (f'<p class="esp-stale" role="status" style="margin:14px 0 0;padding:10px 14px;border-left:4px solid #b54708;'
+            f'background:#fffaeb;color:#7a2e0e;font-size:15px;line-height:1.45">{txt}</p>')
 
 
 def card(x, lang, T, MON, money, cpv_label, help_url):
