@@ -280,7 +280,7 @@ export class DiagMail extends WorkerEntrypoint {
 // Unlisted page www.ullswaterinvestments.com/privado/cuestionario-tjp7byrhdxbz/#k=<key>. Only the SHA-256 of the key is here.
 // POST /cuest {k, action: "load" | "save" | "send", data, summary}. Answers are kept in D1 (table cuest_respuestas)
 // so the respondent can save, come back from another device, edit and send; "send" emails the answers to CUEST_TO.
-const CUEST_KEYS = { "4da93c664205d060939a62a932c2ea1587b328bf70b176b4e446fe5de6d5f717": "gianluca-tomasello" };
+const CUEST_KEYS = { "4da93c664205d060939a62a932c2ea1587b328bf70b176b4e446fe5de6d5f717": "gianluca-tomasello", "0b2ea4fe2ae5921bf123ccc21c3813eece9f02e640cd102e373371209c730c4a": "prueba-interna" };
 const CUEST_TO = "emilio.mulet@ullswaterinvestments.com";
 async function sha256hex(s) {
   const d = await crypto.subtle.digest("SHA-256", enc.encode(s));
@@ -326,7 +326,7 @@ async function cuest(req, env) {
   const sends = (row?.sends || 0) + 1;
   const when = new Date(t * 1000).toLocaleString("es-ES", { timeZone: "Europe/Madrid", dateStyle: "long", timeStyle: "short" });
   const reply = String(b.data?.q9b || "").trim().toLowerCase();
-  await sendMail(env, CUEST_TO, (sends > 1 ? "Cuestionario actualizado" : "Cuestionario recibido") + " · Gianluca Tomasello",
+  await sendMail(env, CUEST_TO, (who === "prueba-interna" ? "[PRUEBA] " : "") + (sends > 1 ? "Cuestionario actualizado" : "Cuestionario recibido") + " · Gianluca Tomasello",
     cuestHtml(b.summary, sends, when), { from: "Ullswater Investments <cuestionarios@ullswaterinvestments.com>", replyTo: EMAIL_RE.test(reply) ? reply : undefined });
   await env.DB.prepare("UPDATE cuest_respuestas SET sent = ?2, sends = ?3 WHERE id = ?1").bind(who, t, sends).run();
   return json({ ok: true, sent: t, sends }, req);
