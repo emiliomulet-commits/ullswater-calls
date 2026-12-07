@@ -277,6 +277,7 @@ export class DiagMail extends WorkerEntrypoint {
 
 
 // ---------------------------------------------------------------- private questionnaire (Gianluca Tomasello, Dec 2026)
+// NOTE: deploy this Worker only from main (a deploy from an older branch removes /cuest).
 // Unlisted page www.ullswaterinvestments.com/privado/cuestionario-tjp7byrhdxbz/#k=<key>. Only the SHA-256 of the key is here.
 // POST /cuest {k | s, action: "load" | "save" | "send", data, summary}; sign-in by email: {action: "code", email} then {action: "verify", email, code} -> {s}. Answers are kept in D1 (table cuest_respuestas)
 // so the respondent can save, come back from another device, edit and send; "send" emails the answers to CUEST_TO.
