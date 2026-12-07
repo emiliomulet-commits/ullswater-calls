@@ -12,27 +12,25 @@ jobs:
       - name: Probe
         run: |
           python3 - <<'PY'
-          import urllib.request, re
-          B = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-          def get(label, url, rng=None, n=400000, accept=None):
-              h = {"User-Agent": B}
-              if rng: h["Range"] = rng
-              if accept: h["Accept"] = accept
-              try:
-                  with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=180) as r:
-                      body = r.read(n)
-                      print(f"[{label}] {r.status} len={r.headers.get('Content-Length')} range={r.headers.get('Content-Range')} lm={r.headers.get('Last-Modified')} type={r.headers.get('Content-Type')}")
-                      return body
-              except Exception as e:
-                  print(f"[{label}] ERROR {url}: {e}")
-          for host in ("https://contrataciondelsectorpublico.gob.es", "https://contrataciondelestado.es"):
-              for f in ("sindicacion_643/licitacionesPerfilesContratanteCompleto3_202612.zip", "sindicacion_1044/PlataformasAgregadasSinMenores_202612.zip", "sindicacion_643/licitacionesPerfilesContratanteCompleto3_202611.zip"):
-                  get(host[8:30] + " " + f[-12:], f"{host}/sindicacion/{f}", rng="bytes=0-1023")
-          t = get("hacienda datos abiertos", "https://www.hacienda.gob.es/es-ES/GobiernoAbierto/Datos%20Abiertos/Paginas/LicitacionesContratante.aspx")
-          if t: print("   links:", sorted(set(re.findall(rb'href="([^"]*(?:zip|atom)[^"]*)"', t)))[:30])
-          for d in ("20261204", "20261207"):
-              t = get("BOE sumario " + d, f"https://www.boe.es/datosabiertos/api/boe/sumario/{d}", accept="application/json", n=3000000)
-              if t:
-                  s = t.decode("utf-8", "ignore")
-                  print("   anuncios licitacion (V-A aprox):", s.count("Anuncio de licitación"), "| items:", s.count('"identificador"'), "| 'licitación':", s.lower().count("licitación"))
+          import urllib.request, re, zipfile, tempfile, time, collections
+          UA = "UllswaterTendersBot/1.0 (+https://tenders.ullswaterinvestments.com/es/espana/)"
+          for f in ("sindicacion_643/licitacionesPerfilesContratanteCompleto3_202612.zip", "sindicacion_1044/PlataformasAgregadasSinMenores_202612.zip"):
+              t0 = time.time()
+              url = "https://contrataciondelsectorpublico.gob.es/sindicacion/" + f
+              with tempfile.TemporaryFile() as tmp:
+                  with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=600) as r:
+                      while True:
+                          c = r.read(1 << 20)
+                          if not c: break
+                          tmp.write(c)
+                  size = tmp.tell(); tmp.seek(0)
+                  zf = zipfile.ZipFile(tmp)
+                  names = [m for m in zf.namelist() if m.endswith(".atom")]
+                  days = collections.Counter(); newest = ""
+                  for m in names:
+                      for u in re.findall(rb"<entry>.*?<updated>([^<]+)</updated>", zf.read(m), re.S):
+                          u = u.decode(); days[u[:10]] += 1; newest = max(newest, u)
+                  print(f"{f[-40:]}: {size/1e6:.0f} MB, {len(names)} pages, newest {newest}, {time.time()-t0:.0f}s")
+                  print("   pages:", sorted(names)[-3:])
+                  print("   entries by day:", sorted(days.items()))
           PY
