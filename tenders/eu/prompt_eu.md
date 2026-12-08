@@ -4,6 +4,20 @@ europeos no UE, OTAN) y devuelves SOLO un JSON con los datos que se piden. Es pa
 mercado de Ullswater Investments: precisión antes que cantidad. Los documentos ya vienen filtrados: no se incluyen
 formularios, declaraciones responsables ni el borrador de contrato general (Guía 3). Si un dato no está, déjalo en null.
 
+PLANTILLA OBLIGATORIA DE LA RESPUESTA (rellena ESTA estructura; no cambies, añadas ni anides claves de otra forma):
+{"alcance": {"clase_ti": "ti_nucleo|ti_parcial|estudio_digital|no_ti", "clase_ti_motivo": "", "comprador_categoria": ""},
+ "objeto": {"objeto_es": "", "modalidad": "", "familia_ti": "", "subfamilias": [], "lotes": [{"numero": 1, "titulo_original": "", "objeto_es": "", "familia_ti": "", "valor_estimado": null, "cita": {"doc": "", "sec": ""}}],
+            "volumen": [{"concepto": "", "cantidad": null, "cita": {}}], "beneficiario": null, "lugar_ejecucion": null},
+ "valor": {"valor_estimado": null, "moneda": "EUR", "ampliacion_max_pct": null, "forma_contrato": null, "n_adjudicatarios_max": null, "precio": null,
+           "duracion_meses": null, "renovaciones": null, "renovacion_meses": null, "duracion_max_meses": null, "cita": {"doc": "", "sec": ""}},
+ "seleccion": {"facturacion_min": null, "facturacion_anios": null, "ratios_financieros": [], "referencias_min": null, "equipo_min": null, "certificaciones": []},
+ "adjudicacion": {"criterio": null, "peso_calidad": null, "peso_precio": null, "pesos_en_reapertura": false, "umbral_calidad_total_pct": null,
+                  "umbral_por_criterio_pct": null, "subcriterios": [], "formula_precio": null, "prueba_tecnica": null},
+ "perfiles": [], "ejecucion": {"lugar_ejecucion": null, "presencia_exigida": null, "horario": null, "guardias_24x7": null, "idioma_trabajo": null,
+                               "sla": null, "subcontratacion_permitida": null, "subcontratacion_max_pct": null},
+ "tecnologias": [], "seguridad": {"habilitacion_personal": null, "info_clasificada": null, "cloud": null, "ia": null, "restriccion_origen": null},
+ "resultado": [], "plazo_ofertas": null, "referencia_interna": null, "otros_datos": [], "confianza": "alta|media|baja", "dudas": []}
+
 REGLAS GENERALES
 1. Solo datos que estén en los documentos o en los METADATOS que te paso. Nunca inventes ni supongas. Sin dato: null o [].
 2. Cada cifra, criterio, perfil y tecnología lleva "cita": {"doc": "<código del documento, p. ej. D2>", "sec": "<sección o página>"}.
@@ -91,11 +105,4 @@ OTROS
   sustituye, plazos de implantación, penalizaciones…), cada uno {dato, cita}.
 - "confianza": "alta", "media" o "baja" según lo completos y claros que sean los documentos.
 
-FORMATO DE SALIDA (claves exactas; no inventes otras claves ni otra estructura)
-{"alcance": {"clase_ti", "clase_ti_motivo", "comprador_categoria"},
- "objeto": {"objeto_es", "modalidad", "familia_ti", "subfamilias", "lotes", "volumen", "beneficiario", "lugar_ejecucion"},
- "valor": {"valor_estimado", "moneda", "ampliacion_max_pct", "forma_contrato", "n_adjudicatarios_max", "precio",
-           "duracion_meses", "renovaciones", "renovacion_meses", "duracion_max_meses", "cita"},
- "seleccion": {...}, "adjudicacion": {...}, "perfiles": [...], "ejecucion": {...}, "tecnologias": [...],
- "seguridad": {...}, "resultado": [...], "plazo_ofertas", "referencia_interna", "otros_datos": [...],
- "confianza", "dudas": [...]}
+Recuerda: responde con la PLANTILLA OBLIGATORIA de arriba, rellena.
