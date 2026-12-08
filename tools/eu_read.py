@@ -29,7 +29,7 @@ RESERVE = 8000  # kept for price lists and inventories (Guide 11), read after th
 CAP = float(os.environ.get("EU_CAP_USD", "2"))
 PIN, POUT = (float(x) for x in os.environ.get("EU_PRICES", "0.02,0.1581").split(","))
 DRY = os.environ.get("EU_DRY") == "1"
-VERSION = "v1.2"  # method version (tenders/eu/METODO.md); every reading records it
+VERSION = "v1.3"  # method version (tenders/eu/METODO.md); every reading records it
 
 # Guide 3: documents never read (by F&T type or file name)
 SKIP = re.compile(r"declaration|declaraci|honou?r|power of attorney|health and safety|house rul|holiday|letter of intent|checklist|"
@@ -279,7 +279,7 @@ def build(entry):
             parts.append(f"=== {code} · {fname} · tipo F&T: {d.get('tipo')} ===\n{t}")
             used.append({"doc": code, "fichero": fname, "tipo": d.get("tipo"), "tokens": tokens(t), "recortado": len(t) < len(txt)})
             budget -= tokens(t)
-    meta = {k: entry.get(k) for k in ("titulo", "comprador", "fecha", "cpv", "url", "valor_ted")}  # TED numbers look like phone numbers to Fluence's privacy filter
+    meta = {k: entry.get(k) for k in ("titulo", "comprador", "fecha", "cpv", "url", "valor_ted", "sistema_contratacion_ft")}  # TED numbers look like phone numbers to Fluence's privacy filter
     user = ("METADATOS (TED y portal F&T):\n" + json.dumps(meta, ensure_ascii=False) + "\n\nDOCUMENTOS:\n\n" + "\n\n".join(parts) +
             "\n\nDevuelve el JSON siguiendo las guías.")
     return user, used, skipped

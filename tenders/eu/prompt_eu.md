@@ -16,6 +16,11 @@ PLANTILLA OBLIGATORIA DE LA RESPUESTA (rellena ESTA estructura; no cambies, aña
  "perfiles": [], "ejecucion": {"lugar_ejecucion": null, "presencia_exigida": null, "horario": null, "guardias_24x7": null, "idioma_trabajo": null,
                                "sla": null, "subcontratacion_permitida": null, "subcontratacion_max_pct": null},
  "tecnologias": [], "seguridad": {"habilitacion_personal": null, "info_clasificada": null, "cloud": null, "ia": null, "restriccion_origen": null},
+ "contexto": {"institucion": null, "organo": null, "unidad": null, "tipo_organismo": null, "sede": null, "compra_conjunta": null, "en_nombre_de": null,
+              "programa": null, "marco_financiero": null, "linea_presupuestaria": null, "politica_objetivo": null,
+              "regimen_juridico": null, "procedimiento": null, "tipo_aviso": null,
+              "nivel_contractual": null, "marco_padre": null, "tipo_marco": null, "usuarios_del_marco": null, "edicion": null,
+              "contrato_saliente": null, "relacionadas": [], "cita": {"doc": "", "sec": ""}},
  "resultado": [], "plazo_ofertas": null, "referencia_interna": null, "otros_datos": [], "confianza": "alta|media|baja", "dudas": []}
 
 REGLAS GENERALES
@@ -94,6 +99,26 @@ GUÍA 11 · PRODUCTOS, MARCAS Y ESPECIFICACIONES (MUY IMPORTANTE: es el núcleo 
   especificaciones también en las listas de precios, inventarios en Excel y en las preguntas y respuestas.
 - Cuidado con falsos positivos: "teams" = equipos, "react" = reaccionar, "office" = oficina salvo que sea Microsoft Office.
   "o equivalente" convierte una marca exigida en "o_equivalente".
+
+GUÍA 12 · PROCEDENCIA Y MARCO CONTRACTUAL ("contexto")
+- Organismo de lo general a lo concreto: institucion, organo (DG, agencia o servicio), unidad (dirección/unidad si aparece),
+  tipo_organismo ("institucion", "agencia_descentralizada", "agencia_ejecutiva", "empresa_comun", "banco_ue", "delegacion_ue",
+  "europeo_no_ue", "otan"), sede (ciudad, país), compra_conjunta (organismo líder y participantes si es interinstitucional o
+  conjunta), en_nombre_de (país o entidad beneficiaria cuando la UE compra por cuenta de otro).
+- Programa y financiación: programa (Horizonte Europa, Europa Digital, Conectar Europa, EU4Health, Erasmus+, Programa
+  Espacial, Fondo Europeo de Defensa, NDICI-Europa Global, IPA III, LIFE, Mercado Único… o "presupuesto_funcionamiento" si es
+  gasto interno), marco_financiero ("2014-2020" o "2021-2027", solo si el programa citado lo permite), linea_presupuestaria,
+  politica_objetivo (una frase). NO deduzcas el programa del tema: si no se nombra, null. El campo sistema_contratacion_ft de
+  los METADATOS es fiable; el marco financiero del portal no lo es.
+- Régimen y procedimiento: regimen_juridico ("reglamento_financiero_ue", "prag", "reglas_propias", "directiva_2014_24"),
+  procedimiento (abierto, restringido, negociado, dialogo_competitivo, asociacion_innovacion, negociado_valor_medio,
+  negociado_valor_bajo, internacional_abierto, local_abierto, otro), tipo_aviso.
+- Marco contractual (lo más importante de esta guía): nivel_contractual ("crea_marco", "pedido_en_marco", "contrato_aislado",
+  "sistema_dinamico"); marco_padre (nombre y referencia del contrato marco del que cuelga un pedido); tipo_marco ("unico",
+  "cascada", "reapertura"); usuarios_del_marco (quién puede usarlo); edicion (si es renovación o continuación: «II», «IV»,
+  «Relaunch», y la referencia del anterior); contrato_saliente (contrato o proveedor actual que se sustituye, si se nombra);
+  relacionadas (referencias de anuncios previos, correcciones o adjudicaciones del mismo procedimiento).
+- Un pedido dentro de un marco solo está abierto a los adjudicatarios del marco: márcalo como "pedido_en_marco".
 
 GUÍA 9 · RESULTADO
 - "resultado": solo si entre los documentos hay decisión de adjudicación. Lista de {lote, adjudicatario, pais, rol,

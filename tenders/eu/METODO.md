@@ -1,6 +1,6 @@
 # Metodología Ullswater de lectura de licitaciones europeas (guía de guías)
 
-Versión del método: v1.2 (9-12-2026). Cada lectura guarda su versión en version_metodo. Documento completo: https://claude.ai/artifact/SDLhcf5MhnCHq7c2ABRmaY
+Versión del método: v1.3 (9-12-2026). Cada lectura guarda su versión en version_metodo. Documento completo: https://claude.ai/artifact/SDLhcf5MhnCHq7c2ABRmaY
 Guías detalladas: https://claude.ai/artifact/8k4RfEnv1yFwGGS2txvDFw · Instrucciones de la IA: `tenders/eu/prompt_eu.md`
 Programa: `tools/eu_read.py` · Prueba: `.github/workflows/eu-guias-test.yml` (se lanza al cambiar `tenders/eu/run.json`).
 
@@ -11,9 +11,9 @@ Programa: `tools/eu_read.py` · Prueba: `.github/workflows/eu-guias-test.yml` (s
 | 1. Captar | ¿Qué licitaciones nuevas hay y cómo se enlazan? | 1 | Reglas | Ficha básica + JSON original de TED y F&T | eu_licitacion |
 | 2. Filtrar | ¿Organismo europeo? ¿Es TI? | 2 | Reglas; IA solo en dudosos | Categoría de comprador y clase TI | eu_organismo, eu_licitacion |
 | 3. Elegir documentos | ¿Qué se lee? | 3 | Reglas | Textos recortados (máx. 50.000 tokens) | eu_documento |
-| 4. Leer y extraer | ¿Qué dice la licitación? | 4-9, 11 | IA (DeepSeek V4.1 Flash, Fluence) | JSON con citas | eu_lectura_ia |
+| 4. Leer y extraer | ¿Qué dice la licitación? | 4-9, 11, 12 | IA (DeepSeek V4.1 Flash, Fluence) | JSON con citas | eu_lectura_ia |
 | 5. Validar | ¿Es correcto y verificable? | 10 | Reglas; modelo mayor si falla | JSON aprobado o en revisión | eu_lectura_ia.checks |
-| 6. Guardar | ¿Dónde va cada dato? | 10 | Reglas | Filas | eu_lote, eu_criterio, eu_perfil, eu_tecnologia, eu_adjudicacion |
+| 6. Guardar | ¿Dónde va cada dato? | 10 | Reglas | Filas | eu_lote, eu_criterio, eu_perfil, eu_tecnologia, eu_adjudicacion, eu_marco |
 | 7. Mejorar | ¿Qué corregir en las guías? | 10 | Equipo | Nueva versión de las guías | versión en cada lectura |
 
 ## Paso a paso
@@ -25,7 +25,7 @@ Programa: `tools/eu_read.py` · Prueba: `.github/workflows/eu-guias-test.yml` (s
 5. Elegir documentos: correcciones y Q&A, invitación, pliego, especificaciones, lista de precios, anexos. Nunca plantillas, declaraciones, formularios ni contrato tipo. Abrir ZIP. Quitar duplicados e idiomas repetidos (queda el inglés). (G3)
 6. Texto y recorte: fuera secciones administrativas por título; especificaciones ≤ 20.000 tokens; anexos técnicos: índice y primeras páginas salvo Excel (enteros); total ≤ 50.000 tokens. (G3)
 7. Tope de gasto del lote: si se alcanza, parar y avisar. (G10)
-8. Leer con IA con el prompt fijo (guías 2-11). Cada dato con cita {doc, sección}. (G4-9, G11)
+8. Leer con IA con el prompt fijo (guías 2-12). Cada dato con cita {doc, sección}. (G4-9, G11, G12)
 9. Validar: esquema, citas, pesos = 100, valor frente a TED, duraciones. Falla o confianza baja → segunda lectura con modelo mayor → si vuelve a fallar, revisión humana. (G10)
 10. Guardar la lectura completa y repartir en tablas; registrar versión de guías, modelo, tokens y coste. (G10)
 11. Adjudicaciones: al publicarse en TED, añadir ganadores por lote y enlazar. (G9)
@@ -40,6 +40,7 @@ Programa: `tools/eu_read.py` · Prueba: `.github/workflows/eu-guias-test.yml` (s
 5. Nunca inventar: lo que no está, vacío.
 6. Las correcciones y respuestas mandan sobre el pliego.
 7. Productos con todo su detalle: marca, modelo, especificaciones, cantidades (G11).
+7b. Cada licitación en su contexto: organismo, programa, régimen jurídico y marco contractual; un pedido dentro de un marco no es una oportunidad abierta (G12).
 8. Mismas instrucciones para todas las licitaciones (el prompt fijo se cobra a precio de caché).
 9. Todo se puede rehacer: se guardan originales y textos.
 10. Tope de gasto en cada lote.
