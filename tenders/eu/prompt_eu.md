@@ -45,7 +45,7 @@ GUÍA 6 · CRITERIOS
 - "adjudicacion": criterio ("calidad_precio", "precio_mas_bajo" o "coste_ciclo_vida"), peso_calidad, peso_precio,
   pesos_en_reapertura (true si se fijan en cada pedido), umbral_calidad_total_pct, umbral_por_criterio_pct,
   subcriterios (lista de {original, nombre_es, puntos_max, umbral}), formula_precio, prueba_tecnica (texto o null).
-  Los pesos suelen venir en una TABLA que el texto descoloca: reconstrúyela con cuidado; peso_calidad + peso_precio = 100.
+  Pesos SIEMPRE en porcentaje (si vienen en puntos, conviértelos y dilo en "dudas"). Los pesos suelen venir en una TABLA que el texto descoloca: reconstrúyela con cuidado; peso_calidad + peso_precio = 100.
 
 GUÍA 7 · PERFILES Y EJECUCIÓN
 - "perfiles": uno por perfil y lote: original, perfil_norm (jefe_proyecto, analista_negocio, arquitecto, desarrollador,
@@ -91,7 +91,7 @@ OTROS
   sustituye, plazos de implantación, penalizaciones…), cada uno {dato, cita}.
 - "confianza": "alta", "media" o "baja" según lo completos y claros que sean los documentos.
 
-FORMATO DE SALIDA (claves exactas)
+FORMATO DE SALIDA (claves exactas; no inventes otras claves ni otra estructura)
 {"alcance": {"clase_ti", "clase_ti_motivo", "comprador_categoria"},
  "objeto": {"objeto_es", "modalidad", "familia_ti", "subfamilias", "lotes", "volumen", "beneficiario", "lugar_ejecucion"},
  "valor": {"valor_estimado", "moneda", "ampliacion_max_pct", "forma_contrato", "n_adjudicatarios_max", "precio",

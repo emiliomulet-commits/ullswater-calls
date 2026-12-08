@@ -24,7 +24,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/tender-details/docs/"
-MAX_TOK = int(os.environ.get("EU_MAX_TOKENS", "40000"))
+MAX_TOK = int(os.environ.get("EU_MAX_TOKENS", "50000"))
+RESERVE = 8000  # kept for price lists and inventories (Guide 11), read after the specifications
 CAP = float(os.environ.get("EU_CAP_USD", "2"))
 PIN, POUT = (float(x) for x in os.environ.get("EU_PRICES", "0.02,0.1581").split(","))
 DRY = os.environ.get("EU_DRY") == "1"
@@ -34,23 +35,37 @@ SKIP = re.compile(r"declaration|declaraci|honou?r|power of attorney|health and s
                   r"check list|legal entit|financial identification|\bfif\b|\blef\b|guarantee|e-?submission|cover page|"
                   r"identification of the tenderer|standard contractual|general conditions|tender submission|subcontractor|"
                   r"joint tender|commitment|references? template|cv template|administrative data|tender form|"
-                  r"overview of experience|data protection|privacy statement", re.I)
+                  r"overview of experience|data protection|privacy statement|non-disclosure|identification sheet|acceptance sheet|"
+                  r"order form|statistical reporting|policy on coi|conflict of interest", re.I)
 NOEXT = re.compile(r"\.(dwg|db|jpg|jpeg|png|gif|7z|pc3|exe|msg)$", re.I)
 CONTRACT = re.compile(r"draft (framework )?contract|draft service|model contract|contract annex|service level", re.I)
-SPECIAL = re.compile(r"special conditions|part b special|annex ii\b", re.I)
+SPECIAL = re.compile(r"special conditions|part b special", re.I)
 TECH_ANNEX = re.compile(r"annex|anexo|guideline|architecture|inventory|standard|policy|manual|glossary|baseline", re.I)
 
 
 def priority(d):
-    """Reading order of Guide 3: corrigenda and Q&A, invitation, tender specs, technical specs, price list, annexes."""
-    n = (d["f"] + " " + (d.get("tipo") or "") + " " + (d.get("titulo") or "")).lower()
-    if re.search(r"corrigend|q&a|question|clarification|faq", n):
+    """Reading order of Guide 3 by file name and title; the F&T type only when the name says nothing (F&T often labels
+    every file of a tender «Tender specifications»)."""
+    name = (d["f"] + " " + (d.get("titulo") or "")).lower()
+    p = _priority(name)
+    if p < 5:
+        return p
+    t = _priority((d.get("tipo") or "").lower())
+    return t if t in (2, 3) and "annex" not in name else 5
+
+
+def _priority(n):
+    n = re.sub(r"(after|following)\s+corrigendum\s*(no\.?|n°|nr\.?)?\s*\d*", " ", n)  # a new version of a document is not a corrigendum
+    if re.search(r"corrigend|q&a|question(?!naire)|clarification|faq", n):
         return 0
     if re.search(r"invitation|letter", n):
         return 1
-    if re.search(r"tender spec|specification|part a\b|terms of reference|\btor\b|technical spec|cahier|statement of work", n):
+    if re.search(r"tender spec|specification|part a\b|terms of reference|\bt?tor\b|technical spec|cahier|statement of work", n):
         return 2
-    if re.search(r"price|financial offer|costing|budget breakdown", n):
+    if re.search(r"participation conditions|selection criteria|award criteria|statement of compliance", n):
+        return 2.5
+    if re.search(r"price|financial offer|costing|budget breakdown|list of assets|inventory|bill of (materials|quantities)|equipment list|"
+                 r"technical requirements|requirements table|technical offer|financial table", n):
         return 3
     if re.search(r"evaluation grid|part c", n):
         return 3
@@ -176,6 +191,32 @@ def expand(entry, d):
     return [(d["f"], data)]
 
 
+def latest_versions(keep, skipped):
+    """«Tender Specifications after corrigendum no 5» replaces nos 1-4 and the original: keep only the newest version."""
+    def base(f):
+        k = re.sub(r"^\d+_\d+_", "", f.lower())
+        k = re.sub(r"[_\s-]*(after|following)?\s*corrigendum\s*(no\.?|n°|nr\.?)?\s*\d*|[_\s-]*(clean|updated|revised|final)\b|_v\d+|\.\w+$", "", k)
+        return re.sub(r"[^a-z0-9]+", " ", k).strip()
+    def num(f):
+        m = re.search(r"corrigendum\s*(?:no\.?|n°|nr\.?)?\s*(\d+)", f, re.I)
+        return int(m.group(1)) if m else 0
+    best = {}
+    for d in keep:
+        if re.search(r"^(\d+_\d+_)?(EN-)?corrigendum|clarification|q&a|question", d["f"], re.I):
+            continue  # corrigenda and clarifications are each their own document
+        k = base(d["f"])
+        if k not in best or num(d["f"]) > num(best[k]["f"]):
+            best[k] = d
+    out = []
+    for d in keep:
+        k = base(d["f"])
+        if k in best and best[k] is not d:
+            skipped.append((d["f"], "version_antigua"))
+        else:
+            out.append(d)
+    return out
+
+
 def lang_dupes(keep):
     """Same document published in several languages (EN-…, FR-…, _ENG_ / _FRA_): keep the English one."""
     def key(f):
@@ -198,9 +239,12 @@ def lang_dupes(keep):
 
 def build(entry):
     keep, skipped = triage(entry["docs"])
-    keep = lang_dupes(keep)
+    keep = lang_dupes(latest_versions(keep, skipped))
     parts, used, budget, hashes = [], [], MAX_TOK, set()
+    reserve = RESERVE if any(priority(d) == 3 for d in keep) else 0
     for d in keep:
+        if priority(d) >= 3:
+            reserve = 0
         if budget < 800:
             skipped.append((d["f"], "tope_tokens"))
             continue
@@ -209,7 +253,7 @@ def build(entry):
             skipped.append((d["f"], "no_descarga"))
             continue
         for fname, data in files:
-            if budget < 800:
+            if budget - reserve < 800:
                 skipped.append((fname, "tope_tokens"))
                 continue
             txt = cut(to_text(fname, data))
@@ -221,12 +265,14 @@ def build(entry):
                 skipped.append((fname, "duplicado"))
                 continue
             hashes.add(h)
-            cap = budget
+            cap = budget - reserve
             pr = priority({"f": fname, "tipo": d.get("tipo")})
             if pr >= 5 and TECH_ANNEX.search(fname) and not fname.lower().endswith((".xlsx", ".xls")):
                 cap = min(budget, 2500)  # technical annexes: table of contents and first pages only
-            if pr == 2:
+            if pr in (2, 2.5):
                 cap = min(budget, 20000)
+            if pr == 3:
+                cap = min(budget, 8000)  # price lists and inventories: whole, up to 8,000 tokens
             t = txt[: cap * 4]
             code = f"D{len(used) + 1}"
             parts.append(f"=== {code} · {fname} · tipo F&T: {d.get('tipo')} ===\n{t}")
@@ -236,6 +282,16 @@ def build(entry):
     user = ("METADATOS (TED y portal F&T):\n" + json.dumps(meta, ensure_ascii=False) + "\n\nDOCUMENTOS:\n\n" + "\n\n".join(parts) +
             "\n\nDevuelve el JSON siguiendo las guías.")
     return user, used, skipped
+
+
+def normalise(d):
+    """Weights given in points (e.g. 220 quality + 100 price) are turned into percentages."""
+    adj = (d or {}).get("adjudicacion") if isinstance(d, dict) else None
+    if isinstance(adj, dict):
+        pq, pp = adj.get("peso_calidad"), adj.get("peso_precio")
+        if isinstance(pq, (int, float)) and isinstance(pp, (int, float)) and pq + pp > 0 and abs(pq + pp - 100) > 0.5:
+            adj["pesos_en_puntos"] = [pq, pp]
+            adj["peso_calidad"], adj["peso_precio"] = round(100 * pq / (pq + pp), 1), round(100 * pp / (pq + pp), 1)
 
 
 def checks(d):
@@ -296,6 +352,17 @@ def run(list_path, out_dir):
                 datos = json.loads(text)
             except Exception:  # noqa: BLE001
                 datos = json.loads(repair_json(text))
+            if not isinstance(datos, dict) or "alcance" not in datos or "objeto" not in datos:
+                usage["reintento_esquema"] = 1
+                text, stop = FA.call(None, system, [{"role": "user", "content": user}, {"role": "assistant", "content": text[:2000]},
+                                                    {"role": "user", "content": "No has usado las claves del FORMATO DE SALIDA. Devuelve el JSON completo "
+                                                     "con exactamente esas claves (alcance, objeto, valor, seleccion, adjudicacion, perfiles, ejecucion, "
+                                                     "tecnologias, seguridad, resultado…)."}], usage)
+                try:
+                    datos = json.loads(text)
+                except Exception:  # noqa: BLE001
+                    datos = json.loads(repair_json(text))
+            normalise(datos)
         except Exception as ex:  # noqa: BLE001
             datos, stop = {"error": f"{type(ex).__name__}: {str(ex)[:300]}"}, "error"
         tin, tout = usage.get("input_tokens", 0), usage.get("output_tokens", 0)
