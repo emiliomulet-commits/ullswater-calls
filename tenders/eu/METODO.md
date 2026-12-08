@@ -40,7 +40,7 @@ Programa: `tools/eu_read.py` · Prueba: `.github/workflows/eu-guias-test.yml` (s
 5. Nunca inventar: lo que no está, vacío.
 6. Las correcciones y respuestas mandan sobre el pliego.
 7. Productos con todo su detalle: marca, modelo, especificaciones, cantidades (G11).
-7b. Cada licitación en su contexto: organismo, programa, régimen jurídico y marco contractual; un pedido dentro de un marco no es una oportunidad abierta (G12).
+11. Cada licitación en su contexto: organismo, programa, régimen jurídico y marco contractual; un pedido dentro de un marco no es una oportunidad abierta (G12).
 8. Mismas instrucciones para todas las licitaciones (el prompt fijo se cobra a precio de caché).
 9. Todo se puede rehacer: se guardan originales y textos.
 10. Tope de gasto en cada lote.
