@@ -1,0 +1,360 @@
+{
+ "schema": 1,
+ "id": "20849809",
+ "reviewed": "2026-12-07",
+ "title": "Obras de reurbanización y tranvía en la Diagonal de Barcelona, Fase 2",
+ "buyer": "BIMSA y ATM",
+ "buyer_key": "Barcelona d'Infraestructures Municipals, SA",
+ "province": "Barcelona",
+ "cpv": "45233140",
+ "ref": "245.2026.001",
+ "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/05898c2b-a684-4014-a742-bbbe1c9f9f2a/300927632",
+ "deadline": "2026-12-18",
+ "deadline_time": "13:00",
+ "questions_until": null,
+ "questions_cite": "PCAP (no consta)",
+ "opening_days": null,
+ "opening_cite": "PCAP p.9",
+ "platform": "Portal de Contratación Electrónica del Ayuntamiento de Barcelona",
+ "envelopes": 3,
+ "judgement_pts": 40,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Pg. St. Joan – Pau Claris",
+   "budget": 39262742.53
+  },
+  {
+   "n": 2,
+   "label": "Pau Claris – Balmes",
+   "budget": 30541123.51
+  },
+  {
+   "n": 3,
+   "label": "Balmes – Av. Sarrià",
+   "budget": 28228876.16
+  }
+ ],
+ "lots_cite": "PCAP p.5 · PCAP p.134–135",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Como norma general solo se puede ser adjudicatario de un lote; si se opta a más, se adjudica el de mayor preferencia y el resto pasa a la siguiente oferta. Solo se puede ser adjudicatario de más de un lote si quedan desiertos.",
+ "lots_rule_cite": "PCAP p.22",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación de contratista",
+   "rule": "Lote 1: G6, E1 y K2 categoría 4. Lotes 2 y 3: G5, E1 y K2 categoría 4.",
+   "question": "¿Tu empresa tiene la clasificación G6 (o G5), E1 y K2 categoría 4, o puede integrarla en UTE?",
+   "cite": "PCAP p.8–9",
+   "proof": "Certificado de clasificación del Registro Oficial de Licitadores y Empresas Clasificadas, o documento equivalente"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo responsable",
+   "rule": "Cap d'obra, encarregat/da d'obra y tècnic/a de prevenció con titulación y experiencia acreditada en obras similares; cap d'obra y encarregat/da deben ser personas distintas",
+   "question": "¿Tienes un cap d'obra, un encarregat/da y un tècnic/a de prevenció con experiencia acreditable en obras similares?",
+   "cite": "PCAP p.92–93",
+   "proof": "Títulos, certificados de actuaciones y certificados de participación"
+  },
+  {
+   "id": "insurance",
+   "kind": "yesno",
+   "label": "Seguros",
+   "rule": "Todo Riesgo Construcción por el valor total de la obra y responsabilidad civil de 10.000.000,00 € por siniestro y anualidad",
+   "question": "¿Puedes suscribir un seguro Todo Riesgo Construcción por el valor de la obra y una responsabilidad civil de 10.000.000,00 €?",
+   "cite": "PCAP p.9",
+   "proof": "Pólizas y certificados de seguro"
+  },
+  {
+   "id": "bim",
+   "kind": "yesno",
+   "label": "Equipo BIM",
+   "rule": "Coordinador BIM y modelador BIM, BEP del lote y CDE propio",
+   "question": "¿Cuentas con un coordinador BIM y un modelador BIM para desarrollar el BEP y el modelo as-built del lote?",
+   "cite": "PPT p.4–5",
+   "proof": "Currículum del equipo BIM y propuesta de CDE"
+  }
+ ],
+ "classification": "Lote 1: G6, E1 y K2 categoría 4. Lotes 2 y 3: G5, E1 y K2 categoría 4",
+ "roles": [
+  {
+   "id": "cap",
+   "label": "Cap d'obra",
+   "short": "cap d'obra"
+  },
+  {
+   "id": "enc",
+   "label": "Encarregat/da d'obra",
+   "short": "encarregat/da"
+  },
+  {
+   "id": "prev",
+   "label": "Tècnic/a de prevenció",
+   "short": "prevenció"
+  }
+ ],
+ "roles_question": "¿Cuántas actuaciones similares y qué importe acumulado (PEC sin IVA) acredita cada miembro del equipo en la misma posición?",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 30,
+   "formula": "mean_k",
+   "k_pct": null,
+   "single_k_pct": null,
+   "how": "Fórmula cuadrática del Anexo 6B: 30 puntos a la oferta más baja respecto del tipo; se excluye la oferta que supere el presupuesto base",
+   "cite": "PCAP p.106"
+  },
+  {
+   "id": "contradictorios",
+   "kind": "choice",
+   "name": "Baja sobre precios contradictorios",
+   "pts": 5,
+   "question": "¿Qué porcentaje de baja ofreces sobre el banco de precios BEDEC para las modificaciones?",
+   "options": [
+    {
+     "label": "Baja máxima del pliego",
+     "pts": 5
+    },
+    {
+     "label": "Baja media del pliego",
+     "pts": 2.5
+    },
+    {
+     "label": "Sin baja",
+     "pts": 0
+    }
+   ],
+   "how": "5 puntos a la baja máxima; si la baja es inferior al 75 % de la baja de la oferta económica se corrige al 75 %",
+   "cite": "PCAP p.90 · PCAP p.106–107"
+  },
+  {
+   "id": "personal",
+   "kind": "choice",
+   "name": "Personal propio con contrato laboral",
+   "pts": 5,
+   "question": "¿Qué porcentaje de las horas de mano de obra ejecutarás con personal propio con contrato laboral?",
+   "options": [
+    {
+     "label": "El máximo de las ofertas",
+     "pts": 5
+    },
+    {
+     "label": "Por encima de la media",
+     "pts": 3
+    },
+    {
+     "label": "Por debajo de la media",
+     "pts": 1
+    },
+    {
+     "label": "No ofertado",
+     "pts": 0
+    }
+   ],
+   "how": "5 puntos al mayor porcentaje ponderado en horas; el porcentaje no puede superar el 100 % y debe ser coherente con la subcontratación declarada",
+   "cite": "PCAP p.91 · PCAP p.107"
+  },
+  {
+   "id": "garantia",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 5,
+   "question": "¿Cuántos meses adicionales de garantía ofreces sobre los 24 meses mínimos?",
+   "options": [
+    {
+     "label": "24 meses adicionales (48 en total)",
+     "pts": 5
+    },
+    {
+     "label": "12 meses adicionales",
+     "pts": 2.5
+    },
+    {
+     "label": "Sin ampliación",
+     "pts": 0
+    }
+   ],
+   "how": "5 puntos a la mayor ampliación sobre 24 meses, hasta 48 meses; las ofertas superiores se corrigen al máximo",
+   "cite": "PCAP p.91–92 · PCAP p.108"
+  },
+  {
+   "id": "equip",
+   "kind": "choice",
+   "name": "Equipo responsable de la obra",
+   "pts": 15,
+   "question": "¿Qué experiencia acredita tu cap d'obra, encarregat/da y tècnic/a de prevenció en la misma posición?",
+   "options": [
+    {
+     "label": "Equipo con experiencia alta (más de 3 veces el importe de referencia y 4 o más actuaciones)",
+     "pts": 15
+    },
+    {
+     "label": "Equipo con experiencia media",
+     "pts": 8
+    },
+    {
+     "label": "Equipo con experiencia mínima",
+     "pts": 0
+    }
+   ],
+   "how": "Cap d'obra hasta 7 puntos, encarregat/da hasta 5 y tècnic/a de prevenció hasta 3, según importe acumulado, número de actuaciones y dedicación",
+   "cite": "PCAP p.108–110"
+  },
+  {
+   "id": "pla",
+   "kind": "judgement",
+   "name": "Plan de obra",
+   "pts": 10,
+   "how": "Consistencia del plan hasta 6 puntos, organigrama del equipo técnico hasta 2 y coherencia en la asignación de presupuestos hasta 2",
+   "cite": "PCAP p.110–113"
+  },
+  {
+   "id": "proces",
+   "kind": "judgement",
+   "name": "Memoria descriptiva del proceso de ejecución",
+   "pts": 22,
+   "how": "Descripción del proceso constructivo hasta 8, propuestas de mejora hasta 6, interferencias de tráfico hasta 2, cerramientos y señalización hasta 2 e imagen de las obras hasta 4",
+   "cite": "PCAP p.113–116"
+  },
+  {
+   "id": "seguretat",
+   "kind": "judgement",
+   "name": "Memoria de seguridad y salud",
+   "pts": 4,
+   "how": "Análisis del estudio de seguridad hasta 2 y mejoras sobre el estudio hasta 2",
+   "cite": "PCAP p.116–117"
+  },
+  {
+   "id": "ambiental",
+   "kind": "judgement",
+   "name": "Ambientalización y gestión ambiental",
+   "pts": 4,
+   "how": "Reducción del impacto ambiental hasta 2 y mejora del plan de residuos hasta 2",
+   "cite": "PCAP p.117–118"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 5,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.105",
+  "note": "El pliego usa una desviación d > 0,05 si se admiten 2 a 5 ofertas y d > 0,02 si se admiten 6 o más; no es exactamente media + puntos porcentuales, se aproxima aquí."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 2500,
+  "note": "Estimación orientativa para una oferta de obra de este tamaño: memoria técnica de hasta 40 páginas, plan de obra, estudio de precios, BIM y visita. Cálculo: 40 páginas × 8–10 h/página + 1.000–1.500 h de equipo técnico y comercial, redondeado."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": null,
+  "cite": "PCAP p.55"
+ },
+ "risk_flags": [
+  {
+   "id": "coordinacio",
+   "label": "Coordinación obligatoria con otros 5 contratistas y con la Dirección de Obra, sin derecho a reclamación",
+   "cite": "PPT p.2–3",
+   "weight": 3
+  },
+  {
+   "id": "bim",
+   "label": "Retención del 6 % de la certificación si el modelo BIM no incorpora el 75 % de los materiales certificados",
+   "cite": "PPT p.6",
+   "weight": 3
+  },
+  {
+   "id": "personal",
+   "label": "Penalizaciones por incumplir el porcentaje de personal propio y la contratación social",
+   "cite": "PCAP p.121–122",
+   "weight": 2
+  },
+  {
+   "id": "doble",
+   "label": "Doble contratación y facturación BIMSA/ATM",
+   "cite": "PPT p.3",
+   "weight": 2
+  },
+  {
+   "id": "garantia",
+   "label": "Garantía definitiva del 5 % y posible garantía complementaria",
+   "cite": "PCAP p.55",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite la integración de solvencia y clasificación en UTE; el PCAP no lo detalla en las páginas incluidas",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.22 · PCAP p.28"
+ },
+ "specific_checks": [
+  {
+   "text": "El equipo responsable es condición esencial: cambiarlo sin cumplir las condiciones puede resolver el contrato",
+   "cite": "PCAP p.93"
+  },
+  {
+   "text": "No se puede incluir en el sobre B información que permita deducir la oferta económica del sobre C",
+   "cite": "PCAP p.37 · PCAP p.42"
+  },
+  {
+   "text": "Las mejoras ofertadas se incluyen en el precio y son parte esencial de la oferta",
+   "cite": "PCAP p.42"
+  },
+  {
+   "text": "La oferta técnica que no llegue a 20 puntos queda excluida y no se abre su sobre económico",
+   "cite": "PCAP p.42"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Prepara la documentación general del sobre A y el DEUC",
+   "cite": "PCAP p.37",
+   "help": "Lista de documentos del sobre A"
+  },
+  {
+   "when": -7,
+   "task": "Cierra la memoria técnica del sobre B (máximo 40 páginas) y los anexos del equipo",
+   "cite": "PCAP p.42 · PCAP p.92",
+   "help": "Revisión de páginas y anexos"
+  },
+  {
+   "when": -4,
+   "task": "Rellena el Anexo 4-A con la oferta económica, la baja, el personal propio, la garantía y el equipo",
+   "cite": "PCAP p.94",
+   "help": "Calculadora de puntos"
+  },
+  {
+   "when": -2,
+   "task": "Firma electrónicamente y sube los 3 sobres por el Portal de Contratación Electrónica",
+   "cite": "PCAP p.9",
+   "help": "Comprobación de firma y formatos"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "No se localiza el plazo de ejecución ni las prórrogas en las páginas incluidas del PCAP",
+   "cite": "PCAP (no consta)"
+  },
+  {
+   "text": "Se menciona garantía provisional pero no se fija el porcentaje en las páginas incluidas",
+   "cite": "PCAP p.41"
+  },
+  {
+   "text": "No se detallan los criterios de desempate en las páginas incluidas",
+   "cite": "PCAP (no consta)"
+  },
+  {
+   "text": "El presupuesto por capítulos no está en el PCAP; remite al Documento 3 del proyecto ejecutivo",
+   "cite": "PCAP p.134"
+  }
+ ]
+}

@@ -11,7 +11,7 @@ on:
     inputs:
       n: { description: "Tenders in this run (max ~55 in 6 h)", required: false, default: "55" }
       pace: { description: "Seconds between the start of one ficha and the next", required: false, default: "360" }
-      month_usd: { description: "Stop for the month at this Fluence spend in $ (estimate)", required: false, default: "40" }
+      month_usd: { description: "Stop for the month at this Fluence spend in $ (estimate)", required: false, default: "10" }
       month_max: { description: "Stop for the month at this many fichas", required: false, default: "1300" }
 
 permissions:
@@ -33,7 +33,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - run: |
-          sudo apt-get install -y -q poppler-utils libpango-1.0-0 libpangoft2-1.0-0 fonts-inter >/dev/null || sudo apt-get install -y -q poppler-utils libpango-1.0-0 libpangoft2-1.0-0 >/dev/null
+          sudo apt-get install -y -q poppler-utils tesseract-ocr tesseract-ocr-spa tesseract-ocr-cat libpango-1.0-0 libpangoft2-1.0-0 fonts-inter >/dev/null || sudo apt-get install -y -q poppler-utils libpango-1.0-0 libpangoft2-1.0-0 >/dev/null
           pip install -q "anthropic>=1.0" weasyprint json_repair || pip install -q anthropic weasyprint json_repair
       - name: Next tenders in the queue
         run: |
@@ -47,17 +47,18 @@ jobs:
           PYTHONUNBUFFERED: "1"
           GH_TOKEN: ${{ github.token }}
           FLUENCE_API_KEY: ${{ secrets.FLUENCE_API_KEY }}
-          FICHA_MODEL: anthropic/claude-sonnet-5.5  # Emilio 4-12: Sonnet (DeepSeek misread page limits and points of the technical reports)
+          FICHA_MODEL: fluence:deepseek/deepseek-v4.1-flash  # 8-12 test: DeepSeek short ficha + corrective guide, 11 of 11 checkable fichas exact (Sonnet paused by Emilio 4-12)
           FICHA_BATCH: "no"
-          FICHA_OBRAS: pro
+          FICHA_OBRAS: "yes"  # short ficha: DeepSeek via Fluence cuts answers at ~9,100 tokens, the «pro» ficha does not fit
           FICHA_RICH: "no"
+          FICHA_GUIA: "yes"
           FICHA_OUT: tenders/fichas
           FICHA_PACE_SECONDS: ${{ github.event.inputs.pace || '360' }}
           FICHA_STOP_AFTER_MIN: "320"
           FICHA_ENTRY_URL: https://tenders.ullswaterinvestments.com/data/es/obras-entries
           FICHA_COLLECT_MINUTES: "40"
           FICHA_PUSH_EVERY: "10"
-          FICHA_MONTH_MAX_USD: ${{ github.event.inputs.month_usd || '40' }}
+          FICHA_MONTH_MAX_USD: ${{ github.event.inputs.month_usd || '10' }}
           FICHA_MONTH_MAX: ${{ github.event.inputs.month_max || '1300' }}
         run: |
           git config user.name "github-actions[bot]"
@@ -70,7 +71,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A tenders
-          git commit -q -m "fichas: cola de obras (Sonnet)" || exit 0
+          git commit -q -m "fichas: cola de obras (DeepSeek, ficha corta)" || exit 0
           for i in 1 2 3 4 5; do
             git pull --rebase --autostash -q origin "${GITHUB_REF_NAME}" && git push -q origin HEAD:"${GITHUB_REF_NAME}" && break
             sleep 20
@@ -84,7 +85,7 @@ jobs:
           python - <<'PY' || exit 0
           import json, datetime, os, sys
           m = json.load(open("tenders/obras/cola_gasto.json")).get(datetime.date.today().strftime("%Y-%m"), {})
-          if m.get("usd", 0) >= float("${{ github.event.inputs.month_usd || '40' }}") or m.get("fichas", 0) >= int("${{ github.event.inputs.month_max || '1300' }}"):
+          if m.get("usd", 0) >= float("${{ github.event.inputs.month_usd || '10' }}") or m.get("fichas", 0) >= int("${{ github.event.inputs.month_max || '1300' }}"):
               sys.exit(1)
           PY
           gh workflow run fichas-obras-cola.yml --repo "${{ github.repository }}" --ref main
