@@ -1,0 +1,246 @@
+{
+ "schema": 1,
+ "id": "21008365",
+ "reviewed": "2026-12-08",
+ "title": "Reforma de edificio para Centro de Día en Navalvillar de Ibor",
+ "buyer": "Ayuntamiento de Navalvillar de Ibor",
+ "buyer_key": "Pleno del Ayuntamiento de Navalvillar de Ibor",
+ "province": "Cáceres",
+ "cpv": "45262700",
+ "ref": "294/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=pDEZb2q5o%2FuIzo3LHNPGcQ%3D%3D",
+ "deadline": "2026-12-16",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "PCAP p.6",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.9",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Reforma y adaptación del edificio como Centro de Día",
+   "budget": 304045.0,
+   "pem": 255500.0,
+   "months": 12
+  }
+ ],
+ "lots_cite": "PCAP p.2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Un solo lote; cada licitador puede presentar una única proposición.",
+ "lots_rule_cite": "PCAP p.1 · PCAP p.6",
+ "requirements": [
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 304045.0,
+   "label": "Solvencia económica",
+   "rule": "Volumen anual de negocios total igual o superior a 304.045,00 € en el mejor de los tres últimos ejercicios",
+   "question": "¿Cuál fue tu facturación total en tu mejor año de los tres últimos?",
+   "unit": "€",
+   "cite": "PCAP p.5",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil o registro oficial"
+  },
+  {
+   "id": "technician",
+   "kind": "yesno",
+   "label": "Solvencia técnica",
+   "rule": "Disponer de una persona con titulación de Arquitectura, Arquitectura Técnica, Ingeniería de Edificación o equivalente, propia o externa",
+   "question": "¿Tienes un arquitecto o arquitecto técnico disponible para esta obra, propio o externo?",
+   "cite": "PCAP p.5",
+   "proof": "Declaración, copia de titulación y compromiso de disponibilidad"
+  },
+  {
+   "id": "registry",
+   "kind": "yesno",
+   "label": "Registro de licitadores",
+   "rule": "Estar inscrito en ROLECE o en el registro de Extremadura, o haber presentado la solicitud de inscripción antes del cierre",
+   "question": "¿Estás inscrito en ROLECE o en el registro de licitadores de Extremadura (o has presentado la solicitud antes del cierre)?",
+   "cite": "PCAP p.4",
+   "proof": "Acuse de recibo del registro y declaración de haber presentado la documentación preceptiva"
+  },
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación alternativa (opcional)",
+   "rule": "Como alternativa a las dos solvencias se admite el grupo C, subgrupo 4, categoría 2 o superior",
+   "question": "¿Tienes clasificación C4 categoría 2 o superior? (si no, puedes acreditar la solvencia con facturación y técnico)",
+   "cite": "PCAP p.5",
+   "proof": "Certificado de clasificación del registro"
+  }
+ ],
+ "classification": {
+  "group": "C",
+  "subgroup": "4",
+  "category": "2",
+  "required": false,
+  "text": "C4 categoría 2: albañilería, revocos y revestidos. Es opcional y sustituye a la solvencia económica y técnica; no se acumula a ellas.",
+  "cite": "PCAP p.5"
+ },
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Precio",
+   "pts": 90,
+   "formula": "proportional",
+   "formula_expr": "P = 90 × BX / BM",
+   "how": "BX es la baja de tu oferta en euros sin IVA (304.045,00 € menos tu precio) y BM la mayor baja de las ofertas admitidas. La mayor baja se lleva 90 puntos; las demás, proporcionalmente. Sin baja, 0 puntos. Si todas igualan el presupuesto, todas reciben 0. Redondeo a dos decimales.",
+   "cite": "PCAP p.7"
+  },
+  {
+   "id": "term",
+   "kind": "choice",
+   "name": "Reducción del plazo de ejecución",
+   "pts": 10,
+   "question": "¿En cuántos meses te comprometes a ejecutar la obra?",
+   "options": [
+    {
+     "label": "12 meses (sin reducción)",
+     "pts": 0,
+     "months": 12
+    },
+    {
+     "label": "11 meses (un mes menos)",
+     "pts": 5,
+     "months": 11
+    },
+    {
+     "label": "10 meses (dos meses menos)",
+     "pts": 10,
+     "months": 10
+    }
+   ],
+   "how": "Solo se valoran estos tres plazos. Otras reducciones no puntúan y se aplica el plazo de 12 meses con 0 puntos. El plazo ofertado es obligatorio si ganas.",
+   "cite": "PCAP p.7"
+  }
+ ],
+ "criteria_cite": "PCAP p.7",
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 10,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.8",
+  "note": "El umbral depende del número de ofertas: con 1 oferta, 25 % sobre el presupuesto; con 2, 20 % sobre el precio de la otra; con 3, 10 % sobre la media más 25 % sobre el presupuesto; con 4 o más, 10 % sobre la media recalculada. A cada umbral se le resta 1 punto porcentual por cada mes de reducción de plazo ofrecido (queda en 10 %, 9 % u 8 %)."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 40,
+  "note": "No se pide memoria técnica: bastan la declaración responsable, la proposición económica y el Anexo III de plazo. Unas 40 horas de técnico y administrativo para revisar el proyecto, calcular la baja y preparar los anexos (a 40-60 €/h, entre 1.600 y 2.400 €)."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "definitive_eur": 15202.25,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.10"
+ },
+ "risk_flags": [
+  {
+   "id": "funding",
+   "label": "Adjudicación condicionada al compromiso firme de 30.000 € del Plan Provincial 2027",
+   "cite": "PCAP p.3 · PCAP p.11",
+   "weight": 4
+  },
+  {
+   "id": "short_deadline",
+   "label": "Solo 20 días naturales desde la publicación del anuncio para presentar la oferta",
+   "cite": "PCAP p.6",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades por demora (0,60 €/1.000 € y día) y por incumplir condiciones especiales (2 % del precio)",
+   "cite": "PCAP p.15–16",
+   "weight": 2
+  },
+  {
+   "id": "retention",
+   "label": "Si eliges retención en precio, se retienen 15.202,25 € de las primeras certificaciones",
+   "cite": "PCAP p.10–11",
+   "weight": 2
+  },
+  {
+   "id": "social",
+   "label": "Sesión formativa obligatoria de al menos una hora para cada persona adscrita, incluidas subcontratas",
+   "cite": "PCAP p.11–12",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite integración con medios externos (art. 75 LCSP); quien aporte titulación o experiencia ejecutará esos trabajos",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.6 · PCAP p.14"
+ },
+ "specific_checks": [
+  {
+   "text": "Una sola proposición por licitador: no puedes presentar oferta individual y en UTE a la vez, ni figurar en más de una UTE",
+   "cite": "PCAP p.6"
+  },
+  {
+   "text": "Debes aceptar el plazo máximo de 12 meses; si no, la oferta se excluye",
+   "cite": "PCAP p.7"
+  },
+  {
+   "text": "Antes del inicio hay que acreditar el seguro de obras del art. 75 del pliego técnico del proyecto y presentar el plan de seguridad y salud",
+   "cite": "PCAP p.12 · PCAP p.14"
+  },
+  {
+   "text": "Cada persona adscrita, incluidas las de subcontratas, debe recibir una sesión de al menos una hora antes de incorporarse",
+   "cite": "PCAP p.11–12"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -6,
+   "task": "Descarga el proyecto completo (mediciones y presupuesto por capítulos) del perfil y calcula la baja",
+   "cite": "PCAP p.1 · PCAP p.2",
+   "help": "Calculadora de baja recomendada"
+  },
+  {
+   "when": -4,
+   "task": "Firma la declaración responsable del Anexo I y comprueba la inscripción registral",
+   "cite": "PCAP p.19",
+   "help": "Lista de comprobación de la declaración"
+  },
+  {
+   "when": -3,
+   "task": "Rellena la proposición económica del Anexo II (precio sin IVA, IVA y total)",
+   "cite": "PCAP p.20",
+   "help": "Plantilla del Anexo II"
+  },
+  {
+   "when": -3,
+   "task": "Marca una sola opción de plazo en el Anexo III (12, 11 o 10 meses)",
+   "cite": "PCAP p.21",
+   "help": "Simulador de puntos por plazo"
+  },
+  {
+   "when": -1,
+   "task": "Sube el archivo único a la Plataforma y guarda el justificante de envío",
+   "cite": "PCAP p.6",
+   "help": "Revisión final antes de enviar"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PCAP fija 20 días naturales desde la publicación del anuncio, pero el anuncio de la Plataforma marca el cierre el 16 de diciembre de 2026 a las 14:00; conviene confirmarlo en el perfil",
+   "cite": "PCAP p.6 · Anuncio"
+  },
+  {
+   "text": "En la tabla de financiación, la aplicación de gasto «231.619.00» del Plan Provincial 2025 aparece con 40.828,73 €; revisar la correspondencia de las partidas",
+   "cite": "PCAP p.3"
+  },
+  {
+   "text": "El PCAP remite al proyecto (memoria, planos, mediciones y presupuesto) como documentación contractual, pero en los documentos recibidos solo está el pliego de condiciones técnicas y el estudio de seguridad; falta el presupuesto por capítulos",
+   "cite": "PCAP p.1 · PPT p.1"
+  }
+ ]
+}
