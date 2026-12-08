@@ -1,6 +1,6 @@
 # Metodología Ullswater de lectura de licitaciones europeas (guía de guías)
 
-Versión de las guías: v1 (8-12-2026). Documento completo: https://claude.ai/artifact/SDLhcf5MhnCHq7c2ABRmaY
+Versión del método: v1.2 (9-12-2026). Cada lectura guarda su versión en version_metodo. Documento completo: https://claude.ai/artifact/SDLhcf5MhnCHq7c2ABRmaY
 Guías detalladas: https://claude.ai/artifact/8k4RfEnv1yFwGGS2txvDFw · Instrucciones de la IA: `tenders/eu/prompt_eu.md`
 Programa: `tools/eu_read.py` · Prueba: `.github/workflows/eu-guias-test.yml` (se lanza al cambiar `tenders/eu/run.json`).
 
