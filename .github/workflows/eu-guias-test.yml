@@ -1,0 +1,49 @@
+name: EU - Lectura IA de licitaciones TI europeas (prueba de las guías)
+
+# Reads the documents of the EU IT tenders listed in tenders/eu/run.json with DeepSeek via Fluence, following the
+# 10 reading guides (tenders/eu/prompt_eu.md, tools/eu_read.py). Started by a push that changes tenders/eu/run.json.
+# Spend cap per run: tope_usd in run.json (estimated cost; the real bill is on the Fluence panel).
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["tenders/eu/run.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eu-guias-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Tools
+        run: |
+          sudo apt-get install -y -q poppler-utils catdoc >/dev/null
+          pip install -q json_repair anthropic python-docx openpyxl
+      - name: Read
+        env:
+          PYTHONUNBUFFERED: "1"
+          FLUENCE_API_KEY: ${{ secrets.FLUENCE_API_KEY }}
+          FICHA_MODEL: fluence:deepseek/deepseek-v4.1-flash
+          FLUENCE_MAX_TOKENS: "32000"
+          EU_PRICES: "0.02,0.1581"
+        run: |
+          L=$(python -c "import json;print(json.load(open('tenders/eu/run.json'))['lista'])")
+          O=$(python -c "import json;print(json.load(open('tenders/eu/run.json'))['salida'])")
+          export EU_CAP_USD=$(python -c "import json;print(json.load(open('tenders/eu/run.json')).get('tope_usd',2))")
+          python tools/eu_read.py run "$L" "$O"
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add tenders/eu/lecturas
+          git commit -qm "EU: lectura IA de la muestra con las guías" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q && break; sleep 10; done

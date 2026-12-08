@@ -1,0 +1,315 @@
+#!/usr/bin/env python3
+"""EU IT tenders: read the documents of each tender with DeepSeek (via Fluence) following the 10 reading guides.
+
+  python tools/eu_read.py run tenders/eu/muestra50.json tenders/eu/lecturas      read every tender of the list
+  EU_DRY=1 python tools/eu_read.py run …                                         only triage + text, no AI (token count)
+
+Guides: tenders/eu/prompt_eu.md (system prompt, the same for every tender, so Fluence bills it at cache price).
+Triage (Guide 3): forms, declarations, general contract conditions, health and safety, drawings… are never downloaded;
+boilerplate sections of the tender specifications are cut by their heading; at most EU_MAX_TOKENS tokens per tender.
+Spend cap: EU_CAP_USD (estimated with EU_PRICES "in,out" $ per million tokens; the real bill is on the Fluence panel).
+Writes <out>/<n>.json: {"datos": AI answer, "uso": tokens and $, "docs": what was read or skipped, "checks": automatic checks}.
+"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+BASE = "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/tender-details/docs/"
+MAX_TOK = int(os.environ.get("EU_MAX_TOKENS", "40000"))
+CAP = float(os.environ.get("EU_CAP_USD", "2"))
+PIN, POUT = (float(x) for x in os.environ.get("EU_PRICES", "0.02,0.1581").split(","))
+DRY = os.environ.get("EU_DRY") == "1"
+
+# Guide 3: documents never read (by F&T type or file name)
+SKIP = re.compile(r"declaration|declaraci|honou?r|power of attorney|health and safety|house rul|holiday|letter of intent|checklist|"
+                  r"check list|legal entit|financial identification|\bfif\b|\blef\b|guarantee|e-?submission|cover page|"
+                  r"identification of the tenderer|standard contractual|general conditions|tender submission|subcontractor|"
+                  r"joint tender|commitment|references? template|cv template|administrative data|tender form|"
+                  r"overview of experience|data protection|privacy statement", re.I)
+NOEXT = re.compile(r"\.(dwg|db|jpg|jpeg|png|gif|7z|pc3|exe|msg)$", re.I)
+CONTRACT = re.compile(r"draft (framework )?contract|draft service|model contract|contract annex|service level", re.I)
+SPECIAL = re.compile(r"special conditions|part b special|annex ii\b", re.I)
+TECH_ANNEX = re.compile(r"annex|anexo|guideline|architecture|inventory|standard|policy|manual|glossary|baseline", re.I)
+
+
+def priority(d):
+    """Reading order of Guide 3: corrigenda and Q&A, invitation, tender specs, technical specs, price list, annexes."""
+    n = (d["f"] + " " + (d.get("tipo") or "") + " " + (d.get("titulo") or "")).lower()
+    if re.search(r"corrigend|q&a|question|clarification|faq", n):
+        return 0
+    if re.search(r"invitation|letter", n):
+        return 1
+    if re.search(r"tender spec|specification|part a\b|terms of reference|\btor\b|technical spec|cahier|statement of work", n):
+        return 2
+    if re.search(r"price|financial offer|costing|budget breakdown", n):
+        return 3
+    if re.search(r"evaluation grid|part c", n):
+        return 3
+    if SPECIAL.search(n):
+        return 4
+    return 5
+
+
+def triage(docs):
+    keep, skipped = [], []
+    for d in docs:
+        n = d["f"] + " " + (d.get("tipo") or "") + " " + (d.get("titulo") or "")
+        if d.get("obsoleto"):
+            skipped.append((d["f"], "obsoleto"))
+        elif NOEXT.search(d["f"]) or SKIP.search(n) or (d.get("tipo") or "").lower().startswith("declaration"):
+            skipped.append((d["f"], "plantilla"))
+        elif CONTRACT.search(n) and not SPECIAL.search(n):
+            skipped.append((d["f"], "contrato_tipo"))
+        else:
+            keep.append(d)
+    keep.sort(key=priority)
+    return keep, skipped
+
+
+def fetch(ft_id, fname):
+    url = BASE + (f"etender/{ft_id}/" if ft_id.isdigit() else f"{ft_id}/") + urllib.parse.quote(fname)
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=120) as r:
+                return r.read()
+        except Exception as e:  # noqa: BLE001
+            print("  descarga fallida", attempt, fname[:60], type(e).__name__, flush=True)
+            time.sleep(5)
+    return None
+
+
+def to_text(fname, data):
+    ext = fname.lower().rsplit(".", 1)[-1]
+    with tempfile.TemporaryDirectory() as t:
+        p = Path(t) / ("f." + ext)
+        p.write_bytes(data)
+        try:
+            if ext == "pdf":
+                return subprocess.run(["pdftotext", "-layout", str(p), "-"], capture_output=True, text=True, timeout=180).stdout
+            if ext == "docx":
+                import docx
+                d = docx.Document(str(p))
+                out = [x.text for x in d.paragraphs]
+                for tb in d.tables:
+                    for row in tb.rows:
+                        out.append(" | ".join(c.text.strip() for c in row.cells))
+                return "\n".join(out)
+            if ext in ("xlsx", "xlsm"):
+                import openpyxl
+                wb = openpyxl.load_workbook(str(p), read_only=True, data_only=True)
+                out = []
+                for ws in wb.worksheets:
+                    out.append(f"## {ws.title}")
+                    for row in ws.iter_rows(values_only=True):
+                        if any(c not in (None, "") for c in row):
+                            out.append(" | ".join("" if c is None else str(c) for c in row))
+                return "\n".join(out)
+            if ext in ("doc", "rtf") and not shutil.which("soffice") and shutil.which("catdoc"):
+                return subprocess.run(["catdoc", "-w", str(p)], capture_output=True, text=True, timeout=180).stdout
+            if ext == "xls" and not shutil.which("soffice") and shutil.which("xls2csv"):
+                return subprocess.run(["xls2csv", str(p)], capture_output=True, text=True, timeout=180).stdout
+            if ext in ("doc", "rtf", "odt", "xls", "ods"):
+                subprocess.run(["soffice", "--headless", "--convert-to", "txt:Text", "--outdir", t, str(p)], capture_output=True, timeout=180)
+                q = Path(t) / "f.txt"
+                return q.read_text(errors="ignore") if q.exists() else ""
+        except Exception as e:  # noqa: BLE001
+            print("  texto fallido", fname[:60], type(e).__name__, flush=True)
+    return ""
+
+
+HEAD = re.compile(r"^\s*((\d{1,2}(\.\d{1,2}){0,3})\.?|[IVX]{1,4}\.|annex \w+)\s+(\S.{2,90})$", re.I)
+BOIL = re.compile(r"exclusion|legal and regulatory|joint tender|form and content|verification of non|data protection|personal data|"
+                  r"how to submit|submission of tender|e-?submission|opening of tenders|contacts? between|confidentiality|"
+                  r"code of conduct|conflict of interest|tidiness|asbestos|first aid|accident|protective|safety rules|"
+                  r"general information on tendering|agreements on public procurement|liability|insurance|guarantee|"
+                  r"anti-fraud|checks and audit|termination|force majeure|applicable law|invoic|payment|visibility|"
+                  r"intellectual property|documents to be provided|structure and content|content of the tender|"
+                  r"site visit|indicative timetable|timetable of the procedure|evidence", re.I)
+
+
+def cut(text):
+    """Drop the boilerplate sections of the EU model tender specifications by their heading (Guide 3)."""
+    out, keep = [], True
+    for line in text.splitlines():
+        m = HEAD.match(line)
+        if m and len(line.strip()) < 100 and not re.search(r"\.{5,}", line):
+            keep = not BOIL.search(m.group(4))
+        if keep:
+            out.append(line)
+    t = "\n".join(out)
+    t = re.sub(r"[ \t]{2,}", " ", t)
+    return re.sub(r"\n{3,}", "\n\n", t)
+
+
+def tokens(s):
+    return len(s) // 4
+
+
+def expand(entry, d):
+    """A document of the list: (name, bytes) pairs; a ZIP is opened and its members go through the same triage."""
+    data = fetch(entry["ft_id"], d["f"])
+    if not data:
+        return None
+    if d["f"].lower().endswith(".zip"):
+        import io
+        import zipfile
+        try:
+            z = zipfile.ZipFile(io.BytesIO(data))
+        except zipfile.BadZipFile:
+            return []
+        out = []
+        for m in z.namelist():
+            if m.endswith("/") or NOEXT.search(m) or SKIP.search(m) or (CONTRACT.search(m) and not SPECIAL.search(m)):
+                continue
+            out.append((m.split("/")[-1], z.read(m)))
+        out.sort(key=lambda x: priority({"f": x[0]}))
+        return out
+    return [(d["f"], data)]
+
+
+def lang_dupes(keep):
+    """Same document published in several languages (EN-…, FR-…, _ENG_ / _FRA_): keep the English one."""
+    def key(f):
+        k = re.sub(r"^\d+_\d+_", "", f)
+        k = re.sub(r"^(EN|FR|DE|IT|ES)-", "", k)
+        return re.sub(r"_(ENG|FRA|DEU|ITA|SPA)_V\d+|\.\w+$", "", k).lower()
+    seen, out = {}, []
+    for d in keep:
+        k = key(d["f"])
+        en = bool(re.search(r"^(\d+_\d+_)?EN-|_ENG_", d["f"]))
+        if k in seen:
+            if en and not seen[k][1]:
+                out[seen[k][0]] = d
+                seen[k] = (seen[k][0], True)
+            continue
+        seen[k] = (len(out), en)
+        out.append(d)
+    return out
+
+
+def build(entry):
+    keep, skipped = triage(entry["docs"])
+    keep = lang_dupes(keep)
+    parts, used, budget, hashes = [], [], MAX_TOK, set()
+    for d in keep:
+        if budget < 800:
+            skipped.append((d["f"], "tope_tokens"))
+            continue
+        files = expand(entry, d)
+        if files is None:
+            skipped.append((d["f"], "no_descarga"))
+            continue
+        for fname, data in files:
+            if budget < 800:
+                skipped.append((fname, "tope_tokens"))
+                continue
+            txt = cut(to_text(fname, data))
+            h = hash(re.sub(r"\s+", "", txt[:3000]))
+            if len(txt.strip()) < 200:
+                skipped.append((fname, "sin_texto"))
+                continue
+            if h in hashes:
+                skipped.append((fname, "duplicado"))
+                continue
+            hashes.add(h)
+            cap = budget
+            pr = priority({"f": fname, "tipo": d.get("tipo")})
+            if pr >= 5 and TECH_ANNEX.search(fname) and not fname.lower().endswith((".xlsx", ".xls")):
+                cap = min(budget, 2500)  # technical annexes: table of contents and first pages only
+            if pr == 2:
+                cap = min(budget, 20000)
+            t = txt[: cap * 4]
+            code = f"D{len(used) + 1}"
+            parts.append(f"=== {code} · {fname} · tipo F&T: {d.get('tipo')} ===\n{t}")
+            used.append({"doc": code, "fichero": fname, "tipo": d.get("tipo"), "tokens": tokens(t), "recortado": len(t) < len(txt)})
+            budget -= tokens(t)
+    meta = {k: entry.get(k) for k in ("titulo", "comprador", "fecha", "cpv", "ted", "url", "valor_ted")}
+    user = ("METADATOS (TED y portal F&T):\n" + json.dumps(meta, ensure_ascii=False) + "\n\nDOCUMENTOS:\n\n" + "\n\n".join(parts) +
+            "\n\nDevuelve el JSON siguiendo las guías.")
+    return user, used, skipped
+
+
+def checks(d):
+    c = []
+    if not isinstance(d, dict):
+        return ["json_no_valido"]
+    adj = d.get("adjudicacion") or {}
+    pq, pp = adj.get("peso_calidad"), adj.get("peso_precio")
+    if isinstance(pq, (int, float)) and isinstance(pp, (int, float)) and abs(pq + pp - 100) > 0.5:
+        c.append(f"pesos_no_suman_100 ({pq}+{pp})")
+    v = d.get("valor") or {}
+    if v.get("valor_estimado") and not v.get("cita"):
+        c.append("valor_sin_cita")
+    di, dm = v.get("duracion_meses"), v.get("duracion_max_meses")
+    if isinstance(di, (int, float)) and isinstance(dm, (int, float)) and dm < di:
+        c.append("duracion_max_menor_que_inicial")
+    for k in ("perfiles", "tecnologias"):
+        for x in d.get(k) or []:
+            if isinstance(x, dict) and not x.get("cita"):
+                c.append(f"{k}_sin_cita")
+                break
+    if (d.get("alcance") or {}).get("clase_ti") not in ("ti_nucleo", "ti_parcial", "estudio_digital", "no_ti"):
+        c.append("clase_ti_invalida")
+    return c
+
+
+def run(list_path, out_dir):
+    entries = json.load(open(list_path))
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    system = (ROOT / "tenders/eu/prompt_eu.md").read_text()
+    spent = sum(json.load(open(p)).get("uso", {}).get("usd", 0) for p in out.glob("*.json"))
+    if not DRY:
+        os.environ.setdefault("FICHA_MODEL", "fluence:deepseek/deepseek-v4.1-flash")
+        sys.path.insert(0, str(ROOT / "tools"))
+        import ficha_ai as FA
+        from json_repair import repair_json
+    for e in entries:
+        dest = out / f"{e['n']}.json"
+        if dest.exists() and not DRY:
+            continue
+        if spent >= CAP:
+            print(f"Tope de gasto alcanzado ({spent:.3f} $ de {CAP} $): paro.", flush=True)
+            break
+        print(e["n"], (e.get("titulo") or "")[:80], flush=True)
+        user, used, skipped = build(e)
+        rec = {"n": e["n"], "ft_id": e["ft_id"], "titulo": e.get("titulo"), "docs": used, "saltados": skipped,
+               "tokens_entrada_est": tokens(system) + tokens(user)}
+        if DRY:
+            print("  docs leídos", len(used), "saltados", len(skipped), "tokens", rec["tokens_entrada_est"], flush=True)
+            (out / f"{e['n']}.dry.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1))
+            continue
+        usage = {}
+        t0 = time.time()
+        try:
+            text, stop = FA.call(None, system, [{"role": "user", "content": user}], usage)
+            try:
+                datos = json.loads(text)
+            except Exception:  # noqa: BLE001
+                datos = json.loads(repair_json(text))
+        except Exception as ex:  # noqa: BLE001
+            datos, stop = {"error": f"{type(ex).__name__}: {str(ex)[:300]}"}, "error"
+        tin, tout = usage.get("input_tokens", 0), usage.get("output_tokens", 0)
+        usd = tin / 1e6 * PIN + tout / 1e6 * POUT
+        spent += usd
+        rec.update({"datos": datos, "checks": checks(datos), "uso": {"input_tokens": tin, "output_tokens": tout, "usd": round(usd, 5),
+                    "segundos": round(time.time() - t0), "stop": stop, "modelo": os.environ.get("FICHA_MODEL")}})
+        dest.write_text(json.dumps(rec, ensure_ascii=False, indent=1))
+        print(f"  in {tin} out {tout} {usd:.4f} $ · acumulado {spent:.3f} $ · checks {rec['checks']}", flush=True)
+    print(f"Gasto estimado total: {spent:.4f} $", flush=True)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) >= 4 and sys.argv[1] == "run":
+        run(sys.argv[2], sys.argv[3])
+    else:
+        print(__doc__)
