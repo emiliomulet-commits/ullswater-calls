@@ -1,0 +1,890 @@
+{
+ "n": "075",
+ "ft_id": "3185ecff-b39e-4928-a893-1149b0276a3d-CN",
+ "titulo": "RecFishing: an electronic system for catch reporting of recreational fisheries",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "Invitation_to_tender_EC-MARE-2024-OP-0003_V1.pdf",
+   "tipo": "Invitation letter",
+   "tokens": 1596,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "Tender Specifications - Part 1 - Administrative Specifications_EC-MARE-2024-OP-0003_V1.pdf",
+   "tipo": "Tender specifications - adm. part",
+   "tokens": 19609,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "Tender Specifications - Part 2 - Technical Specifications_EC-MARE-2024-OP-0003 - F_V1.pdf",
+   "tipo": "Tender specifications",
+   "tokens": 19029,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "Annex 6-Financial tender_EC-MARE-2024-OP-0003_V1.xlsx",
+   "tipo": "Financial offer form",
+   "tokens": 1079,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "Annex 2 - Declaration-of-honour-tenders_EC-MARE-2024-OP-0003_V1.docx",
+   "plantilla"
+  ],
+  [
+   "Annex IV of Draft Contract - Pre-existing rights_EC-MARE-2024-OP-000_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "Draft_contrat-direct-service_EC-MARE-2024-OP-0003_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "Annex III of Draft Contract - VAT_V1.pdf",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 43717,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "clase_ti_motivo": "El objeto es desarrollar, migrar y operar un sistema IT (servidor central, dos apps móviles y APIs) para notificación de capturas de pesca recreativa.",
+   "comprador_categoria": "institucion_ue"
+  },
+  "objeto": {
+   "objeto_es": "Diseño, desarrollo, migración y explotación del sistema electrónico RecFishing para el reporte de capturas de la pesca recreativa. Incluye migrar el servidor central a AWS de la Comisión, crear una app para pescadores y otra para inspectores, e interconectar apps de terceros y de Estados miembros vía API.",
+   "modalidad": "servicios",
+   "familia_ti": "desarrollo_aplicaciones",
+   "subfamilias": [
+    "desarrollo_aplicaciones",
+    "infraestructura_operaciones",
+    "cloud_alojamiento",
+    "datos_analitica_ia",
+    "soporte_usuarios"
+   ],
+   "lotes": [
+    {
+     "numero": 1,
+     "titulo_original": "RecFishing: an electronic system for catch reporting of recreational fisheries",
+     "objeto_es": "Desarrollo, migración a AWS, operación y mantenimiento del sistema RecFishing (servidor central, apps de pescador e inspector, APIs de interoperabilidad).",
+     "familia_ti": "desarrollo_aplicaciones",
+     "valor_estimado": 1130000,
+     "cita": {
+      "doc": "D2",
+      "sec": "1.7"
+     }
+    }
+   ],
+   "volumen": [
+    {
+     "concepto": "apps móviles estimadas de terceros o Estados miembros conectadas al servidor central",
+     "cantidad": 20,
+     "cita": {
+      "doc": "D3",
+      "sec": "1.2 Task 1"
+     }
+    },
+    {
+     "concepto": "apps móviles estimadas de terceros o Estados miembros conectadas al servidor central (mínimo)",
+     "cantidad": 10,
+     "cita": {
+      "doc": "D3",
+      "sec": "1.2 Task 1"
+     }
+    },
+    {
+     "concepto": "especies de peces soportadas actualmente",
+     "cantidad": 80,
+     "cita": {
+      "doc": "D3",
+      "sec": "1.1.2"
+     }
+    },
+    {
+     "concepto": "entornos previstos del sistema",
+     "cantidad": 4,
+     "cita": {
+      "doc": "D3",
+      "sec": "1.2 Subtask 1.1"
+     }
+    }
+   ],
+   "beneficiario": "Estados miembros costeros y la Comisión (DG MARE); pescadores recreativos e inspectores de pesca",
+   "lugar_ejecucion": "Instalaciones del contratista; reuniones presenciales en Bruselas o virtuales (D2, 1.5)"
+  },
+  "valor": {
+   "valor_estimado": 1130000,
+   "moneda": "EUR",
+   "ampliacion_max_pct": null,
+   "forma_contrato": "contrato_directo",
+   "n_adjudicatarios_max": 1,
+   "precio": "precio_fijo",
+   "duracion_meses": 36,
+   "renovaciones": null,
+   "renovacion_meses": null,
+   "duracion_max_meses": 36,
+   "cita": {
+    "doc": "D2",
+    "sec": "1.7, 1.8"
+   }
+  },
+  "seleccion": {
+   "facturacion_min": 350000,
+   "facturacion_anios": 2,
+   "ratios_financieros": [],
+   "referencias_min": {
+    "numero": 1,
+    "importe_min": 100000,
+    "anios": 5,
+    "descripcion": "T1: al menos un proyecto similar en recogida de datos de pesca recreativa, monitorización y/o control pesquero en aguas de la Unión; T2: al menos una app móvil y una plataforma web con rol líder, mínimo 200.000 €; T3: al menos dos proyectos de interoperabilidad con rol líder, mínimo 50.000 € cada uno"
+   },
+   "equipo_min": "Equipo mínimo con perfiles P1 a P9: jefe de proyecto (5 años, PM2), experto en pesca recreativa (3 años), al menos dos expertos en apps móviles, experto en AWS con certificación, especialista QA, analista de negocio, arquitecto IT, gestor de operaciones y 60% del equipo con inglés C1",
+   "certificaciones": [
+    "AWS developer certification (P4)",
+    "Certificado de idioma CEFR C1 en inglés (P9)"
+   ]
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "peso_calidad": 70,
+   "peso_precio": 30,
+   "pesos_en_reapertura": false,
+   "umbral_calidad_total_pct": 60,
+   "umbral_por_criterio_pct": 50,
+   "subcriterios": [
+    {
+     "original": "Quality of the methodology to upgrade the Central Server",
+     "nombre_es": "Calidad de la metodología de actualización del servidor central",
+     "puntos_max": 20,
+     "umbral": 10
+    },
+    {
+     "original": "Quality of the methodology to support interfacing apps with Central Server",
+     "nombre_es": "Calidad de la metodología de interconexión de apps con el servidor central",
+     "puntos_max": 20,
+     "umbral": 10
+    },
+    {
+     "original": "Quality of the methodology to develop the Fisher’s app",
+     "nombre_es": "Calidad de la metodología de desarrollo de la app del pescador",
+     "puntos_max": 20,
+     "umbral": 10
+    },
+    {
+     "original": "Quality of the methodology to develop the Inspector’s app",
+     "nombre_es": "Calidad de la metodología de desarrollo de la app del inspector",
+     "puntos_max": 10,
+     "umbral": 5
+    },
+    {
+     "original": "Quality of the methodology for operations and support",
+     "nombre_es": "Calidad de la metodología de operaciones y soporte",
+     "puntos_max": 14,
+     "umbral": 7
+    },
+    {
+     "original": "Effectiveness of resource allocation, team roles and task scheduling",
+     "nombre_es": "Eficacia de la asignación de recursos, roles y planificación",
+     "puntos_max": 6,
+     "umbral": 3
+    },
+    {
+     "original": "Thoroughness of risk management strategy",
+     "nombre_es": "Solidez de la estrategia de gestión de riesgos",
+     "puntos_max": 6,
+     "umbral": 3
+    },
+    {
+     "original": "Quality control measures",
+     "nombre_es": "Medidas de control de calidad",
+     "puntos_max": 4,
+     "umbral": 2
+    }
+   ],
+   "formula_precio": "P = (precio más bajo de todas las ofertas conformes / precio de la oferta considerada) × 100; TS = TQ × 70% + P × 30%",
+   "prueba_tecnica": null
+  },
+  "perfiles": [
+   {
+    "original": "Project Manager",
+    "perfil_norm": "jefe_proyecto",
+    "seniority": "senior",
+    "anios_min": 5,
+    "titulacion": null,
+    "certificados": [
+     "PM2 o equivalente"
+    ],
+    "idiomas": null,
+    "unidad": "dia_persona",
+    "cantidad_estimada": null,
+    "lugar": "mixto",
+    "lote": 1,
+    "cita": {
+     "doc": "D2",
+     "sec": "3.2.3 P1"
+    }
+   },
+   {
+    "original": "Experts in Recreational Fisheries",
+    "perfil_norm": "otro",
+    "seniority": "medio",
+    "anios_min": 3,
+    "titulacion": null,
+    "certificados": null,
+    "idiomas": null,
+    "unidad": "dia_persona",
+    "cantidad_estimada": null,
+    "lugar": "mixto",
+    "lote": 1,
+    "cita": {
+     "doc": "D2",
+     "sec": "3.2.3 P2"
+    }
+   },
+   {
+    "original": "Experts in IT development of Mobile Applications",
+    "perfil_norm": "desarrollador",
+    "seniority": "senior",
+    "anios_min": 5,
+    "titulacion": "titulación superior relevante",
+    "certificados": null,
+    "idiomas": null,
+    "unidad": "dia_persona",
+    "cantidad_estimada": 2,
+    "lugar": "mixto",
+    "lote": 1,
+    "cita": {
+     "doc": "D2",
+     "sec": "3.2.3 P3"
+    }
+   },
+   {
+    "original": "Experts in IT development of Web Applications on AWS-based platforms",
+    "perfil_norm": "desarrollador",
+    "seniority": "senior",
+    "anios_min": 5,
+    "titulacion": "titulación superior relevante",
+    "certificados": [
+     "AWS developer certification"
+    ],
+    "idiomas": null,
+    "unidad": "dia_persona",
+    "cantidad_estimada": 1,
+    "lugar": "mixto",
+    "lote": 1,
+    "cita": {
+     "doc": "D2",
+     "sec": "3.2.3 P4"
+    }
+   },
+   {
+    "original": "IT Quality Assurance Specialist",
+    "perfil_norm": "tester",
+    "seniority": "medio",
+    "anios_min": 3,
+    "titulacion": "titulación superior relevante",
+    "certificados": null,
+    "idiomas": null,
+    "unidad": "dia_persona",
+    "cantidad_estimada": 1,
+    "lugar": "mixto",
+    "lote": 1,
+    "cita": {
+     "doc": "D2",
+     "sec": "3.2.3 P5"
+    }
+   },
+   {
+    "original": "Business Analyst",
+    "perfil_norm": "analista_negocio",
+    "seniority": "senior",
+    "anios_min": 5,
+    "titulacion": "titulación superior relevante",
+    "certificados": null,
+    "idiomas": null,
+    "unidad": "dia_persona",
+    "cantidad_estimada": 1,
+    "lugar": "mixto",
+    "lote": 1,
+    "cita": {
+     "doc": "D2",
+     "sec": "3.2.3 P6"
+    }
+   },
+   {
+    "original": "IT Architect",
+    "perfil_norm": "arquitecto",
+    "seniority": "senior",
+    "anios_min": 5,
+    "titulacion": null,
+    "certificados": null,
+    "idiomas": null,
+    "unidad": "dia_persona",
+    "cantidad_estimada": 1,
+    "lugar": "mixto",
+    "lote": 1,
+    "cita": {
+     "doc": "D2",
+     "sec": "3.2.3 P7"
+    }
+   },
+   {
+    "original": "IT Operations Manager",
+    "perfil_norm": "administrador_sistemas",
+    "seniority": "medio",
+    "anios_min": 3,
+    "titulacion": null,
+    "certificados": null,
+    "idiomas": null,
+    "unidad": "dia_persona",
+    "cantidad_estimada": 1,
+    "lugar": "mixto",
+    "lote": 1,
+    "cita": {
+     "doc": "D2",
+     "sec": "3.2.3 P8"
+    }
+   },
+   {
+    "original": "Language Quality Check",
+    "perfil_norm": "otro",
+    "seniority": null,
+    "anios_min": null,
+    "titulacion": null,
+    "certificados": [
+     "CEFR C1 o superior en inglés (60% del equipo)"
+    ],
+    "idiomas": "inglés C1",
+    "unidad": null,
+    "cantidad_estimada": null,
+    "lugar": "mixto",
+    "lote": 1,
+    "cita": {
+     "doc": "D2",
+     "sec": "3.2.3 P9"
+    }
+   }
+  ],
+  "ejecucion": {
+   "lugar_ejecucion": "Instalaciones del contratista; reuniones presenciales en Bruselas o virtuales",
+   "presencia_exigida": false,
+   "horario": null,
+   "guardias_24x7": null,
+   "idioma_trabajo": "inglés",
+   "sla": "Disponibilidad 24/7; tiempo de respuesta ≤ 500 ms; caída del sistema < 2 horas",
+   "subcontratacion_permitida": true,
+   "subcontratacion_max_pct": null
+  },
+  "tecnologias": [
+   {
+    "fabricante": "Amazon Web Services",
+    "producto": "AWS",
+    "modelo_referencia": null,
+    "version": null,
+    "tipo_producto": "plataforma_nube",
+    "categoria_tecnologia": "cloud_alojamiento",
+    "especificaciones": [
+     {
+      "caracteristica": "cuatro entornos (Test, Acceptance, Pre-Prod y Prod)",
+      "valor": 4,
+      "unidad": "entornos"
+     },
+     {
+      "caracteristica": "Infrastructure as Code",
+      "valor": null,
+      "unidad": null
+     }
+    ],
+    "normas_certificaciones": [],
+    "cantidad": null,
+    "unidad": null,
+    "rol": "exigido",
+    "garantia_soporte": null,
+    "licenciamiento": null,
+    "lote": 1,
+    "cita": {
+     "doc": "D3",
+     "sec": "1.2 Subtask 1.1"
+    }
+   },
+   {
+    "fabricante": "Amazon Web Services",
+    "producto": "CloudHSM",
+    "modelo_referencia": null,
+    "version": null,
+    "tipo_producto": "herramienta_seguridad",
+    "categoria_tecnologia": "ciberseguridad",
+    "especificaciones": [
+     {
+      "caracteristica": "gestión de claves de cifrado en reposo y en tránsito",
+      "valor": null,
+      "unidad": null
+     }
+    ],
+    "normas_certificaciones": [],
+    "cantidad": null,
+    "unidad": null,
+    "rol": "exigido",
+    "garantia_soporte": null,
+    "licenciamiento": null,
+    "lote": 1,
+    "cita": {
+     "doc": "D3",
+     "sec": "1.2 Subtask 1.1"
+    }
+   },
+   {
+    "fabricante": "Heroku",
+    "producto": "Heroku",
+    "modelo_referencia": null,
+    "version": null,
+    "tipo_producto": "plataforma_nube",
+    "categoria_tecnologia": "cloud_alojamiento",
+    "especificaciones": [
+     {
+      "caracteristica": "alojamiento actual del servidor central a sustituir",
+      "valor": null,
+      "unidad": null
+     }
+    ],
+    "normas_certificaciones": [],
+    "cantidad": null,
+    "unidad": null,
+    "rol": "entorno_actual",
+    "garantia_soporte": null,
+    "licenciamiento": null,
+    "lote": 1,
+    "cita": {
+     "doc": "D3",
+     "sec": "1.2 Subtask 1.1"
+    }
+   },
+   {
+    "fabricante": null,
+    "producto": "EU Login",
+    "modelo_referencia": null,
+    "version": null,
+    "tipo_producto": "herramienta_seguridad",
+    "categoria_tecnologia": "ciberseguridad",
+    "especificaciones": [
+     {
+      "caracteristica": "autenticación basada en SAML y OpenID",
+      "valor": null,
+      "unidad": null
+     }
+    ],
+    "normas_certificaciones": [],
+    "cantidad": null,
+    "unidad": null,
+    "rol": "exigido",
+    "garantia_soporte": null,
+    "licenciamiento": null,
+    "lote": 1,
+    "cita": {
+     "doc": "D3",
+     "sec": "1.2 Task 1 y Architecture and hosting"
+    }
+   },
+   {
+    "fabricante": null,
+    "producto": "JIRA",
+    "modelo_referencia": null,
+    "version": null,
+    "tipo_producto": "herramienta_desarrollo",
+    "categoria_tecnologia": "desarrollo_aplicaciones",
+    "especificaciones": [
+     {
+      "caracteristica": "instancia corporativa de la Comisión para seguimiento de incidencias",
+      "valor": null,
+      "unidad": null
+     }
+    ],
+    "normas_certificaciones": [],
+    "cantidad": null,
+    "unidad": null,
+    "rol": "exigido",
+    "garantia_soporte": null,
+    "licenciamiento": null,
+    "lote": 1,
+    "cita": {
+     "doc": "D3",
+     "sec": "1.2 Task 5"
+    }
+   },
+   {
+    "fabricante": null,
+    "producto": "OWASP ASVS",
+    "modelo_referencia": null,
+    "version": "4.0.3",
+    "tipo_producto": "herramienta_seguridad",
+    "categoria_tecnologia": "ciberseguridad",
+    "especificaciones": [
+     {
+      "caracteristica": "nivel de verificación",
+      "valor": "L2",
+      "unidad": null
+     }
+    ],
+    "normas_certificaciones": [
+     "OWASP ASVS v4.0.3 L2"
+    ],
+    "cantidad": null,
+    "unidad": null,
+    "rol": "exigido",
+    "garantia_soporte": null,
+    "licenciamiento": null,
+    "lote": 1,
+    "cita": {
+     "doc": "D3",
+     "sec": "1.2 Task 5 IT System security management"
+    }
+   },
+   {
+    "fabricante": null,
+    "producto": "OWASP MASVS",
+    "modelo_referencia": null,
+    "version": "v2.1.0",
+    "tipo_producto": "herramienta_seguridad",
+    "categoria_tecnologia": "ciberseguridad",
+    "especificaciones": [],
+    "normas_certificaciones": [
+     "OWASP MASVS v2.1.0"
+    ],
+    "cantidad": null,
+    "unidad": null,
+    "rol": "exigido",
+    "garantia_soporte": null,
+    "licenciamiento": null,
+    "lote": 1,
+    "cita": {
+     "doc": "D3",
+     "sec": "1.2 Task 5 IT System security management"
+    }
+   },
+   {
+    "fabricante": null,
+    "producto": "SonarQube",
+    "modelo_referencia": null,
+    "version": null,
+    "tipo_producto": "herramienta_desarrollo",
+    "categoria_tecnologia": "desarrollo_aplicaciones",
+    "especificaciones": [
+     {
+      "caracteristica": "análisis estático de código fuente",
+      "valor": null,
+      "unidad": null
+     }
+    ],
+    "normas_certificaciones": [],
+    "cantidad": null,
+    "unidad": null,
+    "rol": "mencionado",
+    "garantia_soporte": null,
+    "licenciamiento": null,
+    "lote": 1,
+    "cita": {
+     "doc": "D3",
+     "sec": "1.2 Task 5"
+    }
+   },
+   {
+    "fabricante": null,
+    "producto": "BitBucket",
+    "modelo_referencia": null,
+    "version": null,
+    "tipo_producto": "herramienta_desarrollo",
+    "categoria_tecnologia": "desarrollo_aplicaciones",
+    "especificaciones": [
+     {
+      "caracteristica": "repositorio de código fuente de la Comisión",
+      "valor": null,
+      "unidad": null
+     }
+    ],
+    "normas_certificaciones": [],
+    "cantidad": null,
+    "unidad": null,
+    "rol": "mencionado",
+    "garantia_soporte": null,
+    "licenciamiento": null,
+    "lote": 1,
+    "cita": {
+     "doc": "D3",
+     "sec": "1.2 Task 5"
+    }
+   },
+   {
+    "fabricante": null,
+    "producto": "Europa Analytics",
+    "modelo_referencia": null,
+    "version": null,
+    "tipo_producto": "software_aplicacion",
+    "categoria_tecnologia": "datos_analitica_ia",
+    "especificaciones": [
+     {
+      "caracteristica": "única herramienta de estadísticas web permitida",
+      "valor": null,
+      "unidad": null
+     }
+    ],
+    "normas_certificaciones": [],
+    "cantidad": null,
+    "unidad": null,
+    "rol": "exigido",
+    "garantia_soporte": null,
+    "licenciamiento": null,
+    "lote": 1,
+    "cita": {
+     "doc": "D3",
+     "sec": "1.2 Architecture and hosting"
+    }
+   },
+   {
+    "fabricante": null,
+    "producto": "Europa Component Library (ECL)",
+    "modelo_referencia": null,
+    "version": null,
+    "tipo_producto": "herramienta_desarrollo",
+    "categoria_tecnologia": "web_portales_contenidos",
+    "especificaciones": [
+     {
+      "caracteristica": "conformidad con EC WebGuide; frameworks Cookie Consent Kit y Global banner; accesibilidad AA",
+      "valor": null,
+      "unidad": null
+     }
+    ],
+    "normas_certificaciones": [
+     "WCAG nivel AA"
+    ],
+    "cantidad": null,
+    "unidad": null,
+    "rol": "exigido",
+    "garantia_soporte": null,
+    "licenciamiento": null,
+    "lote": 1,
+    "cita": {
+     "doc": "D3",
+     "sec": "1.2 Architecture and hosting"
+    }
+   },
+   {
+    "fabricante": "Apple",
+    "producto": "iOS",
+    "modelo_referencia": null,
+    "version": null,
+    "tipo_producto": "software_sistema",
+    "categoria_tecnologia": "desarrollo_aplicaciones",
+    "especificaciones": [
+     {
+      "caracteristica": "versiones con parches de seguridad de Apple; distintas características de pantalla",
+      "valor": null,
+      "unidad": null
+     }
+    ],
+    "normas_certificaciones": [],
+    "cantidad": null,
+    "unidad": null,
+    "rol": "exigido",
+    "garantia_soporte": null,
+    "licenciamiento": null,
+    "lote": 1,
+    "cita": {
+     "doc": "D3",
+     "sec": "1.2 Task 3"
+    }
+   },
+   {
+    "fabricante": "Google",
+    "producto": "Android",
+    "modelo_referencia": null,
+    "version": null,
+    "tipo_producto": "software_sistema",
+    "categoria_tecnologia": "desarrollo_aplicaciones",
+    "especificaciones": [
+     {
+      "caracteristica": "versiones con parches de seguridad de Google; distintas características de pantalla",
+      "valor": null,
+      "unidad": null
+     }
+    ],
+    "normas_certificaciones": [],
+    "cantidad": null,
+    "unidad": null,
+    "rol": "exigido",
+    "garantia_soporte": null,
+    "licenciamiento": null,
+    "lote": 1,
+    "cita": {
+     "doc": "D3",
+     "sec": "1.2 Task 3"
+    }
+   },
+   {
+    "fabricante": null,
+    "producto": "Inteligencia artificial para análisis de fotos (reconocimiento de especies, tamaño y peso estimado)",
+    "modelo_referencia": null,
+    "version": null,
+    "tipo_producto": "otro",
+    "categoria_tecnologia": "datos_analitica_ia",
+    "especificaciones": [
+     {
+      "caracteristica": "análisis de fotos basado en IA (fase 2)",
+      "valor": null,
+      "unidad": null
+     }
+    ],
+    "normas_certificaciones": [],
+    "cantidad": null,
+    "unidad": null,
+    "rol": "mencionado",
+    "garantia_soporte": null,
+    "licenciamiento": null,
+    "lote": 1,
+    "cita": {
+     "doc": "D3",
+     "sec": "1.2 Task 3 FA Phase 2"
+    }
+   }
+  ],
+  "seguridad": {
+   "habilitacion_personal": null,
+   "info_clasificada": null,
+   "cloud": "Sistema alojado en cuentas AWS de la Comisión; datos cifrados en reposo y en tránsito con claves controladas por la Comisión y el contratista, sin acceso del proveedor cloud a las claves; almacén de claves en AWS CloudHSM",
+   "ia": true,
+   "restriccion_origen": null
+  },
+  "resultado": [],
+  "plazo_ofertas": null,
+  "referencia_interna": "EC-MARE/2024/OP/0003",
+  "otros_datos": [
+   {
+    "dato": "El servidor central actual está en Heroku y debe migrarse a AWS de la Comisión",
+    "cita": {
+     "doc": "D3",
+     "sec": "1.2 Subtask 1.1"
+    }
+   },
+   {
+    "dato": "No se permiten variantes de la solución",
+    "cita": {
+     "doc": "D2",
+     "sec": "1.4"
+    }
+   },
+   {
+    "dato": "Pagos intermedios: 30% al mes 6, 30% al mes 16, 20% al mes 26; saldo al mes 36",
+    "cita": {
+     "doc": "D3",
+     "sec": "1.3.1"
+    }
+   },
+   {
+    "dato": "Hito: servidor central reubicado en AWS a finales de enero de 2025; apps publicadas en tiendas en 2025",
+    "cita": {
+     "doc": "D3",
+     "sec": "1.3.2"
+    }
+   },
+   {
+    "dato": "Arquitectura propuesta validada por DG MARE en el mes 1 tras la firma",
+    "cita": {
+     "doc": "D3",
+     "sec": "1.2 Task 1 y Task 3"
+    }
+   },
+   {
+    "dato": "Herramientas de seguimiento: JIRA corporativo obligatorio",
+    "cita": {
+     "doc": "D3",
+     "sec": "1.2 Task 5"
+    }
+   },
+   {
+    "dato": "Código fuente y licencias pasan a ser propiedad de la Comisión al final del contrato",
+    "cita": {
+     "doc": "D3",
+     "sec": "1.2 Task 5"
+    }
+   },
+   {
+    "dato": "Tiempo de caída del sistema < 2 horas; respuesta ≤ 500 ms; disponibilidad 24/7",
+    "cita": {
+     "doc": "D3",
+     "sec": "1.2 Task 5 y Anexo 4 N_004, N_005"
+    }
+   },
+   {
+    "dato": "El acceso remoto puede exigir un Interconnection Security Agreement (4-6 semanas de aprobación)",
+    "cita": {
+     "doc": "D2",
+     "sec": "1.10"
+    }
+   },
+   {
+    "dato": "El contratista asume el coste de habilitaciones y controles de seguridad",
+    "cita": {
+     "doc": "D2",
+     "sec": "1.10"
+    }
+   },
+   {
+    "dato": "Se prevé interconectar 10-20 apps de terceros o de Estados miembros al servidor central",
+    "cita": {
+     "doc": "D3",
+     "sec": "1.2 Task 1"
+    }
+   },
+   {
+    "dato": "El contratista debe designar un gestor de operaciones IT 3 meses antes de la puesta en producción",
+    "cita": {
+     "doc": "D3",
+     "sec": "1.2 Task 5 y D50"
+    }
+   },
+   {
+    "dato": "Obligación legal: desde 10/01/2026 los Estados miembros costeros deben registrar y reportar capturas diariamente por sistema electrónico (Art. 55 Reglamento de Control revisado)",
+    "cita": {
+     "doc": "D3",
+     "sec": "1.1.2"
+    }
+   },
+   {
+    "dato": "El contrato de servicios prevé 6 tareas con precios por día-persona o unidad; la plantilla de precios está vacía",
+    "cita": {
+     "doc": "D4",
+     "sec": "Financial offer"
+    }
+   },
+   {
+    "dato": "Subcontratación permitida; los subcontratistas identificados con cuota > 15% deben presentar carta de compromiso",
+    "cita": {
+     "doc": "D2",
+     "sec": "2.4.2"
+    }
+   }
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "La tabla de criterios de calidad suma 100 puntos (20+20+20+10+14+6+6+4), sin necesidad de convertir a porcentaje",
+   "No se especifica el porcentaje máximo de subcontratación",
+   "El importe mínimo de referencia T1 aparece como 100.000 € en D2 y 250.000 € en Annex 2.1; se toma el de D2",
+   "No hay fecha límite de presentación de ofertas en los documentos",
+   "La duración exacta de renovaciones no se detalla; el máximo total es 36 meses"
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 37476,
+  "output_tokens": 5514,
+  "usd": 0.00162,
+  "segundos": 24,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}
