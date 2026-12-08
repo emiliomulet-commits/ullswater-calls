@@ -328,12 +328,12 @@ def checks(d):
     return c
 
 
-def run(list_path, out_dir):
-    entries = json.load(open(list_path))
+def run(list_path, out_dir, shard=0, shards=1):
+    entries = [e for i, e in enumerate(json.load(open(list_path))) if i % shards == shard]
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     system = (ROOT / "tenders/eu/prompt_eu.md").read_text()
-    spent = sum(json.load(open(p)).get("uso", {}).get("usd", 0) for p in out.glob("*.json"))
+    spent = sum(json.load(open(p)).get("uso", {}).get("usd", 0) for p in out.glob("*.json")) / max(1, shards)  # each shard gets its share of the cap
     if not DRY:
         os.environ.setdefault("FICHA_MODEL", "fluence:deepseek/deepseek-v4.1-flash")
         sys.path.insert(0, str(ROOT / "tools"))
@@ -343,7 +343,7 @@ def run(list_path, out_dir):
         dest = out / f"{e['n']}.json"
         if dest.exists() and not DRY:
             continue
-        if spent >= CAP:
+        if spent >= CAP / shards:
             print(f"Tope de gasto alcanzado ({spent:.3f} $ de {CAP} $): paro.", flush=True)
             break
         print(e["n"], (e.get("titulo") or "")[:80], flush=True)
@@ -386,6 +386,6 @@ def run(list_path, out_dir):
 
 if __name__ == "__main__":
     if len(sys.argv) >= 4 and sys.argv[1] == "run":
-        run(sys.argv[2], sys.argv[3])
+        run(sys.argv[2], sys.argv[3], *(int(x) for x in sys.argv[4:6]))
     else:
         print(__doc__)
