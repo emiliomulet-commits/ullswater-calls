@@ -56,14 +56,30 @@ GUÍA 7 · PERFILES Y EJECUCIÓN
 - "ejecucion": lugar_ejecucion, presencia_exigida (true/false), horario, guardias_24x7, idioma_trabajo, sla (texto corto),
   subcontratacion_permitida, subcontratacion_max_pct.
 
-GUÍA 8 · TECNOLOGÍAS Y SOBERANÍA
-- "tecnologias": una fila por producto o tecnología RELEVANTE: fabricante (normalizado: Microsoft, Oracle, Cisco…),
-  producto, rol ("exigido", "entorno_actual", "preferido", "o_equivalente", "mencionado"), cantidad, cita.
-  Cuidado con falsos positivos: "teams" = equipos, "react" = reaccionar, "office" = oficina salvo que sea Microsoft Office.
-  "o equivalente" convierte una marca exigida en "o_equivalente". En suministros, cada línea de producto es una fila.
+GUÍA 8 · SEGURIDAD Y SOBERANÍA
 - "seguridad": habilitacion_personal (null o nivel), info_clasificada (null o nivel EUCI), cloud (texto: si hay nube y
   dónde deben estar los datos), ia (true si el objeto incluye inteligencia artificial), restriccion_origen (solo si hay
   exclusión EXPRESA de empresas o productos no UE; la cláusula general de acceso a la contratación NO cuenta).
+
+GUÍA 11 · PRODUCTOS, MARCAS Y ESPECIFICACIONES (MUY IMPORTANTE: es el núcleo comercial de la base)
+- "tecnologias": UNA FILA POR PRODUCTO O TECNOLOGÍA, con el máximo detalle que den los documentos:
+  fabricante (marca normalizada: Microsoft, Dell, Cisco, HPE, Lenovo, Oracle…; null si el pliego no da marca),
+  producto (nombre comercial o línea: PowerEdge, SharePoint, Catalyst), modelo_referencia (modelo, referencia o número de
+  pieza tal como aparece), version (versión de software o generación), tipo_producto (SOLO de: portatil, sobremesa,
+  estacion_trabajo, tableta, movil, monitor, impresora, periferico, servidor, almacenamiento, backup, red, cortafuegos_seguridad_red,
+  audiovisual, videoconferencia, hpc, cuantico, software_sistema, base_datos, software_aplicacion, plataforma_nube,
+  servicio_nube, herramienta_desarrollo, herramienta_seguridad, licencia_suscripcion, servicio_gestionado, otro),
+  categoria_tecnologia (familia_ti de la Guía 4), especificaciones (lista de {caracteristica, valor, unidad}: CPU, núcleos,
+  RAM, disco, pantalla, puertos, rendimiento, consumo, capacidad, usuarios, versión mínima…, copiadas sin redondear),
+  normas_certificaciones (TCO, EPEAT, Energy Star, Common Criteria, ISO…), cantidad, unidad, rol ("exigido",
+  "entorno_actual", "preferido", "o_equivalente", "mencionado"), garantia_soporte, licenciamiento, lote, cita.
+- Si el pliego da especificaciones SIN marca, guarda la fila igual con fabricante null.
+- Si exige compatibilidad con algo instalado («compatible con el NetApp existente»), dos filas: lo pedido y lo instalado
+  (rol "entorno_actual").
+- En suministros, cada línea de la tabla de requisitos o de la lista de precios es una fila. Busca modelos y
+  especificaciones también en las listas de precios, inventarios en Excel y en las preguntas y respuestas.
+- Cuidado con falsos positivos: "teams" = equipos, "react" = reaccionar, "office" = oficina salvo que sea Microsoft Office.
+  "o equivalente" convierte una marca exigida en "o_equivalente".
 
 GUÍA 9 · RESULTADO
 - "resultado": solo si entre los documentos hay decisión de adjudicación. Lista de {lote, adjudicatario, pais, rol,
