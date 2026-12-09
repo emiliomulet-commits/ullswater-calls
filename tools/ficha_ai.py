@@ -13,6 +13,7 @@ import io
 import json
 import math
 import os
+import random
 import re
 import subprocess
 import sys
@@ -739,6 +740,10 @@ def call_cf(system, messages, usage):
     return out, "end"
 
 
+SHORT_RETRY = os.environ.get("FLUENCE_RETRY", "") == "short"  # EU history: short random waits instead of 90, 180… s
+SHORT_RETRY_MAX_S = float(os.environ.get("FLUENCE_RETRY_MAX_S", "240"))
+
+
 def oa_conf():
     """(name, key, base URL, model id, max output tokens) of the OpenAI-compatible provider: Fluence Inference or Kimi."""
     if FLUENCE:
@@ -760,7 +765,7 @@ def call_kimi(system, messages, usage):
         req_body["thinking"] = {"type": "disabled"}  # Kimi K3 thinks by default and the thinking ate the whole answer (29-11 test: empty JSON, stop=length)
     req_body.update(json.loads(os.environ.get("OA_EXTRA") or "{}"))
     body = json.dumps(req_body).encode()
-    for attempt in range(8):
+    for attempt in range(40 if SHORT_RETRY else 8):
         try:
             req = urllib.request.Request(base + "/chat/completions", data=body, headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
             text, u, stop = [], {}, "end"
@@ -785,6 +790,18 @@ def call_kimi(system, messages, usage):
         except urllib.error.HTTPError as e:
             msg = e.read()[:300].decode("utf-8", "replace")
             print(name, "http", e.code, msg, flush=True)
+            if SHORT_RETRY and (e.code == 429 or "protection_" in msg) and e.code != 402:
+                # EU history (9-12 report, cause 3): waits of 90, 180… s added up to 42 min for one tender. Short random waits instead,
+                # at most FLUENCE_RETRY_MAX_S in all; then give up so the caller can leave the tender for later
+                waited = usage.get("retry_wait_s", 0)
+                if waited >= SHORT_RETRY_MAX_S:
+                    raise RuntimeError(f"{name} {e.code} busy after {waited:.0f} s of retries: {msg}")
+                w = random.uniform(10, 40)
+                print(name, "busy, short retry", attempt + 1, f"in {w:.0f} s", flush=True)
+                usage["protection_retries"] = usage.get("protection_retries", 0) + 1
+                usage["retry_wait_s"] = waited + w
+                time.sleep(w)
+                continue
             if "protection_" in msg and attempt < 7:
                 # Fluence's security check timed out (400 protection_unavailable, 29-11) or was full (429 protection_capacity, 30-11): wait and ask again
                 print(name, "protection busy, retry", attempt + 1, flush=True)
@@ -793,12 +810,12 @@ def call_kimi(system, messages, usage):
                 continue
             if e.code in (400, 401, 402, 403, 404) or attempt >= 3:
                 raise RuntimeError(f"{name} {e.code}: {msg}")
-            time.sleep(30 * (attempt + 1))
+            time.sleep(random.uniform(10, 40) if SHORT_RETRY else 30 * (attempt + 1))
         except Exception as e:  # noqa: BLE001
             print(name, "retry", attempt, type(e).__name__, str(e)[:200], flush=True)
             if attempt >= 3:
                 raise
-            time.sleep(30 * (attempt + 1))
+            time.sleep(random.uniform(10, 40) if SHORT_RETRY else 30 * (attempt + 1))
     usage["input_tokens"] = usage.get("input_tokens", 0) + (u.get("prompt_tokens") or 0)
     usage["cache_read_input_tokens"] = usage.get("cache_read_input_tokens", 0) + (u.get("cached_tokens") or (u.get("prompt_tokens_details") or {}).get("cached_tokens") or 0)
     usage["output_tokens"] = usage.get("output_tokens", 0) + (u.get("completion_tokens") or 0)

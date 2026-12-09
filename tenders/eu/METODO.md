@@ -51,3 +51,10 @@ Programa: `tools/eu_read.py` · Prueba: `.github/workflows/eu-guias-test.yml` (s
 - Ninguna licitación claramente TI se pierde: las dudosas pasan a la lectura completa y se extraen sus productos. Frente a v1.4: 1.025 filas de producto (704), 490 con marca (354), 185 modelos (108), 1.527 especificaciones (826).
 - v2.5: un solo voto (EU_VOTES=1), marca `alcance.frontera = true` cuando la clase se resuelve en la etapa 2, y presupuesto de tiempo por tanda (EU_TIME_BUDGET_MIN) para reanudar sin perder lo leído.
 - Histórico (fases 4-5): tools/eu_make_list.py → tenders/eu/lista_historico.json (4.145 licitaciones, 41.045 documentos, más recientes primero); workflow eu-historico.yml (12 partes); tope 10 $ aprobado por Emilio.
+
+## v2.5.1 (9-12-2026): ajustes tras el informe de diagnóstico
+- Las lecturas con error ya no se guardan como lecturas: se reintentan al final de la tanda y, si vuelven a fallar, quedan en `lecturas_hist/_errores/` y la siguiente ejecución las vuelve a intentar. Sin saldo en Fluence (402), la parte se para.
+- Coste en dólares reales: `uso.usd` = estimación de lista × `EU_COST_FACTOR` (1,7, medido en el panel de Fluence); `uso.usd_lista` guarda la estimación anterior. El tope de `run_hist.json` es ya en dólares reales (las lecturas anteriores se convierten con el mismo factor).
+- Reintentos cortos (`FLUENCE_RETRY=short`): 10-40 s al azar, como mucho 4 min por etapa; después la licitación pasa al final de la cola.
+- 6 partes en paralelo en lugar de 12; espera a que terminen las lecturas BI (misma cuenta de Fluence); relanzado automático hasta `relanzados_max` (tools/eu_hist_status.py).
+- Opciones del modelo en `run_hist.json` / `run.json` → `oa_extra` (p. ej. razonamiento desactivado, tras la prueba con la muestra).

@@ -7,7 +7,10 @@
 Guides: tenders/eu/prompt_eu.md (system prompt, the same for every tender, so Fluence bills it at cache price).
 Triage (Guide 3): forms, declarations, general contract conditions, health and safety, drawings… are never downloaded;
 boilerplate sections of the tender specifications are cut by their heading; at most EU_MAX_TOKENS tokens per tender.
-Spend cap: EU_CAP_USD (estimated with EU_PRICES "in,out" $ per million tokens; the real bill is on the Fluence panel).
+Spend cap: EU_CAP_USD in real dollars: tokens × EU_PRICES "in,out" ($ per million) × EU_COST_FACTOR, the ratio between what
+Fluence charged and the list estimate measured on its usage panel (≈ 1.7 on 9-12-2026; Fluence does not return the cost).
+Failed readings are not saved as readings: they are retried at the end of the run and, if they fail again, written to
+<out>/_errores/<n>.json, so the next run tries them again.
 Writes <out>/<n>.json: {"datos": AI answer, "uso": tokens and $, "docs": what was read or skipped, "checks": automatic checks}.
 """
 import collections
@@ -29,8 +32,9 @@ MAX_TOK = int(os.environ.get("EU_MAX_TOKENS", "45000"))
 RESERVE = 8000  # kept for price lists and inventories (Guide 11), read after the specifications
 CAP = float(os.environ.get("EU_CAP_USD", "2"))
 PIN, POUT = (float(x) for x in os.environ.get("EU_PRICES", "0.02,0.1581").split(","))
+FACTOR = float(os.environ.get("EU_COST_FACTOR", "1"))  # real Fluence bill / list estimate (9-12 report, defect 2)
 DRY = os.environ.get("EU_DRY") == "1"
-VERSION = "v2.5"  # method version (tenders/eu/METODO.md); every reading records it
+VERSION = "v2.5.1"  # method version (tenders/eu/METODO.md); every reading records it
 
 # Guide 3: documents never read (by F&T type or file name)
 SKIP = re.compile(r"declaration|declaraci|honou?r|power of attorney|health and safety|house rul|holiday|letter of intent|checklist|"
@@ -494,14 +498,22 @@ def run(list_path, out_dir, shard=0, shards=1):
     out.mkdir(parents=True, exist_ok=True)
     system = (ROOT / "tenders/eu/prompt_eu.md").read_text()
     system1 = (ROOT / "tenders/eu/prompt_eu_triaje.md").read_text()
-    spent = sum(json.load(open(p)).get("uso", {}).get("usd", 0) for p in out.glob("*.json")) / max(1, shards)  # each shard gets its share of the cap
+    (out / "_errores").mkdir(exist_ok=True)
+
+    def real_usd(u):  # readings before v2.5.1 kept only the list estimate: bring them to real dollars
+        return u.get("usd", 0) if "factor_coste" in u else u.get("usd", 0) * FACTOR
+
+    spent = sum(real_usd(json.load(open(p)).get("uso", {})) for p in out.glob("*.json")) / max(1, shards)  # each shard gets its share of the cap
+    spent += sum(json.load(open(p)).get("uso", {}).get("usd", 0) for p in (out / "_errores").glob("*.json")) / max(1, shards)
     if not DRY:
         os.environ.setdefault("FICHA_MODEL", "fluence:deepseek/deepseek-v4.1-flash")
         sys.path.insert(0, str(ROOT / "tools"))
         import ficha_ai as FA
         from json_repair import repair_json
     t_start = time.time()
-    for e in entries:
+    queue, tries = list(entries), collections.Counter()
+    while queue:
+        e = queue.pop(0)
         if time.time() - t_start > TIME_BUDGET_MIN * 60:
             print(f"Tiempo agotado ({TIME_BUDGET_MIN} min): paro; la siguiente ejecución sigue donde quedó.", flush=True)
             break
@@ -563,16 +575,34 @@ def run(list_path, out_dir, shard=0, shards=1):
             datos, stop = {"error": f"{type(ex).__name__}: {str(ex)[:300]}"}, "error"
         tin = usage1.get("input_tokens", 0) + usage2.get("input_tokens", 0)
         tout = usage1.get("output_tokens", 0) + usage2.get("output_tokens", 0)
-        usd = tin / 1e6 * PIN + tout / 1e6 * POUT
+        usd_list = tin / 1e6 * PIN + tout / 1e6 * POUT
+        usd = usd_list * FACTOR
         spent += usd
         rec.update({"datos": datos, "checks": checks(datos), "uso": {"input_tokens": tin, "output_tokens": tout, "usd": round(usd, 5),
+                    "usd_lista": round(usd_list, 5), "factor_coste": FACTOR, "reintentos_fluence": usage1.get("protection_retries", 0) + usage2.get("protection_retries", 0),
+                    "razonamiento_chars": usage1.get("reasoning_chars", 0) + usage2.get("reasoning_chars", 0),
                     "etapa1": {"in": usage1.get("input_tokens", 0), "out": usage1.get("output_tokens", 0)},
                     "usd_fluence": round(usage1.get("usd_reported", 0) + usage2.get("usd_reported", 0), 6),
                     "cache_tokens": usage1.get("cache_read_input_tokens", 0) + usage2.get("cache_read_input_tokens", 0),
                     "segundos": round(time.time() - t0), "stop": stop, "modelo": os.environ.get("FICHA_MODEL")}})
+        if stop == "error":  # defect 1: a failed reading is not a reading
+            tries[e["n"]] += 1
+            err = str(datos.get("error"))
+            if " 402" in err or "insufficient" in err.lower() or "balance" in err.lower():
+                (out / "_errores" / f"{e['n']}.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1))
+                print(f"  sin saldo en Fluence: paro ({err[:120]})", flush=True)
+                break
+            if tries[e["n"]] < 2:
+                queue.append(e)  # try again at the end of this run
+                print(f"  error, se reintenta al final: {err[:160]}", flush=True)
+                continue
+            (out / "_errores" / f"{e['n']}.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1))
+            print(f"  error otra vez: queda en _errores para la próxima ejecución", flush=True)
+            continue
+        (out / "_errores" / f"{e['n']}.json").unlink(missing_ok=True)
         dest.write_text(json.dumps(rec, ensure_ascii=False, indent=1))
         print(f"  {datos.get('alcance', {}).get('clase_ti')} in {tin} out {tout} {usd:.4f} $ · acumulado {spent:.3f} $ · checks {rec['checks']}", flush=True)
-    print(f"Gasto estimado total: {spent:.4f} $", flush=True)
+    print(f"Gasto real estimado de esta parte: {spent:.4f} $ (factor {FACTOR})", flush=True)
 
 
 if __name__ == "__main__":

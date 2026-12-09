@@ -2,7 +2,7 @@ name: EU - Lectura IA de licitaciones TI europeas (prueba de las guías)
 
 # Reads the documents of the EU IT tenders listed in tenders/eu/run.json with DeepSeek via Fluence, following the
 # 10 reading guides (tenders/eu/prompt_eu.md, tools/eu_read.py). Started by a push that changes tenders/eu/run.json.
-# Spend cap per run: tope_usd in run.json (estimated cost; the real bill is on the Fluence panel).
+# Spend cap per run: tope_usd in run.json (real dollars: list estimate × EU_COST_FACTOR). Model options: run.json oa_extra.
 on:
   push:
     branches: ["claude/**"]
@@ -38,10 +38,14 @@ jobs:
           FICHA_MODEL: fluence:deepseek/deepseek-v4.1-flash
           FLUENCE_MAX_TOKENS: "32000"
           EU_PRICES: "0.02,0.1581"
-          OA_EXTRA: '{"temperature": 0}' 
+          EU_COST_FACTOR: "1.7"
+          EU_VOTES: "1"
+          FLUENCE_RETRY: short
         run: |
           L=$(python -c "import json;print(json.load(open('tenders/eu/run.json'))['lista'])")
           O=$(python -c "import json;print(json.load(open('tenders/eu/run.json'))['salida'])")
+          export OA_EXTRA=$(python -c "import json;print(json.dumps(json.load(open('tenders/eu/run.json')).get('oa_extra', {'temperature': 0})))")
+          echo "Opciones del modelo: $OA_EXTRA"
           export EU_CAP_USD=$(python -c "import json;print(json.load(open('tenders/eu/run.json')).get('tope_usd',2))")
           REP=$(python -c "import json;print(json.load(open('tenders/eu/run.json')).get('repeticiones',1))")
           if [ "$REP" = "1" ]; then python tools/eu_read.py run "$L" "$O" ${{ matrix.shard }} 4; else

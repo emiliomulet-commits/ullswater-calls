@@ -1,27 +1,70 @@
 name: EU - Lectura IA del histórico de licitaciones TI europeas (fases 4-5)
 
 # Reads the 2016-2026 historical EU IT tenders listed in tenders/eu/lista_historico.json (tools/eu_make_list.py) with the
-# v2.5 method (tools/eu_read.py). Started by a push that changes tenders/eu/run_hist.json. Each run resumes where the
-# last one stopped (files already in the output folder are skipped). Spend cap: tope_usd (estimated cost, all shards).
+# v2.5 method (tools/eu_read.py). Started by a push that changes tenders/eu/run_hist.json, or by itself (workflow_dispatch)
+# when a run ends with tenders still unread. Each run resumes where the last one stopped (files already in the output
+# folder are skipped; failed readings go to lecturas_hist/_errores and are tried again).
+#
+# Adjustments after the 9-12-2026 report (step 1 of the plan):
+#  - 6 parallel parts instead of 12 (Fluence limits simultaneous requests per account: 714 «protection_capacity» 429s)
+#  - short random retries (10-40 s, at most 4 min per tender) instead of 90, 180… s (FLUENCE_RETRY=short)
+#  - spend cap in real dollars: list estimate × EU_COST_FACTOR (1.7, measured on the Fluence usage panel)
+#  - DeepSeek options (e.g. reasoning off) from run_hist.json "oa_extra", decided after the sample test
+#  - waits while the Spanish BI reading (same Fluence account) is running, so the two do not compete
+#  - relaunches itself when time runs out (GitHub stops a job at 6 h), up to run_hist.json "relanzados_max" times
 on:
   push:
     branches: ["claude/**"]
     paths: ["tenders/eu/run_hist.json"]
+  workflow_dispatch:
+    inputs:
+      vuelta:
+        description: "Número de relanzamiento automático (0 = lanzado a mano)"
+        default: "0"
+      leidas:
+        description: "Lecturas que había al empezar (para no relanzar sin avanzar)"
+        default: "-1"
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: eu-historico-${{ github.ref }}
   cancel-in-progress: false
 
+env:
+  SHARDS: "6"
+
 jobs:
+  wait-bi:
+    # The Spanish BI AI readings use the same Fluence account: wait until they finish (at most ~5.5 h)
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - name: Wait for the BI readings
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 64); do
+            n=0
+            for wf in bi-extract-hist.yml bi-extract-all.yml; do
+              c=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/$wf/runs?status=in_progress&per_page=1" --jq '.total_count' || echo 0)
+              q=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/$wf/runs?status=queued&per_page=1" --jq '.total_count' || echo 0)
+              n=$((n + c + q))
+            done
+            if [ "$n" = "0" ]; then echo "No BI reading running: go."; exit 0; fi
+            echo "$(date -u +%H:%M) BI reading running ($n): waiting 5 min"; sleep 300
+          done
+          echo "BI still running after 5 h: starting anyway"
+
   read:
+    needs: wait-bi
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+        shard: [0, 1, 2, 3, 4, 5]
     timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
@@ -37,13 +80,17 @@ jobs:
           FLUENCE_API_KEY: ${{ secrets.FLUENCE_API_KEY }}
           FICHA_MODEL: fluence:deepseek/deepseek-v4.1-flash
           FLUENCE_MAX_TOKENS: "32000"
+          FLUENCE_RETRY: short
+          FLUENCE_RETRY_MAX_S: "240"
           EU_PRICES: "0.02,0.1581"
-          OA_EXTRA: '{"temperature": 0}'
+          EU_COST_FACTOR: "1.7"
           EU_VOTES: "1"
           EU_TIME_BUDGET_MIN: "290"
         run: |
           export EU_CAP_USD=$(python -c "import json;print(json.load(open('tenders/eu/run_hist.json'))['tope_usd'])")
-          python tools/eu_read.py run tenders/eu/lista_historico.json tenders/eu/lecturas_hist ${{ matrix.shard }} 12
+          export OA_EXTRA=$(python -c "import json;print(json.dumps(json.load(open('tenders/eu/run_hist.json')).get('oa_extra', {'temperature': 0})))")
+          echo "Tope real: $EU_CAP_USD \$ · opciones del modelo: $OA_EXTRA"
+          python tools/eu_read.py run tenders/eu/lista_historico.json tenders/eu/lecturas_hist ${{ matrix.shard }} $SHARDS
       - name: Commit
         if: always()
         run: |
@@ -52,3 +99,24 @@ jobs:
           git add tenders/eu/lecturas_hist
           git commit -qm "EU: lectura IA del histórico (parte ${{ matrix.shard }})" || exit 0
           for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q && break; sleep $((RANDOM % 20 + 10)); done
+
+  relaunch:
+    # GitHub stops a job at 6 h: if tenders are still unread and the cap allows, start the next run
+    needs: read
+    if: always() && needs.read.result != 'cancelled'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.ref_name }}" }
+      - name: Relaunch if work remains
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VUELTA: ${{ github.event.inputs.vuelta || '0' }}
+          LEIDAS: ${{ github.event.inputs.leidas || '-1' }}
+        run: |
+          git pull -q origin "${GITHUB_REF_NAME}" || true
+          python3 tools/eu_hist_status.py tenders/eu/lista_historico.json tenders/eu/lecturas_hist tenders/eu/run_hist.json "$VUELTA" "$LEIDAS" > status.txt
+          cat status.txt
+          if grep -q '^RELANZAR' status.txt; then
+            gh workflow run eu-historico.yml --ref "${GITHUB_REF_NAME}" -f vuelta=$((VUELTA + 1)) -f leidas=$(sed -n 's/^LEIDAS=//p' status.txt)
+          fi
