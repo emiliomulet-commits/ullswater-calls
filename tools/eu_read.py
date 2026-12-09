@@ -30,7 +30,7 @@ RESERVE = 8000  # kept for price lists and inventories (Guide 11), read after th
 CAP = float(os.environ.get("EU_CAP_USD", "2"))
 PIN, POUT = (float(x) for x in os.environ.get("EU_PRICES", "0.02,0.1581").split(","))
 DRY = os.environ.get("EU_DRY") == "1"
-VERSION = "v2.3"  # method version (tenders/eu/METODO.md); every reading records it
+VERSION = "v2.4"  # method version (tenders/eu/METODO.md); every reading records it
 
 # Guide 3: documents never read (by F&T type or file name)
 SKIP = re.compile(r"declaration|declaraci|honou?r|power of attorney|health and safety|house rul|holiday|letter of intent|checklist|"
@@ -514,7 +514,19 @@ def run(list_path, out_dir, shard=0, shards=1):
         usage1, usage2 = {}, {}
         t0 = time.time()
         try:
-            alcance, _, _ = ask(FA, repair_json, system1, user1, usage1)
+            votes = []
+            for _ in range(3):  # v2.4: three cheap votes on the class; disagreement between IT and non-IT goes to the full reading
+                a1, _, _ = ask(FA, repair_json, system1, user1, usage1)
+                votes.append(a1 if isinstance(a1, dict) else {})
+                for k in ("input_tokens", "output_tokens"):
+                    usage1[f"sum_{k}"] = usage1.get(f"sum_{k}", 0) + usage1.get(k, 0)
+            classes = [str(v.get("clase_ti")) for v in votes]
+            top, n = collections.Counter(classes).most_common(1)[0]
+            ti_votes = sum(c in ("ti_nucleo", "ti_parcial", "dudoso") for c in classes)
+            alcance = next(v for v in votes if str(v.get("clase_ti")) == top)
+            alcance["votos"] = classes
+            if 0 < ti_votes < 3:
+                alcance["clase_ti"] = "dudoso"
             sig = len(re.findall(r"\b(web ?site|online platform|platform|database|software|information system|application)\b", low))
             if alcance.get("clase_ti") in ("no_ti", "estudio_digital") and sig >= 15:
                 alcance["clase_etapa1"] = alcance["clase_ti"]
@@ -542,12 +554,12 @@ def run(list_path, out_dir, shard=0, shards=1):
                 datos.update(d2 if isinstance(d2, dict) else {"error": "respuesta no es un objeto"})
         except Exception as ex:  # noqa: BLE001
             datos, stop = {"error": f"{type(ex).__name__}: {str(ex)[:300]}"}, "error"
-        tin = usage1.get("input_tokens", 0) + usage2.get("input_tokens", 0)
-        tout = usage1.get("output_tokens", 0) + usage2.get("output_tokens", 0)
+        tin = usage1.get("sum_input_tokens", usage1.get("input_tokens", 0)) + usage2.get("input_tokens", 0)
+        tout = usage1.get("sum_output_tokens", usage1.get("output_tokens", 0)) + usage2.get("output_tokens", 0)
         usd = tin / 1e6 * PIN + tout / 1e6 * POUT
         spent += usd
         rec.update({"datos": datos, "checks": checks(datos), "uso": {"input_tokens": tin, "output_tokens": tout, "usd": round(usd, 5),
-                    "etapa1": {"in": usage1.get("input_tokens", 0), "out": usage1.get("output_tokens", 0)},
+                    "etapa1": {"in": usage1.get("sum_input_tokens", 0), "out": usage1.get("sum_output_tokens", 0)},
                     "segundos": round(time.time() - t0), "stop": stop, "modelo": os.environ.get("FICHA_MODEL")}})
         dest.write_text(json.dumps(rec, ensure_ascii=False, indent=1))
         print(f"  {datos.get('alcance', {}).get('clase_ti')} in {tin} out {tout} {usd:.4f} $ · acumulado {spent:.3f} $ · checks {rec['checks']}", flush=True)
