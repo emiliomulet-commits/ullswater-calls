@@ -1,6 +1,6 @@
 # Metodología Ullswater de lectura de licitaciones europeas (guía de guías)
 
-Versión del método: v2.3 (9-12-2026). Dos etapas: clasificación barata (tenders/eu/prompt_eu_triaje.md) y extracción compacta solo de TI (tenders/eu/prompt_eu.md), con pistas por reglas y control de marcas. Guías v2: https://claude.ai/artifact/JbyMuveF2QbbHpyyEqCSu6
+Versión del método: v2.5 (9-12-2026). Dos etapas: clasificación barata (tenders/eu/prompt_eu_triaje.md) y extracción compacta solo de TI (tenders/eu/prompt_eu.md), con pistas por reglas y control de marcas. Guías v2: https://claude.ai/artifact/JbyMuveF2QbbHpyyEqCSu6
 Guías detalladas: https://claude.ai/artifact/8k4RfEnv1yFwGGS2txvDFw · Instrucciones de la IA: `tenders/eu/prompt_eu.md`
 Programa: `tools/eu_read.py` · Prueba: `.github/workflows/eu-guias-test.yml` (se lanza al cambiar `tenders/eu/run.json`).
 
@@ -44,3 +44,10 @@ Programa: `tools/eu_read.py` · Prueba: `.github/workflows/eu-guias-test.yml` (s
 8. Mismas instrucciones para todas las licitaciones (el prompt fijo se cobra a precio de caché).
 9. Todo se puede rehacer: se guardan originales y textos.
 10. Tope de gasto en cada lote.
+
+## Aprendizaje v2.4 → v2.5 (9-12-2026)
+
+- v2.4 probó tres votos en la clasificación de la etapa 1. Sin mejora: la clase cambia entre dos lecturas en 16 de 100 (v2.3: 15). La variación viene sobre todo de la lectura completa al resolver los casos dudosos, y casi siempre en la frontera entre no_ti, estudio_digital y ti_parcial (comunicación, audiovisual, estudios con web).
+- Ninguna licitación claramente TI se pierde: las dudosas pasan a la lectura completa y se extraen sus productos. Frente a v1.4: 1.025 filas de producto (704), 490 con marca (354), 185 modelos (108), 1.527 especificaciones (826).
+- v2.5: un solo voto (EU_VOTES=1), marca `alcance.frontera = true` cuando la clase se resuelve en la etapa 2, y presupuesto de tiempo por tanda (EU_TIME_BUDGET_MIN) para reanudar sin perder lo leído.
+- Histórico (fases 4-5): tools/eu_make_list.py → tenders/eu/lista_historico.json (4.145 licitaciones, 41.045 documentos, más recientes primero); workflow eu-historico.yml (12 partes); tope 10 $ aprobado por Emilio.
