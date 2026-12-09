@@ -30,7 +30,7 @@ RESERVE = 8000  # kept for price lists and inventories (Guide 11), read after th
 CAP = float(os.environ.get("EU_CAP_USD", "2"))
 PIN, POUT = (float(x) for x in os.environ.get("EU_PRICES", "0.02,0.1581").split(","))
 DRY = os.environ.get("EU_DRY") == "1"
-VERSION = "v2.4"  # method version (tenders/eu/METODO.md); every reading records it
+VERSION = "v2.5"  # method version (tenders/eu/METODO.md); every reading records it
 
 # Guide 3: documents never read (by F&T type or file name)
 SKIP = re.compile(r"declaration|declaraci|honou?r|power of attorney|health and safety|house rul|holiday|letter of intent|checklist|"
@@ -484,6 +484,10 @@ def ask(FA, repair_json, system, user, usage):
         return json.loads(repair_json(text)), stop, text
 
 
+VOTES = int(os.environ.get("EU_VOTES", "1"))
+TIME_BUDGET_MIN = float(os.environ.get("EU_TIME_BUDGET_MIN", "100000"))
+
+
 def run(list_path, out_dir, shard=0, shards=1):
     entries = [e for i, e in enumerate(json.load(open(list_path))) if i % shards == shard]
     out = Path(out_dir)
@@ -496,7 +500,11 @@ def run(list_path, out_dir, shard=0, shards=1):
         sys.path.insert(0, str(ROOT / "tools"))
         import ficha_ai as FA
         from json_repair import repair_json
+    t_start = time.time()
     for e in entries:
+        if time.time() - t_start > TIME_BUDGET_MIN * 60:
+            print(f"Tiempo agotado ({TIME_BUDGET_MIN} min): paro; la siguiente ejecución sigue donde quedó.", flush=True)
+            break
         dest = out / f"{e['n']}.json"
         if dest.exists() and not DRY:
             continue
@@ -515,7 +523,7 @@ def run(list_path, out_dir, shard=0, shards=1):
         t0 = time.time()
         try:
             votes = []
-            for _ in range(3):  # v2.4: three cheap votes on the class; disagreement between IT and non-IT goes to the full reading
+            for _ in range(VOTES):  # v2.4 tried three votes: no gain in stability (16 vs 15 of 100), so v2.5 goes back to one (EU_VOTES)
                 a1, _, _ = ask(FA, repair_json, system1, user1, usage1)
                 votes.append(a1 if isinstance(a1, dict) else {})  # ficha_ai adds each call's tokens to usage1
             classes = [str(v.get("clase_ti")) for v in votes]
@@ -523,7 +531,7 @@ def run(list_path, out_dir, shard=0, shards=1):
             ti_votes = sum(c in ("ti_nucleo", "ti_parcial", "dudoso") for c in classes)
             alcance = next(v for v in votes if str(v.get("clase_ti")) == top)
             alcance["votos"] = classes
-            if 0 < ti_votes < 3:
+            if 0 < ti_votes < len(classes):
                 alcance["clase_ti"] = "dudoso"
             sig = len(re.findall(r"\b(web ?site|online platform|platform|database|software|information system|application)\b", low))
             if alcance.get("clase_ti") in ("no_ti", "estudio_digital") and sig >= 15:
@@ -545,6 +553,7 @@ def run(list_path, out_dir, shard=0, shards=1):
                 if isinstance(d2, dict) and alcance.get("clase_ti") == "dudoso":  # stage 2 settles the doubtful class with the full reading
                     alcance["clase_ti"] = d2.pop("clase_ti", None) or "ti_parcial"
                     alcance["resuelto_en_etapa2"] = True
+                    alcance["frontera"] = True  # borderline: the class may change between readings; the extracted data still stands
                 if isinstance(d2, dict):
                     guard_products(d2, low)
                     if alcance.get("clase_ti") not in ("ti_nucleo", "ti_parcial"):
