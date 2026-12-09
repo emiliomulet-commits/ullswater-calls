@@ -30,7 +30,7 @@ RESERVE = 8000  # kept for price lists and inventories (Guide 11), read after th
 CAP = float(os.environ.get("EU_CAP_USD", "2"))
 PIN, POUT = (float(x) for x in os.environ.get("EU_PRICES", "0.02,0.1581").split(","))
 DRY = os.environ.get("EU_DRY") == "1"
-VERSION = "v2.2"  # method version (tenders/eu/METODO.md); every reading records it
+VERSION = "v2.3"  # method version (tenders/eu/METODO.md); every reading records it
 
 # Guide 3: documents never read (by F&T type or file name)
 SKIP = re.compile(r"declaration|declaraci|honou?r|power of attorney|health and safety|house rul|holiday|letter of intent|checklist|"
@@ -324,9 +324,12 @@ def build(entry):
             used.append({"doc": code, "fichero": fname, "tipo": d.get("tipo"), "tokens": tokens(t), "recortado": len(t) < len(txt)})
             budget -= tokens(t)
     meta = {k: entry.get(k) for k in ("titulo", "comprador", "fecha", "cpv", "url", "valor_ted", "sistema_contratacion_ft")}  # TED numbers look like phone numbers to Fluence's privacy filter
-    user = ("METADATOS (TED y portal F&T):\n" + json.dumps(meta, ensure_ascii=False) + "\n\nDOCUMENTOS:\n\n" + "\n\n".join(parts) +
-            "\n\nDevuelve el JSON.")
-    return user, used, skipped, stage1_input(entry, scope_txt, all_txt)
+    h = hints(all_txt)
+    user = ("METADATOS (TED y portal F&T):\n" + json.dumps(meta, ensure_ascii=False) +
+            ("\n\nPISTAS (frases encontradas por reglas en todos los documentos; compruébalas en los DOCUMENTOS):\n" +
+             json.dumps(h, ensure_ascii=False) if h else "") +
+            "\n\nDOCUMENTOS:\n\n" + "\n\n".join(parts) + "\n\nDevuelve el JSON.")
+    return user, used, skipped, stage1_input(entry, scope_txt, all_txt), "\n".join(all_txt).lower()
 
 
 ITSIG = re.compile(r"\b(web ?site|web platform|online platform|portal|database|data ?base|software|application development|"
@@ -345,6 +348,30 @@ def it_signals(texts):
                 a = max(0, m.start() - 90)
                 out.append(re.sub(r"\s+", " ", t[a:m.end() + 90]))
     return seen, out
+
+
+HINTS = {
+    "facturacion": re.compile(r"turnover[^.\n]{0,160}?(?:eur|€)\s?[\d][\d .,]*(?:\s?(?:million|m))?", re.I),
+    "forma": re.compile(r"(?:framework contract|fwc)[^.\n]{0,120}(?:cascade|re-?opening of competition|mini-competition|single (?:contractor|economic operator)|one (?:contractor|economic operator)|several|multiple)[^.\n]{0,60}", re.I),
+    "programa": re.compile(r"(?:horizon europe|digital europe|connecting europe|eu4health|erasmus\+|space programme|copernicus|galileo|european defence fund|ndici|global europe|ipa ?iii|instrument for pre-accession|life programme|single market programme|cosme|horizon 2020|isa2|fiscalis|customs programme)[^.\n]{0,80}", re.I),
+}
+
+
+def hints(texts):
+    """Deterministic pointers found by rules in ALL documents (also those cut out of the reading), a few hundred tokens."""
+    out = {}
+    for k, rx in HINTS.items():
+        seen = []
+        for t in texts:
+            for m in rx.finditer(re.sub(r"\s+", " ", t)):
+                x = m.group(0).strip()
+                if x not in seen:
+                    seen.append(x)
+                if len(seen) >= 4:
+                    break
+        if seen:
+            out[k] = seen[:4]
+    return out
 
 
 def stage1_input(entry, texts, all_texts=()):
@@ -412,6 +439,43 @@ def checks(d):
     return c
 
 
+GENERIC = set("nas hdd ssd rack server servers servidor laptop notebook desktop monitor screen switch switches router firewall storage "
+              "backup cable printer scanner tablet phone smartphone workstation licence license software platform system cloud "
+              "database network wifi access point camera projector display microphone speaker headset docking station".split())
+
+
+def guard_products(d, low):
+    """Deterministic check of every product row against the documents: a brand that is not written is marked as inferred;
+    a row whose brand and product are both absent is dropped (logged in "descartados")."""
+    def present(w):
+        w = re.sub(r"\s*\(.*?\)", "", str(w or "")).lower().strip()
+        return len(w) < 3 or w in low or w.replace(" ", "") in low.replace(" ", "")
+    keep, drop = [], []
+    for p in d.get("productos") or []:
+        if not isinstance(p, dict):
+            continue
+        fab, prod = p.get("fabricante"), str(p.get("producto") or "")
+        parts_ok = any(present(x) for x in re.split(r"[,/]| - ", prod) if len(x.strip()) > 2) or (bool(p.get("modelo")) and present(p.get("modelo")))
+        if fab and not present(fab):
+            distinctive = [w for w in re.findall(r"[A-Za-z][A-Za-z0-9+.-]{2,}", prod + " " + str(p.get("modelo") or ""))
+                           if (any(c.isupper() for c in w[1:]) or w[0].isupper()) and w.lower() not in GENERIC and present(w)]
+            if distinctive:
+                p["inferido"] = True  # the product names the brand (SharePoint → Microsoft)
+            elif parts_ok:
+                p.pop("fabricante", None)  # generic product (a NAS, a server): the brand was guessed
+                d.setdefault("descartados_por_control", []).append(f"marca {fab} quitada de {prod}")
+            else:
+                drop.append(f"{fab} / {prod}")
+                continue
+        if fab and str(fab).lower() == "microsoft" and re.fullmatch(r"(microsoft )?teams", prod.lower().strip()) and "microsoft teams" not in low and "ms teams" not in low:
+            drop.append(f"{fab} / {prod}")
+            continue
+        keep.append(p)
+    if drop:
+        d["productos"] = keep
+        d.setdefault("descartados_por_control", []).extend(drop)
+
+
 def ask(FA, repair_json, system, user, usage):
     text, stop = FA.call(None, system, [{"role": "user", "content": user}], usage)
     try:
@@ -440,7 +504,7 @@ def run(list_path, out_dir, shard=0, shards=1):
             print(f"Tope de gasto alcanzado ({spent:.3f} $ de {CAP} $): paro.", flush=True)
             break
         print(e["n"], (e.get("titulo") or "")[:80], flush=True)
-        user, used, skipped, user1 = build(e)
+        user, used, skipped, user1, low = build(e)
         rec = {"n": e["n"], "version_metodo": VERSION, "ft_id": e["ft_id"], "titulo": e.get("titulo"), "docs": used, "saltados": skipped,
                "tokens_entrada_est": tokens(system) + tokens(user), "tokens_etapa1_est": tokens(system1) + tokens(user1)}
         if DRY:
@@ -451,6 +515,10 @@ def run(list_path, out_dir, shard=0, shards=1):
         t0 = time.time()
         try:
             alcance, _, _ = ask(FA, repair_json, system1, user1, usage1)
+            sig = len(re.findall(r"\b(web ?site|online platform|platform|database|software|information system|application)\b", low))
+            if alcance.get("clase_ti") in ("no_ti", "estudio_digital") and sig >= 15:
+                alcance["clase_etapa1"] = alcance["clase_ti"]
+                alcance["clase_ti"] = "dudoso"  # v2.3: strong IT signals in the documents → read fully before discarding
             datos = {"alcance": alcance}
             stop = "etapa1"
             if alcance.get("clase_ti") in ("ti_nucleo", "ti_parcial", "dudoso"):
@@ -467,6 +535,10 @@ def run(list_path, out_dir, shard=0, shards=1):
                 if isinstance(d2, dict) and alcance.get("clase_ti") == "dudoso":  # stage 2 settles the doubtful class with the full reading
                     alcance["clase_ti"] = d2.pop("clase_ti", None) or "ti_parcial"
                     alcance["resuelto_en_etapa2"] = True
+                if isinstance(d2, dict):
+                    guard_products(d2, low)
+                    if alcance.get("clase_ti") not in ("ti_nucleo", "ti_parcial"):
+                        d2.pop("perfiles", None)  # profiles only for IT tenders
                 datos.update(d2 if isinstance(d2, dict) else {"error": "respuesta no es un objeto"})
         except Exception as ex:  # noqa: BLE001
             datos, stop = {"error": f"{type(ex).__name__}: {str(ex)[:300]}"}, "error"
