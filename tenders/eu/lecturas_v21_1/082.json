@@ -1,0 +1,274 @@
+{
+ "n": "082",
+ "version_metodo": "v2.1",
+ "ft_id": "13708a0f-6851-426b-9af6-137c724e79a4-CN",
+ "titulo": "ICT support services",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "Invitation_to_tender_BEREC2024OP0010_ICT support services_V1.pdf",
+   "tipo": "Invitation letter",
+   "tokens": 1118,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "Tender_specifications_BEREC2024OP0010_ICT support services_V1.pdf",
+   "tipo": "Tender specifications - adm. part",
+   "tokens": 14978,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "Technical_specifications_BEREC2024OP0010_ICT support services_V1.pdf",
+   "tipo": "Technical specifications",
+   "tokens": 3715,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "Annex 6_Financial Offer_template_BEREC2024OP0010_ICT support services_V1.xlsx",
+   "tipo": "Financial offer form",
+   "tokens": 475,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "Annex 2_Declaration_of_honour_tenders_BEREC2024OP0010_ICT support services_V1.docx",
+   "plantilla"
+  ],
+  [
+   "Draft_Service_FWC_BEREC2024OP0010_ICT support services_V1.pdf",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 22573,
+ "tokens_etapa1_est": 3002,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "infraestructura_operaciones",
+   "motivo": "Contrato marco de servicios de soporte TIC: administración de sistemas, infraestructura on-premise y cloud, redes, seguridad TIC y soporte a usuarios."
+  },
+  "objeto": {
+   "es": "Contratación de servicios de soporte TIC para BEREC y la Oficina de BEREC, en dos grupos: seguridad TIC, redes/VPN, análisis y administración de sistemas y aplicaciones (Grupo 1) y soporte a usuarios, soporte técnico, infraestructura y soporte audiovisual/videoconferencia (Grupo 2). Se formaliza mediante contratos marco múltiples en cascada con hasta 3 contratistas.",
+   "modalidad": "servicios",
+   "familia": "soporte_usuarios",
+   "subfamilias": [
+    "infraestructura_operaciones",
+    "ciberseguridad",
+    "desarrollo_aplicaciones",
+    "audiovisual_videoconferencia"
+   ],
+   "beneficiario": "BEREC y Oficina de BEREC",
+   "lugar": "Riga, Letonia (sede de la Oficina de BEREC, Z.A.Meierovica bulvaris 14) y remoto en la UE",
+   "volumen": [
+    {
+     "concepto": "person-days Grupo 1 (240/año + 25% imprevistos)",
+     "cantidad": 1200,
+     "c": "D3 §1.2"
+    },
+    {
+     "concepto": "person-days Grupo 2 (240/año + 25% imprevistos)",
+     "cantidad": 1200,
+     "c": "D3 §1.2"
+    },
+    {
+     "concepto": "person-days anuales por grupo (incl. 25% imprevistos)",
+     "cantidad": 300,
+     "c": "D3 §1.2"
+    }
+   ]
+  },
+  "valor": {
+   "forma": "marco_cascada",
+   "max_adjudicatarios": 3,
+   "precio": "precios_unitarios",
+   "meses": 48,
+   "meses_max": 48,
+   "c": "D2 §1.6, §1.8; D3 §1"
+  },
+  "contexto": {
+   "organo": "Agency for Support for BEREC (BEREC Office)",
+   "nivel": "crea_marco",
+   "tipo_marco": "cascada",
+   "contrato_saliente": "BEREC/20/160, BEREC/20/161 y BEREC/20/162 (en cascada), expirando en diciembre de 2024",
+   "c": "D3 §1.1"
+  },
+  "seleccion": {
+   "facturacion": 300000,
+   "anios": 2,
+   "referencias": {
+    "numero": 3,
+    "importe": 50000,
+    "anios": 3,
+    "texto": "Al menos tres clientes similares por grupo con contrato mínimo de 50000 EUR en 2021, 2022 y 2023"
+   },
+   "equipo": "Por cada grupo: un especialista TIC y dos de respaldo con al menos 5 años de experiencia; titulación postsecundaria en TIC; inglés C1",
+   "c": "D2 §3.2.2, §3.2.3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 60,
+   "precio": 40,
+   "umbral_total": 60,
+   "umbral_criterio": 50,
+   "subcriterios": [
+    {
+     "nombre": "Award criterion 1: enfoque de seguridad de datos, confidencialidad y protección de datos",
+     "puntos": 25,
+     "umbral": 50
+    },
+    {
+     "nombre": "Award criterion 2: medidas de control de calidad y gestión de riesgos",
+     "puntos": 25,
+     "umbral": 50
+    },
+    {
+     "nombre": "Award criterion 3: organización del trabajo y recursos, incluido personal de respaldo",
+     "puntos": 50,
+     "umbral": 50
+    }
+   ],
+   "formula_precio": "(precio más barato / precio de la oferta X) * 100 * 40% + (puntuación calidad / 100) * 60%",
+   "c": "D2 §3.4, §3.5"
+  },
+  "perfiles": [
+   {
+    "original": "IT specialist",
+    "norm": "tecnico_soporte",
+    "seniority": "senior",
+    "anios": 5,
+    "titulacion": "post-secondary education degree or equivalent in IT field",
+    "idiomas": [
+     "inglés C1"
+    ],
+    "cantidad": 1,
+    "lote": 1,
+    "c": "D2 §3.2.3"
+   },
+   {
+    "original": "back-up IT specialist",
+    "norm": "tecnico_soporte",
+    "seniority": "senior",
+    "anios": 5,
+    "titulacion": "post-secondary education degree or equivalent in IT field",
+    "idiomas": [
+     "inglés C1"
+    ],
+    "cantidad": 2,
+    "lote": 1,
+    "c": "D2 §3.2.3"
+   },
+   {
+    "original": "IT specialist",
+    "norm": "tecnico_soporte",
+    "seniority": "senior",
+    "anios": 5,
+    "titulacion": "post-secondary education degree or equivalent in IT field",
+    "idiomas": [
+     "inglés C1"
+    ],
+    "cantidad": 1,
+    "lote": 2,
+    "c": "D2 §3.2.3"
+   },
+   {
+    "original": "back-up IT specialist",
+    "norm": "tecnico_soporte",
+    "seniority": "senior",
+    "anios": 5,
+    "titulacion": "post-secondary education degree or equivalent in IT field",
+    "idiomas": [
+     "inglés C1"
+    ],
+    "cantidad": 2,
+    "lote": 2,
+    "c": "D2 §3.2.3"
+   }
+  ],
+  "ejecucion": {
+   "presencia": true,
+   "horario": "Lunes a viernes 08:30-17:30; posible 07:00-20:30; fines de semana/festivos con 2 días de aviso",
+   "idioma": "inglés",
+   "subcontratacion": true,
+   "subcontratacion_max_pct": 10
+  },
+  "productos": [
+   {
+    "producto": "SharePoint on premises",
+    "tipo": "software_aplicacion",
+    "familia": "web_portales_contenidos",
+    "rol": "entorno_actual",
+    "c": "D3 §1.2"
+   },
+   {
+    "producto": "SharePoint Online",
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "tipo": "plataforma_nube",
+    "familia": "cloud_alojamiento",
+    "rol": "entorno_actual",
+    "c": "D3 §1.2"
+   }
+  ],
+  "seguridad": {
+   "cloud": "datos almacenados en la UE",
+   "ia": false
+  },
+  "otros": [
+   [
+    "Los servicios se prestan 80% en la sede del comprador y 20% en remoto en la UE",
+    "D2 §1.5"
+   ],
+   [
+    "Posible uso de procedimiento negociado para servicios similares hasta el 50% del techo inicial en 3 años",
+    "D2 §1.7"
+   ],
+   [
+    "Los servicios actuales se prestan bajo los contratos BEREC/20/160, BEREC/20/161 y BEREC/20/162",
+    "D3 §1.1"
+   ],
+   [
+    "Los servicios deben ser conformes al GDPR y los productos preferiblemente producidos en la UE/EEE",
+    "D3 §1"
+   ],
+   [
+    "Cada contrato específico tendrá facturación mensual con informes mensuales",
+    "D3 §1.1"
+   ],
+   [
+    "Precios unitarios con hasta 5 decimales; total por ítem redondeado a 2 decimales",
+    "D4"
+   ],
+   [
+    "Costes de seguridad (antecedentes, habilitación) a cargo del contratista",
+    "D2 §1.10"
+   ],
+   [
+    "Se puede exigir al personal asistir a sesiones de seguridad o firmar declaración de seguridad",
+    "D2 §1.10"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "No se indica el techo del contrato marco (remite a la sección 5.1.5 del anuncio, no incluida).",
+   "No se especifican modelos de hardware ni inventario detallado del entorno actual.",
+   "No se detallan tarifas ni precios de referencia en la lista de precios."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 21974,
+  "output_tokens": 1698,
+  "usd": 0.00071,
+  "etapa1": {
+   "in": 2579,
+   "out": 70
+  },
+  "segundos": 12,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}
