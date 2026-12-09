@@ -1,0 +1,584 @@
+{
+ "n": "076",
+ "version_metodo": "v2.1",
+ "ft_id": "98cd4117-4277-4803-84e4-fae6c38afb49-CN",
+ "titulo": "ACQUISITION, DELIVERY, INSTALLATION AND HARDWARE AND SOFTWARE MAINTENANCE OF THE UPGRADE OF THE EUROHPC SUPERCOMPUTER LEONARDO – LISA",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "00 - Invitation to tender (1)_V1.docx",
+   "tipo": "Invitation letter",
+   "tokens": 1253,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "LISA upgrade_ Administrative Specification (1)_V1.pdf",
+   "tipo": "Tender specifications",
+   "tokens": 18847,
+   "recortado": true
+  },
+  {
+   "doc": "D3",
+   "fichero": "LISA upgrade-technical-specifications_V1.pdf",
+   "tipo": "Tender specifications",
+   "tokens": 19999,
+   "recortado": true
+  },
+  {
+   "doc": "D4",
+   "fichero": "Annex 8_RRF_Conditions_V1.pdf",
+   "tipo": "Other invitation to tender document",
+   "tokens": 1266,
+   "recortado": false
+  },
+  {
+   "doc": "D5",
+   "fichero": "Lisa-Response-Template_V1.docx",
+   "tipo": "Other invitation to tender document",
+   "tokens": 3639,
+   "recortado": true
+  }
+ ],
+ "saltados": [
+  [
+   "LISA upgrade_draft Contract (1)_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "Annex6_Financial_Reponse_V1.xlsx",
+   "tope_tokens"
+  ]
+ ],
+ "tokens_entrada_est": 47319,
+ "tokens_etapa1_est": 3024,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "suministro_hardware",
+   "motivo": "El objeto es la adquisición, instalación y mantenimiento de hardware y software del supercomputador Leonardo, un suministro e infraestructura TI."
+  },
+  "objeto": {
+   "es": "Adquisición, entrega, instalación y mantenimiento hardware y software de la ampliación del supercomputador EuroHPC Leonardo con la partición LISA, orientada a cargas de trabajo de IA. El sistema se integra junto a Leonardo en el centro de datos de CINECA en Bolonia.",
+   "modalidad": "mixto",
+   "familia": "infraestructura_operaciones",
+   "subfamilias": [
+    "suministro_hardware",
+    "datos_analitica_ia",
+    "soporte_usuarios"
+   ],
+   "beneficiario": "CINECA",
+   "lugar": "Bologna Tecnopolo, via Stalingrado 86, 40128 Bologna, Italia",
+   "volumen": [
+    {
+     "concepto": "nodos de cómputo (mínimo)",
+     "cantidad": 165,
+     "c": "D3 §4.3-1"
+    },
+    {
+     "concepto": "nodos de gestión (mínimo)",
+     "cantidad": 8,
+     "c": "D3 §4.4-1"
+    },
+    {
+     "concepto": "nodos de login (mínimo)",
+     "cantidad": 16,
+     "c": "D3 §4.5.1-1"
+    },
+    {
+     "concepto": "nodos de visualización (mínimo)",
+     "cantidad": 4,
+     "c": "D3 §4.5.2-1"
+    },
+    {
+     "concepto": "data movers (mínimo)",
+     "cantidad": 3,
+     "c": "D3 §4.6.1-1"
+    },
+    {
+     "concepto": "front ends datalake LISA (mínimo)",
+     "cantidad": 28,
+     "c": "D3 §4.6.2-1"
+    },
+    {
+     "concepto": "front ends datalake Leonardo",
+     "cantidad": 20,
+     "c": "D3 §4.6.2-1"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 28167942,
+   "moneda": "EUR",
+   "forma": "contrato_directo",
+   "max_adjudicatarios": 1,
+   "precio": "mixto",
+   "meses": 48,
+   "meses_max": 48,
+   "c": "D2 §1.6, §1.7, §1.8"
+  },
+  "contexto": {
+   "organo": "European High Performance Computing Joint Undertaking (EuroHPC JU)",
+   "unidad": "CINECA (Hosting Entity)",
+   "en_nombre_de": "CINECA",
+   "programa": "Europa Digital",
+   "nivel": "contrato_aislado",
+   "contrato_saliente": "Leonardo",
+   "c": "D2 §1.1, §3.3; D3 §3.1, §3.2"
+  },
+  "seleccion": {
+   "facturacion": 10500000,
+   "anios": 2,
+   "referencias": {
+    "numero": 3,
+    "importe": 30000000,
+    "anios": 3,
+    "texto": "Al menos 3 sistemas similares (alcance y complejidad) completados en los últimos 3 años, con valor mínimo de 30000000 EUR cada uno; sistemas en el rango de 1 a 7 MW y presentes en listas Top500 desde junio de 2020"
+   },
+   "equipo": "Al menos un centro de soporte operativo en un Estado miembro de la UE que atienda a 3 clientes con entornos similares y cuente con 6 personas con cualificación, angloparlantes, en los últimos 3 años",
+   "c": "D2 §3.2.2, §3.2.3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 70,
+   "precio": 30,
+   "umbral_total": 74,
+   "subcriterios": [
+    {
+     "nombre": "Criterion 1: Technical value of the system design",
+     "puntos": 50,
+     "umbral": 30
+    },
+    {
+     "nombre": "Sub-Criterion 1.1: System Design",
+     "puntos": 45,
+     "umbral": 27
+    },
+    {
+     "nombre": "Sub-Criterion 1.2: Supply Chain",
+     "puntos": 5,
+     "umbral": 3
+    },
+    {
+     "nombre": "Criterion 2: Cost performance analysis",
+     "puntos": 25,
+     "umbral": 15
+    },
+    {
+     "nombre": "Criterion 3: Analysis of Training benchmarks",
+     "puntos": 17,
+     "umbral": 10
+    },
+    {
+     "nombre": "Criterion 4: Quality of services",
+     "puntos": 23,
+     "umbral": 13
+    },
+    {
+     "nombre": "Criterion 5: EU Added value",
+     "puntos": 10,
+     "umbral": 6
+    }
+   ],
+   "formula_precio": "100 * (precio más bajo / precio de la oferta) * 30% + (puntuación calidad / mejor puntuación calidad) * 100 * 70%",
+   "c": "D2 §3.4, §3.5"
+  },
+  "perfiles": [
+   {
+    "original": "on-site support personnel",
+    "norm": "tecnico_soporte",
+    "seniority": "experto",
+    "unidad": "FTE",
+    "cantidad": 1,
+    "lugar": "intramuros",
+    "c": "D3 §6.1-7"
+   }
+  ],
+  "ejecucion": {
+   "presencia": true,
+   "horario": "5x8 en días laborables (excluidos fines de semana y festivos italianos)",
+   "idioma": "inglés",
+   "sla": "tiempos de reacción ante incidencias hardware y software; stock on-site o a 2-3 horas del centro de datos",
+   "subcontratacion": true,
+   "subcontratacion_max_pct": 0
+  },
+  "productos": [
+   {
+    "producto": "nodos de cómputo GPU",
+    "tipo": "servidor",
+    "familia": "hpc",
+    "specs": [
+     [
+      "CPUs por nodo",
+      "2",
+      "unidad"
+     ],
+     [
+      "GPUs por nodo",
+      "8",
+      "unidad"
+     ],
+     [
+      "memoria HBM por GPU",
+      "80",
+      "GB"
+     ],
+     [
+      "memoria DDR5 por nodo",
+      "1",
+      "TB"
+     ],
+     [
+      "NIC por GPU",
+      "1",
+      "unidad"
+     ],
+     [
+      "ancho de banda NIC por GPU",
+      "400",
+      "Gb/s"
+     ],
+     [
+      "SSD RAID1 para SO",
+      "2",
+      "unidad"
+     ],
+     [
+      "capacidad neta SO",
+      "0.8",
+      "TB"
+     ],
+     [
+      "SSD scratchpad por nodo",
+      "8",
+      "unidad"
+     ],
+     [
+      "capacidad neta por SSD scratchpad",
+      "3",
+      "TB"
+     ]
+    ],
+    "cantidad": 165,
+    "unidad": "nodos",
+    "rol": "exigido",
+    "lote": 1,
+    "c": "D3 §4.3-1, §4.3-4, §4.3-5, §4.3-6, §4.3-7, §4.3-8"
+   },
+   {
+    "producto": "fabric de interconexión",
+    "tipo": "red",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "velocidad",
+      "400",
+      "Gb/s"
+     ],
+     [
+      "ancho de banda mínimo por enlace",
+      "100",
+      "Gb/s"
+     ],
+     [
+      "latencia MPI punto a punto",
+      "3",
+      "microsegundos"
+     ],
+     [
+      "topología",
+      "full-fat tree no bloqueante",
+      "texto"
+     ]
+    ],
+    "rol": "exigido",
+    "lote": 1,
+    "c": "D3 §4.2.1-1, §4.2.1-2, §4.2.1-3"
+   },
+   {
+    "producto": "red de gestión Ethernet",
+    "tipo": "red",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "oversubscription máxima",
+      "4:1",
+      "ratio"
+     ],
+     [
+      "puertos agregación",
+      "100",
+      "GbE"
+     ],
+     [
+      "puertos acceso OOB",
+      "1",
+      "GbT"
+     ],
+     [
+      "puertos acceso IB MNG",
+      "10/25",
+      "GbE"
+     ]
+    ],
+    "rol": "exigido",
+    "lote": 1,
+    "c": "D3 §4.2.2-1, §4.2.2-4, §4.2.2-5"
+   },
+   {
+    "fabricante": "NVIDIA",
+    "producto": "Spectrum SN4700",
+    "tipo": "red",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "sistema operativo",
+      "Cumulus Linux",
+      "texto"
+     ]
+    ],
+    "cantidad": 2,
+    "unidad": "switches",
+    "rol": "entorno_actual",
+    "lote": 1,
+    "c": "D3 §4.4-7"
+   },
+   {
+    "fabricante": "NVIDIA",
+    "producto": "Quantum QM8700",
+    "tipo": "red",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "tipo",
+      "InfiniBand HDR",
+      "texto"
+     ]
+    ],
+    "cantidad": 2,
+    "unidad": "switches",
+    "rol": "exigido",
+    "lote": 1,
+    "c": "D3 §4.6.2-2"
+   },
+   {
+    "fabricante": "NVIDIA",
+    "producto": "MFS1S00-H1XXXE4",
+    "tipo": "red",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "tipo",
+      "InfiniBand HDR AOC",
+      "texto"
+     ],
+     [
+      "longitud máxima",
+      "100",
+      "m"
+     ]
+    ],
+    "cantidad": 36,
+    "unidad": "cables",
+    "rol": "o_equivalente",
+    "lote": 1,
+    "c": "D3 §4.6.2-3"
+   },
+   {
+    "fabricante": "NVIDIA",
+    "producto": "MMA1T00-HS5",
+    "tipo": "red",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "tipo",
+      "HDR QSFP56 SR4 MMF transceiver",
+      "texto"
+     ]
+    ],
+    "cantidad": 72,
+    "unidad": "transceptores",
+    "rol": "o_equivalente",
+    "lote": 1,
+    "c": "D3 §4.6.2-3"
+   },
+   {
+    "producto": "cable óptico multimodo MPO-12 UPC",
+    "tipo": "red",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "longitud máxima",
+      "100",
+      "m"
+     ]
+    ],
+    "cantidad": 36,
+    "unidad": "cables",
+    "rol": "o_equivalente",
+    "lote": 1,
+    "c": "D3 §4.6.2-3"
+   },
+   {
+    "producto": "almacenamiento compartido de gestión",
+    "tipo": "almacenamiento",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "capacidad mínima",
+      "200",
+      "TB"
+     ],
+     [
+      "resiliencia",
+      "fallo de al menos dos bloques básicos independientes",
+      "texto"
+     ]
+    ],
+    "rol": "exigido",
+    "lote": 1,
+    "c": "D3 §4.4-5"
+   },
+   {
+    "producto": "scratchpad distribuido rápido",
+    "tipo": "almacenamiento",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "espacio neto mínimo",
+      "2.5",
+      "PB"
+     ],
+     [
+      "lectura total mínima",
+      "9",
+      "TB/s"
+     ],
+     [
+      "escritura total mínima",
+      "2",
+      "TB/s"
+     ],
+     [
+      "IOPS lectura 4k",
+      "300",
+      "millones"
+     ],
+     [
+      "IOPS escritura 4k",
+      "90",
+      "millones"
+     ]
+    ],
+    "rol": "exigido",
+    "lote": 1,
+    "c": "D3 §4.3-9"
+   },
+   {
+    "fabricante": "Red Hat",
+    "inferido": true,
+    "producto": "Red Hat Enterprise Linux",
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "kernel",
+      "5.14 o superior",
+      "versión"
+     ],
+     [
+      "arquitectura",
+      "64-bit",
+      "texto"
+     ]
+    ],
+    "rol": "exigido",
+    "lote": 1,
+    "c": "D3 §4.7-1, §4.7-2, §4.7-3"
+   },
+   {
+    "fabricante": "VAST Data",
+    "producto": "datalake CINECA",
+    "tipo": "almacenamiento",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "lote": 1,
+    "c": "D3 §4.6.2"
+   },
+   {
+    "producto": "racks 19\" 42U con PDUs",
+    "tipo": "otro",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "altura",
+      "42",
+      "U"
+     ]
+    ],
+    "cantidad": 4,
+    "unidad": "racks",
+    "rol": "exigido",
+    "lote": 1,
+    "c": "D3 §4.6.2-2, §4.6.2-4"
+   }
+  ],
+  "seguridad": {
+   "habilitacion": "security clearance nacional en casos excepcionales",
+   "cloud": "datos en el centro de datos de CINECA (Bologna)",
+   "ia": true
+  },
+  "otros": [
+   [
+    "Plazo objetivo de aceptación del sistema: 29 de agosto de 2025; entrega abril 2025 e instalación julio 2025",
+    "D3 §3.2.2"
+   ],
+   [
+    "Mantenimiento y soporte de cuatro años incluido en el contrato",
+    "D3 §6.1-1"
+   ],
+   [
+    "Potencia máxima IT en operación 1200 kW; 1600 kW durante pruebas de aceptación",
+    "D3 §3.3.2-1"
+   ],
+   [
+    "Refrigeración líquida directa con agua atemperada a 36 °C de entrada",
+    "D3 §3.3.3-2"
+   ],
+   [
+    "El mantenimiento se considera \"a corpo\" e incluye ajustes regulatorios y declaración de conformidad a la Ley 46",
+    "D3 §6.1-16"
+   ],
+   [
+    "Stock de repuestos on-site o en instalación a 2-3 horas del centro de datos",
+    "D3 §6.1-6"
+   ],
+   [
+    "Hasta 8 reuniones presenciales anuales de mantenimiento con fondos de viaje a cargo del proveedor",
+    "D3 §6.1-12"
+   ],
+   [
+    "Autodeclaración RRF/NRRP: principio DNSH, igualdad de género y empleo juvenil",
+    "D4 §1, §2"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "El programa se cita como Digital Europe Programme (DEP) y RRF; se ha optado por Europa Digital.",
+   "El desglose de renovaciones del contrato no se detalla; solo se indica un máximo de 48 meses."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 43232,
+  "output_tokens": 3421,
+  "usd": 0.00141,
+  "etapa1": {
+   "in": 2815,
+   "out": 65
+  },
+  "segundos": 23,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}
