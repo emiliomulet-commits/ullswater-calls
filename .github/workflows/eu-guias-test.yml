@@ -34,7 +34,7 @@ jobs:
       - name: Read
         env:
           PYTHONUNBUFFERED: "1"
-          FLUENCE_API_KEY: ${{ secrets.FLUENCE_API_KEY }}
+          FLUENCE_API_KEY: ${{ secrets.FLUENCE_API_KEY_EU || secrets.FLUENCE_API_KEY }}
           FICHA_MODEL: fluence:deepseek/deepseek-v4.1-flash
           FLUENCE_MAX_TOKENS: "32000"
           EU_PRICES: "0.02,0.1581"
