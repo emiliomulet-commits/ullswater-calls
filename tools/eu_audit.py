@@ -1,4 +1,3 @@
-# Needs a local copy of the documents' texts in /home/claude/eu/muestra/<n>/txt (see Guide 13).
 """Audit of the AI readings against the full texts of the documents (local copy of the 100-tender sample)."""
 import json, glob, re, sys, collections, os
 
@@ -60,10 +59,28 @@ def mentioned(word, low):
     return w in low or w.replace(" ", "") in low.replace(" ", "")
 
 
+def v1view(d):
+    """Map a v2 reading onto the v1 field names the checks use."""
+    if "productos" not in d and "seleccion" in d and "facturacion_min" in (d.get("seleccion") or {}):
+        return d
+    if not any(k in d for k in ("productos", "objeto")) or "objeto_es" in (d.get("objeto") or {}):
+        return d
+    o, v, s, a, c = (d.get(k) or {} for k in ("objeto", "valor", "seleccion", "adjudicacion", "contexto"))
+    al = d.get("alcance") or {}
+    return {"alcance": {"clase_ti": al.get("clase_ti")},
+            "objeto": {"objeto_es": o.get("es"), "familia_ti": o.get("familia") or al.get("familia_ti")},
+            "valor": {"valor_estimado": v.get("importe"), "forma_contrato": v.get("forma"), "duracion_meses": v.get("meses")},
+            "seleccion": {"facturacion_min": s.get("facturacion")},
+            "adjudicacion": {"peso_calidad": a.get("calidad"), "peso_precio": a.get("precio")},
+            "contexto": {"nivel_contractual": c.get("nivel"), "programa": c.get("programa")},
+            "perfiles": [dict(p, perfil_norm=p.get("norm"), cita=p.get("c")) for p in d.get("perfiles") or [] if isinstance(p, dict)],
+            "tecnologias": [dict(t, tipo_producto=t.get("tipo"), cita=t.get("c")) for t in d.get("productos") or [] if isinstance(t, dict)]}
+
+
 res, defects = {}, collections.defaultdict(list)
 for f in sorted(glob.glob(f"{LECT}/*.json")):
     r = json.load(open(f))
-    n, d = r["n"], r.get("datos") or {}
+    n, d = r["n"], v1view(r.get("datos") or {})
     t = corpus(n)
     low = t.lower()
     nums = numbers(re.sub(r"\s+", " ", t))
@@ -137,7 +154,7 @@ for f in sorted(glob.glob(f"{LECT}/*.json")):
         D.append(("programa_no_en_documentos", str(ctx["programa"])[:60]))
     # citations to documents that were not read
     codes = {x["doc"] for x in r.get("docs") or []}
-    bad = set(re.findall(r'"doc":\s*"(D\d+)"', json.dumps(d))) - codes
+    bad = set(re.findall(r'"(?:doc|c)":\s*"(D\d+)', json.dumps(r.get("datos") or {}))) - codes
     if bad:
         D.append(("cita_a_documento_inexistente", ",".join(sorted(bad))))
     if (ob.get("objeto_es") or "") and re.search(r"\b(the|and|of|for)\b", ob["objeto_es"]) and not re.search(r"\b(el|la|de|para)\b", ob["objeto_es"]):
