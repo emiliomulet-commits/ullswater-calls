@@ -38,11 +38,14 @@ jobs:
           FICHA_MODEL: fluence:deepseek/deepseek-v4.1-flash
           FLUENCE_MAX_TOKENS: "32000"
           EU_PRICES: "0.02,0.1581"
+          OA_EXTRA: '{"temperature": 0}' 
         run: |
           L=$(python -c "import json;print(json.load(open('tenders/eu/run.json'))['lista'])")
           O=$(python -c "import json;print(json.load(open('tenders/eu/run.json'))['salida'])")
           export EU_CAP_USD=$(python -c "import json;print(json.load(open('tenders/eu/run.json')).get('tope_usd',2))")
-          python tools/eu_read.py run "$L" "$O" ${{ matrix.shard }} 4
+          REP=$(python -c "import json;print(json.load(open('tenders/eu/run.json')).get('repeticiones',1))")
+          if [ "$REP" = "1" ]; then python tools/eu_read.py run "$L" "$O" ${{ matrix.shard }} 4; else
+            for R in $(seq 1 "$REP"); do python tools/eu_read.py run "$L" "${O}_$R" ${{ matrix.shard }} 4; done; fi
       - name: Commit
         if: always()
         run: |

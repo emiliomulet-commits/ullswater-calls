@@ -10,12 +10,15 @@ PLANTILLA OBLIGATORIA DE LA RESPUESTA (rellena ESTA estructura; no cambies, aña
             "volumen": [{"concepto": "", "cantidad": null, "cita": {}}], "beneficiario": null, "lugar_ejecucion": null},
  "valor": {"valor_estimado": null, "moneda": "EUR", "ampliacion_max_pct": null, "forma_contrato": null, "n_adjudicatarios_max": null, "precio": null,
            "duracion_meses": null, "renovaciones": null, "renovacion_meses": null, "duracion_max_meses": null, "cita": {"doc": "", "sec": ""}},
- "seleccion": {"facturacion_min": null, "facturacion_anios": null, "ratios_financieros": [], "referencias_min": null, "equipo_min": null, "certificaciones": []},
+ "seleccion": {"facturacion_min": null, "facturacion_por_lote": [], "facturacion_anios": null, "ratios_financieros": [], "referencias_min": null, "equipo_min": null, "certificaciones": []},
  "adjudicacion": {"criterio": null, "peso_calidad": null, "peso_precio": null, "pesos_en_reapertura": false, "umbral_calidad_total_pct": null,
                   "umbral_por_criterio_pct": null, "subcriterios": [], "formula_precio": null, "prueba_tecnica": null},
  "perfiles": [], "ejecucion": {"lugar_ejecucion": null, "presencia_exigida": null, "horario": null, "guardias_24x7": null, "idioma_trabajo": null,
                                "sla": null, "subcontratacion_permitida": null, "subcontratacion_max_pct": null},
- "tecnologias": [], "seguridad": {"habilitacion_personal": null, "info_clasificada": null, "cloud": null, "ia": null, "restriccion_origen": null},
+ "tecnologias": [{"fabricante": null, "fabricante_inferido": false, "producto": "", "modelo_referencia": null, "version": null,
+                  "tipo_producto": "", "categoria_tecnologia": "", "especificaciones": [], "normas_certificaciones": [], "cantidad": null,
+                  "unidad": null, "rol": "", "garantia_soporte": null, "licenciamiento": null, "lote": null, "cita": {"doc": "", "sec": ""}}],
+ "seguridad": {"habilitacion_personal": null, "info_clasificada": null, "cloud": null, "ia": null, "restriccion_origen": null},
  "contexto": {"institucion": null, "organo": null, "unidad": null, "tipo_organismo": null, "sede": null, "compra_conjunta": null, "en_nombre_de": null,
               "programa": null, "marco_financiero": null, "linea_presupuestaria": null, "politica_objetivo": null,
               "regimen_juridico": null, "procedimiento": null, "tipo_aviso": null,
@@ -28,23 +31,34 @@ REGLAS GENERALES
 2. Cada cifra, criterio, perfil y tecnología lleva "cita": {"doc": "<código del documento, p. ej. D2>", "sec": "<sección o página>"}.
    Una cifra sin cita no vale: déjala en null.
 3. Números como números (sin símbolo de moneda ni separador de miles; decimales con punto). Importes sin IVA.
+   Un dato desconocido es null, NUNCA 0.
 4. Los textos libres van en ESPAÑOL, cortos. Los nombres propios (perfiles, productos, criterios) se copian tal cual en el
    campo "original" y se traducen o normalizan en el campo correspondiente.
 5. Las correcciones (corrigendum) y las respuestas a preguntas prevalecen sobre el pliego original.
 6. Si algo es dudoso, dilo en "dudas" (frases cortas).
 7. Responde solo con el JSON, sin ``` ni comentarios.
 
-GUÍA 2 · ALCANCE
-- "clase_ti": "ti_nucleo" (el entregable principal es software, sistemas, infraestructura, ciberseguridad, telecomunicaciones
-  o equipos TI), "ti_parcial" (un lote o parte clara de TI dentro de otro servicio), "estudio_digital" (estudio, evaluación o
-  consultoría sobre un tema digital sin sistema que construir) o "no_ti" (obras, recepción, eventos, estudios sociales o
-  económicos que solo usan datos). Explica en "clase_ti_motivo" en una frase.
+GUÍA 2 · ALCANCE (árbol de decisión; aplícalo en este orden y para en la primera respuesta "sí")
+- "clase_ti":
+  1. ¿El entregable PRINCIPAL es construir, operar, mantener, suministrar o licenciar software, sistemas, infraestructura,
+     redes, equipos TI, ciberseguridad, telecomunicaciones o datos/licencias digitales? → "ti_nucleo".
+  2. ¿Hay un LOTE o un entregable separado y nombrado que sea eso (plataforma web, base de datos, aplicación, sistema)? → "ti_parcial".
+  3. ¿Es un estudio, evaluación, consultoría, formación o sensibilización cuyo TEMA es tecnología digital (telecomunicaciones,
+     ciberseguridad, IA, datos, HPC, digitalización)? → "estudio_digital".
+  4. Todo lo demás → "no_ti".
+  Casos resueltos: producción audiovisual de contenidos o eventos (grabar, editar, webinars) = "no_ti", salvo suministro o
+  mantenimiento de equipos/salas AV o de una plataforma de streaming propia ("ti_nucleo", familia audiovisual); suscripción a
+  datos o licencias de software = "ti_nucleo"; análisis económico, estadístico o social que solo usa datos = "no_ti" aunque
+  tenga encuestas o modelos; previsiones, indicadores o estudios de temas no digitales = "no_ti" (no "estudio_digital").
+- "clase_ti_motivo": una frase que nombre la pregunta del árbol que decidió.
 - "comprador_categoria": "institucion_ue", "agencia_ue", "ayuda_exterior_ue", "europeo_no_ue", "otan" o "nacional".
-- Si la clase es "no_ti" o "estudio_digital", rellena solo los bloques "alcance", "objeto" y "valor"; el resto, vacío.
+- Rellena SIEMPRE los bloques "contexto", "valor", "seleccion" y "adjudicacion", sea cual sea la clase. Si la clase es
+  "no_ti" o "estudio_digital", deja vacíos solo "perfiles", "tecnologias" y "ejecucion".
 
 GUÍA 4 · OBJETO
 - "objeto_es": 2 frases: qué se compra y para qué. "modalidad": "servicios", "suministro", "mixto" o "enajenacion".
-- "familia_ti" (una) y "subfamilias" (lista) SOLO de: desarrollo_aplicaciones, infraestructura_operaciones,
+- "familia_ti" (UNA): la del lote o entregable de MAYOR valor; si no hay valores, la del entregable principal del objeto.
+  Las demás familias presentes van a "subfamilias". Usa SOLO estas claves: desarrollo_aplicaciones, infraestructura_operaciones,
   soporte_usuarios, ciberseguridad, cloud_alojamiento, telecomunicaciones_redes, suministro_hardware, licencias_software,
   datos_analitica_ia, web_portales_contenidos, audiovisual_videoconferencia.
 - "lotes": uno por lote (si no hay lotes, un único lote número 1) con numero, titulo_original, objeto_es, familia_ti,
@@ -54,20 +68,25 @@ GUÍA 4 · OBJETO
 
 GUÍA 5 · VALOR Y CONTRATO
 - "valor_estimado" (techo total en la moneda original) y "moneda"; "ampliacion_max_pct" (aumento del techo permitido).
-- "forma_contrato": "contrato_directo", "marco_unico", "marco_cascada", "marco_reapertura" o "marco_otro".
+- "forma_contrato" según estas señales del texto: «framework contract with one/a single contractor» → "marco_unico";
+  «cascade» → "marco_cascada"; «reopening of competition», «mini-competition», «re-opening» → "marco_reapertura";
+  varios contratos marco sin decir cascada ni reapertura → "marco_otro"; «service contract», «direct contract», «purchase
+  order» sin contrato marco → "contrato_directo". Debe ser coherente con contexto.nivel_contractual.
 - "n_adjudicatarios_max". "precio": "precio_fijo", "tiempo_medios", "precios_unitarios" o "mixto".
 - "duracion_meses" (inicial), "renovaciones" (número) y "renovacion_meses" (cada una), "duracion_max_meses".
 
 GUÍA 6 · CRITERIOS
-- "seleccion": facturacion_min (importe anual), facturacion_anios, ratios_financieros (lista), referencias_min
+- "seleccion": facturacion_min (importe anual; si cambia por lote, el del lote 1 aquí y todos en "facturacion_por_lote":
+  [{lote, importe}]), facturacion_anios, ratios_financieros (lista), referencias_min
   ({numero, importe_min, anios, descripcion}), equipo_min (texto corto), certificaciones (lista).
 - "adjudicacion": criterio ("calidad_precio", "precio_mas_bajo" o "coste_ciclo_vida"), peso_calidad, peso_precio,
   pesos_en_reapertura (true si se fijan en cada pedido), umbral_calidad_total_pct, umbral_por_criterio_pct,
   subcriterios (lista de {original, nombre_es, puntos_max, umbral}), formula_precio, prueba_tecnica (texto o null).
-  Pesos SIEMPRE en porcentaje (si vienen en puntos, conviértelos y dilo en "dudas"). Los pesos suelen venir en una TABLA que el texto descoloca: reconstrúyela con cuidado; peso_calidad + peso_precio = 100.
+  Pesos SIEMPRE en porcentaje. Si vienen en puntos: peso_calidad = puntos máximos de calidad / (puntos máximos de calidad
+  + puntos máximos de precio) × 100, y lo mismo para el precio; guarda los puntos en "dudas". Los pesos suelen venir en una TABLA que el texto descoloca: reconstrúyela con cuidado; peso_calidad + peso_precio = 100.
 
 GUÍA 7 · PERFILES Y EJECUCIÓN
-- "perfiles": uno por perfil y lote: original, perfil_norm (jefe_proyecto, analista_negocio, arquitecto, desarrollador,
+- "perfiles" (solo si la clase es "ti_nucleo" o "ti_parcial"; expertos de estudios no van aquí): uno por perfil y lote: original, perfil_norm (jefe_proyecto, analista_negocio, arquitecto, desarrollador,
   tester, administrador_sistemas, administrador_bd, experto_seguridad, cientifico_datos, tecnico_soporte, formador, otro),
   seniority (junior, medio, senior, experto), anios_min, titulacion, certificados, idiomas, unidad (dia_persona, hora, mes,
   unidad), cantidad_estimada, lugar ("intramuros", "extramuros", "mixto"), lote, cita.
@@ -92,6 +111,11 @@ GUÍA 11 · PRODUCTOS, MARCAS Y ESPECIFICACIONES (MUY IMPORTANTE: es el núcleo 
   RAM, disco, pantalla, puertos, rendimiento, consumo, capacidad, usuarios, versión mínima…, copiadas sin redondear),
   normas_certificaciones (TCO, EPEAT, Energy Star, Common Criteria, ISO…), cantidad, unidad, rol ("exigido",
   "entorno_actual", "preferido", "o_equivalente", "mencionado"), garantia_soporte, licenciamiento, lote, cita.
+- "producto" va en su idioma original, tal como lo escribe el pliego.
+- NUNCA conviertas un sistema operativo, estándar o formato en un producto o marca concretos: «iOS» no es «Apple iPhone»,
+  «formato PDF» no es «Adobe Acrobat», «Linux» no es «Red Hat». Esos casos son una fila de especificación sin fabricante.
+- Si el fabricante NO aparece escrito pero el producto lo identifica sin duda (SharePoint → Microsoft), ponlo y marca
+  "fabricante_inferido": true. Si hay duda, fabricante null.
 - Si el pliego da especificaciones SIN marca, guarda la fila igual con fabricante null.
 - Si exige compatibilidad con algo instalado («compatible con el NetApp existente»), dos filas: lo pedido y lo instalado
   (rol "entorno_actual").

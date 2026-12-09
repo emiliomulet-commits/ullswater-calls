@@ -29,7 +29,7 @@ RESERVE = 8000  # kept for price lists and inventories (Guide 11), read after th
 CAP = float(os.environ.get("EU_CAP_USD", "2"))
 PIN, POUT = (float(x) for x in os.environ.get("EU_PRICES", "0.02,0.1581").split(","))
 DRY = os.environ.get("EU_DRY") == "1"
-VERSION = "v1.3"  # method version (tenders/eu/METODO.md); every reading records it
+VERSION = "v1.4"  # method version (tenders/eu/METODO.md); every reading records it
 
 # Guide 3: documents never read (by F&T type or file name)
 SKIP = re.compile(r"declaration|declaraci|honou?r|power of attorney|health and safety|house rul|holiday|letter of intent|checklist|"
@@ -37,7 +37,10 @@ SKIP = re.compile(r"declaration|declaraci|honou?r|power of attorney|health and s
                   r"identification of the tenderer|standard contractual|general conditions|tender submission|subcontractor|"
                   r"joint tender|commitment|references? template|cv template|administrative data|tender form|"
                   r"overview of experience|data protection|privacy statement|non-disclosure|identification sheet|acceptance sheet|"
-                  r"order form|statistical reporting|policy on coi|conflict of interest", re.I)
+                  r"order form|statistical reporting|policy on coi|conflict of interest|safety (contractual )?clauses|environmental (clauses|management)|"
+                  r"waste management|rules relating to access|access to (the )?site|radioprot|temporary deposit|regulation \d{3}|"
+                  r"ingresso personale|varco doganale|duvri|clausole|sicurezza|d[ée]claration sur l.honneur|sant[ée] et s[ée]curit[ée]|"
+                  r"arbeitsschutz|sicherheitsvorschriften|minutes information meeting", re.I)
 NOEXT = re.compile(r"\.(dwg|db|jpg|jpeg|png|gif|7z|pc3|exe|msg)$", re.I)
 CONTRACT = re.compile(r"draft (framework )?contract|draft service|model contract|contract annex|service level", re.I)
 SPECIAL = re.compile(r"special conditions|part b special", re.I)
@@ -63,7 +66,8 @@ def _priority(n):
         return 1
     if re.search(r"tender spec|specification|part a\b|terms of reference|\bt?tor\b|technical spec|cahier|statement of work", n):
         return 2
-    if re.search(r"participation conditions|selection criteria|award criteria|statement of compliance", n):
+    if re.search(r"participation conditions|selection criteria|award criteria|statement of compliance|administrative[ _-]+(annex|part)|"
+                 r"adm\.? ?part|part[ _-]?1\b|capitolato|cahier des clauses administratives", n):
         return 2.5
     if re.search(r"price|financial offer|costing|budget breakdown|list of assets|inventory|bill of (materials|quantities)|equipment list|"
                  r"technical requirements|requirements table|technical offer|financial table", n):
@@ -164,6 +168,34 @@ def cut(text):
     t = "\n".join(out)
     t = re.sub(r"[ \t]{2,}", " ", t)
     return re.sub(r"\n{3,}", "\n\n", t)
+
+
+KEYSEC = re.compile(r"selection|economic and financial|technical and professional|award|evaluation|value|volume|budget|duration|"
+                    r"lots?\b|subject|scope|purpose|profiles?|technical specification|requirements|price|deliverables|place of", re.I)
+
+
+def smart_cut(text, cap_tokens):
+    """Over the cap: keep the key sections first (selection, award, value, duration, lots, scope, profiles, requirements),
+    then the rest in reading order, so a long specification never loses its selection criteria at the end."""
+    if len(text) <= cap_tokens * 4:
+        return text
+    secs, cur, head = [], [], ""
+    for line in text.splitlines():
+        m = HEAD.match(line)
+        if m and len(line.strip()) < 100 and not re.search(r"\.{5,}", line):
+            secs.append((head, "\n".join(cur)))
+            cur, head = [], m.group(4)
+        cur.append(line)
+    secs.append((head, "\n".join(cur)))
+    order = [i for i, (h, _) in enumerate(secs) if KEYSEC.search(h)] + [i for i, (h, _) in enumerate(secs) if not KEYSEC.search(h)]
+    keep, size = set(), 0
+    for i in order:
+        L = len(secs[i][1])
+        if size + L > cap_tokens * 4:
+            continue
+        keep.add(i)
+        size += L
+    return "\n".join(secs[i][1] for i in sorted(keep))
 
 
 def tokens(s):
@@ -274,7 +306,7 @@ def build(entry):
                 cap = min(budget, 20000)
             if pr == 3:
                 cap = min(budget, 8000)  # price lists and inventories: whole, up to 8,000 tokens
-            t = txt[: cap * 4]
+            t = smart_cut(txt, cap)
             code = f"D{len(used) + 1}"
             parts.append(f"=== {code} · {fname} · tipo F&T: {d.get('tipo')} ===\n{t}")
             used.append({"doc": code, "fichero": fname, "tipo": d.get("tipo"), "tokens": tokens(t), "recortado": len(t) < len(txt)})
@@ -299,6 +331,8 @@ def normalise(d):
     adj = (d or {}).get("adjudicacion") if isinstance(d, dict) else None
     if isinstance(adj, dict):
         pq, pp = adj.get("peso_calidad"), adj.get("peso_precio")
+        if (pq in (0, None) and pp in (0, None)) or (pq == 0 and pp is None) or (pp == 0 and pq is None):
+            adj["peso_calidad"] = adj["peso_precio"] = pq = pp = None
         if isinstance(pq, (int, float)) and isinstance(pp, (int, float)) and pq + pp > 0 and abs(pq + pp - 100) > 0.5:
             adj["pesos_en_puntos"] = [pq, pp]
             adj["peso_calidad"], adj["peso_precio"] = round(100 * pq / (pq + pp), 1), round(100 * pp / (pq + pp), 1)
