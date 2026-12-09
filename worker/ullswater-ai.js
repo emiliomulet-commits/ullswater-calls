@@ -114,6 +114,56 @@ async function evento(req, env) {
   return json({ ok: true }, req);
 }
 
+// Audit S-14 (SEO Dec 2026): real-user Core Web Vitals from www (/assets/rum.js, web-vitals). POST /vitals with
+// {site, tpl, lang, first, redir, dev, nav, m: [{n, v, r}]}, sent with sendBeacon (text/plain, no preflight), no cookies
+// and no personal data. LCPX = LCP counted from the page ulang.js redirected from. Report: GET /vitals?k=<key>[&days=28][&f=html]
+// with the key in config (k = 'vitals_key', or 'chatlog_key' while that one does not exist): p75 by template and redirect.
+const VITALS = new Set(["LCP", "LCPX", "INP", "CLS", "FCP", "TTFB"]), VSITES = new Set(["www", "news", "events", "calls", "tenders"]);
+const VITALS_SQL = "CREATE TABLE IF NOT EXISTS vitals (id INTEGER PRIMARY KEY AUTOINCREMENT, ts TEXT DEFAULT (datetime('now')), site TEXT, tpl TEXT, lang TEXT, first INTEGER, redir INTEGER, dev TEXT, nav TEXT, name TEXT, value REAL, rating TEXT, country TEXT)";
+async function vitals(req, env) {
+  const b = JSON.parse(await req.text().catch(() => "{}") || "{}");
+  const w = (v, n) => String(v || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, n);
+  const site = w(b.site, 12);
+  if (!VSITES.has(site) || !Array.isArray(b.m)) return json({ error: "Bad request" }, req, 400);
+  const rows = b.m.slice(0, 8).filter(x => x && VITALS.has(x.n) && Number.isFinite(+x.v) && +x.v >= 0 && +x.v < (x.n === "CLS" ? 100 : 120000));
+  if (!rows.length) return json({ ok: true }, req);
+  await env.DB.prepare(VITALS_SQL).run();
+  const ins = env.DB.prepare("INSERT INTO vitals (site, tpl, lang, first, redir, dev, nav, name, value, rating, country) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)");
+  const country = (req.cf && req.cf.country) || null;
+  await env.DB.batch(rows.map(x => ins.bind(site, w(b.tpl, 20), w(b.lang, 2), b.first ? 1 : 0, b.redir ? 1 : 0, w(b.dev, 1), w(b.nav, 12),
+    x.n, +x.v, w(x.r, 17), country)));
+  return json({ ok: true }, req);
+}
+async function vitalsReport(req, env) {
+  const u = new URL(req.url), k = u.searchParams.get("k") || "", days = Math.min(400, Math.max(1, parseInt(u.searchParams.get("days") || "28", 10) || 28));
+  const no = () => new Response(JSON.stringify({ error: "Not allowed" }), { status: 403, headers: { "Content-Type": "application/json" } });
+  if (!env.DB || k.length < 20) return no();
+  const c = await env.DB.prepare("SELECT v FROM config WHERE k IN ('vitals_key', 'chatlog_key') ORDER BY k = 'vitals_key' DESC LIMIT 1").first().catch(() => null);
+  const want = new TextEncoder().encode(String((c && c.v) || "")), got = new TextEncoder().encode(k);
+  if (!want.length || want.length !== got.length) return no();
+  let diff = 0; for (let i = 0; i < want.length; i++) diff |= want[i] ^ got[i];
+  if (diff) return no();
+  await env.DB.prepare(VITALS_SQL).run();
+  // p75 = the smallest value with at least 75% of the samples at or below it (what CrUX and PageSpeed report)
+  const { results } = await env.DB.prepare(`WITH x AS (SELECT site, tpl, redir, name, value,
+      ROW_NUMBER() OVER (PARTITION BY site, tpl, redir, name ORDER BY value) rn, COUNT(*) OVER (PARTITION BY site, tpl, redir, name) n
+      FROM vitals WHERE ts > datetime('now', ?1))
+    SELECT site, tpl, redir, name, MIN(value) p75, MAX(n) n FROM x WHERE rn >= 0.75 * n GROUP BY 1, 2, 3, 4 ORDER BY 1, 2, 3, 4`).bind(`-${days} days`).all();
+  if (u.searchParams.get("f") !== "html") return new Response(JSON.stringify({ days, rows: results }), { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
+  const M = ["LCP", "LCPX", "INP", "CLS", "FCP", "TTFB"], LIM = { LCP: [2500, 4000], LCPX: [2500, 4000], INP: [200, 500], CLS: [0.1, 0.25], FCP: [1800, 3000], TTFB: [800, 1800] };
+  const g = new Map();
+  for (const r of results) { const key = r.site + "|" + r.tpl + "|" + r.redir; if (!g.has(key)) g.set(key, { r, m: {} }); g.get(key).m[r.name] = r; }
+  const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+  const cell = (n, x) => { if (!x) return "<td>–</td>"; const l = LIM[n], col = x.p75 > l[1] ? "#c0392b" : x.p75 > l[0] ? "#b7791f" : "#2f855a";
+    return `<td style="color:${col}">${n === "CLS" ? x.p75.toFixed(3) : Math.round(x.p75) + " ms"}<small> (${x.n})</small></td>`; };
+  const rows = [...g.values()].map(({ r, m }) => `<tr><td>${esc(r.site)}</td><td>${esc(r.tpl)}</td><td>${r.redir ? "sí" : "no"}</td>${M.map(n => cell(n, m[n])).join("")}</tr>`).join("");
+  const html = `<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Core Web Vitals p75</title>
+<style>body{font:14px system-ui;margin:24px}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:6px 10px;text-align:right}td:nth-child(-n+3),th:nth-child(-n+3){text-align:left}small{color:#888}</style>
+<h1>Core Web Vitals, p75 de usuarios reales (últimos ${days} días)</h1><p>Verde: bueno; ámbar: mejorable; rojo: malo (umbrales de Google). Entre paréntesis, número de muestras. LCPX: LCP contado desde la primera página, antes de la redirección de idioma.</p>
+<table><tr><th>Sitio</th><th>Plantilla</th><th>Redirigido</th>${M.map(n => `<th>${n}</th>`).join("")}</tr>${rows || '<tr><td colspan="9">Sin datos todavía</td></tr>'}</table>`;
+  return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
+}
+
 // CRM-1..8 (doc «Cambios GitHub Pages y Cloudflare», Dec 2026): POST /lead receives every web form (contact, diagnosis,
 // «Bid with our support», alerts, chat). It always stores the lead in D1 first (table leads), answers at once and then, only
 // when the Microsoft Graph secrets exist, creates the person in the «Contactos» list of the CRM (Microsoft Lists). Leads not yet
@@ -212,7 +262,7 @@ function limited(req, max) {
   h.push(now); HITS.set(ip, h);
   return h.length > max;
 }
-const LIMITS = { ask: { hour: 20, day: 60 }, search: { hour: 120, day: 600 }, review: { hour: 10, day: 30 } };
+const LIMITS = { ask: { hour: 20, day: 60 }, search: { hour: 120, day: 600 }, review: { hour: 10, day: 30 }, vitals: { hour: 200, day: 800 } };
 async function ipKey(req, kind) {
   // pseudonymous key: hash of IP + day, never the IP itself
   const ip = req.headers.get("CF-Connecting-IP") || "x", day = new Date().toISOString().slice(0, 10);
@@ -2154,6 +2204,7 @@ export default {
       env.DB.prepare(`DELETE FROM benchmark_contacts WHERE ts < datetime('now', '-${RETENTION_MONTHS} months')`).run(),
       env.DB.prepare(`DELETE FROM diagnosticos WHERE ts < datetime('now', '-${RETENTION_MONTHS} months')`).run().catch(() => null),
       env.DB.prepare(`DELETE FROM chat_log WHERE ts < datetime('now', '-${RETENTION_MONTHS} months')`).run().catch(() => null),
+      env.DB.prepare(`DELETE FROM vitals WHERE ts < datetime('now', '-${RETENTION_MONTHS} months')`).run().catch(() => null),
       env.DB.prepare("DELETE FROM hits WHERE ts < ?1").bind(Math.floor(Date.now() / 1000) - 2 * 86400).run(),
       env.DB.prepare("DELETE FROM topic_cache WHERE ts < ?1").bind(Math.floor(Date.now() / 1000) - 2 * 86400).run().catch(() => null)]).catch(e => console.log("purge: " + (e.message || e))));
   },
@@ -2161,15 +2212,20 @@ export default {
     PREVIEW_SVC = env.PREVIEW || null;
     if (req.method === "OPTIONS") return new Response(null, { headers: cors(req) });
     const path = new URL(req.url).pathname;
+    if (req.method === "GET" && path === "/vitals") { try { return await vitalsReport(req, env); } catch (e) { return new Response("{}", { status: 500 }); } }
     if (req.method === "GET" && path === "/chatlog") { try { return await chatLogExport(req, env); } catch (e) { return new Response("{}", { status: 500 }); } }
     if (req.method === "GET" && path === "/widget.js")
       return new Response(WIDGET_JS, { headers: { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "public, max-age=600", "Access-Control-Allow-Origin": "*" } });
-    if (req.method === "GET" && path === "/") return json({ service: "Ullswater AI", endpoints: ["/review", "/ask", "/search", "/contact", "/diagnostico", "/evento", "/lead", "/widget.js"] }, req);
+    if (req.method === "GET" && path === "/") return json({ service: "Ullswater AI", endpoints: ["/review", "/ask", "/search", "/contact", "/diagnostico", "/evento", "/lead", "/vitals", "/widget.js"] }, req);
     if (req.method !== "POST") return json({ error: "Not found" }, req, 404);
     if (!okOrigin(req.headers.get("Origin") || "")) return json({ error: "Not allowed" }, req, 403); // only our own pages
     if (path === "/evento") {
       if (await overLimit(req, env, ctx, "search")) return json({ error: "Too many requests." }, req, 429);
       try { return await evento(req, env); } catch (e) { return json({ error: "Service temporarily unavailable." }, req, 500); }
+    }
+    if (path === "/vitals") {
+      if (await overLimit(req, env, ctx, "vitals")) return json({ error: "Too many requests." }, req, 429);
+      try { return await vitals(req, env); } catch (e) { return json({ error: "Service temporarily unavailable." }, req, 500); }
     }
     if (path === "/lead") {
       if (await overLimit(req, env, ctx, "review")) return json({ error: "Too many requests." }, req, 429);
