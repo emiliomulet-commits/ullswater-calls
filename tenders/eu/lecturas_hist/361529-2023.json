@@ -1,0 +1,304 @@
+{
+ "n": "361529-2023",
+ "version_metodo": "v2.5",
+ "ft_id": "14661",
+ "titulo": "Sweden-Solna: Artificial Intelligence for Surveillance and Other Core Public Health Functions",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "14661_164479_EN-1. Invitation Letter PHF 26497_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1179,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "14661_167707_EN-2. Tender Specifications - PHF 26497_004_ENG_V5.pdf",
+   "tipo": "Tender specifications",
+   "tokens": 19999,
+   "recortado": true
+  },
+  {
+   "doc": "D3",
+   "fichero": "14661_164478_EN-3. Financial tender - PHF 26497_ENG_V1.xlsx",
+   "tipo": "Price Schedule",
+   "tokens": 2766,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "14661_164477_EN-4. Draft contract - PHF 26497_ENG_V1.pdf",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 26360,
+ "tokens_etapa1_est": 2968,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "datos_analitica_ia",
+   "motivo": "El contrato tiene como entregable principal el desarrollo e implementación de algoritmos de IA/ML/DL, modelos NLP y código desplegable en la nube de ECDC, no solo formación o estudio.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Contrato marco de servicios para implementar inteligencia artificial (machine learning, deep learning y NLP) en las funciones de vigilancia, asesoramiento científico y modelización del ECDC, y para mejorar la monitorización de redes sociales en la inteligencia epidémica, incluyendo formación asociada.",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "subfamilias": [
+    "desarrollo_aplicaciones"
+   ],
+   "lugar": "Instalaciones del contratista (taller presencial en Estocolmo)",
+   "lotes": [
+    {
+     "n": 1,
+     "titulo": "General implementation of artificial intelligence",
+     "es": "Formación online en Python, talleres de IA/ML/DL/NLP, scoping review, preprocesamiento de datos, modelos ML/DL no supervisados, NLP y código de IA explicable.",
+     "familia": "datos_analitica_ia",
+     "valor": 4200000,
+     "c": "D3 Financial tender Lot 1"
+    },
+    {
+     "n": 2,
+     "titulo": "Improving social media monitoring for epidemic intelligence",
+     "es": "Mejora del paquete R epitweetr, soporte de instalación, revisión de accesibilidad de datos de redes sociales, desarrollo de paquete R y Shiny app y formación online.",
+     "familia": "datos_analitica_ia",
+     "valor": 2300000,
+     "c": "D3 Financial tender Lot 2"
+    }
+   ],
+   "volumen": [
+    {
+     "concepto": "Número de formaciones online (escenario Lot 1)",
+     "cantidad": 10,
+     "c": "D3 Financial evaluation Lot 1"
+    },
+    {
+     "concepto": "Número de modelos NLP (escenario Lot 1)",
+     "cantidad": 10,
+     "c": "D3 Financial evaluation Lot 1"
+    },
+    {
+     "concepto": "Número de mejoras de paquete R (escenario Lot 2)",
+     "cantidad": 16,
+     "c": "D3 Financial evaluation Lot 2"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 6500000,
+   "moneda": "EUR",
+   "ampliacion_pct": 50,
+   "forma": "marco_unico",
+   "max_adjudicatarios": 1,
+   "precio": "precios_unitarios",
+   "forma_texto": "ECDC wishes to conclude a single framework contract with one economic operator",
+   "c": "D2 §1; D3"
+  },
+  "contexto": {
+   "organo": "European Centre for Disease Prevention and Control (ECDC)",
+   "unidad": "Public Health Functions Unit",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "c": "D1; D2 §1"
+  },
+  "seleccion": {
+   "facturacion_por_lote": [
+    {
+     "lote": 1,
+     "importe": 1025000
+    },
+    {
+     "lote": 2,
+     "importe": 500000
+    }
+   ],
+   "anios": 2,
+   "referencias": {
+    "numero": 2,
+    "anios": 6,
+    "texto": "Lista de servicios relevantes prestados en los últimos seis años (A3), dos proyectos en los últimos tres años (A1)"
+   },
+   "certificaciones": [],
+   "c": "D2 §3.2.3, §3.2.4"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "c": "D2 §3.3"
+  },
+  "perfiles": [
+   {
+    "original": "Project manager",
+    "norm": "jefe_proyecto",
+    "unidad": "",
+    "cantidad": 1,
+    "lote": 1,
+    "c": "D2 §2.3"
+   }
+  ],
+  "ejecucion": {
+   "presencia": false,
+   "idioma": "inglés",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "fabricante": "",
+    "producto": "epitweetr",
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "función",
+      "detección de amenazas usando redes sociales"
+     ],
+     [
+      "lenguaje",
+      "R"
+     ]
+    ],
+    "rol": "entorno_actual",
+    "licencia": "CRAN",
+    "c": "D2 §2.3.2"
+   },
+   {
+    "fabricante": "",
+    "producto": "Shiny app",
+    "tipo": "herramienta_desarrollo",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "funcionalidades",
+      "monitorización de tendencias, configuración, modelos ML"
+     ]
+    ],
+    "rol": "exigido",
+    "lote": 2,
+    "c": "D2 §2.3.2 DL4"
+   },
+   {
+    "fabricante": "",
+    "producto": "TensorFlow",
+    "tipo": "herramienta_desarrollo",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "uso",
+      "modelos NLP"
+     ]
+    ],
+    "rol": "mencionado",
+    "c": "D2 §2.3.1 DL8"
+   },
+   {
+    "fabricante": "Hugging Face",
+    "producto": "Hugging Face",
+    "tipo": "herramienta_desarrollo",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "tipo",
+      "plataforma open-source"
+     ]
+    ],
+    "rol": "mencionado",
+    "c": "D2 §2.3.1 DL8"
+   },
+   {
+    "fabricante": "",
+    "producto": "scikit-learn",
+    "tipo": "herramienta_desarrollo",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "lenguaje",
+      "Python"
+     ],
+     [
+      "uso",
+      "pipeline de modelos ML/DL"
+     ]
+    ],
+    "rol": "mencionado",
+    "c": "D2 §2.3.1 DL5-DL7"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "Microsoft Azure",
+    "tipo": "plataforma_nube",
+    "familia": "cloud_alojamiento",
+    "specs": [
+     [
+      "servicios",
+      "Azure Virtual Desktop, Azure HPC"
+     ]
+    ],
+    "rol": "mencionado",
+    "c": "D2 §2.5"
+   }
+  ],
+  "seguridad": {
+   "cloud": "Microsoft Azure (ECDC cloud), validación de seguridad IT antes del despliegue",
+   "ia": true
+  },
+  "otros": [
+   [
+    "Contingencia automática del 20% sobre el precio ofertado",
+    "D3 Financial evaluation"
+   ],
+   [
+    "Procedimiento negociado posterior por servicios similares hasta el 50% del importe contractual en tres años",
+    "D2 §1 Additional information"
+   ],
+   [
+    "Obligación de identificar subcontratistas con cuota superior al 10%",
+    "D2 §1 Subcontracting"
+   ],
+   [
+    "Código y paquete deben publicarse en repositorio privado GitHub y enviarse a CRAN",
+    "D2 §2.3.2"
+   ],
+   [
+    "Precios incluyen viajes y alojamiento para servicios en Estocolmo",
+    "D3 Financial tender"
+   ],
+   [
+    "Presentación de ofertas en cualquier lengua oficial de la UE, preferencia inglés",
+    "D2 §1 Language"
+   ],
+   [
+    "Paquete debe cumplir CRAN y testarse en máquinas virtuales ECDC (Windows y Linux)",
+    "D2 §2.3.2 DL1S2"
+   ],
+   [
+    "Herramientas previstas: portátil propio, Azure Virtual Desktop, Azure HPC",
+    "D2 §2.5"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "Las tablas de criterios de adjudicación (pesos calidad/precio y subcriterios) aparecen truncadas en D2 §3.3.",
+   "No se indica la duración en meses del contrato marco en los documentos extraídos.",
+   "No se especifica el porcentaje máximo de subcontratación.",
+   "Los perfiles mínimos del equipo están cortados en la extracción (D2 §3.2.4)."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 26517,
+  "output_tokens": 4465,
+  "usd": 0.00124,
+  "etapa1": {
+   "in": 2739,
+   "out": 328
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 3328,
+  "segundos": 121,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}
