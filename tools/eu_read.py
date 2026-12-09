@@ -24,12 +24,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/tender-details/docs/"
-MAX_TOK = int(os.environ.get("EU_MAX_TOKENS", "50000"))
+MAX_TOK = int(os.environ.get("EU_MAX_TOKENS", "45000"))
 RESERVE = 8000  # kept for price lists and inventories (Guide 11), read after the specifications
 CAP = float(os.environ.get("EU_CAP_USD", "2"))
 PIN, POUT = (float(x) for x in os.environ.get("EU_PRICES", "0.02,0.1581").split(","))
 DRY = os.environ.get("EU_DRY") == "1"
-VERSION = "v1.4"  # method version (tenders/eu/METODO.md); every reading records it
+VERSION = "v2.0"  # method version (tenders/eu/METODO.md); every reading records it
 
 # Guide 3: documents never read (by F&T type or file name)
 SKIP = re.compile(r"declaration|declaraci|honou?r|power of attorney|health and safety|house rul|holiday|letter of intent|checklist|"
@@ -270,10 +270,16 @@ def lang_dupes(keep):
     return out
 
 
+CAP_INVITATION = 1500  # v2: invitations yield 5 cited data per 10,000 tokens, half the specifications: read the start only
+CAP_ANNEX = 1500       # v2: other annexes, table of contents and first pages
+STAGE1_TOK = 2000      # v2: what the cheap classification reads
+SCOPE = re.compile(r"subject|scope|purpose|object|description|background|context|introduction|overview|lots?\b", re.I)
+
+
 def build(entry):
     keep, skipped = triage(entry["docs"])
     keep = lang_dupes(latest_versions(keep, skipped))
-    parts, used, budget, hashes = [], [], MAX_TOK, set()
+    parts, used, budget, hashes, scope_txt = [], [], MAX_TOK, set(), []
     reserve = RESERVE if any(priority(d) == 3 for d in keep) else 0
     for d in keep:
         if priority(d) >= 3:
@@ -300,12 +306,16 @@ def build(entry):
             hashes.add(h)
             cap = budget - reserve
             pr = priority({"f": fname, "tipo": d.get("tipo")})
-            if pr >= 5 and TECH_ANNEX.search(fname) and not fname.lower().endswith((".xlsx", ".xls")):
-                cap = min(budget, 2500)  # technical annexes: table of contents and first pages only
+            if pr == 1:
+                cap = min(cap, CAP_INVITATION)
+            if pr >= 5 and not fname.lower().endswith((".xlsx", ".xls")):
+                cap = min(cap, CAP_ANNEX)
             if pr in (2, 2.5):
-                cap = min(budget, 20000)
+                cap = min(cap, 20000)
             if pr == 3:
                 cap = min(budget, 8000)  # price lists and inventories: whole, up to 8,000 tokens
+            if pr in (1, 2):
+                scope_txt.append(txt)
             t = smart_cut(txt, cap)
             code = f"D{len(used) + 1}"
             parts.append(f"=== {code} · {fname} · tipo F&T: {d.get('tipo')} ===\n{t}")
@@ -313,53 +323,78 @@ def build(entry):
             budget -= tokens(t)
     meta = {k: entry.get(k) for k in ("titulo", "comprador", "fecha", "cpv", "url", "valor_ted", "sistema_contratacion_ft")}  # TED numbers look like phone numbers to Fluence's privacy filter
     user = ("METADATOS (TED y portal F&T):\n" + json.dumps(meta, ensure_ascii=False) + "\n\nDOCUMENTOS:\n\n" + "\n\n".join(parts) +
-            "\n\nDevuelve el JSON siguiendo las guías.")
-    return user, used, skipped
+            "\n\nDevuelve el JSON.")
+    return user, used, skipped, stage1_input(entry, scope_txt)
+
+
+def stage1_input(entry, texts):
+    """Title, F&T description and the scope sections of the invitation and specifications, about 2,000 tokens."""
+    out, size = [], 0
+    for t in texts:
+        secs, cur, head = [], [], ""
+        for line in t.splitlines():
+            m = HEAD.match(line)
+            if m and len(line.strip()) < 100 and not re.search(r"\.{5,}", line):
+                secs.append((head, "\n".join(cur)))
+                cur, head = [], m.group(4)
+            cur.append(line)
+        secs.append((head, "\n".join(cur)))
+        for h, body in secs:
+            if SCOPE.search(h) and size < STAGE1_TOK * 4:
+                out.append(body[: STAGE1_TOK * 4 - size])
+                size += len(out[-1])
+    if size < 2000 and texts:
+        out.append(texts[0][: STAGE1_TOK * 4 - size])
+    meta = {k: entry.get(k) for k in ("titulo", "comprador", "cpv")}
+    return (json.dumps(meta, ensure_ascii=False) + "\n\nDESCRIPCIÓN (portal F&T): " + (entry.get("descripcion_ft") or "-") +
+            "\n\nINICIO DEL PLIEGO:\n" + "\n".join(out))
 
 
 def conforms(d):
-    """The answer follows the mandatory template: blocks are dicts with their keys and a valid TI class."""
-    if not isinstance(d, dict):
-        return False
-    al, ob, va = d.get("alcance"), d.get("objeto"), d.get("valor")
-    return (isinstance(al, dict) and al.get("clase_ti") in ("ti_nucleo", "ti_parcial", "estudio_digital", "no_ti")
-            and isinstance(ob, dict) and "objeto_es" in ob and isinstance(va, dict) and "valor_estimado" in va)
+    """v2 answer: an object block with its summary (other blocks may be absent when the documents say nothing)."""
+    return isinstance(d, dict) and isinstance(d.get("objeto"), dict) and bool(d["objeto"].get("es"))
 
 
 def normalise(d):
-    """Weights given in points (e.g. 220 quality + 100 price) are turned into percentages."""
+    """Weights given in points (e.g. 220 quality + 100 price) are turned into percentages; 0 for unknown is dropped."""
     adj = (d or {}).get("adjudicacion") if isinstance(d, dict) else None
     if isinstance(adj, dict):
-        pq, pp = adj.get("peso_calidad"), adj.get("peso_precio")
-        if (pq in (0, None) and pp in (0, None)) or (pq == 0 and pp is None) or (pp == 0 and pq is None):
-            adj["peso_calidad"] = adj["peso_precio"] = pq = pp = None
-        if isinstance(pq, (int, float)) and isinstance(pp, (int, float)) and pq + pp > 0 and abs(pq + pp - 100) > 0.5:
+        pq, pp = adj.get("calidad"), adj.get("precio")
+        if pq == 0 and pp in (0, None) or pp == 0 and pq is None:
+            adj.pop("calidad", None)
+            adj.pop("precio", None)
+        elif isinstance(pq, (int, float)) and isinstance(pp, (int, float)) and pq + pp > 0 and abs(pq + pp - 100) > 0.5:
             adj["pesos_en_puntos"] = [pq, pp]
-            adj["peso_calidad"], adj["peso_precio"] = round(100 * pq / (pq + pp), 1), round(100 * pp / (pq + pp), 1)
+            adj["calidad"], adj["precio"] = round(100 * pq / (pq + pp), 1), round(100 * pp / (pq + pp), 1)
 
 
 def checks(d):
     c = []
     if not isinstance(d, dict):
         return ["json_no_valido"]
+    if (d.get("alcance") or {}).get("clase_ti") not in ("ti_nucleo", "ti_parcial", "estudio_digital", "no_ti"):
+        c.append("clase_ti_invalida")
     adj = d.get("adjudicacion") or {}
-    pq, pp = adj.get("peso_calidad"), adj.get("peso_precio")
+    pq, pp = adj.get("calidad"), adj.get("precio")
     if isinstance(pq, (int, float)) and isinstance(pp, (int, float)) and abs(pq + pp - 100) > 0.5:
         c.append(f"pesos_no_suman_100 ({pq}+{pp})")
     v = d.get("valor") or {}
-    if v.get("valor_estimado") and not v.get("cita"):
+    if v.get("importe") and not v.get("c"):
         c.append("valor_sin_cita")
-    di, dm = v.get("duracion_meses"), v.get("duracion_max_meses")
-    if isinstance(di, (int, float)) and isinstance(dm, (int, float)) and dm < di:
-        c.append("duracion_max_menor_que_inicial")
-    for k in ("perfiles", "tecnologias"):
+    for k in ("perfiles", "productos"):
         for x in d.get(k) or []:
-            if isinstance(x, dict) and not x.get("cita"):
+            if isinstance(x, dict) and not x.get("c"):
                 c.append(f"{k}_sin_cita")
                 break
-    if (d.get("alcance") or {}).get("clase_ti") not in ("ti_nucleo", "ti_parcial", "estudio_digital", "no_ti"):
-        c.append("clase_ti_invalida")
     return c
+
+
+def ask(FA, repair_json, system, user, usage):
+    text, stop = FA.call(None, system, [{"role": "user", "content": user}], usage)
+    try:
+        return json.loads(text), stop, text
+    except Exception:  # noqa: BLE001
+        return json.loads(repair_json(text)), stop, text
 
 
 def run(list_path, out_dir, shard=0, shards=1):
@@ -367,6 +402,7 @@ def run(list_path, out_dir, shard=0, shards=1):
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     system = (ROOT / "tenders/eu/prompt_eu.md").read_text()
+    system1 = (ROOT / "tenders/eu/prompt_eu_triaje.md").read_text()
     spent = sum(json.load(open(p)).get("uso", {}).get("usd", 0) for p in out.glob("*.json")) / max(1, shards)  # each shard gets its share of the cap
     if not DRY:
         os.environ.setdefault("FICHA_MODEL", "fluence:deepseek/deepseek-v4.1-flash")
@@ -381,40 +417,38 @@ def run(list_path, out_dir, shard=0, shards=1):
             print(f"Tope de gasto alcanzado ({spent:.3f} $ de {CAP} $): paro.", flush=True)
             break
         print(e["n"], (e.get("titulo") or "")[:80], flush=True)
-        user, used, skipped = build(e)
+        user, used, skipped, user1 = build(e)
         rec = {"n": e["n"], "version_metodo": VERSION, "ft_id": e["ft_id"], "titulo": e.get("titulo"), "docs": used, "saltados": skipped,
-               "tokens_entrada_est": tokens(system) + tokens(user)}
+               "tokens_entrada_est": tokens(system) + tokens(user), "tokens_etapa1_est": tokens(system1) + tokens(user1)}
         if DRY:
-            print("  docs leídos", len(used), "saltados", len(skipped), "tokens", rec["tokens_entrada_est"], flush=True)
+            print("  docs leídos", len(used), "saltados", len(skipped), "tokens", rec["tokens_entrada_est"], "etapa 1", rec["tokens_etapa1_est"], flush=True)
             (out / f"{e['n']}.dry.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1))
             continue
-        usage = {}
+        usage1, usage2 = {}, {}
         t0 = time.time()
         try:
-            text, stop = FA.call(None, system, [{"role": "user", "content": user}], usage)
-            try:
-                datos = json.loads(text)
-            except Exception:  # noqa: BLE001
-                datos = json.loads(repair_json(text))
-            if not conforms(datos):
-                usage["reintento_esquema"] = 1
-                text, stop = FA.call(None, system, [{"role": "user", "content": user}, {"role": "assistant", "content": text[:2000]},
-                                                    {"role": "user", "content": "No has seguido la PLANTILLA OBLIGATORIA. Devuelve el JSON completo con "
-                                                     "exactamente esa estructura y esas claves, sin anidar otras; clase_ti debe ser uno de los cuatro valores."}], usage)
-                try:
-                    datos = json.loads(text)
-                except Exception:  # noqa: BLE001
-                    datos = json.loads(repair_json(text))
-            normalise(datos)
+            alcance, _, _ = ask(FA, repair_json, system1, user1, usage1)
+            datos = {"alcance": alcance}
+            stop = "etapa1"
+            if alcance.get("clase_ti") in ("ti_nucleo", "ti_parcial"):
+                d2, stop, text = ask(FA, repair_json, system, user, usage2)
+                if not conforms(d2):
+                    usage2["reintento_esquema"] = 1
+                    d2, stop, text = ask(FA, repair_json, system, user + "\n\nRespeta la PLANTILLA: claves y anidamiento exactos; "
+                                         "objeto.es es obligatorio.", usage2)
+                normalise(d2)
+                datos.update(d2 if isinstance(d2, dict) else {"error": "respuesta no es un objeto"})
         except Exception as ex:  # noqa: BLE001
             datos, stop = {"error": f"{type(ex).__name__}: {str(ex)[:300]}"}, "error"
-        tin, tout = usage.get("input_tokens", 0), usage.get("output_tokens", 0)
+        tin = usage1.get("input_tokens", 0) + usage2.get("input_tokens", 0)
+        tout = usage1.get("output_tokens", 0) + usage2.get("output_tokens", 0)
         usd = tin / 1e6 * PIN + tout / 1e6 * POUT
         spent += usd
         rec.update({"datos": datos, "checks": checks(datos), "uso": {"input_tokens": tin, "output_tokens": tout, "usd": round(usd, 5),
+                    "etapa1": {"in": usage1.get("input_tokens", 0), "out": usage1.get("output_tokens", 0)},
                     "segundos": round(time.time() - t0), "stop": stop, "modelo": os.environ.get("FICHA_MODEL")}})
         dest.write_text(json.dumps(rec, ensure_ascii=False, indent=1))
-        print(f"  in {tin} out {tout} {usd:.4f} $ · acumulado {spent:.3f} $ · checks {rec['checks']}", flush=True)
+        print(f"  {datos.get('alcance', {}).get('clase_ti')} in {tin} out {tout} {usd:.4f} $ · acumulado {spent:.3f} $ · checks {rec['checks']}", flush=True)
     print(f"Gasto estimado total: {spent:.4f} $", flush=True)
 
 
