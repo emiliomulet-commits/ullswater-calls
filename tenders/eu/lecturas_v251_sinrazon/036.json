@@ -1,0 +1,466 @@
+{
+ "n": "036",
+ "version_metodo": "v2.5.1",
+ "ft_id": "6834",
+ "titulo": "Provision of IT Support Services",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "6834_90032_EN-OPLUX2020OP0013 - Invitation letter - 5632124 - 19-10-20_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1391,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "6834_90034_EN-OPLUX2020OP0013 - Tender Specifications_ENG_V1.docx",
+   "tipo": "Technical Specifications",
+   "tokens": 20018,
+   "recortado": true
+  },
+  {
+   "doc": "D3",
+   "fichero": "6834_90035_EN-OPLUX2020OP0013 - Price Schedule_ENG_V1.xlsx",
+   "tipo": "Price Schedule",
+   "tokens": 1547,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "6834_92049_EN-A15 – page 19 – updated_ENG_V1.docx",
+   "tipo": "Other Document",
+   "tokens": 459,
+   "recortado": false
+  },
+  {
+   "doc": "D5",
+   "fichero": "6834_90037_EN-OPLUX2020OP0013 - Technical annex - Technical environment_ENG_V1.docx",
+   "tipo": "Annexes",
+   "tokens": 156,
+   "recortado": true
+  }
+ ],
+ "saltados": [
+  [
+   "6834_90036_EN-OPLUX2020OP0013 - Draft FWC_ENG_V1.docx",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 26057,
+ "tokens_etapa1_est": 2724,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "infraestructura_operaciones",
+   "motivo": "El objeto principal es la prestación de servicios de soporte TI para desplegar y mantener sistemas de información y servidores Linux/Windows, hosting y PaaS en AWS.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Contrato marco de servicios de soporte IT para operar, desplegar y mantener los sistemas de información del Publications Office (OP Applications) alojados en el datacentre DIGIT y en AWS. Incluye operaciones de aplicaciones, soporte, despliegue, administración de bases de datos y administración de sistemas Windows, con fases de takeover y handover.",
+   "modalidad": "servicios",
+   "familia": "infraestructura_operaciones",
+   "lugar": "extramuros",
+   "c": "D2 §1.2, §4.1, §1.7"
+  },
+  "valor": {
+   "importe": 9100000,
+   "moneda": "EUR",
+   "ampliacion_pct": 50,
+   "forma": "marco_cascada",
+   "max_adjudicatarios": 2,
+   "precio": "mixto",
+   "meses": 51,
+   "meses_max": 51,
+   "forma_texto": "multiple framework service contract in 'sleeping' cascade",
+   "c": "D2 §1.2, §1.3"
+  },
+  "contexto": {
+   "organo": "Publications Office of the European Union",
+   "unidad": "Directorate D – Corporate Services, Unit D.2 – Contracts and Copyright",
+   "programa": "presupuesto_funcionamiento",
+   "nivel": "crea_marco",
+   "tipo_marco": "cascada",
+   "c": "D1 p.1, D2 §1.1"
+  },
+  "seleccion": {
+   "facturacion": 4000000,
+   "anios": 3,
+   "referencias": {
+    "numero": 3,
+    "anios": 3,
+    "texto": "Mínimo 3 y máximo 5 PARFs ejecutados en los 3 años precedentes, con carta de referencia del cliente"
+   },
+   "equipo": "6 perfiles de jefe de equipo con CV (mín. 1, máx. 3 por perfil) y Service Team Expertise matrix",
+   "c": "D2 §2.5.2, §2.6.1"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 70,
+   "precio": 30,
+   "umbral_total": 65,
+   "subcriterios": [
+    {
+     "nombre": "QAP: organización, monitorización, comunicación, KPIs, riesgos, documentación",
+     "puntos": 65,
+     "umbral": 44
+    },
+    {
+     "nombre": "Remote Service Provision Plan",
+     "puntos": 25,
+     "umbral": 15
+    },
+    {
+     "nombre": "Handover",
+     "puntos": 10,
+     "umbral": 6
+    },
+    {
+     "nombre": "Takeover (no cuenta para ratio precio-calidad)",
+     "puntos": 10,
+     "umbral": 6.5
+    }
+   ],
+   "formula_precio": "R = (70×Q/Qmax) + (30×Pmin/P)",
+   "c": "D4 §2.7.2, D2 §2.9"
+  },
+  "perfiles": [
+   {
+    "original": "Service Manager",
+    "norm": "jefe_proyecto",
+    "cantidad": 1,
+    "lugar": "extramuros",
+    "c": "D2 §2.6.1"
+   },
+   {
+    "original": "Applications Operations Team Leader",
+    "norm": "jefe_proyecto",
+    "cantidad": 1,
+    "lugar": "extramuros",
+    "c": "D2 §2.6.1"
+   },
+   {
+    "original": "Applications and Infrastructure Support Team Leader",
+    "norm": "jefe_proyecto",
+    "cantidad": 1,
+    "lugar": "extramuros",
+    "c": "D2 §2.6.1"
+   },
+   {
+    "original": "Applications Deployment Team Leader",
+    "norm": "jefe_proyecto",
+    "cantidad": 1,
+    "lugar": "extramuros",
+    "c": "D2 §2.6.1"
+   },
+   {
+    "original": "Databases Administration Team Leader",
+    "norm": "administrador_bd",
+    "cantidad": 1,
+    "lugar": "extramuros",
+    "c": "D2 §2.6.1"
+   },
+   {
+    "original": "Windows System Administration Team Leader",
+    "norm": "administrador_sistemas",
+    "cantidad": 1,
+    "lugar": "extramuros",
+    "c": "D2 §2.6.1"
+   }
+  ],
+  "ejecucion": {
+   "presencia": true,
+   "horario": "Normal Working Days 07.00-19.00 CET/CEST",
+   "guardias_24x7": true,
+   "idioma": "English",
+   "sla": "KPIs con liquidated damages en fases Operations y Handover; observación 24x7 para disponibilidad de aplicaciones críticas",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "fabricante": "Red Hat",
+    "producto": "Red Hat Enterprise Linux",
+    "version": "7",
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "Servidores Hosting",
+      "210",
+      "servidores"
+     ],
+     [
+      "Servidores Housing",
+      "250",
+      "servidores"
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §4.3.5"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "Windows Server",
+    "version": "2016",
+    "tipo": "software_sistema",
+    "specs": [
+     [
+      "Servidores",
+      "40",
+      "servidores"
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §4.3.5"
+   },
+   {
+    "fabricante": "Oracle",
+    "producto": "Oracle Database",
+    "tipo": "base_datos",
+    "specs": [
+     [
+      "Hosting",
+      "105",
+      "instancias"
+     ],
+     [
+      "Versiones Hosting",
+      "11.2.0.4.0/12.2.0.1.0",
+      ""
+     ],
+     [
+      "Housing",
+      "11",
+      "instancias"
+     ],
+     [
+      "Versión Housing",
+      "12.2.0.1.0",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §4.3.5"
+   },
+   {
+    "fabricante": "Oracle",
+    "inferido": true,
+    "producto": "MySQL",
+    "tipo": "base_datos",
+    "specs": [
+     [
+      "Instancias Hosting",
+      "8",
+      "instancias"
+     ],
+     [
+      "Versiones",
+      "5.6.36/5.7.17",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §4.3.5"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "SQL Server",
+    "tipo": "base_datos",
+    "specs": [
+     [
+      "Instancias",
+      "1",
+      "instancias"
+     ],
+     [
+      "Build",
+      "120",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §4.3.5"
+   },
+   {
+    "fabricante": "Apache",
+    "producto": "Apache HTTP Server",
+    "version": "2.4.x",
+    "tipo": "software_sistema",
+    "specs": [
+     [
+      "Instancias",
+      "41",
+      "servidores"
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §4.3.5"
+   },
+   {
+    "fabricante": "Apache",
+    "producto": "Tomcat",
+    "tipo": "software_sistema",
+    "specs": [
+     [
+      "Instancias",
+      "125",
+      "servidores"
+     ],
+     [
+      "Versiones",
+      "7.0/8.0/8.5/9.0",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §4.3.5"
+   },
+   {
+    "fabricante": "Adobe",
+    "inferido": true,
+    "producto": "ColdFusion",
+    "version": "11",
+    "tipo": "software_sistema",
+    "specs": [
+     [
+      "Instancias",
+      "26",
+      "servidores"
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §4.3.5"
+   },
+   {
+    "fabricante": "Oracle",
+    "producto": "WebLogic",
+    "version": "owl12213",
+    "tipo": "software_sistema",
+    "specs": [
+     [
+      "Instancias",
+      "17",
+      "servidores"
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §4.3.5"
+   },
+   {
+    "producto": "Documentum",
+    "version": "7.3.x",
+    "tipo": "software_aplicacion",
+    "specs": [
+     [
+      "Instancias",
+      "12",
+      "servidores"
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §4.3.5"
+   },
+   {
+    "producto": "ProFTP",
+    "version": "1.3.5",
+    "tipo": "software_sistema",
+    "specs": [
+     [
+      "Instancias",
+      "31",
+      "servidores"
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §4.3.5"
+   },
+   {
+    "fabricante": "Amazon",
+    "producto": "AWS",
+    "tipo": "plataforma_nube",
+    "specs": [
+     [
+      "Modelo",
+      "IaaS/PaaS",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §4.1, §4.3.5"
+   },
+   {
+    "producto": "Ansible",
+    "tipo": "herramienta_desarrollo",
+    "specs": [
+     [
+      "Uso",
+      "playbook deployment",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §4.3.5"
+   }
+  ],
+  "seguridad": {
+   "cloud": "DIGIT Datacentre (Hosting/Housing) y Amazon AWS"
+  },
+  "otros": [
+   [
+    "Fases del contrato: Takeover (3 meses), Pre-Operations (3 meses), Operations, Handover (3 meses)",
+    "D2 §4.2"
+   ],
+   [
+    "Precio del takeover limitado a 200000 EUR",
+    "D3 Price schedule"
+   ],
+   [
+    "Posibilidad de procedimiento negociado para servicios repetidos hasta 50% del valor original",
+    "D2 §1.3"
+   ],
+   [
+    "Proveedor debe poder estar físicamente en un máximo de 1 hora de las oficinas del OP en Luxemburgo",
+    "D2 §1.7"
+   ],
+   [
+    "El segundo contratista en cascada solo actúa si se termina el FWC del primero",
+    "D2 §1.2"
+   ],
+   [
+    "El trabajo más allá de 8 horas en horario normal se paga a precio/día dividido por 8",
+    "D3 Case study"
+   ],
+   [
+    "Acuerdo marco nº 10813",
+    "D2 §2.12"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "La tabla de aplicaciones de D2 no incluye todas las columnas legibles; cifras de servidores tomadas del resumen del entorno técnico.",
+   "No se especifican tarifas ni seniority por perfil en los documentos."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 27549,
+  "output_tokens": 4860,
+  "usd": 0.00224,
+  "usd_lista": 0.00132,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 2,
+  "razonamiento_chars": 8647,
+  "etapa1": {
+   "in": 2591,
+   "out": 257
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 2816,
+  "segundos": 98,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}
