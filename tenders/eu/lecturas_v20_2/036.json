@@ -1,0 +1,427 @@
+{
+ "n": "036",
+ "version_metodo": "v2.0",
+ "ft_id": "6834",
+ "titulo": "Provision of IT Support Services",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "6834_90032_EN-OPLUX2020OP0013 - Invitation letter - 5632124 - 19-10-20_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1391,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "6834_90034_EN-OPLUX2020OP0013 - Tender Specifications_ENG_V1.docx",
+   "tipo": "Technical Specifications",
+   "tokens": 20018,
+   "recortado": true
+  },
+  {
+   "doc": "D3",
+   "fichero": "6834_90035_EN-OPLUX2020OP0013 - Price Schedule_ENG_V1.xlsx",
+   "tipo": "Price Schedule",
+   "tokens": 1547,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "6834_92049_EN-A15 – page 19 – updated_ENG_V1.docx",
+   "tipo": "Other Document",
+   "tokens": 459,
+   "recortado": false
+  },
+  {
+   "doc": "D5",
+   "fichero": "6834_90037_EN-OPLUX2020OP0013 - Technical annex - Technical environment_ENG_V1.docx",
+   "tipo": "Annexes",
+   "tokens": 156,
+   "recortado": true
+  }
+ ],
+ "saltados": [
+  [
+   "6834_90036_EN-OPLUX2020OP0013 - Draft FWC_ENG_V1.docx",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 25666,
+ "tokens_etapa1_est": 1992,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "soporte_usuarios",
+   "motivo": "El objeto principal es la prestación de servicios de soporte TI para desplegar y mantener los sistemas de información de la Oficina de Publicaciones."
+  },
+  "objeto": {
+   "es": "Contrato marco de servicios de soporte TI para operar, desplegar y mantener las aplicaciones del Publications Office (OP Applications) sobre servidores Linux y Windows en DIGIT (Hosting/Housing) y en AWS. Incluye operaciones, soporte, despliegue, administración de bases de datos y administración de sistemas Windows.",
+   "modalidad": "servicios",
+   "familia": "infraestructura_operaciones",
+   "subfamilias": [
+    "soporte_usuarios",
+    "cloud_alojamiento",
+    "datos_analitica_ia"
+   ],
+   "lugar": "Luxemburgo (prestación extramuros con presencia en un máximo de 1 hora en las oficinas del OP)",
+   "c": "D2 §1.4, §1.7"
+  },
+  "valor": {
+   "importe": 9100000,
+   "moneda": "EUR",
+   "forma": "marco_cascada",
+   "max_adjudicatarios": 2,
+   "precio": "mixto",
+   "meses": 51,
+   "c": "D2 §1.2, §1.3"
+  },
+  "contexto": {
+   "organo": "Publications Office of the European Union",
+   "unidad": "Directorate D – Corporate Services, Unit D.2 – Contracts and Copyright",
+   "en_nombre_de": "Puede prestar servicios en nombre de otras instituciones y organismos de la UE",
+   "nivel": "crea_marco",
+   "tipo_marco": "cascada",
+   "c": "D1, D2 §1.1, §1.2"
+  },
+  "seleccion": {
+   "facturacion": 4000000,
+   "anios": 3,
+   "referencias": {
+    "numero": 3,
+    "anios": 3,
+    "texto": "Mínimo 3 PARFs aceptados (máximo 5) de proyectos ejecutados entre 16/12/2017 y 15/12/2020, que cubran todos los servicios S-1 a S-6 y todas las metodologías/herramientas/SO del CV, con carta de referencia del cliente"
+   },
+   "certificaciones": [],
+   "c": "D2 §2.5.2, §2.6.1, §2.6.2"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 70,
+   "precio": 30,
+   "umbral_total": 65,
+   "subcriterios": [
+    {
+     "nombre": "QAP (organización, monitorización, comunicación, KPIs, riesgos, documentación)",
+     "puntos": 65,
+     "umbral": 44
+    },
+    {
+     "nombre": "Remote Service Provision Plan",
+     "puntos": 25,
+     "umbral": 15
+    },
+    {
+     "nombre": "Handover",
+     "puntos": 10,
+     "umbral": 6
+    }
+   ],
+   "prueba": "Caso práctico (case study) calculado sobre la lista de precios",
+   "c": "D2 §2.7.2, §2.9; D4"
+  },
+  "perfiles": [
+   {
+    "original": "Service Manager",
+    "norm": "jefe_proyecto",
+    "cantidad": 1,
+    "c": "D2 §2.6.1"
+   },
+   {
+    "original": "Applications Operations Team Leader",
+    "norm": "jefe_proyecto",
+    "cantidad": 1,
+    "c": "D2 §2.6.1"
+   },
+   {
+    "original": "Applications and Infrastructure Support Team Leader",
+    "norm": "jefe_proyecto",
+    "cantidad": 1,
+    "c": "D2 §2.6.1"
+   },
+   {
+    "original": "Applications Deployment Team Leader",
+    "norm": "jefe_proyecto",
+    "cantidad": 1,
+    "c": "D2 §2.6.1"
+   },
+   {
+    "original": "Databases Administration Team Leader",
+    "norm": "administrador_bd",
+    "cantidad": 1,
+    "c": "D2 §2.6.1"
+   },
+   {
+    "original": "Windows System Administration Team Leader",
+    "norm": "administrador_sistemas",
+    "cantidad": 1,
+    "c": "D2 §2.6.1"
+   }
+  ],
+  "productos": [
+   {
+    "producto": "Red Hat Enterprise Linux 7",
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "cantidad": 210,
+    "unidad": "servidores",
+    "c": "D2 Table 1, §4.3.5"
+   },
+   {
+    "producto": "Microsoft Windows Server 2016",
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "cantidad": 40,
+    "unidad": "servidores",
+    "c": "D2 §4.3.5"
+   },
+   {
+    "producto": "Oracle Database",
+    "fabricante": "Oracle",
+    "tipo": "base_datos",
+    "familia": "datos_analitica_ia",
+    "rol": "entorno_actual",
+    "specs": [
+     [
+      "versiones",
+      "11.2.0.4.0/12.2.0.1.0",
+      ""
+     ]
+    ],
+    "cantidad": 105,
+    "unidad": "bases de datos hosting",
+    "c": "D2 §4.3.5"
+   },
+   {
+    "producto": "MySQL",
+    "fabricante": "Oracle",
+    "inferido": true,
+    "tipo": "base_datos",
+    "familia": "datos_analitica_ia",
+    "rol": "entorno_actual",
+    "specs": [
+     [
+      "versiones",
+      "5.6.36/5.7.17",
+      ""
+     ]
+    ],
+    "cantidad": 8,
+    "unidad": "bases de datos",
+    "c": "D2 §4.3.5"
+   },
+   {
+    "producto": "Microsoft SQL Server",
+    "fabricante": "Microsoft",
+    "tipo": "base_datos",
+    "familia": "datos_analitica_ia",
+    "rol": "entorno_actual",
+    "cantidad": 1,
+    "unidad": "base de datos",
+    "c": "D2 §4.3.5"
+   },
+   {
+    "producto": "Apache HTTP Server",
+    "fabricante": "Apache Software Foundation",
+    "inferido": true,
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "specs": [
+     [
+      "versión",
+      "2.4.x",
+      ""
+     ]
+    ],
+    "cantidad": 41,
+    "unidad": "servidores",
+    "c": "D2 §4.3.5"
+   },
+   {
+    "producto": "Apache Tomcat",
+    "fabricante": "Apache Software Foundation",
+    "inferido": true,
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "specs": [
+     [
+      "versiones",
+      "7.0/8.0/8.5/9.0",
+      ""
+     ]
+    ],
+    "cantidad": 125,
+    "unidad": "servidores",
+    "c": "D2 §4.3.5"
+   },
+   {
+    "producto": "ColdFusion",
+    "fabricante": "Adobe",
+    "inferido": true,
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "specs": [
+     [
+      "versión",
+      "11",
+      ""
+     ]
+    ],
+    "cantidad": 26,
+    "unidad": "servidores",
+    "c": "D2 §4.3.5"
+   },
+   {
+    "producto": "Documentum",
+    "fabricante": "Dell EMC",
+    "inferido": true,
+    "tipo": "software_aplicacion",
+    "familia": "web_portales_contenidos",
+    "rol": "entorno_actual",
+    "specs": [
+     [
+      "versión",
+      "7.3.x",
+      ""
+     ]
+    ],
+    "cantidad": 12,
+    "unidad": "instalaciones",
+    "c": "D2 §4.3.5"
+   },
+   {
+    "producto": "WebLogic",
+    "fabricante": "Oracle",
+    "inferido": true,
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "cantidad": 17,
+    "unidad": "servidores",
+    "c": "D2 §4.3.5"
+   },
+   {
+    "producto": "ProFTPD",
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "specs": [
+     [
+      "versión",
+      "1.3.5",
+      ""
+     ]
+    ],
+    "cantidad": 31,
+    "unidad": "servidores",
+    "c": "D2 §4.3.5"
+   },
+   {
+    "producto": "Amazon AWS (IaaS/PaaS)",
+    "fabricante": "Amazon",
+    "tipo": "plataforma_nube",
+    "familia": "cloud_alojamiento",
+    "rol": "entorno_actual",
+    "c": "D2 §1.4, §4.1"
+   },
+   {
+    "producto": "Ansible",
+    "fabricante": "Red Hat",
+    "inferido": true,
+    "tipo": "herramienta_desarrollo",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "c": "D2 §4.3.5 (AWS IaaS)"
+   },
+   {
+    "producto": "SharePoint",
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "tipo": "software_aplicacion",
+    "familia": "web_portales_contenidos",
+    "rol": "entorno_actual",
+    "c": "D2 §4.3.4"
+   },
+   {
+    "producto": "Confluence",
+    "fabricante": "Atlassian",
+    "inferido": true,
+    "tipo": "software_aplicacion",
+    "familia": "web_portales_contenidos",
+    "rol": "entorno_actual",
+    "c": "D2 §4.3.4"
+   },
+   {
+    "producto": "JIRA",
+    "fabricante": "Atlassian",
+    "inferido": true,
+    "tipo": "herramienta_desarrollo",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "c": "D2 Annex 9"
+   }
+  ],
+  "seguridad": {
+   "cloud": "AWS; posible aumento de uso de nube y otros proveedores",
+   "ia": false
+  },
+  "otros": [
+   [
+    "Fases del FWC: Takeover 3 meses, Pre-Operations 3 meses (sin penalizaciones), Operations, Handover 3 meses",
+    "D2 §4.2"
+   ],
+   [
+    "Precio del takeover no puede exceder 200000 EUR",
+    "D3"
+   ],
+   [
+    "Cobertura: días laborables 07:00-19:00 CET/CEST; guardia 24x7 para aplicaciones críticas",
+    "D2 §4.3.2"
+   ],
+   [
+    "Se permiten subcontratación y freelancing",
+    "D2 §3.1.2"
+   ],
+   [
+    "Valor estimado del FWC: 9100000 EUR en 51 meses",
+    "D2 §1.3"
+   ],
+   [
+    "Repetición de servicios similares hasta 50% del valor original en 3 años mediante procedimiento negociado",
+    "D2 §1.3"
+   ],
+   [
+    "Firma prevista en marzo de 2021; FWC número 10813",
+    "D2 §1.5, §2.12"
+   ],
+   [
+    "Presencia física del personal en el OP en un máximo de 1 hora",
+    "D2 §1.7"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "El número total de CVs exigidos por perfil no queda claro (mínimo 1 y máximo 3 por perfil).",
+   "La tabla de criterios de adjudicación varía entre D2 y D4; se usa la de D4."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 26388,
+  "output_tokens": 2724,
+  "usd": 0.00096,
+  "etapa1": {
+   "in": 1894,
+   "out": 63
+  },
+  "segundos": 16,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}
