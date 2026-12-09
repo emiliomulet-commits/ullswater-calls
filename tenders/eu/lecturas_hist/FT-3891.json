@@ -1,0 +1,273 @@
+{
+ "n": "FT-3891",
+ "version_metodo": "v2.5",
+ "ft_id": "3891",
+ "titulo": "Collection of data and services for the Market Observatory for Energy",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "3891_48827_EN-2 - Tender Specifications.docx_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 16011,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "3891_48826_EN-3 - Draft Service Contract_vf.docx_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "3891_48825_EN-1 - invitation-to-tender-e-submission .docx_ENG_V1.pdf",
+   "plantilla"
+  ]
+ ],
+ "tokens_entrada_est": 18349,
+ "tokens_etapa1_est": 2701,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "datos_analitica_ia",
+   "motivo": "El objeto principal es la adquisición de bases de datos y feeds de información energética, con plataforma online segura y licencias de datos, lo que constituye suministro de datos/licencias digitales.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Adquisición de conjuntos de datos y servicios de información energética (EMOS y non-EMOS) para el Observatorio de los Mercados de la Energía de la DG ENER. Incluye bases de datos relacionales, datos geoespaciales, informes y servicios de asesoramiento sobre mercados energéticos mundiales y europeos.",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "subfamilias": [
+    "web_portales_contenidos"
+   ],
+   "lugar": "Bruselas (DG ENER)",
+   "lotes": [
+    {
+     "n": 1,
+     "titulo": "World hydrocarbon sources [non-EMOS data]",
+     "es": "Dataset relacional global asset-by-asset de la industria upstream de petróleo, gas y carbón, más informes y asesoramiento.",
+     "familia": "datos_analitica_ia",
+     "c": "D1 §2.2.1"
+    },
+    {
+     "n": 2,
+     "titulo": "World low-carbon energy sources [non-EMOS data]",
+     "es": "Dataset relacional global de renovables, tecnologías limpias e inversión, más informes y asesoramiento.",
+     "familia": "datos_analitica_ia",
+     "c": "D1 §2.2.2"
+    },
+    {
+     "n": 3,
+     "titulo": "Energy data on EU trading partners and G20 countries [non-EMOS data]",
+     "es": "Dataset de indicadores socioeconómicos relevantes para los sistemas energéticos de socios comerciales de la UE y G20.",
+     "familia": "datos_analitica_ia",
+     "c": "D1 §2.2.3"
+    },
+    {
+     "n": 4,
+     "titulo": "World energy markets [EMOS data]",
+     "es": "Precios diarios y volúmenes negociados de benchmarks internacionales de energía, más informes de inteligencia de mercado.",
+     "familia": "datos_analitica_ia",
+     "c": "D1 §2.2.4"
+    },
+    {
+     "n": 5,
+     "titulo": "Energy infrastructure [EMOS data]",
+     "es": "Bases de datos geográficas de infraestructura energética de la UE (petróleo, carbón, gas, generación eléctrica y red eléctrica).",
+     "familia": "datos_analitica_ia",
+     "c": "D1 §2.2.5"
+    },
+    {
+     "n": 6,
+     "titulo": "European energy markets – wholesale [EMOS data]",
+     "es": "Precios y volúmenes de mercados mayoristas europeos de gas, electricidad y CO2, más informes de mercado.",
+     "familia": "datos_analitica_ia",
+     "c": "D1 §2.2.6"
+    },
+    {
+     "n": 7,
+     "titulo": "European electricity and natural gas markets – retail [EMOS data]",
+     "es": "Datos de mercados minoristas europeos de electricidad y gas natural.",
+     "familia": "datos_analitica_ia",
+     "c": "D1 §2.2.7"
+    }
+   ]
+  },
+  "valor": {
+   "moneda": "EUR",
+   "forma": "contrato_directo",
+   "max_adjudicatarios": 1,
+   "precio": "precio_fijo",
+   "meses": 12,
+   "renovaciones": 3,
+   "meses_renovacion": 12,
+   "meses_max": 48,
+   "forma_texto": "One year contract with the option to renew up to three times (in total four years maximum)",
+   "c": "D1 portada; D1 §3.4"
+  },
+  "contexto": {
+   "organo": "Comisión Europea",
+   "unidad": "DG ENER, Directorate A - Energy policy, Unit A.4 - Economic analysis and Financial instruments",
+   "programa": "presupuesto_funcionamiento",
+   "nivel": "contrato_aislado",
+   "c": "D1 portada; D1 §2.1"
+  },
+  "seleccion": {
+   "facturacion": 200000,
+   "anios": 2,
+   "c": "D1 §3.2.3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 60,
+   "precio": 40,
+   "umbral_total": 70,
+   "umbral_criterio": 50,
+   "subcriterios": [
+    {
+     "nombre": "Completeness of data",
+     "puntos": 40,
+     "umbral": 60
+    },
+    {
+     "nombre": "Accuracy of data",
+     "puntos": 40,
+     "umbral": 60
+    },
+    {
+     "nombre": "Quality control measures",
+     "puntos": 20,
+     "umbral": 60
+    }
+   ],
+   "formula_precio": "cheapest price / price of tender X * 100 * 40% + total quality score (out of 100) * 60%",
+   "c": "D1 §3.3; D1 §3.4"
+  },
+  "ejecucion": {
+   "presencia": false,
+   "guardias_24x7": false,
+   "sla": "Disponibilidad del sistema 98%; resolución de incidencias en 2 días laborables",
+   "subcontratacion": true,
+   "subcontratacion_max_pct": 0
+  },
+  "productos": [
+   {
+    "producto": "EMOS (Energy Market Observation System)",
+    "tipo": "plataforma_nube",
+    "familia": "datos_analitica_ia",
+    "rol": "entorno_actual",
+    "c": "D1 §2.1"
+   },
+   {
+    "producto": "ArcGIS",
+    "inferido": true,
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "formato",
+      "File Geodatabase",
+      ""
+     ],
+     [
+      "sistema de referencia",
+      "ETRS89",
+      ""
+     ],
+     [
+      "resolución",
+      "1:500000",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D1 §2.3.1; D1 §2.3.4"
+   },
+   {
+    "producto": "Internet Explorer",
+    "inferido": true,
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "version": "9 o superior",
+    "rol": "exigido",
+    "c": "D1 §2.4"
+   },
+   {
+    "producto": "Mozilla Firefox",
+    "inferido": true,
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "version": "17.0.8 o superior",
+    "rol": "exigido",
+    "c": "D1 §2.4"
+   },
+   {
+    "producto": "Microsoft Outlook",
+    "inferido": true,
+    "tipo": "software_aplicacion",
+    "familia": "soporte_usuarios",
+    "version": "14 o superior",
+    "rol": "exigido",
+    "c": "D1 §2.4"
+   }
+  ],
+  "seguridad": {
+   "ia": false
+  },
+  "otros": [
+   [
+    "Subcontratación permitida; identificar subcontratistas con cuota superior al 20%",
+    "D1 §1.5"
+   ],
+   [
+    "Licencia perpetua de uso de los datos exigida por DG ENER",
+    "D1 §2.6.1"
+   ],
+   [
+    "Lista de precios de licencias: 10, 20 y 50 para EMOS y 1, 3 y 5 para non-EMOS",
+    "D1 §2.6.1"
+   ],
+   [
+    "Datos geográficos actualizados al menos dos veces al año",
+    "D1 §2.3.4"
+   ],
+   [
+    "Entrega de datos vía FTP/SFTP o HTTP/HTTPS con acceso restringido",
+    "D1 §2.3.1"
+   ],
+   [
+    "Archivos históricos disponibles al menos 6 meses (diarios/semanales/mensuales)",
+    "D1 §2.3.1"
+   ],
+   [
+    "Compensación financiera si el contratista no respeta las recomendaciones de calidad",
+    "D1 §2.3.1"
+   ],
+   [
+    "Un contrato por lote; cada lote evaluado por separado",
+    "D1 §2.2; D1 §3.4"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "No se indica importe ni valor estimado en los documentos.",
+   "No se especifican tarifas ni precios unitarios.",
+   "La modalidad es servicio de datos, no TI pura; se clasifica como datos_analitica_ia."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 18863,
+  "output_tokens": 1963,
+  "usd": 0.00069,
+  "etapa1": {
+   "in": 2590,
+   "out": 80
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 3328,
+  "segundos": 14,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}
