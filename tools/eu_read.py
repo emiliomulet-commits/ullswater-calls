@@ -10,6 +10,7 @@ boilerplate sections of the tender specifications are cut by their heading; at m
 Spend cap: EU_CAP_USD (estimated with EU_PRICES "in,out" $ per million tokens; the real bill is on the Fluence panel).
 Writes <out>/<n>.json: {"datos": AI answer, "uso": tokens and $, "docs": what was read or skipped, "checks": automatic checks}.
 """
+import collections
 import json
 import os
 import re
@@ -29,7 +30,7 @@ RESERVE = 8000  # kept for price lists and inventories (Guide 11), read after th
 CAP = float(os.environ.get("EU_CAP_USD", "2"))
 PIN, POUT = (float(x) for x in os.environ.get("EU_PRICES", "0.02,0.1581").split(","))
 DRY = os.environ.get("EU_DRY") == "1"
-VERSION = "v2.0"  # method version (tenders/eu/METODO.md); every reading records it
+VERSION = "v2.1"  # method version (tenders/eu/METODO.md); every reading records it
 
 # Guide 3: documents never read (by F&T type or file name)
 SKIP = re.compile(r"declaration|declaraci|honou?r|power of attorney|health and safety|house rul|holiday|letter of intent|checklist|"
@@ -279,7 +280,7 @@ SCOPE = re.compile(r"subject|scope|purpose|object|description|background|context
 def build(entry):
     keep, skipped = triage(entry["docs"])
     keep = lang_dupes(latest_versions(keep, skipped))
-    parts, used, budget, hashes, scope_txt = [], [], MAX_TOK, set(), []
+    parts, used, budget, hashes, scope_txt, all_txt = [], [], MAX_TOK, set(), [], []
     reserve = RESERVE if any(priority(d) == 3 for d in keep) else 0
     for d in keep:
         if priority(d) >= 3:
@@ -308,14 +309,15 @@ def build(entry):
             pr = priority({"f": fname, "tipo": d.get("tipo")})
             if pr == 1:
                 cap = min(cap, CAP_INVITATION)
-            if pr >= 5 and not fname.lower().endswith((".xlsx", ".xls")):
-                cap = min(cap, CAP_ANNEX)
+            if pr >= 5 and TECH_ANNEX.search(fname) and not fname.lower().endswith((".xlsx", ".xls")):
+                cap = min(cap, 2500)  # v2.1: technical annexes held 162 of the product rows with specs in v1.4; 1,500 cut them
             if pr in (2, 2.5):
                 cap = min(cap, 20000)
             if pr == 3:
                 cap = min(budget, 8000)  # price lists and inventories: whole, up to 8,000 tokens
             if pr in (1, 2):
                 scope_txt.append(txt)
+            all_txt.append(txt)
             t = smart_cut(txt, cap)
             code = f"D{len(used) + 1}"
             parts.append(f"=== {code} · {fname} · tipo F&T: {d.get('tipo')} ===\n{t}")
@@ -324,10 +326,28 @@ def build(entry):
     meta = {k: entry.get(k) for k in ("titulo", "comprador", "fecha", "cpv", "url", "valor_ted", "sistema_contratacion_ft")}  # TED numbers look like phone numbers to Fluence's privacy filter
     user = ("METADATOS (TED y portal F&T):\n" + json.dumps(meta, ensure_ascii=False) + "\n\nDOCUMENTOS:\n\n" + "\n\n".join(parts) +
             "\n\nDevuelve el JSON.")
-    return user, used, skipped, stage1_input(entry, scope_txt)
+    return user, used, skipped, stage1_input(entry, scope_txt, all_txt)
 
 
-def stage1_input(entry, texts):
+ITSIG = re.compile(r"\b(web ?site|web platform|online platform|portal|database|data ?base|software|application development|"
+                   r"it system|information system|helpdesk|service desk|hosting|cloud|server|network equipment|licen[cs]es?|"
+                   r"cybersecurity|dashboard|mobile app|digital tool|e-learning platform|crm|erp)\b", re.I)
+
+
+def it_signals(texts):
+    """Rule-based IT signals over ALL the documents read, with one short context each, for the stage-1 classification."""
+    seen, out = collections.Counter(), []
+    for t in texts:
+        for m in ITSIG.finditer(t):
+            k = m.group(1).lower()
+            seen[k] += 1
+            if seen[k] == 1 and len(out) < 12:
+                a = max(0, m.start() - 90)
+                out.append(re.sub(r"\s+", " ", t[a:m.end() + 90]))
+    return seen, out
+
+
+def stage1_input(entry, texts, all_texts=()):
     """Title, F&T description and the scope sections of the invitation and specifications, about 2,000 tokens."""
     out, size = [], 0
     for t in texts:
@@ -346,8 +366,11 @@ def stage1_input(entry, texts):
     if size < 2000 and texts:
         out.append(texts[0][: STAGE1_TOK * 4 - size])
     meta = {k: entry.get(k) for k in ("titulo", "comprador", "cpv")}
+    seen, ctx = it_signals(all_texts)
+    sig = ", ".join(f"{k} ({v})" for k, v in seen.most_common(15)) or "ninguna"
     return (json.dumps(meta, ensure_ascii=False) + "\n\nDESCRIPCIÓN (portal F&T): " + (entry.get("descripcion_ft") or "-") +
-            "\n\nINICIO DEL PLIEGO:\n" + "\n".join(out))
+            "\n\nINICIO DEL PLIEGO:\n" + "\n".join(out) + "\n\nSEÑALES TI EN TODOS LOS DOCUMENTOS (palabra y veces): " + sig +
+            "\nCONTEXTOS:\n- " + "\n- ".join(ctx))
 
 
 def conforms(d):
@@ -430,13 +453,18 @@ def run(list_path, out_dir, shard=0, shards=1):
             alcance, _, _ = ask(FA, repair_json, system1, user1, usage1)
             datos = {"alcance": alcance}
             stop = "etapa1"
-            if alcance.get("clase_ti") in ("ti_nucleo", "ti_parcial"):
+            if alcance.get("clase_ti") in ("ti_nucleo", "ti_parcial", "dudoso"):
+                if alcance.get("clase_ti") == "dudoso":
+                    user = user.replace("METADATOS (TED y portal F&T):\n", 'METADATOS (TED y portal F&T):\n{"clase_dudosa": true}\n', 1)
                 d2, stop, text = ask(FA, repair_json, system, user, usage2)
                 if not conforms(d2):
                     usage2["reintento_esquema"] = 1
                     d2, stop, text = ask(FA, repair_json, system, user + "\n\nRespeta la PLANTILLA: claves y anidamiento exactos; "
                                          "objeto.es es obligatorio.", usage2)
                 normalise(d2)
+                if isinstance(d2, dict) and alcance.get("clase_ti") == "dudoso":  # stage 2 settles the doubtful class with the full reading
+                    alcance["clase_ti"] = d2.pop("clase_ti", None) or "ti_parcial"
+                    alcance["resuelto_en_etapa2"] = True
                 datos.update(d2 if isinstance(d2, dict) else {"error": "respuesta no es un objeto"})
         except Exception as ex:  # noqa: BLE001
             datos, stop = {"error": f"{type(ex).__name__}: {str(ex)[:300]}"}, "error"

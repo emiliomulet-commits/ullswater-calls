@@ -11,6 +11,10 @@ REGLAS
 4. Textos libres en español y cortos. Nombres de productos, perfiles y criterios: tal como aparecen, en su idioma.
 5. Correcciones y respuestas a preguntas prevalecen sobre el pliego.
 6. Responde solo con el JSON, sin ``` ni comentarios.
+7. Si en los METADATOS se indica "clase_dudosa": true, añade al JSON "clase_ti" con el árbol: ti_nucleo (el entregable
+   principal es TI), ti_parcial (hay un lote o entregable TI separado), estudio_digital o no_ti.
+8. ANTES DE RESPONDER, comprueba que has buscado en todos los documentos: facturación mínima, pesos de adjudicación, importe,
+   duración, forma de contrato, programa y TODOS los productos con sus modelos y especificaciones.
 
 PLANTILLA (escribe solo las claves que tengan dato; respeta nombres y anidamiento)
 {"objeto": {"es": "<2 frases: qué se compra y para qué>", "modalidad": "servicios|suministro|mixto|enajenacion",
@@ -58,7 +62,9 @@ QUÉ PONER EN CADA BLOQUE
 - perfiles.norm: jefe_proyecto, analista_negocio, arquitecto, desarrollador, tester, administrador_sistemas,
   administrador_bd, experto_seguridad, cientifico_datos, tecnico_soporte, formador, otro. seniority: junior, medio, senior,
   experto. lugar: intramuros, extramuros, mixto. La lista de precios suele venir vacía: NO inventes tarifas.
-- productos (núcleo comercial de la base: máximo detalle): una fila por producto o tecnología relevante, también lo ya
+- productos (núcleo comercial de la base, LO MÁS IMPORTANTE: máximo detalle; copia TODOS los modelos, referencias y
+  especificaciones técnicas que den el pliego, los anexos técnicos, las listas de precios y los inventarios; no resumas ni
+  agrupes productos distintos): una fila por producto o tecnología relevante, también lo ya
   instalado (rol "entorno_actual"). rol: "exigido", "entorno_actual", "preferido", "o_equivalente" o "mencionado".
   tipo: portatil, sobremesa, estacion_trabajo, tableta, movil, monitor, impresora, periferico, servidor, almacenamiento,
   backup, red, cortafuegos_seguridad_red, audiovisual, videoconferencia, hpc, cuantico, software_sistema, base_datos,
@@ -67,6 +73,8 @@ QUÉ PONER EN CADA BLOQUE
   NUNCA conviertas un sistema operativo, estándar o formato en un producto o marca («iOS» no es «Apple iPhone», «Linux» no
   es «Red Hat», «PDF» no es «Adobe»). Si la marca no está escrita pero el producto la identifica sin duda (SharePoint →
   Microsoft, HEAT → Ivanti), pon "inferido": true; si hay duda, sin fabricante. Especificaciones sin marca: fila sin fabricante.
+  Un sistema desarrollado por el propio organismo (p. ej. una plataforma de la Comisión) no tiene fabricante: va sin
+  fabricante, con su nombre en producto.
   Busca modelos y especificaciones también en listas de precios, inventarios y respuestas a preguntas. Falsos positivos:
   "teams" = equipos, "react" = reaccionar, "office" = oficina salvo Microsoft Office.
 - seguridad: habilitacion (nivel), clasificada (nivel EUCI), cloud (si hay nube y dónde deben estar los datos), ia (true si el
