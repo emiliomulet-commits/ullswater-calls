@@ -1,0 +1,498 @@
+{
+ "n": "075",
+ "version_metodo": "v2.3",
+ "ft_id": "3185ecff-b39e-4928-a893-1149b0276a3d-CN",
+ "titulo": "RecFishing: an electronic system for catch reporting of recreational fisheries",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "Invitation_to_tender_EC-MARE-2024-OP-0003_V1.pdf",
+   "tipo": "Invitation letter",
+   "tokens": 1182,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "Tender Specifications - Part 1 - Administrative Specifications_EC-MARE-2024-OP-0003_V1.pdf",
+   "tipo": "Tender specifications - adm. part",
+   "tokens": 19609,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "Tender Specifications - Part 2 - Technical Specifications_EC-MARE-2024-OP-0003 - F_V1.pdf",
+   "tipo": "Tender specifications",
+   "tokens": 19029,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "Annex 6-Financial tender_EC-MARE-2024-OP-0003_V1.xlsx",
+   "tipo": "Financial offer form",
+   "tokens": 1079,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "Annex 2 - Declaration-of-honour-tenders_EC-MARE-2024-OP-0003_V1.docx",
+   "plantilla"
+  ],
+  [
+   "Annex IV of Draft Contract - Pre-existing rights_EC-MARE-2024-OP-000_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "Draft_contrat-direct-service_EC-MARE-2024-OP-0003_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "Annex III of Draft Contract - VAT_V1.pdf",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 43351,
+ "tokens_etapa1_est": 2681,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "desarrollo_aplicaciones",
+   "motivo": "El objeto principal es desarrollar, migrar a AWS, operar y mantener el sistema electrónico RecFishing, incluyendo apps móviles y servidor central."
+  },
+  "objeto": {
+   "es": "Desarrollo, migración y operación del sistema electrónico RecFishing para la declaración de capturas de la pesca recreativa. Incluye trasladar el servidor central a AWS de la Comisión, crear apps móviles para pescadores e inspectores (iOS y Android) y garantizar la interoperabilidad con apps de terceros y de los Estados miembros.",
+   "modalidad": "servicios",
+   "familia": "desarrollo_aplicaciones",
+   "subfamilias": [
+    "cloud_alojamiento",
+    "infraestructura_operaciones",
+    "datos_analitica_ia"
+   ],
+   "lugar": "instalaciones del contratista, con reuniones en Bruselas o virtuales",
+   "volumen": [
+    {
+     "concepto": "apps móviles que se interfazan con el servidor central",
+     "cantidad": 20,
+     "c": "D3 §1.2 Task 1"
+    },
+    {
+     "concepto": "especies de interés soportadas",
+     "cantidad": 80,
+     "c": "D3 §1.1.2"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 1130000,
+   "moneda": "EUR",
+   "forma": "contrato_directo",
+   "max_adjudicatarios": 1,
+   "precio": "mixto",
+   "meses": 36,
+   "meses_max": 36,
+   "forma_texto": "The procedure will result in the conclusion of a direct contract.",
+   "c": "D2 §1.7, §1.6, §1.8"
+  },
+  "contexto": {
+   "organo": "European Commission, DG MARE - Maritime Affairs and Fisheries",
+   "unidad": "Fisheries Control and Inspections",
+   "nivel": "contrato_aislado",
+   "c": "D1, D2 §1.1"
+  },
+  "seleccion": {
+   "facturacion": 350000,
+   "anios": 2,
+   "referencias": {
+    "numero": 3,
+    "importe": 100000,
+    "anios": 5,
+    "texto": "T1: al menos un proyecto similar de mínimo 100000 EUR en los últimos 5 años; T2: app móvil y plataforma web con mínimo 200000 EUR; T3: al menos dos proyectos de interoperabilidad con mínimo 50000 EUR cada uno"
+   },
+   "equipo": "Project Manager, Expertos en pesca recreativa, Expertos en desarrollo de apps móviles, Expertos en desarrollo web en AWS, IT Quality Assurance Specialist, Business Analyst, IT Architect, IT Operations Manager",
+   "c": "D2 §3.2.2, §3.2.3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 70,
+   "precio": 30,
+   "pesos_en_reapertura": false,
+   "umbral_total": 60,
+   "umbral_criterio": 50,
+   "subcriterios": [
+    {
+     "nombre": "Quality of the methodology to upgrade the Central Server",
+     "puntos": 20,
+     "umbral": 10
+    },
+    {
+     "nombre": "Quality of the methodology to support interfacing apps with Central Server",
+     "puntos": 20,
+     "umbral": 10
+    },
+    {
+     "nombre": "Quality of the methodology to develop the Fisher’s app",
+     "puntos": 20,
+     "umbral": 10
+    },
+    {
+     "nombre": "Quality of the methodology to develop the Inspector’s app",
+     "puntos": 10,
+     "umbral": 5
+    },
+    {
+     "nombre": "Quality of the methodology for operations and support",
+     "puntos": 14,
+     "umbral": 7
+    },
+    {
+     "nombre": "Effectiveness of resource allocation, roles and task scheduling",
+     "puntos": 6,
+     "umbral": 3
+    },
+    {
+     "nombre": "Thoroughness of risk management strategy",
+     "puntos": 6,
+     "umbral": 3
+    },
+    {
+     "nombre": "Quality control measures",
+     "puntos": 4,
+     "umbral": 2
+    }
+   ],
+   "formula_precio": "TS = TQ * 70% + P * 30%; P = (lowest price of all compliant tenders / price of the tender under consideration) x 100",
+   "c": "D2 §3.4, §3.5"
+  },
+  "perfiles": [
+   {
+    "original": "Project Manager",
+    "norm": "jefe_proyecto",
+    "seniority": "senior",
+    "anios": 5,
+    "certificados": [
+     "PM2 o equivalente"
+    ],
+    "unidad": "persona",
+    "cantidad": 1,
+    "lugar": "mixto",
+    "c": "D2 §3.2.3 P1"
+   },
+   {
+    "original": "Experts in Recreational Fisheries",
+    "norm": "otro",
+    "seniority": "medio",
+    "anios": 3,
+    "unidad": "persona",
+    "cantidad": 1,
+    "lugar": "mixto",
+    "c": "D2 §3.2.3 P2"
+   },
+   {
+    "original": "Experts in IT development of Mobile Applications",
+    "norm": "desarrollador",
+    "seniority": "senior",
+    "anios": 5,
+    "titulacion": "titulación superior relevante",
+    "unidad": "persona",
+    "cantidad": 2,
+    "lugar": "mixto",
+    "c": "D2 §3.2.3 P3"
+   },
+   {
+    "original": "Experts in IT development of Web Applications on AWS-based platforms",
+    "norm": "desarrollador",
+    "seniority": "senior",
+    "anios": 5,
+    "titulacion": "titulación superior relevante",
+    "certificados": [
+     "AWS developer certification"
+    ],
+    "unidad": "persona",
+    "cantidad": 1,
+    "lugar": "mixto",
+    "c": "D2 §3.2.3 P4"
+   },
+   {
+    "original": "IT Quality Assurance Specialist",
+    "norm": "tester",
+    "seniority": "medio",
+    "anios": 3,
+    "titulacion": "titulación superior relevante",
+    "unidad": "persona",
+    "cantidad": 1,
+    "lugar": "mixto",
+    "c": "D2 §3.2.3 P5"
+   },
+   {
+    "original": "Business Analyst",
+    "norm": "analista_negocio",
+    "seniority": "senior",
+    "anios": 5,
+    "titulacion": "titulación superior relevante",
+    "unidad": "persona",
+    "cantidad": 1,
+    "lugar": "mixto",
+    "c": "D2 §3.2.3 P6"
+   },
+   {
+    "original": "IT Architect",
+    "norm": "arquitecto",
+    "seniority": "senior",
+    "anios": 5,
+    "unidad": "persona",
+    "cantidad": 1,
+    "lugar": "mixto",
+    "c": "D2 §3.2.3 P7"
+   },
+   {
+    "original": "IT Operations Manager",
+    "norm": "administrador_sistemas",
+    "seniority": "medio",
+    "anios": 3,
+    "unidad": "persona",
+    "cantidad": 1,
+    "lugar": "mixto",
+    "c": "D2 §3.2.3 P8"
+   }
+  ],
+  "ejecucion": {
+   "presencia": true,
+   "horario": "sistema disponible 24/7; mantenimientos fuera de horario laboral",
+   "guardias_24x7": true,
+   "idioma": "inglés",
+   "sla": "downtime inferior a 2 horas; tiempos de respuesta no superiores a 500ms",
+   "subcontratacion": true,
+   "subcontratacion_max_pct": 0
+  },
+  "productos": [
+   {
+    "producto": "RecFishing Central Server",
+    "tipo": "software_aplicacion",
+    "familia": "desarrollo_aplicaciones",
+    "specs": [
+     [
+      "entornos",
+      "4",
+      "unidades"
+     ],
+     [
+      "almacenamiento de claves",
+      "AWS CloudHSM",
+      ""
+     ],
+     [
+      "autenticación",
+      "EU Login (SAML, OpenID)",
+      ""
+     ],
+     [
+      "formatos de exportación",
+      "XLS, CSV, XML",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D3 §1.2 Task 1"
+   },
+   {
+    "fabricante": "Amazon",
+    "inferido": true,
+    "producto": "AWS",
+    "tipo": "plataforma_nube",
+    "familia": "cloud_alojamiento",
+    "specs": [
+     [
+      "entornos",
+      "Test, Acceptance, Pre-Prod, Prod",
+      ""
+     ],
+     [
+      "Infrastructure as Code",
+      "obligatorio",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D3 §1.2 Subtask 1.1"
+   },
+   {
+    "fabricante": "Amazon",
+    "inferido": true,
+    "producto": "AWS CloudHSM",
+    "tipo": "servicio_nube",
+    "familia": "ciberseguridad",
+    "specs": [
+     [
+      "uso",
+      "almacenamiento de claves de cifrado",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D3 §1.2 Subtask 1.1"
+   },
+   {
+    "fabricante": "Heroku",
+    "producto": "Heroku",
+    "tipo": "plataforma_nube",
+    "familia": "cloud_alojamiento",
+    "rol": "entorno_actual",
+    "c": "D3 §1.2 Subtask 1.1"
+   },
+   {
+    "producto": "Fisher’s app",
+    "tipo": "software_aplicacion",
+    "familia": "desarrollo_aplicaciones",
+    "specs": [
+     [
+      "plataformas",
+      "Apple iOS y Android",
+      ""
+     ],
+     [
+      "idiomas",
+      "todas las lenguas oficiales de la UE",
+      ""
+     ],
+     [
+      "análisis de fotos con IA",
+      "Fase 2",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D3 §1.2 Task 3, Annex 5"
+   },
+   {
+    "producto": "Inspector’s app",
+    "tipo": "software_aplicacion",
+    "familia": "desarrollo_aplicaciones",
+    "specs": [
+     [
+      "plataformas",
+      "Apple iOS y Android",
+      ""
+     ],
+     [
+      "funciones",
+      "validación de capturas, certificados de inspección, escaneo QR",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D3 §1.2 Task 4, Annex 6"
+   },
+   {
+    "producto": "data synchronization API",
+    "tipo": "herramienta_desarrollo",
+    "familia": "desarrollo_aplicaciones",
+    "specs": [
+     [
+      "funciones",
+      "carga en tiempo real de registros de pescadores y capturas",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D3 §1.2 Task 2"
+   },
+   {
+    "fabricante": "Atlassian",
+    "inferido": true,
+    "producto": "JIRA",
+    "tipo": "herramienta_desarrollo",
+    "familia": "desarrollo_aplicaciones",
+    "rol": "exigido",
+    "c": "D3 §1.2 Task 5"
+   },
+   {
+    "fabricante": "SonarSource",
+    "inferido": true,
+    "producto": "SonarQube",
+    "tipo": "herramienta_seguridad",
+    "familia": "ciberseguridad",
+    "rol": "exigido",
+    "c": "D3 §1.2 Task 5"
+   },
+   {
+    "fabricante": "Atlassian",
+    "inferido": true,
+    "producto": "BitBucket",
+    "tipo": "herramienta_desarrollo",
+    "familia": "desarrollo_aplicaciones",
+    "rol": "exigido",
+    "c": "D3 §1.2 Task 5"
+   },
+   {
+    "producto": "Europa Analytics",
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "rol": "exigido",
+    "c": "D3 §1.2 Task 5"
+   },
+   {
+    "producto": "Europa Component Library (ECL)",
+    "tipo": "herramienta_desarrollo",
+    "familia": "web_portales_contenidos",
+    "rol": "exigido",
+    "c": "D3 §1.2 Task 5"
+   }
+  ],
+  "seguridad": {
+   "cloud": "AWS, cuentas de la Comisión",
+   "ia": true
+  },
+  "otros": [
+   [
+    "El servidor central está actualmente alojado en Heroku y debe migrarse a AWS",
+    "D3 §1.2 Subtask 1.1"
+   ],
+   [
+    "Pagos intermedios: 30% al mes 6, 30% al mes 16, 20% al mes 26; saldo al mes 36",
+    "D3 §1.3.1"
+   ],
+   [
+    "El sistema debe cumplir OWASP ASVS 4.0.3 nivel L2 y OWASP MASVS v2.1.0",
+    "D3 §1.2 Task 5"
+   ],
+   [
+    "El sistema debe cumplir accesibilidad nivel AA",
+    "D3 §1.2 Task 5"
+   ],
+   [
+    "El contratista debe usar la instancia JIRA de la Comisión",
+    "D3 §1.2 Task 5"
+   ],
+   [
+    "Las licencias de software y el código desarrollado pasan a ser propiedad de la Comisión al final del contrato",
+    "D3 §1.2 Task 5"
+   ],
+   [
+    "El IT Operations Manager debe designarse 3 meses antes de la puesta en producción",
+    "D3 §1.2 Task 5"
+   ],
+   [
+    "Subcontratación permitida; los subcontratistas con cuota superior al 15% deben identificarse",
+    "D2 §2.4.2"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "El importe de referencia T1 difiere entre D2 (100000 EUR) y el anexo 2.1 (250000 EUR).",
+   "No se especifican tarifas ni días estimados en el formulario financiero."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 39702,
+  "output_tokens": 3138,
+  "usd": 0.00129,
+  "etapa1": {
+   "in": 2460,
+   "out": 66
+  },
+  "segundos": 19,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

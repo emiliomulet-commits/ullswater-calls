@@ -1,0 +1,177 @@
+{
+ "n": "031",
+ "version_metodo": "v2.3",
+ "ft_id": "6766",
+ "titulo": "Maintenance and Update of EIGE’s Gender Statistics Tools, Resources and Other Related Services",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "6766_82772_EN-Tender Specifications_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 244,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "6766_82774_EN-ANNEX II to TS_Administrator Guide_ENG_V1.pdf",
+   "tipo": "Annexes",
+   "tokens": 2501,
+   "recortado": true
+  },
+  {
+   "doc": "D3",
+   "fichero": "6766_82773_EN-ANNEX I to TS_Admin_Guide_introd_ENG_V1.pdf",
+   "tipo": "Annexes",
+   "tokens": 2240,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "6766_82771_EN-STANDARD-SUBMISSION-FORMS_ENG_V1.doc",
+   "tipo": "Other Document",
+   "tokens": 0,
+   "recortado": true
+  }
+ ],
+ "saltados": [
+  [
+   "6766_82770_EN-Draft Framework Service Contract LOTS 01-03_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "6766_82769_EN-Draft Framework Service Contract LOT 04_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "6766_82768_EN-Invitation letter_ENG_V1.pdf",
+   "sin_texto"
+  ]
+ ],
+ "tokens_entrada_est": 7414,
+ "tokens_etapa1_est": 1007,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "datos_analitica_ia",
+   "motivo": "El objeto principal es mantener, desarrollar y actualizar la base de datos de estadísticas de género de EIGE, un entregable de datos y sistema de gestión del conocimiento."
+  },
+  "objeto": {
+   "es": "Mantenimiento y actualización de la base de datos de estadísticas de género de EIGE (MongoDB), sus utilidades de carga y metadatos, y los recursos y herramientas asociados. Incluye soporte técnico, gestión de datos y configuración del árbol temático y visualizaciones.",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "subfamilias": [
+    "soporte_usuarios",
+    "desarrollo_aplicaciones"
+   ],
+   "beneficiario": "European Institute for Gender Equality",
+   "lugar": "EIGE (Lituania)"
+  },
+  "valor": {
+   "importe": 2740000,
+   "moneda": "EUR",
+   "c": "METADATOS valor_ted"
+  },
+  "contexto": {
+   "organo": "European Institute for Gender Equality",
+   "nivel": "contrato_aislado",
+   "c": "D1/D3"
+  },
+  "seleccion": {
+   "c": "D4 (pistas)"
+  },
+  "perfiles": [
+   {
+    "original": "Technical skills",
+    "norm": "otro",
+    "certificados": [
+     "Windows Server 2016",
+     "MongoDB",
+     "Robomongo",
+     "C#",
+     "STATA",
+     "XML",
+     "SDMX",
+     "HTML",
+     "Excel"
+    ],
+    "c": "D3 §3"
+   }
+  ],
+  "productos": [
+   {
+    "producto": "MongoDB",
+    "version": "3.4.1",
+    "tipo": "base_datos",
+    "rol": "entorno_actual",
+    "c": "D3 §1.1"
+   },
+   {
+    "producto": "Robomongo",
+    "version": "0.9.0",
+    "tipo": "herramienta_desarrollo",
+    "rol": "entorno_actual",
+    "c": "D3 §1.1"
+   },
+   {
+    "producto": "Windows Server 2016",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D3 §3"
+   },
+   {
+    "producto": "STATA",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D3 §3"
+   },
+   {
+    "producto": "LoadUtil",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 §2.5"
+   }
+  ],
+  "otros": [
+   [
+    "Base de datos MongoDB con más del 80% de datasets procedentes de Eurostat",
+    "D3 §2"
+   ],
+   [
+    "Entornos staging y producción en servidores Windows separados, acceso por VPN y escritorio remoto",
+    "D3 §1.3"
+   ],
+   [
+    "Máquina virtual: 8GB RAM, 2 CPU, disco mínimo 500GB",
+    "D2 §2.2.1"
+   ],
+   [
+    "Utilidades de carga en C# (aplicación de consola)",
+    "D3 §3"
+   ],
+   [
+    "Metadatos en formato ESMS (XML) y SDMX",
+    "D3 §2.1.2"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "El documento D1 aparece vacío o ilegible; faltan detalles de objeto, lotes y criterios de adjudicación.",
+   "No se especifican importe desglosado, duración ni forma de contrato en los documentos legibles.",
+   "No se detallan criterios de adjudicación ni pesos calidad/precio.",
+   "No se confirma si hay lotes."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 8319,
+  "output_tokens": 821,
+  "usd": 0.0003,
+  "etapa1": {
+   "in": 1430,
+   "out": 71
+  },
+  "segundos": 9,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}
