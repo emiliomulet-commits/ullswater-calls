@@ -11,7 +11,7 @@ REGLAS
 4. Textos libres en español y cortos. Nombres de productos, perfiles y criterios: tal como aparecen, en su idioma.
 5. Correcciones y respuestas a preguntas prevalecen sobre el pliego.
 6. Responde solo con el JSON, sin ``` ni comentarios.
-7. Si en los METADATOS se indica "clase_dudosa": true, añade al JSON "clase_ti" con el árbol: ti_nucleo (el entregable
+7. Si en los METADATOS se indica "clase_dudosa": true, añade al JSON "clase_ti" (UN texto, no un objeto) con el árbol: ti_nucleo (el entregable
    principal es TI), ti_parcial (hay un lote o entregable TI separado), estudio_digital o no_ti.
 8. ANTES DE RESPONDER, comprueba que has buscado en todos los documentos: facturación mínima, pesos de adjudicación, importe,
    duración, forma de contrato, programa y TODOS los productos con sus modelos y especificaciones.
@@ -22,8 +22,8 @@ PLANTILLA (escribe solo las claves que tengan dato; respeta nombres y anidamient
    "lotes": [{"n": 1, "titulo": "", "es": "", "familia": "", "valor": 0, "c": ""}],
    "volumen": [{"concepto": "", "cantidad": 0, "c": ""}]},
  "valor": {"importe": 0, "moneda": "EUR", "ampliacion_pct": 0, "forma": "", "max_adjudicatarios": 0, "precio": "",
-   "meses": 0, "renovaciones": 0, "meses_renovacion": 0, "meses_max": 0, "c": ""},
- "contexto": {"organo": "", "unidad": "", "compra_conjunta": "", "en_nombre_de": "", "programa": "", "politica": "",
+   "meses": 0, "renovaciones": 0, "meses_renovacion": 0, "meses_max": 0, "forma_texto": "", "c": ""},
+ "contexto": {"organo": "", "unidad": "", "compra_conjunta": "", "en_nombre_de": "", "programa": "", "programa_texto": "", "politica": "",
    "nivel": "", "tipo_marco": "", "usuarios_marco": "", "edicion": "", "contrato_saliente": "", "relacionadas": [], "c": ""},
  "seleccion": {"facturacion": 0, "facturacion_por_lote": [{"lote": 1, "importe": 0}], "anios": 0, "ratios": [],
    "referencias": {"numero": 0, "importe": 0, "anios": 0, "texto": ""}, "equipo": "", "certificaciones": [], "c": ""},
@@ -48,10 +48,13 @@ QUÉ PONER EN CADA BLOQUE
   competition», «mini-competition» → "marco_reapertura"; varios marcos sin más → "marco_otro"; «service contract», «direct
   contract», «purchase order» sin marco → "contrato_directo". valor.precio: "precio_fijo", "tiempo_medios",
   "precios_unitarios" o "mixto". meses_max = inicial + renovaciones.
+  forma_texto: la frase LITERAL del documento (máximo 15 palabras, en su idioma) que decide la forma; búscala en la sección
+  que describe el contrato (no en cláusulas generales). Sin frase que la justifique, no escribas "forma".
 - contexto: organo (DG, agencia o servicio) y unidad; compra_conjunta (líder y participantes); en_nombre_de (país o entidad
   beneficiaria); programa SOLO si el documento lo nombra, con su nombre oficial en español (Horizonte Europa, Europa Digital,
   Mecanismo Conectar Europa, EU4Health, Erasmus+, Programa Espacial de la UE, Fondo Europeo de Defensa, NDICI-Europa Global,
-  IPA III, LIFE, Programa para el Mercado Único) o "presupuesto_funcionamiento"; nivel: "crea_marco", "pedido_en_marco",
+  IPA III, LIFE, Programa para el Mercado Único) o "presupuesto_funcionamiento", copiando la lista EXACTAMENTE, y en
+  programa_texto la frase literal que lo nombra (máximo 15 palabras); nivel: "crea_marco", "pedido_en_marco",
   "contrato_aislado" o "sistema_dinamico", coherente con valor.forma; tipo_marco: "unico", "cascada" o "reapertura";
   edicion: si es «II», «IV», «Relaunch» o continuación, con la referencia anterior; contrato_saliente si se nombra.
 - seleccion: facturación anual mínima (si cambia por lote, todas en facturacion_por_lote); referencias exigidas; equipo

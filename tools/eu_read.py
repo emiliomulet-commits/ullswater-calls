@@ -30,7 +30,7 @@ RESERVE = 8000  # kept for price lists and inventories (Guide 11), read after th
 CAP = float(os.environ.get("EU_CAP_USD", "2"))
 PIN, POUT = (float(x) for x in os.environ.get("EU_PRICES", "0.02,0.1581").split(","))
 DRY = os.environ.get("EU_DRY") == "1"
-VERSION = "v2.1"  # method version (tenders/eu/METODO.md); every reading records it
+VERSION = "v2.2"  # method version (tenders/eu/METODO.md); every reading records it
 
 # Guide 3: documents never read (by F&T type or file name)
 SKIP = re.compile(r"declaration|declaraci|honou?r|power of attorney|health and safety|house rul|holiday|letter of intent|checklist|"
@@ -462,6 +462,8 @@ def run(list_path, out_dir, shard=0, shards=1):
                     d2, stop, text = ask(FA, repair_json, system, user + "\n\nRespeta la PLANTILLA: claves y anidamiento exactos; "
                                          "objeto.es es obligatorio.", usage2)
                 normalise(d2)
+                if isinstance(d2, dict) and isinstance(d2.get("clase_ti"), dict):  # v2.1 bug: class answered as {"ti_nucleo": false, ...}
+                    d2["clase_ti"] = next((k for k, v in d2["clase_ti"].items() if v is True), None)
                 if isinstance(d2, dict) and alcance.get("clase_ti") == "dudoso":  # stage 2 settles the doubtful class with the full reading
                     alcance["clase_ti"] = d2.pop("clase_ti", None) or "ti_parcial"
                     alcance["resuelto_en_etapa2"] = True
