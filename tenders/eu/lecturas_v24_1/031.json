@@ -1,0 +1,215 @@
+{
+ "n": "031",
+ "version_metodo": "v2.4",
+ "ft_id": "6766",
+ "titulo": "Maintenance and Update of EIGE’s Gender Statistics Tools, Resources and Other Related Services",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "6766_82772_EN-Tender Specifications_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 244,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "6766_82774_EN-ANNEX II to TS_Administrator Guide_ENG_V1.pdf",
+   "tipo": "Annexes",
+   "tokens": 2501,
+   "recortado": true
+  },
+  {
+   "doc": "D3",
+   "fichero": "6766_82773_EN-ANNEX I to TS_Admin_Guide_introd_ENG_V1.pdf",
+   "tipo": "Annexes",
+   "tokens": 2240,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "6766_82771_EN-STANDARD-SUBMISSION-FORMS_ENG_V1.doc",
+   "tipo": "Other Document",
+   "tokens": 0,
+   "recortado": true
+  }
+ ],
+ "saltados": [
+  [
+   "6766_82770_EN-Draft Framework Service Contract LOTS 01-03_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "6766_82769_EN-Draft Framework Service Contract LOT 04_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "6766_82768_EN-Invitation letter_ENG_V1.pdf",
+   "sin_texto"
+  ]
+ ],
+ "tokens_entrada_est": 7414,
+ "tokens_etapa1_est": 1007,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "infraestructura_operaciones",
+   "motivo": "El objeto principal es mantener, desarrollar y actualizar la base de datos y herramientas de EIGE, con instalación de servidores y soporte a su difusión, por lo que el entregable es TI nuclear.",
+   "votos": [
+    "ti_nucleo",
+    "ti_nucleo",
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Mantenimiento y actualización de la base de datos de estadísticas de género de EIGE (Gender Statistics Database) y de sus herramientas y recursos asociados. Incluye la carga y procesamiento de datos y metadatos, la administración de MongoDB y el mantenimiento de las utilidades de carga y de la aplicación web.",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "subfamilias": [
+    "infraestructura_operaciones"
+   ],
+   "lugar": "EIGE (Lituania)"
+  },
+  "valor": {
+   "importe": 2740000,
+   "moneda": "EUR",
+   "c": "METADATOS valor_ted TED"
+  },
+  "contexto": {
+   "organo": "European Institute for Gender Equality (EIGE)",
+   "c": "METADATOS comprador"
+  },
+  "productos": [
+   {
+    "producto": "MongoDB",
+    "version": "3.4.1",
+    "tipo": "base_datos",
+    "rol": "entorno_actual",
+    "c": "D3 §1.1"
+   },
+   {
+    "producto": "Robomongo",
+    "version": "0.9.0",
+    "tipo": "herramienta_desarrollo",
+    "rol": "entorno_actual",
+    "c": "D3 §1.1"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "Windows Server",
+    "version": "2016",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D3 §3"
+   },
+   {
+    "producto": "Máquina virtual (servidor base de datos)",
+    "tipo": "servidor",
+    "specs": [
+     [
+      "Memoria",
+      "8",
+      "GB"
+     ],
+     [
+      "Núcleos CPU",
+      "2",
+      ""
+     ],
+     [
+      "Disco duro mínimo",
+      "500",
+      "GB"
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §2.2.1"
+   },
+   {
+    "producto": "STATA",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D3 §3"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "Microsoft Excel",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D3 §3"
+   },
+   {
+    "producto": "EIGE Load Utilities (console application)",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D3 §2.1.4"
+   },
+   {
+    "producto": "SDMX Converter",
+    "fabricante": "Eurostat",
+    "tipo": "herramienta_desarrollo",
+    "rol": "mencionado",
+    "c": "D3 §2.1.2"
+   },
+   {
+    "producto": "EIGE Gender Statistics Web Application",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 §2.2.2"
+   }
+  ],
+  "seguridad": {
+   "cloud": "",
+   "ia": false
+  },
+  "otros": [
+   [
+    "La base de datos es MongoDB versión 3.4.1 y se gestiona con la herramienta GUI Robomongo 0.9.0",
+    "D3 §1.1"
+   ],
+   [
+    "Se mantienen versiones staging y producción en servidores Windows separados; acceso por VPN segura y escritorio remoto",
+    "D3 §1.3"
+   ],
+   [
+    "Más del 80% de los datasets provienen de Eurostat; el resto de fuentes internacionales y nacionales",
+    "D3 §2"
+   ],
+   [
+    "Cada dataset lleva metadatos de referencia en formato ESMS (XML)",
+    "D3 §2.1.2"
+   ],
+   [
+    "Las utilidades de carga (aplicación de consola) leen ficheros XML de configuración y vuelcan a MongoDB",
+    "D3 §2.1"
+   ],
+   [
+    "Competencias técnicas exigidas: Windows Server 2016, MongoDB/Robomongo, C#, STATA, XML, SDMX, HTML, Excel",
+    "D3 §3"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "D1 (pliego técnico) está en gran parte ilegible, por lo que no se pudieron extraer importe real, duración, criterios de adjudicación ni forma del contrato de los documentos.",
+   "El importe 2.740.000 proviene únicamente de los metadatos TED y no se ha podido confirmar en los documentos.",
+   "No consta en los documentos el régimen de presencia (intramuros/extramuros) ni SLA.",
+   "No se identifican perfiles con tarifas ni certificaciones exigidas en los documentos disponibles."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 11279,
+  "output_tokens": 5656,
+  "usd": 0.00112,
+  "etapa1": {
+   "in": 4365,
+   "out": 2131
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 2560,
+  "segundos": 55,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}
