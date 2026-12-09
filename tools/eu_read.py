@@ -517,9 +517,7 @@ def run(list_path, out_dir, shard=0, shards=1):
             votes = []
             for _ in range(3):  # v2.4: three cheap votes on the class; disagreement between IT and non-IT goes to the full reading
                 a1, _, _ = ask(FA, repair_json, system1, user1, usage1)
-                votes.append(a1 if isinstance(a1, dict) else {})
-                for k in ("input_tokens", "output_tokens"):
-                    usage1[f"sum_{k}"] = usage1.get(f"sum_{k}", 0) + usage1.get(k, 0)
+                votes.append(a1 if isinstance(a1, dict) else {})  # ficha_ai adds each call's tokens to usage1
             classes = [str(v.get("clase_ti")) for v in votes]
             top, n = collections.Counter(classes).most_common(1)[0]
             ti_votes = sum(c in ("ti_nucleo", "ti_parcial", "dudoso") for c in classes)
@@ -554,12 +552,14 @@ def run(list_path, out_dir, shard=0, shards=1):
                 datos.update(d2 if isinstance(d2, dict) else {"error": "respuesta no es un objeto"})
         except Exception as ex:  # noqa: BLE001
             datos, stop = {"error": f"{type(ex).__name__}: {str(ex)[:300]}"}, "error"
-        tin = usage1.get("sum_input_tokens", usage1.get("input_tokens", 0)) + usage2.get("input_tokens", 0)
-        tout = usage1.get("sum_output_tokens", usage1.get("output_tokens", 0)) + usage2.get("output_tokens", 0)
+        tin = usage1.get("input_tokens", 0) + usage2.get("input_tokens", 0)
+        tout = usage1.get("output_tokens", 0) + usage2.get("output_tokens", 0)
         usd = tin / 1e6 * PIN + tout / 1e6 * POUT
         spent += usd
         rec.update({"datos": datos, "checks": checks(datos), "uso": {"input_tokens": tin, "output_tokens": tout, "usd": round(usd, 5),
-                    "etapa1": {"in": usage1.get("sum_input_tokens", 0), "out": usage1.get("sum_output_tokens", 0)},
+                    "etapa1": {"in": usage1.get("input_tokens", 0), "out": usage1.get("output_tokens", 0)},
+                    "usd_fluence": round(usage1.get("usd_reported", 0) + usage2.get("usd_reported", 0), 6),
+                    "cache_tokens": usage1.get("cache_read_input_tokens", 0) + usage2.get("cache_read_input_tokens", 0),
                     "segundos": round(time.time() - t0), "stop": stop, "modelo": os.environ.get("FICHA_MODEL")}})
         dest.write_text(json.dumps(rec, ensure_ascii=False, indent=1))
         print(f"  {datos.get('alcance', {}).get('clase_ti')} in {tin} out {tout} {usd:.4f} $ · acumulado {spent:.3f} $ · checks {rec['checks']}", flush=True)
