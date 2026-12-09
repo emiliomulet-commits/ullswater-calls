@@ -1,0 +1,718 @@
+{
+ "n": "099",
+ "version_metodo": "v2.1",
+ "ft_id": "69b193d7-f301-438d-8be9-726e790a2aca-CN",
+ "titulo": "Acquisition, delivery, installation and hardware and software maintenance of MeluXina-Q quantum computer for EuroHPC Joint Undertaking.",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "EN-Invitation_to_tender_EUROHPC2026OP0007_MeluXina-Q_V1.pdf",
+   "tipo": "Invitation letter",
+   "tokens": 1176,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "Part2_Technical Tender Specifications_Meluxina-Q_FINAL_V1.pdf",
+   "tipo": "Technical specifications",
+   "tokens": 20006,
+   "recortado": true
+  },
+  {
+   "doc": "D3",
+   "fichero": "Part1_Administrative_Tender-specification_MeluXina_Q_final_V1.pdf",
+   "tipo": "Tender specifications - adm. part",
+   "tokens": 19916,
+   "recortado": true
+  },
+  {
+   "doc": "D4",
+   "fichero": "Annex8_Application_Performance_Benchmarks_Meluxina-Q_FINAL_V1.pdf",
+   "tipo": "Other invitation to tender document",
+   "tokens": 0,
+   "recortado": true
+  },
+  {
+   "doc": "D5",
+   "fichero": "Annex7_Technical_Response_Template_Meluxina-Q_FINAL_V1.pdf",
+   "tipo": "Other invitation to tender document",
+   "tokens": 2426,
+   "recortado": true
+  },
+  {
+   "doc": "D6",
+   "fichero": "Annex6_Financial_Reponse_FINAL_V1.xlsx",
+   "tipo": "Financial offer form",
+   "tokens": 538,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "Draft contract_Meluxina Q_Quantum Computer_V1.pdf",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 46431,
+ "tokens_etapa1_est": 3453,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "suministro_hardware",
+   "motivo": "El objeto principal es la adquisición, entrega, instalación y mantenimiento de hardware y software de un ordenador cuántico, con integración en plataformas HPC."
+  },
+  "objeto": {
+   "es": "Adquisición, entrega, instalación y mantenimiento hardware y software del ordenador cuántico MeluXina-Q, incluyendo QPU de espín semiconductor, electrónica de control, criogenia, nodos de acceso cuántico, emulador/simulador y pila software completa. Se integra con los supercomputadores MeluXina y MeluXina-AI para cargas híbridas clásico-cuánticas y se opera durante 4 años.",
+   "modalidad": "mixto",
+   "familia": "infraestructura_operaciones",
+   "subfamilias": [
+    "suministro_hardware",
+    "licencias_software",
+    "datos_analitica_ia",
+    "cloud_alojamiento"
+   ],
+   "lugar": "LuxConnect DC2, 1 Z.A.C Klengbousbierg, L-7795 Bissen, Luxemburgo",
+   "volumen": [
+    {
+     "concepto": "QPU inicial: qubits físicos direccionables",
+     "cantidad": 10,
+     "c": "D2 §2.1 Req_18"
+    },
+    {
+     "concepto": "QPU mid-life: qubits físicos direccionables",
+     "cantidad": 80,
+     "c": "D2 §2.2 Req_41"
+    },
+    {
+     "concepto": "QAN dedicados al Hosting Entity",
+     "cantidad": 2,
+     "c": "D2 §3.2 Req_61"
+    },
+    {
+     "concepto": "QAN adicionales máximos propuestos",
+     "cantidad": 4,
+     "c": "D2 §3.2 Req_67"
+    },
+    {
+     "concepto": "Qubits de simulación state vector mínimos",
+     "cantidad": 32,
+     "c": "D2 §3.4 Req_80"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 11950000,
+   "moneda": "EUR",
+   "forma": "contrato_directo",
+   "max_adjudicatarios": 1,
+   "precio": "mixto",
+   "meses": 60,
+   "meses_max": 60,
+   "c": "D3 §1.7; D3 §1.8; D3 §1.6"
+  },
+  "contexto": {
+   "organo": "European High-Performance Computing Joint Undertaking (EuroHPC JU)",
+   "unidad": "LuxProvide S.A. como Hosting Entity",
+   "en_nombre_de": "Luxemburgo (LuxProvide S.A.)",
+   "programa": "presupuesto_funcionamiento",
+   "nivel": "contrato_aislado",
+   "c": "D3 §1.1; D2 §1.1"
+  },
+  "seleccion": {
+   "facturacion": 1195000,
+   "anios": 2,
+   "referencias": {
+    "numero": 1,
+    "anios": 3,
+    "texto": "Al menos un proyecto de computación cuántica completado en los últimos tres años"
+   },
+   "equipo": "Equipo mínimo de 5 personas cubriendo instalación, calibración y mantenimiento de un ordenador cuántico on-premise",
+   "c": "D3 §3.2.2; D3 §3.2.3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 70,
+   "precio": 30,
+   "umbral_total": 57,
+   "subcriterios": [
+    {
+     "nombre": "Criterion 1: Technical value of the system design",
+     "puntos": 92,
+     "umbral": 37
+    },
+    {
+     "nombre": "Sub-Criterion 1.1: Hardware and performance",
+     "puntos": 37,
+     "umbral": 8
+    },
+    {
+     "nombre": "Sub-Criterion 1.2: Software environment",
+     "puntos": 20,
+     "umbral": 10
+    },
+    {
+     "nombre": "Sub-Criterion 1.3: Data centre integration",
+     "puntos": 15,
+     "umbral": 10
+    },
+    {
+     "nombre": "Sub-Criterion 1.4: Supply-Chain",
+     "puntos": 10,
+     "umbral": 5
+    },
+    {
+     "nombre": "Sub-Criterion 1.5: Delivery and Acceptance Time",
+     "puntos": 10,
+     "umbral": 4
+    },
+    {
+     "nombre": "Criterion 2: Benchmarks evaluation",
+     "puntos": 15,
+     "umbral": 5
+    },
+    {
+     "nombre": "Criterion 3: Quality of services",
+     "puntos": 10,
+     "umbral": 5
+    },
+    {
+     "nombre": "Criterion 4: EU added value",
+     "puntos": 15,
+     "umbral": 10
+    }
+   ],
+   "formula_precio": "Precio 100*(precio más bajo/precio oferta)*0.30 + Calidad 100*(puntuación oferta/mejor puntuación)*0.70",
+   "c": "D3 §3.3.2; D3 Table 3; D3 §3.3.3"
+  },
+  "perfiles": [
+   {
+    "original": "Installation of a quantum computer on premise",
+    "norm": "otro",
+    "unidad": "persona",
+    "cantidad": 1,
+    "lugar": "intramuros",
+    "c": "D3 §3.2.3 T2"
+   },
+   {
+    "original": "Calibration of a quantum computer on premise",
+    "norm": "otro",
+    "unidad": "persona",
+    "cantidad": 1,
+    "lugar": "intramuros",
+    "c": "D3 §3.2.3 T2"
+   },
+   {
+    "original": "Maintenance of a quantum computer on premise",
+    "norm": "otro",
+    "unidad": "persona",
+    "cantidad": 1,
+    "lugar": "intramuros",
+    "c": "D3 §3.2.3 T2"
+   }
+  ],
+  "ejecucion": {
+   "presencia": true,
+   "idioma": "inglés",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "producto": "Quantum Processing Unit (QPU) de qubits de espín semiconductor",
+    "tipo": "hpc",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "qubits físicos direccionables iniciales",
+      "10",
+      "qubits"
+     ],
+     [
+      "qubits físicos direccionables mid-life",
+      "80",
+      "qubits"
+     ],
+     [
+      "entrelazamiento mínimo inicial",
+      "4",
+      "qubits"
+     ],
+     [
+      "entrelazamiento vecinos próximos mid-life",
+      "20",
+      "qubits"
+     ],
+     [
+      "quantum volume mínimo",
+      "32",
+      ""
+     ],
+     [
+      "T1 medio mínimo",
+      "100",
+      "ms"
+     ],
+     [
+      "T2* medio mínimo",
+      "25",
+      "µs"
+     ],
+     [
+      "fidelidad media puerta 1 qubit mínima",
+      "99",
+      "%"
+     ],
+     [
+      "fidelidad media puerta 2 qubits mínima",
+      "99",
+      "%"
+     ],
+     [
+      "fidelidad de lectura media mínima",
+      "97",
+      "%"
+     ],
+     [
+      "fidelidad de preparación de estado mínima",
+      "97",
+      "%"
+     ],
+     [
+      "velocidad media puerta 1 qubit máxima",
+      "1",
+      "µs"
+     ],
+     [
+      "velocidad media puerta 2 qubits máxima",
+      "1",
+      "µs"
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "sistema",
+    "rol": "exigido",
+    "lote": 1,
+    "c": "D2 §2.1 Req_17-Req_38; D2 §2.2 Req_41-Req_43"
+   },
+   {
+    "producto": "Criostato/criocooler con compresor y control de temperatura",
+    "tipo": "otro",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "monitorización y alertas configurables",
+      "requerido",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "lote": 1,
+    "c": "D2 §3.1 Req_55; D2 §4.4 Req_112"
+   },
+   {
+    "producto": "Quantum Access Node (QAN) servidor CPU-only",
+    "tipo": "servidor",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "núcleos físicos mínimos por servidor",
+      "64",
+      "cores"
+     ],
+     [
+      "RAM mínima por servidor",
+      "256",
+      "GiB"
+     ],
+     [
+      "almacenamiento local neto mínimo",
+      "6",
+      "TiB"
+     ],
+     [
+      "RAID hardware con cifrado en reposo",
+      "requerido",
+      ""
+     ],
+     [
+      "enlaces redundantes",
+      "100",
+      "Gb/s"
+     ],
+     [
+      "SR-IOV",
+      "requerido",
+      ""
+     ],
+     [
+      "acceso out-of-band",
+      "requerido",
+      ""
+     ]
+    ],
+    "cantidad": 2,
+    "unidad": "servidor",
+    "rol": "exigido",
+    "lote": 1,
+    "c": "D2 §3.2 Req_61-Req_65; D2 nota 10"
+   },
+   {
+    "producto": "Switches de red front-end y out-of-band",
+    "tipo": "red",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "VXLAN",
+      "nativo",
+      ""
+     ],
+     [
+      "EVPN",
+      "nativo",
+      ""
+     ],
+     [
+      "BGP",
+      "nativo",
+      ""
+     ],
+     [
+      "OSPF",
+      "nativo",
+      ""
+     ],
+     [
+      "MLAG/vPC",
+      "nativo",
+      ""
+     ],
+     [
+      "VRF",
+      "nativo",
+      ""
+     ],
+     [
+      "conexión front-end mínima",
+      "100",
+      "GbE"
+     ],
+     [
+      "transceptores 100GbE",
+      "100G-LR4",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "lote": 1,
+    "c": "D2 §3.3 Req_69-Req_77"
+   },
+   {
+    "producto": "Emulador/simulador cuántico",
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "qubits simulados state vector mínimos",
+      "32",
+      "qubits"
+     ],
+     [
+      "tiempo simulación circuito aleatorio 32x32",
+      "10",
+      "minutos"
+     ],
+     [
+      "modelo de ruido del QPU físico",
+      "requerido",
+      ""
+     ],
+     [
+      "cuQuantum/CUDA-Q",
+      "deseable",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "lote": 1,
+    "c": "D2 §3.4 Req_79-Req_82; D2 §4.6 Req_127"
+   },
+   {
+    "producto": "Sistema operativo Linux empresarial (RHEL, Rocky Linux o Ubuntu LTS)",
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "actualización a nueva versión mayor durante el contrato",
+      "1",
+      "upgrade"
+     ],
+     [
+      "imágenes reproducibles declarativas",
+      "requerido",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "lote": 1,
+    "c": "D2 §4.2 Req_97-Req_100"
+   },
+   {
+    "producto": "Software de control y calibración automática del ordenador cuántico",
+    "tipo": "software_aplicacion",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "base de datos de calibración versionada y auditable",
+      "requerido",
+      ""
+     ],
+     [
+      "API de calibración con RBAC e integración RedHat IdM/Keycloak",
+      "requerido",
+      ""
+     ],
+     [
+      "rollback automático a última calibración validada",
+      "requerido",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "lote": 1,
+    "c": "D2 §4.3 Req_102-Req_110"
+   },
+   {
+    "producto": "API de ejecución de circuitos cuánticos",
+    "tipo": "herramienta_desarrollo",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "OpenQASM",
+      "v2 o superior",
+      ""
+     ],
+     [
+      "Qiskit",
+      "v2.2 o superior",
+      ""
+     ],
+     [
+      "Cirq",
+      "v1.6.1 o superior",
+      ""
+     ],
+     [
+      "Pennylane",
+      "v0.43 o superior",
+      ""
+     ],
+     [
+      "Q#",
+      "compatible",
+      ""
+     ],
+     [
+      "usuarios concurrentes",
+      "cientos",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "lote": 1,
+    "c": "D2 §4.6 Req_120-Req_128"
+   },
+   {
+    "producto": "Plataforma de diseño y síntesis de algoritmos cuánticos",
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "despliegue on-premises",
+      "requerido",
+      ""
+     ],
+     [
+      "multi-tenancy seguro",
+      "requerido",
+      ""
+     ],
+     [
+      "import/export OpenQASM",
+      "2.x o superior",
+      ""
+     ],
+     [
+      "optimización de profundidad, puertas y qubits",
+      "requerido",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "lote": 1,
+    "c": "D2 §4.8 Req_138-Req_149"
+   },
+   {
+    "producto": "Software de gestión de recursos y planificación de tareas cuánticas",
+    "tipo": "software_aplicacion",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "API de acceso y presupuestos de cómputo",
+      "requerido",
+      ""
+     ],
+     [
+      "API de envío, ejecución, cancelación y estado",
+      "requerido",
+      ""
+     ],
+     [
+      "RBAC de tareas",
+      "requerido",
+      ""
+     ],
+     [
+      "planificación avanzada con QoS y fair-sharing",
+      "deseable",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "lote": 1,
+    "c": "D2 §4.9 Req_151-Req_156"
+   },
+   {
+    "producto": "Red Hat IdM",
+    "fabricante": "Red Hat",
+    "inferido": true,
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "lote": 1,
+    "c": "D2 §4.1 Req_93"
+   },
+   {
+    "producto": "Keycloak",
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "lote": 1,
+    "c": "D2 §4.1 Req_93"
+   },
+   {
+    "producto": "MeluXina",
+    "tipo": "hpc",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "lote": 1,
+    "c": "D2 §1.1"
+   },
+   {
+    "producto": "MeluXina-AI",
+    "tipo": "hpc",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "lote": 1,
+    "c": "D2 §1.1"
+   },
+   {
+    "producto": "Munich Quantum Software Stack (MQSS) QDMI",
+    "tipo": "herramienta_desarrollo",
+    "familia": "datos_analitica_ia",
+    "rol": "preferido",
+    "lote": 1,
+    "c": "D2 §4.4 Req_115"
+   },
+   {
+    "producto": "MQT (Munich Quantum Toolkit)",
+    "tipo": "herramienta_desarrollo",
+    "familia": "datos_analitica_ia",
+    "rol": "preferido",
+    "lote": 1,
+    "c": "D2 §4.7 Req_136"
+   },
+   {
+    "producto": "Slurm",
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "lote": 1,
+    "c": "D2 §4.10 Req_158"
+   },
+   {
+    "producto": "Flux",
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "lote": 1,
+    "c": "D2 §4.10 Req_158"
+   },
+   {
+    "producto": "Kubernetes",
+    "tipo": "plataforma_nube",
+    "familia": "cloud_alojamiento",
+    "rol": "entorno_actual",
+    "lote": 1,
+    "c": "D2 §4.10 Req_158"
+   }
+  ],
+  "seguridad": {
+   "habilitacion": "security clearance posible para personal en casos excepcionales",
+   "cloud": "plataforma de algoritmos desplegada on-premises",
+   "ia": true,
+   "restriccion_origen": "participación limitada a entidades establecidas en Estados miembros y EEA EFTA asociados al Programa Europa Digital, miembros de EuroHPC JU y no controladas desde terceros países"
+  },
+  "otros": [
+   [
+    "El contrato incluye adaptación de salas de cálculo para alojar, alimentar y refrigerar el equipo",
+    "D2 §1"
+   ],
+   [
+    "Mid-life upgrade obligatorio de la QPU dentro del contrato",
+    "D2 §2.2 Req_40-Req_41"
+   ],
+   [
+    "Tareas críticas no subcontratables: diseño y ensamblaje, validación, instalación, documentación y soporte, diseño de software y API, I+D, integración y gestión de proyecto",
+    "D3 §2.4.2 Table 1"
+   ],
+   [
+    "Plazo de entrega del sistema principal ≤12 meses desde la firma (VHC)",
+    "D3 Table 6 Sub-Criterion 1.5"
+   ],
+   [
+    "Plazo de entrega de subsistemas habilitantes ≤9 meses desde la firma (VHC)",
+    "D3 Table 6 Sub-Criterion 1.5"
+   ],
+   [
+    "La Comisión financia hasta el 50% de los costes de adquisición, integración y operación",
+    "D3 §1.1"
+   ],
+   [
+    "EuroHPC JU será propietario del ordenador cuántico",
+    "D3 §1.1"
+   ],
+   [
+    "Variantes no permitidas",
+    "D3 §1.4"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "El anexo de benchmarks (D4) está vacío en los documentos facilitados.",
+   "No se detallan modelos concretos de servidores, switches ni criostato; solo especificaciones mínimas.",
+   "No se especifican tarifas ni precios unitarios; el formulario financiero está en blanco."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 43325,
+  "output_tokens": 4139,
+  "usd": 0.00152,
+  "etapa1": {
+   "in": 3148,
+   "out": 72
+  },
+  "segundos": 25,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

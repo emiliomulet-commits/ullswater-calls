@@ -1,0 +1,207 @@
+{
+ "n": "031",
+ "version_metodo": "v2.1",
+ "ft_id": "6766",
+ "titulo": "Maintenance and Update of EIGE’s Gender Statistics Tools, Resources and Other Related Services",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "6766_82772_EN-Tender Specifications_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 244,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "6766_82774_EN-ANNEX II to TS_Administrator Guide_ENG_V1.pdf",
+   "tipo": "Annexes",
+   "tokens": 2501,
+   "recortado": true
+  },
+  {
+   "doc": "D3",
+   "fichero": "6766_82773_EN-ANNEX I to TS_Admin_Guide_introd_ENG_V1.pdf",
+   "tipo": "Annexes",
+   "tokens": 2240,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "6766_82771_EN-STANDARD-SUBMISSION-FORMS_ENG_V1.doc",
+   "tipo": "Other Document",
+   "tokens": 0,
+   "recortado": true
+  }
+ ],
+ "saltados": [
+  [
+   "6766_82770_EN-Draft Framework Service Contract LOTS 01-03_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "6766_82769_EN-Draft Framework Service Contract LOT 04_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "6766_82768_EN-Invitation letter_ENG_V1.pdf",
+   "sin_texto"
+  ]
+ ],
+ "tokens_entrada_est": 7249,
+ "tokens_etapa1_est": 1007,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "datos_analitica_ia",
+   "motivo": "El objeto principal es mantener, desarrollar y actualizar la base de datos de estadísticas de género de EIGE, un entregable de software/datos con instalación en servidor."
+  },
+  "objeto": {
+   "es": "Mantenimiento y actualización de la base de datos de estadísticas de género de EIGE y de sus herramientas y recursos asociados. Incluye mantenimiento de la base MongoDB, carga y actualización de datos y metadatos, y mantenimiento de las utilidades de carga y de la configuración XML.",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "subfamilias": [
+    "desarrollo_aplicaciones",
+    "infraestructura_operaciones"
+   ],
+   "beneficiario": "European Institute for Gender Equality",
+   "lugar": "EIGE"
+  },
+  "valor": {
+   "importe": 2740000,
+   "moneda": "EUR",
+   "c": "METADATOS valor_ted"
+  },
+  "contexto": {
+   "organo": "European Institute for Gender Equality",
+   "nivel": "contrato_aislado",
+   "c": "D1"
+  },
+  "seleccion": {
+   "certificaciones": [],
+   "c": "D3 §3"
+  },
+  "perfiles": [
+   {
+    "original": "Technical skills",
+    "norm": "otro",
+    "certificados": [
+     "Windows Server 2016",
+     "MongoDB",
+     "Robomongo",
+     "C#",
+     "STATA",
+     "XML",
+     "SDMX",
+     "HTML",
+     "Excel"
+    ],
+    "c": "D3 §3"
+   }
+  ],
+  "productos": [
+   {
+    "producto": "MongoDB",
+    "version": "3.4.1",
+    "tipo": "base_datos",
+    "familia": "datos_analitica_ia",
+    "rol": "entorno_actual",
+    "c": "D3 §1.1"
+   },
+   {
+    "producto": "Robomongo",
+    "version": "0.9.0",
+    "tipo": "herramienta_desarrollo",
+    "familia": "datos_analitica_ia",
+    "rol": "entorno_actual",
+    "c": "D3 §1.1"
+   },
+   {
+    "producto": "Windows Server 2016",
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "specs": [
+     [
+      "memoria",
+      "8",
+      "GB"
+     ],
+     [
+      "núcleos CPU",
+      "2",
+      "unidad"
+     ],
+     [
+      "disco duro mínimo",
+      "500",
+      "GB"
+     ]
+    ],
+    "c": "D2 §2.2.1"
+   },
+   {
+    "producto": "STATA",
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "rol": "entorno_actual",
+    "c": "D3 §2.1.2"
+   },
+   {
+    "producto": "SDMX converter",
+    "fabricante": "Eurostat",
+    "tipo": "herramienta_desarrollo",
+    "familia": "datos_analitica_ia",
+    "rol": "entorno_actual",
+    "c": "D3 §2.1.2"
+   },
+   {
+    "producto": "EIGE LoadUtil",
+    "tipo": "software_aplicacion",
+    "familia": "desarrollo_aplicaciones",
+    "rol": "entorno_actual",
+    "c": "D2 §2.5"
+   }
+  ],
+  "seguridad": {
+   "cloud": "",
+   "ia": false
+  },
+  "otros": [
+   [
+    "La base de datos se aloja en servidores Windows separados de staging y producción, acceso por VPN segura y escritorio remoto",
+    "D3 §1.3"
+   ],
+   [
+    "Más del 80% de los datasets proceden de Eurostat",
+    "D3 §2"
+   ],
+   [
+    "Los datos se cargan mediante XML o SDMX y utilidades de consola",
+    "D3 §2.1.2"
+   ],
+   [
+    "Los metadatos de referencia siguen el estándar ESMS del Sistema Estadístico Europeo",
+    "D3 §2"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "D1 ilegible: no se han podido extraer objeto, lotes, criterios de adjudicación ni plazos del pliego técnico.",
+   "No consta duración, forma de contrato ni pesos de adjudicación en los documentos legibles.",
+   "No se especifican perfiles ni cantidades de personal."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 8127,
+  "output_tokens": 998,
+  "usd": 0.00032,
+  "etapa1": {
+   "in": 1430,
+   "out": 73
+  },
+  "segundos": 8,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}
