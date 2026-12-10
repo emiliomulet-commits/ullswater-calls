@@ -1,0 +1,233 @@
+{
+ "n": "55245-2017",
+ "version_metodo": "v2.5.1",
+ "ft_id": "2189",
+ "titulo": "Poland-Warsaw: Maintenance contract for HP/Cisco equipment",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "2189_26606_EN-Invitation 998_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1147,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "2189_26607_EN-Annex I - Tender Specification__ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 6481,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "2189_26613_EN-GTC ITC_ENG_V1.pdf",
+   "tipo": "Annexes",
+   "tokens": 27157,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "2189_26612_EN-Annex VI_Financial proposal_OP_998_2017_AG_ENG_V1.xlsx",
+   "tipo": "Price Schedule",
+   "tokens": 270,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "2189_26611_EN-Annex V_draft contract_998_2016_AG_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "2189_26610_EN-Annex IV - Declaration_ENG_V1.pdf",
+   "plantilla"
+  ],
+  [
+   "2189_26609_EN-Annex III Tender Submission Form_ENG_V1.pdf",
+   "plantilla"
+  ],
+  [
+   "2189_26608_EN-Annex II ToR part B and part A_ENG_V1.pdf",
+   "sin_texto"
+  ]
+ ],
+ "tokens_entrada_est": 37468,
+ "tokens_etapa1_est": 3093,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "infraestructura_operaciones",
+   "motivo": "Contrato de mantenimiento de equipos HP/Cisco en el centro de datos de Frontex, servicio TI de infraestructura.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Contrato de mantenimiento de los equipos HP y Cisco del centro de datos de Frontex, con un SLA definido por el licitador. Incluye la posibilidad de adquirir equipos HP/Cisco adicionales durante la ejecución.",
+   "modalidad": "servicios",
+   "familia": "infraestructura_operaciones",
+   "subfamilias": [
+    "suministro_hardware"
+   ],
+   "lugar": "Frontex Data Centre, Varsovia (Polonia)",
+   "volumen": [
+    {
+     "concepto": "duración inicial",
+     "cantidad": 12,
+     "c": "D4 fila 1"
+    },
+    {
+     "concepto": "duración de la extensión",
+     "cantidad": 12,
+     "c": "D4 fila 2"
+    }
+   ]
+  },
+  "valor": {
+   "moneda": "EUR",
+   "forma": "marco_unico",
+   "max_adjudicatarios": 1,
+   "precio": "precio_fijo",
+   "meses": 12,
+   "renovaciones": 1,
+   "meses_renovacion": 12,
+   "meses_max": 24,
+   "forma_texto": "The envisaged contract is a single framework contract",
+   "c": "D2 §II.1.2, §II.1.4"
+  },
+  "contexto": {
+   "organo": "Frontex - European Border and Coast Guard Agency",
+   "unidad": "Procurement Team",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "c": "D1 §1, §3; D2 §II.1.2"
+  },
+  "seleccion": {
+   "ratios": [
+    {
+     "descripcion": "facturación en servicios similares respecto al importe anual total",
+     "porcentaje": 30,
+     "c": "D2 §III.4.2 a)"
+    }
+   ],
+   "referencias": {
+    "numero": 2,
+    "importe": 100000,
+    "anios": 2,
+    "texto": "mínimo 2 cartas de referencia de clientes distintos, sobre contratos de valor neto superior a 100000 EUR, en 2015-2016 o 2014-2015",
+    "c": "D2 §III.4.3 b)"
+   },
+   "equipo": "experiencia mínima de dos años en servicios similares; lista de servicios prestados directamente y subcontratados",
+   "c": "D2 §III.4.2, §III.4.3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 50,
+   "precio": 50,
+   "pesos_en_reapertura": false,
+   "umbral_criterio": 70,
+   "subcriterios": [
+    {
+     "nombre": "Service Level Agreement compliance",
+     "puntos": 100,
+     "umbral": 70
+    },
+    {
+     "nombre": "Price for 1-year period of services",
+     "puntos": 100
+    }
+   ],
+   "formula_precio": "(the Lowest Price / the Evaluated Price) * Maximum Points",
+   "prueba": "SLA: (the Evaluated Score / the Highest Score) * Maximum Points; oferta con SLA inferior a 70 puntos excluida",
+   "c": "D2 §III.6.1, §III.6.2"
+  },
+  "ejecucion": {
+   "presencia": true,
+   "horario": "Normal working hours (8:00-20:00) y Extended working hours según contrato",
+   "idioma": "inglés (preferible) o cualquier lengua oficial de la UE",
+   "sla": "SLA a proponer por el contratista en su oferta técnica; mínimo 70 puntos",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "fabricante": "HP",
+    "producto": "equipos HP del centro de datos",
+    "tipo": "servidor",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "cantidad": 0,
+    "unidad": "equipo",
+    "c": "D2 §II.1.1"
+   },
+   {
+    "fabricante": "Cisco",
+    "producto": "equipos Cisco del centro de datos",
+    "tipo": "red",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "cantidad": 0,
+    "unidad": "equipo",
+    "c": "D2 §II.1.1"
+   }
+  ],
+  "otros": [
+   [
+    "El precio del segundo año no se evalúa y no puede ser superior al del primer año",
+    "D4"
+   ],
+   [
+    "El precio propuesto debe cubrir todos los costes, incluidos viajes, alojamiento y dietas",
+    "D4"
+   ],
+   [
+    "Frontex está exenta de IVA; el importe de IVA no se tiene en cuenta en la evaluación financiera",
+    "D2 §II.2.1"
+   ],
+   [
+    "Posible adaptación del contrato si Frontex adquiere equipos HP/Cisco adicionales",
+    "D2 §II.2.1"
+   ],
+   [
+    "Subcontratación permitida indicando subcontratistas y alcance; responsabilidad plena del contratista principal",
+    "D2 §I.6"
+   ],
+   [
+    "Mantenimiento in situ en 4 horas, reducido a 2 horas en caso de servidor bloqueado",
+    "D3 §6.3.1"
+   ],
+   [
+    "Mantenimiento de los productos al menos 5 años desde la firma del albarán",
+    "D3 §2.6.1"
+   ],
+   [
+    "Apertura de ofertas el 21 de marzo de 2017 a las 11:00 en Varsovia",
+    "D2 §III.1"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "El pliego no detalla modelos ni cantidades concretas de los equipos HP/Cisco a mantener.",
+   "El importe del contrato no figura en los documentos.",
+   "El SLA concreto se deja a propuesta del licitador; solo se fija el umbral de 70 puntos."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 35047,
+  "output_tokens": 1389,
+  "usd": 0.00156,
+  "usd_lista": 0.00092,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 2948,
+   "out": 61
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 21,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}
