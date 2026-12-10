@@ -1,0 +1,325 @@
+{
+ "n": "FT-3380",
+ "version_metodo": "v2.5.1",
+ "ft_id": "3380",
+ "titulo": "Service contract for the calibration and maintenance of electronic dosimeters and maintenance of associated hardware and software, including supply of spare parts for replacement",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "3380_42700_EN-revised invitation letter.docx_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1325,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "3380_42058_EN-Invitation letter.doc_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1158,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "3380_42060_EN-Tender specifications_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 9281,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "3380_42061_EN-Draft contract_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "3380_42059_EN-eSubmission application guide_ENG_V1.pdf",
+   "plantilla"
+  ]
+ ],
+ "tokens_entrada_est": 14173,
+ "tokens_etapa1_est": 1897,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "infraestructura_operaciones",
+   "motivo": "El contrato incluye mantenimiento y actualización del sistema de registro de dosímetros (lectores, servidor Oracle, software y base de datos), además del suministro de hardware.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Contrato de servicios para la calibración y mantenimiento de dosímetros electrónicos personales (EPD) de la flota de la Comisión, así como el mantenimiento del hardware y software del sistema de registro de dosis, con suministro de repuestos y dosímetros de sustitución. Incluye también la opción de compra de nuevos lectores remotos de EPD.",
+   "modalidad": "mixto",
+   "familia": "soporte_usuarios",
+   "subfamilias": [
+    "suministro_hardware",
+    "licencias_software"
+   ],
+   "beneficiario": "European Commission, Directorate-General for Energy, Health Protection Sector",
+   "lugar": "Luxemburgo (sede de la Comisión) y locales del contratista",
+   "volumen": [
+    {
+     "concepto": "EPD en uso calibrados anualmente",
+     "cantidad": 270,
+     "c": "D3 §2.2"
+    },
+    {
+     "concepto": "EPD máximos por lote bimestral",
+     "cantidad": 45,
+     "c": "D3 §2.2.1"
+    },
+    {
+     "concepto": "EPD de sustitución (opción)",
+     "cantidad": 50,
+     "c": "D3 §2.2.2"
+    },
+    {
+     "concepto": "lectores remotos nuevos (opción)",
+     "cantidad": 2,
+     "c": "D3 §2.2.3"
+    },
+    {
+     "concepto": "lectores de dosímetros existentes",
+     "cantidad": 4,
+     "c": "D3 §2.2.3"
+    },
+    {
+     "concepto": "puestos de trabajo cliente",
+     "cantidad": 2,
+     "c": "D3 §2.2.3"
+    }
+   ]
+  },
+  "valor": {
+   "moneda": "EUR",
+   "forma": "contrato_directo",
+   "precio": "precios_unitarios",
+   "meses": 48,
+   "meses_max": 48,
+   "c": "D3 §2.4"
+  },
+  "contexto": {
+   "organo": "European Commission",
+   "unidad": "Directorate-General for Energy, Directorate D – Nuclear Energy, Safety and ITER, Health Protection Sector",
+   "nivel": "contrato_aislado",
+   "c": "D1; D3 §2.1"
+  },
+  "seleccion": {
+   "facturacion": 100000,
+   "anios": 2,
+   "c": "D3 §4.2.3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 100,
+   "precio": 0,
+   "subcriterios": [
+    {
+     "nombre": "Quality of the proposed methodology",
+     "puntos": 50,
+     "umbral": 50
+    },
+    {
+     "nombre": "Dose registration and recording",
+     "puntos": 20,
+     "umbral": 50
+    },
+    {
+     "nombre": "User friendliness",
+     "puntos": 10,
+     "umbral": 50
+    },
+    {
+     "nombre": "Robustness and durability",
+     "puntos": 20,
+     "umbral": 50
+    },
+    {
+     "nombre": "Organisation of the work and resources",
+     "puntos": 30,
+     "umbral": 50
+    },
+    {
+     "nombre": "Quality control measures",
+     "puntos": 20,
+     "umbral": 50
+    }
+   ],
+   "formula_precio": "Score = total quality score (out of 100) / price of tender P; P = (900*P1)+(180*P2)+(200*P3)+(200*P4)+(50*P5)+(24*P6)+(4*P7)+(2*P8)+(P9)+(P10)",
+   "prueba": "mínimo 50% en cada criterio y subcriterio y mínimo 70% en total",
+   "c": "D3 §4.3; D3 §4.4"
+  },
+  "productos": [
+   {
+    "fabricante": "Mirion Technologies (MGP Instruments)",
+    "producto": "Electronic personal dosimeter",
+    "modelo": "DMC 2000 S",
+    "tipo": "otro",
+    "familia": "dosimetría",
+    "rol": "entorno_actual",
+    "cantidad": 0,
+    "c": "D3 §2.1"
+   },
+   {
+    "fabricante": "Mirion Technologies (MGP Instruments)",
+    "producto": "Electronic personal dosimeter",
+    "modelo": "DMC 2000 GN",
+    "tipo": "otro",
+    "familia": "dosimetría",
+    "rol": "entorno_actual",
+    "c": "D3 §2.1"
+   },
+   {
+    "producto": "Replacement electronic personal dosimeter (gamma y neutrones)",
+    "tipo": "otro",
+    "familia": "dosimetría",
+    "specs": [
+     [
+      "norma",
+      "IEC 61526",
+      ""
+     ],
+     [
+      "memoria interna",
+      "30",
+      "días"
+     ],
+     [
+      "autonomía batería",
+      ">6",
+      "meses"
+     ],
+     [
+      "caracteres nombre trabajador",
+      "8",
+      ""
+     ],
+     [
+      "medición",
+      "gamma y neutrones",
+      ""
+     ]
+    ],
+    "normas": [
+     "IEC 61526",
+     "ISO 8529",
+     "ISO 4037"
+    ],
+    "cantidad": 50,
+    "unidad": "unidades",
+    "rol": "exigido",
+    "c": "D3 §2.2.2"
+   },
+   {
+    "producto": "Remote EPD reader",
+    "tipo": "periferico",
+    "familia": "lectores dosímetros",
+    "specs": [
+     [
+      "conexión",
+      "Ethernet",
+      ""
+     ],
+     [
+      "funcionamiento sin servidor",
+      "sí",
+      ""
+     ],
+     [
+      "pantalla",
+      "estado, alarmas, lectura y registro",
+      ""
+     ]
+    ],
+    "cantidad": 2,
+    "unidad": "unidades",
+    "rol": "exigido",
+    "garantia": "al menos la duración del contrato",
+    "c": "D3 §2.2.3"
+   },
+   {
+    "fabricante": "Oracle",
+    "producto": "Oracle server",
+    "tipo": "servidor",
+    "familia": "base de datos",
+    "rol": "entorno_actual",
+    "c": "D3 §2.2.3"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "Windows",
+    "modelo": "7",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D3 §2.2.3",
+    "inferido": true
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "Windows",
+    "modelo": "10",
+    "tipo": "software_sistema",
+    "rol": "mencionado",
+    "c": "D3 §2.2.3",
+    "inferido": true
+   },
+   {
+    "producto": "Software de registro y gestión de dosímetros",
+    "tipo": "software_aplicacion",
+    "familia": "dosimetría",
+    "rol": "exigido",
+    "c": "D3 §2.2.3"
+   }
+  ],
+  "seguridad": {
+   "ia": false
+  },
+  "otros": [
+   [
+    "Intervención in situ en máximo 5 días laborables tras invitación escrita",
+    "D3 §2.2.4"
+   ],
+   [
+    "Entrega de lector de dosímetros en menos de dos semanas",
+    "D3 §2.3"
+   ],
+   [
+    "Servicio de lote de hasta 45 EPD en 30 días",
+    "D3 §2.3"
+   ],
+   [
+    "Subcontratación permitida; identificar subcontratistas con más del 20%",
+    "D3 §1.5"
+   ],
+   [
+    "Formación de administrador en inglés incluida",
+    "D3 §2.2.3"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "El objeto es principalmente mantenimiento/calibración de instrumentación de dosimetría con componente TI parcial (hardware/software de registro).",
+   "No se indica importe ni presupuesto estimado en los documentos.",
+   "No se especifican perfiles ni tarifas; el precio se calcula con precios unitarios P1-P10."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 14539,
+  "output_tokens": 1822,
+  "usd": 0.00098,
+  "usd_lista": 0.00058,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 1727,
+   "out": 73
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 16,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

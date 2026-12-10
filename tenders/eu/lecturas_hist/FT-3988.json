@@ -1,0 +1,247 @@
+{
+ "n": "FT-3988",
+ "version_metodo": "v2.5.1",
+ "ft_id": "3988",
+ "titulo": "Supply contract for the manufacturing, assembling, delivering and support of a Passive Gamma Emission Tomography System (\"PGET\") for verification of spent fuel assemblies from Light-Water Reactors",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "3988_50488_EN-Invitation letter_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1234,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "3988_50489_EN-Tender specifications_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 6139,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "3988_50490_EN-Draft contract_ENG_V1.pdf",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 9761,
+ "tokens_etapa1_est": 1718,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "suministro_hardware",
+   "motivo": "El objeto principal es el suministro, fabricación y soporte de un sistema de hardware (PGET) con software asociado para verificación nuclear.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Fabricación, ensamblaje, entrega y soporte de un sistema de tomografía por emisión de gamma pasiva (PGET) para verificación de elementos combustibles gastados de reactores de agua ligera. Incluye servicios de actualización de hardware y software y reparación de las unidades.",
+   "modalidad": "mixto",
+   "familia": "suministro_hardware",
+   "subfamilias": [
+    "datos_analitica_ia"
+   ],
+   "beneficiario": "DG ENER-E Euratom Safeguards",
+   "lugar": "Luxemburgo / territorio de la UE",
+   "volumen": [
+    {
+     "concepto": "módulos de detección front-end CdZnTe",
+     "cantidad": 174,
+     "c": "D2 §2.5.1"
+    },
+    {
+     "concepto": "detectores de boro-10 RS-B1-0403-231 con preamplificador PDT30A",
+     "cantidad": 2,
+     "c": "D2 §2.5.1"
+    },
+    {
+     "concepto": "profundidad mínima de operación bajo el agua",
+     "cantidad": 10,
+     "c": "D2 §2.2.1"
+    }
+   ]
+  },
+  "valor": {
+   "meses": 12,
+   "meses_max": 12,
+   "forma_texto": "The duration of the contract shall not exceed 12 months from the day of signature.",
+   "c": "D2 §2.9"
+  },
+  "contexto": {
+   "organo": "Comisión Europea",
+   "unidad": "DG ENER, Directorate E - Euratom Safeguards",
+   "programa": "presupuesto_funcionamiento",
+   "nivel": "contrato_aislado",
+   "contrato_saliente": "prototipo PGET desarrollado por el OIEA",
+   "c": "D1; D2 §2.2.1"
+  },
+  "seleccion": {
+   "facturacion": 135000,
+   "anios": 2,
+   "c": "D2 §4.2.3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 100,
+   "precio": 0,
+   "subcriterios": [
+    {
+     "nombre": "Delivery time",
+     "puntos": 80,
+     "umbral": 0
+    },
+    {
+     "nombre": "System test plan",
+     "puntos": 100,
+     "umbral": 0
+    },
+    {
+     "nombre": "Water depth",
+     "puntos": 100,
+     "umbral": 0
+    },
+    {
+     "nombre": "Warranty offered",
+     "puntos": 120,
+     "umbral": 0
+    }
+   ],
+   "formula_precio": "Score (S) = quality score (Q) / price (P)",
+   "c": "D2 §4.3-4.4"
+  },
+  "ejecucion": {
+   "idioma": "inglés",
+   "sla": "respuesta en 24 h en días laborables y 48 h en fines de semana y festivos durante la garantía",
+   "subcontratacion": true,
+   "subcontratacion_max_pct": 20
+  },
+  "productos": [
+   {
+    "producto": "Passive Gamma Emission Tomography System (PGET)",
+    "tipo": "otro",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "profundidad de operación",
+      "10",
+      "m"
+     ],
+     [
+      "módulos CdZnTe front-end",
+      "174",
+      "unidades"
+     ],
+     [
+      "detectores de boro-10",
+      "2",
+      "unidades"
+     ],
+     [
+      "precisión horizontal del colimador",
+      "4.0",
+      "mm"
+     ],
+     [
+      "anchura del colimador",
+      "1.5",
+      "mm"
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "sistema",
+    "rol": "exigido",
+    "garantia": "24 meses",
+    "c": "D2 §2.2.1, §2.5.1, Anexo C"
+   },
+   {
+    "fabricante": "RITEC",
+    "inferido": true,
+    "producto": "CdZnTe front-end detection module",
+    "modelo": "",
+    "tipo": "otro",
+    "familia": "suministro_hardware",
+    "cantidad": 174,
+    "unidad": "unidades",
+    "rol": "exigido",
+    "c": "D2 §2.5.1"
+   },
+   {
+    "producto": "Boron-10 detector",
+    "modelo": "RS-B1-0403-231",
+    "tipo": "otro",
+    "familia": "suministro_hardware",
+    "cantidad": 2,
+    "unidad": "unidades",
+    "rol": "exigido",
+    "c": "D2 §2.5.1"
+   },
+   {
+    "producto": "Pre-amplifier",
+    "modelo": "PDT30A",
+    "tipo": "otro",
+    "familia": "suministro_hardware",
+    "cantidad": 2,
+    "unidad": "unidades",
+    "rol": "exigido",
+    "c": "D2 §2.5.1"
+   }
+  ],
+  "otros": [
+   [
+    "El OIEA es titular de la propiedad intelectual del hardware y software; Euratom solo puede usar la documentación de diseño para la licitación",
+    "D2 §2.2.1"
+   ],
+   [
+    "Plazo de entrega mínimo de 12 meses desde la orden de compra",
+    "D2 §2.5.3"
+   ],
+   [
+    "Pruebas de aceptación en la UE en el plazo de 1 mes tras la recepción",
+    "D2 §2.5.5"
+   ],
+   [
+    "Garantía mínima de 2 años con mano de obra, desplazamiento y piezas",
+    "D2 §2.6.1"
+   ],
+   [
+    "Los cambios de subcontratista requieren aprobación previa por escrito",
+    "D2 §1.5"
+   ],
+   [
+    "El sistema debe ser compatible con el software PGET del OIEA SG-UR-14008 v3",
+    "D2 Anexo C"
+   ]
+  ],
+  "seguridad": {
+   "clasificada": "no",
+   "ia": false
+  },
+  "confianza": "media",
+  "dudas": [
+   "El pliego describe un sistema de medida nuclear, no un producto TI estándar.",
+   "No se especifican importes ni precios unitarios.",
+   "El desglose de puntos del criterio 3 (Water depth) no aparece completo en la tabla."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 10903,
+  "output_tokens": 1466,
+  "usd": 0.00076,
+  "usd_lista": 0.00045,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 1622,
+   "out": 64
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 11,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

@@ -1,0 +1,288 @@
+{
+ "n": "FT-1618",
+ "version_metodo": "v2.5.1",
+ "ft_id": "1618",
+ "titulo": "UCA 15/078 - Provision of leased telecommunication lines.",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "1618_18650_EN-Annex III. Technical specifications_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 5601,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "1618_18652_EN-Annex V. Technical Questionnaire_ENG_V1.xlsx",
+   "tipo": "Annexes",
+   "tokens": 1014,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "1618_18651_EN-Annex IV. Evaluation Method_ENG_V1.pdf",
+   "tipo": "Annexes",
+   "tokens": 2466,
+   "recortado": true
+  },
+  {
+   "doc": "D4",
+   "fichero": "1618_18765_EN-Annex I. Composition of the request to participate_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 2417,
+   "recortado": true
+  }
+ ],
+ "saltados": [
+  [
+   "1618_18654_EN-Annex VII. Draft Framework Contract_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "1618_18653_EN-Annex VI. Financial Tender Form_ENG_V1.xlsx",
+   "plantilla"
+  ],
+  [
+   "1618_18655_EN-Annex VIII. Declaration of honour_ENG_V1.docx",
+   "plantilla"
+  ]
+ ],
+ "tokens_entrada_est": 13969,
+ "tokens_etapa1_est": 2229,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "telecomunicaciones_redes",
+   "motivo": "El objeto principal es el suministro y alquiler de líneas de telecomunicaciones (fibra oscura) para interconectar edificios, con soporte asociado.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Establecimiento de un acuerdo marco múltiple con reapertura de competencia para el suministro de líneas de telecomunicaciones arrendadas (fibra oscura) entre los edificios de la Secretaría General del Consejo. Se contratan 15 enlaces de fibra óptica con servicios asociados de instalación, soporte 24/7 y gestión de contrato.",
+   "modalidad": "servicios",
+   "familia": "telecomunicaciones_redes",
+   "subfamilias": [
+    "infraestructura_operaciones",
+    "soporte_usuarios"
+   ],
+   "beneficiario": "General Secretariat of the Council (GSC)",
+   "lugar": "Bruselas y alrededores (zona Schuman)",
+   "volumen": [
+    {
+     "concepto": "enlaces de fibra oscura",
+     "cantidad": 15,
+     "c": "D1 §2.2"
+    },
+    {
+     "concepto": "pares de fibra en enlace principal JL-LEX",
+     "cantidad": 48,
+     "c": "D1 §2.2"
+    },
+    {
+     "concepto": "pares de fibra en enlace redundante JL-LEX",
+     "cantidad": 48,
+     "c": "D1 §2.2"
+    }
+   ]
+  },
+  "valor": {
+   "forma": "marco_reapertura",
+   "max_adjudicatarios": 5,
+   "precio": "precios_unitarios",
+   "meses": 36,
+   "renovaciones": 4,
+   "meses_renovacion": 12,
+   "meses_max": 84,
+   "forma_texto": "multiple framework contract - with reopening of competition - with maximum 5 selected Contractors",
+   "c": "D1 §1; D3 §2.4; D4 §I.b"
+  },
+  "contexto": {
+   "organo": "Council of the European Union",
+   "unidad": "General Secretariat - Finance Directorate - Procurement Coordination Unit",
+   "nivel": "crea_marco",
+   "tipo_marco": "reapertura",
+   "contrato_saliente": "existing framework contract for the provision of leased lines",
+   "c": "D1 §1; D4 portada"
+  },
+  "seleccion": {
+   "c": "D4 §III"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 50,
+   "precio": 50,
+   "pesos_en_reapertura": true,
+   "umbral_total": 40,
+   "subcriterios": [
+    {
+     "nombre": "B.1. Installation period (excluding period for obtaining building permit)",
+     "puntos": 25
+    },
+    {
+     "nombre": "B.2. Total cable length (external cabling)",
+     "puntos": 25
+    },
+    {
+     "nombre": "B.3. Expected total attenuation budget",
+     "puntos": 45
+    },
+    {
+     "nombre": "C.1. Transport, Waste management and Recycling policy",
+     "puntos": 5
+    }
+   ],
+   "formula_precio": "P = 100 * (Lowest calculated cost / Calculated cost)",
+   "c": "D3 §3.1, §3.2, §3.3"
+  },
+  "ejecucion": {
+   "presencia": true,
+   "horario": "24/7 (incluidos festivos)",
+   "guardias_24x7": true,
+   "idioma": "inglés o francés",
+   "sla": "call-back 30 min; intervención on-site 2 h; resolución de incidente 2 h",
+   "c": "D1 §4.2"
+  },
+  "productos": [
+   {
+    "producto": "fibra oscura (dark fibre)",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "atenuación máxima en zona Schuman a 1310 nm",
+      "1.5",
+      "dB"
+     ],
+     [
+      "atenuación máxima edificios distantes (CRC, WH, EDA) a 1310 nm",
+      "5.5",
+      "dB"
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D1 §3.1"
+   },
+   {
+    "producto": "enlace JL-LEX Main link",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "pares de fibra óptica",
+      "48",
+      "pares"
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "enlace",
+    "rol": "exigido",
+    "c": "D1 §2.2"
+   },
+   {
+    "producto": "enlace JL-LEX Redundant link",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "pares de fibra óptica",
+      "48",
+      "pares"
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "enlace",
+    "rol": "exigido",
+    "c": "D1 §2.2"
+   },
+   {
+    "producto": "enlaces de 1 par de fibra óptica (links 3 a 15)",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "pares de fibra óptica",
+      "1",
+      "par"
+     ]
+    ],
+    "cantidad": 13,
+    "unidad": "enlace",
+    "rol": "exigido",
+    "c": "D1 §2.2"
+   },
+   {
+    "producto": "cableado interno del edificio Crèche",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "rol": "exigido",
+    "c": "D1 §3.1"
+   },
+   {
+    "producto": "Contract Management System (CMS) con online order tracking tool (OOTT)",
+    "tipo": "plataforma_nube",
+    "familia": "telecomunicaciones_redes",
+    "rol": "exigido",
+    "c": "D1 §4.3"
+   }
+  ],
+  "otros": [
+   [
+    "El acuerdo marco sustituye al contrato vigente de líneas arrendadas, que expira en 2016",
+    "D3 §2.2"
+   ],
+   [
+    "Los precios de la licitación son precios máximos; en cada reapertura los contratistas pueden ofrecer precios más bajos",
+    "D1 §5.2"
+   ],
+   [
+    "Una vez adjudicado un enlace a un contratista, las renovaciones se le adjudican sin nueva reapertura",
+    "D1 §5.2"
+   ],
+   [
+    "Plazo de presentación de ofertas en cada reapertura: 5 días hábiles",
+    "D1 §5.2"
+   ],
+   [
+    "Reunión de revisión de progreso (PRM) cada 3 meses en las instalaciones del GSC",
+    "D1 §4.3"
+   ],
+   [
+    "Informes trimestrales en 10 días hábiles tras el fin de trimestre",
+    "D1 §4.3"
+   ],
+   [
+    "Evaluación financiera asume los 15 enlaces arrendados durante 7 años",
+    "D3 §3.3"
+   ],
+   [
+    "Precios sin IVA por exención del Consejo",
+    "D3 §3.3"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "No se indica importe ni valor estimado del contrato en los documentos.",
+   "No se detallan criterios de selección (facturación mínima, referencias) en los documentos disponibles."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 15588,
+  "output_tokens": 1685,
+  "usd": 0.00098,
+  "usd_lista": 0.00058,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 2306,
+   "out": 71
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 19,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}
