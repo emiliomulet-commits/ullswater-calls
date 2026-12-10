@@ -1,0 +1,546 @@
+{
+ "n": "396076-2022",
+ "version_metodo": "v2.5",
+ "ft_id": "11655",
+ "titulo": "Belgium-Brussels: Provision of a Toolset for Model-Based System Engineering, Conceptual Data Model and Federated Dataspace to the Europe’s Rail Joint Undertaking",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "11655_138273_EN-EU-Rail.CD.02.22.Invitation_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1486,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "11655_138666_EN-20220713_CD.02.22_TT tool_descriptive document_001_ENG_V2.pdf",
+   "tipo": "Tender specifications",
+   "tokens": 20002,
+   "recortado": true
+  },
+  {
+   "doc": "D3",
+   "fichero": "11655_138276_EN-EU-Rail.CD.02.22_Annex VI_financial offer_ENG_V1.pdf",
+   "tipo": "Annexes",
+   "tokens": 331,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "11655_138274_EN-EU-Rail.CD.02.22_Draft FWC_ENG_V1.pdf",
+   "tipo": "Annexes",
+   "tokens": 21840,
+   "recortado": false
+  },
+  {
+   "doc": "D5",
+   "fichero": "11655_137657_EN-CD.02.22_Annexes_ENG_V1.docx",
+   "tipo": "Annexes",
+   "tokens": 527,
+   "recortado": true
+  }
+ ],
+ "saltados": [],
+ "tokens_entrada_est": 46741,
+ "tokens_etapa1_est": 3320,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "desarrollo_aplicaciones",
+   "motivo": "El objeto es el despliegue, configuración, desarrollo y mantenimiento de una plataforma colaborativa con portal web, base de datos y licencias de software.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "EU-Rail licita un conjunto de herramientas y servicios en la nube para ingeniería de sistemas basada en modelos (MBSE), modelo de datos conceptual (CDM) y espacio de datos federado. Incluye plataforma colaborativa, aplicaciones especializadas, servicios comunes, alojamiento, soporte y gestión de licencias para el System Pillar.",
+   "modalidad": "servicios",
+   "familia": "desarrollo_aplicaciones",
+   "subfamilias": [
+    "cloud_alojamiento",
+    "licencias_software",
+    "datos_analitica_ia",
+    "infraestructura_operaciones"
+   ],
+   "beneficiario": "Europe’s Rail Joint Undertaking (EU-Rail)",
+   "lugar": "Bruselas, Bélgica"
+  },
+  "valor": {
+   "importe": 2000000,
+   "moneda": "EUR",
+   "ampliacion_pct": 50,
+   "forma": "marco_unico",
+   "max_adjudicatarios": 1,
+   "precio": "mixto",
+   "meses": 12,
+   "renovaciones": 7,
+   "meses_renovacion": 12,
+   "meses_max": 96,
+   "forma_texto": "The framework contract will be concluded with one contractor",
+   "c": "D2 §1.5.1; D2 §1.5.2; D2 §1.5.3; D4 I.3.3-I.3.5; D4 I.5.1"
+  },
+  "contexto": {
+   "organo": "Europe’s Rail Joint Undertaking (EU-Rail)",
+   "unidad": "System Pillar Core Group",
+   "programa": "Horizonte Europa",
+   "programa_texto": "Joint Undertakings under Horizon Europe",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "relacionadas": [
+    "S2R JU"
+   ],
+   "c": "D2 §1.1; D2 §1.5.1; D4 I.2"
+  },
+  "seleccion": {
+   "facturacion": 250000,
+   "anios": 3,
+   "referencias": {
+    "texto": "Experiencia reciente en prestación de servicios similares: despliegue e integración de sistemas IT complejos basados en cloud y contenedores; máximo 20 puntos"
+   },
+   "equipo": "expertos reconocidos en ciberseguridad",
+   "c": "D2 §3.2.2; D2 §3.2.3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "c": "D2 §3.3"
+  },
+  "ejecucion": {
+   "idioma": "inglés",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "fabricante": "Microsoft",
+    "producto": "Active Directory",
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "federación de identidades",
+      "sí",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §2.2.1"
+   },
+   {
+    "fabricante": "Amazon Web Services",
+    "producto": "EBS",
+    "tipo": "almacenamiento",
+    "familia": "cloud_alojamiento",
+    "specs": [
+     [
+      "almacenamiento",
+      "bloque/elástico",
+      ""
+     ]
+    ],
+    "rol": "o_equivalente",
+    "c": "D2 §2.2.1",
+    "inferido": true
+   },
+   {
+    "fabricante": "Docker",
+    "producto": "Docker",
+    "tipo": "herramienta_desarrollo",
+    "familia": "desarrollo_aplicaciones",
+    "specs": [
+     [
+      "contenedores",
+      "sí",
+      ""
+     ]
+    ],
+    "rol": "o_equivalente",
+    "c": "D2 §2.2.2"
+   },
+   {
+    "producto": "Kubernetes",
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "implementación de clúster",
+      "sí",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §2.2.2"
+   },
+   {
+    "fabricante": "Red Hat",
+    "inferido": true,
+    "producto": "OpenShift",
+    "tipo": "plataforma_nube",
+    "familia": "cloud_alojamiento",
+    "specs": [
+     [
+      "Kubernetes",
+      "implementación",
+      ""
+     ]
+    ],
+    "rol": "o_equivalente",
+    "c": "D2 §2.2.2"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "AKS",
+    "tipo": "plataforma_nube",
+    "familia": "cloud_alojamiento",
+    "specs": [
+     [
+      "Kubernetes",
+      "implementación",
+      ""
+     ]
+    ],
+    "rol": "o_equivalente",
+    "c": "D2 §2.2.2"
+   },
+   {
+    "fabricante": "Amazon Web Services",
+    "inferido": true,
+    "producto": "EKS",
+    "tipo": "plataforma_nube",
+    "familia": "cloud_alojamiento",
+    "specs": [
+     [
+      "Kubernetes",
+      "implementación",
+      ""
+     ]
+    ],
+    "rol": "o_equivalente",
+    "c": "D2 §2.2.2"
+   },
+   {
+    "producto": "Teams for Capella",
+    "tipo": "herramienta_desarrollo",
+    "familia": "desarrollo_aplicaciones",
+    "specs": [
+     [
+      "método",
+      "ARCADIA",
+      ""
+     ],
+     [
+      "trabajo colaborativo multiusuario",
+      "sí",
+      ""
+     ]
+    ],
+    "rol": "o_equivalente",
+    "c": "D2 §2.2.2.1"
+   },
+   {
+    "producto": "Capella",
+    "tipo": "herramienta_desarrollo",
+    "familia": "desarrollo_aplicaciones",
+    "specs": [
+     [
+      "método",
+      "ARCADIA",
+      ""
+     ]
+    ],
+    "rol": "mencionado",
+    "c": "D2 §2.2.2.1"
+   },
+   {
+    "producto": "Capella ↔ SysML transformation",
+    "tipo": "herramienta_desarrollo",
+    "familia": "desarrollo_aplicaciones",
+    "specs": [
+     [
+      "contenedor",
+      "OCI",
+      ""
+     ],
+     [
+      "ejecución",
+      "headless/no supervisada",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §2.2.2.1"
+   },
+   {
+    "fabricante": "No Magic",
+    "inferido": true,
+    "producto": "Cameo Systems Modeler",
+    "modelo": "Cloud",
+    "tipo": "herramienta_desarrollo",
+    "familia": "desarrollo_aplicaciones",
+    "specs": [
+     [
+      "SysML",
+      "modelado",
+      ""
+     ],
+     [
+      "cloud",
+      "sí",
+      ""
+     ]
+    ],
+    "rol": "o_equivalente",
+    "c": "D2 §2.2.2.1"
+   },
+   {
+    "fabricante": "PTC",
+    "producto": "Windchill Modeler",
+    "tipo": "herramienta_desarrollo",
+    "familia": "desarrollo_aplicaciones",
+    "specs": [
+     [
+      "SysML",
+      "modelado",
+      ""
+     ]
+    ],
+    "rol": "o_equivalente",
+    "c": "D2 §2.2.2.1"
+   },
+   {
+    "fabricante": "IBM",
+    "inferido": true,
+    "producto": "DOORS",
+    "tipo": "herramienta_desarrollo",
+    "familia": "desarrollo_aplicaciones",
+    "specs": [
+     [
+      "trazabilidad entre requisitos y artefactos",
+      "sí",
+      ""
+     ],
+     [
+      "tipos de trazabilidad configurables por rol",
+      "sí",
+      ""
+     ],
+     [
+      "creación de elementos de contenido con imagen y texto",
+      "sí",
+      ""
+     ],
+     [
+      "historización completa y exclusión de borrados",
+      "sí",
+      ""
+     ],
+     [
+      "soporte de scripting",
+      "sí",
+      ""
+     ],
+     [
+      "exportación XML, RIF/ReqIF",
+      "sí",
+      ""
+     ],
+     [
+      "control fino por rol",
+      "sí",
+      ""
+     ],
+     [
+      "generación Word/PDF con firma electrónica",
+      "sí",
+      ""
+     ],
+     [
+      "integración con otras herramientas (p. ej. Capella)",
+      "sí",
+      ""
+     ],
+     [
+      "navegación gráfica dinámica de la cadena de trazabilidad",
+      "sí",
+      ""
+     ]
+    ],
+    "rol": "o_equivalente",
+    "c": "D2 §2.2.2.1"
+   },
+   {
+    "producto": "SCADE",
+    "tipo": "herramienta_desarrollo",
+    "familia": "desarrollo_aplicaciones",
+    "specs": [
+     [
+      "software embebido fiable",
+      "desarrollo",
+      ""
+     ]
+    ],
+    "rol": "o_equivalente",
+    "c": "D2 §2.2.2.1"
+   },
+   {
+    "fabricante": "MathWorks",
+    "inferido": true,
+    "producto": "Matlab Simulink",
+    "tipo": "herramienta_desarrollo",
+    "familia": "desarrollo_aplicaciones",
+    "specs": [
+     [
+      "simulación",
+      "sí",
+      ""
+     ]
+    ],
+    "rol": "o_equivalente",
+    "c": "D2 §2.2.2"
+   },
+   {
+    "producto": "OntoRail",
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "despliegue",
+      "contenedor Docker",
+      ""
+     ]
+    ],
+    "rol": "mencionado",
+    "c": "D2 §2.2.2.2"
+   },
+   {
+    "producto": "GitLab-like forum functionalities",
+    "tipo": "herramienta_desarrollo",
+    "familia": "desarrollo_aplicaciones",
+    "specs": [
+     [
+      "funcionalidad",
+      "foro tipo GitLab",
+      ""
+     ],
+     [
+      "despliegue",
+      "contenedor Docker",
+      ""
+     ]
+    ],
+    "rol": "o_equivalente",
+    "c": "D2 §2.2.2.2"
+   },
+   {
+    "fabricante": "Sparx Systems",
+    "inferido": true,
+    "producto": "Pro Cloud Server",
+    "tipo": "software_sistema",
+    "familia": "desarrollo_aplicaciones",
+    "specs": [
+     [
+      "UML",
+      "servidor de modelado",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §2.2.2.2"
+   },
+   {
+    "fabricante": "Sparx Systems",
+    "inferido": true,
+    "producto": "Enterprise Architect",
+    "tipo": "herramienta_desarrollo",
+    "familia": "desarrollo_aplicaciones",
+    "specs": [
+     [
+      "licencias flotantes",
+      "sí",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §2.2.2.2"
+   },
+   {
+    "producto": "IDSA compliant Connector",
+    "tipo": "software_sistema",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "conformidad",
+      "IDSA",
+      ""
+     ],
+     [
+      "federación",
+      "German Mobility Dataspace",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §2.2.3"
+   }
+  ],
+  "seguridad": {
+   "cloud": "infraestructura y centros de datos en la UE/EEE; sin acceso desde fuera de la UE/EEE",
+   "restriccion_origen": "No abierto a operadores de países GPA (p. ej. Reino Unido, Suiza, EE. UU., Canadá)"
+  },
+  "otros": [
+   [
+    "Procedimiento de diálogo competitivo por complejidad técnica; hasta seis candidatos invitados.",
+    "D2 §1.3"
+   ],
+   [
+    "Posible procedimiento negociado para nuevos servicios hasta el 50% del techo inicial en los tres años siguientes.",
+    "D2 §1.5.3"
+   ],
+   [
+    "Las dietas y viajes no se reembolsan por separado; el precio incluye todos los gastos.",
+    "D3; D4 I.5.3"
+   ],
+   [
+    "Pre-financiación de hasta 30% del contrato específico.",
+    "D4 I.6.1"
+   ],
+   [
+    "Daños liquidados por retraso: 0,3 × (V/d) por día.",
+    "D4 II.15.1"
+   ],
+   [
+    "Garantía de ejecución y retención: máximo 10% del contrato específico.",
+    "D4 II.21.5"
+   ],
+   [
+    "Soporte IT profesional opcional dentro del presupuesto.",
+    "D2 §2.3"
+   ],
+   [
+    "Handover al siguiente contratista un mes antes de la expiración.",
+    "D2 §1.5.5.2"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "La tabla de criterios de calidad y los pesos calidad/precio no son legibles en D2 §3.3.2.",
+   "El modelo financiero D3 pondera partidas (10/15/40/15/20) pero no fija pesos de calidad.",
+   "No se detallan perfiles ni tarifas; D3 solo pide precio por ítem/perfil.",
+   "Posible errata MoMagic/NoMagic en D2."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 42544,
+  "output_tokens": 14956,
+  "usd": 0.00322,
+  "etapa1": {
+   "in": 3007,
+   "out": 66
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 3328,
+  "segundos": 133,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

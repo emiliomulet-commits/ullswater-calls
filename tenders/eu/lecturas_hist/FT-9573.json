@@ -1,0 +1,274 @@
+{
+ "n": "FT-9573",
+ "version_metodo": "v2.5",
+ "ft_id": "9573",
+ "titulo": "Update of the information technology tool for advanced analysis and visualisation of the main strengths and specific niches for six economies of the Western Balkans",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "9573_119524_EN-EX ANTE PUBLICITY Technical Specifications 2858.docx_ENG_V1.pdf",
+   "tipo": "Draft technical specifications",
+   "tokens": 4382,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "9573_119528_EN-Annex_Western Balkans ST panorama report_ENG_V1.pdf",
+   "tipo": "Annexes",
+   "tokens": 2506,
+   "recortado": true
+  }
+ ],
+ "saltados": [],
+ "tokens_entrada_est": 9298,
+ "tokens_etapa1_est": 2624,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "desarrollo_aplicaciones",
+   "motivo": "El objeto principal es actualizar una herramienta informática (aplicación web con visualizaciones interactivas) que recopila, analiza y presenta datos de patentes y publicaciones.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Actualización de la herramienta informática del proyecto Science and technology panorama of the Western Balkans para recopilar, analizar y visualizar datos de patentes, publicaciones científicas y proyectos de I+D+i. Debe producir visualizaciones interactivas y estáticas, redes de colaboración y mapas geográficos para seis economías, integrables en la plataforma S3.",
+   "modalidad": "servicios",
+   "familia": "desarrollo_aplicaciones",
+   "subfamilias": [
+    "datos_analitica_ia",
+    "web_portales_contenidos"
+   ],
+   "volumen": [
+    {
+     "concepto": "economías de los Balcanes Occidentales analizadas",
+     "cantidad": 6,
+     "c": "D1 §2"
+    },
+    {
+     "concepto": "visualizaciones interactivas mínimas por economía y campo/tema principal",
+     "cantidad": 2,
+     "c": "D1 §4"
+    }
+   ]
+  },
+  "valor": {
+   "meses": 3,
+   "meses_max": 3,
+   "c": "D1 §10"
+  },
+  "contexto": {
+   "organo": "DG JRC (Joint Research Centre)",
+   "unidad": "Territorial Development Unit (JRC B.3), Sevilla",
+   "politica": "Smart Specialisation Strategy (S3)",
+   "nivel": "contrato_aislado",
+   "contrato_saliente": "Herramienta IT del proyecto Science and technology panorama of the Western Balkans",
+   "c": "D1 §1.1, §1.2, §2, §6"
+  },
+  "perfiles": [
+   {
+    "original": "Project Manager",
+    "norm": "jefe_proyecto",
+    "cantidad": 1,
+    "c": "D1 §9"
+   }
+  ],
+  "productos": [
+   {
+    "producto": "IT tool for advanced analysis and visualisation of Science and technology panorama of the Western Balkans",
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "rol": "entorno_actual",
+    "c": "D1 §1.2 y §2"
+   },
+   {
+    "fabricante": "European Commission",
+    "producto": "S3 Platform",
+    "tipo": "software_aplicacion",
+    "familia": "web_portales_contenidos",
+    "specs": [
+     [
+      "URL",
+      "http://s3platform.jrc.ec.europa.eu/",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D1 §1.2, §3.3.1"
+   },
+   {
+    "fabricante": "Liferay",
+    "inferido": true,
+    "producto": "Liferay",
+    "version": "7.3",
+    "tipo": "software_aplicacion",
+    "familia": "web_portales_contenidos",
+    "specs": [
+     [
+      "versión",
+      "7.3",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D1 §3.3.1"
+   },
+   {
+    "producto": "OpenJDK",
+    "version": "11",
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "versión",
+      "11",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D1 §3.3.1"
+   },
+   {
+    "fabricante": "Apache",
+    "inferido": true,
+    "producto": "Tomcat",
+    "version": "9",
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "versión",
+      "9",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D1 §3.3.1"
+   },
+   {
+    "fabricante": "Oracle",
+    "inferido": true,
+    "producto": "MySQL",
+    "version": "5.7",
+    "tipo": "base_datos",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "versión",
+      "5.7",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D1 §3.3.1"
+   },
+   {
+    "fabricante": "European Commission",
+    "producto": "EC corporate Map webtool",
+    "tipo": "herramienta_desarrollo",
+    "familia": "web_portales_contenidos",
+    "rol": "exigido",
+    "c": "D1 §3.3.1"
+   },
+   {
+    "producto": "Leaflet",
+    "tipo": "herramienta_desarrollo",
+    "familia": "web_portales_contenidos",
+    "rol": "exigido",
+    "c": "D1 §3.3.1"
+   },
+   {
+    "fabricante": "Elsevier",
+    "producto": "Scopus",
+    "tipo": "base_datos",
+    "familia": "datos_analitica_ia",
+    "rol": "exigido",
+    "c": "D1 §3 y D2 §2.3"
+   },
+   {
+    "fabricante": "European Commission",
+    "producto": "CORDIS",
+    "tipo": "base_datos",
+    "familia": "datos_analitica_ia",
+    "rol": "exigido",
+    "c": "D1 §3"
+   },
+   {
+    "fabricante": "European Patent Office",
+    "producto": "EPO database",
+    "tipo": "base_datos",
+    "familia": "datos_analitica_ia",
+    "rol": "exigido",
+    "c": "D1 §3"
+   },
+   {
+    "fabricante": "EUIPO",
+    "producto": "EUIPO database",
+    "tipo": "base_datos",
+    "familia": "datos_analitica_ia",
+    "rol": "exigido",
+    "c": "D1 §3"
+   }
+  ],
+  "seguridad": {
+   "ia": true
+  },
+  "otros": [
+   [
+    "La herramienta existente se actualiza, no se desarrolla desde cero",
+    "D1 §1.2, §2"
+   ],
+   [
+    "D1 Visualisations previsto a T0+3 meses; reunión final T0+3",
+    "D1 §7"
+   ],
+   [
+    "Kick-off por videoconferencia en las 2 semanas siguientes al inicio",
+    "D1 §6"
+   ],
+   [
+    "JRC dispone de 10 días hábiles para revisar entregables y el contratista de 10 días hábiles para la versión final",
+    "D1 §5"
+   ],
+   [
+    "Los mapas deben usar EC corporate Map webtool basado en Leaflet",
+    "D1 §3.3.1"
+   ],
+   [
+    "Accesibilidad WCAG 2.0 W3C y PDF accesibles",
+    "D1 §11"
+   ],
+   [
+    "Identidad visual corporativa de la Comisión Europea",
+    "D1 §11"
+   ],
+   [
+    "Idioma de trabajo y de entregables: inglés",
+    "D1 §8"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "No se incluyen criterios de selección ni de adjudicación en los documentos.",
+   "El importe no consta en metadatos ni en documentos.",
+   "La forma contractual no se explicita; se clasifica como contrato aislado por no haber marco.",
+   "El lugar de ejecución no se determina; las reuniones son por videoconferencia.",
+   "Las fuentes de datos se recogen como requisitos de análisis, no como productos a suministrar."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 10745,
+  "output_tokens": 10249,
+  "usd": 0.00184,
+  "etapa1": {
+   "in": 2303,
+   "out": 72
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 3328,
+  "segundos": 77,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

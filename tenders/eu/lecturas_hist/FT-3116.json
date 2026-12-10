@@ -1,0 +1,401 @@
+{
+ "n": "FT-3116",
+ "version_metodo": "v2.5.1",
+ "ft_id": "3116",
+ "titulo": "Framework Contract for the Supply of Neutron Counting Electronics",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "3116_39146_EN-Invitation letter.pdf_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1116,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "3116_39148_EN-Tender specifications_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 8674,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "3116_40572_EN-announcement_ENG_V1.docx",
+   "tipo": "Other Document",
+   "tokens": 90,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "3116_39149_EN-Draft contract.doc_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "3116_39147_EN-eSubmission application guide.docx_ENG_V1.pdf",
+   "plantilla"
+  ]
+ ],
+ "tokens_entrada_est": 12217,
+ "tokens_etapa1_est": 2485,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "suministro_hardware",
+   "motivo": "El objeto principal es el suministro de electrónica de conteo de neutrones (hardware con firmware/software asociado) para la DG ENER-E.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Suministro de electrónica de conteo de neutrones para los sistemas de detección del Directorado de Salvaguardias Euratom, con mantenimiento, actualización y reparación asociados. Se estructura en tres lotes según la aplicación: laboratorio, registro de desplazamiento autónomo y modo lista.",
+   "modalidad": "mixto",
+   "familia": "suministro_hardware",
+   "subfamilias": [
+    "infraestructura_operaciones"
+   ],
+   "lugar": "Luxemburgo",
+   "lotes": [
+    {
+     "n": 1,
+     "titulo": "Laboratory Application",
+     "es": "Electrónica de conteo de neutrones para aplicación de laboratorio con 24 entradas BNC.",
+     "familia": "suministro_hardware",
+     "valor": 75000,
+     "c": ""
+    },
+    {
+     "n": 2,
+     "titulo": "Shift Register Application",
+     "es": "Registrador de desplazamiento autónomo para conteo de neutrones.",
+     "familia": "suministro_hardware",
+     "valor": 750000,
+     "c": "D2 §2.9"
+    },
+    {
+     "n": 3,
+     "titulo": "List Mode Application",
+     "es": "Electrónica de conteo en modo lista con entradas TTL y LVDS.",
+     "familia": "suministro_hardware",
+     "valor": 175000,
+     "c": "D2 §2.9"
+    }
+   ],
+   "volumen": [
+    {
+     "concepto": "Unidades máximas lote 1",
+     "cantidad": 5,
+     "c": "D2 §2.1"
+    },
+    {
+     "concepto": "Unidades máximas lote 2",
+     "cantidad": 50,
+     "c": "D2 §2.1"
+    },
+    {
+     "concepto": "Unidades máximas lote 3",
+     "cantidad": 10,
+     "c": "D2 §2.1"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 1100000,
+   "moneda": "EUR",
+   "forma": "marco_unico",
+   "max_adjudicatarios": 1,
+   "precio": "mixto",
+   "meses": 48,
+   "meses_max": 48,
+   "forma_texto": "It is intended to conclude a framework contract with one supplier per lot",
+   "c": "D2 §2.2, §2.9, §2.7"
+  },
+  "contexto": {
+   "organo": "Comisión Europea, Dirección General de Energía",
+   "unidad": "Directorate E - Euratom Safeguards",
+   "nivel": "crea_marco",
+   "c": "D1, D2"
+  },
+  "seleccion": {
+   "facturacion": 0,
+   "facturacion_por_lote": [
+    {
+     "lote": 1,
+     "importe": 25000
+    },
+    {
+     "lote": 2,
+     "importe": 250000
+    },
+    {
+     "lote": 3,
+     "importe": 58333
+    }
+   ],
+   "anios": 2,
+   "c": "D2 §4.2.3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "pesos_en_reapertura": false,
+   "subcriterios": [
+    {
+     "nombre": "Number of BNC channels",
+     "puntos": 60,
+     "umbral": 0
+    },
+    {
+     "nombre": "High Voltage current",
+     "puntos": 15,
+     "umbral": 0
+    },
+    {
+     "nombre": "Overall impulse rate",
+     "puntos": 15,
+     "umbral": 0
+    },
+    {
+     "nombre": "Delivery Time",
+     "puntos": 10,
+     "umbral": 0
+    }
+   ],
+   "formula_precio": "Score for tender X = Q / P",
+   "c": "D2 §4.3.1, §4.4"
+  },
+  "perfiles": [],
+  "ejecucion": {
+   "presencia": true,
+   "idioma": "inglés",
+   "sla": "",
+   "subcontratacion": true,
+   "subcontratacion_max_pct": 20
+  },
+  "productos": [
+   {
+    "producto": "Neutron counting electronics Lot 1",
+    "tipo": "otro",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "high_voltage",
+      "0-2000",
+      "V positive"
+     ],
+     [
+      "high_voltage_current",
+      "500",
+      "µA"
+     ],
+     [
+      "preamplifier_power",
+      "DC 5V up to 1A",
+      "BNC"
+     ],
+     [
+      "input_channels",
+      "24",
+      "BNC"
+     ],
+     [
+      "TTL_pulse_width",
+      "40",
+      "ns"
+     ],
+     [
+      "input_rate",
+      "2x10^6",
+      "cps"
+     ],
+     [
+      "connection",
+      "USB or Ethernet",
+      ""
+     ],
+     [
+      "rack",
+      "2 units in 3U 19\"",
+      ""
+     ],
+     [
+      "weight",
+      "<2",
+      "kg"
+     ]
+    ],
+    "cantidad": 5,
+    "unidad": "unidades",
+    "rol": "exigido",
+    "garantia": "24 meses mínimo",
+    "lote": 1,
+    "c": "D2 §2.3.1, §2.7"
+   },
+   {
+    "producto": "Shift Register Application Lot 2",
+    "tipo": "otro",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "high_voltage",
+      "0-2000",
+      "V positive"
+     ],
+     [
+      "high_voltage_current",
+      "700",
+      "µA"
+     ],
+     [
+      "preamplifier_power",
+      "DC 5V 0.5A",
+      "BNC"
+     ],
+     [
+      "input",
+      "BNC",
+      ""
+     ],
+     [
+      "TTL_pulse_width",
+      "25",
+      "ns"
+     ],
+     [
+      "pulse_pair_resolution",
+      "25",
+      "ns"
+     ],
+     [
+      "connection",
+      "USB or Ethernet",
+      ""
+     ],
+     [
+      "display",
+      "integrated",
+      ""
+     ],
+     [
+      "rack",
+      "2 units in 3U 19\"",
+      ""
+     ]
+    ],
+    "cantidad": 50,
+    "unidad": "unidades",
+    "rol": "exigido",
+    "garantia": "24 meses mínimo",
+    "lote": 2,
+    "c": "D2 §2.3.2, §2.7"
+   },
+   {
+    "producto": "List Mode Application Lot 3",
+    "tipo": "otro",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "high_voltage",
+      "0-2000",
+      "V positive"
+     ],
+     [
+      "high_voltage_current",
+      "100",
+      "µA"
+     ],
+     [
+      "preamplifier_power",
+      "DC 5V up to 1.5A",
+      "BNC"
+     ],
+     [
+      "inputs_BNC",
+      "up to 4",
+      ""
+     ],
+     [
+      "inputs_LVDS",
+      "up to 10",
+      ""
+     ],
+     [
+      "TTL_pulse_width",
+      "25",
+      "ns"
+     ],
+     [
+      "pulse_pair_resolution",
+      "25",
+      "ns"
+     ],
+     [
+      "continuous_input_rate",
+      "4x10^6",
+      "cps"
+     ],
+     [
+      "connection",
+      "USB or Ethernet",
+      ""
+     ],
+     [
+      "rack",
+      "2 units in 3U 19\"",
+      ""
+     ]
+    ],
+    "cantidad": 10,
+    "unidad": "unidades",
+    "rol": "exigido",
+    "garantia": "24 meses mínimo",
+    "lote": 3,
+    "c": "D2 §2.3.3, §2.7"
+   }
+  ],
+  "seguridad": {},
+  "otros": [
+   [
+    "Plazo de entrega máximo: 3 meses desde la firma de la orden de compra",
+    "D2 §2.8"
+   ],
+   [
+    "Cotización de mantenimiento/reparación en 14 días naturales",
+    "D2 §2.5"
+   ],
+   [
+    "El valor total estimado del contrato es inferior a 1 100 000 EUR",
+    "D2 §2.9"
+   ],
+   [
+    "Mantenimiento/repavimentación por pedidos específicos (Purchase Order)",
+    "D2 §2.5"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "El valor del lote 1 y 3 se ha tomado del apartado 2.9; el importe total es una estimación (below 1 100 000€).",
+   "No se especifican criterios de calidad/precio en porcentaje; la fórmula es Q/P sin ponderación.",
+   "Faltan datos de facturación total anual (solo por lote) y no consta el importe exacto del lote 1 en el texto.",
+   "No se detallan perfiles profesionales ni certificaciones exigidas."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 14101,
+  "output_tokens": 1654,
+  "usd": 0.00092,
+  "usd_lista": 0.00054,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 2,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 2546,
+   "out": 65
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 79,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

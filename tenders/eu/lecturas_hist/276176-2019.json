@@ -1,0 +1,651 @@
+{
+ "n": "276176-2019",
+ "version_metodo": "v2.5",
+ "ft_id": "4999",
+ "titulo": "Ireland-Dublin: Provision of External Support Services for implementation of ICT infrastructure projects",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "4999_62916_EN-171904 5113 - Part A  Invitation to Tender - ICT Infrastructure Support_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1345,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "4999_62917_EN-171914 5113 - Part B  Tender Specifications - ICT Infrastructure Support_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 8030,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "4999_62921_EN-171904 5113 - Part C  Standard Reply Form - ICT Infrastructure Support_ENG_V1.docx",
+   "tipo": "Other Document",
+   "tokens": 1145,
+   "recortado": true
+  }
+ ],
+ "saltados": [
+  [
+   "4999_62922_EN-171904 5113 - Part D  Framework Contract- ICT Infrastructure Support_ENG_V1.pdf",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 12962,
+ "tokens_etapa1_est": 1776,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "infraestructura_operaciones",
+   "motivo": "El objeto principal es un servicio de asistencia técnica para implementar proyectos de infraestructura ICT, redes, aplicaciones/sistemas (migración a la nube, CRM Dynamics, dashboards) y soporte de helpdesk, es decir, operación y mantenimiento de sistemas TI.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Contratación de servicios externos de apoyo para implementar proyectos de infraestructura TIC en Eurofound. Incluye consultoría, desarrollo de aplicaciones, redes, servicios cloud, seguridad y un helpdesk para incidencias no programadas.",
+   "modalidad": "servicios",
+   "familia": "infraestructura_operaciones",
+   "subfamilias": [
+    "desarrollo_aplicaciones",
+    "cloud_alojamiento",
+    "ciberseguridad",
+    "telecomunicaciones_redes",
+    "soporte_usuarios"
+   ],
+   "beneficiario": "Eurofound",
+   "lugar": "Dublin (Irlanda), premises de Eurofound",
+   "volumen": [
+    {
+     "concepto": "Usuarios internos",
+     "cantidad": 120,
+     "c": "D2 §3.1"
+    },
+    {
+     "concepto": "Equipos de personal",
+     "cantidad": 140,
+     "c": "D2 §3.2"
+    },
+    {
+     "concepto": "Días de consultoría para cobertura de administradores",
+     "cantidad": 40,
+     "c": "D2 §3.4"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 400000,
+   "moneda": "EUR",
+   "forma": "marco_unico",
+   "max_adjudicatarios": 1,
+   "precio": "precios_unitarios",
+   "meses": 48,
+   "meses_max": 48,
+   "forma_texto": "This procurement procedure concerns a framework contract.",
+   "c": "METADATOS valor_ted; D2 §3.5; D2 §5.5"
+  },
+  "contexto": {
+   "organo": "Eurofound - European Foundation for the Improvement of Living and Working Conditions",
+   "unidad": "ICT Section / ICT Unit",
+   "programa": "presupuesto_funcionamiento",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "usuarios_marco": "aproximadamente 120 staff members",
+   "c": "D2 §1; D2 §2.2; D2 §3.1; D2 §3.2"
+  },
+  "seleccion": {
+   "facturacion": 150000,
+   "anios": 2,
+   "c": "D2 §5.3.2"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 60,
+   "precio": 40,
+   "subcriterios": [
+    {
+     "nombre": "Evidence of quality of understanding and experience delivering projects similar to the project sample list in section 3.4 Expected deliverables",
+     "puntos": 50
+    },
+    {
+     "nombre": "Proof of skillset of proposed team members relevant to Eurofound ICT projects as set out in 3.4 Expected deliverables as well as the current list of systems, networking environment and hardware infrastructure listed in Annex 1",
+     "puntos": 20
+    },
+    {
+     "nombre": "Evidence of ability to provide ad-hoc support via a monitored Helpdesk",
+     "puntos": 20
+    },
+    {
+     "nombre": "Appropriate methodologies and practices proposed to cover deployment, project management, technical hand-over, post-implementation service and documentation",
+     "puntos": 5
+    },
+    {
+     "nombre": "Quality of project management (e.g. ISO certification)",
+     "puntos": 5
+    }
+   ],
+   "formula_precio": "calidad_total/100*60 + (precio_referencia/precio_oferta)*40",
+   "c": "D2 §5.4; D2 §5.5"
+  },
+  "perfiles": [
+   {
+    "original": "Project Manager",
+    "norm": "jefe_proyecto",
+    "c": "D3 §5"
+   },
+   {
+    "original": "Network & Application Administrators",
+    "norm": "administrador_sistemas",
+    "certificados": [
+     "relevant product certifications"
+    ],
+    "lugar": "intramuros",
+    "c": "D2 §3.4"
+   },
+   {
+    "original": "Helpdesk",
+    "norm": "tecnico_soporte",
+    "lugar": "extramuros",
+    "c": "D2 §3.4; D2 §3.5"
+   }
+  ],
+  "ejecucion": {
+   "presencia": true,
+   "horario": "business hours para Helpdesk",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "Exchange Online",
+    "tipo": "servicio_nube",
+    "specs": [
+     [
+      "despliegue",
+      "cloud",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §1"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "Exchange",
+    "modelo": "2010 On-premise",
+    "tipo": "software_sistema",
+    "specs": [
+     [
+      "versión",
+      "2010",
+      ""
+     ],
+     [
+      "despliegue",
+      "on-premise",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §1"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "SharePoint",
+    "modelo": "2010 On-premise or later",
+    "tipo": "software_aplicacion",
+    "specs": [
+     [
+      "versión",
+      "2010 o posterior",
+      ""
+     ],
+     [
+      "despliegue",
+      "on-premise",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §1"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "Dynamics CRM",
+    "modelo": "2013 On-premise or later",
+    "tipo": "software_aplicacion",
+    "specs": [
+     [
+      "versión",
+      "2013 o posterior",
+      ""
+     ],
+     [
+      "despliegue",
+      "on-premise",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §1"
+   },
+   {
+    "producto": "ClickDimensions",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §1"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "Active Directory",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §1"
+   },
+   {
+    "fabricante": "VMWare",
+    "producto": "VMWare Suite",
+    "tipo": "software_sistema",
+    "specs": [
+     [
+      "tipo",
+      "suite",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §1"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "Direct Access",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §1"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "Operation Manager",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §1"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "Project Server",
+    "modelo": "2010 or later",
+    "tipo": "software_aplicacion",
+    "specs": [
+     [
+      "versión",
+      "2010 o posterior",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §1"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "System Center Configuration Manager",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §1"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "SQL Server",
+    "tipo": "base_datos",
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §1"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "Office 365",
+    "modelo": "or later",
+    "tipo": "licencia_suscripcion",
+    "specs": [
+     [
+      "versión",
+      "or later",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §1"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "Windows",
+    "modelo": "10",
+    "tipo": "software_sistema",
+    "specs": [
+     [
+      "versión",
+      "10",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §1"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "Windows Server",
+    "modelo": "2008, 2012, 2016 or later",
+    "tipo": "software_sistema",
+    "specs": [
+     [
+      "versiones",
+      "2008, 2012, 2016 o posterior",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §1"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "Business Intelligence stack",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §1"
+   },
+   {
+    "fabricante": "FlowForma",
+    "inferido": true,
+    "producto": "FlowForma",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §1"
+   },
+   {
+    "fabricante": "Micro Focus",
+    "producto": "Content Manager",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §1"
+   },
+   {
+    "fabricante": "Veeam",
+    "producto": "Backup & Replication",
+    "tipo": "backup",
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §1"
+   },
+   {
+    "fabricante": "Sophos",
+    "producto": "Sophos AV",
+    "tipo": "herramienta_seguridad",
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §1"
+   },
+   {
+    "fabricante": "Cisco",
+    "producto": "Switches & Routers",
+    "tipo": "red",
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §2"
+   },
+   {
+    "fabricante": "CheckPoint",
+    "producto": "Firewall",
+    "tipo": "cortafuegos_seguridad_red",
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §2"
+   },
+   {
+    "fabricante": "HP",
+    "producto": "ProLiant Server",
+    "tipo": "servidor",
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §3"
+   },
+   {
+    "fabricante": "Dell EMC",
+    "producto": "SAN Storage",
+    "tipo": "almacenamiento",
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §3"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "Microsoft 365",
+    "tipo": "plataforma_nube",
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §4"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "Visio",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §4"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "Enterprise Mobility + Security",
+    "modelo": "E5",
+    "tipo": "licencia_suscripcion",
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §4"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "Office 365",
+    "modelo": "E5",
+    "tipo": "licencia_suscripcion",
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §4"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "SharePoint Online",
+    "tipo": "plataforma_nube",
+    "specs": [
+     [
+      "despliegue",
+      "cloud",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §4"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "Yammer",
+    "tipo": "servicio_nube",
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §4"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "Microsoft Flow",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §4"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "PowerBI",
+    "modelo": "Pro",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §4"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "Windows Defender Advanced Threat Protection",
+    "tipo": "herramienta_seguridad",
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §4"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "Project Online",
+    "tipo": "servicio_nube",
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §4"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "Skype for Business Online",
+    "tipo": "servicio_nube",
+    "specs": [
+     [
+      "modalidad",
+      "Online with audio conferencing",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §4"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "Teams",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §4"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "Azure AD",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §4"
+   },
+   {
+    "fabricante": "Atlassian",
+    "inferido": true,
+    "producto": "Jira Service Desk",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §4"
+   },
+   {
+    "fabricante": "Atlassian",
+    "inferido": true,
+    "producto": "Jira Software",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §4"
+   },
+   {
+    "fabricante": "Atlassian",
+    "inferido": true,
+    "producto": "Confluence",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 Anexo 1 §4"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "Dynamics 365",
+    "tipo": "plataforma_nube",
+    "specs": [
+     [
+      "despliegue",
+      "cloud",
+      ""
+     ]
+    ],
+    "rol": "mencionado",
+    "c": "D2 §3.4 Project 2"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "Azure Virtual Network",
+    "tipo": "red",
+    "specs": [
+     [
+      "tipo",
+      "red virtual",
+      ""
+     ]
+    ],
+    "rol": "mencionado",
+    "c": "D2 §3.4 Project 9"
+   }
+  ],
+  "otros": [
+   [
+    "Contrato de 48 meses con inicio previsto el 01/01/2020",
+    "D2 §3.5"
+   ],
+   [
+    "Hasta 40 días de consultoría (aproximadamente 10 días por año) para cubrir a los administradores de red y aplicaciones",
+    "D2 §3.4"
+   ],
+   [
+    "Helpdesk para trabajo no programado en horario de oficina",
+    "D2 §3.4"
+   ],
+   [
+    "Migración prevista de CRM Dynamics 2013 on-premise a Dynamics 365",
+    "D2 §3.4 Project 2"
+   ],
+   [
+    "Migración prevista de Skype for Business Online a Microsoft Teams",
+    "D2 §3.4 Project 6"
+   ],
+   [
+    "Migración prevista de SharePoint 2010 on-premise a SharePoint Online",
+    "D2 §3.4 Project 7"
+   ],
+   [
+    "Subcontratación permitida; identificar subcontratistas con cuota superior al 5% o necesarios para los criterios de selección",
+    "D2 §2.6"
+   ],
+   [
+    "El precio de referencia solo sirve para comparar; la lista oficial de precios tiene valor contractual",
+    "D2 §5.5"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "El importe de 400.000 EUR procede de los metadatos TED; no aparece en el texto extraído del pliego.",
+   "No se detallan tarifas ni la composición completa de la lista de precios en los documentos extraídos.",
+   "No se especifican referencias contractuales ni certificaciones obligatorias de selección.",
+   "No consta la ubicación exigida para los datos en la nube.",
+   "La tabla de criterios de adjudicación aparece parcialmente desglosada; se reconstruye con los puntos indicados."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 13365,
+  "output_tokens": 18243,
+  "usd": 0.00315,
+  "etapa1": {
+   "in": 1686,
+   "out": 263
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 2816,
+  "segundos": 109,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

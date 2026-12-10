@@ -1,0 +1,207 @@
+{
+ "n": "FT-1730",
+ "version_metodo": "v2.5.1",
+ "ft_id": "1730",
+ "titulo": "Maintenance and update of the EU building stock observatory.",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "1730_20779_EN-invitation to tender 2016 54701_signed_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1440,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "1730_20782_EN-TOR 547 01 V 2707_FINAL for publication_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 20024,
+   "recortado": true
+  }
+ ],
+ "saltados": [
+  [
+   "1730_20785_EN-EU_Service_Contract 2016 547 01_FINAL for publication_ENG_V1.pdf",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 23835,
+ "tokens_etapa1_est": 2858,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_parcial",
+   "familia_ti": null,
+   "motivo": "El contrato es principalmente un observatorio estadístico de edificios, pero incluye mantenimiento y actualización de una base de datos y un portal web propios, sin que esté claro si son entregables TI separados de valor relevante.",
+   "votos": [
+    "dudoso"
+   ],
+   "resuelto_en_etapa2": true,
+   "frontera": true
+  },
+  "objeto": {
+   "es": "Servicio de mantenimiento y actualización del Observatorio del Parque Inmobiliario de la UE: mantenimiento y mejora del sitio web y sus herramientas, recogida y validación de datos, indicadores de eficiencia energética de edificios y estudio de viabilidad de una iniciativa de big data. Incluye el rediseño del portal y de la base de datos alojada en la plataforma Drupal de la DG ENER.",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "subfamilias": [
+    "web_portales_contenidos",
+    "desarrollo_aplicaciones"
+   ],
+   "beneficiario": "Comisión Europea, DG Energía",
+   "lugar": "Extramuros (instalaciones del contratista); reuniones en Bruselas"
+  },
+  "valor": {
+   "forma": "contrato_directo",
+   "precio": "precio_fijo",
+   "meses": 38,
+   "meses_max": 38,
+   "c": "D2 §2.6"
+  },
+  "contexto": {
+   "organo": "Comisión Europea, DG Energía",
+   "unidad": "Dirección C - Renovables, Investigación e Innovación, Eficiencia Energética, Unidad C3",
+   "programa": "presupuesto_funcionamiento",
+   "nivel": "contrato_aislado",
+   "contrato_saliente": "ENER/C3/2014-543",
+   "relacionadas": [
+    "ENER/C3/2014-563 DEEP",
+    "ENER/C3/2013-484/04/FV-2014-564",
+    "ENER/B3/2015/507 EU Observatory on Energy Poverty"
+   ],
+   "c": "D1; D2 §2.1.2"
+  },
+  "seleccion": {
+   "facturacion": 750000,
+   "anios": 2,
+   "texto": "Turnover of the last two financial years above EUR 750,000.00",
+   "c": "D2 §3.2.3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 70,
+   "precio": 30,
+   "pesos_en_reapertura": false,
+   "umbral_total": 70,
+   "umbral_criterio": 60,
+   "subcriterios": [
+    {
+     "nombre": "Quality of the proposed methodology",
+     "puntos": 60,
+     "umbral": 60
+    },
+    {
+     "nombre": "Organisation of the work and resources",
+     "puntos": 30,
+     "umbral": 60
+    },
+    {
+     "nombre": "Quality control measures",
+     "puntos": 10,
+     "umbral": 60
+    }
+   ],
+   "formula_precio": "score = (cheapest price / price of tender X) * 100 * price weighting (%) + total quality score (out of 100) * quality criteria weighting (%)",
+   "c": "D2 §3.2.5 y §3.3"
+  },
+  "perfiles": [],
+  "ejecucion": {
+   "presencia": false,
+   "idioma": "inglés",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "producto": "Drupal",
+    "version": "2.1",
+    "tipo": "software_sistema",
+    "familia": "web_portales_contenidos",
+    "specs": [
+     [
+      "framework",
+      "bootstrap",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §2.1.3 y Anexo 2"
+   },
+   {
+    "producto": "EU Buildings tools of energy site",
+    "tipo": "software_aplicacion",
+    "familia": "web_portales_contenidos",
+    "specs": [
+     [
+      "tipo",
+      "módulo personalizado Drupal",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §2.1.3 y Anexo 2"
+   },
+   {
+    "producto": "Charts, Maps and HTML2Media",
+    "fabricante": "Comisión Europea",
+    "tipo": "herramienta_desarrollo",
+    "familia": "datos_analitica_ia",
+    "rol": "entorno_actual",
+    "c": "D2 §2.1.3 y Anexo 2",
+    "inferido": true
+   }
+  ],
+  "seguridad": {
+   "cloud": "no especificado",
+   "ia": false
+  },
+  "otros": [
+   [
+    "Presupuesto máximo para compra de datos comerciales reembolsable: 300000 EUR",
+    "D2 §2.2.3"
+   ],
+   [
+    "Se exigen al menos dos nuevas herramientas de visualización de datos",
+    "D2 §2.2.4"
+   ],
+   [
+    "Plazo de ejecución: 38 meses; entregables con hitos a 6, 12, 24, 36 y 38 meses",
+    "D2 §2.3 y §2.4"
+   ],
+   [
+    "Subcontratistas con más del 20% del contrato deben identificarse",
+    "D2 §1.5"
+   ],
+   [
+    "Tres talleres anuales para recogida y mejora de datos",
+    "D2 §2.2.2"
+   ],
+   [
+    "Web totalmente conforme a las reglas IPG y diseño responsive",
+    "D2 §2.2.4"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "El objeto es un servicio de mantenimiento de observatorio web y datos; el núcleo de TI es parcial (rediseño web y base de datos).",
+   "No se detalla importe del contrato en los documentos.",
+   "No se especifican perfiles ni tarifas del equipo."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 23621,
+  "output_tokens": 1276,
+  "usd": 0.00115,
+  "usd_lista": 0.00067,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 2676,
+   "out": 76
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 19,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

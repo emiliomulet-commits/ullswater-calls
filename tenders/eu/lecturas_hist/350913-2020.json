@@ -1,0 +1,295 @@
+{
+ "n": "350913-2020",
+ "version_metodo": "v2.5.1",
+ "ft_id": "6568",
+ "titulo": "Portugal-Lisbon: Consultancy Services for EMSA ICT Service Desk",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "6568_84494_EN-Invitation to tender_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 0,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "6568_85364_EN-Tender Specifications_001_ENG_V2.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 8267,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "6568_84500_EN-Statement of Subcontracting_Joint Offer_ENG_V1.pdf",
+   "tipo": "Other Document",
+   "tokens": 480,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "6568_84498_EN-Appendix I e-submission guidelines_ENG_V1.pdf",
+   "plantilla"
+  ],
+  [
+   "6568_84497_EN-Tenderers Checklist_ENG_V1.pdf",
+   "plantilla"
+  ],
+  [
+   "6568_84496_EN-Draft Framework Service Contract_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "6568_84499_EN-Declaration on Honour_ENG_V1.pdf",
+   "plantilla"
+  ]
+ ],
+ "tokens_entrada_est": 11088,
+ "tokens_etapa1_est": 2786,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "soporte_usuarios",
+   "motivo": "El objeto es un contrato marco de servicios de consultoría para el service desk TIC de EMSA, incluyendo soporte de primer y segundo nivel, instalación de hardware/software y gestión de incidencias.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Contrato marco de servicios de consultoría para el Service Desk de ICT de EMSA, con consultores Junior y Senior que atiendan soporte de primer y segundo nivel. Incluye gestión de incidencias, instalación de hardware y software, gestión de accesos e inventario ICT.",
+   "modalidad": "servicios",
+   "familia": "soporte_usuarios",
+   "subfamilias": [
+    "infraestructura_operaciones"
+   ],
+   "lugar": "Lisboa (EMSA) o remoto",
+   "volumen": [
+    {
+     "concepto": "personas atendidas por el ICT Service Desk",
+     "cantidad": 300,
+     "c": "D2 §2"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 900000,
+   "moneda": "EUR",
+   "forma": "marco_unico",
+   "precio": "precios_unitarios",
+   "meses": 48,
+   "meses_max": 48,
+   "forma_texto": "establish a Framework Service Contract for four years with a contractor",
+   "c": "D2 §2, §6"
+  },
+  "contexto": {
+   "organo": "European Maritime Safety Agency (EMSA)",
+   "unidad": "Unit 3.2 – Digital Infrastructure",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "c": "D2 §2, §3"
+  },
+  "seleccion": {
+   "anios": 3,
+   "referencias": {
+    "numero": 1,
+    "anios": 3,
+    "texto": "at least three years' experience in the provision of the requested services"
+   },
+   "equipo": "Junior Consultant, Senior Consultant y Account Manager con los requisitos de experiencia del §15.5.1",
+   "c": "D2 §15.5.1"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 50,
+   "precio": 50,
+   "subcriterios": [
+    {
+     "nombre": "Quality of the plan for the Project and Human Resources Management",
+     "puntos": 25,
+     "umbral": 60
+    },
+    {
+     "nombre": "Quality of the plan for the Quality Assurance and Reporting",
+     "puntos": 25,
+     "umbral": 60
+    }
+   ],
+   "formula_precio": "SP = Σ (lowest Price / Price) × 100 × WPrice; escenario: Junior 3000 días, Senior 1000 días",
+   "prueba": "solo ofertas con ≥60% en Q1, Q2 y en el score S pasan a adjudicación",
+   "c": "D2 §16"
+  },
+  "perfiles": [
+   {
+    "original": "Junior Consultant",
+    "norm": "tecnico_soporte",
+    "seniority": "junior",
+    "anios": 1,
+    "certificados": [
+     "ITIL Foundation (opcional)"
+    ],
+    "idiomas": [
+     "inglés B2"
+    ],
+    "unidad": "día",
+    "lugar": "mixto",
+    "c": "D2 §15.5.1"
+   },
+   {
+    "original": "Senior Consultant",
+    "norm": "tecnico_soporte",
+    "seniority": "senior",
+    "anios": 3,
+    "certificados": [
+     "ITIL Foundation"
+    ],
+    "idiomas": [
+     "inglés B2"
+    ],
+    "unidad": "día",
+    "lugar": "mixto",
+    "c": "D2 §15.5.1"
+   },
+   {
+    "original": "Account Manager",
+    "norm": "jefe_proyecto",
+    "seniority": "senior",
+    "anios": 3,
+    "idiomas": [
+     "inglés B2"
+    ],
+    "lugar": "mixto",
+    "c": "D2 §15.5.1"
+   }
+  ],
+  "ejecucion": {
+   "presencia": true,
+   "horario": "08:00-18:00 Lisboa, lunes a viernes; jornada normal de 8 horas (40 h/semana)",
+   "idioma": "inglés",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "inferido": true,
+    "producto": "Windows 10",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D2 §15.5.1"
+   },
+   {
+    "inferido": true,
+    "producto": "Microsoft Office",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 §15.5.1"
+   },
+   {
+    "inferido": true,
+    "producto": "Active Directory",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D2 §15.5.1"
+   },
+   {
+    "inferido": true,
+    "producto": "Jira Service Desk",
+    "tipo": "herramienta_desarrollo",
+    "rol": "mencionado",
+    "c": "D2 §2.3"
+   },
+   {
+    "inferido": true,
+    "producto": "Check Point VPN",
+    "tipo": "cortafuegos_seguridad_red",
+    "rol": "mencionado",
+    "c": "D2 §2.3"
+   },
+   {
+    "producto": "desktop",
+    "tipo": "sobremesa",
+    "rol": "entorno_actual",
+    "c": "D2 §2"
+   },
+   {
+    "producto": "laptop",
+    "tipo": "portatil",
+    "rol": "entorno_actual",
+    "c": "D2 §2"
+   },
+   {
+    "producto": "impresoras y fotocopiadoras",
+    "tipo": "impresora",
+    "rol": "entorno_actual",
+    "c": "D2 §2"
+   },
+   {
+    "producto": "escáneres",
+    "tipo": "periferico",
+    "rol": "entorno_actual",
+    "c": "D2 §2"
+   },
+   {
+    "producto": "sistemas de videoconferencia y equipos audiovisuales",
+    "tipo": "videoconferencia",
+    "rol": "mencionado",
+    "c": "D2 §2.3"
+   }
+  ],
+  "otros": [
+   [
+    "Reposición de consultor en un mes; handover máximo 10 días laborables sin coste",
+    "D2 §2.3f"
+   ],
+   [
+    "Entrevistas y posible período de prueba de 3 días por consultor, sin coste si no se retiene",
+    "D2 §2.3e"
+   ],
+   [
+    "El precio debe incluir el importe bruto/día pagado a cada perfil, mínimo 40% del precio total",
+    "D2 §13"
+   ],
+   [
+    "Precios fijos, no revisables, en EUR",
+    "D2 §13C"
+   ],
+   [
+    "Firma del contrato prevista en septiembre de 2020; primer Order Form en octubre de 2020",
+    "D2 §5"
+   ],
+   [
+    "Reuniones al menos dos veces al año en Lisboa o por videoconferencia, sin reembolso",
+    "D2 §2.4"
+   ],
+   [
+    "Aviso de ausencia por enfermedad antes de las 09:30 del primer día; vacaciones con 2 semanas de antelación",
+    "D2 §2.3g"
+   ],
+   [
+    "Se aceptan ofertas conjuntas; cada miembro debe acreditar los criterios",
+    "D2 §14"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "No se detallan modelos ni especificaciones concretas de hardware, solo categorías genéricas"
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 12495,
+  "output_tokens": 1698,
+  "usd": 0.00088,
+  "usd_lista": 0.00052,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 2576,
+   "out": 79
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 16,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

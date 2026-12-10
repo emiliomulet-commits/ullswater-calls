@@ -1,0 +1,254 @@
+{
+ "n": "567651-2022",
+ "version_metodo": "v2.5",
+ "ft_id": "11867",
+ "titulo": "Belgium-Brussels: Connectivity to the SWIFT Interbank Network (SWICONN3)",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "11867_145694_EN-TS Connectivity to SWIFT Interbank Network BUDG2022OP0020_001_ENG_V2.pdf",
+   "tipo": "Tender specifications",
+   "tokens": 14704,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "11867_145014_EN-TS ANNEX-7 IT-Infrastructure_ENG_V1.pdf",
+   "tipo": "Other Document",
+   "tokens": 543,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "11867_145708_EN-TS ANNEX-6 Lot2 Financial-offer-form_001_ENG_V2.docx",
+   "tipo": "Price Schedule",
+   "tokens": 216,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "11867_145707_EN-TS ANNEX-6 Lot1 Financial-offer-form_001_ENG_V2.docx",
+   "tipo": "Price Schedule",
+   "tokens": 216,
+   "recortado": false
+  },
+  {
+   "doc": "D5",
+   "fichero": "11867_145008_EN-ITT BUDG2022OP0020 Connectivity-to-SWIFT-Interbank-Network_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 2158,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "11867_145709_EN-ITT contrat-direct-service_001_ENG_V2.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "11867_145012_EN-TS ANNEX-2 declaration-of-honour_ENG_V1.docx",
+   "plantilla"
+  ]
+ ],
+ "tokens_entrada_est": 20314,
+ "tokens_etapa1_est": 2362,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "telecomunicaciones_redes",
+   "motivo": "El objeto principal es la instalación, configuración y mantenimiento de cuatro líneas arrendadas certificadas y seguras (Alliance Connect Gold) que conectan los centros de telecomunicaciones HOST y WINDHOF con la red interbancaria SWIFTNet, es decir, suministro y operación de conectividad de telecomunicaciones.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Contratación de cuatro líneas arrendadas certificadas y routers gestionados para conectar los sistemas financieros de la Comisión Europea a la red interbancaria SWIFT (SWIFTNet), en configuración Alliance Connect Gold. Se divide en dos lotes (líneas impares OSCAR y pares ECHO) para usar dos operadores de red distintos.",
+   "modalidad": "servicios",
+   "familia": "telecomunicaciones_redes",
+   "subfamilias": [],
+   "beneficiario": "European Commission, DG Budget",
+   "lugar": "Telecom Center HOST (Bruselas) y Telecom Center WINDHOF (Luxemburgo); sede del contratista",
+   "lotes": [
+    {
+     "n": 1,
+     "titulo": "OSCAR: Odd lines",
+     "es": "Instalación, configuración y mantenimiento de 2 líneas arrendadas (línea #01 en HOST y #03 en WINDHOF) en modo activo, con router gestionado, en configuración Alliance Connect Gold.",
+     "familia": "telecomunicaciones_redes",
+     "c": ""
+    },
+    {
+     "n": 2,
+     "titulo": "ECHO: Even lines",
+     "es": "Instalación, configuración y mantenimiento de 2 líneas arrendadas (línea #02 en HOST y #04 en WINDHOF) en modo standby, con router gestionado, en configuración Alliance Connect Gold.",
+     "familia": "telecomunicaciones_redes",
+     "c": ""
+    }
+   ],
+   "volumen": [
+    {
+     "concepto": "líneas arrendadas (2 por lote)",
+     "cantidad": 4,
+     "c": "D1 §1.4.1"
+    },
+    {
+     "concepto": "ancho de banda por línea",
+     "cantidad": 2,
+     "c": "D1 §1.4.2"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 300000,
+   "moneda": "EUR",
+   "ampliacion_pct": 50,
+   "forma": "contrato_directo",
+   "max_adjudicatarios": 1,
+   "precio": "mixto",
+   "meses": 48,
+   "meses_max": 48,
+   "forma_texto": "a direct contract",
+   "c": "D1 §1.6; D1 §1.7; D1 §1.8; D1 §3.5"
+  },
+  "contexto": {
+   "organo": "European Commission, Directorate-General for Budget (BUDG)",
+   "unidad": "Directorate R — IT Systems, Tools and infrastructure (BUDG.R.3)",
+   "nivel": "contrato_aislado",
+   "c": "D1 §1.1"
+  },
+  "seleccion": {
+   "facturacion": 150000,
+   "anios": 3,
+   "certificaciones": [],
+   "c": "D1 §3.2.2"
+  },
+  "adjudicacion": {
+   "criterio": "precio_mas_bajo",
+   "calidad": 0,
+   "precio": 100,
+   "formula_precio": "P_tender = P_2lines × 0.90 + P_option1 × 0.05 + P_option2 × 0.05",
+   "c": "D1 §3.4; D1 §3.5"
+  },
+  "ejecucion": {
+   "presencia": true,
+   "idioma": "",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "producto": "Alliance Connect Gold",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "líneas arrendadas",
+      "2",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D1 §1.3.1; D2 §II"
+   },
+   {
+    "producto": "leased line",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "bandwidth",
+      "2",
+      "Mbps"
+     ]
+    ],
+    "cantidad": 4,
+    "unidad": "línea",
+    "rol": "exigido",
+    "c": "D1 §1.4.2"
+   },
+   {
+    "producto": "router gestionado",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "rol": "exigido",
+    "c": "D1 §1.4.2"
+   },
+   {
+    "producto": "Alliance Connect Gold (entorno actual)",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "bandwidth",
+      "256",
+      "kbit/s"
+     ],
+     [
+      "configuración",
+      "active/standby",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §II"
+   }
+  ],
+  "seguridad": {
+   "cloud": "",
+   "ia": false
+  },
+  "otros": [
+   [
+    "Lead time máximo de 60 días naturales desde la firma hasta la entrega verificable de la solución operativa",
+    "D1 §1.4.2"
+   ],
+   [
+    "Opción 1: upgrade a 4 Mbps de ambas líneas",
+    "D1 §1.4.2.5"
+   ],
+   [
+    "Opción 2: traslado de la línea HOST a BETZDORF (Luxemburgo)",
+    "D1 §1.4.2.5"
+   ],
+   [
+    "Las VPN Boxes no están incluidas; las proporciona SWIFT por separado",
+    "D1 §1.4.2"
+   ],
+   [
+    "Cada licitador debe presentar oferta para cada lote; máximo un lote adjudicado por licitador",
+    "D1 §1.3.3; D1 §3.5"
+   ],
+   [
+    "Posible uso de procedimiento negociado hasta el 50% del valor inicial para servicios similares en 3 años",
+    "D1 §1.7"
+   ],
+   [
+    "Documentación de instalación y pruebas de aceptación en 14 días naturales tras completarlas",
+    "D1 §1.4.2.4"
+   ],
+   [
+    "El licitador debe ser SWIFT recognized network partner",
+    "D1 §3.2.3"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "No se detallan especificaciones técnicas del router gestionado (marca/modelo).",
+   "No se especifican SLA ni penalizaciones en los documentos aportados.",
+   "El importe de 300000 EUR procede de los metadatos TED; el pliego remite a la sección II.1.5 del anuncio."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 21450,
+  "output_tokens": 1476,
+  "usd": 0.00066,
+  "etapa1": {
+   "in": 2372,
+   "out": 203
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 2816,
+  "segundos": 13,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

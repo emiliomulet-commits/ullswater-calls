@@ -1,0 +1,461 @@
+{
+ "n": "FT-4090",
+ "version_metodo": "v2.5.1",
+ "ft_id": "4090",
+ "titulo": "Provision and Installation of Cabling for Passive Data and Electric Network Services",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "4090_52528_EN-EASO_2018_691_Invitation_Signed_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1363,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "4090_52531_EN-EASO_2018_691_Tender_specifications_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 10197,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "4090_52541_EN-EASO_2018_691_Financial proposal_SSF 7_ENG_V1.xlsx",
+   "tipo": "Price Schedule",
+   "tokens": 1662,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "4090_52532_EN-EASO_2018_691_Standard Submission Forms_ENG_V1.docx",
+   "tipo": "Annexes",
+   "tokens": 0,
+   "recortado": true
+  }
+ ],
+ "saltados": [
+  [
+   "4090_52535_EN-EASO_2018_691_Draft_Framework_contract_ENG_V1.pdf",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 15633,
+ "tokens_etapa1_est": 1617,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "telecomunicaciones_redes",
+   "motivo": "El objeto principal es el suministro e instalación de cableado estructurado pasivo de datos y red eléctrica, infraestructura de red TI.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Contrato marco para el suministro e instalación de cableado pasivo de datos y de red eléctrica en la sede de EASO en Malta. Cubre puntos RJ45 simples y dobles, tomas de corriente, enlaces de fibra y servicios horarios de consultoría, electricidad y control de calidad.",
+   "modalidad": "mixto",
+   "familia": "infraestructura_operaciones",
+   "subfamilias": [
+    "suministro_hardware"
+   ],
+   "lugar": "Winemakers Wharf, Grand Harbour Valletta, MRS 1917, Malta",
+   "volumen": [
+    {
+     "concepto": "espacios de trabajo a cubrir",
+     "cantidad": 500,
+     "c": "D2 §1.1"
+    },
+    {
+     "concepto": "tomas de datos simples (estimado)",
+     "cantidad": 90,
+     "unidad": "%",
+     "c": "D2 §1.1"
+    },
+    {
+     "concepto": "tomas de datos y corriente dobles (estimado)",
+     "cantidad": 10,
+     "unidad": "%",
+     "c": "D2 §1.1"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 358050,
+   "moneda": "EUR",
+   "ampliacion_pct": 50,
+   "forma": "marco_unico",
+   "precio": "precios_unitarios",
+   "meses": 24,
+   "renovaciones": 2,
+   "meses_renovacion": 12,
+   "meses_max": 48,
+   "forma_texto": "Open call for tender to conclude single Framework Contract",
+   "c": "D2 §2.1, §2.2, §2.3"
+  },
+  "contexto": {
+   "organo": "European Asylum Support Office (EASO)",
+   "unidad": "Information and Technology Unit",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "c": "D1, D2 §2.1"
+  },
+  "seleccion": {
+   "facturacion": 70000,
+   "anios": 3,
+   "referencias": {
+    "numero": 3,
+    "anios": 3,
+    "texto": "list of at least three principal clients of the services provided within last 3 years"
+   },
+   "equipo": "1 contract manager con inglés al menos B2",
+   "c": "D2 §3.2.3"
+  },
+  "adjudicacion": {
+   "criterio": "precio_mas_bajo",
+   "calidad": 0,
+   "precio": 100,
+   "formula_precio": "Price 1 = (Subtotal Sección I x 80%) + (Subtotal Sección II x 20%); TOTAL FOR EVALUATION = Price 1 + Price 2",
+   "c": "D2 §4.1"
+  },
+  "perfiles": [
+   {
+    "original": "contract manager",
+    "norm": "jefe_proyecto",
+    "idiomas": [
+     "inglés B2"
+    ],
+    "unidad": "persona",
+    "cantidad": 1,
+    "lugar": "intramuros",
+    "c": "D2 §1.3, §3.2.3"
+   }
+  ],
+  "ejecucion": {
+   "presencia": true,
+   "horario": "8 a.m. a 5 p.m. hora de Malta",
+   "idioma": "inglés",
+   "sla": "servicios en máximo 20 días naturales desde la firma de la orden; opción 10 días naturales con recargo",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "producto": "Power cable 3 corex2.5mm2",
+    "tipo": "otro",
+    "unidad": "m",
+    "rol": "exigido",
+    "c": "D3 Pricelist 2"
+   },
+   {
+    "producto": "Power cable 3 corex4 mm2",
+    "tipo": "otro",
+    "unidad": "m",
+    "rol": "exigido",
+    "c": "D3 Pricelist 2"
+   },
+   {
+    "producto": "Patch panel, 24 ports, CAT5E minimum, including full keystones",
+    "tipo": "red",
+    "specs": [
+     [
+      "puertos",
+      "24",
+      "puertos"
+     ],
+     [
+      "categoría",
+      "CAT5E",
+      ""
+     ]
+    ],
+    "unidad": "unit",
+    "rol": "exigido",
+    "c": "D3 Pricelist 2"
+   },
+   {
+    "producto": "Fusion CAT6 UTP 24 Port 1U patch Panel",
+    "tipo": "red",
+    "specs": [
+     [
+      "puertos",
+      "24",
+      "puertos"
+     ],
+     [
+      "categoría",
+      "CAT6 UTP",
+      ""
+     ],
+     [
+      "altura",
+      "1U",
+      ""
+     ]
+    ],
+    "unidad": "unit",
+    "rol": "exigido",
+    "c": "D3 Pricelist 2"
+   },
+   {
+    "producto": "Individual MCB units for power circuits for ACU power",
+    "tipo": "otro",
+    "unidad": "unit",
+    "rol": "exigido",
+    "c": "D3 Pricelist 2"
+   },
+   {
+    "producto": "Rack wire managers",
+    "tipo": "red",
+    "unidad": "unit",
+    "rol": "exigido",
+    "c": "D3 Pricelist 2"
+   },
+   {
+    "producto": "Cable CAT6 UTP PVC",
+    "tipo": "red",
+    "specs": [
+     [
+      "categoría",
+      "CAT6 UTP",
+      ""
+     ],
+     [
+      "material",
+      "PVC",
+      ""
+     ]
+    ],
+    "unidad": "m",
+    "rol": "exigido",
+    "c": "D3 Pricelist 2"
+   },
+   {
+    "producto": "Fusion CAT6 UTP Eurostyle Modules",
+    "tipo": "red",
+    "specs": [
+     [
+      "categoría",
+      "CAT6 UTP",
+      ""
+     ]
+    ],
+    "unidad": "unit",
+    "rol": "exigido",
+    "c": "D3 Pricelist 2"
+   },
+   {
+    "producto": "Faceplates standarts 3x3",
+    "tipo": "red",
+    "specs": [
+     [
+      "formato",
+      "3x3",
+      ""
+     ]
+    ],
+    "unidad": "unit",
+    "rol": "exigido",
+    "c": "D3 Pricelist 2"
+   },
+   {
+    "producto": "Multi-mode optical cable for interior use 50/125 OM3 (TIGHT) with LSZH sheath",
+    "tipo": "red",
+    "specs": [
+     [
+      "tipo",
+      "multimodo 50/125 OM3",
+      ""
+     ],
+     [
+      "funda",
+      "LSZH",
+      ""
+     ],
+     [
+      "uso",
+      "interior",
+      ""
+     ]
+    ],
+    "unidad": "m",
+    "rol": "exigido",
+    "c": "D3 Pricelist 2"
+   },
+   {
+    "producto": "Network cables 5E",
+    "tipo": "red",
+    "specs": [
+     [
+      "categoría",
+      "5E",
+      ""
+     ]
+    ],
+    "unidad": "unit",
+    "rol": "exigido",
+    "c": "D3 Pricelist 2"
+   },
+   {
+    "producto": "Network cables 6A",
+    "tipo": "red",
+    "specs": [
+     [
+      "categoría",
+      "6A",
+      ""
+     ]
+    ],
+    "unidad": "unit",
+    "rol": "exigido",
+    "c": "D3 Pricelist 2"
+   },
+   {
+    "producto": "Fiber cables LC-LC type OM3",
+    "tipo": "red",
+    "specs": [
+     [
+      "tipo",
+      "OM3",
+      ""
+     ],
+     [
+      "conectores",
+      "LC-LC",
+      ""
+     ]
+    ],
+    "unidad": "unit",
+    "rol": "exigido",
+    "c": "D3 Pricelist 2"
+   },
+   {
+    "producto": "Fibre Optic Pigtail LC or SC OM3, 1.5 meters long",
+    "tipo": "red",
+    "specs": [
+     [
+      "tipo",
+      "OM3",
+      ""
+     ],
+     [
+      "conector",
+      "LC o SC",
+      ""
+     ],
+     [
+      "longitud",
+      "1.5",
+      "m"
+     ]
+    ],
+    "unidad": "unit",
+    "rol": "exigido",
+    "c": "D3 Pricelist 2"
+   },
+   {
+    "producto": "Trunking systems 25x16mm",
+    "tipo": "otro",
+    "specs": [
+     [
+      "medidas",
+      "25x16",
+      "mm"
+     ]
+    ],
+    "unidad": "m",
+    "rol": "exigido",
+    "c": "D3 Pricelist 2"
+   },
+   {
+    "producto": "Trunking systems 100x40 mm",
+    "tipo": "otro",
+    "specs": [
+     [
+      "medidas",
+      "100x40",
+      "mm"
+     ]
+    ],
+    "unidad": "m",
+    "rol": "exigido",
+    "c": "D3 Pricelist 2"
+   },
+   {
+    "producto": "Plastic conduit 20 mm diameter",
+    "tipo": "otro",
+    "specs": [
+     [
+      "diámetro",
+      "20",
+      "mm"
+     ]
+    ],
+    "unidad": "m",
+    "rol": "exigido",
+    "c": "D3 Pricelist 2"
+   },
+   {
+    "producto": "Clips for 20 mm plastic conduit (pack of 20)",
+    "tipo": "otro",
+    "specs": [
+     [
+      "diámetro",
+      "20",
+      "mm"
+     ],
+     [
+      "pack",
+      "20",
+      "unidades"
+     ]
+    ],
+    "unidad": "unit",
+    "rol": "exigido",
+    "c": "D3 Pricelist 2"
+   }
+  ],
+  "otros": [
+   [
+    "Los suministros no incluidos en el catálogo inicial se limitan al 10% del valor total del contrato marco",
+    "D2 §1.2"
+   ],
+   [
+    "Los racks no forman parte de la licitación",
+    "D2 §1.2"
+   ],
+   [
+    "Oferta válida 9 meses desde el cierre de presentación",
+    "D2 §3.1"
+   ],
+   [
+    "Standstill de 15 días naturales (10 si notificación electrónica)",
+    "D2 §4.2"
+   ],
+   [
+    "Firma prevista diciembre 2018/enero 2019",
+    "D2 §2.2"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "El pliego no detalla especificaciones de los cables de red por longitud ni cantidades estimadas por punto."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 16257,
+  "output_tokens": 2299,
+  "usd": 0.00117,
+  "usd_lista": 0.00069,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 1557,
+   "out": 67
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 12,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

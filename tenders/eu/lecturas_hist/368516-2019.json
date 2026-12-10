@@ -1,0 +1,405 @@
+{
+ "n": "368516-2019",
+ "version_metodo": "v2.5",
+ "ft_id": "5249",
+ "titulo": "Luxembourg-Luxembourg: Live Speech to Text and Machine Translation Tool for 24 Languages",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "5249_66770_EN-EPTRAD2019 LIVE SPEECH TO TEXT - Invitation to submit a tender_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1471,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "5249_66769_EN-EPTRAD2019 LIVE SPEECH TO TEXT - Specifications_ENG_V1.pdf",
+   "tipo": "Other Document",
+   "tokens": 20016,
+   "recortado": true
+  },
+  {
+   "doc": "D3",
+   "fichero": "5249_65930_EN-Visual Identity Guidelines_ENG_V1.pdf",
+   "tipo": "Other Document",
+   "tokens": 887,
+   "recortado": true
+  },
+  {
+   "doc": "D4",
+   "fichero": "5249_65929_EN-PE_IT-Environment_EN_v21_ENG_V1.pdf",
+   "tipo": "Other Document",
+   "tokens": 6789,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "5249_66427_EN-EPTRAD2019 LIVE SPEECH TO TEXT - Framework Contract_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "5249_66428_EN-Annex_IV Of the Fwc_declaration_pre-existing_rights_en_ENG_V1.pdf",
+   "plantilla"
+  ],
+  [
+   "5249_68795_EN-CORRIGENDUM - EPTRAD2019 LIVE SPEECH TO TEXT - Invitation to submit a tender_ENG_V1.pdf",
+   "version_antigua"
+  ],
+  [
+   "5249_68653_EN-EPTRAD2019 LIVE SPEECH TO TEXT - Specifications_ENG_V1.docx",
+   "version_antigua"
+  ]
+ ],
+ "tokens_entrada_est": 31579,
+ "tokens_etapa1_est": 3238,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "datos_analitica_ia",
+   "motivo": "El objeto principal es licenciar, implementar y mantener una herramienta SaaS de transcripción automática y traducción automática con ASR, machine learning, interfaz y APIs.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Adquisición de una licencia de una herramienta que transcribe y traduce automáticamente en tiempo real debates parlamentarios multilingües, y de los servicios TI para implantarla. La herramienta incluye ASR, traducción automática, aprendizaje automático e interacción humano-máquina y una interfaz de usuario para 24 lenguas oficiales.",
+   "modalidad": "mixto",
+   "familia": "desarrollo_aplicaciones",
+   "subfamilias": [
+    "licencias_software",
+    "datos_analitica_ia"
+   ],
+   "beneficiario": "European Parliament",
+   "lugar": "Luxembourg",
+   "volumen": [
+    {
+     "concepto": "lenguas oficiales cubiertas",
+     "cantidad": 24,
+     "c": "D2 §3.1"
+    },
+    {
+     "concepto": "lenguas iniciales",
+     "cantidad": 10,
+     "c": "D2 §3.1"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 3000000,
+   "moneda": "EUR",
+   "forma": "marco_otro",
+   "max_adjudicatarios": 3,
+   "precio": "precio_fijo",
+   "meses": 36,
+   "meses_renovacion": 3,
+   "meses_max": 36,
+   "forma_texto": "renewed tacitly on the basis of three-month periods",
+   "c": "D2 §3.5, §12"
+  },
+  "contexto": {
+   "organo": "European Parliament",
+   "unidad": "Directorate-General for Translation",
+   "en_nombre_de": "European Parliament",
+   "politica": "EMAS environmental management",
+   "nivel": "crea_marco",
+   "tipo_marco": "marco_otro",
+   "usuarios_marco": "Members of the European Parliament; deaf and hard of hearing people",
+   "c": "D1; D2 §2, §3.2, §10, §12"
+  },
+  "seleccion": {
+   "facturacion": 3000000,
+   "anios": 3,
+   "referencias": {
+    "texto": "EP/TRAD/2019/LSTT; contract notice 2019-105085"
+   },
+   "c": "D2 §14.2"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 66.7,
+   "precio": 33.3,
+   "pesos_en_reapertura": false,
+   "umbral_criterio": 60,
+   "subcriterios": [
+    {
+     "nombre": "Quality of the proposed solution",
+     "puntos": 35,
+     "umbral": 60
+    },
+    {
+     "nombre": "Quality of the IT aspects and technical support offered",
+     "puntos": 30,
+     "umbral": 60
+    },
+    {
+     "nombre": "Quality of the project management",
+     "puntos": 15,
+     "umbral": 60
+    },
+    {
+     "nombre": "Quality of the live demonstration",
+     "puntos": 20,
+     "umbral": 60
+    }
+   ],
+   "formula_precio": "PS = (P Min/P) x 50; S = QS + PS",
+   "prueba": "live demonstration with 15 minutes of audio in EN, FR and DE; human evaluation",
+   "c": "D2 §15",
+   "pesos_en_puntos": [
+    100,
+    50
+   ]
+  },
+  "ejecucion": {
+   "presencia": true,
+   "sla": "WER <= 20%; latency 2 seconds average, maximum peak 8 seconds",
+   "subcontratacion": true,
+   "c": "D2 §6; D2 Annex VII §6.1"
+  },
+  "productos": [
+   {
+    "producto": "Live speech to text and machine translation tool for 24 languages",
+    "tipo": "software_sistema",
+    "familia": "desarrollo_aplicaciones",
+    "specs": [
+     [
+      "ASR technology component",
+      "language identification + Automatic Speech Recognition",
+      "módulo"
+     ],
+     [
+      "Machine translation",
+      "automatically translates ASR output into other official EU languages",
+      "módulo"
+     ],
+     [
+      "Machine learning and human-machine interaction",
+      "learning from corrections, supporting documents and user feedback",
+      "módulo"
+     ],
+     [
+      "User interface",
+      "personalised and customisable web-based interface",
+      "módulo"
+     ],
+     [
+      "Language coverage",
+      "24 official languages; initial 10 core languages",
+      "lenguas"
+     ],
+     [
+      "Real-time transcription",
+      "speaker-independent live transcription",
+      "requisito"
+     ],
+     [
+      "Language identification",
+      "built-in, without negatively impacting latency",
+      "requisito"
+     ],
+     [
+      "Modularity",
+      "modular and scalable for incremental language additions",
+      "requisito"
+     ],
+     [
+      "Latency",
+      "2 average and 8 maximum peak",
+      "segundos"
+     ],
+     [
+      "WER",
+      "no more than 20",
+      "%"
+     ],
+     [
+      "Delivery",
+      "any device with internet connection",
+      "requisito"
+     ],
+     [
+      "Learning",
+      "from supporting documents and explicit human intervention",
+      "requisito"
+     ],
+     [
+      "Data protection and security",
+      "respecting data protection and security provisions",
+      "requisito"
+     ]
+    ],
+    "rol": "exigido",
+    "licencia": "licence",
+    "c": "D2 §2, §3.1-3.6, Annex VII"
+   },
+   {
+    "producto": "ASR technology component",
+    "tipo": "software_sistema",
+    "familia": "desarrollo_aplicaciones",
+    "specs": [
+     [
+      "Speaker independence",
+      "speaker-independent",
+      "requisito"
+     ],
+     [
+      "Live transcription",
+      "computer-driven live transcription in real time",
+      "requisito"
+     ],
+     [
+      "Language identification",
+      "built-in language identification not negatively impacting latency",
+      "requisito"
+     ],
+     [
+      "Modularity",
+      "modular and scalable to add new language models",
+      "requisito"
+     ],
+     [
+      "Handles",
+      "unconstrained speech, multiple speakers, multilinguality, accents, background noise",
+      "requisito"
+     ],
+     [
+      "Output",
+      "raw transcript structured with punctuation, casing, removal of disfluencies and non-verbal events",
+      "requisito"
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 Annex VII §3.3, §7"
+   },
+   {
+    "producto": "Machine translation component",
+    "tipo": "software_sistema",
+    "familia": "desarrollo_aplicaciones",
+    "specs": [
+     [
+      "Input",
+      "ASR output",
+      "requisito"
+     ],
+     [
+      "Output",
+      "automatic translation into other official EU languages",
+      "requisito"
+     ],
+     [
+      "Quality assessment",
+      "human evaluation",
+      "requisito"
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 Annex VII §3.4, §7"
+   },
+   {
+    "producto": "Machine learning and human-machine interaction component",
+    "tipo": "software_sistema",
+    "familia": "desarrollo_aplicaciones",
+    "specs": [
+     [
+      "Learning sources",
+      "supporting documents and explicit human intervention through web-based interfaces",
+      "requisito"
+     ],
+     [
+      "Feedback",
+      "user feedback used to improve performance",
+      "requisito"
+     ],
+     [
+      "Learning loop",
+      "corrected and revised transcripts re-integrated for training",
+      "requisito"
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 Annex VII §3.5, §7"
+   },
+   {
+    "producto": "User interface",
+    "tipo": "software_sistema",
+    "familia": "desarrollo_aplicaciones",
+    "specs": [
+     [
+      "Type",
+      "personalised and customisable web-based user interface",
+      "requisito"
+     ],
+     [
+      "Access",
+      "any device with internet connection, irrespective of physical location",
+      "requisito"
+     ],
+     [
+      "Visual identity",
+      "EP Visual identity Guidelines",
+      "requisito"
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 Annex VII §3.6, §7"
+   }
+  ],
+  "seguridad": {
+   "cloud": "cloud services and cloud deployment model",
+   "ia": true,
+   "restriccion_origen": "UK exclusion possible after withdrawal if no access is provided",
+   "c": "D2 §15; D2 Annex VII §5.3.1; D1"
+  },
+  "otros": [
+   [
+    "Contract notice 2019-105085 published on 6 August 2019",
+    "D2 §2"
+   ],
+   [
+    "Innovation Partnership in three stages; Stage 1 maximum 12 months; Stages 2 and 3 maximum 12 months each",
+    "D2 §3.5"
+   ],
+   [
+    "Stage budgets: Stage 1 EUR 333.333,33; Stage 2 EUR 1.000.000,00; Stage 3 EUR 1.000.000,00",
+    "D2 §3.4"
+   ],
+   [
+    "Maximum three framework contracts; orders placed without reopening competition",
+    "D2 §12"
+   ],
+   [
+    "Variants are not permitted",
+    "D2 §7"
+   ],
+   [
+    "Prices firm and not open to revision; VAT excluded",
+    "D2 §8"
+   ],
+   [
+    "Subcontracting permitted; Annex V required",
+    "D2 §6"
+   ],
+   [
+    "Place of delivery: contractor premises, except installation, tests and project meetings at EP premises; no external access to EP IT systems",
+    "D2 Annex VII §9"
+   ]
+  ],
+  "confianza": "alta"
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 203914,
+  "output_tokens": 66283,
+  "usd": 0.01456,
+  "etapa1": {
+   "in": 2784,
+   "out": 322
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 75264,
+  "segundos": 382,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

@@ -1,0 +1,385 @@
+{
+ "n": "63847-2019",
+ "version_metodo": "v2.5",
+ "ft_id": "4210",
+ "titulo": "Malta-Marsa: Provision of Internet Services for EASO in Greece",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "4210_56342_EN-Invitation_to_tender_04022019_signed_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1354,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "4210_56343_EN-Annex_I_Tender_specifications_04022019_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 12204,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "4210_56345_EN-SSF_7_Financial_proposal_form_ENG_V1.xlsx",
+   "tipo": "Price Schedule",
+   "tokens": 433,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "4210_56347_EN-SSF_8_ B)_Description_of_ services_ENG_V1.xlsx",
+   "tipo": "Annexes",
+   "tokens": 405,
+   "recortado": false
+  },
+  {
+   "doc": "D5",
+   "fichero": "4210_56346_EN-SSF_8_A)_Technical_compliance_list_ENG_V1.xlsx",
+   "tipo": "Annexes",
+   "tokens": 578,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "4210_56348_EN-Annex_II_FWC_04022019_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "4210_56344_EN-SSF_from_1_to_6_ENG_V1.docx",
+   "plantilla"
+  ]
+ ],
+ "tokens_entrada_est": 17406,
+ "tokens_etapa1_est": 1846,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "telecomunicaciones_redes",
+   "motivo": "El objeto principal es la prestación de servicios de internet y dispositivos asociados en las sedes de EASO en Grecia, un servicio de telecomunicaciones.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Contrato marco (subscription contract) para la provisión de servicios de internet y dispositivos asociados en las 8 ubicaciones de EASO en Grecia, con posibilidad de líneas ADSL, VDSL, fibra y líneas arrendadas. Incluye soporte 24x7, acceso de backup y, si procede, telefonía fija integrada en el precio.",
+   "modalidad": "servicios",
+   "familia": "telecomunicaciones_redes",
+   "subfamilias": [],
+   "lugar": "Grecia (8 ubicaciones: Atenas, Lesvos x2, Chios, Samos, Kos, Leros, Tesalónica)",
+   "volumen": [
+    {
+     "concepto": "ubicaciones EASO en Grecia",
+     "cantidad": 8,
+     "c": "D2 §1.1"
+    },
+    {
+     "concepto": "tecnologías a ofertar además de ADSL",
+     "cantidad": 6,
+     "c": "D2 §4.1.4 A)"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 336000,
+   "moneda": "EUR",
+   "forma": "marco_unico",
+   "max_adjudicatarios": 1,
+   "precio": "precios_unitarios",
+   "meses": 48,
+   "meses_max": 48,
+   "forma_texto": "EASO wishes to conclude one contract for a period of maximum four years according to art. I.3 of the draft FWC",
+   "c": "D2 §2.1, §2.3"
+  },
+  "contexto": {
+   "organo": "EASO — European Asylum Support Office",
+   "unidad": "Information and Technology Unit",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "c": "D1, D2 §2.1"
+  },
+  "seleccion": {
+   "facturacion": 168000,
+   "anios": 3,
+   "referencias": {
+    "numero": 3,
+    "anios": 3,
+    "texto": "list of at least three principal clients, whether public or private, with the description of services provided in last 3 years (2018-2017-2016) and total yearly invoiced amounts"
+   },
+   "equipo": "contract manager con inglés al menos B2",
+   "c": "D2 §3.2.4 c), d)"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 60,
+   "precio": 40,
+   "pesos_en_reapertura": false,
+   "subcriterios": [
+    {
+     "nombre": "Fiber 200/20",
+     "puntos": 0
+    },
+    {
+     "nombre": "VDSL 30/5",
+     "puntos": 0
+    },
+    {
+     "nombre": "VDSL 50/5",
+     "puntos": 0
+    },
+    {
+     "nombre": "Fiber 100/10",
+     "puntos": 0
+    },
+    {
+     "nombre": "Leased Wired",
+     "puntos": 0
+    },
+    {
+     "nombre": "Leased Wireless",
+     "puntos": 0
+    }
+   ],
+   "formula_precio": "Quality score Fibre 200= (number of offered locations/8)*(3/6)*100; resto de tecnologías: (number of offered locations/8)*((3/6):5)*100",
+   "c": "D2 §4.1.4"
+  },
+  "perfiles": [
+   {
+    "original": "contract manager",
+    "norm": "jefe_proyecto",
+    "idiomas": [
+     "inglés B2"
+    ],
+    "cantidad": 1,
+    "c": "D2 §1.1.8, §3.2.4 d)"
+   }
+  ],
+  "ejecucion": {
+   "presencia": true,
+   "horario": "L-V 8:00-19:00 hora griega",
+   "guardias_24x7": true,
+   "idioma": "inglés",
+   "sla": "disponibilidad mínima 95% anual; restauración best effort 1h remota, 3h in situ, 12h laborables back in service; actualización de estado en 2h",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "producto": "ADSL 24/1",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "descarga",
+      "24",
+      "Mbps"
+     ],
+     [
+      "subida",
+      "1",
+      "Mbps"
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §1.1.3; D5 #1"
+   },
+   {
+    "producto": "VDSL 30/5",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "descarga",
+      "30",
+      "Mbps"
+     ],
+     [
+      "subida",
+      "5",
+      "Mbps"
+     ]
+    ],
+    "rol": "preferido",
+    "c": "D3; D4"
+   },
+   {
+    "producto": "VDSL 50/5",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "descarga",
+      "50",
+      "Mbps"
+     ],
+     [
+      "subida",
+      "5",
+      "Mbps"
+     ]
+    ],
+    "rol": "preferido",
+    "c": "D3; D4"
+   },
+   {
+    "producto": "Fiber 100/10",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "descarga",
+      "100",
+      "Mbps"
+     ],
+     [
+      "subida",
+      "10",
+      "Mbps"
+     ]
+    ],
+    "rol": "preferido",
+    "c": "D3; D4"
+   },
+   {
+    "producto": "Fiber 200/20",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "descarga",
+      "200",
+      "Mbps"
+     ],
+     [
+      "subida",
+      "20",
+      "Mbps"
+     ]
+    ],
+    "rol": "preferido",
+    "c": "D2 §1.1.3; D3; D4"
+   },
+   {
+    "producto": "Leased Wired",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "velocidad garantizada descarga",
+      "50",
+      "Mbps"
+     ],
+     [
+      "velocidad garantizada subida",
+      "50",
+      "Mbps"
+     ]
+    ],
+    "rol": "preferido",
+    "c": "D2 §1.1.3; D3"
+   },
+   {
+    "producto": "Leased Wireless",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "velocidad garantizada descarga",
+      "50",
+      "Mbps"
+     ],
+     [
+      "velocidad garantizada subida",
+      "50",
+      "Mbps"
+     ]
+    ],
+    "rol": "preferido",
+    "c": "D2 §1.1.3; D3"
+   },
+   {
+    "producto": "media converter",
+    "tipo": "periferico",
+    "familia": "telecomunicaciones_redes",
+    "rol": "exigido",
+    "c": "D2 §1.1.3 punto 4; D5 #4"
+   },
+   {
+    "producto": "backup access",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "path",
+      "diferente al primario",
+      "físico"
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §1.1.3 punto 12; D5 #12"
+   },
+   {
+    "producto": "landline telephony",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "rol": "mencionado",
+    "c": "D2 §1.1.4"
+   }
+  ],
+  "seguridad": {
+   "ia": false
+  },
+  "otros": [
+   [
+    "Migración desde el proveedor actual gratuita, máximo 1 mes tras la firma",
+    "D2 §2.2"
+   ],
+   [
+    "Duración máxima de cada conexión: 24 meses, sin superar fin de contrato + 6 meses",
+    "D2 §2.2"
+   ],
+   [
+    "Costes de terminación anticipada a indicar por tramos: <12, 12-18, 18-24 meses",
+    "D2 §2.2; D3"
+   ],
+   [
+    "Oferta financiera a presentar en 5 días laborables desde la solicitud de servicio",
+    "D2 §2.4"
+   ],
+   [
+    "Order form firmada a devolver en 3 días laborables",
+    "D2 §2.4"
+   ],
+   [
+    "Subcontratación permitida; evidencia de capacidad si >30% del valor",
+    "D2 §2.6.2, §3.2.4 a)"
+   ],
+   [
+    "EASO no tiene NIF en Grecia y soporta IVA en telecomunicaciones",
+    "D2 §3.2.6"
+   ],
+   [
+    "Intervenciones planificadas: aviso 5 días laborables; no afectar horario 8:00-19:00",
+    "D2 §1.1.7"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "No se detalla el número de líneas por ubicación ni el reparto de tecnologías exigido por sitio."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 18108,
+  "output_tokens": 2092,
+  "usd": 0.00069,
+  "etapa1": {
+   "in": 1833,
+   "out": 69
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 107,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}
