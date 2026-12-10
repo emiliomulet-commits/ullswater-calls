@@ -1,0 +1,240 @@
+{
+ "n": "FT-1980",
+ "version_metodo": "v2.5.1",
+ "ft_id": "1980",
+ "titulo": "Acquisition of information about tender, grant procedures and experts.",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "1980_24462_EN-Tender Specifications_001_ENG_V2.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 10581,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "1980_24059_EN-Annex 3 - balance_sheet_profit_loss_en-rev_ENG_V1.xls",
+   "tipo": "Annexes",
+   "tokens": 1184,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "1980_24058_EN-Annex 2 - Administrative information form.-rev_ENG_V1.doc",
+   "tipo": "Other Document",
+   "tokens": 498,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "1980_24061_EN-Annex 5 - Declaration pre-existing rights-rev_ENG_V1.docx",
+   "plantilla"
+  ],
+  [
+   "1980_24060_EN-Annex 4 - exclusion criteria form-rev_ENG_V1.pdf",
+   "plantilla"
+  ],
+  [
+   "1980_24057_EN-Annex 1 -  Framework contract template-rev_ENG_V1.pdf",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 14615,
+ "tokens_etapa1_est": 2866,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "datos_analitica_ia",
+   "motivo": "El objeto es la suscripción/acceso a una base de datos comercial de licitaciones, subvenciones y expertos con motor de búsqueda y exportación de datos.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Contrato marco para el acceso a una base de datos comercial con información actualizada sobre licitaciones, subvenciones y expertos/consultores. OLAF la usará como fuente de información básica para analizar e investigar posibles fraudes, corrupción y otras actividades ilegales.",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "subfamilias": [
+    "licencias_software"
+   ],
+   "beneficiario": "OLAF",
+   "lugar": "Bruselas",
+   "lotes": [
+    {
+     "n": 1,
+     "titulo": "Database on tenders",
+     "es": "Base de datos con información actualizada de licitaciones de la Comisión, otras instituciones europeas, agencias internacionales y ministerios/agencias de países UE y no UE.",
+     "familia": "datos_analitica_ia",
+     "c": "D1 §4.4, §7.1"
+    },
+    {
+     "n": 2,
+     "titulo": "Database on grants",
+     "es": "Base de datos con información actualizada de subvenciones de la Comisión, otras instituciones europeas, agencias internacionales y ministerios/agencias.",
+     "familia": "datos_analitica_ia",
+     "c": "D1 §4.4, §7.1"
+    },
+    {
+     "n": 3,
+     "titulo": "Database on experts",
+     "es": "Base de datos con información actualizada de expertos y consultores, incluyendo sus currículos vitae.",
+     "familia": "datos_analitica_ia",
+     "c": "D1 §4.4, §7.1"
+    }
+   ],
+   "volumen": [
+    {
+     "concepto": "techo agregado de todos los lotes durante todo el contrato marco",
+     "cantidad": 200000,
+     "c": "D1 §6"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 200000,
+   "moneda": "EUR",
+   "ampliacion_pct": 0,
+   "forma": "marco_otro",
+   "precio": "precio_fijo",
+   "meses": 12,
+   "renovaciones": 3,
+   "meses_renovacion": 12,
+   "meses_max": 48,
+   "forma_texto": "The contract takes the form of a framework contract for 1 year with a possibility to renew 3 times",
+   "c": "D1 §3, §5, §6, §10.4"
+  },
+  "contexto": {
+   "organo": "Comisión Europea",
+   "unidad": "European Anti-Fraud Office (OLAF), Unit 0.2 HR & Budget",
+   "en_nombre_de": "Comisión Europea representada por OLAF",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "c": "D1 portada, §1, §3"
+  },
+  "seleccion": {
+   "anios": 2,
+   "ratios": [
+    "facturación anual compuesta al menos el doble del valor anual del contrato",
+    "beneficio antes de impuestos positivo en los dos últimos ejercicios",
+    "cash flow operativo positivo según IAS 7"
+   ],
+   "referencias": {
+    "numero": 0,
+    "anios": 3,
+    "texto": "lista de los principales servicios similares prestados en 2013, 2014 y 2015, con volúmenes y destinatarios"
+   },
+   "equipo": "descripción de los técnicos u organismos técnicos implicados, incluidos los responsables del control de calidad",
+   "c": "D1 §14 (13.1)"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 70,
+   "precio": 30,
+   "pesos_en_reapertura": false,
+   "umbral_total": 65,
+   "umbral_criterio": 50,
+   "subcriterios": [
+    {
+     "nombre": "Coverage",
+     "puntos": 30,
+     "umbral": 15
+    },
+    {
+     "nombre": "Data Quality",
+     "puntos": 30,
+     "umbral": 15
+    },
+    {
+     "nombre": "Search Tool",
+     "puntos": 25,
+     "umbral": 12.5
+    },
+    {
+     "nombre": "Confidentiality",
+     "puntos": 0,
+     "umbral": 0
+    },
+    {
+     "nombre": "Quality of tender",
+     "puntos": 5,
+     "umbral": 2.5
+    }
+   ],
+   "formula_precio": "R = (Pmin x 100 x 30%) + (Q x 70%) / P",
+   "prueba": "entorno de prueba plenamente funcional con perfil de acceso completo durante 6 meses",
+   "c": "D1 §11, §15"
+  },
+  "ejecucion": {
+   "presencia": true,
+   "horario": "8:30 – 17:30 CET en días laborables de la Comisión",
+   "idioma": "inglés",
+   "sla": "tiempo máximo de respuesta de 8 horas para soporte técnico",
+   "subcontratacion": true,
+   "subcontratacion_max_pct": 20
+  },
+  "seguridad": {
+   "cloud": "",
+   "ia": false
+  },
+  "otros": [
+   [
+    "Actualización de datos al menos mensual, conservando histórico y sin perder datos previos",
+    "D1 §7.2"
+   ],
+   [
+    "Acceso vía internet (IE11 o Firefox v31) o enlace directo, con sitio seguro https y autenticación por usuario y contraseña",
+    "D1 §7.4"
+   ],
+   [
+    "Histórico de datos al menos desde 2005",
+    "D1 §7.1"
+   ],
+   [
+    "Exportación obligatoria en PDF y en formato estructurado (csv, MS Excel)",
+    "D1 §7.1"
+   ],
+   [
+    "Hasta 3 formaciones presenciales anuales gratuitas de 0,5 día; la Comisión aporta la infraestructura",
+    "D1 §7.5"
+   ],
+   [
+    "Reunión de kick-off de 0,5 día en Bruselas y posible reunión anual de seguimiento de 0,5 día",
+    "D1 §7.7"
+   ],
+   [
+    "Informes de uso mensuales/trimestrales en 10 días laborables; informes ad-hoc en 3 días laborables",
+    "D1 §7.7"
+   ],
+   [
+    "Posible ampliación del valor mediante procedimiento negociado por un máximo equivalente a 6 meses de extensión",
+    "D1 §6"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "El pliego no fija valores por lote; el techo de 200000 EUR es agregado.",
+   "El criterio Confidentiality figura en la tabla de adjudicación sin puntuación asignada.",
+   "No se detallan tarifas ni perfiles profesionales; el precio es una tarifa plana por lote."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 16384,
+  "output_tokens": 1566,
+  "usd": 0.00098,
+  "usd_lista": 0.00058,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 2629,
+   "out": 72
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 20,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}
