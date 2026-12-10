@@ -1,0 +1,278 @@
+{
+ "n": "19956-2018",
+ "version_metodo": "v2.5.1",
+ "ft_id": "3025",
+ "titulo": "Luxembourg-Luxembourg: AO 10702 - Web preservation services",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "3025_39619_EN-AO_10702_1_Specifications_ENG_V1.docx",
+   "tipo": "Technical Specifications",
+   "tokens": 19989,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "3025_39621_EN-AO_10702_3_Price Schedule and Estimation Form_ENG_V1.xls",
+   "tipo": "Price Schedule",
+   "tokens": 572,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "3025_39624_EN-AO_10702_6_Annex_III_Descriptive and technical metadata_ENG_V1.doc",
+   "tipo": "Annexes",
+   "tokens": 1786,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "3025_39623_EN-AO_10702_5_Annex_II_Seed list Q3 2017_ENG_V1.docx",
+   "tipo": "Annexes",
+   "tokens": 622,
+   "recortado": false
+  },
+  {
+   "doc": "D5",
+   "fichero": "3025_39622_EN-AO_10702_4_Annex_I_Security Requirements - v3.11- 10-2017_ENG_V1.doc",
+   "tipo": "Annexes",
+   "tokens": 92,
+   "recortado": true
+  }
+ ],
+ "saltados": [
+  [
+   "3025_39620_EN-AO_10702_2_Draft contract_ENG_V1.doc",
+   "contrato_tipo"
+  ],
+  [
+   "3025_39618_EN-AO_10702_Invitation letter_ENG_V1.pdf",
+   "sin_texto"
+  ]
+ ],
+ "tokens_entrada_est": 25568,
+ "tokens_etapa1_est": 3054,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "web_portales_contenidos",
+   "motivo": "El objeto es un contrato marco de servicios de preservación web (captura, archivado y alojamiento de contenidos web) con software open source, infraestructura y base de datos, lo que constituye un servicio TI nuclear.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Contratación de un servicio integral de preservación web (archivado de sitios de la UE mediante rastreo remoto, control de calidad, alojamiento y búsqueda) para la Oficina de Publicaciones. Incluye takeover, handover y servicios adicionales.",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "subfamilias": [
+    "cloud_alojamiento",
+    "web_portales_contenidos"
+   ],
+   "beneficiario": "Publications Office of the European Union",
+   "lugar": "Luxemburgo (instalaciones del contratista, salvo reuniones en la OP)",
+   "volumen": [
+    {
+     "concepto": "sitios web archivados trimestralmente",
+     "cantidad": 80,
+     "c": "D1 §4.1"
+    },
+    {
+     "concepto": "crawls recurrentes al año",
+     "cantidad": 320,
+     "c": "D1 §4.3.1"
+    },
+    {
+     "concepto": "crawls ad hoc al año",
+     "cantidad": 20,
+     "c": "D1 §4.3.1"
+    },
+    {
+     "concepto": "crawls máximos al año (precio fijo S1)",
+     "cantidad": 350,
+     "c": "D2"
+    },
+    {
+     "concepto": "volumen de datos existentes a alojar (TB)",
+     "cantidad": 32,
+     "c": "D1 §4.3.1"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 400000,
+   "moneda": "EUR",
+   "ampliacion_pct": 50,
+   "forma": "marco_cascada",
+   "max_adjudicatarios": 2,
+   "precio": "mixto",
+   "meses": 48,
+   "meses_max": 48,
+   "forma_texto": "multiple framework service contract in \"sleeping\" cascade",
+   "c": "D1 §1.2, §1.3, §1.5"
+  },
+  "contexto": {
+   "organo": "Publications Office of the European Union",
+   "unidad": "",
+   "nivel": "crea_marco",
+   "tipo_marco": "cascada",
+   "c": "D1 §1.2"
+  },
+  "seleccion": {
+   "facturacion": 80000,
+   "anios": 1,
+   "ratios": [
+    "el valor anual estimado no debe superar el 60% del volumen de negocios anual global del último año, o el 50% de la media de los tres últimos años, el mayor"
+   ],
+   "referencias": {
+    "numero": 3,
+    "anios": 0,
+    "texto": "al menos 3 PARFs aceptados que cubran S1, S2 y S3, con carta de referencia del cliente"
+   },
+   "c": "D1 §2.5.2, §2.6.2"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 70,
+   "precio": 30,
+   "pesos_en_reapertura": false,
+   "umbral_total": 65,
+   "umbral_criterio": 50,
+   "c": "D1 §2.7.2, §2.9"
+  },
+  "ejecucion": {
+   "presencia": false,
+   "guardias_24x7": true,
+   "idioma": "inglés",
+   "sla": "99.9% uptime acceso online y buscador; resolución de incidencias en 24h; QA inicial en 10 días laborables; aceptación en 30 días laborables; indexación en 10 días laborables",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "producto": "IMMCbuilder",
+    "tipo": "plataforma_nube",
+    "familia": "datos_analitica_ia",
+    "rol": "exigido",
+    "specs": [
+     [
+      "protocolo de intercambio",
+      "IMMC",
+      ""
+     ]
+    ],
+    "c": "D1 §4.3.1"
+   },
+   {
+    "producto": "web crawler",
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "rol": "exigido",
+    "specs": [
+     [
+      "formato de captura",
+      "WARC",
+      ""
+     ],
+     [
+      "politeness por defecto",
+      "5",
+      "requests/segundo"
+     ],
+     [
+      "user agent",
+      "EUWebArchiveBot",
+      ""
+     ]
+    ],
+    "c": "D1 §4.3.1"
+   },
+   {
+    "producto": "repositorio digital de preservación",
+    "tipo": "almacenamiento",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "specs": [
+     [
+      "formatos",
+      "ARC, WARC (ISO 28500:2017)",
+      ""
+     ]
+    ],
+    "c": "D1 §4.1, §4.3.1"
+   },
+   {
+    "producto": "OpenSearch",
+    "version": "1.1",
+    "tipo": "software_sistema",
+    "familia": "datos_analitica_ia",
+    "rol": "exigido",
+    "c": "D1 §4.3.1"
+   },
+   {
+    "producto": "Memento protocol",
+    "tipo": "software_sistema",
+    "familia": "datos_analitica_ia",
+    "rol": "exigido",
+    "c": "D1 §4.3.1"
+   }
+  ],
+  "seguridad": {
+   "cloud": "alojamiento del contratista con al menos dos copias en ubicaciones geográficamente separadas",
+   "ia": false
+  },
+  "otros": [
+   [
+    "Takeover máximo 2% del TOTAL PRICE de la estimación",
+    "D1 §4.3.2"
+   ],
+   [
+    "Servicios adicionales S4 calculados automáticamente como 20% de S1 total 4 años",
+    "D2"
+   ],
+   [
+    "Se apoya preferentemente software open source",
+    "D1 §2.7.1"
+   ],
+   [
+    "Takeover y handover de 2 meses cada uno",
+    "D1 §4.3.2, §4.3.3"
+   ],
+   [
+    "Contrato firmado previsto mayo 2018; terminación con 6 meses de preaviso",
+    "D1 §1.5"
+   ],
+   [
+    "Velocidad mínima de transferencia 10 Mbit/sec",
+    "D1 §4.3.1"
+   ],
+   [
+    "Entrega física en discos externos cifrados USB3",
+    "D1 §4.3.1"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "No se detallan subcriterios ni puntos por criterio de adjudicación en el texto extraído.",
+   "No se especifican perfiles ni tarifas en el price schedule."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 26075,
+  "output_tokens": 1383,
+  "usd": 0.00126,
+  "usd_lista": 0.00074,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 1,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 3098,
+   "out": 82
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 56,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}
