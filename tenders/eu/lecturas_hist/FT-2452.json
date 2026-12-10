@@ -1,0 +1,251 @@
+{
+ "n": "FT-2452",
+ "version_metodo": "v2.5.1",
+ "ft_id": "2452",
+ "titulo": "Acquisition of detailed transport network data.",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "2452_30987_EN-Invitation letter_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1491,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "2452_30991_EN-Call for tender_technical specification_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 19952,
+   "recortado": true
+  },
+  {
+   "doc": "D3",
+   "fichero": "2452_30876_EN-Tender Specification_Annexes_CFT_014.doc_ENG_V1.docx",
+   "tipo": "Annexes",
+   "tokens": 7027,
+   "recortado": false
+  }
+ ],
+ "saltados": [],
+ "tokens_entrada_est": 30807,
+ "tokens_etapa1_est": 1814,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "datos_analitica_ia",
+   "motivo": "El objeto es la compra y actualización anual de una base de datos geográfica de red de transporte con licencias de uso, un suministro de datos/licencias digitales.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Adquisición y actualización anual de una base de datos geográfica con una red de transporte europea detallada (carreteras, ferrocarriles, ferris, vías navegables, asentamientos, POI, códigos postales, direcciones e información de tráfico) para su uso en GISCO por la Comisión y agencias de la UE.",
+   "modalidad": "mixto",
+   "familia": "datos_analitica_ia",
+   "subfamilias": [
+    "licencias_software"
+   ],
+   "lugar": "Luxemburgo",
+   "volumen": [
+    {
+     "concepto": "periodos de 1 año",
+     "cantidad": 4,
+     "c": "D2 §2.2"
+    },
+    {
+     "concepto": "licencias de puesto de trabajo para la base de datos geográfica",
+     "cantidad": 5,
+     "c": "D2 §2.2"
+    },
+    {
+     "concepto": "licencias para direcciones, POI y códigos postales",
+     "cantidad": 2,
+     "c": "D2 §2.2"
+    },
+    {
+     "concepto": "licencias de información de tráfico",
+     "cantidad": 2,
+     "c": "D2 §2.2"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 1000000,
+   "moneda": "EUR",
+   "forma": "contrato_directo",
+   "precio": "precio_fijo",
+   "meses": 12,
+   "renovaciones": 3,
+   "meses_renovacion": 12,
+   "meses_max": 48,
+   "forma_texto": "The tender will cover maximum 4 periods of 1 year, each covered by a separate contract",
+   "c": "D2 §2.2, §2.5"
+  },
+  "contexto": {
+   "organo": "Comisión Europea",
+   "unidad": "Eurostat, Dirección E: Estadísticas sectoriales y regionales, Unidad E-4",
+   "programa": "presupuesto_funcionamiento",
+   "nivel": "contrato_aislado",
+   "c": "D1, D2 §1.2, §2.1"
+  },
+  "seleccion": {
+   "anios": 2,
+   "referencias": {
+    "numero": 0,
+    "anios": 3,
+    "texto": "list of the principal services provided in the past three years, with the amounts, dates and recipients"
+   },
+   "equipo": "CV de todo el personal implicado directamente, indicando cualificaciones y experiencia; competencia lingüística (inglés, francés, alemán)",
+   "c": "D2 §4.4.3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "c": "D2 §4.5.3"
+  },
+  "ejecucion": {
+   "presencia": false,
+   "horario": "9.00 – 17.00 CET",
+   "idioma": "inglés",
+   "sla": "respuesta a solicitudes de soporte máximo 2 días laborables; solución de problemas técnicos máximo 2 semanas",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "producto": "Base de datos geográfica de red de transporte detallada (licencia de puesto de trabajo flotante)",
+    "tipo": "licencia_suscripcion",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "resolución y precisión geométrica",
+      "1:50000 o mayor",
+      "escala"
+     ],
+     [
+      "formato preferido",
+      "ESRI File Geodatabase",
+      ""
+     ],
+     [
+      "procesable con",
+      "ArcGIS 10.x o superior",
+      ""
+     ],
+     [
+      "sistema de referencia preferido",
+      "ETRS89",
+      ""
+     ],
+     [
+      "actualización mínima",
+      "1",
+      "release/año"
+     ]
+    ],
+    "cantidad": 5,
+    "unidad": "licencias",
+    "rol": "exigido",
+    "c": "D2 §2.3, §2.3.5, §2.3.8, §2.3.10.1"
+   },
+   {
+    "fabricante": "Esri",
+    "inferido": true,
+    "producto": "ArcGIS",
+    "version": "10.x o superior",
+    "tipo": "software_sistema",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "extensión",
+      "Network Analyst",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §2.3.4, §2.3.5"
+   },
+   {
+    "producto": "Licencias de direcciones, POI y códigos postales",
+    "tipo": "licencia_suscripcion",
+    "familia": "datos_analitica_ia",
+    "cantidad": 2,
+    "unidad": "licencias",
+    "rol": "exigido",
+    "c": "D2 §2.2"
+   },
+   {
+    "producto": "Licencias de información de tráfico",
+    "tipo": "licencia_suscripcion",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "resolución temporal",
+      "10",
+      "min"
+     ]
+    ],
+    "cantidad": 2,
+    "unidad": "licencias",
+    "rol": "exigido",
+    "c": "D2 §2.2, §2.3.10.11"
+   }
+  ],
+  "seguridad": {
+   "ia": false
+  },
+  "otros": [
+   [
+    "Los datos cubrirán la UE28 y los países de la AELC (Noruega, Liechtenstein, Islandia y Suiza)",
+    "D2 §2.3.2"
+   ],
+   [
+    "El uso para navegación (dispositivos de navegación personal o flotas) está explícitamente excluido",
+    "D2 §2.9"
+   ],
+   [
+    "Las agencias usuarias son ERA, INEA y EEA",
+    "D2 §2.9"
+   ],
+   [
+    "Reunión anual de kick-off en Luxemburgo (máximo 1 día), gastos de viaje incluidos en la propuesta",
+    "D2 §2.4"
+   ],
+   [
+    "Inicio de ejecución 1 de enero de 2018; firma prevista en el cuarto trimestre de 2017",
+    "D2 §2.5"
+   ],
+   [
+    "Las licencias deben permitir la transferencia entre usuarios sin restricciones",
+    "D2 §2.6"
+   ],
+   [
+    "Los datos se entregan en DVD, USB o disco duro externo; informes en Word y hojas de cálculo en Excel",
+    "D2 §2.3.13"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "No se especifican los pesos de los criterios de adjudicación en los documentos disponibles.",
+   "El pliego mezcla suministro de datos/licencias con servicios de soporte y documentación.",
+   "No se indican requisitos mínimos de facturación anual."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 29354,
+  "output_tokens": 1577,
+  "usd": 0.00142,
+  "usd_lista": 0.00084,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 2,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 1794,
+   "out": 73
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 56,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}
