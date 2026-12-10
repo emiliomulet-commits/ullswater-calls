@@ -1,0 +1,88 @@
+name: EU - Base histórica de licitaciones TI europeas (TED + F&T + lecturas IA) y carga en Azure SQL
+
+# Step 3 of the plan (9-12-2026): rebuilds the EU history database (tools/eu_harvest_ted.py, tools/eu_harvest_ft.py,
+# tools/eu_build_db.py), adds the AI readings of tenders/eu/lecturas_hist (tools/eu_load_readings.py) and, from the main
+# branch only (the Azure sign-in is federated to main), loads the eu_* tables and views into Azure SQL (tools/eu_load_azure.py).
+# From any other branch it builds the database and leaves it as an artifact, without touching Azure.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/eu-base-azure.yml", "tools/eu_load_azure.py"]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: eu-base-azure-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: TED and F&T downloads already made (closed periods are not downloaded again)
+        uses: actions/cache@v4
+        with:
+          path: data/eu
+          key: eu-raw-${{ github.run_id }}
+          restore-keys: eu-raw-
+      - name: Download TED (2016-2026, IT notices of EU bodies)
+        env: { PYTHONUNBUFFERED: "1", EU_TED_DIR: data/eu/ted }
+        run: |
+          rm -f data/eu/ted/2026_2.json data/eu/ted/$(date +%Y)_*.json   # the current half-year is always downloaded again
+          python tools/eu_harvest_ted.py
+      - name: Download the Funding & Tenders portal (2016-2026)
+        env: { PYTHONUNBUFFERED: "1", EU_FT_DIR: data/eu/ft }
+        run: |
+          mkdir -p data/eu/ft
+          rm -f data/eu/ft/$(date +%Y)_*.json   # the current year is always downloaded again
+          python tools/eu_harvest_ft.py
+      - name: Build the database and add the AI readings
+        run: |
+          mkdir -p out
+          python tools/eu_build_db.py data/eu/ted data/eu/ft out/eu_licitaciones.sqlite
+          python tools/eu_load_readings.py out/eu_licitaciones.sqlite tenders/eu/lecturas_hist tenders/eu/lista_historico.json
+      - uses: actions/upload-artifact@v4
+        with: { name: "eu-licitaciones", path: out, retention-days: 90 }
+
+      - name: Azure secrets present?
+        id: s
+        if: github.ref == 'refs/heads/main'
+        env:
+          A: ${{ secrets.AZURE_SQL_SERVER }}
+          B: ${{ secrets.AZURE_SQL_USER }}
+          C: ${{ secrets.AZURE_SQL_PASSWORD }}
+        run: if [ -n "$A" ] && [ -n "$B" ] && [ -n "$C" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "Faltan los secretos de Azure."; fi
+      - name: ODBC driver
+        if: steps.s.outputs.ok == '1'
+        run: |
+          if ! odbcinst -q -d 2>/dev/null | grep -q "ODBC Driver 18"; then
+            curl -sSL https://packages.microsoft.com/keys/microsoft.asc | sudo tee /etc/apt/trusted.gpg.d/microsoft.asc >/dev/null
+            curl -sSL "https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/prod.list" | sudo tee /etc/apt/sources.list.d/mssql-release.list >/dev/null
+            sudo apt-get update -q && sudo ACCEPT_EULA=Y apt-get install -y -q msodbcsql18 unixodbc-dev >/dev/null
+          fi
+          pip install -q pyodbc
+      - name: Open the Azure SQL firewall for this runner only
+        if: steps.s.outputs.ok == '1'
+        uses: ./.github/actions/azure-sql-open
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          server: ${{ secrets.AZURE_SQL_SERVER }}
+      - name: Load the EU tables into Azure SQL
+        if: steps.s.outputs.ok == '1'
+        env:
+          AZURE_SQL_SERVER: ${{ secrets.AZURE_SQL_SERVER }}
+          AZURE_SQL_USER: ${{ secrets.AZURE_SQL_USER }}
+          AZURE_SQL_PASSWORD: ${{ secrets.AZURE_SQL_PASSWORD }}
+        run: python tools/eu_load_azure.py out/eu_licitaciones.sqlite
+      - name: Close the Azure SQL firewall (always)
+        if: always() && steps.s.outputs.ok == '1'
+        uses: ./.github/actions/azure-sql-close
