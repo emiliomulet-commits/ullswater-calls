@@ -60,7 +60,38 @@ def harvest(year, half):
     print(year, half, len(rows), d.get("totalNoticeCount"), flush=True)
 
 
+# Indirect management of EU funds (third-country CFCU, NAO of the EDF, departments of EU investments…). Since 2019 TED tags
+# most of them as national bodies, so the legal-type filter above misses them: they are searched by buyer name. The category
+# still comes from tools/eu_buyers.py (a name this search finds but the regex does not recognise stays out of scope).
+INDIRECT_NAMES = ["CFCU", "Central Finance and Contracts Unit", "Central Financing and Contracting", "Financing and Contracting",
+                  "Finance and Contracting", "National Authorising Officer", "Department of EU Investments", "EU Investments",
+                  "European Union Investments", "European Union and Financial Assistance", "European Union and Foreign Relations",
+                  "Directorate of EU Financ", "Contracting and Financing of EU", "EU Integration Office", "EU Assistance Fund", "DEUFA"]
+
+
+def harvest_indirect(year):
+    out = OUT / f"indirecta_{year}.json"
+    if out.exists():
+        return
+    names = " OR ".join(f'buyer-name ~ "{n}"' for n in INDIRECT_NAMES)
+    q = f"{CPV} AND ({names}) AND publication-date>={year}0101 AND publication-date<={year}1231"
+    rows, token = [], None
+    while True:
+        body = {"query": q, "fields": FIELDS, "limit": 180, "paginationMode": "ITERATION"}
+        if token:
+            body["iterationNextToken"] = token
+        d = post(body)
+        rows += d.get("notices", [])
+        token = d.get("iterationNextToken")
+        if not token or not d.get("notices"):
+            break
+        time.sleep(1)
+    out.write_text(json.dumps(rows, ensure_ascii=False))
+    print("gestión indirecta", year, len(rows), flush=True)
+
+
 if __name__ == "__main__":
     for y in range(2016, 2027):
         for h in (1, 2):
             harvest(y, h)
+        harvest_indirect(y)

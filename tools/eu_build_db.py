@@ -87,9 +87,12 @@ def main(ted_dir, ft_dir, out):
     db = sqlite3.connect(out)
     db.executescript(SCHEMA)
     # TED notices
-    org, avisos = {}, []
+    org, avisos, seen = {}, [], set()
     for f in sorted(glob.glob(f"{ted_dir}/*.json")):
         for r in json.load(open(f)):
+            if r["publication-number"] in seen:  # the indirect-management harvest overlaps the main one
+                continue
+            seen.add(r["publication-number"])
             b = (first(r.get("buyer-name")) or "").strip()
             cat = B.category(b)
             o = org.setdefault(b, {"organismo": B.canonical(b), "organo": B.organ(b), "categoria": cat,

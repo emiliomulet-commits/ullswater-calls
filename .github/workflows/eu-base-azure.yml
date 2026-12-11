@@ -35,7 +35,7 @@ jobs:
       - name: Download TED (2016-2026, IT notices of EU bodies)
         env: { PYTHONUNBUFFERED: "1", EU_TED_DIR: data/eu/ted }
         run: |
-          rm -f data/eu/ted/2026_2.json data/eu/ted/$(date +%Y)_*.json   # the current half-year is always downloaded again
+          rm -f data/eu/ted/2026_2.json data/eu/ted/$(date +%Y)_*.json data/eu/ted/indirecta_$(date +%Y).json   # the current half-year is always downloaded again
           python tools/eu_harvest_ted.py
       - name: Download the Funding & Tenders portal (2016-2026)
         env: { PYTHONUNBUFFERED: "1", EU_FT_DIR: data/eu/ft }

@@ -23,7 +23,7 @@ INTERNAC = re.compile(r"interpol|united nations|\bunops\b|\bundp\b|\bunicef\b|wo
                       r"railneteurope|red cross|croce rossa|\bwho\b", I)
 INDIRECTA = re.compile(r"central finance and contracts unit|\bcfcu\b|\bcfcd\b|central financing and contracting|"
                        r"national authori[sz]ing officer|\bnao\b|department of eu investments|directorate of eu financ|"
-                       r"department for contracting and financing of eu|eu integration office|financing and contracting|finance and contracting|"
+                       r"department (for|of) contracting and financing of eu|contracting and financing of eu-funded|department for eu investments|eu integration office|financing and contracting|finance and contracting|"
                        r"eu assistance fund|european union investments|european union and financial assistance|\bdeufa\b|\bdoeui\b|"
                        r"european union and foreign relations|europos socialinio fondo", I)
 BANCO = re.compile(r"european investment (bank|fund)|banque europ.enne d.investissement|\beib\b|\beif\b", I)
