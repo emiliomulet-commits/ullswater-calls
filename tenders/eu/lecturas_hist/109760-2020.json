@@ -1,0 +1,173 @@
+{
+ "n": "109760-2020",
+ "version_metodo": "v2.5.1",
+ "ft_id": "5928",
+ "titulo": "Poland-Warsaw: Maritime Analysis Tools",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "5928_78304_EN-Invitation Letter_001_ENG_V2.pdf",
+   "tipo": "Invitation",
+   "tokens": 1048,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "5928_76376_EN-Annex II MarInt Standard Reply Form_1181-2019_draftF_ENG_V1.DOC",
+   "tipo": "Other Document",
+   "tokens": 2277,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "5928_76375_EN-Annex I - Additiona Information to Candidates_final_ENG_V1.pdf",
+   "tipo": "Other Document",
+   "tokens": 1389,
+   "recortado": true
+  }
+ ],
+ "saltados": [],
+ "tokens_entrada_est": 7053,
+ "tokens_etapa1_est": 2957,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "datos_analitica_ia",
+   "motivo": "El objeto es adquirir acceso/licencias a herramientas de análisis marítimo ya existentes, un entregable de software analítico con múltiples accesos.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Frontex licita herramientas de análisis marítimo (Maritime Analysis Tools) para capturar, almacenar y analizar datos posicionales de buques y evaluar riesgos con IA/ML. El contrato se adjudica mediante procedimiento restringido.",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "subfamilias": [
+    "desarrollo_aplicaciones"
+   ],
+   "lugar": "Warsaw, Poland",
+   "volumen": [
+    {
+     "concepto": "histórico mínimo de datos posicionales de buques",
+     "cantidad": 5,
+     "c": "D3 II.8 tabla; D2 D6"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 2600000,
+   "moneda": "EUR",
+   "c": "METADATOS valor_ted"
+  },
+  "contexto": {
+   "organo": "European Border and Coast Guard Agency (Frontex)",
+   "unidad": "Procurement Sector",
+   "nivel": "contrato_aislado",
+   "c": "D1 §1, §4"
+  },
+  "seleccion": {
+   "referencias": {
+    "numero": 3,
+    "anios": 3,
+    "texto": "at least 3 similar projects/contracts in the last 3 years"
+   },
+   "c": "D2 §2.2"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "subcriterios": [
+    {
+     "nombre": "captura, almacenamiento y gestión de datos posicionales globales de al menos 5 años",
+     "puntos": 0
+    },
+    {
+     "nombre": "reglas y consultas de búsqueda por comportamiento de buques",
+     "puntos": 0
+    },
+    {
+     "nombre": "capacidades analíticas con IA/ML (nivel de riesgo de buques)",
+     "puntos": 0
+    },
+    {
+     "nombre": "fusión de datos históricos, estáticos y dinámicos de buques (opcional)",
+     "puntos": 0
+    },
+    {
+     "nombre": "evaluación del riesgo de propiedad/gestión de buques y flotas (opcional)",
+     "puntos": 0
+    }
+   ],
+   "c": "D3 II.8; D2 D6"
+  },
+  "productos": [
+   {
+    "producto": "Maritime Analysis Tool (MAT)",
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "histórico de datos posicionales de buques",
+      "5",
+      "años"
+     ],
+     [
+      "reglas y consultas por comportamiento de buques",
+      "sí",
+      ""
+     ],
+     [
+      "capacidades analíticas IA/ML",
+      "sí",
+      ""
+     ],
+     [
+      "fusión de datos históricos, estáticos y dinámicos",
+      "opcional",
+      ""
+     ],
+     [
+      "evaluación de riesgo de propiedad/gestión de buques y flotas",
+      "opcional",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D3 II.8; D2 D6"
+   }
+  ],
+  "seguridad": {
+   "ia": true
+  },
+  "otros": [
+   {
+    "dato": "Procedimiento restringido; solicitudes de participación hasta 30 abril 2020",
+    "c": "D1 §4"
+   }
+  ],
+  "confianza": "media",
+  "dudas": [
+   "No se detallan importe, duración ni forma de contrato en los documentos aportados.",
+   "No se especifican pesos de adjudicación ni fórmula de precio.",
+   "No se indican perfiles ni equipo mínimo."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 9439,
+  "output_tokens": 835,
+  "usd": 0.00055,
+  "usd_lista": 0.00032,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 2747,
+   "out": 68
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 12,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

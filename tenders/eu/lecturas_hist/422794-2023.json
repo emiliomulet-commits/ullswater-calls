@@ -1,0 +1,300 @@
+{
+ "n": "422794-2023",
+ "version_metodo": "v2.5",
+ "ft_id": "14788",
+ "titulo": "Portugal-Lisbon: Provision and Access to Maritime Data and Information for Non-commercial Use",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "14788_166940_EN-Invitation to tender_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 569,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "14788_166941_EN-Tender Specifications_ENG_V1.pdf",
+   "tipo": "Tender specifications",
+   "tokens": 20000,
+   "recortado": true
+  },
+  {
+   "doc": "D3",
+   "fichero": "14788_166943_EN-Appendix II - Signatory form_ENG_V1.pdf",
+   "tipo": "Annexes",
+   "tokens": 202,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "14788_166944_EN-Appendix III - MARINFO data library_ENG_V1.pdf",
+   "tipo": "Annexes",
+   "tokens": 7224,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "14788_166942_EN-Appendix I e-submission guidelines_ENG_V1.pdf",
+   "plantilla"
+  ],
+  [
+   "14788_166946_EN-Tenderer's Checklist_ENG_V1.pdf",
+   "plantilla"
+  ],
+  [
+   "14788_166945_EN-Framework Service Contract_ENG_V1.pdf",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 30366,
+ "tokens_etapa1_est": 3318,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "datos_analitica_ia",
+   "motivo": "El objeto principal es la provisión y acceso a datos marítimos y licencias de acceso online a bases de datos externas, con plataforma y sistema de información incluidos.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Provisión y acceso a datos e información marítima histórica y actualizada para uso no comercial, dividida en 3 lotes: movimientos de buques y puertos; ciclo de vida del buque; e inteligencia marítima. Los datos alimentan la base MARINFO y permiten consultas, análisis, exportación y publicación de estadísticas por EMSA y partes autorizadas.",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "beneficiario": "EMSA y partes autorizadas",
+   "lotes": [
+    {
+     "n": 1,
+     "titulo": "Ship Movements, Ports Identification and associated Ship details",
+     "es": "Movimientos de buques, identificación de puertos y detalles asociados del buque.",
+     "familia": "datos_analitica_ia",
+     "valor": 240000,
+     "c": "D2 §2.2, §6"
+    },
+    {
+     "n": 2,
+     "titulo": "Ships’ lifecycle",
+     "es": "Ciclo de vida del buque: identificación, detalles técnicos, empresas, siniestros, historial, PSC, motores, orderbook, desguace y plataforma online.",
+     "familia": "datos_analitica_ia",
+     "valor": 770000,
+     "c": "D2 §2.2, §6"
+    },
+    {
+     "n": 3,
+     "titulo": "Ship intelligence",
+     "es": "Inteligencia marítima: aplicaciones con información de movimientos, bunkering y transporte de mercancías por mar.",
+     "familia": "datos_analitica_ia",
+     "valor": 230000,
+     "c": "D2 §2.2, §6"
+    }
+   ],
+   "volumen": [
+    {
+     "concepto": "Lotes",
+     "cantidad": 3,
+     "c": "D2 §2.2"
+    },
+    {
+     "concepto": "Usuarios concurrentes mínimos para acceso online",
+     "cantidad": 5,
+     "c": "D2 §2.3.1"
+    },
+    {
+     "concepto": "Periodo histórico inicial para módulos de datos (meses)",
+     "cantidad": 24,
+     "c": "D2 §2.5 Lot 1 módulo a; Lot 2 módulos b-c"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 1240000,
+   "moneda": "EUR",
+   "forma": "marco_otro",
+   "precio": "precio_fijo",
+   "meses_max": 48,
+   "forma_texto": "Under each Lot EMSA aims to conclude a separate Framework Contract.",
+   "c": "D2 §2.2, §6, §13.C"
+  },
+  "contexto": {
+   "organo": "European Maritime Safety Agency (EMSA)",
+   "unidad": "Unit 1.3 – Capacity Building",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "c": "D2 §2.2, §3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 70,
+   "precio": 30,
+   "umbral_total": 70,
+   "umbral_criterio": 60,
+   "formula_precio": "SP = Σ (lowest Price_i / Price_i) * 100 * WPrice_i",
+   "prueba": "Mínimo 60% en Q1 y Q2; mínimo 70% en S.",
+   "c": "D2 §16"
+  },
+  "ejecucion": {
+   "horario": "Acceso online 24 horas al día, 365 días al año",
+   "idioma": "Inglés (lengua de trabajo de EMSA; ofertas preferiblemente en inglés)",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "producto": "MARINFO",
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "tipo",
+      "sistema interno de información marítima",
+      ""
+     ],
+     [
+      "año de desarrollo",
+      "2007",
+      ""
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "sistema",
+    "rol": "entorno_actual",
+    "c": "D2 §1"
+   },
+   {
+    "fabricante": "Oracle",
+    "producto": "Oracle Database",
+    "modelo": "11gR2",
+    "tipo": "base_datos",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "versión",
+      "11gR2",
+      ""
+     ],
+     [
+      "encoding",
+      "AL32UTF8",
+      ""
+     ],
+     [
+      "campos texto",
+      "VARCHAR2",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §2.3.2"
+   },
+   {
+    "producto": "Online data platform",
+    "tipo": "plataforma_nube",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "acceso",
+      "online 24/7",
+      ""
+     ],
+     [
+      "usuarios concurrentes mínimos",
+      "5",
+      "usuarios"
+     ],
+     [
+      "contenido",
+      "ship data, owners data, real-time and historic ship movements, casualty data, online news",
+      ""
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "suscripción",
+    "rol": "exigido",
+    "lote": 2,
+    "c": "D2 §2.3.1, §2.5 Lot 2 module f"
+   },
+   {
+    "producto": "Maritime related applications",
+    "tipo": "plataforma_nube",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "contenido",
+      "ship movements, bunkering activities, transportation of commodities by sea (liquid, bulk, gas)",
+      ""
+     ],
+     [
+      "licencias",
+      "mínimo 5 usuarios",
+      ""
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "suscripción",
+    "rol": "exigido",
+    "lote": 3,
+    "c": "D2 §2.2, §2.5 Lot 3, §13.A"
+   }
+  ],
+  "seguridad": {
+   "restriccion_origen": "Solo operadores establecidos en Estados miembros de la UE y Albania, República de Macedonia del Norte, Islandia, Liechtenstein, Montenegro, Noruega, Kosovo, Serbia y Bosnia y Herzegovina"
+  },
+  "otros": [
+   [
+    "Sistema MARINFO existente, desarrollado por EMSA en 2007; el contrato busca darle continuidad y desarrollo",
+    "D2 §1"
+   ],
+   [
+    "Tres lotes con contratos marco separados; se puede licitar por uno, dos o todos, con oferta completa por lote",
+    "D2 §2.2"
+   ],
+   [
+    "Cobertura de buques: Resolución A.1078(28) de la OMI y buques sin IMO con 100 GT o más (inland, pesqueros, yates)",
+    "D2 §2.4"
+   ],
+   [
+    "Cobertura geográfica mundial para todos los lotes",
+    "D2 §2.4"
+   ],
+   [
+    "Entrega de datasets por SFTP en CSV/ZIP con checksum MD5; FTPS no permitido",
+    "D2 §2.3.2"
+   ],
+   [
+    "Acceso online mínimo para 5 usuarios concurrentes, 24/7",
+    "D2 §2.3.1"
+   ],
+   [
+    "Se valoran como ventajosos API en tiempo real, acceso remoto tipo cloud, berth callings, métricas portuarias y datos de bunkering",
+    "D2 §2.2, §2.3, §2.5"
+   ],
+   [
+    "Precios fijos, no revisables, en euros, sin IVA; IVA separado",
+    "D2 §13"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "No se detallan los pesos individuales de los criterios de calidad Q1-Q3 ni los criterios de selección económica/técnica.",
+   "No se especifica el número máximo de adjudicatarios por lote.",
+   "No queda claro si la duración inicial es de 48 meses o solo el máximo.",
+   "No hay listas de precios ni tarifas por módulo.",
+   "La naturaleza es provisión de datos, no desarrollo de software; la clasificación TI es parcial."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 34186,
+  "output_tokens": 12630,
+  "usd": 0.00268,
+  "etapa1": {
+   "in": 2980,
+   "out": 72
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 512,
+  "segundos": 1413,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

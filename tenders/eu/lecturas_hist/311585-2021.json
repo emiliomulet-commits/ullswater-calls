@@ -1,0 +1,417 @@
+{
+ "n": "311585-2021",
+ "version_metodo": "v2.5",
+ "ft_id": "8734",
+ "titulo": "Italy-Torino: Telecommunication Services",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "8734_108605_EN-21ETF16 Invitation letter Telecommunication services_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 297,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "8734_108606_EN-21ETF16 Technical specifications Telecommunication services_ENG_V1.docx",
+   "tipo": "Technical Specifications",
+   "tokens": 11973,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "8734_108607_EN-21ETF16 Draft contract Telecommunication services_ENG_V1.docx",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 14597,
+ "tokens_etapa1_est": 1272,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "telecomunicaciones_redes",
+   "motivo": "El objeto principal es un contrato único de servicios de telecomunicaciones para ETF (telefonía, fax, direcciones IP y soporte), no un estudio ni un suministro meramente accesorio.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Contrato marco único de servicios de telecomunicaciones para la sede del ETF en Turín y su personal: Internet redundante, Direct Routing para Microsoft Teams y servicios móviles de voz y datos. Sustituye las líneas ISDN y la centralita virtual Avaya por una solución unificada.",
+   "modalidad": "servicios",
+   "familia": "telecomunicaciones_redes",
+   "beneficiario": "European Training Foundation (ETF)",
+   "lugar": "Turin, Italy",
+   "volumen": [
+    {
+     "concepto": "Ancho de banda Internet primario",
+     "cantidad": 400,
+     "c": "D2 §2.5"
+    },
+    {
+     "concepto": "Ancho de banda Internet backup (síncrono o superior)",
+     "cantidad": 100,
+     "c": "D2 §2.5"
+    },
+    {
+     "concepto": "Direcciones IP públicas",
+     "cantidad": 32,
+     "c": "D2 M09"
+    },
+    {
+     "concepto": "Usuarios/extensiones Teams",
+     "cantidad": 155,
+     "c": "D2 M17"
+    },
+    {
+     "concepto": "SIM móviles",
+     "cantidad": 140,
+     "c": "D2 §2.7"
+    },
+    {
+     "concepto": "Llamadas concurrentes Teams",
+     "cantidad": 50,
+     "c": "D2 M16"
+    },
+    {
+     "concepto": "Líneas ISDN actuales videoconferencia",
+     "cantidad": 4,
+     "c": "D2 §1"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 1500000,
+   "moneda": "EUR",
+   "forma": "marco_unico",
+   "max_adjudicatarios": 1,
+   "precio": "mixto",
+   "meses": 12,
+   "renovaciones": 5,
+   "meses_renovacion": 12,
+   "meses_max": 72,
+   "forma_texto": "To have a unique contract for Telecommunication Services for ETF’s site in Turin and ETF’s staff",
+   "c": "D2 Budget and contract duration"
+  },
+  "contexto": {
+   "organo": "European Training Foundation (ETF)",
+   "unidad": "Strategic Development Unit",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "c": "D1; D2 §1"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 40,
+   "precio": 60,
+   "pesos_en_reapertura": false,
+   "umbral_criterio": 50,
+   "subcriterios": [
+    {
+     "nombre": "Quality of the proposal for the overall non-mandatory requirement NM01",
+     "puntos": 2,
+     "umbral": 1
+    },
+    {
+     "nombre": "Quality of the proposal for the overall non-mandatory requirement NM02",
+     "puntos": 4,
+     "umbral": 2
+    },
+    {
+     "nombre": "Quality of the proposal for the overall non-mandatory requirement NM03",
+     "puntos": 4,
+     "umbral": 2
+    },
+    {
+     "nombre": "Internet Services NM04-NM12",
+     "puntos": 10,
+     "umbral": 5
+    },
+    {
+     "nombre": "Direct Routing Services for Microsoft Teams NM13-NM17",
+     "puntos": 10,
+     "umbral": 5
+    },
+    {
+     "nombre": "Mobile Services NM18-NM26",
+     "puntos": 10,
+     "umbral": 5
+    },
+    {
+     "nombre": "Total price of the scenario (TCO first year)",
+     "puntos": 60,
+     "umbral": 0
+    }
+   ],
+   "formula_precio": "Evaluación exclusivamente sobre el escenario TCO del primer año; MEAT = puntuación técnica + precio según Guidelines ETF",
+   "c": "D2 Evaluating the tender: award criteria"
+  },
+  "ejecucion": {
+   "presencia": true,
+   "horario": "Reparación 4 horas de lunes a viernes 08:00-20:00; Helpdesk 24/7/365",
+   "guardias_24x7": true,
+   "idioma": "English",
+   "sla": "time-to-repair 4h; monitorización y detección de fallos 24/7/365; intervención 4h en fallos mayores",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "fabricante": "Telecom Italia",
+    "producto": "Conexión Internet primaria",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "bandwidth",
+      "400",
+      "Mbps sincrono"
+     ],
+     [
+      "interfaz",
+      "Ethernet RJ45",
+      ""
+     ],
+     [
+      "protocolo",
+      "GBE IEEE802.3z",
+      ""
+     ],
+     [
+      "soporte",
+      "fibra óptica",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §1, §2.5"
+   },
+   {
+    "fabricante": "Telecom Italia",
+    "producto": "Conexión Internet backup",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "bandwidth",
+      "100",
+      "Mbps sincrono"
+     ],
+     [
+      "soporte",
+      "fibra óptica camino físico distinto",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §1, §2.5"
+   },
+   {
+    "producto": "Conexión MPLS para VoIP",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "bandwidth",
+      "10",
+      "Mbps main y backup",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §1"
+   },
+   {
+    "fabricante": "Avaya",
+    "producto": "Virtual PBX",
+    "tipo": "software_sistema",
+    "familia": "telecomunicaciones_redes",
+    "rol": "entorno_actual",
+    "c": "D2 §1, §2.1"
+   },
+   {
+    "producto": "Líneas ISDN videoconferencia",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "rol": "entorno_actual",
+    "c": "D2 §1"
+   },
+   {
+    "fabricante": "TIM",
+    "producto": "SIM móviles",
+    "tipo": "otro",
+    "familia": "telecomunicaciones_redes",
+    "cantidad": 140,
+    "unidad": "SIM",
+    "rol": "entorno_actual",
+    "c": "D2 §1, §2.7"
+   },
+   {
+    "fabricante": "Apple",
+    "inferido": true,
+    "producto": "iPhone",
+    "tipo": "movil",
+    "familia": "telecomunicaciones_redes",
+    "cantidad": 140,
+    "unidad": "unidad",
+    "rol": "entorno_actual",
+    "c": "D2 §1"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "Office 365 con Phone System License",
+    "tipo": "licencia_suscripcion",
+    "familia": "licencias_software",
+    "rol": "entorno_actual",
+    "c": "D2 §2.2, §2.6"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "Microsoft Teams",
+    "tipo": "software_aplicacion",
+    "familia": "audiovisual_videoconferencia",
+    "rol": "entorno_actual",
+    "c": "D2 §2.2, §2.6"
+   },
+   {
+    "fabricante": "Cisco",
+    "producto": "Router",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "par",
+      "CISCO or equivalent",
+      ""
+     ]
+    ],
+    "rol": "o_equivalente",
+    "c": "D2 NM04"
+   },
+   {
+    "producto": "Session Border Controller business-class",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "QoS",
+      "soporte hasta 50 llamadas concurrentes",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 M12, NM13"
+   },
+   {
+    "producto": "Italian SIM cards",
+    "tipo": "otro",
+    "familia": "telecomunicaciones_redes",
+    "cantidad": 140,
+    "unidad": "SIM",
+    "rol": "exigido",
+    "c": "D2 M25"
+   },
+   {
+    "producto": "Real Time Monitoring Services (voz y datos smartphones)",
+    "tipo": "servicio_gestionado",
+    "familia": "telecomunicaciones_redes",
+    "rol": "exigido",
+    "c": "D2 M29"
+   },
+   {
+    "producto": "Online fax service (vía email, portal y app iOS)",
+    "tipo": "servicio_gestionado",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "app",
+      "iOS",
+      ""
+     ]
+    ],
+    "rol": "mencionado",
+    "c": "D2 NM14"
+   },
+   {
+    "producto": "Mobile Device Management compatible iOS 14+",
+    "tipo": "software_aplicacion",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "compatibilidad",
+      "iOS 14 o superior",
+      ""
+     ]
+    ],
+    "rol": "mencionado",
+    "c": "D2 Optional Mobile Services"
+   },
+   {
+    "producto": "5G (o superior)",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "rol": "mencionado",
+    "c": "D2 NM23"
+   }
+  ],
+  "seguridad": {
+   "ia": false
+  },
+  "otros": [
+   [
+    "Proveedor saliente: Telecom Italia (Internet, VoIP, ISDN) y TIM (móviles)",
+    "D2 §1"
+   ],
+   [
+    "Se discontinúan las líneas ISDN y la centralita virtual Avaya",
+    "D2 §2.1"
+   ],
+   [
+    "Migración de todos los servicios en 3 meses tras firma de las order forms",
+    "D2 M02"
+   ],
+   [
+    "Precios revisados al menos cada 24 meses; límites de pools cada 12 meses",
+    "D2 M03"
+   ],
+   [
+    "Inicio previsto diciembre 2021; fin previsto noviembre 2027",
+    "D2 Timetable"
+   ],
+   [
+    "Subcontratación superior al 10% del valor requiere documentación adicional",
+    "D2 §9.4"
+   ],
+   [
+    "Escenario TCO del primer año usado para evaluar el precio",
+    "D2 §10.2"
+   ],
+   [
+    "Se mantienen los números 011.630-2200 a 011.630-2599",
+    "D2 M13"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "No se especifican criterios de selección (facturación mínima, referencias, equipo).",
+   "Router 'CISCO or equivalent' sin modelo concreto.",
+   "Precios combinan tarifa plana, suscripciones y cargos por exceso; forma 'mixto'."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 14413,
+  "output_tokens": 5887,
+  "usd": 0.00122,
+  "etapa1": {
+   "in": 1405,
+   "out": 366
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 3328,
+  "segundos": 37,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

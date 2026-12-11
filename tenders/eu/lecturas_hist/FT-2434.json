@@ -1,0 +1,311 @@
+{
+ "n": "FT-2434",
+ "version_metodo": "v2.5.1",
+ "ft_id": "2434",
+ "titulo": "Invitation to tender for the supply of statistical services: monthly energy statistics.",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "2434_29209_EN-ESTAT_E_2017_012 Invitation letter_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1492,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "2434_29211_EN-ESTAT_E_2017_012_Tender Specification annexes paper 02.2017_ENG_V1.docx",
+   "tipo": "Annexes",
+   "tokens": 15335,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "2434_29210_EN-ESTAT_E_2017_012 Tender specifications_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 19923,
+   "recortado": true
+  },
+  {
+   "doc": "D4",
+   "fichero": "2434_32922_EN-20170718-074952_Data Loading Analysis Documentation.doc_ENG_V1.pdf",
+   "tipo": "Other Document",
+   "tokens": 8253,
+   "recortado": true
+  }
+ ],
+ "saltados": [
+  [
+   "2434_32921_EN-20170718-074859_Loading in COMEXT (DEVE-DLI).doc_ENG_V1.pdf",
+   "tope_tokens"
+  ]
+ ],
+ "tokens_entrada_est": 47389,
+ "tokens_etapa1_est": 2989,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_parcial",
+   "familia_ti": null,
+   "motivo": "El objeto es un servicio estadístico de tratamiento y validación de datos energéticos, no un entregable TI propio; las menciones a bases de datos y software son herramientas de trabajo del contratista.",
+   "votos": [
+    "no_ti"
+   ],
+   "clase_etapa1": "no_ti",
+   "resuelto_en_etapa2": true,
+   "frontera": true
+  },
+  "objeto": {
+   "es": "Servicios estadísticos para el tratamiento de los cuestionarios mensuales y de corto plazo de estadísticas de energía (Reglamento 1099/2008), validación de datos y apoyo a su difusión. Incluye tratamiento en el entorno informático de Eurostat (DEVE GUI, EDIT, MDT), informes de calidad y elaboración de tablas y gráficos.",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "subfamilias": [
+    "soporte_usuarios"
+   ],
+   "lugar": "Luxemburgo (instalaciones del contratista; ocasionalmente locales de la Comisión)",
+   "volumen": [
+    {
+     "concepto": "person-days per year junior statistician or statistician",
+     "cantidad": 480,
+     "c": "D3 §2.2"
+    },
+    {
+     "concepto": "person-days per year senior statistician or energy expert",
+     "cantidad": 20,
+     "c": "D3 §2.2"
+    },
+    {
+     "concepto": "cuestionarios distintos a procesar (mínimo)",
+     "cantidad": 11,
+     "c": "D3 §2.1"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 500000,
+   "moneda": "EUR",
+   "forma": "contrato_directo",
+   "precio": "precio_fijo",
+   "meses": 12,
+   "renovaciones": 3,
+   "meses_renovacion": 12,
+   "meses_max": 48,
+   "forma_texto": "divided into 4 contracts (original + up to 3 optional renewal) covering work periods of 12 months each",
+   "c": "D3 §2.2, §2.5"
+  },
+  "contexto": {
+   "organo": "Comisión Europea",
+   "unidad": "Eurostat, Directorate E: Sectoral and regional statistics, Unit E5 Energy",
+   "nivel": "contrato_aislado",
+   "programa": "presupuesto_funcionamiento",
+   "c": "D1; D3 §1.1, §2.5"
+  },
+  "seleccion": {
+   "anios": 2,
+   "referencias": {
+    "numero": 0,
+    "anios": 3,
+    "texto": "list of the principal services provided in the past three years, with the amounts, dates and recipients"
+   },
+   "equipo": "CV de todo el personal implicado directamente, con cualificaciones y competencia lingüística",
+   "c": "D3 §4.4.3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "c": "D3 §4.5.3"
+  },
+  "perfiles": [
+   {
+    "original": "junior statistician or statistician",
+    "norm": "cientifico_datos",
+    "seniority": "junior",
+    "unidad": "person-days per year",
+    "cantidad": 480,
+    "lugar": "extramuros",
+    "c": "D3 §2.2"
+   },
+   {
+    "original": "senior statistician or energy expert",
+    "norm": "cientifico_datos",
+    "seniority": "senior",
+    "unidad": "person-days per year",
+    "cantidad": 20,
+    "lugar": "extramuros",
+    "c": "D3 §2.2"
+   }
+  ],
+  "ejecucion": {
+   "presencia": true,
+   "idioma": "inglés",
+   "sla": "chequeos básicos en 2 días laborables; validación en 5 días laborables; ficheros de datos en 3 días laborables",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "producto": "DEVE GUI",
+    "tipo": "herramienta_desarrollo",
+    "familia": "datos_analitica_ia",
+    "rol": "entorno_actual",
+    "c": "D3 §2.1"
+   },
+   {
+    "producto": "EDIT",
+    "tipo": "herramienta_desarrollo",
+    "familia": "datos_analitica_ia",
+    "rol": "entorno_actual",
+    "c": "D3 §2.1"
+   },
+   {
+    "producto": "MDT",
+    "tipo": "herramienta_desarrollo",
+    "familia": "datos_analitica_ia",
+    "rol": "entorno_actual",
+    "c": "D3 §2.1"
+   },
+   {
+    "producto": "DLI – Data Loading Interface",
+    "tipo": "herramienta_desarrollo",
+    "familia": "datos_analitica_ia",
+    "rol": "entorno_actual",
+    "c": "D3 §2.1"
+   },
+   {
+    "producto": "COMEXT",
+    "tipo": "base_datos",
+    "familia": "datos_analitica_ia",
+    "rol": "entorno_actual",
+    "c": "D3 §2.1"
+   },
+   {
+    "producto": "EDAMIS Single Entry Point",
+    "tipo": "plataforma_nube",
+    "familia": "datos_analitica_ia",
+    "rol": "entorno_actual",
+    "c": "D3 §2.1"
+   },
+   {
+    "producto": "SIRENE Data Extraction Tool (DET)",
+    "tipo": "herramienta_desarrollo",
+    "familia": "datos_analitica_ia",
+    "rol": "entorno_actual",
+    "c": "D4 §2.2"
+   },
+   {
+    "producto": "XT-NET/EDIT",
+    "tipo": "herramienta_desarrollo",
+    "familia": "datos_analitica_ia",
+    "rol": "entorno_actual",
+    "c": "D4 §2.3"
+   },
+   {
+    "producto": "Data Loading System (DLS)",
+    "tipo": "herramienta_desarrollo",
+    "familia": "datos_analitica_ia",
+    "rol": "entorno_actual",
+    "c": "D4 §2.4"
+   },
+   {
+    "producto": "DEVE ENGINE",
+    "tipo": "herramienta_desarrollo",
+    "familia": "datos_analitica_ia",
+    "rol": "entorno_actual",
+    "c": "D4 §2.1"
+   },
+   {
+    "producto": "e-PRIOR",
+    "tipo": "plataforma_nube",
+    "familia": "datos_analitica_ia",
+    "rol": "mencionado",
+    "c": "D3 §3.5"
+   },
+   {
+    "producto": "MS Excel",
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "rol": "exigido",
+    "c": "D3 §2.9"
+   },
+   {
+    "producto": "MS Word",
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "rol": "exigido",
+    "c": "D3 §2.9"
+   },
+   {
+    "producto": "MS Outlook",
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "rol": "exigido",
+    "c": "D3 §2.9"
+   }
+  ],
+  "seguridad": {
+   "ia": false
+  },
+  "otros": [
+   [
+    "Inicio de ejecución 1 de enero de 2018; contrato previsto en el cuarto trimestre de 2017",
+    "D3 §2.5"
+   ],
+   [
+    "Reunión de lanzamiento en Luxemburgo en 4-6 semanas tras la firma; 2-4 reuniones de progreso al año",
+    "D3 §2.4"
+   ],
+   [
+    "Acceso al entorno seguro de Eurostat puede tardar hasta 2 meses desde la firma",
+    "D3 §2.9"
+   ],
+   [
+    "Datos confidenciales: prohibido su uso para fines distintos del contrato",
+    "D3 §2.9"
+   ],
+   [
+    "Penalizaciones por demora: 0.3 x (V/d) por día",
+    "D2 II.15"
+   ],
+   [
+    "Garantía de ejecución y de retención no superior al 10% del precio total",
+    "D2 II.21.5"
+   ],
+   [
+    "Oferta en papel (1 original + 4 copias) más versión electrónica en USB",
+    "D1 §3"
+   ],
+   [
+    "Plazo de presentación de ofertas: 25/08/2017; apertura 06/09/2017",
+    "D3 §4.3.1, §4.3.2"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "Los documentos no incluyen la tabla de criterios de adjudicación con pesos (D3 §4.5.3 queda truncado).",
+   "No se especifica facturación mínima ni certificaciones exigidas.",
+   "D4 parece documentación técnica de otro contrato (SIRENE/COMEXT) adjunta por error; se ha usado solo como referencia del entorno actual.",
+   "El objeto es principalmente estadístico con fuerte componente de tratamiento de datos; la clasificación TI es dudosa."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 43698,
+  "output_tokens": 2093,
+  "usd": 0.00205,
+  "usd_lista": 0.0012,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 2648,
+   "out": 66
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 16,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

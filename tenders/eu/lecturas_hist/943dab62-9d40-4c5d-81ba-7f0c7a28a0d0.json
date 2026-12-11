@@ -1,0 +1,461 @@
+{
+ "n": "943dab62-9d40-4c5d-81ba-7f0c7a28a0d0",
+ "version_metodo": "v2.5",
+ "ft_id": "943dab62-9d40-4c5d-81ba-7f0c7a28a0d0-CN",
+ "titulo": "Portugal – Radio, television, communication, telecommunication and related equipment – Provision of shore-based Automatic Identification Systems (AIS) equipment to ENP and Enlargement countries",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "B.01 Invitation to tender_V1.pdf",
+   "tipo": "Invitation letter",
+   "tokens": 0,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "B.02 Tender Specifications_V1.pdf",
+   "tipo": "Tender specifications",
+   "tokens": 10561,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "I.05 Framework Supply Contract_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "A.01 Tenderer (Candidate) Checklist_V1.pdf",
+   "plantilla"
+  ]
+ ],
+ "tokens_entrada_est": 12969,
+ "tokens_etapa1_est": 1982,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "suministro_hardware",
+   "motivo": "El objeto principal es el suministro de equipos AIS costeros (hardware, servidores y software asociado) para países beneficiarios.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "EMSA adjudica un contrato marco de suministro de equipos AIS costeros (estaciones AIS y nodos centrales) con servicios auxiliares, para donarlos a países ENP y de Ampliación y mejorar su vigilancia de tráfico marítimo.",
+   "modalidad": "suministro",
+   "familia": "suministro_hardware",
+   "subfamilias": [
+    "telecomunicaciones_redes"
+   ],
+   "beneficiario": "Países ENP y de Ampliación (SAFEMED V, BCSEA II, IPA)",
+   "lugar": "Entrega en muelle del puerto del país beneficiario",
+   "volumen": [
+    {
+     "concepto": "estaciones AIS costeras (máximo)",
+     "cantidad": 12,
+     "c": "D2 §2.2"
+    },
+    {
+     "concepto": "nodos centrales (máximo)",
+     "cantidad": 5,
+     "c": "D2 §2.2"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 300000,
+   "moneda": "EUR",
+   "forma": "marco_unico",
+   "max_adjudicatarios": 1,
+   "precio": "precio_fijo",
+   "meses": 48,
+   "meses_max": 48,
+   "forma_texto": "EMSA intends to award a Framework Contract (FWC) for Supplies",
+   "c": "D2 §2, §6, §14, §5"
+  },
+  "contexto": {
+   "organo": "European Maritime Safety Agency (EMSA)",
+   "unidad": "Unit 1.3, Capacity Building",
+   "programa": "IPA III",
+   "programa_texto": "within the SAFEMED V, BCSEA II and IPA projects",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "c": "D2 §1, §3"
+  },
+  "seleccion": {
+   "facturacion": 100000,
+   "anios": 2,
+   "c": "D2 §15.4.1"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 70,
+   "precio": 30,
+   "umbral_total": 60,
+   "umbral_criterio": 60,
+   "subcriterios": [
+    {
+     "nombre": "Quality criterion 1",
+     "puntos": 60,
+     "umbral": 60
+    },
+    {
+     "nombre": "Quality criterion 2",
+     "puntos": 10
+    },
+    {
+     "nombre": "Price of the tender",
+     "puntos": 30
+    }
+   ],
+   "formula_precio": "SP = (lowest Price / Price) * 100 * WPrice",
+   "c": "D2 §16"
+  },
+  "ejecucion": {
+   "idioma": "inglés (preferente)",
+   "subcontratacion": true,
+   "subcontratacion_max_pct": 20
+  },
+  "productos": [
+   {
+    "producto": "AIS GBS (PSS)",
+    "tipo": "red",
+    "familia": "AIS",
+    "specs": [
+     [
+      "certificación",
+      "notified lab, ITU-R M.1371-4 (2010) e IEC 62320-1 (2009) o superior",
+      ""
+     ]
+    ],
+    "cantidad": 2,
+    "unidad": "por estación AIS",
+    "rol": "exigido",
+    "c": "D2 §2.1 A.a"
+   },
+   {
+    "producto": "AIS server embedded (LSS)",
+    "tipo": "servidor",
+    "familia": "AIS",
+    "specs": [
+     [
+      "BSC",
+      "dual redundante, IALA A-124",
+      ""
+     ],
+     [
+      "protocolos",
+      "IEC 61162-1 e IEC 62320-1",
+      ""
+     ],
+     [
+      "memoria no volátil",
+      "16",
+      "GB"
+     ],
+     [
+      "interfaz",
+      "Ethernet TCP/IP, filtros AIS, SSL con usuario/contraseña",
+      ""
+     ],
+     [
+      "UI",
+      "web remota de configuración y monitorización",
+      ""
+     ],
+     [
+      "hardware",
+      "alta resiliencia, rango extendido de temperatura, SSD, fan-less (preferible)",
+      ""
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "por estación AIS",
+    "rol": "exigido",
+    "c": "D2 §2.1 A.b"
+   },
+   {
+    "producto": "VHF Antenna",
+    "tipo": "red",
+    "familia": "antena VHF",
+    "specs": [
+     [
+      "rango de frecuencia",
+      "155 - 163",
+      "MHz"
+     ],
+     [
+      "impedancia",
+      "50",
+      "ohm"
+     ],
+     [
+      "V.S.W.R.",
+      "≤ 1.5:1",
+      ""
+     ],
+     [
+      "beamwidth -3 dB",
+      "≥ 60",
+      ""
+     ],
+     [
+      "potencia RF máxima",
+      "> 50",
+      "watt"
+     ],
+     [
+      "polarización",
+      "vertical u horizontal",
+      ""
+     ],
+     [
+      "ganancia",
+      "≥ 0",
+      "dBd"
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "por estación AIS",
+    "rol": "exigido",
+    "c": "D2 §2.1 A.c"
+   },
+   {
+    "producto": "GPS Antenna",
+    "tipo": "red",
+    "familia": "antena GPS",
+    "specs": [
+     [
+      "tipo",
+      "bullet",
+      ""
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "por estación AIS",
+    "rol": "exigido",
+    "c": "D2 §2.1 A.e"
+   },
+   {
+    "producto": "UPS",
+    "tipo": "otro",
+    "familia": "alimentación",
+    "specs": [
+     [
+      "autonomía sin red",
+      "≥ 30",
+      "horas"
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "por estación AIS",
+    "rol": "exigido",
+    "c": "D2 §2.1 A.f"
+   },
+   {
+    "producto": "EMP&RF protectors",
+    "tipo": "periferico",
+    "familia": "protección",
+    "specs": [
+     [
+      "protección",
+      "EMP y R/F (rayos) para antenas, APC y LAN",
+      ""
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "por estación AIS",
+    "rol": "exigido",
+    "c": "D2 §2.1 A.g-h-i"
+   },
+   {
+    "producto": "Rack unit 19''",
+    "tipo": "periferico",
+    "familia": "rack",
+    "specs": [
+     [
+      "tipo",
+      "rack 19'' con protección de sobretensión, regletas y herramientas",
+      ""
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "por estación AIS",
+    "rol": "exigido",
+    "c": "D2 §2.1 A.k"
+   },
+   {
+    "producto": "Voltage stabiliser",
+    "tipo": "otro",
+    "familia": "alimentación",
+    "specs": [
+     [
+      "carga máxima",
+      "4.0",
+      "Amps"
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "por estación AIS",
+    "rol": "exigido",
+    "c": "D2 §2.1 A.l"
+   },
+   {
+    "producto": "Gateway Server embedded",
+    "tipo": "servidor",
+    "familia": "AIS",
+    "specs": [
+     [
+      "almacenamiento",
+      "≥ 16",
+      "GB"
+     ],
+     [
+      "protocolos",
+      "IEC 61162-1 e IEC 62320-1",
+      ""
+     ],
+     [
+      "interfaz",
+      "Ethernet TCP/IP, filtros AIS, SSL con usuario/contraseña",
+      ""
+     ],
+     [
+      "UI",
+      "web remota",
+      ""
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "por nodo central",
+    "rol": "exigido",
+    "c": "D2 §2.1 B.a"
+   },
+   {
+    "producto": "Software for SNMP monitoring",
+    "tipo": "software_sistema",
+    "familia": "monitorización",
+    "specs": [
+     [
+      "función",
+      "monitorización de estado de PSS y LSS",
+      ""
+     ]
+    ],
+    "cantidad": 2,
+    "unidad": "por nodo central",
+    "rol": "exigido",
+    "c": "D2 §2.1 B.b"
+   },
+   {
+    "producto": "Rack unit 19''",
+    "tipo": "periferico",
+    "familia": "rack",
+    "specs": [
+     [
+      "tipo",
+      "rack 19'' con protección de sobretensión, regletas y herramientas",
+      ""
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "por nodo central",
+    "rol": "exigido",
+    "c": "D2 §2.1 B.c"
+   },
+   {
+    "producto": "Workstation",
+    "tipo": "estacion_trabajo",
+    "familia": "puesto de trabajo",
+    "specs": [
+     [
+      "monitor",
+      "21",
+      "pulgadas"
+     ],
+     [
+      "licencia",
+      "OS incluido",
+      ""
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "por nodo central",
+    "rol": "exigido",
+    "c": "D2 §2.1 B.d"
+   },
+   {
+    "producto": "APC",
+    "tipo": "otro",
+    "familia": "alimentación",
+    "specs": [
+     [
+      "autonomía sin red",
+      "≥ 30",
+      "horas"
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "por nodo central",
+    "rol": "exigido",
+    "c": "D2 §2.1 B.e"
+   }
+  ],
+  "seguridad": {
+   "ia": false
+  },
+  "otros": [
+   [
+    "Garantía mínima de 2 años para el equipo",
+    "D2 §2.3"
+   ],
+   [
+    "Plazo máximo de entrega: 4 meses desde la firma del SC",
+    "D2 §2.5"
+   ],
+   [
+    "Pago: 50% intermedio y 50% a la entrega",
+    "D2 §4"
+   ],
+   [
+    "Precio incluye transporte por unidad de equipo por 2000 km",
+    "D2 §14"
+   ],
+   [
+    "EMSA puede ampliar el valor mediante procedimiento negociado (punto 11.1(e) FR)",
+    "D2 §20"
+   ],
+   [
+    "Subcontratistas con cuota >20% deben identificarse",
+    "D2 §10"
+   ],
+   [
+    "Experiencia mínima: 5 años en los últimos 10 en AIS",
+    "D2 §15.5.1"
+   ],
+   [
+    "Conexión al servidor MARES de la Guardia Costera italiana",
+    "D2 §2.1"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "El programa se cita como proyectos SAFEMED V, BCSEA II e IPA; no se indica un programa marco único de la UE."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 13431,
+  "output_tokens": 2057,
+  "usd": 0.00059,
+  "etapa1": {
+   "in": 1892,
+   "out": 64
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 3328,
+  "segundos": 16,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

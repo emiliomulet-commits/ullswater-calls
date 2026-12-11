@@ -1,0 +1,534 @@
+{
+ "n": "40eec3d2-552f-492d-839a-d2ea70e06cc3",
+ "version_metodo": "v2.5",
+ "ft_id": "40eec3d2-552f-492d-839a-d2ea70e06cc3-CN",
+ "titulo": "Italy – Data preparation services – Framework service contract for operating the \"Hydrological Forecast Centre - Computation\" in support to the Copernicus Emergency Management Service (CEMS) Flood Early Warning Systems",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "1. Invitation_to_tender_EC-JRCIPR2026OP4264_CEMS FLOOD computational centre_V1.pdf",
+   "tipo": "Invitation letter",
+   "tokens": 1189,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "5. Tender Specifications_Part 2 - TechnicalV2 _V1.pdf",
+   "tipo": "Technical specifications",
+   "tokens": 19955,
+   "recortado": true
+  },
+  {
+   "doc": "D3",
+   "fichero": "3. Tender_Specifications_Part 1 Administrative consolidated_V1.pdf",
+   "tipo": "Tender specifications - adm. part",
+   "tokens": 15658,
+   "recortado": true
+  },
+  {
+   "doc": "D4",
+   "fichero": "6. Financial Offer formv2_V1.xlsx",
+   "tipo": "Financial offer form",
+   "tokens": 693,
+   "recortado": true
+  }
+ ],
+ "saltados": [
+  [
+   "2.1 Appendix-1-Security-requirements-2026-en_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "2.4 VAT share_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "2. Draft_Service_FWC_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "2.2 Model for pre existing rights_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "2.3 Acceptance Form_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "4. Declaration-of-honour-tenders_V1.docx",
+   "plantilla"
+  ]
+ ],
+ "tokens_entrada_est": 40071,
+ "tokens_etapa1_est": 3292,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "infraestructura_operaciones",
+   "motivo": "El contrato es para operar y mantener el servicio COMP de pronóstico hidrológico, incluyendo servidores, cloud, HPC, software de producción y plataformas de diseminación 24/7.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Continuación y mejora del Centro de Previsión Hidrológica - Computación (COMP) del CEMS, que produce y difunde predicciones de crecidas EFAS y GloFAS y productos EDO/GDO. Incluye operación 24/7, diseminación web, control de calidad, soporte a usuarios y evolución del sistema.",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "subfamilias": [
+    "infraestructura_operaciones",
+    "web_portales_contenidos",
+    "soporte_usuarios"
+   ],
+   "lugar": "instalaciones del contratista",
+   "volumen": [
+    {
+     "concepto": "core hours de CPU de cómputo por día (recursos time-critical)",
+     "cantidad": 120000,
+     "c": "D2 §3.1"
+    },
+    {
+     "concepto": "core hours de CPU de cómputo por día (recursos non time-critical)",
+     "cantidad": 170000,
+     "c": "D2 §3.1"
+    },
+    {
+     "concepto": "almacenamiento de datos time-critical (TB)",
+     "cantidad": 350,
+     "c": "D2 §3.1"
+    },
+    {
+     "concepto": "almacenamiento de datos non time-critical (PB)",
+     "cantidad": 15,
+     "c": "D2 §3.1"
+    },
+    {
+     "concepto": "conectividad internet mínima (Gbps)",
+     "cantidad": 40,
+     "c": "D2 §3.1"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 16000000,
+   "moneda": "EUR",
+   "ampliacion_pct": 50,
+   "forma": "marco_unico",
+   "max_adjudicatarios": 1,
+   "precio": "mixto",
+   "meses": 72,
+   "meses_max": 72,
+   "forma_texto": "The single framework contract will be concluded with one contractor",
+   "c": "D3 §1.6, §1.7, §1.8; metadatos TED"
+  },
+  "contexto": {
+   "organo": "DG JRC - Joint Research Centre",
+   "unidad": "JRC.E - Societal Resilience and Security, Disaster Risk Management (Unit E.1)",
+   "programa": "presupuesto_funcionamiento",
+   "programa_texto": "Copernicus Emergency Management Service (CEMS) Flood Early Warning Systems",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "c": "D1; D2 portada; D3 §1.1"
+  },
+  "seleccion": {
+   "facturacion": 5300000,
+   "anios": 2,
+   "referencias": {
+    "numero": 1,
+    "anios": 6,
+    "texto": "Ejecución continua y gestión, más de 36 meses en los últimos seis años, de al menos un servicio operativo de previsión de crecidas a gran escala con intervención en tiempo casi real ante fallos"
+   },
+   "equipo": "Al menos 10 perfiles: Project Manager, Senior Hydrologist, Hydrological model developer, Scientist flash floods, Scientist ensemble predictions, Scientist GIS, Software Engineer, Web developer, IT support, User support",
+   "c": "D3 §3.2.2 F1; §3.2.3 T1-T4"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 60,
+   "precio": 40,
+   "umbral_total": 30,
+   "subcriterios": [
+    {
+     "nombre": "IT infrastructure for a 24/7 operational service (WP1) - Architecture, sizing, scalability and evolvability",
+     "puntos": 6,
+     "umbral": 2
+    },
+    {
+     "nombre": "IT infrastructure for a 24/7 operational service (WP1) - Resilience and high availability of the service",
+     "puntos": 6,
+     "umbral": 2
+    },
+    {
+     "nombre": "Forecast production chain and service evolution (WP2 and WP6) - Robustness, automation and timeliness of the operational production chain",
+     "puntos": 6,
+     "umbral": 2
+    },
+    {
+     "nombre": "Forecast production chain and service evolution (WP2 and WP6) - Quality of the implementation planning for all WP6 service evolution tasks",
+     "puntos": 6,
+     "umbral": 2
+    },
+    {
+     "nombre": "Data dissemination and product access (WP3, WP6 Task 5) - Usability and performance of the EFAS and GloFAS map viewers",
+     "puntos": 6,
+     "umbral": 2
+    },
+    {
+     "nombre": "Data dissemination and product access (WP3, WP6 Task 5) - Additional data-access and dissemination features",
+     "puntos": 6,
+     "umbral": 2
+    },
+    {
+     "nombre": "User support and outreach (WP5) - User support and strategy for keeping the CEMS Floods wiki up to date",
+     "puntos": 6,
+     "umbral": 2
+    },
+    {
+     "nombre": "User support and outreach (WP5) - Training, outreach and community events",
+     "puntos": 6,
+     "umbral": 2
+    },
+    {
+     "nombre": "Project management, team and risk management (WP7 and cross-cutting) - Soundness of the implementation plan",
+     "puntos": 4,
+     "umbral": 2
+    },
+    {
+     "nombre": "Project management, team and risk management (WP7 and cross-cutting) - Adequate management measures including risk management",
+     "puntos": 4,
+     "umbral": 2
+    },
+    {
+     "nombre": "Project management, team and risk management (WP7 and cross-cutting) - Breakdown of tasks",
+     "puntos": 4,
+     "umbral": 2
+    }
+   ],
+   "formula_precio": "P = (Pmin/Po) x 40",
+   "c": "D3 §3.3.2"
+  },
+  "perfiles": [
+   {
+    "original": "Project Manager",
+    "norm": "jefe_proyecto",
+    "seniority": "senior",
+    "anios": 8,
+    "idiomas": [
+     "inglés C1"
+    ],
+    "cantidad": 1,
+    "lugar": "extramuros",
+    "c": "D3 §3.2.3 T4"
+   },
+   {
+    "original": "Senior Hydrologist",
+    "norm": "otro",
+    "seniority": "senior",
+    "anios": 5,
+    "titulacion": "PhD o título universitario con acceso a doctorado",
+    "idiomas": [
+     "inglés C1"
+    ],
+    "cantidad": 1,
+    "lugar": "extramuros",
+    "c": "D3 §3.2.3 T4"
+   },
+   {
+    "original": "Hydrological model developer",
+    "norm": "otro",
+    "seniority": "senior",
+    "anios": 3,
+    "titulacion": "PhD o título universitario con acceso a doctorado",
+    "idiomas": [
+     "inglés C1"
+    ],
+    "cantidad": 1,
+    "lugar": "extramuros",
+    "c": "D3 §3.2.3 T4"
+   },
+   {
+    "original": "Scientist with expertise in flash floods",
+    "norm": "otro",
+    "seniority": "senior",
+    "anios": 3,
+    "titulacion": "PhD o título universitario con acceso a doctorado",
+    "idiomas": [
+     "inglés C1"
+    ],
+    "cantidad": 1,
+    "lugar": "extramuros",
+    "c": "D3 §3.2.3 T4"
+   },
+   {
+    "original": "Scientist with expertise in ensemble meteorological or hydrological predictions",
+    "norm": "cientifico_datos",
+    "seniority": "senior",
+    "anios": 3,
+    "titulacion": "PhD o título universitario con acceso a doctorado",
+    "idiomas": [
+     "inglés B2"
+    ],
+    "cantidad": 1,
+    "lugar": "extramuros",
+    "c": "D3 §3.2.3 T4"
+   },
+   {
+    "original": "Scientist with expertise in Geographic Information Systems",
+    "norm": "otro",
+    "seniority": "senior",
+    "anios": 3,
+    "titulacion": "PhD o título universitario con acceso a doctorado",
+    "idiomas": [
+     "inglés B2"
+    ],
+    "cantidad": 1,
+    "lugar": "extramuros",
+    "c": "D3 §3.2.3 T4"
+   },
+   {
+    "original": "Software Engineer",
+    "norm": "desarrollador",
+    "seniority": "medio",
+    "anios": 3,
+    "idiomas": [
+     "inglés B2"
+    ],
+    "cantidad": 1,
+    "lugar": "extramuros",
+    "c": "D3 §3.2.3 T4"
+   },
+   {
+    "original": "Web developer",
+    "norm": "desarrollador",
+    "seniority": "medio",
+    "anios": 5,
+    "idiomas": [
+     "inglés B2"
+    ],
+    "cantidad": 1,
+    "lugar": "extramuros",
+    "c": "D3 §3.2.3 T4"
+   },
+   {
+    "original": "IT support",
+    "norm": "administrador_sistemas",
+    "seniority": "medio",
+    "anios": 3,
+    "idiomas": [
+     "inglés B2"
+    ],
+    "cantidad": 1,
+    "lugar": "extramuros",
+    "c": "D3 §3.2.3 T4"
+   },
+   {
+    "original": "User support",
+    "norm": "tecnico_soporte",
+    "seniority": "medio",
+    "anios": 3,
+    "idiomas": [
+     "inglés B2"
+    ],
+    "cantidad": 1,
+    "lugar": "extramuros",
+    "c": "D3 §3.2.3 T4"
+   }
+  ],
+  "ejecucion": {
+   "presencia": false,
+   "horario": "operación 24/7/365; soporte a usuarios en horario de oficina",
+   "guardias_24x7": true,
+   "idioma": "inglés",
+   "subcontratacion": true,
+   "subcontratacion_max_pct": 0
+  },
+  "productos": [
+   {
+    "producto": "LISFLOOD",
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "modelo hidrológico",
+      "open-source",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §3.2 Task 1"
+   },
+   {
+    "producto": "ecFlow",
+    "tipo": "herramienta_desarrollo",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "tipo",
+      "suite de operaciones open-source",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §3.1 Key element 3"
+   },
+   {
+    "producto": "Polytope",
+    "tipo": "plataforma_nube",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "interfaz",
+      "REST API y cliente Python",
+      ""
+     ],
+     [
+      "función",
+      "extracción de polígonos, series temporales y trayectorias",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §3.3 Task 3"
+   },
+   {
+    "producto": "CEMS Early Warning Data Store (EWDS)",
+    "tipo": "plataforma_nube",
+    "familia": "datos_analitica_ia",
+    "rol": "entorno_actual",
+    "c": "D2 §3.3 Task 2"
+   },
+   {
+    "producto": "OGC API",
+    "tipo": "software_sistema",
+    "familia": "web_portales_contenidos",
+    "specs": [
+     [
+      "módulo mínimo",
+      "server side map images y cached map tiles",
+      ""
+     ],
+     [
+      "módulos opcionales",
+      "OGC API Features, OGC API coverages",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §3.3 Task 4"
+   },
+   {
+    "producto": "OGC WMS-T",
+    "tipo": "software_sistema",
+    "familia": "web_portales_contenidos",
+    "rol": "entorno_actual",
+    "c": "D2 §3.3 Task 4"
+   },
+   {
+    "producto": "Global Reporting Tool (GRT)",
+    "tipo": "software_aplicacion",
+    "familia": "web_portales_contenidos",
+    "specs": [
+     [
+      "API",
+      "REST",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §3.2 Task 4"
+   },
+   {
+    "producto": "Matomo",
+    "tipo": "herramienta_desarrollo",
+    "familia": "datos_analitica_ia",
+    "rol": "mencionado",
+    "c": "D2 §3.4 Task 3"
+   },
+   {
+    "producto": "Europa Webanalytics",
+    "tipo": "herramienta_desarrollo",
+    "familia": "datos_analitica_ia",
+    "rol": "mencionado",
+    "c": "D2 §3.4 Task 3"
+   },
+   {
+    "producto": "ECMWF AIFS Ensemble",
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "rol": "mencionado",
+    "c": "D2 §3.6 Task 4"
+   },
+   {
+    "producto": "LSTM",
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "tipo",
+      "modelo deep learning de predicción de caudales",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §3.6 Task 7"
+   }
+  ],
+  "seguridad": {
+   "cloud": "servicios cloud (máquinas virtuales y servidores web) en la infraestructura del contratista",
+   "ia": true
+  },
+  "otros": [
+   [
+    "Transferencia de scripts, modelos, workflows y archivos de datos del contratista actual al nuevo",
+    "D2 §3.1"
+   ],
+   [
+    "Set-up y pruebas pre-operacionales hasta T6; operación desde T7 hasta fin de contrato",
+    "D2 §3.1, §3.2"
+   ],
+   [
+    "Posible procedimiento negociado para nuevos servicios hasta el 50% del techo inicial en tres años",
+    "D3 §1.7"
+   ],
+   [
+    "Requisitos de seguridad Copernicus C(2025) 4417 final en el marco de gestión de riesgos",
+    "D2 §3.1 Key element 1"
+   ],
+   [
+    "Reunión anual EFAS de 1,5-2 días con 100-150 participantes a organizar",
+    "D2 §3.5 Task 4"
+   ],
+   [
+    "Webinars EFAS/GloFAS de hasta 500 participantes",
+    "D2 §3.5 Task 5"
+   ],
+   [
+    "Reunión global CEMS online de dos tardes de ~4 horas, hasta 500 participantes",
+    "D2 §3.5 Task 6"
+   ],
+   [
+    "Trabajo en instalaciones del contratista",
+    "D2 §4.2; D3 §1.5"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "El importe de 16000000 EUR procede de metadatos TED; el techo del FWC se remite a la sección 5.1.5 del anuncio, no incluida en los documentos.",
+   "No se especifican tarifas ni cantidades de perfiles; la lista de precios está vacía.",
+   "No se detalla el porcentaje máximo de subcontratación."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 37590,
+  "output_tokens": 3038,
+  "usd": 0.00123,
+  "etapa1": {
+   "in": 2972,
+   "out": 79
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 22,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

@@ -1,0 +1,299 @@
+{
+ "n": "40975-2017",
+ "version_metodo": "v2.5.1",
+ "ft_id": "2053",
+ "titulo": "Luxembourg-Luxembourg: Framework service contract covering the maintenance and improvement of existing tools and techniques used by nuclear inspectors of the European Commission",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "2053_25920_EN-Invitation letter_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1441,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "2053_25924_EN-Tender specifications_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 8642,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "2053_25922_EN-Draft contract_ENG_V1.pdf",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 12482,
+ "tokens_etapa1_est": 2585,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "desarrollo_aplicaciones",
+   "motivo": "El contrato cubre mantenimiento y desarrollo de plataformas de adquisición y revisión de datos (software) para inspectores nucleares.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Contrato marco de servicios para el mantenimiento y la mejora de las herramientas y técnicas existentes (plataformas de adquisición y análisis de datos) usadas por los inspectores nucleares de Euratom Safeguards. Incluye mantenimiento de la plataforma DAS actual, diseño y desarrollo de una plataforma mejorada y mejora/mantenimiento de la plataforma de revisión de datos.",
+   "modalidad": "servicios",
+   "familia": "desarrollo_aplicaciones",
+   "subfamilias": [
+    "infraestructura_operaciones"
+   ],
+   "lugar": "Luxemburgo",
+   "volumen": [
+    {
+     "concepto": "sensor modules soportados por la plataforma",
+     "cantidad": 25,
+     "c": "D2 §2 p.6"
+    },
+    {
+     "concepto": "porcentaje de días trabajados on-site",
+     "cantidad": 3,
+     "c": "D2 §2.4 p.9"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 2000000,
+   "moneda": "EUR",
+   "meses": 24,
+   "renovaciones": 2,
+   "meses_renovacion": 12,
+   "meses_max": 48,
+   "forma": "marco_unico",
+   "precio": "tiempo_medios",
+   "forma_texto": "Under a quoted time and means regime (QTM) Work orders will be defined",
+   "c": "D2 §2.2, §2.4; TED"
+  },
+  "contexto": {
+   "organo": "European Commission, Directorate-General for Energy",
+   "unidad": "Directorate E — Euratom Safeguards",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "c": "D1; D2 portada"
+  },
+  "seleccion": {
+   "facturacion": 500000,
+   "anios": 2,
+   "c": "D2 §4.2.3 Criterion F1"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 60,
+   "precio": 40,
+   "pesos_en_reapertura": false,
+   "subcriterios": [
+    {
+     "nombre": "Quality of the proposed technology and methodology",
+     "puntos": 60,
+     "umbral": 60
+    },
+    {
+     "nombre": "Sub-criterion 1.1",
+     "puntos": 40,
+     "umbral": 50
+    },
+    {
+     "nombre": "Sub-criterion 1.2",
+     "puntos": 20,
+     "umbral": 50
+    },
+    {
+     "nombre": "Organisation of the work",
+     "puntos": 20,
+     "umbral": 60
+    },
+    {
+     "nombre": "Quality control measures",
+     "puntos": 20,
+     "umbral": 60
+    }
+   ],
+   "formula_precio": "total quality score x 60 + cheapest price / price of tender x 40",
+   "c": "D2 §4.3-4.4"
+  },
+  "ejecucion": {
+   "presencia": true,
+   "subcontratacion": false
+  },
+  "productos": [
+   {
+    "producto": "Data Acquisition System (DAS)",
+    "tipo": "software_aplicacion",
+    "familia": "desarrollo_aplicaciones",
+    "rol": "entorno_actual",
+    "specs": [
+     [
+      "sensor modules",
+      "25",
+      "unidades"
+     ],
+     [
+      "lenguaje",
+      "Visual Basic 6",
+      ""
+     ],
+     [
+      "lenguaje",
+      "Visual Basic .NET",
+      ""
+     ],
+     [
+      "lenguaje",
+      "C",
+      ""
+     ],
+     [
+      "estándar",
+      "OPC",
+      ""
+     ],
+     [
+      "estándar",
+      "SNMP",
+      ""
+     ],
+     [
+      "año diseño",
+      "1997",
+      ""
+     ]
+    ],
+    "c": "D2 §2 p.5-6"
+   },
+   {
+    "producto": "Windows NT",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D2 §2 p.6"
+   },
+   {
+    "producto": "Windows 7",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D2 §2 p.6"
+   },
+   {
+    "producto": "Windows 10",
+    "tipo": "software_sistema",
+    "rol": "mencionado",
+    "c": "D2 §2 p.6"
+   },
+   {
+    "fabricante": "Oracle",
+    "producto": "Oracle Database",
+    "version": "10g release 2",
+    "tipo": "base_datos",
+    "rol": "entorno_actual",
+    "c": "D2 §2 p.7"
+   },
+   {
+    "producto": "SQLite",
+    "tipo": "base_datos",
+    "rol": "exigido",
+    "c": "D2 §2 p.7; §2.6 p.10"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "Microsoft SQL Server",
+    "tipo": "base_datos",
+    "rol": "exigido",
+    "c": "D2 §2 p.7; §2.6 p.10"
+   },
+   {
+    "producto": "Subversion (SVN)",
+    "tipo": "herramienta_desarrollo",
+    "rol": "exigido",
+    "c": "D2 §2.6 p.10"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "Visual Studio",
+    "version": "6",
+    "tipo": "herramienta_desarrollo",
+    "rol": "exigido",
+    "c": "D2 §2.6 p.10"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "Visual Studio",
+    "version": "2013",
+    "tipo": "herramienta_desarrollo",
+    "rol": "exigido",
+    "c": "D2 §2.6 p.10"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "Visual Studio",
+    "version": "2015",
+    "tipo": "herramienta_desarrollo",
+    "rol": "exigido",
+    "c": "D2 §2.6 p.10"
+   },
+   {
+    "producto": "Windows Installer XML",
+    "tipo": "herramienta_desarrollo",
+    "rol": "exigido",
+    "c": "D2 §2.6 p.10"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "Microsoft Office",
+    "version": "2016",
+    "tipo": "software_aplicacion",
+    "rol": "exigido",
+    "c": "D2 §2.6 p.10"
+   },
+   {
+    "producto": "Microsoft Desktop and Server Operating Systems",
+    "fabricante": "Microsoft",
+    "tipo": "software_sistema",
+    "rol": "exigido",
+    "c": "D2 §2.6 p.10"
+   },
+   {
+    "producto": "SCALE",
+    "fabricante": "Oak Ridge National Laboratory",
+    "tipo": "software_aplicacion",
+    "rol": "mencionado",
+    "c": "D2 §2 p.7 nota 3"
+   },
+   {
+    "producto": "FRAM",
+    "tipo": "software_aplicacion",
+    "rol": "mencionado",
+    "c": "D2 §2 p.7 nota 4"
+   },
+   {
+    "producto": "INCC",
+    "fabricante": "Los Alamos National Laboratories",
+    "tipo": "software_aplicacion",
+    "rol": "mencionado",
+    "c": "D2 §2 p.7 nota 5"
+   }
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 13618,
+  "output_tokens": 1667,
+  "usd": 0.00091,
+  "usd_lista": 0.00054,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 2389,
+   "out": 62
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 13,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}
