@@ -1,8 +1,8 @@
 """Guide 1-2: census of European buyers. Every TED buyer name gets a category and a canonical organisation.
 
 Categories: institucion_ue, agencia_ue, banco_ue, ayuda_exterior_ue (delegations, EEAS, CSDP missions), europeo_no_ue,
-otan; and, excluded by default: gestion_indirecta_ue (third-country authorities that spend EU external aid: CFCU, NAO of
-the EDF, departments of EU investments), internacional (Interpol, UN bodies…), nacional.
+otan, gestion_indirecta_ue (third-country authorities that spend EU external aid: CFCU, NAO of the EDF, departments of EU
+investments; in scope since 11-12-2026); and, excluded: internacional (Interpol, UN bodies…), nacional.
 TED's buyer-legal-type marks some national bodies (Slovenian ministries, Croatian central purchasing…) as EU bodies since
 2023, so the category comes from the name, never from that field.
 """

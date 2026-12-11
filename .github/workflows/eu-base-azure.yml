@@ -48,6 +48,7 @@ jobs:
           mkdir -p out
           python tools/eu_build_db.py data/eu/ted data/eu/ft out/eu_licitaciones.sqlite
           python tools/eu_load_readings.py out/eu_licitaciones.sqlite tenders/eu/lecturas_hist tenders/eu/lista_historico.json
+          python tools/eu_make_list.py out/eu_licitaciones.sqlite data/eu/ft out/lista_historico.json   # reading list for eu-historico.yml
       - uses: actions/upload-artifact@v4
         with: { name: "eu-licitaciones", path: out, retention-days: 90 }
 

@@ -17,7 +17,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import eu_buyers as B  # noqa: E402
 
 IT = re.compile(r"^(72|48|302|32|5031|5032|5033|642|7931|7221|30230000|3812|3123|35125000|35720000)")
-IN_SCOPE = {"institucion_ue", "agencia_ue", "banco_ue", "ayuda_exterior_ue", "europeo_no_ue", "otan"}
+# gestion_indirecta_ue (CFCU, NAO… of third countries spending EU funds) added to the scope by Emilio on 11-12-2026
+IN_SCOPE = {"institucion_ue", "agencia_ue", "banco_ue", "ayuda_exterior_ue", "europeo_no_ue", "otan", "gestion_indirecta_ue"}
 CALL = {"cn-standard", "cn-social", "cn-desg", "pin-cfc-standard", "pin-cfc-social", "subco", "qu-sy"}
 
 SCHEMA = """
