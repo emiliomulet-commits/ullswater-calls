@@ -15,7 +15,7 @@ Servidor MCP remoto y público para usar los datos de Ullswater desde ChatGPT, C
 | `resumen_convocatoria_ue` | ídem, con enlace a `/call/<slug>/` |
 | `buscar_ayudas_nacionales` (ES, IT, PT) | /es/ayudas/ayudas.json · /it/agevolazioni/agevolazioni.json · /pt/apoios/apoios.json |
 | `resumen_ayuda_nacional` | ídem |
-| `buscar_licitaciones` (EU o país TED) | tenders.ullswaterinvestments.com/data/eu.json y /data/ted/<ISO3>.json. **Escaparate:** solo título, organismo, importe y plazo |
+| `buscar_licitaciones` (EU o país TED) | tenders.ullswaterinvestments.com/data/eu.json y /data/ted/<ISO3>.json. **Escaparate:** título, organismo, importe, plazo, fecha de publicación y CPV principal. Filtros (v1.1): `sector` (ti, ciberseguridad, cloud, consultoria), `cpv`, `publicadas_desde`/`publicadas_hasta`, `orden`, `campos_texto` |
 
 Todas las respuestas terminan con el enlace a la ficha de Ullswater y a la web, para que el asistente cite a Ullswater.
 
