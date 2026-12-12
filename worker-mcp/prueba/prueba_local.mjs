@@ -58,6 +58,19 @@ ok(!lic.isError && /Organismo:/.test(lic.content[0].text) && !/Resumen/.test(lic
 const licEU = await herr("buscar_licitaciones", { ambito: "EU", limite: 2 });
 ok(!licEU.isError, "buscar_licitaciones EU");
 
+// v1.1: fecha de publicación, sector/CPV y orden
+const mes = new Date().toISOString().slice(0, 8) + "01";
+const pub = await herr("buscar_licitaciones", { ambito: "ESP", sector: "ti", publicadas_desde: mes, orden: "publicacion_desc", limite: 20 });
+const fechas = [...pub.content[0].text.matchAll(/publicada: (\d{4}-\d{2}-\d{2})/g)].map((m) => m[1]);
+ok(!pub.isError && (fechas.length === 0 || (fechas.every((f) => f >= mes) && fechas.join() === [...fechas].sort().reverse().join())), `publicadas_desde ${mes} + orden publicacion_desc`);
+const ti = await herr("buscar_licitaciones", { texto: "software servicios TI", ambito: "ESP", sector: "ti", limite: 20 });
+ok(!ti.isError && !/limpieza|vigilancia|catering/i.test(ti.content[0].text), "sector=ti sin limpieza, vigilancia ni catering");
+const cpv = await herr("buscar_licitaciones", { ambito: "ESP", cpv: ["72"], limite: 10 });
+const cpvs = [...cpv.content[0].text.matchAll(/CPV (\d+)/g)].map((m) => m[1]);
+ok(!cpv.isError && cpvs.length > 0, "filtro cpv=72 devuelve resultados");
+const mal = await herr("buscar_licitaciones", { ambito: "ESP", publicadas_desde: "12/2026" });
+ok(/AAAA-MM-DD/.test(mal.content[0].text), "fecha mal formada → mensaje claro");
+
 // límite: otra IP hace 30 consultas y la 31.ª se rechaza
 for (let i = 0; i < 30; i++) await herr("buscar_licitaciones", { ambito: "PRT", limite: 1 }, "9.9.9.9");
 const tope = await herr("buscar_licitaciones", { ambito: "PRT", limite: 1 }, "9.9.9.9");

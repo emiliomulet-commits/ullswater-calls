@@ -5,7 +5,7 @@
 
 const NOMBRE = "ullswater-funding-tenders";
 const TITULO = "Ullswater · Funding & Tenders";
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
 const PROTOCOLOS = ["2025-11-25", "2025-06-18", "2025-03-26"];
 
 const FUENTES = {
@@ -76,13 +76,22 @@ const HERRAMIENTAS = [
   {
     name: "buscar_licitaciones",
     title: "Buscar licitaciones públicas",
-    description: "Busca licitaciones públicas abiertas de las instituciones de la UE o publicadas en TED por país. Devuelve título, organismo, importe y plazo. Los pliegos analizados y las fichas de licitación son un servicio de suscripción de Ullswater.",
+    description: "Busca licitaciones públicas abiertas de las instituciones de la UE o publicadas en TED por país. Devuelve título, organismo, importe, plazo, fecha de publicación y CPV. " +
+      "Para TI, software o informática usa sector='ti' (o 'ciberseguridad', 'cloud', 'consultoria'); usa cpv solo si el usuario da códigos concretos. " +
+      "Para 'publicadas esta semana / este mes' usa publicadas_desde con la fecha de inicio del periodo y orden='publicacion_desc'. " +
+      "Los pliegos analizados y las fichas de licitación son un servicio de suscripción de Ullswater.",
     inputSchema: {
       type: "object",
       properties: {
-        texto: { type: "string", description: "Palabras clave, p. ej. 'software', 'ciberseguridad', 'cloud'" },
+        texto: { type: "string", description: "Palabras clave, p. ej. 'software', 'ciberseguridad', 'cloud'. Se buscan en el título y el objeto del contrato" },
         ambito: { type: "string", description: "EU para instituciones de la UE, o código de país ISO de 3 letras para TED (ESP, ITA, PRT, FRA, DEU…). Por defecto, ESP" },
         importe_minimo: { type: "number", description: "Importe mínimo en euros" },
+        sector: { type: "string", enum: ["ti", "ciberseguridad", "cloud", "consultoria"], description: "Atajo a grupos de códigos CPV del sector" },
+        cpv: { type: "array", items: { type: "string" }, description: "Códigos CPV o prefijos, p. ej. ['72', '48']. Coincide con cualquier CPV del anuncio" },
+        publicadas_desde: { type: "string", description: "Fecha AAAA-MM-DD: solo las publicadas ese día o después" },
+        publicadas_hasta: { type: "string", description: "Fecha AAAA-MM-DD: solo las publicadas ese día o antes" },
+        orden: { type: "string", enum: ["relevancia", "plazo_asc", "publicacion_desc", "importe_desc"], description: "Por defecto, relevancia si hay texto y plazo más próximo si no" },
+        campos_texto: { type: "string", enum: ["titulo_objeto", "todo"], description: "Dónde buscar el texto: título y objeto (por defecto) o también organismo y referencia" },
         limite: { type: "integer", minimum: 1, maximum: 20 },
       },
     },
@@ -186,18 +195,89 @@ async function resumenAyuda(a) {
     x.oficial ? `Fuente oficial: ${x.oficial}` : "", `Ficha de Ullswater: ${x.ficha}`].filter(Boolean).join("\n") + `\n\n${PIE}`;
 }
 
+// Grupos de CPV por sector. "ti" usa los mismos prefijos que la clasificación TI de tenders/ (fetch_italy.py, fetch_portugal.py).
+// Los demás grupos son una primera propuesta: revisar contra el vocabulario CPV 2008.
+const SECTORES = {
+  ti: { cpv: ["302", "32", "48", "72", "50312", "50313", "50314", "50315", "50316", "50320", "50323", "50324", "50330", "50331",
+    "50332", "50333", "50334", "51300", "51600", "64200", "45314"], excl: ["3232", "3235", "3236"], incl: ["32323500"],
+    titulo: /\b(software|cloud|nube|informatic\w*|hardware|servidor(es)?|data ?center|ciber\w*|cyber\w*|saas|licencias?|aplicaci[oó]n|plataforma digital|digitalizaci\w*)\b/i },
+  ciberseguridad: { cpv: ["72212730", "72212731", "4873", "4876", "48761", "79714"], titulo: /\b(ciber\w*|cyber\w*|seguridad (informatica|de la informacion)|ens\b|soc\b|siem|pentest\w*)\b/i },
+  cloud: { cpv: ["7231", "72315", "72317", "72318", "72415", "72416", "72512"], titulo: /\b(cloud|nube|saas|iaas|paas|hosting|alojamiento|centro de (proceso de )?datos)\b/i },
+  consultoria: { cpv: ["794", "732", "7222"], titulo: /\b(consultor\w*|asesor\w*|asistencia t[eé]cnica|oficina de proyectos|pmo)\b/i },
+};
+// CPV principales que nunca son de un sector tecnológico (limpieza, vigilancia, catering, cultura y eventos, obras salvo cableado)
+const CPV_AJENOS = ["909", "7971", "555", "92", "7995", "4521", "4523", "4526", "4545"];
+// Palabras genéricas de los anuncios que no deben bastar para que un contrato coincida
+const GENERICAS = new Set(["servicio", "servicios", "suministro", "suministros", "contrato", "contratacion", "lote", "lotes", "para", "del", "los", "las",
+  "con", "por", "una", "uno", "acuerdo", "marco", "expediente", "procedimiento", "servizi", "servizio", "fornitura", "servicos", "servico", "fornecimento", "services", "service", "supply"]);
+
+const cpvsDe = (t) => (Array.isArray(t.cpv) ? t.cpv : t.cpv ? [t.cpv] : []).map((c) => String(c).replace(/\D/g, "")).filter(Boolean);
+const empieza = (c, lista) => lista.some((p) => c.startsWith(p));
+const esFecha = (s) => /^\d{4}-\d{2}-\d{2}$/.test(String(s || ""));
+
+function enSector(t, s) {
+  const cpvs = cpvsDe(t);
+  if (cpvs[0] && empieza(cpvs[0], CPV_AJENOS)) return false;
+  const porCpv = cpvs.some((c) => empieza(c, s.cpv) && !(s.excl && empieza(c, s.excl) && !(s.incl && empieza(c, s.incl))));
+  return porCpv || s.titulo.test(norm(t.title));
+}
+
+// Puntuación de licitaciones: una palabra en el título vale el doble que en el objeto; las palabras genéricas no cuentan.
+function puntuaLic(t, texto, todo) {
+  const ws = norm(texto).split(/[^a-z0-9+]+/).filter((w) => w.length > 1 && !GENERICAS.has(w));
+  if (!ws.length) return 1;
+  const tit = norm(t.title), obj = norm([t.summary, t.nature].join(" ")), otros = todo ? norm([t.buyer, t.ref].join(" ")) : "";
+  const re = (w) => new RegExp(`(^|[^a-z0-9])${w.replace(/[+]/g, "\\+")}${w.length <= 3 ? "($|[^a-z0-9])" : ""}`); // palabras cortas (TI, IA): palabra entera
+  let p = 0;
+  for (const w of ws) { const r = re(w); p += r.test(tit) ? 2 : r.test(obj) || (otros && r.test(otros)) ? 1 : 0; }
+  return p / (2 * ws.length);
+}
+
 async function buscarLicitaciones(a) {
   let amb = String(a.ambito || "ESP").toUpperCase();
   if (amb === "ES") amb = "ESP"; if (amb === "IT") amb = "ITA"; if (amb === "PT") amb = "PRT"; if (amb === "UE") amb = "EU";
   if (amb !== "EU" && !PAISES_TED.includes(amb)) return `Ámbito no disponible. Usa EU o uno de: ${PAISES_TED.join(", ")}.`;
+  for (const k of ["publicadas_desde", "publicadas_hasta"]) if (a[k] && !esFecha(a[k])) return `La fecha de ${k} debe tener el formato AAAA-MM-DD (recibido: ${a[k]}).`;
+  if (a.publicadas_desde && a.publicadas_hasta && a.publicadas_desde > a.publicadas_hasta) return "publicadas_desde no puede ser posterior a publicadas_hasta.";
+  const sector = a.sector ? SECTORES[String(a.sector).toLowerCase()] : null;
+  if (a.sector && !sector) return `Sector no disponible. Usa uno de: ${Object.keys(SECTORES).join(", ")}.`;
+  const cpvF = (Array.isArray(a.cpv) ? a.cpv : a.cpv ? [a.cpv] : []).map((c) => String(c).replace(/\D/g, "")).filter(Boolean);
+
   const d = await datos(amb === "EU" ? FUENTES.lic_ue : FUENTES.lic(amb));
   const lista = Array.isArray(d) ? d : d.tenders || [];
   const h = hoy();
-  const { total, items } = filtra(lista, (t) => [t.title, t.buyer, t.summary, t.nature, t.ref], a.texto,
-    (t) => t.status !== "closed" && (!t.deadline || t.deadline >= h) && (!a.importe_minimo || (t.value || 0) >= a.importe_minimo), lim(a.limite));
-  if (!items.length) return `No he encontrado licitaciones abiertas con esos criterios.\n\n${PIE}`;
-  const l = items.map((t, i) => `${i + 1}. ${t.title}\n   Organismo: ${t.buyer || "—"}\n   Importe: ${t.value ? eur(t.value) : "no indicado"} · plazo: ${t.deadline || "—"}`);
-  return `Licitaciones abiertas · ${amb === "EU" ? "instituciones de la UE" : amb} (${items.length} de ${total}):\n\n${l.join("\n\n")}\n\n` +
+  const todo = a.campos_texto === "todo";
+  const r = [];
+  for (const t of lista) {
+    if (t.status === "closed" || (t.deadline && t.deadline < h)) continue;
+    if (a.importe_minimo && (t.value || 0) < a.importe_minimo) continue;
+    if (a.publicadas_desde && (!t.published || t.published < a.publicadas_desde)) continue;
+    if (a.publicadas_hasta && (!t.published || t.published > a.publicadas_hasta)) continue;
+    if (cpvF.length && !cpvsDe(t).some((c) => empieza(c, cpvF))) continue;
+    if (sector && !enSector(t, sector)) continue;
+    const s = puntuaLic(t, a.texto, todo);
+    if (a.texto && s < 0.5) continue;
+    r.push([s, t]);
+  }
+  const orden = a.orden || (a.texto ? "relevancia" : "plazo_asc");
+  const plazo = (t) => t.deadline || "9999-12-31";
+  const cmp = {
+    relevancia: (x, y) => y[0] - x[0] || plazo(x[1]).localeCompare(plazo(y[1])),
+    plazo_asc: (x, y) => plazo(x[1]).localeCompare(plazo(y[1])),
+    publicacion_desc: (x, y) => String(y[1].published || "").localeCompare(String(x[1].published || "")),
+    importe_desc: (x, y) => (y[1].value || 0) - (x[1].value || 0),
+  }[orden] || ((x, y) => y[0] - x[0]);
+  r.sort(cmp);
+  const total = r.length, items = r.slice(0, lim(a.limite)).map((e) => e[1]);
+
+  const filtros = [sector && `sector ${a.sector}`, cpvF.length && `CPV ${cpvF.join(", ")}`, a.publicadas_desde && `publicadas desde ${a.publicadas_desde}`,
+    a.publicadas_hasta && `hasta ${a.publicadas_hasta}`].filter(Boolean).join(" · ");
+  if (!items.length) return `No he encontrado licitaciones abiertas con esos criterios${filtros ? ` (${filtros})` : ""}${a.texto ? `; texto buscado: «${a.texto}»` : ""}. Prueba con términos más amplios o sin alguno de los filtros.\n\n${PIE}`;
+  const l = items.map((t, i) => {
+    const c = cpvsDe(t)[0];
+    return `${i + 1}. ${t.title}\n   Organismo: ${t.buyer || "—"}\n   Importe: ${t.value ? eur(t.value) : "no indicado"} · plazo: ${t.deadline || "—"} · publicada: ${t.published || "—"}${c ? ` · CPV ${c}` : ""}`;
+  });
+  return `Licitaciones abiertas · ${amb === "EU" ? "instituciones de la UE" : amb}${filtros ? ` · ${filtros}` : ""} (${items.length} de ${total}, orden: ${orden.replace("_", " ")}):\n\n${l.join("\n\n")}\n\n` +
     `Pliegos analizados, fichas de licitación y alertas: servicio de suscripción en https://tenders.ullswaterinvestments.com/\n${PIE}`;
 }
 
