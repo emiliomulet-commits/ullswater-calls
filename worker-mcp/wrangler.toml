@@ -1,0 +1,24 @@
+name = "ullswater-mcp"
+main = "ullswater-mcp.js"
+compatibility_date = "2026-11-01"
+keep_vars = true
+
+# Conector MCP público «Ullswater · Funding & Tenders». Cloudflare crea el DNS y el certificado en el primer despliegue.
+routes = [{ pattern = "mcp-funding-tenders.ullswaterinvestments.com", custom_domain = true }]
+
+# Misma base D1 de la UE que ullswater-ai, ullswater-fichas y ullswater-cuentas. Este Worker solo usa la tabla mcp_uso
+# (contador diario por hash de IP, creada en el primer uso) para el límite gratuito.
+[[d1_databases]]
+binding = "DB"
+database_name = "ullswater-ai-ue"
+database_id = "eff842d1-d81a-4168-a139-10664b5c1d67"
+
+[vars]
+LIMITE_DIARIO = "30"
+
+# Secreto opcional (panel de Cloudflare → Worker → Settings → Variables, tipo Secret):
+#   SAL   cadena aleatoria para el hash diario de la IP (si falta, se usa una fija)
+
+# Limpieza diaria de los contadores de más de 7 días
+[triggers]
+crons = ["17 4 * * *"]
