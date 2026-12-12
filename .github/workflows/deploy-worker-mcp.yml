@@ -38,8 +38,8 @@ jobs:
           CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           sleep 15
-          curl -fsS https://ullswater-mcp.emilio-mulet-b52.workers.dev/salud | grep -q ullswater-funding-tenders
-          curl -fsS -X POST https://ullswater-mcp.emilio-mulet-b52.workers.dev/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+          curl -fsS https://mcp-funding-tenders.ullswaterinvestments.com/salud | grep -q ullswater-funding-tenders
+          curl -fsS -X POST https://mcp-funding-tenders.ullswaterinvestments.com/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
             -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | grep -q buscar_licitaciones
           echo "Worker live"
       - name: Missing token
