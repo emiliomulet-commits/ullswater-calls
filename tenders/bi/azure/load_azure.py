@@ -20,6 +20,11 @@ import time
 import pyodbc
 
 
+
+def _as_dict(v):
+    """Las fichas IA a veces traen texto donde se espera un objeto: usar {} en ese caso."""
+    return v if isinstance(v, dict) else {}
+
 def connect():
     srv = os.environ["AZURE_SQL_SERVER"].strip()
     if "." not in srv:
@@ -103,7 +108,7 @@ def main(dbp, catp, extract, textos=None):
             if isinstance(x, dict):
                 ip.append([lid] + [x.get(k) for k in ("perfil", "num_personas", "dedicacion_pct", "horas", "tarifa_max_hora", "titulacion",
                            "experiencia_anios", "certificaciones", "modalidad", "lugar")])
-        res = d.get("resultado") or {}
+        res = _as_dict(d.get("resultado"))
         for x in res.get("licitadores") or []:
             if isinstance(x, dict):
                 ilic.append([lid] + [x.get(k) for k in ("lote", "empresa", "nif", "admitida", "motivo_exclusion", "puntos_tecnicos",
@@ -112,8 +117,8 @@ def main(dbp, catp, extract, textos=None):
                 for pc in x.get("puntos_por_criterio") or []:
                     if isinstance(pc, dict):
                         ipc.append([lid, x.get("lote"), x.get("empresa"), pc.get("criterio"), pc.get("puntos"), pc.get("maximo")])
-        nec, sol, fe = d.get("necesidad") or {}, d.get("solucion_pedida") or {}, d.get("fechas") or {}
-        cp = res.get("comparativa_precios") or {}
+        nec, sol, fe = _as_dict(d.get("necesidad")), _as_dict(d.get("solucion_pedida")), _as_dict(d.get("fechas"))
+        cp = _as_dict(res.get("comparativa_precios"))
         if nec or sol or fe or res.get("motivo_adjudicacion"):
             inec.append([lid, nec.get("problema"), nec.get("situacion_actual"), nec.get("objetivos"), nec.get("enfoque"),
                          sol.get("descripcion"), sol.get("arquitectura"), sol.get("motivos_tecnologia"), res.get("motivo_adjudicacion")]
