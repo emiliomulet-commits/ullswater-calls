@@ -1,11 +1,11 @@
 // ullswater-mcp · «Ullswater · Funding & Tenders»
 // Servidor MCP remoto (Streamable HTTP, sin estado) con las convocatorias UE, las ayudas nacionales de España, Italia y
-// Portugal y las licitaciones públicas que ya publica Ullswater. Fase 1: abierto, solo lectura, 30 consultas al día por usuario.
+// Portugal y las licitaciones públicas que ya publica Ullswater. Abierto y de solo lectura, con límite diario por conexión o por clave gratuita.
 // Las licitaciones se muestran como escaparate: título, organismo, importe y plazo (sin resumen).
 
 const NOMBRE = "ullswater-funding-tenders";
 const TITULO = "Ullswater · Funding & Tenders";
-const VERSION = "1.1.0";
+const VERSION = "1.2.0";
 const PROTOCOLOS = ["2025-11-25", "2025-06-18", "2025-03-26"];
 
 const FUENTES = {
@@ -56,6 +56,7 @@ const HERRAMIENTAS = [
         texto: { type: "string", description: "Palabras clave en el idioma del país, p. ej. 'digitalización', 'energia', 'inovação'" },
         region: { type: "string", description: "Comunidad autónoma o región, p. ej. 'Andalucía', 'Lombardia', 'Norte'" },
         solo_abiertas: { type: "boolean", description: "Solo las abiertas (por defecto, sí)" },
+        modo_texto: { type: "string", enum: ["cualquiera", "todas"], description: "cualquiera (por defecto): basta con alguna de las palabras y se ordena por relevancia; todas: exige todas las palabras" },
         limite: { type: "integer", minimum: 1, maximum: 20 },
       },
       required: ["pais"],
@@ -164,7 +165,7 @@ async function resumenUE(a) {
 }
 
 function normAyuda(pais, x) {
-  if (pais === "ES") return { id: x.id, titulo: x.titulo, org: x.organismo, region: x.region || x.ambito, importe: x.presupuesto, fin: x.fin, abierta: x.estado === "abierta", resumen: x.resumen, ficha: `https://www.ullswaterinvestments.com/es/ayudas/convocatoria/${x.id}/`, oficial: x.bdns || x.sede || x.bases, extra: [x.finalidad, (x.beneficiarios || []).join(", ")] };
+  if (pais === "ES") return { id: x.id, titulo: x.titulo, org: x.organismo, region: x.region || x.ambito, importe: x.presupuesto, fin: x.fin, abierta: x.estado === "abierta", resumen: x.resumen, ficha: `https://www.ullswaterinvestments.com/es/ayudas/convocatoria/${x.id}/`, oficial: x.bdns || x.sede || x.bases, extra: [x.finalidad, (x.beneficiarios || []).join(", "), (x.categorias || []).join(", "), x.original] };
   if (pais === "IT") return { id: x.id, titulo: x.titolo, org: x.ente, region: (x.regioni || []).join(", ") || x.regione, importe: x.stanziamento, fin: x.chiusura, abierta: x.stato === "aperto", resumen: [ (x.forme || []).join(", "), (x.obiettivi || []).join(", "), (x.settori || []).join(", ") ].filter(Boolean).join(" · "), ficha: x.url, oficial: x.link, extra: [(x.dimensioni || []).join(", ")] };
   return { id: x.codigo, titulo: x.titulo, org: x.programa, region: x.regiao, importe: x.dotacao, fin: x.fim, abierta: x.estado === "aberto", resumen: [x.para, (x.fundos || []).join(", "), (x.tipologias || []).slice(0, 5).join("; ")].filter(Boolean).join(" · "), ficha: x.url || "https://www.ullswaterinvestments.com/pt/apoios/", oficial: (x.documentos && x.documentos[0] && (x.documentos[0].url || x.documentos[0])) || "", extra: [x.titulo_en] };
 }
@@ -173,15 +174,70 @@ async function listaAyudas(pais) {
   const l = pais === "ES" ? d.calls : pais === "IT" ? d.incentives : d.notices;
   return (l || []).map((x) => normAyuda(pais, x));
 }
+// ---------- búsqueda flexible de ayudas (v1.2) ----------
+// Palabras vacías de ES, IT y PT, y palabras demasiado comunes en las ayudas para decidir nada por sí solas.
+const VACIAS = new Set(("de del la las el los un una unos unas y o e u en para por con sin a al que se su sus como mas " +
+  "di della delle dei degli il lo gli le per con nel nella e o da al alla ai " +
+  "do da dos das o os um uma e ou em no na nos nas para por com sem ao aos " +
+  "ayuda ayudas subvencion subvenciones convocatoria convocatorias programa empresa empresas " +
+  "aiuto aiuti agevolazione agevolazioni bando incentivo incentivi impresa imprese apoio apoios aviso empresa empresas").split(" "));
+// Sinónimos: cada grupo cuenta como un solo término y coincide con cualquiera de sus formas.
+const SINONIMOS = [
+  ["i+d", "i+d+i", "idi", "investigacion", "desarrollo experimental", "innovacion", "r&d", "ricerca e sviluppo", "ricerca", "r&s", "innovazione", "i&d", "investigacao", "inovacao"],
+  ["pyme", "pymes", "pequena y mediana empresa", "pequenas y medianas empresas", "autonomo", "autonomos", "pmi", "piccole e medie imprese", "pequenas e medias empresas"],
+  ["digitalizacion", "transformacion digital", "digital", "digitalizzazione", "transizione digitale", "digitalizacao", "transicao digital"],
+  ["tecnologica", "tecnologico", "tecnologicas", "tecnologicos", "tecnologia", "tecnologias", "tecnologie", "tecnologico", "deep tech", "tic"],
+  ["energia", "energetica", "energetico", "eficiencia energetica", "renovable", "renovables", "fotovoltaica", "autoconsumo"],
+  ["internacionalizacion", "exportacion", "internazionalizzazione", "export", "internacionalizacao"],
+  ["empleo", "contratacion", "occupazione", "assunzioni", "emprego"],
+  ["formacion", "formazione", "formacao", "capacitacion"],
+  ["inteligencia artificial", "ia", "ai", "intelligenza artificiale", "inteligencia artificial"],
+];
+const raiz = (w) => (w.length > 5 ? w.replace(/(es|s)$/, "") : w);
+function terminos(texto) {
+  let t = " " + norm(texto).replace(/i\s*\+\s*d(\s*\+\s*i)?/g, "i+d").replace(/[^a-z0-9+&]+/g, " ") + " ";
+  const grupos = [];
+  for (const g of SINONIMOS) {
+    const hit = g.find((f) => t.includes(` ${f} `));
+    if (hit) { grupos.push(g); for (const f of g) t = t.split(` ${f} `).join(" "); }
+  }
+  for (const w of t.split(" ")) if (w.length > 1 && !VACIAS.has(w)) grupos.push([w]);
+  return grupos;
+}
+const formaRe = (f) => new RegExp(`(^|[^a-z0-9+])${raiz(f).replace(/[+&]/g, "\\$&")}${f.length <= 3 ? "($|[^a-z0-9])" : ""}`);
+function buscaFlexible(lista, campos, texto, modo) {
+  const grupos = terminos(texto);
+  if (!grupos.length) return { grupos, r: lista.map((x) => [1, x]) };
+  const res = grupos.map((g) => g.map(formaRe));
+  const docs = lista.map((x) => { const c = campos(x); return { x, tit: norm(c[0]), resto: norm(c.slice(1).join(" ")) }; });
+  // Peso de cada término según lo raro que es (idf): «I+D» pesa más que «pyme», que aparece en casi todas.
+  const peso = res.map((rs) => { const df = docs.filter((d) => rs.some((r) => r.test(d.tit) || r.test(d.resto))).length; return Math.log((docs.length + 1) / (df + 1)) + 0.1; });
+  const totalPeso = peso.reduce((s, p) => s + p, 0);
+  const r = [];
+  for (const d of docs) {
+    let s = 0, n = 0;
+    res.forEach((rs, i) => { const t = rs.some((x) => x.test(d.tit)), o = !t && rs.some((x) => x.test(d.resto)); if (t || o) { n++; s += peso[i] * (t ? 1 : 0.6); } });
+    if (!n || (modo === "todas" && n < res.length)) continue;
+    const sc = s / totalPeso;
+    if (modo !== "todas" && sc < 0.2) continue;
+    r.push([sc, d.x]);
+  }
+  r.sort((a, b) => b[0] - a[0]);
+  return { grupos, r };
+}
+
 async function buscarAyudas(a) {
   const pais = String(a.pais || "").toUpperCase();
   if (!["ES", "IT", "PT"].includes(pais)) return "Indica el país: ES, IT o PT.";
   const abiertas = a.solo_abiertas !== false;
   const reg = a.region ? norm(a.region) : null;
-  const { total, items } = filtra(await listaAyudas(pais), (x) => [x.titulo, x.org, x.resumen, ...x.extra], a.texto,
-    (x) => (!abiertas || x.abierta) && (!reg || norm(x.region).includes(reg)), lim(a.limite));
+  // Con región, también las de ámbito estatal o nacional, que se pueden pedir desde cualquier región
+  const estatal = (r) => /toda espana|estatal|nazionale|tutta italia|nacional|multirregional|continente/.test(norm(r));
+  const base = (await listaAyudas(pais)).filter((x) => (!abiertas || x.abierta) && (!reg || norm(x.region).includes(reg) || estatal(x.region)));
+  const { grupos, r } = buscaFlexible(base, (x) => [x.titulo, x.resumen, ...x.extra], a.texto, a.modo_texto === "todas" ? "todas" : "cualquiera");
+  const total = r.length, items = r.slice(0, lim(a.limite)).map((e) => e[1]);
   const nombre = { ES: "España", IT: "Italia", PT: "Portugal" }[pais];
-  if (!items.length) return `No he encontrado ayudas en ${nombre} con esos criterios.\n\n${PIE}`;
+  if (!items.length) return `No he encontrado ayudas en ${nombre} con esos criterios${grupos.length ? `. Términos buscados: ${grupos.map((g) => g[0]).join(", ")}` : ""}${reg ? `; región: ${a.region}` : ""}. Prueba con palabras más generales (p. ej. «innovación», «digitalización», «energía») o sin región.\n\n${PIE}`;
   const l = items.map((x, i) => `${i + 1}. ${x.titulo}\n   id: ${x.id} · ${x.org || "—"} · ${x.region || "—"}\n   Presupuesto ${eur(x.importe)} · plazo hasta ${x.fin || "—"}\n   ${x.ficha}`);
   return `Ayudas en ${nombre} (${items.length} de ${total}):\n\n${l.join("\n\n")}\n\n${PIE}`;
 }
@@ -286,18 +342,87 @@ const EJECUTA = {
   resumen_ayuda_nacional: resumenAyuda, buscar_licitaciones: buscarLicitaciones,
 };
 
-// ---------- límite gratuito: 30 consultas al día por usuario (IP, guardada solo como hash diario) ----------
+// ---------- límite de uso (v1.2) ----------
+// Sin clave: límite por IP (LIMITE_IP, por defecto 200). Las peticiones de Claude, ChatGPT y otros asistentes salen de servidores
+// compartidos, así que una IP agrupa a muchos usuarios: por eso este límite es más alto.
+// Con clave gratuita: LIMITE_CLAVE consultas al día por clave (por defecto 30). Una clave marcada como ilimitada no tiene tope.
+// La clave va en la URL del conector (/mcp?key=…) o en la cabecera Authorization: Bearer …. Se guarda solo su hash.
+const hex = (buf, n = 32) => [...new Uint8Array(buf)].slice(0, n).map((b) => b.toString(16).padStart(2, "0")).join("");
+const sha = async (s) => hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
+const SQL_CLAVES = "CREATE TABLE IF NOT EXISTS mcp_claves (hash TEXT PRIMARY KEY, prefijo TEXT, email TEXT, empresa TEXT, creada TEXT, revocada INTEGER DEFAULT 0, ilimitada INTEGER DEFAULT 0)";
+const SQL_USO = "CREATE TABLE IF NOT EXISTS mcp_uso (dia TEXT, quien TEXT, n INTEGER, PRIMARY KEY (dia, quien))";
+
+function claveDe(req) {
+  const u = new URL(req.url);
+  const q = u.searchParams.get("key") || u.searchParams.get("clave");
+  if (q) return q.trim();
+  const a = req.headers.get("Authorization") || "";
+  return a.toLowerCase().startsWith("bearer ") ? a.slice(7).trim() : null;
+}
+
 async function cuota(env, req) {
-  const max = parseInt(env.LIMITE_DIARIO || "30", 10);
-  if (!env.DB) return { ok: true, usadas: 0, max };
-  const ip = req.headers.get("CF-Connecting-IP") || "0";
+  const clave = claveDe(req);
+  if (!env.DB) return { ok: true, usadas: 0, max: 0, conClave: !!clave };
   const dia = hoy();
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${env.SAL || "ullswater-mcp"}|${dia}|${ip}`));
-  const quien = [...new Uint8Array(buf)].slice(0, 16).map((b) => b.toString(16).padStart(2, "0")).join("");
-  await env.DB.prepare("CREATE TABLE IF NOT EXISTS mcp_uso (dia TEXT, quien TEXT, n INTEGER, PRIMARY KEY (dia, quien))").run();
+  let quien, max, conClave = false;
+  if (clave) {
+    await env.DB.prepare(SQL_CLAVES).run();
+    const h = await sha(`clave|${clave}`);
+    const k = await env.DB.prepare("SELECT revocada, ilimitada FROM mcp_claves WHERE hash = ?1").bind(h).first();
+    if (!k) return { ok: false, motivo: "clave", max: 0 };
+    if (k.revocada) return { ok: false, motivo: "revocada", max: 0 };
+    conClave = true;
+    quien = `k:${h.slice(0, 32)}`;
+    max = k.ilimitada ? Infinity : parseInt(env.LIMITE_CLAVE || "30", 10);
+  } else {
+    const ip = req.headers.get("CF-Connecting-IP") || "0";
+    quien = (await sha(`${env.SAL || "ullswater-mcp"}|${dia}|${ip}`)).slice(0, 32);
+    max = parseInt(env.LIMITE_IP || "200", 10);
+  }
+  await env.DB.prepare(SQL_USO).run();
   const r = await env.DB.prepare("INSERT INTO mcp_uso (dia, quien, n) VALUES (?1, ?2, 1) ON CONFLICT(dia, quien) DO UPDATE SET n = n + 1 RETURNING n")
     .bind(dia, quien).first();
-  return { ok: (r?.n || 1) <= max, usadas: r?.n || 1, max };
+  const usadas = r?.n || 1;
+  return { ok: usadas <= max, usadas, max, conClave, motivo: usadas > max ? "limite" : null };
+}
+
+function textoCuota(q, env) {
+  const reg = env.URL_REGISTRO || "https://www.ullswaterinvestments.com/contact/";
+  if (q.motivo === "clave") return `La clave de acceso de este conector no es válida. Revisa la URL del conector o pide una clave nueva en ${reg}`;
+  if (q.motivo === "revocada") return `La clave de acceso de este conector ya no está activa. Pide una clave nueva en ${reg}`;
+  if (q.conClave) return `Has llegado al límite de ${q.max} consultas de hoy con tu clave. Vuelve mañana. Para uso ilimitado, fichas completas y alertas: https://tenders.ullswaterinvestments.com/ o ${reg}`;
+  return `Se ha alcanzado el límite gratuito de consultas de hoy desde esta conexión. Pide una clave gratuita para tener tus propias consultas diarias: ${reg} — y añádela al final de la URL del conector (…/mcp?key=TU_CLAVE). Mientras tanto puedes consultar https://calls.ullswaterinvestments.com/ y https://tenders.ullswaterinvestments.com/`;
+}
+
+// ---------- administración de claves (protegida con el secreto ADMIN_TOKEN) ----------
+// POST /admin/claves  {"email","empresa","ilimitada"?}  → crea una clave y la devuelve UNA sola vez
+// POST /admin/claves/revocar  {"prefijo"} o {"clave"}   → revoca
+// GET  /admin/claves                                     → lista (sin las claves)
+async function admin(req, env, ruta) {
+  const tok = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+  if (!env.ADMIN_TOKEN || !env.DB) return json({ error: "Administración no configurada (falta ADMIN_TOKEN o D1)" }, 503);
+  if (!tok || tok.length !== env.ADMIN_TOKEN.length || (await sha(tok)) !== (await sha(env.ADMIN_TOKEN))) return json({ error: "No autorizado" }, 401);
+  await env.DB.prepare(SQL_CLAVES).run();
+  if (ruta === "/admin/claves" && req.method === "GET") {
+    const { results } = await env.DB.prepare("SELECT prefijo, email, empresa, creada, revocada, ilimitada FROM mcp_claves ORDER BY creada DESC").all();
+    return json({ claves: results });
+  }
+  const b = await req.json().catch(() => ({}));
+  if (ruta === "/admin/claves" && req.method === "POST") {
+    if (!b.email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.email)) return json({ error: "Falta un email válido" }, 400);
+    const clave = "ull_" + hex(crypto.getRandomValues(new Uint8Array(20)), 20);
+    await env.DB.prepare("INSERT INTO mcp_claves (hash, prefijo, email, empresa, creada, ilimitada) VALUES (?1, ?2, ?3, ?4, ?5, ?6)")
+      .bind(await sha(`clave|${clave}`), clave.slice(0, 10), String(b.email).toLowerCase(), b.empresa || null, new Date().toISOString(), b.ilimitada ? 1 : 0).run();
+    return json({ clave, url: `https://mcp-funding-tenders.ullswaterinvestments.com/mcp?key=${clave}`, aviso: "Guárdala ahora: no se puede volver a ver." });
+  }
+  if (ruta === "/admin/claves/revocar" && req.method === "POST") {
+    const r = b.clave
+      ? await env.DB.prepare("UPDATE mcp_claves SET revocada = 1 WHERE hash = ?1").bind(await sha(`clave|${b.clave}`)).run()
+      : b.prefijo ? await env.DB.prepare("UPDATE mcp_claves SET revocada = 1 WHERE prefijo = ?1").bind(String(b.prefijo)).run() : null;
+    if (!r) return json({ error: "Indica prefijo o clave" }, 400);
+    return json({ revocadas: r.meta?.changes ?? 0 });
+  }
+  return json({ error: "Ruta no encontrada" }, 404);
 }
 
 // ---------- JSON-RPC / MCP ----------
@@ -314,7 +439,7 @@ async function maneja(m, env, req, ctx) {
         protocolVersion: v,
         capabilities: { tools: { listChanged: false } },
         serverInfo: { name: NOMBRE, title: TITULO, version: VERSION, websiteUrl: "https://www.ullswaterinvestments.com/" },
-        instructions: "Convocatorias de financiación de la UE, ayudas públicas de España, Italia y Portugal y licitaciones públicas, mantenidas a diario por Ullswater Investments. Cita siempre el enlace de la ficha de Ullswater que devuelve cada herramienta. Uso gratuito: 30 consultas al día por usuario.",
+        instructions: "Convocatorias de financiación de la UE, ayudas públicas de España, Italia y Portugal y licitaciones públicas, mantenidas a diario por Ullswater Investments. Cita siempre el enlace de la ficha de Ullswater que devuelve cada herramienta. Uso gratuito con límite diario; con una clave gratuita (…/mcp?key=…) cada usuario tiene sus propias consultas diarias.",
       });
     }
     case "ping": return rpc(id, {});
@@ -323,7 +448,7 @@ async function maneja(m, env, req, ctx) {
       const fn = EJECUTA[params.name];
       if (!fn) return rpcErr(id, -32602, `Herramienta desconocida: ${params.name}`);
       const q = await cuota(env, req);
-      if (!q.ok) return rpc(id, { isError: true, content: [{ type: "text", text: `Has llegado al límite gratuito de ${q.max} consultas de hoy. Vuelve mañana o consulta directamente https://calls.ullswaterinvestments.com/ y https://tenders.ullswaterinvestments.com/. Para uso ilimitado, fichas completas y alertas: https://www.ullswaterinvestments.com/contact/` }] });
+      if (!q.ok) return rpc(id, { isError: true, content: [{ type: "text", text: textoCuota(q, env) }] });
       try {
         const text = await fn(params.arguments || {});
         return rpc(id, { content: [{ type: "text", text }], isError: false });
@@ -348,15 +473,16 @@ const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, header
 const PORTADA = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${TITULO} · conector MCP</title><meta name="description" content="Conector MCP para usar las convocatorias europeas, ayudas de España, Italia y Portugal y licitaciones públicas de Ullswater desde ChatGPT, Claude, Gemini y Perplexity.">
 <style>body{font-family:Inter,system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;color:#16233f;line-height:1.55}h1{color:#233567}code{background:#f1f3f8;padding:2px 6px;border-radius:4px}.u{font-size:1.1em;background:#233567;color:#fff;padding:10px 14px;border-radius:6px;display:inline-block}h2{margin-top:28px;color:#233567}</style></head><body>
-<h1>${TITULO}</h1><p>Conector MCP gratuito (30 consultas al día) de <a href="https://www.ullswaterinvestments.com/">Ullswater Investments</a>: convocatorias de la UE, ayudas de España, Italia y Portugal y licitaciones públicas, actualizadas a diario.</p>
+<h1>${TITULO}</h1><p>Conector MCP gratuito de <a href="https://www.ullswaterinvestments.com/">Ullswater Investments</a>: convocatorias de la UE, ayudas de España, Italia y Portugal y licitaciones públicas, actualizadas a diario.</p>
 <p>URL del servidor:</p><p class="u">https://mcp-funding-tenders.ullswaterinvestments.com/mcp</p>
+<p>Sin clave, el límite diario se comparte por conexión. Con una <b>clave gratuita</b> tienes 30 consultas al día propias: <a href="https://www.ullswaterinvestments.com/contact/">pídela aquí</a> y añádela al final de la URL: <code>…/mcp?key=TU_CLAVE</code>.</p>
 <h2>Cómo añadirlo</h2><ul>
 <li><b>Claude</b>: Ajustes → Conectores → Añadir conector personalizado → pega la URL.</li>
 <li><b>ChatGPT</b>: Ajustes → Apps y conectores → Crear (modo desarrollador) → pega la URL, sin autenticación.</li>
 <li><b>Gemini</b>: gemini.google.com → Apps conectadas → Añadir app personalizada → pega la URL.</li>
 <li><b>Perplexity</b>: Ajustes → Conectores → + Conector personalizado → Remoto → pega la URL.</li></ul>
 <h2>Herramientas</h2><ul>${HERRAMIENTAS.map((h) => `<li><code>${h.name}</code>: ${h.description}</li>`).join("")}</ul>
-<p>Solo lectura. No pedimos datos personales; para aplicar el límite diario usamos un identificador cifrado que cambia cada día. <a href="https://www.ullswaterinvestments.com/privacy/">Privacidad</a>.</p></body></html>`;
+<p>Solo lectura. Sin clave no pedimos datos personales: para aplicar el límite diario usamos un identificador cifrado que cambia cada día. De la clave solo guardamos un hash. <a href="https://www.ullswaterinvestments.com/privacy/">Privacidad</a>.</p></body></html>`;
 
 export default {
   async fetch(req, env, ctx) {
@@ -364,6 +490,7 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
     if (url.pathname === "/" && req.method === "GET") return new Response(PORTADA, { headers: { "Content-Type": "text/html; charset=utf-8" } });
     if (url.pathname === "/salud") return json({ ok: true, nombre: NOMBRE, version: VERSION, d1: !!env.DB });
+    if (url.pathname.startsWith("/admin/")) return admin(req, env, url.pathname.replace(/\/$/, ""));
     if (url.pathname === "/mcp") {
       if (req.method === "GET") return new Response("Este servidor no abre canal SSE: usa POST.", { status: 405, headers: { Allow: "POST", ...CORS } });
       if (req.method === "DELETE") return new Response(null, { status: 204, headers: CORS });
