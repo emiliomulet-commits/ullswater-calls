@@ -1,0 +1,49 @@
+name: Deploy the ullswater-mcp Worker (MCP connector Funding & Tenders)
+
+on:
+  push:
+    branches: [main]
+    paths: ["worker-mcp/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: worker-mcp
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check the code parses
+        run: node --check worker-mcp/ullswater-mcp.js
+      - name: Local MCP test (live public data)
+        run: node worker-mcp/prueba/prueba_local.mjs
+      - name: Deploy with wrangler (needs the CLOUDFLARE_API_TOKEN secret)
+        if: ${{ env.CF_TOKEN != '' }}
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker-mcp
+          wranglerVersion: "4"
+      - name: Smoke test
+        if: ${{ env.CF_TOKEN != '' }}
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          sleep 15
+          curl -fsS https://ullswater-mcp.emilio-mulet-b52.workers.dev/salud | grep -q ullswater-funding-tenders
+          curl -fsS -X POST https://ullswater-mcp.emilio-mulet-b52.workers.dev/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+            -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | grep -q buscar_licitaciones
+          echo "Worker live"
+      - name: Missing token
+        if: ${{ env.CF_TOKEN == '' }}
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: echo "::warning::Add the CLOUDFLARE_API_TOKEN secret (template 'Edit Cloudflare Workers') to deploy the Worker automatically."
