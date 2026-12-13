@@ -61,11 +61,11 @@ function put(v){try{v?localStorage.setItem(K,v):localStorage.removeItem(K)}catch
 function download(id,a){window.location.href=W+'/pdf?id='+encodeURIComponent(id)+'&a='+encodeURIComponent(a)}
 function modal(b,known){
  var L=T[b.dataset.lang==='es'?'es':'en'],id=b.dataset.ficha;
- var m=el('<div class="uf-bg" role="dialog" aria-modal="true"><form class="uf" novalidate><h3></h3>'+(known?'<p class="n"></p>':'')+'<p class="t"></p>'+
-  '<input type="email" name="email" autocomplete="email" required><input class="hp" name="website" tabindex="-1" autocomplete="off">'+
+ var m=el('<div class="uf-bg" role="dialog" aria-modal="true" aria-labelledby="uf-h"><form class="uf" novalidate><h3 id="uf-h"></h3>'+(known?'<p class="n"></p>':'')+'<p class="t"></p>'+
+  '<input type="email" name="email" autocomplete="email" required><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'+
   '<label class="c"><input type="checkbox" name="privacy"><span class="pa"></span></label><label class="c"><input type="checkbox" name="marketing"><span class="ma"></span></label>'+
   '<p class="er" aria-live="polite"></p><div class="r"><button type="button" class="no"></button><button class="go"></button></div></form></div>');
- var f=m.querySelector('form');f.querySelector('h3').textContent=L.h;f.querySelector('.t').textContent=L.p;f.email.placeholder=L.e;
+ var f=m.querySelector('form');f.querySelector('h3').textContent=L.h;f.querySelector('.t').textContent=L.p;f.email.placeholder=L.e;f.email.setAttribute('aria-label',L.e);
  f.querySelector('.pa').innerHTML=L.a;f.querySelector('.ma').textContent=L.m;f.querySelector('.go').textContent=L.s;f.querySelector('.no').textContent=L.c;
  function close(){m.remove()} m.addEventListener('click',function(e){if(e.target===m)close()});f.querySelector('.no').onclick=close;
  document.addEventListener('keydown',function k(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',k)}});
