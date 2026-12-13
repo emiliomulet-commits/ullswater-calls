@@ -1418,8 +1418,11 @@ function toolStatus(t) {
 }
 
 // Call codes in the answer are checked against the data while streaming: a code that does not exist but is 1–2 characters away
-// from exactly one real topic or call code (e.g. HORIZON-MISS-2027-04-OCEAN-03 for -2027-03-) is replaced by the real one.
+// from a real topic or call code (e.g. HORIZON-MISS-2027-04-OCEAN-03 for -2027-03-) is replaced by the real one.
+// When several real codes are that close, the one our call link just before it points to wins (the answer writes
+// "[Title](…/call/<slug>/) (CODE)"); otherwise the single closest one; if there is still a tie the code is left as written.
 const CODE_RE = /\b[A-Z][A-Z0-9]{1,9}(?:-[A-Za-z0-9]+){2,}\b/g;
+const CALL_LINK_RE = /\/call\/([a-z0-9-]+)\/?\)[^\n]{0,40}$/;
 function editDistance(a, b, max) {
   if (Math.abs(a.length - b.length) > max) return max + 1;
   let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
@@ -1431,21 +1434,31 @@ function editDistance(a, b, max) {
   }
   return prev[b.length];
 }
-function fixCodes(d, text, keep) {
+function fixCodes(d, text, keep, before = "") {
   if (!d || !d.calls) return text;
   if (!d.codeSet) { d.codeSet = new Set(); for (const c of d.calls) { d.codeSet.add(c.id.toUpperCase()); if (c.call) d.codeSet.add(String(c.call).toUpperCase()); } }
-  return text.replace(CODE_RE, m => {
+  return text.replace(CODE_RE, (m, off) => {
     const u = m.toUpperCase();
     if (d.codeSet.has(u) || !/\d{4}/.test(u) || (keep && keep.has(u))) return m; // keep codes the user wrote
     const years = c => (c.match(/\b\d{4}\b/g) || []).join();
     const head = u.split("-").slice(0, 2).join("-");
-    let hit = null, n = 0;
+    const near = [];
     for (const code of d.codeSet) {
-      if (!code.startsWith(head) || years(code) !== years(u) || editDistance(u, code, 2) > 2) continue; // never change the year
-      hit = code; if (++n > 1) return m; // ambiguous: leave it
+      if (!code.startsWith(head) || years(code) !== years(u)) continue; // never change the year
+      const dist = editDistance(u, code, 2);
+      if (dist <= 2) near.push({ code, dist });
     }
-    if (hit) console.log(`code fixed: ${m} -> ${hit}`);
-    return hit || m;
+    if (!near.length) return m;
+    const link = (before + text.slice(0, off)).slice(-300).match(CALL_LINK_RE);
+    const linked = link && d.byKey && d.byKey.get(link[1]);
+    let hit = linked && near.find(x => x.code === linked.id.toUpperCase());
+    if (!hit) {
+      const best = Math.min(...near.map(x => x.dist)), top = near.filter(x => x.dist === best);
+      if (top.length > 1) return m; // ambiguous: leave it
+      hit = top[0];
+    }
+    console.log(`code fixed: ${m} -> ${hit.code}`);
+    return hit.code;
   });
 }
 // A grant page on www exists only for the BDNS codes in ayudas.json (merged lines list the rest in "otros").
@@ -1511,7 +1524,7 @@ async function runAgent(env, b, emit) {
     let vis = i >= 0 ? raw.slice(0, i) : raw;
     if (i < 0 && vis.endsWith(SUGGEST_MARK[0])) vis = vis.slice(0, -1); // could be the start of the marker
     if (!flush && i < 0) { const u = vis.match(/https?:\/\/[^\s)\]>"']*$/); vis = u ? vis.slice(0, u.index) : vis.replace(/[A-Za-z0-9-]+$/, ""); } // an unfinished link, or the last word (may be part of a call code)
-    if (vis.length > shown) { const seg = vis.slice(shown); shown = vis.length; onText(fixGrantLinks(d, fixCodes(d, seg, userCodes))); }
+    if (vis.length > shown) { const seg = vis.slice(shown), prev = vis.slice(0, shown); shown = vis.length; onText(fixGrantLinks(d, fixCodes(d, seg, userCodes, prev))); }
   };
   const onText = t => {
     if (pendingBreak && answer && t.trim()) { // text resumed after tool calls: new paragraph only if the sentence had ended
