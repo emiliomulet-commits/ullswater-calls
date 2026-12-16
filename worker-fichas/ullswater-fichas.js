@@ -49,6 +49,13 @@ function fromB64url(s) {
   return Uint8Array.from(atob(s), c => c.charCodeAt(0));
 }
 function fromB64(s) { return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
+// AES key from the FICHAS_KEY secret, read exactly like scripts/fichas.py (fichas_key): spaces, line breaks and quotes are
+// ignored; standard or URL-safe base64, or 64-character hex.
+function keyBytes(env) {
+  const v = String(env.FICHAS_KEY || "").replace(/\s+/g, "").replace(/^["']+|["']+$/g, "");
+  if (/^[0-9a-fA-F]{64}$/.test(v)) return Uint8Array.from(v.match(/../g), h => parseInt(h, 16));
+  return fromB64url(v);
+}
 async function sha256(s) { return b64url(new Uint8Array(await crypto.subtle.digest("SHA-256", enc.encode(s)))); }
 function now() { return Math.floor(Date.now() / 1000); }
 function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
@@ -231,7 +238,7 @@ async function pdf(req, env) {
   const r = await fetch(`${env.FICHAS_BASE || SITE}/fichas/${f.f}.bin`, { cf: { cacheTtl: 3600, cacheEverything: true } });
   if (!r.ok) return page("Error", "No se pudo recuperar la ficha. Inténtelo de nuevo en unos minutos.");
   const data = new Uint8Array(await r.arrayBuffer());
-  const key = await crypto.subtle.importKey("raw", fromB64(env.FICHAS_KEY), "AES-GCM", false, ["decrypt"]);
+  const key = await crypto.subtle.importKey("raw", keyBytes(env), "AES-GCM", false, ["decrypt"]);
   let plain;
   try { plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: data.slice(0, 12) }, key, data.slice(12)); }
   catch { return page("Error", "No se pudo descifrar la ficha (clave no coincidente)."); }

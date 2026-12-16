@@ -71,6 +71,13 @@ jobs:
       - name: Build the site (EN + ES, Spain, Italy and Portugal sections)
         run: python tenders/build_tenders.py
 
+      - name: Retired tenders show a "no longer published" page that sends to the listing instead of a 404 (weekly audit A01-7)
+        run: >-
+          python scripts/retiradas.py --site site-tenders --registry .cache/tenders/publicadas.json --base https://tenders.ullswaterinvestments.com
+          --rule "/tender/=/" --rule "/es/licitacion/=/es/" --rule "/es/espana/licitacion/=/es/espana/"
+          --rule "/es/italia/licitacion/=/es/italia/" --rule "/es/portugal/licitacion/=/es/portugal/"
+          --seed tenders/retiradas_semilla.tsv
+
       - name: Data version marker
         run: |
           python - <<'PY'
