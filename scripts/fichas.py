@@ -796,8 +796,15 @@ def build(only=None, preview=False):
         else:
             for old in CACHE.glob(f"{sl}.*.pdf"):
                 old.unlink()
-            html = eu_ficha(*args, today) if kind == "eu" else es_ficha(*args, today=today)
             try:
+                try:
+                    html = eu_ficha(*args, today) if kind == "eu" else es_ficha(*args, today=today)
+                except (AttributeError, TypeError, KeyError, ValueError) as ex:
+                    if kind == "eu" or not args[1]:
+                        raise
+                    # extracted content in an unexpected shape: basic BDNS factsheet instead of stopping all of them
+                    print(f"::warning title=Ficha {cid}::extracted content skipped, basic factsheet used ({ex})")
+                    html = es_ficha(args[0], None, today=today)
                 pdf = render(html)
             except Exception as ex:
                 print(f"  ! {cid}: {ex}")
