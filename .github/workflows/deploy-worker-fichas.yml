@@ -30,6 +30,21 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: worker-fichas
           wranglerVersion: "4"
+      - name: Copy the FICHAS_KEY secret from GitHub to the Worker (one key to set, in one place)
+        if: ${{ env.CF_TOKEN != '' }}
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          FICHAS_KEY: ${{ secrets.FICHAS_KEY }}
+        working-directory: worker-fichas
+        run: |
+          v=$(printf '%s' "$FICHAS_KEY" | tr -d " \t\r\n\"'")
+          if [ -z "$v" ]; then echo "::warning::GitHub secret FICHAS_KEY is empty: the Worker key is left as it is."; exit 0; fi
+          if printf '%s' "$v" | grep -Eq '^[0-9a-fA-F]{64}$'; then n=32; else n=$(printf '%s' "$v" | tr '_-' '/+' | base64 -d 2>/dev/null | wc -c); fi
+          if [ "$n" != "32" ]; then echo "::error title=FICHAS_KEY::The GitHub secret FICHAS_KEY is not a 32-byte key (${#v} characters). Generate one with openssl rand -base64 32 and save it again; the Worker key was not changed."; exit 1; fi
+          printf '%s' "$v" | npx --yes wrangler@4 secret put FICHAS_KEY
+          echo "FICHAS_KEY copied to the ullswater-fichas Worker (${#v} characters)"
       - name: Smoke test
         if: ${{ env.CF_TOKEN != '' }}
         env:

@@ -755,13 +755,30 @@ def items():
             yield "es", c["id"], "bdns-" + slug(c["id"]), (c, extracts.get(c["id"]))
 
 
+def fichas_key(raw):
+    """32-byte AES key from the FICHAS_KEY secret. Tolerates what pasting adds (spaces, line breaks, quotes) and
+    accepts standard or URL-safe base64 and 64-character hex. The Worker (keyBytes) reads it the same way."""
+    v = re.sub(r"\s+", "", raw or "").strip("\"'")
+    if not v:
+        return None
+    if re.fullmatch(r"[0-9a-fA-F]{64}", v):
+        return bytes.fromhex(v)
+    try:
+        k = base64.b64decode(v.replace("-", "+").replace("_", "/") + "=" * (-len(v) % 4), validate=True)
+    except ValueError:
+        k = b""
+    if len(k) != 32:
+        print(f"::error title=FICHAS_KEY::FICHAS_KEY is not a 32-byte key ({len(v)} characters, {len(k)} bytes once decoded). "
+              "Generate one with: openssl rand -base64 32 (44 characters), save it as the GitHub secret FICHAS_KEY and run "
+              "the workflow 'Deploy the ullswater-fichas Worker', which copies it to the Worker.")
+        raise SystemExit("FICHAS_KEY must be 32 bytes, base64-encoded")
+    return k
+
+
 def build(only=None, preview=False):
-    key_b64 = os.environ.get("FICHAS_KEY", "")
-    key = base64.b64decode(key_b64) if key_b64 else None
+    key = fichas_key(os.environ.get("FICHAS_KEY", ""))
     if not key and not preview:
         print("  FICHAS_KEY not set: only the public preview (pages 1-2) is published; set the secret to enable PDF downloads.")
-    if key and len(key) != 32:
-        raise SystemExit("FICHAS_KEY must be 32 bytes, base64-encoded")
     today = date.today().isoformat()
     tpl = hashlib.sha256((Path(__file__).read_text(encoding="utf-8") + VERSION).encode()).hexdigest()[:12]
     CACHE.mkdir(parents=True, exist_ok=True)
