@@ -136,7 +136,14 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add site/data
           git diff --cached --quiet || git commit -m "Daily calls update $(date -u +%F)"
-          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done
+          # --autostash: the build also rewrites tracked files outside site/data (site/theme, llms.txt), which blocked the rebase
+          ok=
+          for i in 1 2 3; do
+            if git pull --rebase --autostash -X theirs && git push; then ok=1; break; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          [ -n "$ok" ] || echo "::error title=Daily data not saved::The refreshed data could not be pushed to the repository. See the log of this step."
 
       - name: Data version marker (the ullswater-ai chat reloads its data as soon as this changes)
         run: |
@@ -163,5 +170,5 @@ jobs:
           python scripts/indexnow.py site/sitemap.xml calls.ullswaterinvestments.com site/data/indexnow_seen.txt
           if [ -f site/data/indexnow_seen.txt ]; then
             git add -f site/data/indexnow_seen.txt
-            git diff --cached --quiet || (git commit -m "IndexNow: record notified URLs" && git pull --rebase -X theirs && git push)
+            git diff --cached --quiet || (git commit -m "IndexNow: record notified URLs" && git pull --rebase --autostash -X theirs && git push)
           fi

@@ -98,6 +98,48 @@ Importes en euros como números (sin símbolos), porcentajes como números, fech
 el mismo dato en varios campos. Si el texto remite a las bases reguladoras para un dato, indícalo así ("según las bases reguladoras")."""
 
 
+def fit(value, schema):
+    """Shape `value` as `schema` says. The model sometimes returns an object or a list as text (JSON or plain prose),
+    which used to stop the PDF factsheets; what cannot be shaped becomes None (or {} / []), never a guess."""
+    types = schema.get("type")
+    types = types if isinstance(types, list) else [types]
+    if value is None:
+        return {} if "object" in types else [] if "array" in types else None
+    if isinstance(value, str) and ("object" in types or "array" in types):
+        try:
+            value = json.loads(value)
+        except ValueError:
+            pass
+    if "object" in types:
+        props = schema.get("properties", {})
+        if isinstance(value, dict):
+            return {k: fit(v, props[k]) if k in props else v for k, v in value.items()}
+        if isinstance(value, str) and value.strip():  # plain prose: keep it in the field that takes free text
+            key = "notas" if "notas" in props else next((k for k in schema.get("required", []) if props[k].get("type") == "string"), None)
+            return {key: value.strip()} if key else {}
+        return {}
+    if "array" in types:
+        if isinstance(value, (str, dict)):
+            value = [value]
+        if not isinstance(value, list):
+            return []
+        return [v for v in (fit(i, schema["items"]) for i in value) if v not in (None, "", {})]
+    if "number" in types:
+        if isinstance(value, bool):
+            return None
+        if isinstance(value, (int, float)):
+            return value
+        try:
+            return float(value) if re.fullmatch(r"\d+(\.\d{1,2})?", value.strip()) else None  # "60.000" is ambiguous: dropped
+        except AttributeError:
+            return None
+    if isinstance(value, str):
+        return value
+    if isinstance(value, list):
+        return "; ".join(str(i) for i in value)
+    return str(value) if isinstance(value, (int, float)) else ""
+
+
 def pick_doc(docs):
     def score(d):
         t = (d.get("desc", "") + " " + d.get("name", "")).lower()
@@ -184,7 +226,7 @@ def collect(key, state, store, live):
             if data is None or item["call"] not in live:
                 continue
             store[item["call"]] = {"doc": item["doc"], "docName": item.get("docName"), "model": msg.get("model") or b.get("model"),
-                                   "extracted": date.today().isoformat(), "data": data}
+                                   "extracted": date.today().isoformat(), "data": fit(data, SCHEMA)}
             u = msg.get("usage") or {}
             tin += u.get("input_tokens", 0) + u.get("cache_read_input_tokens", 0) + u.get("cache_creation_input_tokens", 0)
             tout += u.get("output_tokens", 0)
@@ -237,7 +279,7 @@ def main():
         return
     calls = json.loads(SPAIN.read_text(encoding="utf-8")).get("calls", [])
     live = {c["id"] for c in calls}
-    store = {k: v for k, v in load(OUT, {}).items() if k in live}  # drop calls that are no longer published
+    store = {k: {**v, "data": fit(v.get("data"), SCHEMA)} for k, v in load(OUT, {}).items() if k in live}  # drop calls that are no longer published
     state = load(STATE, {"batches": [], "done": []})
 
     recover(key, state)
