@@ -1,0 +1,39 @@
+name: CyL BI - export Castilla y León IT tenders and national awards (2019-2026)
+
+# Reads the historic IT database artifact (bi-hist.yml run 46976556179) and the 2026 sqlite of the BI branch, keeps
+# Castilla y León and a slim national awards table, and commits them as csv.gz to tools/cyl_bi/data on this branch.
+on:
+  push:
+    branches: ["claude/project-thread-4nw2ga"]
+    paths: ["tools/cyl_bi/export_cyl.py", ".github/workflows/cyl-bi-export.yml"]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: licitaciones-ti-hist
+          path: /tmp/hist
+          run-id: 46976556179
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: 2026 database of the BI branch
+        run: |
+          git fetch -q origin claude/project-thread-1a26ha
+          git show FETCH_HEAD:tenders/bi/data/licitaciones_ti_2026.sqlite > /tmp/ti2026.sqlite
+          ls -laR /tmp/hist | head -20
+      - run: python tools/cyl_bi/export_cyl.py /tmp/hist /tmp/ti2026.sqlite tools/cyl_bi/data
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/cyl_bi/data
+          git commit -m "cyl_bi: export Castilla y León IT tenders and national awards" || exit 0
+          git pull --rebase -q origin claude/project-thread-4nw2ga || true
+          git push origin HEAD:claude/project-thread-4nw2ga
