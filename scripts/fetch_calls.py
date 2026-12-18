@@ -17,6 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 API = "https://api.tech.ec.europa.eu/search-api/prod/rest"
+PORTAL = "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities"
 KEY = "SEDIA"
 OUT = Path(__file__).resolve().parent.parent / "site" / "data"
 ROOT_DATA = Path(__file__).resolve().parent.parent / "data"  # build-only data, not published
@@ -55,6 +56,12 @@ def api(endpoint, query, page=1, size=PAGE_SIZE, retries=4):
                 raise
             print(f"  retry {attempt + 1}: {e}", file=sys.stderr)
             time.sleep(5 * (attempt + 1))
+
+
+def cascade_ref(r):
+    """Portal id of a cascade-funding call: metadata callccm2Id, else the digits of its reference ("17261COMPETITIVE_CALLen")."""
+    ref = first(r.get("metadata", {}), "callccm2Id") or re.match(r"\d*", r.get("reference", "")).group()
+    return ref if ref.isdigit() else ""
 
 
 def first(m, k, default=""):
@@ -142,9 +149,11 @@ def main():
     print("Loading programme names…")
     progs = programme_names()
     print("Fetching EU topics and cascade-funding calls…")
-    raw = fetch_all(["1"], list(STATUS)) + fetch_all(["8"], list(STATUS))
+    # Cascade records are sorted so that, when several share a parent ccm2Id, the oldest keeps the legacy page id.
+    cascade = sorted(fetch_all(["8"], list(STATUS)), key=lambda r: (first(r.get("metadata", {}), "ccm2Id"), cascade_ref(r).zfill(12)))
+    raw = fetch_all(["1"], list(STATUS)) + cascade
 
-    calls, seen, texts = [], set(), {}
+    calls, seen, ids, texts = [], set(), set(), {}
     for r in raw:
         m = r.get("metadata", {})
         kind = "cascade" if first(m, "type") == "8" else "topic"
@@ -153,7 +162,12 @@ def main():
             continue
         ident = first(m, "identifier")
         url = first(m, "url") or r.get("url", "")
-        key = url or ident
+        ref = cascade_ref(r) if kind == "cascade" else ""
+        if ref:
+            # The API's url for a cascade call ends in the parent grant's ccm2Id, which the portal opens as an
+            # empty page and which several calls share. The portal's own page for the call uses callccm2Id.
+            url = f"{PORTAL}/competitive-calls-cs/{ref}"
+        key = (kind, ref) if ref else (url or ident)
         if key in seen:
             continue
         seen.add(key)
@@ -186,6 +200,9 @@ def main():
             call_id = first(m, "callIdentifier")
 
         cid = ident if kind == "topic" else f"{call_id}-{first(m, 'ccm2Id')}"
+        if cid in ids and ref:
+            cid = f"{cid}-{ref}"  # another call of the same project already holds the legacy id
+        ids.add(cid)
         texts[cid] = " ".join([title, first(m, "callTitle"), " ".join(m.get("tags") or []), " ".join(m.get("keywords") or []),
                                strip_html(first(m, "descriptionByte") or first(m, "furtherInformation") or first(m, "description"), 8000)])
         calls.append({
