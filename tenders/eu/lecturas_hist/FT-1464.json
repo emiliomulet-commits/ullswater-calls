@@ -1,0 +1,319 @@
+{
+ "n": "FT-1464",
+ "version_metodo": "v2.5.1",
+ "ft_id": "1464",
+ "titulo": "Telecommunications services: ‘Internet access’.",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "1464_18309_FR-Invitation à soumissionner_FRA_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1483,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "1464_16976_EN-Telecom Call for Tender - Internet Access_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 11507,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "1464_16979_EN-Annex 2_Financial offer_ENG_V1.xlsx",
+   "tipo": "Price Schedule",
+   "tokens": 1445,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "1464_18312_FR-Annexe 2_Offre financière_FR_FRA_V1.docx",
+   "tipo": "Price Schedule",
+   "tokens": 88,
+   "recortado": false
+  },
+  {
+   "doc": "D5",
+   "fichero": "1464_16977_EN-Annex 1_Questionnaire_ENG_V1.docx",
+   "tipo": "Annexes",
+   "tokens": 2468,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "1464_18314_FR-Annexe 3_Formulaires standards (à compléter)_FR_FRA_V1.docx",
+   "plantilla"
+  ]
+ ],
+ "tokens_entrada_est": 19378,
+ "tokens_etapa1_est": 2865,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "telecomunicaciones_redes",
+   "motivo": "El objeto principal es la prestación de servicios de acceso a Internet (telecomunicaciones/redes) con redundancia física de red.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Contratación de servicios de acceso a Internet (IAS) para conectar las sedes de la Agencia Ferroviaria Europea a Internet, con distintos niveles de redundancia (IAS-S, IAS-B, IAS-R) y opción de protección (D)DoS. Incluye CPE, línea física hasta el POP, direccionamiento IP, DNS reverse delegation y SLA.",
+   "modalidad": "servicios",
+   "familia": "telecomunicaciones_redes",
+   "subfamilias": [
+    "ciberseguridad"
+   ],
+   "beneficiario": "European Railway Agency",
+   "lugar": "Valenciennes y Lille (Francia); Kayl (Luxemburgo) opcional",
+   "volumen": [
+    {
+     "concepto": "Corporate Internet Access Valenciennes 100 Mbps (Fibre)",
+     "cantidad": 1,
+     "c": "D2 §4.2.2.2"
+    },
+    {
+     "concepto": "Maintenance Internet Access Valenciennes 8 Mbps (TDSL)",
+     "cantidad": 1,
+     "c": "D2 §4.2.2.2"
+    },
+    {
+     "concepto": "Guest Internet Access Valenciennes 8 Mbps (SDSL)",
+     "cantidad": 1,
+     "c": "D2 §4.2.2.2"
+    },
+    {
+     "concepto": "Corporate Internet Access Kayl 10 Mbps (Fibre)",
+     "cantidad": 1,
+     "c": "D2 §4.2.2.2"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 300000,
+   "moneda": "EUR",
+   "forma": "marco_unico",
+   "precio": "precios_unitarios",
+   "meses": 48,
+   "meses_max": 48,
+   "c": "D2 §3.3; D2 §3.1"
+  },
+  "contexto": {
+   "organo": "European Railway Agency (ERA)",
+   "unidad": "Procurement service",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "c": "D1 p.1; D2 §1.1"
+  },
+  "seleccion": {
+   "facturacion": 150000,
+   "anios": 2,
+   "referencias": {
+    "numero": 3,
+    "anios": 3,
+    "texto": "Similar services (at least 3) provided in the last 3 years: with type of service and name of the client"
+   },
+   "c": "D2 §6.2.1; D2 §6.2.2"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 50,
+   "precio": 50,
+   "umbral_total": 60,
+   "umbral_criterio": 50,
+   "subcriterios": [
+    {
+     "nombre": "Technical compliance",
+     "puntos": 100
+    },
+    {
+     "nombre": "Architecture and resiliency",
+     "puntos": 80
+    },
+    {
+     "nombre": "Contract Management and Service Level Agreement",
+     "puntos": 120
+    },
+    {
+     "nombre": "Price",
+     "puntos": 300
+    }
+   ],
+   "formula_precio": "Cheapest Weighted Price = CWP; Weighted Price of tender X = XWP",
+   "c": "D2 §6.3"
+  },
+  "ejecucion": {
+   "presencia": true,
+   "horario": "Normal Working Hour: Monday to Friday, 7h00 – 19h00; servicio disponible 24h/7d",
+   "guardias_24x7": true,
+   "idioma": "English or French",
+   "sla": "Availability >99.5% per month; restoration time <6 hours; call back time <1 hour; delivery time <60 working days; penalty proposed by contractor",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "producto": "CPE (Customer Premise Equipment)",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "rack",
+      "19\"",
+      "pulgadas"
+     ],
+     [
+      "conector_alimentacion",
+      "C14 (CEI 60320)",
+      ""
+     ],
+     [
+      "alimentacion_redundante",
+      "posible",
+      ""
+     ],
+     [
+      "SNMP",
+      "SNMPv2c",
+      ""
+     ],
+     [
+      "descubrimiento_capa2",
+      "LLDP (IEEE 802.1AB) o CDP",
+      ""
+     ],
+     [
+      "LNI",
+      "IEEE 802.3u 100BASE-TX",
+      ""
+     ],
+     [
+      "LNI",
+      "IEEE 802.3z 1000BASE-SX",
+      ""
+     ],
+     [
+      "routing",
+      "OSPF, IS-IS, BGP",
+      ""
+     ],
+     [
+      "failover",
+      "VRRP, Cisco HSRP",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §4.4.2; D2 §4.4.1; D5 Technical characteristics"
+   },
+   {
+    "producto": "Cisco Discovery Protocol (CDP)",
+    "tipo": "otro",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "puntos",
+      "4",
+      "puntos"
+     ]
+    ],
+    "rol": "preferido",
+    "c": "D5 Technical characteristics"
+   },
+   {
+    "producto": "LLDP (IEEE 802.1AB)",
+    "tipo": "otro",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "puntos",
+      "4",
+      "puntos"
+     ]
+    ],
+    "rol": "preferido",
+    "c": "D5 Technical characteristics"
+   },
+   {
+    "producto": "Protección (D)DoS",
+    "tipo": "servicio_gestionado",
+    "familia": "ciberseguridad",
+    "specs": [
+     [
+      "activación",
+      "on demand",
+      ""
+     ],
+     [
+      "alcance",
+      "IAS-S, IAS-B, IAS-R",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §4.4.5.5"
+   }
+  ],
+  "seguridad": {
+   "cloud": "equipos del contratista alojados en rack 19\" de la Agencia o del datacenter que aloja la infraestructura de la Agencia",
+   "ia": false
+  },
+  "otros": [
+   [
+    "Tres sedes actuales: Valenciennes (HQ), Lille (centro de conferencias) y Kayl (disaster recovery)",
+    "D2 §4.2.2.1"
+   ],
+   [
+    "Cobertura obligatoria en Francia (Valenciennes, Lille, principales ciudades y datacenters del departamento Nord 59); Kayl opcional",
+    "D2 §4.2.3.1"
+   ],
+   [
+    "Plazo de entrega del servicio no superior a 60 días laborables",
+    "D2 §4.8.2"
+   ],
+   [
+    "Cláusula de \"most favoured customer\" y benchmarking de precios",
+    "D2 §4.10.2; D2 §4.10.3"
+   ],
+   [
+    "Trabajos fuera del horario normal de trabajo",
+    "D2 §4.7"
+   ],
+   [
+    "Oferta válida 6 meses",
+    "D1 §4"
+   ],
+   [
+    "Subcontratación permitida con responsabilidad plena del contratista; cambio de subcontratista requiere aprobación previa",
+    "D2 §1.3.3"
+   ],
+   [
+    "Precios fijos en euros, sin IVA",
+    "D2 §5.2.1.2"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "El valor de 300000 EUR es presupuesto estimado a 4 años, no valor de contrato.",
+   "No se especifican tarifas ni modelos concretos de CPE."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 21934,
+  "output_tokens": 1705,
+  "usd": 0.0012,
+  "usd_lista": 0.00071,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 2995,
+   "out": 62
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 17,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

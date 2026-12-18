@@ -1,0 +1,199 @@
+{
+ "n": "FT-7289",
+ "version_metodo": "v2.5",
+ "ft_id": "7289",
+ "titulo": "Development of a multimodal schedule-based route planner application",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "7289_88753_EN-DRAFT Technical Specifications_ENG_V1.pdf",
+   "tipo": "Draft technical specifications",
+   "tokens": 6965,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "7289_88752_EN-How_to_express_interest_ex-ante-CFT_eTendering_ENG_V1.pdf",
+   "tipo": "Other Document",
+   "tokens": 957,
+   "recortado": false
+  }
+ ],
+ "saltados": [],
+ "tokens_entrada_est": 10247,
+ "tokens_etapa1_est": 3085,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "desarrollo_aplicaciones",
+   "motivo": "El objeto principal es desarrollar y personalizar una aplicación de planificación de rutas multimodales (software) sobre herramientas open source, con documentación y opciones cloud.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Desarrollo de una aplicación de planificación de rutas multimodal basada en horarios, construida sobre una herramienta open-source (OTP u otra) y adaptada a las necesidades del JRC.C.6. Incluye análisis comparativo, desarrollo y personalización del código, validación de datos GTFS/NeTEx y visualización de resultados (isocronas).",
+   "modalidad": "servicios",
+   "familia": "desarrollo_aplicaciones",
+   "subfamilias": [
+    "datos_analitica_ia"
+   ],
+   "beneficiario": "JRC.C.6 (Economics of Climate Change, Energy and Transport), Directorate C, Joint Research Centre",
+   "lugar": "Sevilla (JRC)",
+   "volumen": [
+    {
+     "concepto": "Países cubiertos por las consultas de routing (EU-27 + UK + Noruega + Suiza)",
+     "cantidad": 30,
+     "c": "D1 §2"
+    },
+    {
+     "concepto": "Países europeos con datos de horarios ferroviarios para validación",
+     "cantidad": 5,
+     "c": "D1 §4.3"
+    },
+    {
+     "concepto": "Isocronas para distintos tiempos de viaje",
+     "cantidad": 5,
+     "c": "D1 §4.4"
+    },
+    {
+     "concepto": "Carga opcional fase 3 (días de un desarrollador FTE)",
+     "cantidad": 20,
+     "c": "D1 §4.5"
+    }
+   ]
+  },
+  "valor": {
+   "moneda": "EUR",
+   "forma": "contrato_directo",
+   "precio": "precio_fijo",
+   "meses": 11,
+   "meses_max": 11,
+   "c": "D1 §9"
+  },
+  "contexto": {
+   "organo": "Comisión Europea",
+   "unidad": "Joint Research Centre, Directorate C 'Energy, Transport and Climate', Unit JRC.C.6 (ECCET)",
+   "nivel": "contrato_aislado",
+   "c": "D1 §1.1"
+  },
+  "seleccion": {
+   "c": "D1"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "c": "D1"
+  },
+  "perfiles": [
+   {
+    "original": "software developer",
+    "norm": "desarrollador",
+    "cantidad": 1,
+    "c": "D1 §4.5"
+   }
+  ],
+  "ejecucion": {
+   "presencia": false,
+   "idioma": "inglés",
+   "c": "D1 §6, §10"
+  },
+  "productos": [
+   {
+    "producto": "OpenTripPlanner (OTP)",
+    "tipo": "herramienta_desarrollo",
+    "familia": "desarrollo_aplicaciones",
+    "rol": "entorno_actual",
+    "licencia": "LGPL",
+    "c": "D1 §1.3"
+   },
+   {
+    "producto": "OpenStreetMap",
+    "tipo": "otro",
+    "familia": "datos_analitica_ia",
+    "rol": "mencionado",
+    "c": "D1 §1.3, §2"
+   },
+   {
+    "producto": "GTFS",
+    "tipo": "otro",
+    "familia": "datos_analitica_ia",
+    "rol": "mencionado",
+    "c": "D1 §1.3"
+   },
+   {
+    "producto": "NeTEx",
+    "tipo": "otro",
+    "familia": "datos_analitica_ia",
+    "rol": "mencionado",
+    "c": "D1 §1.3"
+   },
+   {
+    "producto": "Microsoft Word",
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "tipo": "software_aplicacion",
+    "rol": "exigido",
+    "version": "compatible con 2016",
+    "c": "D1 §5.3"
+   }
+  ],
+  "seguridad": {
+   "ia": false
+  },
+  "otros": [
+   [
+    "El pliego exige que la infraestructura de simulación sea un servidor con al menos dos procesadores Intel Xeon E5-4620 o superior (hasta 12 núcleos), 1TB DDR3 y discos HDD de 6Gbps",
+    "D1 §2"
+   ],
+   [
+    "Tiempo de cálculo exigido: rutas de un país grande (>50 millones de habitantes) en menos de 5 horas",
+    "D1 §2"
+   ],
+   [
+    "El código fuente debe entregarse libre de pagos de licencia; JRC puede publicarlo en GitHub bajo la misma licencia del desarrollo principal",
+    "D1 §4.2"
+   ],
+   [
+    "Fase 3 opcional: mejoras adicionales equivalentes a 20 días de un desarrollador FTE",
+    "D1 §4.5"
+   ],
+   [
+    "Plazo de revisión de entregables: informes 10 días naturales + 5 días laborables de corrección; software 20 días naturales + 20 días laborables",
+    "D1 §5"
+   ],
+   [
+    "Reuniones (kick-off, coordinación, final) por teléfono/videoconferencia, sin viajes",
+    "D1 §6"
+   ],
+   [
+    "Se permite el uso de un convertidor NeTEx a GTFS de terceros, que debe estar plenamente licenciado al JRC",
+    "D1 §2"
+   ],
+   [
+    "El contratista debe proponer opciones de cloud computing y proveedores para ejecutar la herramienta",
+    "D1 §4.1"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "No se indica importe ni presupuesto en los documentos.",
+   "No hay criterios de adjudicación ni pesos en los documentos.",
+   "No se especifican requisitos de facturación, referencias ni certificaciones."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 12380,
+  "output_tokens": 1308,
+  "usd": 0.00045,
+  "etapa1": {
+   "in": 2881,
+   "out": 67
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 3072,
+  "segundos": 13,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

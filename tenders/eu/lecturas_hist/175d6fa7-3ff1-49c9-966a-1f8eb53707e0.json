@@ -1,0 +1,222 @@
+{
+ "n": "175d6fa7-3ff1-49c9-966a-1f8eb53707e0",
+ "version_metodo": "v2.5",
+ "ft_id": "175d6fa7-3ff1-49c9-966a-1f8eb53707e0-CN",
+ "titulo": "France, Belgium, Luxembourg – Data-processing services – Digitisation and related services",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "1_EC-OP2024OP0002_Invitation to tender_V1.pdf",
+   "tipo": "Invitation letter",
+   "tokens": 1499,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "2_EC-OP2024OP0002_Tender specifications_V1.docx",
+   "tipo": "Tender specifications",
+   "tokens": 18886,
+   "recortado": true
+  }
+ ],
+ "saltados": [
+  [
+   "3_EC-OP2024OP0002_Draft FWC_V1.pdf",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 22855,
+ "tokens_etapa1_est": 2907,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_parcial",
+   "familia_ti": null,
+   "motivo": "Servicios de digitalización con posibles entregables de software y bases de datos, pero el objeto principal parece ser la conversión de documentos y no un sistema TI propio.",
+   "votos": [
+    "dudoso"
+   ],
+   "resuelto_en_etapa2": true,
+   "frontera": true
+  },
+  "objeto": {
+   "es": "Contratación de servicios de digitalización (escaneo, OCR/ICR, producción de metadatos y entregables) para las instituciones participantes de la UE. Se articula mediante contratos marco con reapertura de competencia para compras repetitivas vía contratos específicos.",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "subfamilias": [
+    "soporte_usuarios"
+   ],
+   "lugar": "Principalmente instalaciones del contratista; en casos concretos, locales del contratante (Luxemburgo y Bruselas)",
+   "lotes": [
+    {
+     "n": 1,
+     "titulo": "Digitisation and related services",
+     "es": "Servicios de digitalización y relacionados",
+     "familia": "datos_analitica_ia",
+     "valor": 2830000,
+     "c": "D2 §1.3"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 2830000,
+   "moneda": "EUR",
+   "forma": "marco_reapertura",
+   "max_adjudicatarios": 7,
+   "precio": "precios_unitarios",
+   "meses": 48,
+   "meses_max": 48,
+   "forma_texto": "multiple framework contracts with reopening of competition with maximum seven (7) contractors",
+   "c": "D2 §1.2, §1.3, §1.5"
+  },
+  "contexto": {
+   "organo": "European Commission",
+   "unidad": "Publications Office of the European Union",
+   "compra_conjunta": "Publications Office (LCA) en nombre de: Council of the European Union, European Commission, CJEU, ECA, EESC, European Ombudsman",
+   "en_nombre_de": "Instituciones y órganos de la UE participantes",
+   "nivel": "crea_marco",
+   "tipo_marco": "reapertura",
+   "c": "D2 §1.1, §1.2"
+  },
+  "seleccion": {
+   "facturacion": 1400000,
+   "anios": 2,
+   "referencias": {
+    "numero": 5,
+    "anios": 3,
+    "texto": "A minimum of three (3) and a maximum of five (5) PARFs; projects executed 06/06/2021–05/06/2024; at least one digitisation project with a minimum of one million pages of bound documents and at least one with more than two million pages"
+   },
+   "c": "D2 §2.5, §2.6, Annex 10"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 100,
+   "precio": 0,
+   "pesos_en_reapertura": true,
+   "umbral_criterio": 65,
+   "subcriterios": [
+    {
+     "nombre": "Quality and relevance of the Tenderer's technical proposal for the Specific Tender",
+     "puntos": 100,
+     "umbral": 65
+    }
+   ],
+   "formula_precio": "R = (XX × Q/Qmax) + (YY × Pmin/P)",
+   "c": "D2 §2.12.2"
+  },
+  "ejecucion": {
+   "presencia": true,
+   "idioma": "inglés o francés",
+   "sla": "KPI con penalizaciones: retrasos en entregas 5% del valor por día (mín. 100 EUR); re-entregas 20% por día (mín. 500 EUR); documento perdido 500 EUR; dañado 400 EUR",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "fabricante": "ABBYY",
+    "inferido": true,
+    "producto": "FineReader",
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "motor OCR",
+      "latest engine",
+      ""
+     ],
+     [
+      "tratamiento",
+      "normal",
+      ""
+     ],
+     [
+      "capa",
+      "invisible en PDF",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §4.2.4"
+   },
+   {
+    "producto": "TIFF",
+    "version": "6.0",
+    "tipo": "otro",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "resolución",
+      "300",
+      "ppi"
+     ],
+     [
+      "gamma",
+      "2.2",
+      ""
+     ],
+     [
+      "color",
+      "85% 8 bit greyscale, 15% 24 bit colour",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §4.2.4"
+   },
+   {
+    "producto": "PDF/A-1b",
+    "tipo": "otro",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "color",
+      "85% 1 bit binarised, 15% 24 bit colour",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §4.2.4"
+   }
+  ],
+  "seguridad": {
+   "ia": false
+  },
+  "otros": [
+   [
+    "Volumen estimado: 1 000 000 páginas encuadernadas, 200 000 desencuadernables, 600 000 hojas sueltas, 600 000 en archivadores",
+    "D2 §4.2"
+   ],
+   [
+    "Repetición de servicios similares hasta 50% del valor original en 3 años",
+    "D2 §1.3"
+   ],
+   [
+    "Garantía de 6 a 12 meses desde la aceptación",
+    "D2 Annex 9"
+   ],
+   [
+    "Perfiles previstos: Contracts Manager, Project Manager, Quality Manager, Scan-operator, Metadata Encoder, Developer, etc.",
+    "D2 Annex 10"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "El objeto es principalmente digitalización documental, no desarrollo de software; la familia asignada es discutible.",
+   "No se especifican pesos XX/YY de la fórmula de precio en los documentos.",
+   "No hay tarifas ni precios unitarios en el pliego."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 23790,
+  "output_tokens": 1235,
+  "usd": 0.00067,
+  "etapa1": {
+   "in": 2844,
+   "out": 60
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 512,
+  "segundos": 12,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

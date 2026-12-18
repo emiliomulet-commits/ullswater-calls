@@ -1,0 +1,251 @@
+{
+ "n": "FT-16187",
+ "version_metodo": "v2.5",
+ "ft_id": "16187",
+ "titulo": "Hosting services for the better entrepreneurship policy tool (BEPT) website",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "16187_179573_EN-Ex-ante_notification_BEPT_hosting_2024_15022024_001_ENG_V2.docx",
+   "tipo": "Other Document",
+   "tokens": 1123,
+   "recortado": false
+  }
+ ],
+ "saltados": [],
+ "tokens_entrada_est": 3423,
+ "tokens_etapa1_est": 999,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "cloud_alojamiento",
+   "motivo": "El objeto principal es el alojamiento (hosting) de un sitio web, con requisitos de servidor y base de datos, excluyendo expresamente mantenimiento y desarrollo.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Servicio de alojamiento (hosting) con SLA para el sitio web Better Entrepreneurship Policy Tool (BEPT), gestionado conjuntamente con la OCDE. Incluye entornos de producción y staging, backups automatizados y CI/CD; el mantenimiento y desarrollo del sitio quedan fuera.",
+   "modalidad": "servicios",
+   "familia": "cloud_alojamiento",
+   "subfamilias": [
+    "infraestructura_operaciones"
+   ],
+   "lugar": "UE",
+   "volumen": [
+    {
+     "concepto": "visitas únicas por trimestre (actual)",
+     "cantidad": 3000,
+     "c": "D1 §Technical details"
+    },
+    {
+     "concepto": "tamaño base de datos (actual)",
+     "cantidad": 3.03,
+     "c": "D1 §Technical details"
+    },
+    {
+     "concepto": "tamaño assets (actual)",
+     "cantidad": 0.17,
+     "c": "D1 §Technical details"
+    },
+    {
+     "concepto": "TTFB medio",
+     "cantidad": 300,
+     "c": "D1 §Technical details"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 140000,
+   "moneda": "EUR",
+   "forma": "contrato_directo",
+   "precio": "precio_fijo",
+   "meses": 12,
+   "renovaciones": 3,
+   "meses_renovacion": 12,
+   "meses_max": 48,
+   "c": "D1 §2 PRICE; D1 §PURPOSE"
+  },
+  "contexto": {
+   "organo": "Comisión Europea",
+   "compra_conjunta": "Comisión Europea con OCDE (sitio web conjunto)",
+   "nivel": "contrato_aislado",
+   "c": "D1 §PURPOSE"
+  },
+  "adjudicacion": {
+   "c": "D1"
+  },
+  "ejecucion": {
+   "presencia": false,
+   "idioma": "en",
+   "sla": "Service Level agreement (SLA) para el alojamiento",
+   "c": "D1 §PURPOSE"
+  },
+  "productos": [
+   {
+    "producto": "MariaDB",
+    "version": "10.3.7+",
+    "tipo": "base_datos",
+    "familia": "base_datos",
+    "specs": [
+     [
+      "versión mínima",
+      "10.3.7",
+      ""
+     ],
+     [
+      "motor almacenamiento",
+      "InnoDB",
+      ""
+     ]
+    ],
+    "rol": "o_equivalente",
+    "c": "D1 §Technical details"
+   },
+   {
+    "producto": "MySQL",
+    "version": "5.7.8+",
+    "tipo": "base_datos",
+    "familia": "base_datos",
+    "specs": [
+     [
+      "versión mínima",
+      "5.7.8",
+      ""
+     ],
+     [
+      "motor almacenamiento",
+      "InnoDB",
+      ""
+     ]
+    ],
+    "rol": "o_equivalente",
+    "c": "D1 §Technical details"
+   },
+   {
+    "producto": "Percona Server",
+    "version": "5.7.8+",
+    "tipo": "base_datos",
+    "familia": "base_datos",
+    "specs": [
+     [
+      "versión mínima",
+      "5.7.8",
+      ""
+     ],
+     [
+      "motor almacenamiento",
+      "InnoDB",
+      ""
+     ]
+    ],
+    "rol": "o_equivalente",
+    "c": "D1 §Technical details"
+   },
+   {
+    "producto": "PHP",
+    "version": "8.1+",
+    "tipo": "software_sistema",
+    "familia": "software_sistema",
+    "specs": [
+     [
+      "versión mínima",
+      "8.1",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D1 §Technical details"
+   },
+   {
+    "producto": "Drupal",
+    "version": "9 y 10",
+    "tipo": "software_aplicacion",
+    "familia": "web_portales_contenidos",
+    "specs": [
+     [
+      "versiones soportadas",
+      "9 y 10",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D1 §Technical details"
+   },
+   {
+    "producto": "TLS",
+    "version": "1.2+",
+    "tipo": "otro",
+    "familia": "ciberseguridad",
+    "specs": [
+     [
+      "versión mínima",
+      "1.2",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D1 §Technical details"
+   }
+  ],
+  "seguridad": {
+   "cloud": "datos de usuario en suelo de la UE (EU soil), conforme al GDPR",
+   "ia": false
+  },
+  "otros": [
+   [
+    "Sitio migrado a Drupal 10 en enero de 2024",
+    "D1 §PURPOSE"
+   ],
+   [
+    "Hosting a poner en marcha hacia finales de abril de 2024",
+    "D1 §PURPOSE"
+   ],
+   [
+    "Se exigen dos entornos separados: producción y staging para UAT",
+    "D1 §Technical details"
+   ],
+   [
+    "Backups automatizados de codebase, base de datos y assets",
+    "D1 §Technical details"
+   ],
+   [
+    "Se exige sistema CI/CD",
+    "D1 §Technical details"
+   ],
+   [
+    "Aplican las directrices de externalización de servicios TI de la Comisión Europea",
+    "D1 §Technical details"
+   ],
+   [
+    "Procedimiento negociado de valor medio; solo candidatos invitados participan en la segunda fase",
+    "D1 §Ex-ante"
+   ],
+   [
+    "Plazo de expresión de interés: 03/03/2024",
+    "D1 §3"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "Documento es aviso ex-ante; los pliegos técnicos completos se publicarán en la licitación posterior.",
+   "No se detallan criterios de adjudicación ni pesos.",
+   "No se especifican requisitos de facturación ni referencias."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 5052,
+  "output_tokens": 1315,
+  "usd": 0.00031,
+  "etapa1": {
+   "in": 1106,
+   "out": 69
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 3328,
+  "segundos": 11,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

@@ -1,0 +1,360 @@
+{
+ "n": "51614-2023",
+ "version_metodo": "v2.5",
+ "ft_id": "13185",
+ "titulo": "Spain-Torrejón de Ardoz: Supply and Installation of One Graphics Processing Unit Server",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "13185_152098_EN-Invitation to tender (SatCen OP-01-23)_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1330,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "13185_152092_EN-Annex I - Tender Specifications (OP-01-23)_ENG_V1.pdf",
+   "tipo": "Tender specifications",
+   "tokens": 9329,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "13185_152095_EN-Appendix I.3 - Statement of Average Annual Turnover (OP-01-23)_ENG_V1.docx",
+   "tipo": "Annexes",
+   "tokens": 221,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "13185_152096_EN-Annex II - Draft contract (OP-01-23)_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "13185_152094_EN-Appendix I.2 - Tender Submission Form (OP-01-23)_ENG_V1.docx",
+   "plantilla"
+  ],
+  [
+   "13185_152093_EN-Appendix I.1 - Declaration on Honour (OP-01-23)_ENG_V1.docx",
+   "plantilla"
+  ]
+ ],
+ "tokens_entrada_est": 13293,
+ "tokens_etapa1_est": 1497,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "suministro_hardware",
+   "motivo": "El objeto principal es el suministro, instalación, configuración y mantenimiento de un servidor GPU para entrenamiento e inferencia de IA en la plataforma digital de SatCen.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Suministro e instalación de un servidor GPU (8x NVIDIA DGX A100 Tensor Core GPUs o equivalente) para el entrenamiento e inferencia de modelos de IA en la Plataforma Digital del SatCen. Incluye entrega, instalación, configuración y un servicio de soporte y mantenimiento de 3 años.",
+   "modalidad": "suministro",
+   "familia": "suministro_hardware",
+   "subfamilias": [
+    "infraestructura_operaciones"
+   ],
+   "lugar": "Torrejón de Ardoz, Madrid, España",
+   "volumen": [
+    {
+     "concepto": "Servidor GPU",
+     "cantidad": 1,
+     "c": "D2 §2.1"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 350000,
+   "moneda": "EUR",
+   "forma": "contrato_directo",
+   "max_adjudicatarios": 1,
+   "precio": "precio_fijo",
+   "meses_max": 36,
+   "renovaciones": 0,
+   "forma_texto": "conclude a direct supply contract for the acquisition of one GPU server",
+   "c": "D2 §1.2, §3.1, §3.2"
+  },
+  "contexto": {
+   "organo": "European Union Satellite Centre (SatCen)",
+   "unidad": "IT Division",
+   "nivel": "contrato_aislado",
+   "c": "D2 §1.1, §5.7"
+  },
+  "seleccion": {
+   "facturacion": 700000,
+   "anios": 3,
+   "certificaciones": [
+    "Certified partner/distributor of the original system provider",
+    "Technician(s) certified by the original system provider"
+   ],
+   "equipo": "Técnico(s) certificado(s) por el proveedor original para instalación, configuración y puesta en marcha in situ",
+   "c": "D2 §4.4.2, §4.4.3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 60,
+   "precio": 40,
+   "subcriterios": [
+    {
+     "nombre": "Q1 Delivery time",
+     "puntos": 20
+    },
+    {
+     "nombre": "Q2 Hardware installation",
+     "puntos": 20
+    },
+    {
+     "nombre": "Q3 Technical support",
+     "puntos": 20
+    }
+   ],
+   "formula_precio": "FS = Pmin / Ptender × 40",
+   "c": "D2 §4.5, §4.5.1, §4.5.2"
+  },
+  "perfiles": [
+   {
+    "original": "Technician(s) for onsite installation, configuration and start-up",
+    "norm": "otro",
+    "certificados": [
+     "Certified by the original system provider"
+    ],
+    "c": "D2 §4.4.3"
+   }
+  ],
+  "ejecucion": {
+   "presencia": true,
+   "horario": "Monday–Friday from 09:00h to 18:00h CET",
+   "guardias_24x7": false,
+   "idioma": "English or Spanish (manuals)",
+   "sla": "Next Business Day, 8 hours a day, 5 days a week",
+   "subcontratacion": true,
+   "c": "D2 §2.5.1, §2.5.2, §2.5.3, §5.5"
+  },
+  "productos": [
+   {
+    "producto": "DGX A100 Tensor Core GPU server (8x Nvidia DGX A100)",
+    "modelo": "DGX A100",
+    "tipo": "hpc",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "Form factor",
+      "DGX station (not HGX)",
+      ""
+     ],
+     [
+      "GPU",
+      "8x Nvidia DGX A100 Tensor Core",
+      ""
+     ],
+     [
+      "Total GPU Memory",
+      "320",
+      "GB"
+     ],
+     [
+      "CPU",
+      "AMD Rome 128 total Cores at 2.25Ghz",
+      ""
+     ],
+     [
+      "Inter-GPU peak communication speed",
+      "600",
+      "Gbps"
+     ],
+     [
+      "Multi-Instance GPU",
+      "must support for Kubernetes Integration",
+      ""
+     ],
+     [
+      "Storage OS",
+      "3.5",
+      "TB"
+     ],
+     [
+      "Storage internal NVMe",
+      "15",
+      "TB"
+     ]
+    ],
+    "normas": [
+     "Energy Star eligibility",
+     "CE marking"
+    ],
+    "cantidad": 1,
+    "unidad": "equipo",
+    "rol": "exigido",
+    "garantia": "mínimo 2 años desde la entrega",
+    "c": "D2 §2.1, §2.3, §2.4"
+   },
+   {
+    "fabricante": "Mellanox",
+    "producto": "ConnectX-6 VPI",
+    "modelo": "ConnectX-6 VPI",
+    "tipo": "red",
+    "specs": [
+     [
+      "Ports",
+      "1",
+      "single-port"
+     ],
+     [
+      "Protocol",
+      "HDR InfiniBand",
+      ""
+     ]
+    ],
+    "cantidad": 8,
+    "unidad": "tarjeta",
+    "rol": "exigido",
+    "c": "D2 §2.1"
+   },
+   {
+    "fabricante": "Mellanox",
+    "producto": "ConnectX-6",
+    "modelo": "ConnectX-6",
+    "tipo": "red",
+    "specs": [
+     [
+      "Ports",
+      "2",
+      "dual-port"
+     ],
+     [
+      "Speed",
+      "10/25/50/100/200",
+      "Gb/s Ethernet"
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "tarjeta",
+    "rol": "exigido",
+    "c": "D2 §2.1"
+   },
+   {
+    "fabricante": "NVIDIA",
+    "producto": "DGX-1",
+    "modelo": "DGX-1",
+    "tipo": "hpc",
+    "specs": [
+     [
+      "SO",
+      "running over Red Hat software",
+      ""
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "equipo",
+    "rol": "entorno_actual",
+    "c": "D2 §2.2"
+   },
+   {
+    "fabricante": "Red Hat",
+    "producto": "Red Hat software",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D2 §2.2"
+   },
+   {
+    "producto": "Rancher RKE2",
+    "modelo": "RKE2",
+    "tipo": "software_sistema",
+    "specs": [
+     [
+      "Tipo",
+      "CNCF-certified Kubernetes distribution",
+      ""
+     ],
+     [
+      "Container runtime",
+      "Containerd",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §2.2"
+   },
+   {
+    "producto": "Kubernetes",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D2 §1.2, §2.2"
+   },
+   {
+    "producto": "Containerd",
+    "tipo": "software_sistema",
+    "specs": [
+     [
+      "Tipo",
+      "CNCF graduated Container Runtime",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §2.2"
+   }
+  ],
+  "seguridad": {
+   "ia": true
+  },
+  "otros": [
+   [
+    "Requisito de que la solución alternativa sea de marca NVIDIA",
+    "D2 §2.2"
+   ],
+   [
+    "Garantía mínima de 2 años desde la entrega",
+    "D2 §2.3"
+   ],
+   [
+    "Entrega máxima de 6 semanas desde la firma del contrato",
+    "D2 §2.5.1"
+   ],
+   [
+    "Instalación y configuración máximo 2 semanas desde la entrega",
+    "D2 §2.5.2"
+   ],
+   [
+    "Contrato no renovable",
+    "D2 §3.2"
+   ],
+   [
+    "Seguro de responsabilidad mínimo 300000 EUR",
+    "D2 §4.4.2"
+   ],
+   [
+    "El licitador debe ser partner/distribuidor certificado del proveedor original",
+    "D2 §4.4.3"
+   ],
+   [
+    "Variantes no permitidas",
+    "D2 §5.2"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "No se indica un plazo contractual global en meses; los 36 meses corresponden al servicio de soporte y mantenimiento de 3 años.",
+   "El pliego cita '8x Nvidia DGX A100 Tensor Core GPUs, or equivalent', pero exige que sea de marca NVIDIA."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 13801,
+  "output_tokens": 5915,
+  "usd": 0.00121,
+  "etapa1": {
+   "in": 1558,
+   "out": 162
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 3328,
+  "segundos": 44,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

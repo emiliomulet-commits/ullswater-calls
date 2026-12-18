@@ -1,0 +1,267 @@
+{
+ "n": "380557-2020",
+ "version_metodo": "v2.5",
+ "ft_id": "6958",
+ "titulo": "Portugal-Lisbon: Procurement of Supplementary SAT-AIS Data Services",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "6958_85721_EN-01 - Annex B.01 Invitation to tender_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 0,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "6958_85726_EN-04 - Tender Specifications Appendix II - STAR Streaming Ecosystem Interface Guide_ENG_V1.pdf",
+   "tipo": "Annexes",
+   "tokens": 20042,
+   "recortado": true
+  },
+  {
+   "doc": "D3",
+   "fichero": "6958_85722_EN-02 - Annex B.02 Tender Specifications_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 16157,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "6958_85730_EN-07 - Annex I.02 Framework Service Contract_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "6958_85728_EN-06 - Tender Specifications Appendix IV - declaration of fulfilment of requirements_ENG_V1.docx",
+   "plantilla"
+  ],
+  [
+   "6958_85731_EN-08 - Annex A.01 Tenderer's Checklist_ENG_V1.pdf",
+   "plantilla"
+  ],
+  [
+   "6958_85727_EN-03 - Annex B.03 Appendix I e-submission guidelines_ENG_V1.pdf",
+   "plantilla"
+  ],
+  [
+   "6958_85725_EN-05 - Tender Specifications Appendix III - data sample file_ENG_V1.txt",
+   "sin_texto"
+  ]
+ ],
+ "tokens_entrada_est": 38597,
+ "tokens_etapa1_est": 3083,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "telecomunicaciones_redes",
+   "motivo": "El objeto principal es la prestación de servicios de datos SAT-AIS por satélite y licencia de datos, con procesamiento e interfaces técnicas detalladas en el pliego.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "EMSA contrata un feed global suplementario de datos SAT-AIS en tiempo real (respaldo y complemento de los actuales) con indicadores de calidad y Doppler, más el soporte técnico de set-up, pruebas, mantenimiento y reporting del streaming de EMSA. El adjudicatario debe alojar e instalar la solución de streaming de EMSA en sus instalaciones y entregar los datos según el interfaz STAR Streaming.",
+   "modalidad": "servicios",
+   "familia": "telecomunicaciones_redes",
+   "subfamilias": [
+    "datos_analitica_ia"
+   ],
+   "beneficiario": "EMSA y sus usuarios: autoridades UE/EFTA, instituciones UE (EMSA, EFCA, Frontex), países candidatos y países ENP/IPA",
+   "lugar": "mundial (lat -90 a 90, lon -180 a 180)",
+   "volumen": [
+    {
+     "concepto": "tipos de mensajes AIS sin restricción",
+     "cantidad": 27,
+     "c": "D3 §2.2.3"
+    }
+   ],
+   "c": "D3 §2.1"
+  },
+  "valor": {
+   "importe": 1525000,
+   "moneda": "EUR",
+   "forma": "marco_unico",
+   "precio": "precio_fijo",
+   "meses": 48,
+   "meses_max": 48,
+   "forma_texto": "a framework service contract valid for a period of 48 calendar months",
+   "c": "D3 §5, §6, §13"
+  },
+  "contexto": {
+   "organo": "European Maritime Safety Agency (EMSA)",
+   "unidad": "Unit 2.2, Surveillance",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "c": "D3 §3"
+  },
+  "seleccion": {
+   "referencias": {
+    "texto": "professional experience gained in performing a similar service in relation to SAT-AIS data services",
+    "c": "D3 §15.5.1"
+   },
+   "equipo": "CVs de personal técnico y directivo clave, estructura de equipo y plan de gestión de calidad",
+   "c": "D3 §15.5.2.3, §4.3.4"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 70,
+   "precio": 30,
+   "umbral_total": 70,
+   "umbral_criterio": 60,
+   "subcriterios": [
+    {
+     "nombre": "Q1 Fulfilment of technical requirements (service performance)",
+     "puntos": 30,
+     "umbral": 60
+    },
+    {
+     "nombre": "Q2 Quality assurance of services",
+     "puntos": 5,
+     "umbral": 60
+    },
+    {
+     "nombre": "Q3 Quality of Project Management",
+     "puntos": 5,
+     "umbral": 60
+    },
+    {
+     "nombre": "Q4 Completeness and quality of the Data Sample",
+     "puntos": 30
+    },
+    {
+     "nombre": "Q4.1 Number of position reports delivered per day",
+     "puntos": 10
+    },
+    {
+     "nombre": "Q4.2 Number of unique MMSIs reported per day",
+     "puntos": 5
+    },
+    {
+     "nombre": "Q4.3 Average latency of messages per day",
+     "puntos": 15
+    }
+   ],
+   "formula_precio": "SP=(menor precio/precio)×100×WPrice; precio oferta=P1+(P2×4)",
+   "prueba": "muestra de datos obligatoria de posición del 1 de septiembre de 2020 (TXT tab-delimitado)",
+   "c": "D3 §16"
+  },
+  "ejecucion": {
+   "presencia": true,
+   "horario": "",
+   "guardias_24x7": true,
+   "idioma": "inglés",
+   "sla": "95% disponibilidad anual y diaria; respuesta a incidentes en menos de una hora; mantenimiento 24x7",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "producto": "EMSA streaming solution (STAR Streaming)",
+    "tipo": "plataforma_nube",
+    "familia": "infraestructura_operaciones",
+    "rol": "exigido",
+    "cantidad": 0,
+    "c": "D3 §2.5.3"
+   },
+   {
+    "fabricante": "Apache",
+    "producto": "Apache Kafka",
+    "tipo": "plataforma_nube",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "specs": [
+     [
+      "topics",
+      "Avro Generic/Valid/Monitor",
+      ""
+     ]
+    ],
+    "c": "D2 §6"
+   },
+   {
+    "fabricante": "Elastic",
+    "producto": "Elasticsearch",
+    "tipo": "base_datos",
+    "familia": "datos_analitica_ia",
+    "rol": "entorno_actual",
+    "c": "D2 §16"
+   },
+   {
+    "fabricante": "Elastic",
+    "producto": "Kibana",
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "rol": "entorno_actual",
+    "c": "D2 §16.1"
+   },
+   {
+    "fabricante": "Elastic",
+    "producto": "Logstash",
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "rol": "entorno_actual",
+    "c": "D2 §16.2"
+   },
+   {
+    "fabricante": "Oracle",
+    "producto": "Oracle Database",
+    "tipo": "base_datos",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "c": "D2 §14"
+   }
+  ],
+  "seguridad": {
+   "ia": false
+  },
+  "otros": [
+   [
+    "P1 (set-up/mantenimiento/reporting) ≤ 25.000 EUR para los 48 meses; P2 (feed anual) ≤ 375.000 EUR/año",
+    "D3 §16.2"
+   ],
+   [
+    "Timeliness media máxima de 45 minutos por mensaje detectado",
+    "D3 §2.3.2"
+   ],
+   [
+    "Disponibilidad mínima 95% anual y mejor que 95% diaria del feed global",
+    "D3 §2.5.5"
+   ],
+   [
+    "Firma estimada del contrato: noviembre 2020; inicio del feed: diciembre 2020",
+    "D3 §5"
+   ],
+   [
+    "Los activos/constelaciones no deben formar parte de los contratos SAT-AIS actuales de EMSA en diciembre 2020",
+    "D3 §2.3.8"
+   ],
+   [
+    "Formatos exigidos: IEC 61162-1, IEC 62320-1, ITU-R M.1371-5 y extensión 'i' del STAR Streaming Ecosystem Interface Guide",
+    "D3 §2.2.1"
+   ],
+   [
+    "El contrato marco se ejecuta mediante contratos específicos (uno para set-up y uno o varios para el feed)",
+    "D3 §8"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "La pista de programa IPA parece referirse a países beneficiarios, no al programa que financia el contrato",
+   "No se concreta número de adjudicatarios del marco"
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 42342,
+  "output_tokens": 6274,
+  "usd": 0.00184,
+  "etapa1": {
+   "in": 3502,
+   "out": 870
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 2816,
+  "segundos": 57,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

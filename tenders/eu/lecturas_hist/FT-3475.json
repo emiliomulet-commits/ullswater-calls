@@ -1,0 +1,214 @@
+{
+ "n": "FT-3475",
+ "version_metodo": "v2.5.1",
+ "ft_id": "3475",
+ "titulo": "Legal protection insurance for staff",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "3475_43405_FR-CPN 634_Invitation à présenter une demande de participation_FRA_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1457,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "3475_43407_FR-CPN 634 _Annexe 2 Cahier des charges_FRA_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 16091,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "3475_43409_FR-CPN 634 _Annexe 4 Formulaire d'offre de prix_FRA_V1.pdf",
+   "tipo": "Price Schedule",
+   "tokens": 201,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "3475_43408_FR-CPN 634 _Annexe 3 Dossier de participation_protegé_FRA_V1.docx",
+   "plantilla"
+  ],
+  [
+   "3475_43406_FR-CPN 634_Annexe 1 Projet de contrat_FRA_V1.pdf",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 20094,
+ "tokens_etapa1_est": 2114,
+ "datos": {
+  "alcance": {
+   "clase_ti": "no_ti",
+   "familia_ti": null,
+   "motivo": "Es un seguro de protección jurídica para el personal; la única mención a 'portal' es un enlace informativo, sin entregable TI.",
+   "votos": [
+    "no_ti"
+   ],
+   "clase_etapa1": "no_ti",
+   "resuelto_en_etapa2": true,
+   "frontera": true
+  },
+  "objeto": {
+   "es": "Contratación de un seguro de protección jurídica para el personal de la Cour des comptes européenne, que cubra gastos de procedimiento y asesoramiento en litigios derivados de sus funciones. Se divide en tres lotes: representación en demanda, defensa y cobertura combinada.",
+   "modalidad": "servicios",
+   "familia": "soporte_usuarios",
+   "subfamilias": [],
+   "beneficiario": "Cour des comptes européenne",
+   "lugar": "Luxemburgo",
+   "lotes": [
+    {
+     "n": 1,
+     "titulo": "Protection juridique pour la représentation du personnel en demande",
+     "es": "Cobertura de gastos de procedimiento y asesoramiento para representar al personal como víctima en procedimientos civiles, penales o administrativos.",
+     "familia": "soporte_usuarios",
+     "c": "D2 Parte A §2"
+    },
+    {
+     "n": 2,
+     "titulo": "Protection juridique pour la défense du personnel",
+     "es": "Cobertura de gastos de procedimiento y asesoramiento para defender al personal acusado en procedimientos civiles, penales o administrativos.",
+     "familia": "soporte_usuarios",
+     "c": "D2 Parte A §2"
+    },
+    {
+     "n": 3,
+     "titulo": "Protection juridique pour la représentation du personnel en demande et pour sa défense",
+     "es": "Cobertura combinada de los lotes 1 y 2 por un único asegurador.",
+     "familia": "soporte_usuarios",
+     "c": "D2 Parte A §2"
+    }
+   ],
+   "volumen": [
+    {
+     "concepto": "personas cubiertas (estimación a 01.01.2018)",
+     "cantidad": 1021,
+     "c": "D2 Parte B §1.2"
+    },
+    {
+     "concepto": "beneficiarios estimados para cálculo de prima",
+     "cantidad": 1000,
+     "c": "D2 Parte A §14"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 100000,
+   "moneda": "EUR",
+   "forma": "contrato_directo",
+   "max_adjudicatarios": 2,
+   "precio": "precio_fijo",
+   "meses": 12,
+   "renovaciones": 3,
+   "meses_renovacion": 12,
+   "meses_max": 48,
+   "c": "D2 Parte A §3, §4"
+  },
+  "contexto": {
+   "organo": "Cour des comptes européenne",
+   "unidad": "Service Juridique",
+   "programa": "presupuesto_funcionamiento",
+   "nivel": "contrato_aislado",
+   "c": "D1; D2 Parte A §1"
+  },
+  "seleccion": {
+   "certificaciones": [
+    "habilitación como asegurador en la rama protección jurídica en un Estado miembro del EEE"
+   ],
+   "c": "D2 Parte A §12"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 30,
+   "precio": 70,
+   "pesos_en_reapertura": false,
+   "subcriterios": [
+    {
+     "nombre": "Pertinence des couvertures additionnelles",
+     "puntos": 20
+    },
+    {
+     "nombre": "Efficacité et réactivité dans la prise en charge des sinistres",
+     "puntos": 10
+    },
+    {
+     "nombre": "Prime",
+     "puntos": 65
+    },
+    {
+     "nombre": "Engagement du maintien des tarifs et des garanties pour une durée de 4 ans",
+     "puntos": 5
+    }
+   ],
+   "formula_precio": "point = (prix de l'offre la plus basse / prix de l'offre) * 65",
+   "c": "D2 Parte A §14"
+  },
+  "ejecucion": {
+   "idioma": "francés o inglés",
+   "sla": "apertura de expediente de siniestro en 5 días hábiles desde la notificación; pago de gastos en el mes siguiente a la presentación de justificantes",
+   "subcontratacion": false
+  },
+  "seguridad": {
+   "ia": false
+  },
+  "otros": [
+   [
+    "El corredor de seguros Marsh SA ya tiene contrato con la Cour; no se admiten intermediarios en la oferta",
+    "D2 Parte A §1, §7"
+   ],
+   [
+    "Cobertura máxima de 50000 EUR por persona y litigio",
+    "D2 Parte B §1.6.1"
+   ],
+   [
+    "Franquicia de 500 EUR por beneficiario y litigio",
+    "D2 Parte B §1.7"
+   ],
+   [
+    "Caution pénale: avance máxima de 20000 EUR por litigio",
+    "D2 Parte B §1.6.3"
+   ],
+   [
+    "Insolvencia del tercero responsable: máximo 20000 EUR por litigio",
+    "D2 Parte B §1.6.4"
+   ],
+   [
+    "Cobertura territorial mundial",
+    "D2 Parte B §1.10"
+   ],
+   [
+    "Entrada en vigor prevista 1 de noviembre de 2018; ejecución desde 1 de enero de 2019",
+    "D2 Parte A §9.2; Parte B §1.11"
+   ],
+   [
+    "Precio firme y no revisable durante la duración del contrato",
+    "D2 Parte B §1.12.3"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "La licitación es un seguro de protección jurídica, no un contrato TI; se clasifica como no_ti.",
+   "El valor de 100000 EUR corresponde a la duración inicial de 1 año para lotes 1+2 o lote 3."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 25203,
+  "output_tokens": 1327,
+  "usd": 0.00121,
+  "usd_lista": 0.00071,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 2370,
+   "out": 57
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 11,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

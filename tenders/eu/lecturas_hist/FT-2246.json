@@ -1,0 +1,172 @@
+{
+ "n": "FT-2246",
+ "version_metodo": "v2.5.1",
+ "ft_id": "2246",
+ "titulo": "Provision of bank services.",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "2246_26855_EN-OC Invitation to tender Banking services_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1062,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "2246_26854_EN-Tender specs - Open call_Banking_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 10211,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "2246_26856_EN-Direct Service Contract_ENG_V1.pdf",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 13583,
+ "tokens_etapa1_est": 1270,
+ "datos": {
+  "alcance": {
+   "clase_ti": "no_ti",
+   "familia_ti": null,
+   "motivo": "El objeto es un contrato de servicios bancarios (cuentas corrientes SEPA para pagos), no un entregable de tecnología.",
+   "votos": [
+    "no_ti"
+   ],
+   "clase_etapa1": "no_ti",
+   "resuelto_en_etapa2": true,
+   "frontera": true
+  },
+  "objeto": {
+   "es": "Contratación de un banco conforme a SEPA para abrir varias cuentas corrientes en EUR y ejecutar los pagos de la EFSA. Incluye transferencias en EUR y divisas, gestión de tipos de cambio, remuneración de saldos y consulta bancaria en línea.",
+   "modalidad": "servicios",
+   "familia": "otros",
+   "subfamilias": [],
+   "beneficiario": "EFSA",
+   "lugar": "Parma, Italia",
+   "volumen": [
+    {
+     "concepto": "pagos electrónicos en EUR dentro de la UE (escenario 12 meses)",
+     "cantidad": 18200,
+     "c": "D2 Anexo 1 Parte I"
+    },
+    {
+     "concepto": "pagos electrónicos en EUR fuera de la UE",
+     "cantidad": 400,
+     "c": "D2 Anexo 1 Parte I"
+    },
+    {
+     "concepto": "pagos electrónicos en otras divisas dentro de la UE",
+     "cantidad": 100,
+     "c": "D2 Anexo 1 Parte I"
+    },
+    {
+     "concepto": "pagos electrónicos en otras divisas fuera de la UE",
+     "cantidad": 10,
+     "c": "D2 Anexo 1 Parte I"
+    },
+    {
+     "concepto": "saldo medio diario de la cuenta",
+     "cantidad": 9300000,
+     "c": "D2 §1.3 y Anexo 1 Parte II"
+    }
+   ]
+  },
+  "valor": {
+   "forma": "contrato_directo",
+   "precio": "precios_unitarios",
+   "meses": 48,
+   "meses_max": 48,
+   "forma_texto": "Type of contract: direct contract",
+   "c": "D2 §1.4"
+  },
+  "contexto": {
+   "organo": "European Food Safety Authority (EFSA)",
+   "unidad": "FIN - Accounting Services",
+   "nivel": "contrato_aislado",
+   "c": "D1 §1; D2 portada"
+  },
+  "seleccion": {
+   "ratios": [
+    "P-2 (Moody's)",
+    "A-2 (S&P)",
+    "F2 (Fitch Ratings)"
+   ],
+   "equipo": "Establecimiento bancario autorizado por la autoridad supervisora de un Estado miembro de la UE y sucursal o filial en Italia",
+   "c": "D2 §2.4"
+  },
+  "adjudicacion": {
+   "criterio": "coste_ciclo_vida",
+   "formula_precio": "Total income = (a) interés de la cuenta – (b) costes de la cuenta; (a) = 9 300 000 * (0.25 % + Spread); (b) = suma de costes unitarios por número de transacciones del escenario",
+   "prueba": "Oferta con mayores ingresos para EFSA de una cuenta bancaria",
+   "c": "D2 §2.6 y Anexo 1"
+  },
+  "ejecucion": {
+   "presencia": true,
+   "idioma": "inglés",
+   "subcontratacion": true
+  },
+  "seguridad": {},
+  "otros": [
+   [
+    "Reunión técnica obligatoria en EFSA antes de la firma del contrato, a cargo del adjudicatario",
+    "D2 §1.3"
+   ],
+   [
+    "Instrucciones de pago en XML (SEPA credit transfer) vía SWIFNet FileAct y MT103/MT101/MT200/MT202 vía SWIFNet FIN",
+    "D2 §1.3 punto 10"
+   ],
+   [
+    "Extracto diario SWIFT MT940",
+    "D2 §1.3 punto 13"
+   ],
+   [
+    "Comisiones y cargos se adeudan trimestralmente con fecha valor último día del trimestre",
+    "D2 §1.3 punto 5"
+   ],
+   [
+    "Remuneración de saldos según fórmula con tipo ECB y spread, sin tipos negativos",
+    "D2 §1.3 puntos 7-8"
+   ],
+   [
+    "Consulta bancaria en línea y mantenimiento de cuentas sin cargo",
+    "D2 §1.3 puntos 15-16"
+   ],
+   [
+    "EFSA exenta de IVA e Imposta di Bollo",
+    "D2 Anexo 1"
+   ],
+   [
+    "Validez de la oferta: 9 meses desde la fecha límite",
+    "D1 §4"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "El objeto es un servicio bancario, no un servicio TI; la clasificación como licitación TI es dudosa.",
+   "No se indica importe ni valor estimado del contrato.",
+   "No se especifican pesos de criterios de calidad y precio; la adjudicación se basa en el mayor ingreso calculado."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 14105,
+  "output_tokens": 1093,
+  "usd": 0.00077,
+  "usd_lista": 0.00045,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 2,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 1288,
+   "out": 54
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 45,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

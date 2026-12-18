@@ -1,0 +1,323 @@
+{
+ "n": "FT-2308",
+ "version_metodo": "v2.5.1",
+ "ft_id": "2308",
+ "titulo": "Implementation of a people counting system for the European Parliament sites in Brussels and Strasbourg.",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "2308_28018_FR-3) 2017-005_CCA_FR_FRA_V1.docx",
+   "tipo": "Technical Specifications",
+   "tokens": 15128,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "2308_28017_EN-3) 2017-005_CCA_EN_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 13323,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "2308_28020_FR-4) 2017-005_CCTP_FR_FRA_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 8687,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "2308_28013_FR-2) 2017-005_Conditions_FR_FRA_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 4670,
+   "recortado": false
+  },
+  {
+   "doc": "D5",
+   "fichero": "2308_28024_FR-Annex IV_finan_id_form_all languages_FRA_V1.xlsx",
+   "tipo": "Annexes",
+   "tokens": 0,
+   "recortado": true
+  }
+ ],
+ "saltados": [
+  [
+   "2308_28023_EN-5) 2017-005_CC_EN_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "2308_28040_EN-1) 2017-005_IAS_EN_ENG_V1.pdf",
+   "sin_texto"
+  ]
+ ],
+ "tokens_entrada_est": 44243,
+ "tokens_etapa1_est": 2179,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "suministro_hardware",
+   "motivo": "El contrato tiene por objeto el suministro, instalación, puesta en servicio y mantenimiento de un sistema de conteo de personas con equipos, sistema informático central, software y licencias, por lo que el entregable principal es TI.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Suministro, instalación y puesta en servicio de un sistema de conteo de personas en tiempo real en los edificios del Parlamento Europeo en Bruselas y Estrasburgo, con mantenimiento preventivo y correctivo durante la garantía de dos años. Incluye software de supervisión, licencias y precios unitarios para compras adicionales y posible extensión a Luxemburgo.",
+   "modalidad": "mixto",
+   "familia": "suministro_hardware",
+   "subfamilias": [
+    "infraestructura_operaciones",
+    "licencias_software"
+   ],
+   "beneficiario": "Parlamento Europeo",
+   "lugar": "Bruselas y Estrasburgo (y posible extensión a Luxemburgo)",
+   "lotes": [
+    {
+     "n": 1,
+     "titulo": "Lote único",
+     "es": "Sistema de conteo de personas para Bruselas y Estrasburgo",
+     "familia": "suministro_hardware",
+     "c": "D2 §3"
+    }
+   ],
+   "volumen": [
+    {
+     "concepto": "puntos de conteo en Bruselas (entradas de edificios)",
+     "cantidad": 30,
+     "c": "D3 §3.1.3"
+    },
+    {
+     "concepto": "puntos de conteo en Bruselas (comunicación inter-edificios)",
+     "cantidad": 12,
+     "c": "D3 §3.1.3"
+    },
+    {
+     "concepto": "puntos de conteo en Estrasburgo (entradas de edificios)",
+     "cantidad": 13,
+     "c": "D3 §3.2.3"
+    },
+    {
+     "concepto": "puntos de conteo en Estrasburgo (comunicación inter-edificios)",
+     "cantidad": 2,
+     "c": "D3 §3.2.3"
+    }
+   ]
+  },
+  "valor": {
+   "moneda": "EUR",
+   "forma": "marco_unico",
+   "max_adjudicatarios": 1,
+   "precio": "mixto",
+   "meses": 24,
+   "meses_max": 24,
+   "forma_texto": "Ce marché est destiné à l'établissement d'un contrat-cadre",
+   "c": "D3 §2; D2 §3"
+  },
+  "contexto": {
+   "organo": "Parlamento Europeo",
+   "unidad": "Dirección General de Seguridad y Protección - Dirección de Estrategia y Recursos",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "c": "D1 portada; D2 §3"
+  },
+  "seleccion": {
+   "facturacion": 600000,
+   "anios": 3,
+   "referencias": {
+    "numero": 3,
+    "anios": 3,
+    "texto": "lista de los principales suministros y servicios similares de los últimos tres años con atestaciones de al menos 3 contratos"
+   },
+   "equipo": "descripción de la actividad: número de asalariados, organigrama, infraestructura",
+   "c": "D2 §12.2, §12.3"
+  },
+  "adjudicacion": {
+   "criterio": "precio_mas_bajo",
+   "calidad": 0,
+   "precio": 100,
+   "prueba": "test de precisión de conteo ≥97% en Estrasburgo (12-15/06/2017) para los dos oferentes más baratos",
+   "c": "D2 §13, §13.3"
+  },
+  "ejecucion": {
+   "presencia": true,
+   "horario": "horario de apertura de las oficinas del PE; no trabajar durante las sesiones parlamentarias",
+   "idioma": "francés y/o inglés",
+   "sla": "intervención en 6 horas laborables; puesta en servicio provisional en 4 horas laborables (máx. 10h); reparación definitiva en 48 horas laborables",
+   "subcontratacion": true,
+   "subcontratacion_max_pct": 25
+  },
+  "productos": [
+   {
+    "producto": "captores de conteo de personas 3D",
+    "tipo": "otro",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "tecnología",
+      "visión estereoscópica o reflexión de luz infrarroja",
+      ""
+     ],
+     [
+      "precisión de conteo",
+      "97",
+      "%"
+     ],
+     [
+      "direccionalidad",
+      "bidireccional (entrada y salida)",
+      ""
+     ],
+     [
+      "conexión",
+      "Ethernet-TCP/IP, cable UTP/RJ45",
+      ""
+     ],
+     [
+      "alimentación",
+      "PoE+ preferible",
+      ""
+     ],
+     [
+      "montaje",
+      "en saliente o empotrado",
+      ""
+     ]
+    ],
+    "cantidad": 57,
+    "unidad": "puntos de conteo",
+    "rol": "exigido",
+    "c": "D3 §4.3.1, §3.1.3, §3.2.3"
+   },
+   {
+    "producto": "software de supervisión de conteo",
+    "tipo": "software_aplicacion",
+    "familia": "licencias_software",
+    "specs": [
+     [
+      "gestión",
+      "tasa de ocupación en tiempo real por zona",
+      ""
+     ],
+     [
+      "alertas",
+      "umbral máximo con alerta sonora y/o visual",
+      ""
+     ],
+     [
+      "histórico",
+      "frecuentación y flujos de paso",
+      ""
+     ],
+     [
+      "exportación",
+      "texto, CSV o similar",
+      ""
+     ],
+     [
+      "interfaz",
+      "basada en tecnología Web",
+      ""
+     ],
+     [
+      "licencia",
+      "site definitiva, sin límite de tiempo ni usuarios",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "licencia": "site definitiva, propiedad del PE, sin límite de tiempo ni usuarios",
+    "c": "D3 §4.3.3, §4.3.6, §4.3.7"
+   },
+   {
+    "producto": "Windows Server 2008 SP2",
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "version": "2008 SP2",
+    "rol": "entorno_actual",
+    "c": "D3 §4.3.6"
+   },
+   {
+    "producto": "Linux RedHat",
+    "fabricante": "Red Hat",
+    "inferido": true,
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "version": "6.0",
+    "rol": "entorno_actual",
+    "c": "D3 §4.3.6"
+   },
+   {
+    "producto": "Windows 7",
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "c": "D3 §4.3.6"
+   }
+  ],
+  "seguridad": {
+   "ia": false
+  },
+  "otros": [
+   [
+    "El sitio de Estrasburgo ya dispone de una instalación de conteo que será desmontada por el PE",
+    "D2 §3"
+   ],
+   [
+    "Plazo de ejecución de cada misión: 3 meses desde el envío del pedido",
+    "D2 §3"
+   ],
+   [
+    "Visitas obligatorias a Estrasburgo (19/04/2017) y Bruselas (21/04/2017); sin ellas la oferta se rechaza",
+    "D4 §4"
+   ],
+   [
+    "Pago 90% en recepción provisional y 10% tras declaración de buen funcionamiento (mín. 12 meses)",
+    "D3 Anexo I"
+   ],
+   [
+    "Penalización 0.5% del importe por día de retraso en el planning",
+    "D3 §6.1.1"
+   ],
+   [
+    "Penalización 0.2% por hora laborable de retraso en intervención o puesta en servicio provisional",
+    "D3 §6.1.2"
+   ],
+   [
+    "Penalización 0.5% por hora laborable de retraso en reparación definitiva",
+    "D3 §6.1.3"
+   ],
+   [
+    "El PE aporta servidores virtuales, PC operadores, conexiones RJ45 y alimentación eléctrica",
+    "D3 §4.2"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "No se indica importe estimado ni valor del contrato en los documentos.",
+   "No se especifican marcas ni modelos de captores; solo requisitos técnicos."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 44957,
+  "output_tokens": 2164,
+  "usd": 0.00211,
+  "usd_lista": 0.00124,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 933,
+  "etapa1": {
+   "in": 2103,
+   "out": 279
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 17,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

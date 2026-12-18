@@ -1,0 +1,475 @@
+{
+ "n": "161847b4-b0cc-4fb0-84aa-3d0286b7a0a7",
+ "version_metodo": "v2.5",
+ "ft_id": "161847b4-b0cc-4fb0-84aa-3d0286b7a0a7-CN",
+ "titulo": "Luxembourg – Super computer – MareNostrum5 AI-enabled Supercomputer upgrade",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "EN-Invitation_to_tender_EUROHPC2025OP0006_MareNostrum5 AI upgrade_V1.pdf",
+   "tipo": "Invitation to tender (request for offer)",
+   "tokens": 1285,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "MN5_AI_Upgrade-Technical_Specifications_Part_2_V1.pdf",
+   "tipo": "Technical specifications",
+   "tokens": 20003,
+   "recortado": true
+  },
+  {
+   "doc": "D3",
+   "fichero": "MN5_AI_Upgrade-Technical_Specifications_Part_2 Version 3_V1.pdf",
+   "tipo": "Technical specifications",
+   "tokens": 20005,
+   "recortado": true
+  },
+  {
+   "doc": "D4",
+   "fichero": "MN5_AI_Upgrade-Administrative_Specifications-Part_1_V1.pdf",
+   "tipo": "Tender specifications - adm. part",
+   "tokens": 3710,
+   "recortado": true
+  }
+ ],
+ "saltados": [
+  [
+   "Draft Contract_acquisition, delivery, installation of the AI Upgrade of MN5_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "Annex6_Financial_Reponse_V1.xlsx",
+   "tope_tokens"
+  ],
+  [
+   "Annex 8 - Technical Response Template_V3.pdf",
+   "tope_tokens"
+  ]
+ ],
+ "tokens_entrada_est": 47501,
+ "tokens_etapa1_est": 3446,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "suministro_hardware",
+   "motivo": "El objeto es la adquisición, entrega, instalación y mantenimiento de hardware y software para la ampliación de un supercomputador (partición de cómputo acelerado, servidores, redes y almacenamiento).",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Adquisición, entrega, instalación y mantenimiento de hardware y software de la ampliación de IA del supercomputador EuroHPC MareNostrum5, con dos nuevas particiones de cómputo GPU (GH72 y GH4), almacenamiento de altas prestaciones, redes y servicios públicos. Se instala en los centros de datos de BSC-CNS en Barcelona para ejecutar cargas de inteligencia artificial.",
+   "modalidad": "mixto",
+   "familia": "infraestructura_operaciones",
+   "subfamilias": [
+    "suministro_hardware",
+    "datos_analitica_ia",
+    "cloud_alojamiento",
+    "ciberseguridad"
+   ],
+   "beneficiario": "Barcelona Supercomputing Center - Centro Nacional de Supercomputación (BSC-CNS)",
+   "lugar": "Plaça Eusebi Güell 1-3, 08034 Barcelona, España",
+   "volumen": [
+    {
+     "concepto": "Rendimiento mínimo total de la ampliación en FP4",
+     "cantidad": 30,
+     "c": "D3 §2.1 SA2"
+    },
+    {
+     "concepto": "Rendimiento mínimo partición GH72 en FP4 (Exaflops)",
+     "cantidad": 11,
+     "c": "D3 §2.2.2 C16"
+    },
+    {
+     "concepto": "Rendimiento mínimo partición GH4 en FP4 (Exaflops)",
+     "cantidad": 22,
+     "c": "D3 §2.2.3 C24"
+    },
+    {
+     "concepto": "Nodos de login (entry nodes)",
+     "cantidad": 8,
+     "c": "D3 §2.3 PS1"
+    },
+    {
+     "concepto": "Nodos para servicios virtuales",
+     "cantidad": 24,
+     "c": "D3 §2.3 PS5"
+    },
+    {
+     "concepto": "Nodos de gemelo digital con 8 GPUs cada uno",
+     "cantidad": 2,
+     "c": "D3 §2.3 PS7"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 128792280,
+   "moneda": "EUR",
+   "forma": "contrato_directo",
+   "precio": "mixto",
+   "meses": 45,
+   "renovaciones": 2,
+   "meses_renovacion": 12,
+   "meses_max": 69,
+   "c": "D4 §1.7, §1.8"
+  },
+  "contexto": {
+   "organo": "European High-Performance Computing Joint Undertaking (EuroHPC JU)",
+   "unidad": "EuroHPC JU",
+   "en_nombre_de": "BSC-CNS (Hosting Entity)",
+   "programa": "Europa Digital",
+   "programa_texto": "Digital Europe Programme (DEP) contribution up to EUR 64 396 140",
+   "nivel": "contrato_aislado",
+   "c": "D1, D4 §1.2"
+  },
+  "seleccion": {
+   "facturacion": 69000000,
+   "anios": 2,
+   "c": "PISTAS"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "precio": 30,
+   "calidad": 70,
+   "c": "D4 §3.4"
+  },
+  "perfiles": [],
+  "productos": [
+   {
+    "producto": "Partición de cómputo GH72 (72 GPU hiperconectadas)",
+    "tipo": "hpc",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "rendimiento mínimo FP4",
+      "11",
+      "Exaflops"
+     ],
+     [
+      "memoria principal por CPU",
+      "450",
+      "GB"
+     ],
+     [
+      "memoria HBM por GPU",
+      "180",
+      "GB HBM3e"
+     ],
+     [
+      "ancho de banda por enlace GPU",
+      "1800",
+      "GB/s"
+     ],
+     [
+      "almacenamiento NVMe por GPU",
+      "7.4",
+      "TB"
+     ],
+     [
+      "rendimiento almacenamiento local por nodo",
+      "40",
+      "GB/s"
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "partición",
+    "rol": "exigido",
+    "c": "D3 §2.2.2 C16-C21"
+   },
+   {
+    "producto": "Partición de cómputo GH4 (4 GPU hiperconectadas)",
+    "tipo": "hpc",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "rendimiento mínimo FP4",
+      "22",
+      "Exaflops"
+     ],
+     [
+      "CPUs por nodo",
+      "2",
+      "unidades"
+     ],
+     [
+      "GPUs por nodo",
+      "4",
+      "unidades"
+     ],
+     [
+      "memoria principal por CPU",
+      "450",
+      "GB"
+     ],
+     [
+      "memoria HBM por GPU",
+      "180",
+      "GB HBM3e"
+     ],
+     [
+      "ancho de banda por enlace GPU",
+      "1800",
+      "GB/s"
+     ],
+     [
+      "almacenamiento NVMe por GPU",
+      "7.4",
+      "TB"
+     ],
+     [
+      "rendimiento almacenamiento local por nodo",
+      "20",
+      "GB/s"
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "partición",
+    "rol": "exigido",
+    "c": "D3 §2.2.3 C24-C30"
+   },
+   {
+    "producto": "Nodos de login (entry nodes)",
+    "tipo": "servidor",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "interfaces de red en bond",
+      "2",
+      "x 25 Gb Ethernet"
+     ]
+    ],
+    "cantidad": 8,
+    "unidad": "nodos",
+    "rol": "exigido",
+    "c": "D3 §2.3 PS1, PS3"
+   },
+   {
+    "producto": "Nodos para servicios virtuales",
+    "tipo": "servidor",
+    "familia": "infraestructura_operaciones",
+    "cantidad": 24,
+    "unidad": "nodos",
+    "rol": "exigido",
+    "c": "D3 §2.3 PS5"
+   },
+   {
+    "producto": "Nodos de gemelo digital (renderizado gráfico)",
+    "tipo": "servidor",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "memoria GDDR7 por GPU",
+      "96",
+      "GB"
+     ],
+     [
+      "CPUs por nodo",
+      "2",
+      "unidades"
+     ],
+     [
+      "núcleos por CPU",
+      "32",
+      "núcleos"
+     ],
+     [
+      "memoria principal DDR5 ECC",
+      "1",
+      "TB"
+     ],
+     [
+      "enlaces InfiniBand XDR",
+      "4",
+      "unidades"
+     ],
+     [
+      "enlace NDR200",
+      "1",
+      "unidad"
+     ],
+     [
+      "enlace Ethernet",
+      "100",
+      "Gb"
+     ],
+     [
+      "NVMe almacenamiento local",
+      "8",
+      "x 3 TB"
+     ],
+     [
+      "NVMe sistema operativo",
+      "1",
+      "x 1 TB"
+     ]
+    ],
+    "cantidad": 2,
+    "unidad": "nodos",
+    "rol": "exigido",
+    "c": "D3 §2.3 PS7"
+   },
+   {
+    "fabricante": "NVIDIA",
+    "inferido": true,
+    "producto": "GPU NVIDIA H100",
+    "modelo": "H100 64GB HBM2",
+    "tipo": "hpc",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "memoria HBM2",
+      "64",
+      "GB"
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D3 §1.1"
+   },
+   {
+    "fabricante": "Eviden",
+    "producto": "Bull Sequana XH3000",
+    "tipo": "hpc",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "c": "D3 §1.1"
+   },
+   {
+    "fabricante": "Lenovo",
+    "producto": "ThinkSystem",
+    "tipo": "servidor",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "c": "D3 §1.1"
+   },
+   {
+    "fabricante": "IBM",
+    "producto": "ESS 3500",
+    "modelo": "ESS 3500",
+    "tipo": "almacenamiento",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "capacidad",
+      "248",
+      "PB"
+     ],
+     [
+      "rendimiento",
+      "1.2",
+      "TB/s"
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D3 §1.1"
+   },
+   {
+    "fabricante": "IBM",
+    "producto": "Storage Scale (GPFS)",
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "c": "D3 §1.1"
+   },
+   {
+    "fabricante": "NVIDIA",
+    "producto": "Cumulus",
+    "version": "5.6",
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "c": "D3 §1.1"
+   },
+   {
+    "fabricante": "NVIDIA",
+    "producto": "QM9790",
+    "tipo": "red",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "c": "D3 §2.5.1 N8"
+   },
+   {
+    "producto": "Slurm",
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "c": "D3 §1.1"
+   },
+   {
+    "producto": "xCAT",
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "c": "D3 §1.1"
+   },
+   {
+    "fabricante": "Red Hat",
+    "producto": "Red Hat Enterprise Linux",
+    "version": "9.2",
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "c": "D3 §1.1"
+   }
+  ],
+  "seguridad": {
+   "ia": true,
+   "restriccion_origen": "Exclusión de proveedores de alto riesgo y control de propiedad para proveedores de chips europeos"
+  },
+  "otros": [
+   [
+    "Sistema actual MareNostrum5 suministrado por Eviden (Bull Sequana XH3000 y Lenovo ThinkSystem), 314 PFlops",
+    "D3 §1.1"
+   ],
+   [
+    "Contribución del Digital Europe Programme hasta 64 396 140 EUR",
+    "PISTAS"
+   ],
+   [
+    "Duración inicial 45 meses hasta 23 julio 2029, con dos renovaciones opcionales de 12 meses",
+    "D4 §1.8"
+   ],
+   [
+    "Disponibilidad mínima tras PPQ del 97% mensual",
+    "D3 Annex 1"
+   ],
+   [
+    "SLA: intervención en fallo bloqueante < 1 día laborable; repuestos < 1 día laborable",
+    "D3 Annex 1"
+   ],
+   [
+    "Máximo de incidentes: 80/mes al inicio, reduciéndose a 50/mes",
+    "D3 Annex 1"
+   ],
+   [
+    "Visita al sitio el 2/9/2025 en Barcelona",
+    "D1 §3.1"
+   ],
+   [
+    "PUE de la ampliación ≤ 1.08",
+    "D3 §2.1 SA4"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "No se detallan los pesos completos de los criterios de calidad en los documentos disponibles.",
+   "No se especifican modelos concretos de GPU exigidos para las nuevas particiones.",
+   "El desglose de la facturación mínima por lote no aplica al no dividirse en lotes."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 42337,
+  "output_tokens": 2651,
+  "usd": 0.00127,
+  "etapa1": {
+   "in": 3054,
+   "out": 83
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 3328,
+  "segundos": 22,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

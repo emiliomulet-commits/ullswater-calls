@@ -1,0 +1,409 @@
+{
+ "n": "FT-1439",
+ "version_metodo": "v2.5.1",
+ "ft_id": "1439",
+ "titulo": "Telecommunications services: ‘Data link’.",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "1439_18287_FR-Invitation à soumissionner_FRA_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1482,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "1439_16967_EN-Telecom Call for Tenders - Data Link_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 9989,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "1439_16622_EN-Annex 2_Financial offer_ENG_V1.xlsx",
+   "tipo": "Price Schedule",
+   "tokens": 763,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "1439_18288_FR-Annexe 1_Questionnaire_FR_FRA_V1.docx",
+   "tipo": "Annexes",
+   "tokens": 0,
+   "recortado": true
+  },
+  {
+   "doc": "D5",
+   "fichero": "1439_18291_FR-Annexe 2_Offre financière_FR_FRA_V1.xlsx",
+   "tipo": "Price Schedule",
+   "tokens": 910,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "1439_16624_EN-Annex 3_Standard Forms_ENG_V1.docx",
+   "plantilla"
+  ]
+ ],
+ "tokens_entrada_est": 15528,
+ "tokens_etapa1_est": 2871,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "telecomunicaciones_redes",
+   "motivo": "El objeto es la prestación de servicios de enlace de datos de alta velocidad y redundancia de red para interconectar sedes de la agencia.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Contratación de servicios de telecomunicaciones de enlace de datos (datalink) de alta velocidad para interconectar las sedes de la Agencia Ferroviaria Europea. Incluye instalación, gestión, SLA y evolución de enlaces Ethernet entre Valenciennes, Lille y Kayl.",
+   "modalidad": "servicios",
+   "familia": "telecomunicaciones_redes",
+   "subfamilias": [],
+   "beneficiario": "European Railway Agency",
+   "lugar": "Valenciennes, Lille (Francia) y Kayl (Luxemburgo)",
+   "volumen": [
+    {
+     "concepto": "enlaces Ethernet 100Mbps single path single LNI (Valenciennes-Lille y Valenciennes-Kayl)",
+     "cantidad": 2,
+     "c": "D2 §4.2.2.2"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 400000,
+   "moneda": "EUR",
+   "forma": "marco_unico",
+   "max_adjudicatarios": 1,
+   "precio": "precios_unitarios",
+   "meses": 48,
+   "meses_max": 48,
+   "forma_texto": "the framework contract",
+   "c": "D2 §3.3, §4.5"
+  },
+  "contexto": {
+   "organo": "European Railway Agency",
+   "unidad": "Procurement service",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "c": "D1 §1, D2 §1.1"
+  },
+  "seleccion": {
+   "facturacion": 200000,
+   "anios": 2,
+   "referencias": {
+    "numero": 3,
+    "anios": 3,
+    "texto": "Similar services (at least 3) provided in the last 3 years"
+   },
+   "c": "D2 §6.2.1, §6.2.2"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 50,
+   "precio": 50,
+   "umbral_total": 60,
+   "umbral_criterio": 50,
+   "subcriterios": [
+    {
+     "nombre": "Technical compliance",
+     "puntos": 115
+    },
+    {
+     "nombre": "Architecture and resiliency",
+     "puntos": 75
+    },
+    {
+     "nombre": "Contract Management and Service Level Agreement",
+     "puntos": 110
+    },
+    {
+     "nombre": "Price",
+     "puntos": 300
+    }
+   ],
+   "formula_precio": "Score for tender X = CWP / XWP * 300",
+   "c": "D2 §6.3"
+  },
+  "ejecucion": {
+   "presencia": true,
+   "horario": "Normal Working Hour: Monday to Friday, 7h00 – 19h00",
+   "guardias_24x7": true,
+   "idioma": "English or French",
+   "sla": "Availability >99.5% per month; restoration <6h; call back <1h; delivery <60 working days national, <120 international",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "producto": "E100M-S-1",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "velocidad",
+      "100",
+      "Mbps"
+     ],
+     [
+      "path",
+      "single",
+      ""
+     ],
+     [
+      "LNI",
+      "1",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §4.4.2"
+   },
+   {
+    "producto": "E100M-D-1",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "velocidad",
+      "100",
+      "Mbps"
+     ],
+     [
+      "path",
+      "dual",
+      ""
+     ],
+     [
+      "LNI",
+      "1",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §4.4.2"
+   },
+   {
+    "producto": "E100M-D-2",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "velocidad",
+      "100",
+      "Mbps"
+     ],
+     [
+      "path",
+      "dual",
+      ""
+     ],
+     [
+      "LNI",
+      "2",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §4.4.2"
+   },
+   {
+    "producto": "E1G-S-1",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "velocidad",
+      "1",
+      "Gbps"
+     ],
+     [
+      "path",
+      "single",
+      ""
+     ],
+     [
+      "LNI",
+      "1",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §4.4.2"
+   },
+   {
+    "producto": "E1G-D-1",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "velocidad",
+      "1",
+      "Gbps"
+     ],
+     [
+      "path",
+      "dual",
+      ""
+     ],
+     [
+      "LNI",
+      "1",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §4.4.2"
+   },
+   {
+    "producto": "E1G-D-2",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "velocidad",
+      "1",
+      "Gbps"
+     ],
+     [
+      "path",
+      "dual",
+      ""
+     ],
+     [
+      "LNI",
+      "2",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §4.4.2"
+   },
+   {
+    "producto": "E10G-S-1",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "velocidad",
+      "10",
+      "Gbps"
+     ],
+     [
+      "path",
+      "single",
+      ""
+     ],
+     [
+      "LNI",
+      "1",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §4.4.2"
+   },
+   {
+    "producto": "E10G-D-1",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "velocidad",
+      "10",
+      "Gbps"
+     ],
+     [
+      "path",
+      "dual",
+      ""
+     ],
+     [
+      "LNI",
+      "1",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §4.4.2"
+   },
+   {
+    "producto": "E10G-D-2",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "velocidad",
+      "10",
+      "Gbps"
+     ],
+     [
+      "path",
+      "dual",
+      ""
+     ],
+     [
+      "LNI",
+      "2",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §4.4.2"
+   }
+  ],
+  "seguridad": {
+   "ia": false
+  },
+  "otros": [
+   [
+    "Subcontratación permitida con plena responsabilidad del contratista; cambio de subcontratista requiere aprobación previa",
+    "D2 §1.3.3"
+   ],
+   [
+    "Cláusula de cliente más favorecido y benchmarking; ERA puede rescindir si precios no alineados con mercado",
+    "D2 §4.10.2, §4.10.3"
+   ],
+   [
+    "Plazo de entrega: 60 días laborables nacional, 120 días laborables Francia-Luxemburgo",
+    "D2 §4.8.2"
+   ],
+   [
+    "Penalizaciones expresadas como porcentaje de la cuota mensual",
+    "D2 §4.9.1"
+   ],
+   [
+    "Oferta válida 6 meses",
+    "D1 §5"
+   ],
+   [
+    "Precios fijos en euros sin IVA",
+    "D2 §5.2.1.2"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "El presupuesto de 400000 EUR se describe como presupuesto estimado para 4 años, no como valor máximo del contrato."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 19079,
+  "output_tokens": 1521,
+  "usd": 0.00106,
+  "usd_lista": 0.00062,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 1,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 2989,
+   "out": 65
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 29,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

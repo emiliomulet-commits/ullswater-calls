@@ -1,0 +1,212 @@
+{
+ "n": "8841922f-6df4-4737-88af-2d52af8042a8",
+ "version_metodo": "v2.5",
+ "ft_id": "8841922f-6df4-4737-88af-2d52af8042a8-CN",
+ "titulo": "Luxembourg – Data collection and collation services – Collection and processing of detailed trade data from non-EU countries and international organisations",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "FV-Invitation to tender-EC-ESTAT-OP-2024-000012_V1.pdf",
+   "tipo": "Invitation letter",
+   "tokens": 1184,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "Tender Specifications_OP_v05_V1.docx",
+   "tipo": "Tender specifications",
+   "tokens": 11024,
+   "recortado": true
+  },
+  {
+   "doc": "D3",
+   "fichero": "Annex 6_V1.xlsx",
+   "tipo": "Financial offer form",
+   "tokens": 696,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "FV-Draft contract with FV comments 12.06.24_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "Tender Specifications_OP_v05_V1.pdf",
+   "version_antigua"
+  ]
+ ],
+ "tokens_entrada_est": 15345,
+ "tokens_etapa1_est": 2592,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_parcial",
+   "familia_ti": null,
+   "motivo": "El objeto es recopilar y procesar datos estadísticos de comercio, pero se mencionan bases de datos, software DLI y servidores FTP que podrían implicar un entregable TI separado.",
+   "votos": [
+    "dudoso"
+   ],
+   "resuelto_en_etapa2": true,
+   "frontera": true
+  },
+  "objeto": {
+   "es": "Recogida y tratamiento de datos detallados de comercio de países no UE y organizaciones internacionales para integrarlos en la base de datos Comext de Eurostat. Incluye recepción, validación, conversión de nomenclaturas, carga en Comext, metadatos y contactos con autoridades nacionales.",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "subfamilias": [
+    "soporte_usuarios"
+   ],
+   "lugar": "Luxemburgo",
+   "volumen": [
+    {
+     "concepto": "Task 1 Comtrade registros (12 meses)",
+     "cantidad": 250000000,
+     "c": "D2 §1.4"
+    },
+    {
+     "concepto": "Task 1 IMF registros (12 meses)",
+     "cantidad": 37000000,
+     "c": "D2 §1.4"
+    },
+    {
+     "concepto": "Task 2 registros (12 meses)",
+     "cantidad": 120000000,
+     "c": "D2 §1.4"
+    },
+    {
+     "concepto": "Task 3 registros (12 meses)",
+     "cantidad": 5000000,
+     "c": "D2 §1.4"
+    },
+    {
+     "concepto": "Task 4 registros (12 meses)",
+     "cantidad": 3000000,
+     "c": "D2 §1.4"
+    },
+    {
+     "concepto": "Task 5 registros (12 meses)",
+     "cantidad": 8000000,
+     "c": "D2 §1.4"
+    },
+    {
+     "concepto": "Task 6 registros (12 meses)",
+     "cantidad": 17000000,
+     "c": "D2 §1.4"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 280000,
+   "moneda": "EUR",
+   "forma": "contrato_directo",
+   "precio": "precio_fijo",
+   "meses": 12,
+   "meses_max": 48,
+   "c": "D3 Tasks Year 1-4"
+  },
+  "contexto": {
+   "organo": "European Commission",
+   "unidad": "DG ESTAT - Eurostat, Directorate G – Business and trade statistics",
+   "nivel": "contrato_aislado",
+   "c": "D1"
+  },
+  "seleccion": {
+   "facturacion": 140000,
+   "anios": 2,
+   "referencias": {
+    "numero": 1,
+    "importe": 50000,
+    "anios": 5,
+    "texto": "At least 1 similar project completed in the last five years with a minimum value of € 50.000 and experience in large volume of data (at least 10 GB a year)"
+   },
+   "equipo": "Al menos 1 IT engineer/analyst con 5 años de experiencia en procesamiento de grandes volúmenes de datos (10 GB/año) y 1 experto en metodología de estadísticas de comercio de bienes con 5 años",
+   "c": "D2 §3.2"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "c": "D2 §3.4"
+  },
+  "perfiles": [
+   {
+    "original": "IT engineer / analyst",
+    "norm": "otro",
+    "seniority": "senior",
+    "anios": 5,
+    "unidad": "",
+    "cantidad": 1,
+    "c": "D2 §3.2 T3"
+   },
+   {
+    "original": "Methodology expert in trade in goods",
+    "norm": "otro",
+    "seniority": "senior",
+    "anios": 5,
+    "unidad": "",
+    "cantidad": 1,
+    "c": "D2 §3.2 T4"
+   }
+  ],
+  "productos": [
+   {
+    "producto": "Comext",
+    "tipo": "base_datos",
+    "rol": "entorno_actual",
+    "c": "D2 §1.4"
+   },
+   {
+    "producto": "Data Loading Interface (DLI)",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D2 §1.4"
+   },
+   {
+    "producto": "European Statistical System Metadata Handler (ESS MH)",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 §1.4"
+   }
+  ],
+  "seguridad": {
+   "ia": false
+  },
+  "otros": [
+   [
+    "Los datos procesados deben transmitirse 2 días laborables tras la recepción",
+    "D2 §1.4"
+   ],
+   [
+    "Documento de progreso mensual de 40-50 páginas",
+    "D2 §1.4"
+   ],
+   [
+    "Respuestas a preguntas en máximo 2 días laborables",
+    "D2 §1.4"
+   ],
+   [
+    "Contrato de 4 años (Year 1-4)",
+    "D3"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "No se detallan pesos de calidad/precio en los documentos disponibles",
+   "No se especifica claramente la forma de contrato (directo vs marco)",
+   "Faltan especificaciones técnicas detalladas de productos"
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 16959,
+  "output_tokens": 1173,
+  "usd": 0.00052,
+  "etapa1": {
+   "in": 2425,
+   "out": 70
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 3072,
+  "segundos": 10,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

@@ -1,0 +1,255 @@
+{
+ "n": "5de35d5f-4185-4994-a1db-2d37b350f8d7",
+ "version_metodo": "v2.5",
+ "ft_id": "5de35d5f-4185-4994-a1db-2d37b350f8d7-CN",
+ "titulo": "Montenegro – Satellite communications equipment – Supply of equipment for fisheries sector and fisheries inspectors",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "Fisheries Clarifications no 4_V1.pdf",
+   "tipo": "Other invitation to tender document",
+   "tokens": 594,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "Fisheries Clarifications no 1_V1.pdf",
+   "tipo": "Other invitation to tender document",
+   "tokens": 920,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "Fisheries Clarifications no 3_V1.pdf",
+   "tipo": "Other invitation to tender document",
+   "tokens": 1143,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "Clarifications no 2_V1.pdf",
+   "tipo": "Other invitation to tender document",
+   "tokens": 481,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "0_c4a_Invitation to tender.docx",
+   "no_descarga"
+  ],
+  [
+   "TD.zip",
+   "no_descarga"
+  ],
+  [
+   "0_a5f_additional_information_contract_notice.docx",
+   "no_descarga"
+  ]
+ ],
+ "tokens_entrada_est": 5535,
+ "tokens_etapa1_est": 930,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "suministro_hardware",
+   "motivo": "El objeto principal es el suministro, instalación y puesta en marcha de equipos electrónicos, dispositivos VMS y equipos de seguimiento, con software asociado para visualización de datos.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Suministro e instalación de equipos para el sector pesquero y para inspectores de pesca en Montenegro, incluidos dispositivos de seguimiento de buques (VMS) con comunicación híbrida satélite/GSM y su integración en el sistema de información pesquera. Incluye servicio de airtime y configuración a bordo de los buques.",
+   "modalidad": "mixto",
+   "familia": "telecomunicaciones_redes",
+   "subfamilias": [
+    "suministro_hardware",
+    "datos_analitica_ia"
+   ],
+   "beneficiario": "Fisheries Directorate (Beneficiary), Montenegro",
+   "lugar": "Costa de Montenegro, hasta 6 ubicaciones; entrega a bordo de los buques",
+   "lotes": [
+    {
+     "n": 3,
+     "titulo": "Vessel Monitoring System (VMS)",
+     "es": "Dispositivos VMS con unidad interna y externa, comunicación híbrida satélite+GSM, instalación a bordo y servicio de airtime",
+     "familia": "telecomunicaciones_redes",
+     "c": "D1 A1; D2 Q1-Q6; D3 A1-A6; D4 A1-A2"
+    }
+   ],
+   "volumen": [
+    {
+     "concepto": "Dispositivos VMS (Lot 3, Item 1)",
+     "cantidad": 22,
+     "c": "D4 Q1; D1 Q1"
+    }
+   ]
+  },
+  "valor": {
+   "moneda": "EUR",
+   "precio": "mixto",
+   "c": "D1 A2; D3 A6"
+  },
+  "contexto": {
+   "organo": "European Commission, ENEST - Enlargement and Eastern Neighbourhood",
+   "unidad": "EU Delegation to Montenegro",
+   "en_nombre_de": "Montenegro",
+   "nivel": "contrato_aislado",
+   "c": "D1; D2; D3; D4"
+  },
+  "ejecucion": {
+   "presencia": true,
+   "idioma": "",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "producto": "Vessel Monitoring System (VMS) device",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "unidad interna",
+      "IP65",
+      ""
+     ],
+     [
+      "unidad externa",
+      "IP68",
+      ""
+     ],
+     [
+      "comunicación",
+      "satélite + GSM/terrestre híbrida obligatoria",
+      ""
+     ],
+     [
+      "red celular",
+      "4G + 2G fallback",
+      ""
+     ],
+     [
+      "compatibilidad futura",
+      "5G recomendada",
+      ""
+     ],
+     [
+      "comunicación bidireccional",
+      "polling y configuración manual",
+      ""
+     ],
+     [
+      "integración",
+      "RESTful API y data pulling",
+      ""
+     ]
+    ],
+    "cantidad": 22,
+    "unidad": "unidades",
+    "rol": "exigido",
+    "lote": 3,
+    "c": "D1 Q1; D4 A1-A2; D3 A5"
+   },
+   {
+    "producto": "SAT/GSM Modem",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "transmisión",
+      "datos, no SMS",
+      ""
+     ],
+     [
+      "datos transmitidos",
+      "identificación, posición, fecha, hora, rumbo, velocidad",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "lote": 3,
+    "c": "D2 Q1-Q5"
+   },
+   {
+    "producto": "GSM Modem",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "transmisión",
+      "datos, no SMS",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "lote": 3,
+    "c": "D2 Q3-Q5"
+   },
+   {
+    "producto": "Fisheries Information System (FIS)",
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "interfaces",
+      "RESTful API y data pulling",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D3 A4-A5"
+   }
+  ],
+  "seguridad": {
+   "cloud": ""
+  },
+  "otros": [
+   [
+    "El contratista asume todos los costes de desarrollo e integración de interfaces con el FMC/FIS de Montenegro",
+    "D3 A6"
+   ],
+   [
+    "El contratista es responsable del despacho de aduanas; la autoridad facilitará certificados de exención",
+    "D3 A7"
+   ],
+   [
+    "La garantía de licitación puede emitirse por entidad financiera dentro o fuera de la UE",
+    "D3 A8"
+   ],
+   [
+    "El Beneficiario coordina la llegada de buques a puerto y la instalación con pescadores",
+    "D3 A2-A3"
+   ],
+   [
+    "El contratista debe preparar un programa detallado de implementación aprobado por la autoridad contratante (Art. 13 condiciones especiales)",
+    "D1 A2; D3 A1"
+   ],
+   [
+    "Requisitos conforme a Reglamentos (UE) 1224/2009, 2023/2842 y 404/2011",
+    "D2 A1-A6"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "No se dispone del pliego principal ni de los demás lotes (1 y 2); solo clarificaciones.",
+   "No se indican importe, duración ni criterios de adjudicación en los documentos.",
+   "No se especifican modelos ni fabricantes concretos de los equipos.",
+   "No consta el servicio de airtime con detalle de duración o cobertura."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 7036,
+  "output_tokens": 1202,
+  "usd": 0.00033,
+  "etapa1": {
+   "in": 971,
+   "out": 78
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 3328,
+  "segundos": 12,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

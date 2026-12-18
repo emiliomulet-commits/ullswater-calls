@@ -1,0 +1,265 @@
+{
+ "n": "FT-1884",
+ "version_metodo": "v2.5.1",
+ "ft_id": "1884",
+ "titulo": "Provision of forest data and services in support to the JRC activities and applications on forest resources.",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "1884_22702_EN-Invitation to tender_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1499,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "1884_22706_EN-Technical specifications_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 8746,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "1884_22703_EN-Administrative Annex_ENG_V1.pdf",
+   "tipo": "Annexes",
+   "tokens": 9420,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "1884_22704_EN-2.2 Financial offer tables_ENG_V1.xlsx",
+   "tipo": "Annexes",
+   "tokens": 918,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "1884_22707_EN-Draft framework contract_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "1884_22705_EN-2.1 Declaration-honour-en_ENG_V1.docx",
+   "plantilla"
+  ]
+ ],
+ "tokens_entrada_est": 23071,
+ "tokens_etapa1_est": 3075,
+ "datos": {
+  "alcance": {
+   "clase_ti": "no_ti",
+   "familia_ti": null,
+   "motivo": "El objeto principal es suministro de datos forestales y servicios de conocimiento, pero se mencionan un sistema de información (FISE), un portal y un servidor con aplicación web que podrían constituir un entregable TI separado.",
+   "votos": [
+    "dudoso"
+   ],
+   "resuelto_en_etapa2": true,
+   "frontera": true
+  },
+  "objeto": {
+   "es": "Contrato marco para la provisión de datos y servicios forestales que apoyen las actividades y aplicaciones del JRC sobre recursos forestales, incluyendo EFDAC y contribuyendo al Forest Information System of Europe (FISE). Incluye evaluaciones técnicas (informes, modelos, revisiones) y provisión de datos forestales (estadísticas de inventario, atributos de parcelas georreferenciados y datos para estimación de emisiones/remociones de gases de efecto invernadero).",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "subfamilias": [
+    "desarrollo_aplicaciones"
+   ],
+   "lugar": "Ispra (VA), Italia",
+   "volumen": [
+    {
+     "concepto": "países europeos con datos NFI accesibles",
+     "cantidad": 15,
+     "c": "D3 §2.3.3 T3"
+    },
+    {
+     "concepto": "países en escenario 1 (monitoreo Ips typographus)",
+     "cantidad": 15,
+     "c": "D3 §4.1"
+    },
+    {
+     "concepto": "Estados miembros en escenario 2 (modelización forestal)",
+     "cantidad": 10,
+     "c": "D3 §4.2"
+    },
+    {
+     "concepto": "Estados miembros en escenario 3 (extracciones de madera)",
+     "cantidad": 5,
+     "c": "D3 §4.3"
+    }
+   ]
+  },
+  "valor": {
+   "forma": "marco_otro",
+   "precio": "precios_unitarios",
+   "c": "D2 §4; D3 §3.4"
+  },
+  "contexto": {
+   "organo": "Comisión Europea",
+   "unidad": "Joint Research Centre, Directorate D - Sustainable Resources",
+   "programa": "presupuesto_funcionamiento",
+   "programa_texto": "Copernicus programme8 and other space initiatives at the European level",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "contrato_saliente": "Framework Contract 388432 of 12/12/2012",
+   "c": "D1; D2 Introduction"
+  },
+  "seleccion": {
+   "facturacion": 1000000,
+   "anios": 2,
+   "referencias": {
+    "numero": 1,
+    "anios": 3,
+    "texto": "At least one similar (in value, scope and complexity) contracts/projects completed in the last three years preceding the tender deadline."
+   },
+   "equipo": "Project Manager (1 CV), Scientific manager with competencies in forest inventory data processing and statistical analysis (1 CV), Scientific manager with competencies in geo-spatial data analysis and modelling (1 CV), Thematic scientific officers (4 CV), GIS– data handling/modelling technical operator (1 CV), Computer programmer (1 CV)",
+   "c": "D3 §2.3.2 F1; D3 §2.3.3 T1, T2"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 50,
+   "precio": 50,
+   "umbral_total": 30,
+   "subcriterios": [
+    {
+     "nombre": "Problem understanding",
+     "puntos": 5
+    },
+    {
+     "nombre": "Geographical coverage",
+     "puntos": 15
+    },
+    {
+     "nombre": "Work organization",
+     "puntos": 15
+    },
+    {
+     "nombre": "Handling of scenarios",
+     "puntos": 15
+    }
+   ],
+   "formula_precio": "P = (Pmin/Po) x 50",
+   "c": "D3 §2.5"
+  },
+  "ejecucion": {
+   "presencia": true,
+   "horario": "9.30-12.00 y 14.30-17.00",
+   "idioma": "inglés",
+   "subcontratacion": true,
+   "c": "D2 §5.2, §5.4"
+  },
+  "productos": [
+   {
+    "producto": "e-Forest",
+    "tipo": "plataforma_nube",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "lenguaje web",
+      "PHP",
+      ""
+     ],
+     [
+      "cliente",
+      "Ext javascript",
+      ""
+     ],
+     [
+      "cliente",
+      "OpenLayers",
+      ""
+     ],
+     [
+      "servicios web",
+      "Java",
+      ""
+     ],
+     [
+      "servidor de aplicaciones",
+      "Tomcat",
+      ""
+     ],
+     [
+      "análisis",
+      "R libraries",
+      ""
+     ],
+     [
+      "mapas",
+      "Mapserver",
+      ""
+     ],
+     [
+      "caché",
+      "Tilecache",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §2.1"
+   }
+  ],
+  "seguridad": {
+   "ia": false
+  },
+  "otros": [
+   [
+    "Contrato anterior: Framework Contract 388432 de 12/12/2012",
+    "D2 Introduction"
+   ],
+   [
+    "Garantía de un año desde la aceptación escrita",
+    "D2 §7.1"
+   ],
+   [
+    "Plazo de reparación de defectos: 1 mes desde notificación",
+    "D2 §7.1"
+   ],
+   [
+    "Reunión de kick-off en 30 días tras entrada en vigor del contrato marco",
+    "D2 §3.1"
+   ],
+   [
+    "Informe de kick-off en 15 días tras la reunión",
+    "D2 §3.1"
+   ],
+   [
+    "Reunión final en 15 días tras fin de actividad",
+    "D2 §3.2"
+   ],
+   [
+    "Subcontratación permitida; subcontratistas identificados si su parte supera el 20%",
+    "D3 §1.2.2"
+   ],
+   [
+    "Precio fijo todo incluido, sin IVA, en euros",
+    "D3 §3.4"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "El objeto principal son datos y servicios forestales, no TI; la plataforma e-Forest es un entorno existente mencionado, no un entregable TI separado.",
+   "No se especifica el importe del contrato ni el presupuesto máximo.",
+   "No se indica la duración del contrato marco ni las renovaciones.",
+   "No se detallan especificaciones técnicas de hardware o software más allá de la plataforma e-Forest existente.",
+   "La forma del contrato no se explicita con frases como 'single contractor' o 'cascade'; se deduce contrato marco con contratos específicos."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 23267,
+  "output_tokens": 1925,
+  "usd": 0.00131,
+  "usd_lista": 0.00077,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 2839,
+   "out": 75
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 2816,
+  "segundos": 9,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

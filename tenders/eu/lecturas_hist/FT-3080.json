@@ -1,0 +1,356 @@
+{
+ "n": "FT-3080",
+ "version_metodo": "v2.5.1",
+ "ft_id": "3080",
+ "titulo": "Coastal surveillance aerostats - deployment and trial.",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "3080_38079_EN-Invitation_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1287,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "3080_38081_EN-Annex II - ToR_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 2484,
+   "recortado": true
+  },
+  {
+   "doc": "D3",
+   "fichero": "3080_38080_EN-Annex I - Tender Specifications_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 3778,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "3080_38082_EN-Annex III - Financial offer_ENG_V1.doc",
+   "tipo": "Annexes",
+   "tokens": 189,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "3080_38085_EN-Annex VI - Draft contract_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "3080_38084_EN-Annex V - Tender Submission Form_ENG_V1.docx",
+   "plantilla"
+  ],
+  [
+   "3080_38083_EN-Annex IV - Declaration of Honour_ENG_V1.docx",
+   "plantilla"
+  ],
+  [
+   "3080_38086_EN-Annex VII - Declaration of Confidentiality_ENG_V1.docx",
+   "plantilla"
+  ]
+ ],
+ "tokens_entrada_est": 10092,
+ "tokens_etapa1_est": 2872,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_parcial",
+   "familia_ti": null,
+   "motivo": "El objeto principal son aerostatos de vigilancia (suministro de equipos no TI), pero incluyen transmisión de datos, control de carga útil y software de seguimiento que podrían constituir un entregable TI propio.",
+   "votos": [
+    "dudoso"
+   ],
+   "resuelto_en_etapa2": true,
+   "frontera": true
+  },
+  "objeto": {
+   "es": "Frontex contrata el arrendamiento, despliegue y operación de dos aerostatos de vigilancia costera (uno con cámara IR/EO y otro con cámara IR/EO y radar) para un proyecto piloto en la costa de Lesvos (Grecia). Incluye el equipamiento, la transmisión de datos, el control de la carga útil y los expertos para operar y evaluar los sistemas 24/7.",
+   "modalidad": "servicios",
+   "familia": "infraestructura_operaciones",
+   "subfamilias": [
+    "datos_analitica_ia",
+    "telecomunicaciones_redes"
+   ],
+   "beneficiario": "Frontex y Guardia Costera Helénica",
+   "lugar": "Costa norte de la isla de Lesvos, Grecia",
+   "lotes": [
+    {
+     "n": 1,
+     "titulo": "Surveillance aerostat with IR/EO camera",
+     "es": "Aerostato de vigilancia con cámara IR/EO",
+     "familia": "infraestructura_operaciones",
+     "valor": 170000,
+     "c": "D2 §3.1"
+    },
+    {
+     "n": 2,
+     "titulo": "Surveillance aerostat with IR/EO camera AND radar",
+     "es": "Aerostato de vigilancia con cámara IR/EO y radar",
+     "familia": "infraestructura_operaciones",
+     "valor": 230000,
+     "c": "D2 §3.1"
+    }
+   ],
+   "volumen": [
+    {
+     "concepto": "aerostatos a desplegar",
+     "cantidad": 2,
+     "c": "D2 §2"
+    },
+    {
+     "concepto": "duración del trial en días",
+     "cantidad": 14,
+     "c": "D2 §2.2.3"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 400000,
+   "moneda": "EUR",
+   "forma": "contrato_directo",
+   "max_adjudicatarios": 2,
+   "precio": "precio_fijo",
+   "meses": 6,
+   "meses_max": 6,
+   "forma_texto": "The service contract is expected to be concluded for a period of 6 months, for each lot individually",
+   "c": "D2 §3.1; D3 §1.2.2"
+  },
+  "contexto": {
+   "organo": "Frontex",
+   "unidad": "European Border and Coast Guard Agency",
+   "en_nombre_de": "Grecia",
+   "nivel": "contrato_aislado",
+   "c": "D1 §1; D2 §1"
+  },
+  "seleccion": {
+   "anios": 3,
+   "referencias": {
+    "numero": 0,
+    "anios": 3,
+    "texto": "list of contracts performed or deliveries executed in the years 2014, 2015 and 2016, indicating dates and recipients"
+   },
+   "equipo": "Equipo de expertos con experiencia demostrable en tecnologías de vigilancia, comunicaciones y TI y tecnología de aerostatos, acreditada mediante CVs",
+   "c": "D3 §2.3.2; D3 §2.3.3; D2 §2.6"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 60,
+   "precio": 40,
+   "umbral_total": 60,
+   "subcriterios": [
+    {
+     "nombre": "Rationale, strategy and method",
+     "puntos": 10
+    },
+    {
+     "nombre": "Involvement of key personnel",
+     "puntos": 10
+    },
+    {
+     "nombre": "Suitability of Technical Means offered",
+     "puntos": 60
+    },
+    {
+     "nombre": "Mission Map with sensor footprint and metadata",
+     "puntos": 10
+    },
+    {
+     "nombre": "Video auto-alert and tracking software",
+     "puntos": 10
+    },
+    {
+     "nombre": "Broadband transmission of data/information",
+     "puntos": 10
+    },
+    {
+     "nombre": "Remote control of the payload available",
+     "puntos": 10
+    }
+   ],
+   "formula_precio": "FINANCIAL SCORE = LOWEST ONE-DAY SERVICE PRICE / ONE-DAY SERVICE PRICE OF EVALUATED OFFER X 100; FINAL SCORE=0.6×TECHNICAL SCORE +0.4×FINANCIAL SCORE",
+   "c": "D3 §3.1.1; D3 §3.1.2"
+  },
+  "perfiles": [
+   {
+    "original": "experts in surveillance technologies, communications and IT technologies, aerostat's technology",
+    "norm": "otro",
+    "seniority": "experto",
+    "titulacion": "",
+    "certificados": [],
+    "unidad": "equipo de expertos",
+    "lugar": "mixto",
+    "c": "D2 §2.6"
+   }
+  ],
+  "ejecucion": {
+   "presencia": true,
+   "horario": "24/7 durante el trial",
+   "guardias_24x7": true,
+   "idioma": "inglés",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "producto": "surveillance aerostat",
+    "tipo": "otro",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "carga útil",
+      ">50",
+      "kg"
+     ],
+     [
+      "fijación",
+      "cable estático",
+      ""
+     ]
+    ],
+    "cantidad": 2,
+    "unidad": "aerostato",
+    "rol": "exigido",
+    "lote": 1,
+    "c": "D2 §1"
+   },
+   {
+    "producto": "cámara IR/EO",
+    "tipo": "otro",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "bandas IR",
+      "2",
+      ""
+     ],
+     [
+      "vista panorámica",
+      "sí",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "lote": 1,
+    "c": "D3 §3.1.1"
+   },
+   {
+    "producto": "radar de vigilancia",
+    "tipo": "otro",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "integración",
+      "con cámara en la carga útil",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "lote": 2,
+    "c": "D3 §3.1.1"
+   },
+   {
+    "producto": "Mission Map",
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "huella de sensor",
+      "sí",
+      ""
+     ],
+     [
+      "metadatos",
+      "sí",
+      ""
+     ],
+     [
+      "pistas de radar",
+      "sí",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D3 §3.1.1"
+   },
+   {
+    "producto": "video auto-alert and tracking software",
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "rol": "exigido",
+    "c": "D3 §3.1.1"
+   },
+   {
+    "producto": "broadband transmission of data/information",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "rol": "exigido",
+    "c": "D3 §3.1.1"
+   },
+   {
+    "producto": "remote control of the payload",
+    "tipo": "otro",
+    "familia": "infraestructura_operaciones",
+    "rol": "exigido",
+    "c": "D3 §3.1.1"
+   }
+  ],
+  "seguridad": {
+   "ia": true
+  },
+  "otros": [
+   [
+    "Pago: 30% prefinanciación en fase de set-up, 60% tras el trial, 10% en fase de evaluación",
+    "D2 §3.1"
+   ],
+   [
+    "El contratista asume logística, aduanas, permisos, gestión del control de tráfico aéreo y mapas del área operativa",
+    "D2 §2.5"
+   ],
+   [
+    "Los expertos del trial deben firmar una Declaración de Confidencialidad",
+    "D2 §2.6"
+   ],
+   [
+    "Kick-off previsto a mediados de marzo de 2018; trial en las dos primeras semanas de abril de 2018; evaluación en mayo de 2018",
+    "D2 §2.2.5"
+   ],
+   [
+    "Subcontratación permitida; los subcontratistas pueden estar fuera de EU/EEA/SAC",
+    "D3 §1.1.1.2"
+   ],
+   [
+    "Participación abierta a licitadores establecidos en EU, EEA y SAC",
+    "D3 §1.1.1"
+   ],
+   [
+    "Validez de la oferta: 3 meses desde el plazo de presentación",
+    "D1 §8"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "El objeto es un servicio de arrendamiento y operación de aerostatos con vigilancia; la clasificación TI es dudosa (clase_dudosa).",
+   "No se especifican modelos ni fabricantes de cámaras, radar o aerostatos.",
+   "No se fija facturación mínima ni ratios financieros concretos."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 13143,
+  "output_tokens": 2073,
+  "usd": 0.001,
+  "usd_lista": 0.00059,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 2814,
+   "out": 73
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 15,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}
