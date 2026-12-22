@@ -12,7 +12,26 @@ function cuenta(f) {
 }
 // Vídeo de tres minutos de la convocatoria: data/videos.json dice qué fichas lo tienen (los archivos los sirve el Worker ullswater-videos)
 let VIDEOS = { base: '', v: {} };
-const video = f => { const v = VIDEOS.v[f.slug], u = VIDEOS.base + f.slug; return v ? `<figure class="vid"><video controls playsinline preload="none" crossorigin="anonymous" poster="${esc(u)}.jpg" aria-label="Vídeo de la convocatoria ${esc(f.acr)}"><source src="${esc(u)}.mp4" type="video/mp4"><track kind="captions" src="${esc(u)}.vtt" srclang="es" label="Español"></video><figcaption>La convocatoria en ${esc(v.dur)} minutos, con subtítulos. Datos a ${fd(D(v.fecha))}. Locución generada con IA.</figcaption></figure>` : ''; };
+const video = f => { const v = VIDEOS.v[f.slug], u = VIDEOS.base + f.slug; return v ? `<figure class="vid"><div class="vp"><video controls playsinline preload="none" crossorigin="anonymous" poster="${esc(u)}.jpg" aria-label="Vídeo de la convocatoria ${esc(f.acr)}"><source src="${esc(u)}.mp4" type="video/mp4"><track kind="captions" src="${esc(u)}.vtt" srclang="es" label="Español"></video><button type="button" class="play" aria-label="Reproducir el vídeo de la convocatoria ${esc(f.acr)}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>PLAY</span></button></div><figcaption>La convocatoria en ${esc(v.dur)} minutos, con subtítulos. Datos a ${fd(D(v.fecha))}. Locución generada con IA.</figcaption></figure>` : ''; };
+// La marca de agua PLAY se ve mientras el vídeo está parado y lo pone en marcha; los eventos de vídeo no burbujean, por eso se escuchan en captura
+document.addEventListener('click', e => {
+  const b = e.target.closest('.vid .play'); if (!b) return;
+  const v = b.previousElementSibling; v.focus({ preventScroll: true });
+  v.play().catch(() => v.parentNode.classList.remove('on'));
+});
+for (const t of ['play', 'pause', 'ended']) document.addEventListener(t, e => { if (e.target.matches?.('.vid video')) e.target.parentNode.classList.toggle('on', t === 'play'); }, true);
+document.addEventListener('error', e => { if (e.target.matches?.('.vid source')) e.target.closest('.vp').classList.remove('on'); }, true);
+// Símbolo PLAY de las listas: abre el vídeo en una ventana sobre la propia lista
+const botonVideo = f => VIDEOS.v[f.slug] ? `<button type="button" class="vb" data-video="${esc(f.slug)}" aria-label="Ver el vídeo de ${esc(f.acr)}, ${esc(VIDEOS.v[f.slug].dur)} minutos" data-tip="Ver el vídeo (${esc(VIDEOS.v[f.slug].dur)})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>` : '';
+function abreVideo(f) {
+  const d = document.createElement('dialog'); d.className = 'vd'; d.setAttribute('aria-label', `Vídeo de la convocatoria ${f.acr}`);
+  d.innerHTML = `<div class="vh"><b>${e(f.acr)}</b><a href="#ficha-${esc(f.slug)}">Abrir la ficha</a><button type="button" class="vx" aria-label="Cerrar el vídeo">✕</button></div>${video(f)}`;
+  const cierra = () => d.close();
+  d.addEventListener('click', ev => { if (ev.target === d || ev.target.closest('.vx, a')) cierra(); });
+  d.addEventListener('close', () => { removeEventListener('hashchange', cierra); d.querySelector('video').pause(); d.remove(); });
+  addEventListener('hashchange', cierra);
+  document.body.append(d); d.showModal(); d.querySelector('.play').click();
+}
 const V = {
   resumen: f => video(f) + fig(kpis(f.kpi.map(k => kpiVivo(f, k))) + cuenta(f), 'La convocatoria en cuatro cifras y su cuenta atrás.', f.kf || '[F1]')
     + `<div class="c2"><div class="st"><h2>Lo esencial</h2>${f.esencial.map(x => `<p>${e(x)}</p>`).join('')}${box('Para quién es', f.para)}</div><div class="st"><h2>Datos clave</h2>${kv([['Convocatoria', f.nombre], ['Proyecto de origen', f.proy], ['Programa', f.prog], ['Topic', f.topic], ['Acuerdo de subvención', f.ga], ['Cierre', f.cierre_txt], ['Modelo', f.modelo], ['Duración', f.dur]])}</div></div>`
