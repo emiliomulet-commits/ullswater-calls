@@ -38,7 +38,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--salida", default="qa/salida"); a = ap.parse_args()
     for i in range(40):  # tras un despliegue, la web puede tardar más que el Worker
         try:
-            fichas = {f["slug"] for f in json.load(urllib.request.urlopen(WEB + "data/fichas.json", timeout=20))}; break
+            fichas = {f["slug"] for f in json.load(urllib.request.urlopen(urllib.request.Request(WEB + "data/fichas.json", headers={"User-Agent": "Mozilla/5.0 (Ullswater QA)"}), timeout=20))}; break
         except Exception as e:
             print("esperando a la web:", e); time.sleep(30)
     else:
