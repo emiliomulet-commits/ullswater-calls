@@ -5,6 +5,7 @@ import json
 import re
 import time
 import urllib.request
+from datetime import date
 from html import escape
 
 import ficha_widget
@@ -92,6 +93,13 @@ def directory_html(profiles, by_profile, slugify):
 
 
 # ---------------- Spain (BDNS) ----------------
+def is_date(s):
+    try:
+        return bool(date.fromisoformat(str(s)))
+    except ValueError:
+        return False
+
+
 def spain_html(data, money, fmt_date):
     calls = data.get("calls", [])
     regions = sorted({c["region"] for c in calls})
@@ -138,7 +146,12 @@ def spain_call_html(c, x, money, fmt_date):
     X = (x or {}).get("data") or {}
     q, pl = X.get("cuantia") or {}, X.get("plazos") or {}
     link = c.get("url") or c["bdns"]
-    end = pl.get("solicitud_fin") or c.get("end")
+    # The BDNS date is the official one and the one the listing shows; the date read from the text is used when the BDNS has none.
+    end = c.get("end") or pl.get("solicitud_fin")
+    other_end = pl.get("solicitud_fin") if c.get("end") and is_date(pl.get("solicitud_fin")) and pl["solicitud_fin"] != c["end"] else None
+    if other_end and abs((date.fromisoformat(other_end) - date.fromisoformat(c["end"])).days) > 180:
+        other_end = None  # another year or another period: a misreading, not a different deadline
+    same_day = not c.get("end") or pl.get("solicitud_fin") == c["end"]
     start = pl.get("solicitud_inicio") or c.get("start")
     budget = q.get("presupuesto_total") or c.get("budget")
 
@@ -155,7 +168,7 @@ def spain_call_html(c, x, money, fmt_date):
 
     st = '<span class="tag open">Abierta</span>' if c.get("open") else '<span class="tag fc">Próximamente</span>'
     facts = []
-    if end: facts.append(f"<span>Fin de solicitudes <b>{fd(end)}</b>{' · ' + e(pl['hora_fin']) if pl.get('hora_fin') else ''}</span>")
+    if end: facts.append(f"<span>Fin de solicitudes <b>{fd(end)}</b>{' · ' + e(pl['hora_fin']) if pl.get('hora_fin') and same_day else ''}</span>")
     if start and not c.get("open"): facts.append(f"<span>Apertura <b>{fd(start)}</b></span>")
     if budget: facts.append(f"<span>Presupuesto <b>{eur(budget)}</b></span>")
     if q.get("importe_maximo"): facts.append(f"<span>Ayuda máxima <b>{eur(q['importe_maximo'])}</b></span>")
@@ -188,8 +201,11 @@ def spain_call_html(c, x, money, fmt_date):
     if X.get("procedimiento"): rows.append(("Procedimiento", e(X["procedimiento"])))
     if rows:
         secs.append("<h2>Cuantía y plazos</h2><table class=\"kv\">" + "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in rows) + "</table>")
-    if X.get("atencion"):
-        secs.append("<h2>Puntos de atención</h2>" + ul(X["atencion"][:5]))
+    attention = list(X.get("atencion") or [])[:5]
+    if other_end:
+        attention.insert(0, f"La BDNS indica como fin de solicitudes el {fd(c['end'])}, pero el texto de la convocatoria da el {fd(other_end)}. Confirme la fecha con el organismo.")
+    if attention:
+        secs.append("<h2>Puntos de atención</h2>" + ul(attention))
     src = (f'Contenido extraído por Ullswater Investments del texto oficial ({e(x.get("docName") or "convocatoria")}) publicado en la BDNS. '
            if X else "") + "Compruebe siempre los requisitos y plazos en la convocatoria oficial antes de presentar la solicitud."
 

@@ -46,7 +46,7 @@ def rows(items, docs_url, pdf=False):
 LOGO = "data:image/svg+xml;base64," + __import__("base64").b64encode((Path(__file__).resolve().parent.parent / "scripts" / "fichas_assets" / "logo_white.svg").read_bytes()).decode()
 
 
-COLORS = ["#c9a227", "#4f7cff", "#22b07d", "#e46a4f", "#8b5cf6", "#0ea5e9"]
+COLORS = ["#c9a227", "#5c87ff", "#22b07d", "#e46a4f", "#9a70f7", "#0ea5e9"]  # all ≥ 4.5:1 with the dark figures of .stack
 ICON = {
     "target": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
     "crane": '<path d="M4 21V5h14M4 5l6 6M18 5v5M15 10h6M8 21h-4"/>',
@@ -546,7 +546,7 @@ td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}td.n{font-
 .now{position:absolute;top:-6px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#e46a4f;box-shadow:0 0 0 6px rgba(228,106,79,.22);z-index:2}
 .evl{display:none}
 main section.sec0{border-bottom:0;padding-top:34px}.sec0 h2{font-size:clamp(24px,3vw,30px);font-weight:900;letter-spacing:-.02em;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 20px}
-.stack{display:flex;height:60px;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(15,26,51,.10)}.stack div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:21px;min-width:0}
+.stack{display:flex;height:60px;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(15,26,51,.10)}.stack div{display:flex;align-items:center;justify-content:center;color:#0f1a33;font-weight:900;font-size:21px;min-width:0}
 .leg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}.leg div{background:var(--soft);border-radius:12px;padding:14px;border-top:5px solid}.leg b{display:block;font-size:14.5px;margin-bottom:4px}.leg span{font-size:13.5px;color:var(--muted);line-height:1.45}
 .lots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.lot{background:var(--bg);border-radius:14px;padding:16px;border:1px solid var(--line);box-shadow:0 2px 8px rgba(15,26,51,.04)}
 .lot .lk{font-size:12px;font-weight:800;color:#9a7a12;letter-spacing:.1em}.lot b{display:block;font-size:22px;font-weight:900;margin:4px 0 6px;white-space:nowrap}.lot .c{font-size:13px;color:var(--muted);line-height:1.4;min-height:54px}

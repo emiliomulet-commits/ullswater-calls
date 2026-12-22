@@ -6,7 +6,7 @@ built from the European Commission's Funding & Tenders Portal public search API 
 - `scripts/fetch_calls.py` — downloads open/forthcoming calls, drops calls whose deadlines have passed,
   writes `site/data/calls.json` and `site/data/stats.json`.
 - `scripts/build_site.py` — generates the static site (home, closing soon, one page per programme, sitemap).
-- `.github/workflows/update-calls.yml` — runs every Monday 05:00 UTC, commits fresh data and deploys to GitHub Pages.
+- `.github/workflows/update-calls.yml` — runs every day 05:07 UTC (backup 12:37), commits fresh data and deploys to GitHub Pages.
   Manual refresh: Actions → "Weekly update of EU funding calls" → Run workflow.
 
 ## For the main site (Google Sites)

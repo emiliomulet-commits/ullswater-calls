@@ -329,6 +329,9 @@ def rec(entry, today):
     return eid, upd, r
 
 
+STALE = timedelta(days=5)
+
+
 def get(url, retries=5):
     for attempt in range(retries):
         try:
@@ -459,7 +462,7 @@ def main():
     today = now.date().isoformat()
     CACHE.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
-    allrecs = {}
+    allrecs, newest_entry = {}, {}
     if RAW_F.exists():
         try:
             import gzip
@@ -498,6 +501,9 @@ def main():
             print(f"::warning::{name} feed failed ({e}); using the cache of the previous run")
         cache = {k: v for k, v in cache.items() if v.get("deadline", "") >= today}
         st["records"] = cache
+        newest_entry[name] = st.get("newest")
+        if st.get("newest") and now - datetime.fromisoformat(st["newest"]) > STALE:
+            print(f"::warning title=Stale source::{name}: the newest entry of the feed is from {st['newest'][:16]}; the source is not publishing")
         if not PROBE:
             cf.write_text(json.dumps(st, ensure_ascii=False), encoding="utf-8")
         for k, v in cache.items():
@@ -531,6 +537,7 @@ def main():
         "splitIntoLots": sum(1 for x in recs if (x.get("lots") or 0) > 1),
         "concessions": sum(1 for x in recs if x.get("concession")),
         "duplicatesDropped": dup,
+        "newestEntry": newest_entry,  # per feed; read by the daily monitor of ullswater-www (a feed can answer 200 and be stopped)
         "source": "Plataforma de Contratación del Sector Público (Ministerio de Hacienda), incl. plataformas autonómicas agregadas",
     }
     print(json.dumps({k: v for k, v in stats.items() if k not in ("provinces", "regionLevels")}, ensure_ascii=False, indent=1))

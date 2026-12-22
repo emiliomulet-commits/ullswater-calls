@@ -140,6 +140,53 @@ def fit(value, schema):
     return str(value) if isinstance(value, (int, float)) else ""
 
 
+LEAK = re.compile(r'</?(?:parameter|invoke)\b[^>]*>|</?(?:' + "|".join(SCHEMA["properties"]) + r')"?>')
+LEAK_OPEN = re.compile(r'<(?:parameter name=")?(' + "|".join(SCHEMA["properties"]) + r')"?>')
+
+
+def unleak(data):
+    """The model sometimes writes the next fields of the tool call inside a text field, e.g.
+    `...texto</objeto>\\n<parameter name="beneficiarios">["..."]`. The page then showed raw tags and the swallowed fields
+    were lost. Cut the field at the first tag and put each swallowed field back in its place (only if that field is empty)."""
+    if not isinstance(data, dict):
+        return data
+    out, found = {}, {}
+
+    def cut(text):
+        m = LEAK.search(text)
+        if not m:
+            return text
+        rest = text[m.start():]
+        opens = list(LEAK_OPEN.finditer(rest))
+        for i, o in enumerate(opens):
+            chunk = rest[o.end():opens[i + 1].start() if i + 1 < len(opens) else len(rest)]
+            found.setdefault(o.group(1), LEAK.sub("", chunk).strip())
+        return text[:m.start()].strip()
+
+    for k, v in data.items():
+        if isinstance(v, str):
+            out[k] = cut(v)
+        elif isinstance(v, list) and any(isinstance(i, str) and LEAK.search(i) for i in v):
+            items = []
+            for i in v:
+                i = cut(i) if isinstance(i, str) else i
+                # a whole list returned as text: '["a", "b"]'
+                parsed = fit(i, SCHEMA["properties"][k]) if isinstance(i, str) and i.startswith("[") and k in SCHEMA["properties"] else [i]
+                items += [p for p in parsed if p not in (None, "")]
+            out[k] = items
+        else:
+            out[k] = v
+    for k, text in found.items():
+        if text and (not out.get(k) or (isinstance(out[k], dict) and not any(out[k].values()))):
+            out[k] = fit(text, SCHEMA["properties"][k])
+    return out
+
+
+def shape(data):
+    """Extraction as stored and published: right types and no leaked tags."""
+    return unleak(fit(data, SCHEMA))
+
+
 def pick_doc(docs):
     def score(d):
         t = (d.get("desc", "") + " " + d.get("name", "")).lower()
@@ -226,7 +273,7 @@ def collect(key, state, store, live):
             if data is None or item["call"] not in live:
                 continue
             store[item["call"]] = {"doc": item["doc"], "docName": item.get("docName"), "model": msg.get("model") or b.get("model"),
-                                   "extracted": date.today().isoformat(), "data": fit(data, SCHEMA)}
+                                   "extracted": date.today().isoformat(), "data": shape(data)}
             u = msg.get("usage") or {}
             tin += u.get("input_tokens", 0) + u.get("cache_read_input_tokens", 0) + u.get("cache_creation_input_tokens", 0)
             tout += u.get("output_tokens", 0)
@@ -279,7 +326,7 @@ def main():
         return
     calls = json.loads(SPAIN.read_text(encoding="utf-8")).get("calls", [])
     live = {c["id"] for c in calls}
-    store = {k: {**v, "data": fit(v.get("data"), SCHEMA)} for k, v in load(OUT, {}).items() if k in live}  # drop calls that are no longer published
+    store = {k: {**v, "data": shape(v.get("data"))} for k, v in load(OUT, {}).items() if k in live}  # drop calls that are no longer published
     state = load(STATE, {"batches": [], "done": []})
 
     recover(key, state)
