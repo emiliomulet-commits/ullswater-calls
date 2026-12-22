@@ -1,6 +1,6 @@
 // Panel: navegación, filtros cruzados y vistas generales
 {
-const NAV = [['panorama', 'Panorama'], ['convocatorias', 'Convocatorias'], ['comparativa', 'Comparativa'], ['calendario', 'Calendario'], ['perfiles', 'Por perfil'], ['seleccion', 'Mi selección'], ['metodo', 'Método']];
+const NAV = [['panorama', 'Panorama'], ['convocatorias', 'Convocatorias'], ['recomendador', 'Recomendador'], ['comparativa', 'Comparativa'], ['calendario', 'Calendario'], ['perfiles', 'Por perfil'], ['seleccion', 'Mi selección'], ['metodo', 'Método']];
 const app = document.getElementById('app'), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 let NUEVAS = [], AL = '', F = [], P = {}, porSlug = {}, porIdx = {}, sel = mem.get('sel', []), vista = '';
 const VACIO = { q: '', g: '', fam: '', dias: '', mes: '', inv: false, noe: false, cer: false, orden: 'cierra', asc: true, modo: 'tabla', horiz: '120', pesos: [1, 1, 1, 1, 1] };
@@ -30,6 +30,7 @@ const vacio = '<div class="vac"><b>Ninguna convocatoria cumple estos filtros.</b
 const marcaH = (v, t = v) => `<span class="hm h${Math.max(1, Math.min(5, Math.round(v)))}">${t}</span>`;
 
 const VG = {
+  recomendador: () => recomendador(F),
   panorama() {
     const x = filtra(), n40 = x.filter(f => quedan(f) <= 40).length, m = filtra('mes'), g = filtra('g'), fa = filtra('fam');
     const meses = [...new Set(['2026-12', ...Array.from({ length: 12 }, (_, i) => `2027-${String(i + 1).padStart(2, '0')}`), '2028'])];
@@ -134,11 +135,11 @@ function actualiza(c) {
   NUEVAS = [...pc.values()].filter(x => !x.deadline || x.deadline >= hoy); AL = String(c.updated || '').slice(0, 10);
   if (/^\d{4}-\d\d-\d\d$/.test(AL)) document.getElementById('fecha').firstChild.textContent = `Fechas y novedades del portal europeo a ${fd(D(AL))}. Fichas redactadas el 22 de diciembre de 2026. Las valoraciones son análisis propio y no sustituyen a la guía oficial de cada convocatoria.`;
 }
-const novedades = () => NUEVAS.length ? `<div class="st"><h2>${NUEVAS.length} ${NUEVAS.length === 1 ? 'convocatoria nueva' : 'convocatorias nuevas'} en el portal, aún sin ficha</h2><p>No cuentan en las cifras del panel ni responden a los filtros.</p><div class="scroll"><table><thead><tr><th>Proyecto</th><th>Convocatoria</th><th>Cierre</th><th class="r">Presupuesto</th></tr></thead><tbody>${NUEVAS.map(x => `<tr><td>${esc(x.call)}</td><td><a href="https://calls.ullswaterinvestments.com/call/${encodeURIComponent(x.slug)}/">${esc(x.title)}</a></td><td class="r">${/^\d{4}-\d\d-\d\d$/.test(x.deadline || '') ? fd(D(x.deadline)) : 'Sin fecha'}</td><td class="r">${typeof x.budget === 'number' && x.budget ? eur(x.budget) : 'Por confirmar'}</td></tr>`).join('')}</tbody></table></div></div>` : '';
+const novedades = () => NUEVAS.length ? `<div class="st"><h2>${NUEVAS.length} ${NUEVAS.length === 1 ? 'convocatoria nueva' : 'convocatorias nuevas'} en el portal, aún sin ficha</h2><p>No cuentan en las cifras del panel ni responden a los filtros.</p><div class="scroll"><table><thead><tr><th>Proyecto</th><th>Convocatoria</th><th>Cierre</th><th class="r">Presupuesto</th></tr></thead><tbody>${NUEVAS.map(x => `<tr><td>${esc(x.call)}</td><td><a href="https://calls.ullswaterinvestments.com/call/${encodeURIComponent(x.slug)}/">${esc(x.title)}</a><div><button class="btn b2" data-asesor="ficha" data-c="${esc(x.slug)}" data-n="${esc(x.call)}">Crear la ficha con el asesor</button></div></td><td class="r">${/^\d{4}-\d\d-\d\d$/.test(x.deadline || '') ? fd(D(x.deadline)) : 'Sin fecha'}</td><td class="r">${typeof x.budget === 'number' && x.budget ? eur(x.budget) : 'Por confirmar'}</td></tr>`).join('')}</tbody></table></div></div>` : '';
 const trae = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
 Promise.all([trae('data/fichas.json'), trae('data/panorama.json'), trae('data/portal.json').catch(() => null)]).then(([a, b, c]) => {
   F = a; P = b; actualiza(c); const pas = Math.max(0, dias(CORTE, HOY));
   F.forEach(f => { const t = f.ull.s[3]; t[2] = vivo(t[2], pas) ?? 'La fecha que se valoró ya ha pasado'; f.cal.t = vivo(f.cal.t, pas) ?? 'Calendario de la convocatoria'; });
-  F.forEach(f => { porSlug[f.slug] = f; porIdx[f.idx] = f; f.busca = plano(JSON.stringify(f)); }); sel = sel.filter(s => porSlug[s]); pinta();
+  F.forEach(f => { porSlug[f.slug] = f; porIdx[f.idx] = f; f.busca = plano(JSON.stringify(f)); }); sel = sel.filter(s => porSlug[s]); activaPerfil(F); iniciaAsesor(F, porSlug); pinta();
 }).catch(x => { document.getElementById('carga').textContent = 'No se han podido cargar los datos. Recargue la página. (' + x.message + ')'; });
 }

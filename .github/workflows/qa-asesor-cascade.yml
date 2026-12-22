@@ -1,0 +1,36 @@
+name: Prueba del asesor virtual de cascade funding
+
+# Ocho preguntas fijas al asesor de /cascade-board/ (qa/asesor_cascade.py), después de cada despliegue del chat y a mano.
+on:
+  workflow_run:
+    workflows: ["Deploy the ullswater-ai Worker (chat assistant, AI pre-check, Fund Finder search)"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qa-asesor-cascade
+  cancel-in-progress: true
+
+jobs:
+  prueba:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Preguntar al asesor
+        env:
+          QA_KEY: ${{ secrets.QA_KEY }}
+        run: |
+          python qa/asesor_cascade.py --salida qa/salida || rc=$?
+          cat qa/salida/asesor_cascade.md >> "$GITHUB_STEP_SUMMARY" || true
+          exit ${rc:-0}
+      - name: Mostrar las respuestas en el registro
+        if: always()
+        run: cat qa/salida/asesor_cascade.md

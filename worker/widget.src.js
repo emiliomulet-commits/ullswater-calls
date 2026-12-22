@@ -1,6 +1,6 @@
 /* "Asistente de ayudas" chat widget for the Ullswater network. Served by the Worker at /widget.js.
    Embed: <script src="https://api.ullswaterinvestments.com/widget.js" defer data-site="www"></script>
-   data-site: www | calls | tenders | news | events | project | erasmus-youth (its own advisor: name, greeting and questions in YA) (suggested questions); language from a /es/, /it/ or /pt/ path or <html lang> (es, it, pt; anything else is English).
+   data-site: www | calls | tenders | news | events | project | erasmus-youth, cascade-board (their own advisors: name, greeting and questions below) (suggested questions); language from a /es/, /it/ or /pt/ path or <html lang> (es, it, pt; anything else is English).
    No backtick strings or dollar-brace sequences in this file: it is embedded in the Worker as String.raw. */
 (function () {
   if (window.__uaaLoaded) return; window.__uaaLoaded = 1;
@@ -78,6 +78,17 @@
         q: ['Which call fits us best?', 'Which consortium does European Youth Together need?', 'How is a proposal scored?', 'What must we do before 2 March?'] } }[lang === 'es' ? 'es' : 'en'];
     T.name = YA.name; T.open = YA.open; T.ai = YA.ai; T.hi = YA.hi; T.q[site] = YA.q;
   }
+  // Cascade Funding Intelligence Board: the widget is its "Asesor virtual". The page adds what is on screen to each question
+  // (window.UAA_PAGE returns {ficha, profile, questions}) and its download buttons (event «uaa-answer» after each answer).
+  if (site === 'cascade-board') {
+    T.name = 'Asesor virtual'; T.open = 'Asesor virtual'; T.ai = 'Está hablando con un asesor de IA.'; T.ph = 'Pregunte o pida un documento…';
+    T.hi = 'Hola. Conozco las 94 fichas del panel. Puedo explicarle una convocatoria, ver si su organización encaja, ayudarle a preparar la propuesta o redactar un análisis que podrá descargar en Word o PDF.';
+    T.busy = 'El asesor está ocupado. Inténtelo de nuevo.'; T.cut = 'La respuesta se interrumpió. Inténtelo de nuevo.'; T.rel = 'Para seguir';
+    T.foot = 'La IA puede equivocarse: compruebe siempre la guía oficial. Las preguntas y respuestas se guardan de forma anónima 12 meses; no incluya datos personales ni confidenciales.';
+    T.q[site] = ['¿Qué ayudas pagan el 100 % a una pyme?', '¿Qué cierra antes del 31 de enero?', '¿Cómo se prepara una propuesta de cascade funding?'];
+  }
+  function onpage() { var x = null; try { x = window.UAA_PAGE && window.UAA_PAGE(); } catch (e) {} return x || {}; }
+  function answered(box, text, stop) { try { document.dispatchEvent(new CustomEvent('uaa-answer', { detail: { box: box, text: text, stop: stop } })); } catch (e) {} }
   // page context (grant pages of /es/ayudas/): {"tipo":"ayuda","id","titulo","sugeridas":[...]} in <script type="application/json" id="uaa-ctx">
   var CTX = null; try { var ce = document.getElementById('uaa-ctx'); if (ce) CTX = JSON.parse(ce.textContent); } catch (e) { CTX = null; }
   if (CTX && CTX.tipo === 'ayuda') T.hi = lang === 'es' ? 'Pregúntame lo que quieras sobre esta ayuda: quién puede pedirla, qué gastos cubre, cuánto puedes recibir o cómo se solicita. Respondo con sus documentos oficiales.'
@@ -302,12 +313,13 @@
     add(esc(T.hi));
     var s = document.createElement('div'); s.id = 'uaa-s';
     var path = location.pathname.replace(/^\/es\//, '/'), kind = site === 'calls' && /^\/call\//.test(path) ? 'call' : site === 'tenders' && /^\/(tender|licitacion)\//.test(path) ? 'tender' : site === 'news' && /^\/\d{4}\/\d{2}\/[^/]+/.test(path) ? 'article' : site === 'events' && /^\/events\/[^/]+/.test(path) ? 'event' : site;
-    var qs = CTX && CTX.sugeridas && CTX.sugeridas.length ? CTX.sugeridas.slice(0, 4) : (T.q[kind] || T.q[site] || T.q.www);
+    var own = onpage().questions;
+    var qs = own && own.length ? own.slice(0, 5) : CTX && CTX.sugeridas && CTX.sugeridas.length ? CTX.sugeridas.slice(0, 4) : (T.q[kind] || T.q[site] || T.q.www);
     qs.forEach(function (q) { var x = document.createElement('button'); x.type = 'button'; x.textContent = q; x.onclick = function () { inp.value = q; s.remove(); ask(); }; s.appendChild(x); });
     m.appendChild(s);
   }
   if (H.length) {
-    H.forEach(function (x) { add(x.role === 'user' ? esc(x.content) : fmt(x.content), x.role === 'user'); });
+    H.forEach(function (x) { var d = add(x.role === 'user' ? esc(x.content) : fmt(x.content), x.role === 'user'); if (x.role !== 'user') answered(d, x.content); });
     var c = document.createElement('button'); c.type = 'button'; c.textContent = T.fresh;
     c.style.cssText = 'margin-top:8px;background:none;border:0;color:#6b7280;font-size:12px;text-decoration:underline;cursor:pointer';
     c.onclick = function () { H = []; save(); newSid(); m.innerHTML = ''; intro(); }; m.appendChild(c);
@@ -315,7 +327,7 @@
   f.onsubmit = function (e) { e.preventDefault(); ask(); };
   // API for buttons on the page (e.g. «Pregunta a la IA sobre esta ayuda»): UAA.ask(question) opens the chat and asks it
   // UAA.ask(question, {wide: 1, topic: 1}): wide = larger panel (home hero); topic = one of the 20 key topics of the home page (answer may come from the Worker cache)
-  window.UAA = { open: function () { toggle(true); }, ask: function (q, o) { o = o || {}; if (o.wide) wide = 1; toggle(true); inp.value = String(q || '').slice(0, 1000); topicQ = o.topic ? inp.value.trim() : ''; if (!busy) ask(); } };
+  window.UAA = { open: function () { toggle(true); }, refresh: function () { if (!H.length && !busy) { m.innerHTML = ''; intro(); } }, ask: function (q, o) { o = o || {}; if (o.wide) wide = 1; toggle(true); inp.value = String(q || '').slice(0, 1000); topicQ = o.topic ? inp.value.trim() : ''; if (!busy) ask(); } };
   var pending = window.UAA_Q || []; window.UAA_Q = { push: function (x) { if (x && x.push) window.UAA.ask(x[0], x[1]); else window.UAA.ask(x); } };
   if (pending.length) setTimeout(function () { window.UAA_Q.push(pending[pending.length - 1]); }, 0);
   else if (TAB) toggle(true);
@@ -361,13 +373,13 @@
       else if (!gone) { gone = 1; clearInterval(wt); fi.style.width = '100%'; ht = setTimeout(function () { stx.style.display = 'none'; }, 450); }
       m.scrollTop = m.scrollHeight;
     }
-    function end() { var d = done; done = 0; if (!d) return; busy = 0; shown = txt.length; paint(); if (d.sources) box.insertAdjacentHTML('beforeend', src(d.sources)); sugg(box, d.suggest); H.push({ role: 'assistant', content: txt }); save(); m.scrollTop = m.scrollHeight; }
+    function end() { var d = done; done = 0; if (!d) return; busy = 0; shown = txt.length; paint(); if (d.sources) box.insertAdjacentHTML('beforeend', src(d.sources)); sugg(box, d.suggest); H.push({ role: 'assistant', content: txt }); save(); answered(box, txt, d.stop); m.scrollTop = m.scrollHeight; }
     function fin(d) { status(''); done = d || {}; if (shown >= txt.length) { if (raf) cancelAnimationFrame(raf); raf = 0; end(); } else kick(); }
     function fail(msg) { busy = 0; H.pop(); status(''); done = {}; if (raf) cancelAnimationFrame(raf); raf = 0; shown = txt.length; if (txt) { paint(); box.insertAdjacentHTML('beforeend', '<div style="color:#b91c1c;font-size:12px;margin-top:6px">' + esc(msg) + '</div>'); } else box.textContent = msg; }
     var hist = H.slice(-10); H.push({ role: 'user', content: q });
     var isTopic = q === topicQ; topicQ = '';
     fetch(API + '/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ q: q, history: hist, sid: SID, stream: true, topic: (isTopic && !hist.length) ? 1 : undefined, page: { host: location.host, path: location.pathname, title: document.title.slice(0, 160), lang: lang, site: site } }) })
+      body: JSON.stringify({ q: q, history: hist, sid: SID, stream: true, topic: (isTopic && !hist.length) ? 1 : undefined, page: { host: location.host, path: location.pathname, title: document.title.slice(0, 160), lang: lang, site: site, ficha: onpage().ficha, profile: onpage().profile } }) })
       .then(function (r) {
         var ct = r.headers.get('Content-Type') || '';
         if (ct.indexOf('event-stream') < 0 || !r.body || !window.TextDecoder) return r.json().then(function (d) { if (d.error) return fail(d.error); txt = d.answer || ''; fin(d); });
