@@ -137,7 +137,8 @@ function actualiza(c) {
 }
 const novedades = () => NUEVAS.length ? `<div class="st"><h2>${NUEVAS.length} ${NUEVAS.length === 1 ? 'convocatoria nueva' : 'convocatorias nuevas'} en el portal, aún sin ficha</h2><p>No cuentan en las cifras del panel ni responden a los filtros.</p><div class="scroll"><table><thead><tr><th>Proyecto</th><th>Convocatoria</th><th>Cierre</th><th class="r">Presupuesto</th></tr></thead><tbody>${NUEVAS.map(x => `<tr><td>${esc(x.call)}</td><td><a href="https://calls.ullswaterinvestments.com/call/${encodeURIComponent(x.slug)}/">${esc(x.title)}</a><div><button class="btn b2" data-asesor="ficha" data-c="${esc(x.slug)}" data-n="${esc(x.call)}">Crear la ficha con el asesor</button></div></td><td class="r">${/^\d{4}-\d\d-\d\d$/.test(x.deadline || '') ? fd(D(x.deadline)) : 'Sin fecha'}</td><td class="r">${typeof x.budget === 'number' && x.budget ? eur(x.budget) : 'Por confirmar'}</td></tr>`).join('')}</tbody></table></div></div>` : '';
 const trae = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
-Promise.all([trae('data/fichas.json'), trae('data/panorama.json'), trae('data/portal.json').catch(() => null)]).then(([a, b, c]) => {
+Promise.all([trae('data/fichas.json'), trae('data/panorama.json'), trae('data/portal.json').catch(() => null), trae('data/videos.json').catch(() => null)]).then(([a, b, c, v]) => {
+  if (v && v.base && v.v) VIDEOS = v;
   F = a; P = b; actualiza(c); const pas = Math.max(0, dias(CORTE, HOY));
   F.forEach(f => { const t = f.ull.s[3]; t[2] = vivo(t[2], pas) ?? 'La fecha que se valoró ya ha pasado'; f.cal.t = vivo(f.cal.t, pas) ?? 'Calendario de la convocatoria'; });
   F.forEach(f => { porSlug[f.slug] = f; porIdx[f.idx] = f; f.busca = plano(JSON.stringify(f)); }); sel = sel.filter(s => porSlug[s]); activaPerfil(F); iniciaAsesor(F, porSlug); pinta();

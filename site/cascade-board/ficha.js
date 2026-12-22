@@ -10,8 +10,11 @@ function cuenta(f) {
   const a = D(f.abre), c = D(f.cierra), n = Math.max(dias(a, c), 1), p = Math.min(100, Math.max(0, dias(a, HOY) / n * 100)), r = dias(HOY, c);
   return `<div class="cd"><b>${r < 0 ? 'Plazo cerrado' : a > HOY ? `Abre en ${dias(HOY, a)} días` : r === 0 ? 'Cierra hoy' : `Quedan ${r} días`}</b><div class="bar"><i style="width:${p}%"></i></div><div class="cdx"><span>Apertura: ${fd(a)}</span><span>Cierre: ${fd(c)}</span></div></div>`;
 }
+// Vídeo de tres minutos de la convocatoria: data/videos.json dice qué fichas lo tienen (los archivos los sirve el Worker ullswater-videos)
+let VIDEOS = { base: '', v: {} };
+const video = f => { const v = VIDEOS.v[f.slug], u = VIDEOS.base + f.slug; return v ? `<figure class="vid"><video controls playsinline preload="none" crossorigin="anonymous" poster="${esc(u)}.jpg" aria-label="Vídeo de la convocatoria ${esc(f.acr)}"><source src="${esc(u)}.mp4" type="video/mp4"><track kind="captions" src="${esc(u)}.vtt" srclang="es" label="Español"></video><figcaption>La convocatoria en ${esc(v.dur)} minutos, con subtítulos. Datos a ${fd(D(v.fecha))}. Locución generada con IA.</figcaption></figure>` : ''; };
 const V = {
-  resumen: f => fig(kpis(f.kpi.map(k => kpiVivo(f, k))) + cuenta(f), 'La convocatoria en cuatro cifras y su cuenta atrás.', f.kf || '[F1]')
+  resumen: f => video(f) + fig(kpis(f.kpi.map(k => kpiVivo(f, k))) + cuenta(f), 'La convocatoria en cuatro cifras y su cuenta atrás.', f.kf || '[F1]')
     + `<div class="c2"><div class="st"><h2>Lo esencial</h2>${f.esencial.map(x => `<p>${e(x)}</p>`).join('')}${box('Para quién es', f.para)}</div><div class="st"><h2>Datos clave</h2>${kv([['Convocatoria', f.nombre], ['Proyecto de origen', f.proy], ['Programa', f.prog], ['Topic', f.topic], ['Acuerdo de subvención', f.ga], ['Cierre', f.cierre_txt], ['Modelo', f.modelo], ['Duración', f.dur]])}</div></div>`
     + fig(`<div class="vz">${f.ull.s.map(([a, k, b]) => `<div data-tip="${esc(b)}"><b>${e(a)}</b>${dots(k)}</div>`).join('')}</div>`, 'Valoración Ullswater de 1 a 5. Pase el cursor por cada criterio para ver el motivo.', 'análisis propio'),
   origen: f => { const o = f.origen, ab = D(f.abre), ci = D(f.cierra); let g = '';

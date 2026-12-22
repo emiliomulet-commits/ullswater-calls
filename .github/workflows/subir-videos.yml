@@ -1,0 +1,45 @@
+name: Upload the call videos (branch videos-cola) and deploy the ullswater-videos Worker
+
+# The branch videos-cola holds only the batch being uploaded (cola/<slug>.mp4, .jpg, .vtt), never main: the videos are too heavy for the site.
+on:
+  push:
+    branches: [videos-cola]
+
+concurrency:
+  group: subir-videos
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --silent --no-save wrangler@4
+      - name: Bucket
+        run: npx wrangler r2 bucket info ullswater-videos-convocatorias || npx wrangler r2 bucket create ullswater-videos-convocatorias
+      - name: Deploy the Worker
+        run: npx wrangler deploy --config worker-videos/wrangler.toml
+      - name: Upload
+        run: |
+          for f in cola/*; do
+            case "$f" in *.mp4) t=video/mp4;; *.jpg) t=image/jpeg;; *.vtt) t="text/vtt; charset=utf-8";; *) continue;; esac
+            npx wrangler r2 object put "ullswater-videos-convocatorias/$(basename "$f")" --file "$f" --content-type "$t" --remote
+          done
+      - name: Check every file is served, with byte ranges
+        run: |
+          sleep 10
+          u=https://ullswater-videos.emilio-mulet-b52.workers.dev
+          for f in cola/*; do
+            n=$(basename "$f"); s=$(stat -c %s "$f")
+            r=$(curl -fsS -D - -o /tmp/x -H 'Range: bytes=0-99' "$u/$n" | tr -d '\r' | grep -i '^content-range')
+            echo "$n $r"; echo "$r" | grep -q "/$s$"
+          done
