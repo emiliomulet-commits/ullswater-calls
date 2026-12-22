@@ -1155,10 +1155,11 @@ async function searchErasmusYouth(a, env, advisor) {
     const ACT = { EYT: /^EYT$/, CB: /^CB-/, ENGO: /^ENGO$/, KA220: /^KA220/ };
     const cc = String(a.country || "").toUpperCase().replace("GR", "EL"), act = ACT[a.action];
     const ok = p => (!cc || p.n === cc) && (!act || act.test(p.a)) && (!a.year || p.y === String(a.year)) && (!a.good_practice || p.b);
-    const all = kb.projects.filter(ok), ranked = q ? yRank(kb.ixProjects, q).map(x => x.ref).filter(ok) : all;
-    const list = q ? ranked : [...all].sort((x, y) => y.y.localeCompare(x.y) || y.e - x.e);
+    const all = kb.projects.filter(ok), ranked = q ? yRank(kb.ixProjects, q).map(x => x.ref).filter(ok) : [];
+    const rest = all.filter(p => !ranked.includes(p)).sort((x, y) => y.y.localeCompare(x.y) || y.e - x.e);
+    const list = cc || act || a.year || a.good_practice || !q ? [...ranked, ...rest] : ranked; // with filters, the query only sets the order
     return { dataset: "400 centralised youth projects funded 2014-2026 (all EYT; Capacity Building, ENGO and a sample of KA220). Source: Erasmus+ Project Results Platform, 20/12/2026",
-      matching_filters: all.length, matching_query: q ? ranked.length : undefined, total_grant_eur: all.reduce((s, p) => s + p.e, 0),
+      matching_filters: all.length, matching_query_words: q ? ranked.length : undefined, note: "matching_filters is the count of projects for the filters; the list is cut by limit.", total_grant_eur: all.reduce((s, p) => s + p.e, 0),
       projects: list.slice(0, Math.min(a.limit || 8, 15)).map(p => ({ title: p.t, year: p.y, action: p.a, coordinator: p.c, country: p.n, grant_eur: p.e, partners: +p.s || undefined, countries: +p.p || undefined,
         good_practice: p.b || undefined, themes: p.g, url: p.u })) };
   }
