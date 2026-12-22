@@ -186,6 +186,22 @@ def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
+BOARD_LINK = ('<div class="actions"><a class="btn" href="/cascade-board/" hreflang="es">Cascade Funding Intelligence Board (in Spanish)</a></div>')
+
+
+def cascade_board(calls, upd):
+    """/cascade-board/ (static page, in Spanish, with an analysis of each cascade call): refresh the small file it reads
+    for new deadlines, withdrawn calls and new calls. The page itself is not generated here. Returns its path, or None."""
+    d = SITE / "cascade-board"
+    if not (d / "index.html").exists():
+        return None
+    rows = [{"n": c["url"].rstrip("/").split("/")[-1], "slug": slug(c["id"]), "call": c.get("call") or "", "title": c["title"],
+             "deadline": c.get("deadline"), "budget": c.get("budget")} for c in calls if c["kind"] == "cascade"]
+    (d / "data").mkdir(exist_ok=True)
+    (d / "data" / "portal.json").write_text(json.dumps({"updated": upd.isoformat(), "calls": rows}, ensure_ascii=False), encoding="utf-8")
+    return "/cascade-board/"
+
+
 def label(code, full):
     return PROG_LABELS.get(code) or re.sub(r"\s*\([^)]*\)\s*$", "", full or code) or code
 
@@ -559,11 +575,14 @@ def main():
     # Thematic pages (replace the old www.ullswaterinvestments.com/calls/* pages)
     themes = theme_pages.build(calls, upd.year)
     tiles = ""
+    cfib = cascade_board(calls, upd)
+    if cfib:
+        urls.append(cfib)
     for tslug, ttitle, short, intro, old, tc in themes:
         to = sum(1 for c in tc if c["status"] == "open")
         tiles += f'<a class="tile" href="/theme/{tslug}/"><b>{escape(short)}</b><span>{len(tc)} calls · {to} open</span><small>{escape(intro)}</small></a>'
         h = f"""<main><section class="hero"><div class="wrap"><div class="crumbs"><a href="/">All calls</a> › <a href="/theme/">Themes</a> › {escape(short)}</div><p class="kicker">Theme · updated {upd_s}</p>
-<h1>{escape(ttitle)}</h1><p class="lead">{escape(intro)} {to} open and {len(tc) - to} forthcoming, from the EU Funding &amp; Tenders Portal.</p>{theme_links(tslug)}</div></section>"""
+<h1>{escape(ttitle)}</h1><p class="lead">{escape(intro)} {to} open and {len(tc) - to} forthcoming, from the EU Funding &amp; Tenders Portal.</p>{BOARD_LINK if cfib and tslug == 'cascade-funding' else ''}{theme_links(tslug)}</div></section>"""
         d = SITE / "theme" / tslug
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(page(f"{ttitle}: {to} open, {len(tc) - to} forthcoming | Ullswater Investments",
@@ -696,6 +715,7 @@ def main():
 - [Calls closing in the next 30 days]({BASE}/closing-soon/)
 - [Calls by theme]({BASE}/theme/): """ + ", ".join(f"[{t[2]}]({BASE}/theme/{t[0]}/)" for t in themes) + f"""
 - [Fund Finder: match a project description to calls]({BASE}/finder/)
+- [Cascade Funding Intelligence Board (in Spanish): analysis, comparison and calendar of cascade-funding calls]({BASE}/cascade-board/)
 - [AI pre-check of a project idea against a call]({BASE}/review/)
 - [Partner board]({BASE}/partners/) · [Directory]({BASE}/directory/) · [Tools]({BASE}/tools/)
 - [Spain: national and regional R&D and industry calls]({BASE}/spain/)

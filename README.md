@@ -20,6 +20,11 @@ python3 scripts/fetch_calls.py && python3 scripts/build_site.py
 python3 -m http.server -d site 8000
 ```
 
+## Cascade Funding Intelligence Board (Dec 2026)
+`site/cascade-board/` is a static, hand-kept page in Spanish: an interactive version of the PDF "Fichas de cascade funding" (94 calls analysed on 22 Dec 2026).
+- `data/fichas.json` and `data/panorama.json` hold the analysis; they are exported from the PDF engine (project files, `cascade/portal/exporta_datos.py`), not written by the daily build.
+- `scripts/build_site.py` (`cascade_board`) writes `data/portal.json` on every run. With it the page moves a deadline when the EU portal extends it or opens a new cut-off, flags calls that left the portal, and lists new calls that have no analysis yet.
+
 ## Partner matching
 - `scripts/partners.py` — ranks organisations with a track record for each call from CORDIS open data
   (Horizon Europe + H2020, organisation level only) and derives a typical consortium. CORDIS is cached per month.
