@@ -125,7 +125,7 @@ def ring(days, span, size=84):
     return (f'<svg class="ring" width="{size}" height="{size}" viewBox="0 0 84 84" aria-hidden="true"><circle r="{r}" cx="42" cy="42" fill="none" stroke="#e8ebf2" stroke-width="8"/>'
             f'<circle r="{r}" cx="42" cy="42" fill="none" stroke="{col}" stroke-width="8" stroke-linecap="round" stroke-dasharray="{c * frac:.1f} {c:.1f}" transform="rotate(-90 42 42)"/>'
             f'<text x="42" y="47" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="22" fill="{NAVY}">{days}</text>'
-            f'<text x="42" y="60" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#6b7489">{"día" if days == 1 else "días"}</text></svg>')
+            f'<text x="42" y="60" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#5f687c">{"día" if days == 1 else "días"}</text></svg>')
 
 
 def gauge(opportunity, w=180):
@@ -151,7 +151,7 @@ def donut(crit, total, size=150, stroke=22):
         off += L
     return (f'<svg class="donut" width="{size}" height="{size}" viewBox="0 0 {size} {size}" aria-hidden="true">{"".join(segs)}'
             f'<text x="{size / 2}" y="{size / 2 + 4}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="{size * .19:.0f}" fill="{NAVY}">{total:g}</text>'
-            f'<text x="{size / 2}" y="{size / 2 + 20}" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#6b7489">puntos</text></svg>')
+            f'<text x="{size / 2}" y="{size / 2 + 20}" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#5f687c">puntos</text></svg>')
 
 
 def pts_list(m):
@@ -558,7 +558,7 @@ def pdf(f, idx, rules=None, comp=None):
 
 # ---------------------------------------------------------------- CSS: shared components, then each layout
 
-TOKENS = "--navy:#14254d;--navy2:#0d1a38;--gold:#c9a646;--gold2:#e9c75a;--ink:#1a2233;--mut:#6b7489;--line:#e6e9f0;--bg:#f3f5f9;--card:#fff;--r:#b42318;--rb:#fdecea;--y:#8a5a00;--yb:#fdf4dc;--g:#16794a;--gb:#eaf7f0"
+TOKENS = "--navy:#14254d;--navy2:#0d1a38;--gold:#c9a646;--gold2:#e9c75a;--ink:#1a2233;--mut:#5f687c;--line:#e6e9f0;--bg:#f3f5f9;--card:#fff;--r:#b42318;--rb:#fdecea;--y:#8a5a00;--yb:#fdf4dc;--g:#16794a;--gb:#eaf7f0"
 
 COMP = """
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px rgba(16,32,63,.04);min-width:0}
@@ -581,7 +581,7 @@ COMP = """
 .tl{display:grid;padding-top:4px}.tp:after{content:"";position:absolute;top:5px;left:50%;width:100%;height:3px;background:#e2e6ee}.tp:last-child:after{display:none}
 .tp{position:relative;text-align:center;font-size:12px;color:var(--mut);padding:0 4px;line-height:1.35}
 .tp:before{content:"";display:block;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--navy);margin:0 auto 8px;position:relative;z-index:1}
-.tp b{display:block;color:var(--ink);font-size:12.5px;margin-bottom:2px}.tp.past:before{background:var(--navy)}.tp.past{opacity:.6}.tp.end:before{border-color:#e0662f;background:#e0662f}.tp.end b{color:#c2410c}
+.tp b{display:block;color:var(--ink);font-size:12.5px;margin-bottom:2px}.tp.past:before{background:var(--navy)}.tp.past{opacity:.92}.tp.end:before{border-color:#e0662f;background:#e0662f}.tp.end b{color:#c2410c}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stats div{background:var(--bg);border-radius:12px;padding:12px}.stats b{display:block;font-size:24px;font-weight:800;color:var(--navy)}.stats span{font-size:12.5px;color:var(--mut)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.chip{background:#eef1f7;border-radius:99px;padding:5px 11px;font-size:12.5px;color:var(--navy);font-weight:500}
 .routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.route{border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:11px 13px;font-size:13px}
@@ -644,20 +644,20 @@ WEB = """
 .fb .askb .ask{display:flex;gap:8px}.fb .askb input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:11px;font:14px Inter,sans-serif}.fb .askb button[type=submit]{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:0 14px;font-weight:700;cursor:pointer}
 .fb .askb .achips{display:flex;flex-direction:column;gap:6px;margin-top:10px}.fb .askb .achip{text-align:left;background:var(--bg);border:0;border-radius:9px;padding:9px 11px;font:13px Inter,sans-serif;color:var(--navy);cursor:pointer}
 @media(max-width:1100px){.fb .fb-grid{grid-template-columns:minmax(0,1fr) 320px}.fb .sim{grid-template-columns:1fr}}
-@media(max-width:980px){.fb .fb-grid{grid-template-columns:1fr;padding-bottom:84px}
+@media(max-width:980px){.fb .fb-grid{grid-template-columns:minmax(0,1fr);padding-bottom:84px}
  .fb .adv{position:fixed;left:10px;right:10px;bottom:10px;top:auto;z-index:50;border-radius:16px;max-height:82vh;display:flex;flex-direction:column}
  .fb .advh{cursor:pointer}.fb .chev{display:block;transition:transform .2s}.fb .adv .advb{display:none;overflow:auto}.fb .adv.open .advb{display:block}.fb .adv.open .chev{transform:rotate(180deg)}}
 @media(max-width:700px){.fb .fb-head{padding:14px 14px 8px}.fb .fb-grid{padding:4px 12px 84px}.fb h1{font-size:23px}.fb .hrow{display:block}.fb .btns{margin-top:12px;flex-wrap:wrap}.fb .btns .btn{flex:1;text-align:center;padding:10px}
- .fb .cards{grid-template-columns:1fr 1fr;gap:10px}.fb .span2,.fb .span4{grid-column:span 2}.fb .card{padding:14px}.fb .kp{flex-direction:column;align-items:flex-start;gap:6px}.fb .kp b{font-size:20px}.fb .kpi .ring{width:58px;height:58px}
-.fb .pts{flex-direction:column}.fb .risk,.fb .envs,.fb .memg,.fb .stats{grid-template-columns:1fr}.fb .row{grid-template-columns:1fr;gap:2px}
+ .fb .cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.fb .cards>*,.fb .chk span{min-width:0;overflow-wrap:anywhere}.fb .tbl td:first-child{overflow-wrap:anywhere}.fb .pills .pill{white-space:normal}.fb .span2,.fb .span4{grid-column:span 2}.fb .card{padding:14px}.fb .kp{flex-direction:column;align-items:flex-start;gap:6px}.fb .kp b{font-size:20px}.fb .kpi .ring{width:58px;height:58px}
+.fb .pts{flex-direction:column}.fb .memg,.fb .stats{grid-template-columns:1fr}.fb .risk,.fb .envs{grid-template-columns:minmax(0,1fr)!important}.fb .row{grid-template-columns:1fr;gap:2px}
  .fb .tl{grid-template-columns:1fr!important;gap:0}.fb .tp:after{top:14px;left:6px;width:3px;height:100%}.fb .tp{text-align:left;display:grid;grid-template-columns:20px 70px 1fr;gap:8px;padding:5px 0}.fb .tp:before{margin:2px 0 0}.fb .tp b{margin:0}
  .fb .bar{grid-template-columns:1fr 70px 44px}.fb .lede{font-size:14.5px}}
 """
 
 PDF = """
 @page{size:A4;margin:13mm 12mm 15mm;background:#f3f5f9;
- @bottom-left{content:"Ullswater Investments · ficha de licitación · ullswaterinvestments.com";font:7pt Inter,sans-serif;color:#6b7489}
- @bottom-right{content:counter(page) " / " counter(pages);font:7pt Inter,sans-serif;color:#6b7489}}
+ @bottom-left{content:"Ullswater Investments · ficha de licitación · ullswaterinvestments.com";font:7pt Inter,sans-serif;color:#5f687c}
+ @bottom-right{content:counter(page) " / " counter(pages);font:7pt Inter,sans-serif;color:#5f687c}}
 @page :first{margin:0 0 15mm;background:#f3f5f9}
 html{%TOK%;font-family:Inter,sans-serif;color:var(--ink);font-size:9pt;line-height:1.4}body{margin:0}
 .pg{break-before:page}.pg.cover{break-before:auto}.pg.soft{break-before:auto;margin-top:6mm}.chap{break-after:avoid}
