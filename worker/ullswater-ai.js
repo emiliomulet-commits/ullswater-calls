@@ -28,13 +28,18 @@ const ORIGINS = [TENDERS_PREVIEW, "https://calls.ullswaterinvestments.com", "htt
   ...["proactedge", "hoskit", "samba", "cognigene", "ehdsjungle", "drmbank", "benchmark"].map(s => `https://${s}.ullswaterinvestments.com`)];
 // Benchmark Compliance 2027 (benchmark.ullswaterinvestments.com): its own assistant, answering only from the site's kb.json
 const BENCH_KB = "https://benchmark.ullswaterinvestments.com/kb.json";
+// Erasmus+ Youth knowledge base (report, 2027 calls, 600 sources, 400 funded projects). Private JSON file: its address and key are
+// in the D1 table config (k = 'erasmus_kb', v = {"url","key"}); it answers only to requests with the key, never to visitors.
+const YOUTH_SITE = "erasmus-youth"; // data-site of the pages where the widget is the "Asesor Erasmus+ Juventud"
 const BENCH_EMAIL = "benchmark@ullswaterinvestments.com";
 // Benchmark contact (Emilio, 30/11/2026): phone calls at 10:00 booked in the Outlook calendar «Ullswater Reuniones», no Teams
 const BENCH_CALL = "https://outlook.office.com/book/UllswaterReuniones@nextgeneration.eu.com/";
 const BENCH_PHONE = "+34 601 398 868";
 // Pages previews of the benchmark site (branch.benchmark-git.pages.dev) may use /ask and /contact, to test changes before publishing
 const BENCH_PREVIEW = /^https:\/\/[a-z0-9-]+\.benchmark-git\.pages\.dev$/;
-const okOrigin = o => ORIGINS.includes(o) || BENCH_PREVIEW.test(o);
+// Private video pages made for one client (video-<client>.ullswaterinvestments.com, not indexed)
+const VIDEO_PAGE = /^https:\/\/video-[a-z0-9]+\.ullswaterinvestments\.com$/;
+const okOrigin = o => ORIGINS.includes(o) || BENCH_PREVIEW.test(o) || VIDEO_PAGE.test(o);
 // Outlook Bookings: 1-hour Teams meeting, Mon-Fri 10:00-11:00 (one booking a day). Same link as the "Book a meeting" buttons of www.
 const BOOK = "https://outlook.office.com/bookwithme/user/e458fce3fc324c73bf552650547cf141@ullswaterinvestments.com/meetingtype/nBIRMB9DAUGZ7TZQg15B-A2?anonymous";
 const EMAIL = "eufunding@ullswaterinvestments.com";
@@ -266,7 +271,7 @@ function scrub(t, max) {
   for (const [re, by] of PII) x = x.replace(re, m => (by === "[teléfono]" && (m.replace(/\D/g, "").length < 9 || /^\d{4}-\d{2}-\d{2}/.test(m) || /\d[.,]\d{3}/.test(m))) ? m : by);
   return x.slice(0, max);
 }
-const TOPIC_TOOLS = [["contact_expert", "Quiere hablar con un experto"], ["get_tender_spain_ficha", "Licitaciones España"], ["search_tenders_spain", "Licitaciones España"],
+const TOPIC_TOOLS = [["search_erasmus_youth", "Erasmus+ Juventud"], ["contact_expert", "Quiere hablar con un experto"], ["get_tender_spain_ficha", "Licitaciones España"], ["search_tenders_spain", "Licitaciones España"],
   ["search_tenders_portugal", "Licitaciones Portugal"], ["search_tenders", "Licitaciones Europa (TED / UE)"], ["get_tender", "Licitaciones Europa (TED / UE)"],
   ["get_ayuda", "Ayudas España"], ["search_ayudas", "Ayudas España"], ["search_spain_calls", "Ayudas España"], ["search_apoios_pt", "Ayudas Portugal"],
   ["get_call", "Convocatorias europeas"], ["search_calls", "Convocatorias europeas"], ["filter_calls", "Convocatorias europeas"], ["compare_calls", "Convocatorias europeas"],
@@ -351,6 +356,11 @@ async function review(req, env) {
 async function legacyAnswer(env, b) {
   const q = String(b.q || "").slice(0, 600).trim();
   if (q.length < 2) return { error: "Please write a question." };
+  if (b.page && b.page.site === YOUTH_SITE) { // the advisor keeps answering from its own knowledge base
+    const kb = await youthKb(env), top = yRank(kb.ixFull, q).slice(0, 5).map(x => `[${x.ref.t}]\n${x.ref.x}`).join("\n\n");
+    const answer = await llm(env, `You are the "Asesor Erasmus+ Juventud" of Ullswater Investments. Answer in the user's language (in Spanish use "tú"), max 130 words, plain text, only with the texts below; never write codes such as F-0130. If the answer is not there, say so and give ${EMAIL}.\n\n${top}\n\nSUMMARY:\n${kb.core.slice(0, 5000)}`, q, 500);
+    return { answer: String(answer || "").trim(), sources: [], engine: "workers-ai" };
+  }
   const [finder, spain, events] = await Promise.all([
     getJSON(`${SITE}/data/finder.json`), getJSON(`${SITE}/data/spain.json`).catch(() => ({ calls: [] })), getJSON(EVENTS).catch(() => ({ events: [] }))]);
   const STOP = new Set("the and for with that this from are which what when where who how calls call open opened closing close funding fund funds grant grants eu europe european project projects any can our your there some about into over more most than also have has does deadline deadlines programme programmes topic topics que los las del por para con una unos convocatoria convocatorias ayudas abiertas".split(" "));
@@ -1086,6 +1096,88 @@ async function runKbTool(name, a, env) {
   return { error: "Unknown tool " + name };
 }
 
+// ---------- Erasmus+ Youth knowledge base: shared by the general assistant and by the Erasmus+ Youth advisor ----------
+// Chunks have x (full text, only for the advisor on the client's page) and p (text without what was written for that client;
+// empty = the general assistant never sees the chunk).
+const YOUTH = { kb: null, at: 0, loading: null };
+const Y_STOP = new Set("de la el los las un una unos unas en y o u a al del por para con sin que como se su sus es son lo mas muy si no hay ser the of and to in for is are what how which cual cuales cuanto cuanta cuantos cuantas quien quienes donde cuando".split(" "));
+const Y_SYN = { eyt: "together", together: "eyt", engo: "ong", ong: "engo", ngo: "ong", plazo: "cierre", deadline: "cierre", cierre: "plazo", socio: "consorcio", partner: "socio", presupuesto: "importe", dinero: "importe", nota: "umbral", puntuacion: "umbral" };
+function yTokens(t) {
+  return (norm(t).match(/[a-z0-9]{2,}/g) || []).filter(w => !Y_STOP.has(w)).map(w => /\d/.test(w) ? w : w.replace(/ces$/, "z").replace(/([a-z]{3,}[^aeiou])es$/, "$1").replace(/([a-z]{3,})s$/, "$1"));
+}
+function yIndex(docs) { // docs: [{title, text, ref}] -> BM25 index
+  const df = new Map(); let len = 0;
+  const rows = docs.map(o => {
+    const tf = new Map();
+    for (const w of yTokens(o.text)) tf.set(w, (tf.get(w) || 0) + 1);
+    for (const w of yTokens(o.title)) tf.set(w, (tf.get(w) || 0) + 3);
+    let n = 0; for (const [w, c] of tf) { n += c; df.set(w, (df.get(w) || 0) + 1); }
+    len += n; return { ref: o.ref, tf, n };
+  });
+  return { rows, df, avg: len / (rows.length || 1) };
+}
+function yRank(ix, query) {
+  const base = [...new Set(yTokens(query))], q = new Map(base.map(w => [w, 1]));
+  for (const w of base) if (Y_SYN[w] && !q.has(Y_SYN[w])) q.set(Y_SYN[w], 0.4);
+  const N = ix.rows.length;
+  return ix.rows.map(r => {
+    let s = 0;
+    for (const [w, k] of q) {
+      const f = r.tf.get(w); if (!f) continue;
+      const n = ix.df.get(w);
+      s += k * Math.log(1 + (N - n + 0.5) / (n + 0.5)) * f * 2.2 / (f + 1.2 * (0.25 + 0.75 * r.n / ix.avg));
+    }
+    return { ref: r.ref, s };
+  }).filter(x => x.s > 0).sort((a, b) => b.s - a.s);
+}
+async function youthKb(env) {
+  if (YOUTH.kb && Date.now() - YOUTH.at < 1800e3) return YOUTH.kb;
+  if (!YOUTH.loading) YOUTH.loading = (async () => {
+    const c = await env.DB.prepare("SELECT v FROM config WHERE k = 'erasmus_kb'").first();
+    if (!c) throw new Error("erasmus_kb missing");
+    // no edge cache: a cached copy could be served to visitors without the key
+    const { url, key } = JSON.parse(c.v);
+    const r = await fetch(url, { headers: { "X-KB-Key": key }, cf: { cacheTtl: 0 } });
+    if (!r.ok) throw new Error("youth kb " + r.status);
+    const kb = await r.json();
+    kb.ixFull = yIndex(kb.chunks.map(o => ({ ref: o, title: o.t, text: o.x })));
+    kb.ixPublic = yIndex(kb.chunks.filter(o => o.p).map(o => ({ ref: o, title: o.t, text: o.p })));
+    kb.ixSources = yIndex(kb.sources.map(o => ({ ref: o, title: o.t, text: [o.a, o.k, o.d, o.g].join(" ") })));
+    kb.ixProjects = yIndex(kb.projects.map(o => ({ ref: o, title: o.t, text: [o.c, o.g].join(" ") })));
+    YOUTH.kb = kb; YOUTH.at = Date.now();
+    return kb;
+  })().finally(() => { YOUTH.loading = null; });
+  try { return await YOUTH.loading; } catch (e) { if (YOUTH.kb) return YOUTH.kb; throw e; } // keep the last good copy
+}
+async function searchErasmusYouth(a, env, advisor) {
+  const kb = await youthKb(env), q = String(a.query || ""), kind = a.kind || "knowledge";
+  if (kind === "projects") {
+    const ACT = { EYT: /^EYT$/, CB: /^CB-/, ENGO: /^ENGO$/, KA220: /^KA220/ };
+    const cc = String(a.country || "").toUpperCase().replace("GR", "EL"), act = ACT[a.action];
+    const ok = p => (!cc || p.n === cc) && (!act || act.test(p.a)) && (!a.year || p.y === String(a.year)) && (!a.good_practice || p.b);
+    const all = kb.projects.filter(ok), ranked = q ? yRank(kb.ixProjects, q).map(x => x.ref).filter(ok) : all;
+    const list = q ? ranked : [...all].sort((x, y) => y.y.localeCompare(x.y) || y.e - x.e);
+    return { dataset: "400 centralised youth projects funded 2014-2026 (all EYT; Capacity Building, ENGO and a sample of KA220). Source: Erasmus+ Project Results Platform, 20/12/2026",
+      matching_filters: all.length, matching_query: q ? ranked.length : undefined, total_grant_eur: all.reduce((s, p) => s + p.e, 0),
+      projects: list.slice(0, Math.min(a.limit || 8, 15)).map(p => ({ title: p.t, year: p.y, action: p.a, coordinator: p.c, country: p.n, grant_eur: p.e, partners: +p.s || undefined, countries: +p.p || undefined,
+        good_practice: p.b || undefined, themes: p.g, url: p.u })) };
+  }
+  if (kind === "sources") return { sources: yRank(kb.ixSources, q).slice(0, Math.min(a.limit || 8, 15)).map(({ ref: o }) => ({ title: o.t, author: o.a, year: o.y, type: o.k, key_fact: o.d, url: o.u })) };
+  const hits = yRank(advisor ? kb.ixFull : kb.ixPublic, q).slice(0, Math.min(a.limit || 6, 10));
+  return { knowledge_base_updated: kb.updated, passages: hits.map(({ ref: o }) => ({ document: o.d, section: o.t, text: advisor ? o.x : o.p,
+    sources: o.s.slice(0, 8).map(id => ({ ref: id, title: (kb.refs[id] || [])[0], url: (kb.refs[id] || [])[1] })) })),
+    note: hits.length ? undefined : "Nothing found: try other Spanish words." };
+}
+const YOUTH_TOOL = { name: "search_erasmus_youth", description: "Ullswater's knowledge base on Erasmus+ YOUTH (December 2026): how the programme works, the six 2027 youth calls of EACEA (European Youth Together, four Capacity Building regions, European NGOs), decentralised actions KA150-KA155, KA210 and KA220 through National Agencies (INJUVE in Spain), eligibility, PIC and OID, consortium design, award criteria and thresholds, lump-sum budgets, work packages, impact, proposal calendar, EU youth policy and topics 2014-2027. kind 'knowledge' (default) returns passages with their sources; 'projects' searches 400 funded youth projects (filters country, action, year); 'sources' finds official guides, studies and portals to link. The content is in Spanish: ALWAYS write the query in Spanish, with key terms and acronyms (e.g. 'EYT consorcio mínimo países'); project titles are mostly in English. Search several times for multi-part questions.",
+  input_schema: { type: "object", properties: { query: { type: "string" }, kind: { type: "string", enum: ["knowledge", "projects", "sources"] },
+    country: { type: "string", description: "projects: ISO alpha-2 code of the coordinator's country, e.g. ES." }, action: { type: "string", enum: ["EYT", "CB", "ENGO", "KA220"], description: "projects only." },
+    year: { type: "integer", description: "projects: call year." }, good_practice: { type: "boolean", description: "projects: only those labelled good practice." }, limit: { type: "integer" } }, required: ["query"] } };
+async function youthSystem(env) {
+  const kb = await youthKb(env);
+  // the instructions are in the private file too: they describe the client the page was made for
+  return kb.system.split("{{MARK}}").join(SUGGEST_MARK) + "\n\nEXECUTIVE SUMMARY OF THE REPORT (knowledge base of " + kb.updated + "):\n" + kb.core;
+}
+
 const TOOLS = [
   { name: "search_calls", description: "Rank open and forthcoming EU calls by relevance to a need or theme. Hybrid search: semantic similarity over the full topic texts plus keyword matching, so a plain-English description works (e.g. 'run AI models on edge devices close to where data is produced'); add key technical terms. Always write the query in English. Returns the best matching passage of each call as evidence. Optional filters narrow the result. Run several searches with different wordings for broad or multi-part questions.",
     input_schema: { type: "object", properties: { query: { type: "string" }, ...FILTER_PROPS, limit: { type: "integer", description: "Default 10, max 25." } }, required: ["query"] } },
@@ -1148,12 +1240,14 @@ const TOOLS = [
     input_schema: { type: "object", properties: { id: { type: "string", description: "Tender id (the number in /es/espana/licitacion/<id>/ or the id returned by search_tenders_spain)." } }, required: ["id"] } },
   { name: "get_tender", description: "Full facts of one open tender found with search_tenders (or the tender page the user is viewing): buyer, CPV, contract type, procedure, deadline, value, lots, description and links.",
     input_schema: { type: "object", properties: { id: { type: "string", description: "Tender id as returned by search_tenders (TED publication number such as 812345-2026, or the EU tender id)." }, country: { type: "string", description: "ISO alpha-3 code of the buyer country, or EU." } }, required: ["id"] } },
+  YOUTH_TOOL,
   { name: "contact_expert", description: "Links to talk to an Ullswater expert: book a 1-hour Teams meeting, email, or the 'apply with our support' form prefilled with a call. Use it whenever the user wants help to apply, a proposal, partners, a quote, or to talk to someone.",
     input_schema: { type: "object", properties: { call_id: { type: "string", description: "Optional EU call ID the user wants to apply to." }, tender_id: { type: "string", description: "Optional tender id (from search_tenders) the user wants to bid for." } } } },
 ];
 
-async function runTool(name, a, d, seen, env, lang, base = TENDERS) {
+async function runTool(name, a, d, seen, env, lang, base = TENDERS, advisor = false) {
   a = a || {};
+  if (name === "search_erasmus_youth") return await searchErasmusYouth(a, env, advisor);
   if (KB_TOOL_NAMES.has(name)) return lang === "es" ? await runKbTool(name, a, env) : { error: "Not available on this page." };
   if (name === "search_calls") {
     const lim = Math.min(Math.max(a.limit || 10, 1), 25);
@@ -1281,6 +1375,7 @@ What Ullswater offers (details with search_site / get_page):
 How to work:
 - Use the tools for every fact: call IDs, titles, dates, budgets, eligibility, grants, events, articles, services, prices, people, links. Never invent or guess them. If the tools do not give the answer, say so plainly.
 - EU calls: search_calls, filter_calls, get_call, compare_calls. Their data is in English: write those queries in English. Read a call with get_call before saying what it funds or who can apply.
+- Erasmus+ youth (youth organisations, youth exchanges, European Youth Together, Capacity Building youth, KA150-KA155, KA210/KA220 youth, INJUVE): search_erasmus_youth (query in Spanish) for how it works, who can apply, consortium, criteria, budget, past projects and sources; get_call for the live data of an EU call. Never write its internal codes (F-0000): link the source by its title.
 - Public tenders in Spain (any level: State, comunidad autónoma, diputación, comarca, ayuntamiento, or a Spanish town or region): search_tenders_spain, and link the finder or level page it returns (Spanish pages ${TENDERS}/es/espana/, English ${TENDERS}/spain/). It covers far more Spanish tenders than TED.
 - Public tenders, public procurement, contracts, «licitaciones», «contratos públicos», «concursos públicos»: search_tenders (countries as ISO alpha-3 codes, EU for the EU institutions; Spain is ESP; for a sector use the CPV filter), then get_tender for one tender. Tenders are not grants: a buyer pays for services, supplies or works. When the user does not say where, search EU and the user's own country (ESP if they write in Spanish). Link the tender page when it exists, otherwise the official TED notice, and the country listing for more. For help to bid, use contact_expert with tender_id and link Tender Readiness.
 - Public tenders in Portugal (any level: State and SNS, Azores, Madeira, intermunicipal, município, freguesia, or a Portuguese town or district): search_tenders_portugal, and link the finder or level page it returns (Portuguese ${TENDERS}/pt/portugal/, Spanish ${TENDERS}/es/portugal/, English ${TENDERS}/portugal/). It covers far more Portuguese tenders than TED. For Spanish companies near the border, mention that we help them bid in Portugal (Tender Readiness).
@@ -1390,6 +1485,7 @@ async function getAyuda(d, a, env) {
 }
 function toolStatus(t) {
   const a = t.input || {};
+  if (t.name === "search_erasmus_youth") return "Checking the Erasmus+ Youth knowledge base";
   if (t.name === "search_calls") return `Searching calls: ${String(a.query || "").slice(0, 80)}`;
   if (t.name === "filter_calls") return "Filtering calls" + (a.id_prefix || a.programme ? ` (${a.id_prefix || a.programme})` : "");
   if (t.name === "get_call") return `Reading ${a.id || "the call"}`;
@@ -1494,11 +1590,13 @@ async function runAgent(env, b, emit) {
     (ms ? `\nThe user is on the Spanish tenders section (${here})${ms[1] && ES_LV_BY_SLUG[ms[1]] ? `, level «${ms[1]}»: use search_tenders_spain with level ${ES_LV_BY_SLUG[ms[1]]} by default` : ms[1] ? `, page of the region «${ms[1]}»: use search_tenders_spain with that region by default` : ": use search_tenders_spain by default"}.` : "") +
     (mpt ? `\nThe user is on the Portuguese tenders section (${here})${mpt[1] ? `, page «${mpt[1]}» (a level of government, a district or the IT page): use search_tenders_portugal with that filter by default` : ": use search_tenders_portugal by default"}.` : "");
   // Spanish tenders knowledge base: only on Spanish pages (page.lang "es"), never on the EN/IT/PT sites
-  const kbOn = page.lang === "es" && !!env.KB;
+  const kbOn = page.lang === "es" && !!env.KB && page.site !== YOUTH_SITE;
   const kbm = kbOn ? await kbMeta(env).catch(() => null) : null;
   const kbCtx = kbm ? `\nSpanish public procurement knowledge base (only on the Spanish site): ${kbm.licitaciones || "?"} Spanish public tenders of ${kbm.sectores === "todos" ? "all sectors" : "IT / digital services"} ${(kbm.anios || [])[0] || 2019}-${(kbm.anios || []).slice(-1)[0] || 2026} with ${kbm.lotes_con_resultado || "?"} lot results, ${kbm.empresas || "?"} companies, AI reading of ${kbm.lecturas_ia || 0} tenders and ${kbm.compra_centralizada || 0} centralised purchasing contracts (data of ${kbm.actualizado || "?"}). For past tenders, winners, bidders, amounts, discounts, buyers' spending, rankings and company track records use search_past_tenders_spain, tender_stats_spain, company_tenders_spain, get_past_tender_spain, search_central_purchasing_spain and analyze_competition_spain (for competitors and chances in a given tender); for tenders open now in any sector use search_tenders_spain. Give figures exactly as returned (amounts without VAT), say which years and sectors they cover, and link the official page of each tender you mention.` : "";
-  const tools = kbOn ? [...TOOLS, ...KB_TOOLS] : TOOLS;
-  const system = [{ type: "text", text: AGENT_SYSTEM, cache_control: { type: "ephemeral" } }, { type: "text", text: ctx + focus + kbCtx }];
+  const advisor = page.site === YOUTH_SITE;
+  const tools = advisor ? TOOLS.filter(t => ["search_erasmus_youth", "get_call", "search_events", "contact_expert"].includes(t.name)) : kbOn ? [...TOOLS, ...KB_TOOLS] : TOOLS;
+  const system = advisor ? [{ type: "text", text: await youthSystem(env), cache_control: { type: "ephemeral" } }, { type: "text", text: `Today is ${today}.` }]
+    : [{ type: "text", text: AGENT_SYSTEM, cache_control: { type: "ephemeral" } }, { type: "text", text: ctx + focus + kbCtx }];
   const messages = [...cleanHistory(b.history), { role: "user", content: q }];
   const model = env.CLAUDE_MODEL || CLAUDE_MODEL, seen = new Set(), used = [];
   let answer = "", resp, pendingBreak = false;
@@ -1534,7 +1632,7 @@ async function runAgent(env, b, emit) {
     const results = await Promise.all(calls.map(async t => {
       used.push(t.name);
       let out;
-      try { out = await runTool(t.name, t.input, d, seen, env, page.lang === "es" ? "es" : "en", tBase); } catch (e) { out = { error: String(e.message || e) }; }
+      try { out = await runTool(t.name, t.input, d, seen, env, page.lang === "es" ? "es" : "en", tBase, advisor); } catch (e) { out = { error: String(e.message || e) }; }
       return { type: "tool_result", tool_use_id: t.id, content: JSON.stringify(out) };
     }));
     messages.push({ role: "user", content: results });
@@ -1757,7 +1855,7 @@ async function search(req, env) {
 // WIDGET-START (generated from widget.src.js by embed_widget.py; do not edit here)
 const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswater network. Served by the Worker at /widget.js.
    Embed: <script src="https://api.ullswaterinvestments.com/widget.js" defer data-site="www"></script>
-   data-site: www | calls | tenders | news | events | project (suggested questions); language from a /es/, /it/ or /pt/ path or <html lang> (es, it, pt; anything else is English).
+   data-site: www | calls | tenders | news | events | project | erasmus-youth (its own advisor: name, greeting and questions in YA) (suggested questions); language from a /es/, /it/ or /pt/ path or <html lang> (es, it, pt; anything else is English).
    No backtick strings or dollar-brace sequences in this file: it is embedded in the Worker as String.raw. */
 (function () {
   if (window.__uaaLoaded) return; window.__uaaLoaded = 1;
@@ -1825,6 +1923,16 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
            event: ['Vale a pena participar neste evento?', 'Que concursos abrange este evento?', 'Outros eventos do mesmo programa'],
            project: ['De que trata este projeto?', 'Como pode a minha organização entrar no consórcio?', 'Que outros projetos gere a Ullswater?'] } }
   }[lang];
+  // Erasmus+ Youth pages: the widget is the "Asesor Erasmus+ Juventud" (the Worker answers from the Erasmus+ Youth knowledge base)
+  if (site === 'erasmus-youth') {
+    var YA = { es: { name: 'Asesor Erasmus+ Juventud', open: 'Asesor virtual', ai: 'Asesor virtual con IA.',
+        hi: '¡Hola! Soy el asesor virtual de Ullswater en Erasmus+ Juventud. Conozco las seis convocatorias de 2027, quién puede presentarse, cómo formar el consorcio, cómo se puntúa y qué proyectos han ganado antes. ¿Por dónde empezamos?',
+        q: ['¿Qué convocatoria nos encaja mejor?', '¿Qué consorcio necesitamos para European Youth Together?', '¿Cómo se puntúa una propuesta?', '¿Qué hay que hacer antes del 2 de marzo?'] },
+      en: { name: 'Erasmus+ Youth Advisor', open: 'Virtual advisor', ai: 'AI virtual advisor.',
+        hi: 'Hello! I am the Ullswater virtual advisor for Erasmus+ Youth. I know the six 2027 calls, who can apply, how to build the consortium, how proposals are scored and which projects won before. Where shall we start?',
+        q: ['Which call fits us best?', 'Which consortium does European Youth Together need?', 'How is a proposal scored?', 'What must we do before 2 March?'] } }[lang === 'es' ? 'es' : 'en'];
+    T.name = YA.name; T.open = YA.open; T.ai = YA.ai; T.hi = YA.hi; T.q[site] = YA.q;
+  }
   // page context (grant pages of /es/ayudas/): {"tipo":"ayuda","id","titulo","sugeridas":[...]} in <script type="application/json" id="uaa-ctx">
   var CTX = null; try { var ce = document.getElementById('uaa-ctx'); if (ce) CTX = JSON.parse(ce.textContent); } catch (e) { CTX = null; }
   if (CTX && CTX.tipo === 'ayuda') T.hi = lang === 'es' ? 'Pregúntame lo que quieras sobre esta ayuda: quién puede pedirla, qué gastos cubre, cuánto puedes recibir o cómo se solicita. Respondo con sus documentos oficiales.'
@@ -1860,14 +1968,15 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
     '@keyframes uaas{to{background-position:-34px 0}}.uaa-row{display:flex;justify-content:space-between;gap:8px}.uaa-sec{white-space:nowrap;font-variant-numeric:tabular-nums}' +
     '.uaa-cur{display:inline-block;width:.5em;height:1.05em;margin-left:1px;vertical-align:-.15em;background:#233567;animation:uaab 1s steps(1) infinite}@keyframes uaab{50%{opacity:0}}' +
     '@media (prefers-reduced-motion:reduce){#uaa-p{transition:none}.uaa-cur,.uaa-fi{animation:none}}' +
+    '#uaa[data-site=erasmus-youth]:not(.o){top:12px;bottom:auto}' +
     '@media (max-width:600px){#uaa{right:10px;bottom:10px}#uaa.o{inset:0}#uaa.o #uaa-p{position:relative!important;left:auto!important;top:auto!important;width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0}' +
     '#uaa:not(.o) #uaa-b{padding:12px;gap:0;font-size:0}#uaa:not(.o) #uaa-b span{font-size:22px;line-height:1}body{padding-bottom:76px}' +
-    '#uaa-mx,.uaa-rz{display:none!important}#uaa-h{cursor:default}#uaa.o.mini{inset:auto 0 0 0}#uaa.o.mini #uaa-p{height:auto!important}#uaa.o.mini #uaa-h{cursor:pointer}}';
+    '#uaa-mx,.uaa-rz{display:none!important}#uaa-h{cursor:default}#uaa[data-site=erasmus-youth]:not(.o) #uaa-b{padding:9px 13px;gap:6px;font-size:13px}#uaa[data-site=erasmus-youth]:not(.o) #uaa-b span{font-size:15px}#uaa.o.mini{inset:auto 0 0 0}#uaa.o.mini #uaa-p{height:auto!important}#uaa.o.mini #uaa-h{cursor:pointer}}';
   var SV = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; };
   var ICO = { mn: SV('<path d="M5 18h14"/>'), mx: SV('<rect x="4" y="4" width="16" height="16" rx="2"/>'), un: SV('<rect x="4" y="9" width="11" height="11" rx="2"/><path d="M9 9V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-3"/>'),
     up: SV('<path d="M6 15l6-6 6 6"/>'), nt: SV('<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>'), x: SV('<path d="M6 6l12 12M18 6L6 18"/>') };
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-  var w = document.createElement('div'); w.id = 'uaa';
+  var w = document.createElement('div'); w.id = 'uaa'; w.setAttribute('data-site', site); // erasmus-youth pages: the button goes at the top, the controls of the video are at the bottom
   w.innerHTML = '<button id="uaa-b" type="button" aria-expanded="false" aria-controls="uaa-p"><span aria-hidden="true">💬</span>' + T.open + '</button>' +
     '<div id="uaa-p" role="dialog" aria-label="' + T.name + '"><div id="uaa-h" tabindex="0" title="' + T.drag + '"><div class="t"><strong>' + T.name + ' <span style="color:#c9a646">· IA</span></strong><span class="ctl">' +
     '<button id="uaa-mn" type="button" title="' + T.mn + '" aria-label="' + T.mn + '">' + ICO.mn + '</button><button id="uaa-mx" type="button" title="' + T.mx + '" aria-label="' + T.mx + '">' + ICO.mx + '</button>' +

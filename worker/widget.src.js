@@ -1,6 +1,6 @@
 /* "Asistente de ayudas" chat widget for the Ullswater network. Served by the Worker at /widget.js.
    Embed: <script src="https://api.ullswaterinvestments.com/widget.js" defer data-site="www"></script>
-   data-site: www | calls | tenders | news | events | project (suggested questions); language from a /es/, /it/ or /pt/ path or <html lang> (es, it, pt; anything else is English).
+   data-site: www | calls | tenders | news | events | project | erasmus-youth (its own advisor: name, greeting and questions in YA) (suggested questions); language from a /es/, /it/ or /pt/ path or <html lang> (es, it, pt; anything else is English).
    No backtick strings or dollar-brace sequences in this file: it is embedded in the Worker as String.raw. */
 (function () {
   if (window.__uaaLoaded) return; window.__uaaLoaded = 1;
@@ -68,6 +68,16 @@
            event: ['Vale a pena participar neste evento?', 'Que concursos abrange este evento?', 'Outros eventos do mesmo programa'],
            project: ['De que trata este projeto?', 'Como pode a minha organização entrar no consórcio?', 'Que outros projetos gere a Ullswater?'] } }
   }[lang];
+  // Erasmus+ Youth pages: the widget is the "Asesor Erasmus+ Juventud" (the Worker answers from the Erasmus+ Youth knowledge base)
+  if (site === 'erasmus-youth') {
+    var YA = { es: { name: 'Asesor Erasmus+ Juventud', open: 'Asesor virtual', ai: 'Asesor virtual con IA.',
+        hi: '¡Hola! Soy el asesor virtual de Ullswater en Erasmus+ Juventud. Conozco las seis convocatorias de 2027, quién puede presentarse, cómo formar el consorcio, cómo se puntúa y qué proyectos han ganado antes. ¿Por dónde empezamos?',
+        q: ['¿Qué convocatoria nos encaja mejor?', '¿Qué consorcio necesitamos para European Youth Together?', '¿Cómo se puntúa una propuesta?', '¿Qué hay que hacer antes del 2 de marzo?'] },
+      en: { name: 'Erasmus+ Youth Advisor', open: 'Virtual advisor', ai: 'AI virtual advisor.',
+        hi: 'Hello! I am the Ullswater virtual advisor for Erasmus+ Youth. I know the six 2027 calls, who can apply, how to build the consortium, how proposals are scored and which projects won before. Where shall we start?',
+        q: ['Which call fits us best?', 'Which consortium does European Youth Together need?', 'How is a proposal scored?', 'What must we do before 2 March?'] } }[lang === 'es' ? 'es' : 'en'];
+    T.name = YA.name; T.open = YA.open; T.ai = YA.ai; T.hi = YA.hi; T.q[site] = YA.q;
+  }
   // page context (grant pages of /es/ayudas/): {"tipo":"ayuda","id","titulo","sugeridas":[...]} in <script type="application/json" id="uaa-ctx">
   var CTX = null; try { var ce = document.getElementById('uaa-ctx'); if (ce) CTX = JSON.parse(ce.textContent); } catch (e) { CTX = null; }
   if (CTX && CTX.tipo === 'ayuda') T.hi = lang === 'es' ? 'Pregúntame lo que quieras sobre esta ayuda: quién puede pedirla, qué gastos cubre, cuánto puedes recibir o cómo se solicita. Respondo con sus documentos oficiales.'
@@ -103,14 +113,15 @@
     '@keyframes uaas{to{background-position:-34px 0}}.uaa-row{display:flex;justify-content:space-between;gap:8px}.uaa-sec{white-space:nowrap;font-variant-numeric:tabular-nums}' +
     '.uaa-cur{display:inline-block;width:.5em;height:1.05em;margin-left:1px;vertical-align:-.15em;background:#233567;animation:uaab 1s steps(1) infinite}@keyframes uaab{50%{opacity:0}}' +
     '@media (prefers-reduced-motion:reduce){#uaa-p{transition:none}.uaa-cur,.uaa-fi{animation:none}}' +
+    '#uaa[data-site=erasmus-youth]:not(.o){top:12px;bottom:auto}' +
     '@media (max-width:600px){#uaa{right:10px;bottom:10px}#uaa.o{inset:0}#uaa.o #uaa-p{position:relative!important;left:auto!important;top:auto!important;width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0}' +
     '#uaa:not(.o) #uaa-b{padding:12px;gap:0;font-size:0}#uaa:not(.o) #uaa-b span{font-size:22px;line-height:1}body{padding-bottom:76px}' +
-    '#uaa-mx,.uaa-rz{display:none!important}#uaa-h{cursor:default}#uaa.o.mini{inset:auto 0 0 0}#uaa.o.mini #uaa-p{height:auto!important}#uaa.o.mini #uaa-h{cursor:pointer}}';
+    '#uaa-mx,.uaa-rz{display:none!important}#uaa-h{cursor:default}#uaa[data-site=erasmus-youth]:not(.o) #uaa-b{padding:9px 13px;gap:6px;font-size:13px}#uaa[data-site=erasmus-youth]:not(.o) #uaa-b span{font-size:15px}#uaa.o.mini{inset:auto 0 0 0}#uaa.o.mini #uaa-p{height:auto!important}#uaa.o.mini #uaa-h{cursor:pointer}}';
   var SV = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; };
   var ICO = { mn: SV('<path d="M5 18h14"/>'), mx: SV('<rect x="4" y="4" width="16" height="16" rx="2"/>'), un: SV('<rect x="4" y="9" width="11" height="11" rx="2"/><path d="M9 9V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-3"/>'),
     up: SV('<path d="M6 15l6-6 6 6"/>'), nt: SV('<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>'), x: SV('<path d="M6 6l12 12M18 6L6 18"/>') };
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-  var w = document.createElement('div'); w.id = 'uaa';
+  var w = document.createElement('div'); w.id = 'uaa'; w.setAttribute('data-site', site); // erasmus-youth pages: the button goes at the top, the controls of the video are at the bottom
   w.innerHTML = '<button id="uaa-b" type="button" aria-expanded="false" aria-controls="uaa-p"><span aria-hidden="true">💬</span>' + T.open + '</button>' +
     '<div id="uaa-p" role="dialog" aria-label="' + T.name + '"><div id="uaa-h" tabindex="0" title="' + T.drag + '"><div class="t"><strong>' + T.name + ' <span style="color:#c9a646">· IA</span></strong><span class="ctl">' +
     '<button id="uaa-mn" type="button" title="' + T.mn + '" aria-label="' + T.mn + '">' + ICO.mn + '</button><button id="uaa-mx" type="button" title="' + T.mx + '" aria-label="' + T.mx + '">' + ICO.mx + '</button>' +
