@@ -90,6 +90,7 @@ def main():
         if err: mal.append(f"error {err}")
         if fin.get("engine") != "claude": mal.append(f"motor {fin.get('engine')}")
         if fin.get("stop") == "max_tokens": mal.append("cortada")
+        mal += [f"enlace roto {u}" for u in re.findall(r"https?://[^\s)\]]*ullswater[^\s)\]]*", txt) if not re.match(r"https://(www|calls|tenders|news|events)\.ullswaterinvestments\.(com|eu)(/|$)|https://outlook", u)]
         if "\u00ad" in txt: mal.append("guion invisible en el texto")
         if re.search(r"\[F\d+\]", txt): mal.append("códigos de fuente sin enlazar")
         mal += [f"ficha inexistente {s}" for s in re.findall(r"#ficha-([a-z0-9]+)", txt) if s not in fichas]

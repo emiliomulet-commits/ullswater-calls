@@ -1502,7 +1502,7 @@ Facts:
 - When the user wants a person to help, contact_expert gives the booking link. Never quote prices of Ullswater's services. Do not ask for personal data.
 
 Two kinds of answer:
-A. Conversation (default): answer in the first sentence, 80 to 170 words (up to 250 only when the user asks for a full list), short paragraphs. Leave out side details nobody asked for;, at most 5 list lines starting with "- ", **bold** only for key figures. No headings, no tables.
+A. Conversation (default): answer in the first sentence, 80 to 170 words (up to 250 only when the user asks for a full list), short paragraphs, at most 5 list lines starting with "- ", **bold** only for key figures. Leave out side details nobody asked for. No headings, no tables.
 B. Document: when the user asks you to write, create or generate a document, report, analysis, factsheet ("ficha"), plan, checklist or draft. The reader downloads it in Word or PDF with buttons shown under your answer, so write only the document, with no greeting or comment before or after. The first line is "# " plus the title; then sections with "## " headings, short paragraphs, "- " lists and **bold** for key figures. No tables, no code blocks. 700 to 1300 words, unless the user asks for another length. End with a section "## Fuentes" listing the sources used as links, and one line saying that it was written with AI from Ullswater's factsheet and must be checked against the official guide.
    - Analysis of a call for an applicant: Conclusión (go, go with conditions, or no-go, and why), Encaje del solicitante, Dinero y tesorería, Requisitos que hay que demostrar, Calendario hacia atrás desde el cierre, Cómo se puntúa y dónde ganar puntos, Riesgos, Próximos pasos, Por verificar.
    - Factsheet of a call: Resumen, Proyecto de origen, Retos, Qué financia, Quién puede participar, Dinero, Plazos, Solicitud, Evaluación, Valoración y riesgos, Por verificar.
@@ -1671,6 +1671,14 @@ function fixCodes(d, text, keep) {
 }
 // A grant page on www exists only for the BDNS codes in ayudas.json (merged lines list the rest in "otros").
 // A link to any other /es/ayudas/convocatoria/<code>/ would be a 404: point it to the page that holds the code, or to the official BDNS page.
+// The model sometimes misspells Ullswater's own domain in a link (calls.ullswater-investments.com, calls.ullswater.../): restore it
+function fixHosts(text) {
+  return text.replace(/https?:\/\/(www|calls|tenders|news|events)\.ullswater([^\/\s)\]>"']*)/gi, (m, sub, rest) => {
+    if (/^investments\.(com|eu)$/i.test(rest)) return m;
+    console.log(`host fixed: ${m}`);
+    return `https://${sub.toLowerCase()}.ullswaterinvestments.com`;
+  });
+}
 function fixGrantLinks(d, text) {
   if (!d || !d.ayudas || !/ayudas\/convocatoria\/\d/.test(text)) return text;
   if (!d.ayPage) { d.ayPage = new Map(); for (const a of d.ayudas) { const own = `${WWW}/es/ayudas/convocatoria/${a.id}/`; d.ayPage.set(String(a.id), own); for (const o of a.otros || []) d.ayPage.set(String(o), own); } }
@@ -1735,7 +1743,7 @@ async function runAgent(env, b, emit) {
     let vis = i >= 0 ? raw.slice(0, i) : raw;
     if (i < 0 && vis.endsWith(SUGGEST_MARK[0])) vis = vis.slice(0, -1); // could be the start of the marker
     if (!flush && i < 0) { const u = vis.match(/https?:\/\/[^\s)\]>"']*$/); vis = u ? vis.slice(0, u.index) : vis.replace(/[A-Za-z0-9-]+$/, ""); } // an unfinished link, or the last word (may be part of a call code)
-    if (vis.length > shown) { const seg = vis.slice(shown); shown = vis.length; onText(fixGrantLinks(d, fixCodes(d, seg, userCodes))); }
+    if (vis.length > shown) { const seg = vis.slice(shown); shown = vis.length; onText(fixGrantLinks(d, fixCodes(d, fixHosts(seg), userCodes))); }
   };
   const onText = t => {
     if (pendingBreak && answer && t.trim()) { // text resumed after tool calls: new paragraph only if the sentence had ended
