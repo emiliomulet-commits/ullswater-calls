@@ -20,6 +20,8 @@ ROOT = Path(__file__).resolve().parent.parent
 API = "https://www.infosubvenciones.es/bdnstrans/api"
 CACHE = ROOT / ".cache" / "bdns" / "details.json"
 OUT = ROOT / "site" / "data" / "spain.json"
+EXTRACTED = ROOT / "site" / "data" / "spain_x.json"
+CLOSED = ROOT / "site" / "data" / "spain_closed.json"
 FINALIDADES = {17: "R&D&I", 13: "Industry & energy",
                # Regional and State aid for companies that the BDNS files under other purposes (e.g. circular-economy
                # or SME competitiveness programmes registered as "otras actuaciones de carácter económico")
@@ -68,15 +70,79 @@ def detail(d):
     return {k: v for k, v in out.items() if v}
 
 
+MESES = {m: i % 12 + 1 for i, m in enumerate("enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre "
+                                             "gener febrer març abril maig juny juliol agost setembre octubre novembre desembre".split())}
+
+
 def pdate(s):
     if not s or s == "None":
         return None
+    # free text of the BDNS form: "30.09.2026", "hasta el 9 de octubre de 2026 o hasta agotar el crédito"
+    m = re.fullmatch(r"\s*(\d{1,2})[.-](\d{1,2})[.-](20\d\d)\.?\s*", s)
+    if not m:
+        w = re.findall(r"\b(\d{1,2}) (?:de |d')(\w+) (?:de |del )(20\d\d)\b", s.lower())
+        if len(w) == 1 and w[0][1] in MESES:
+            m = re.match(r"(\d+)-(\d+)-(\d+)", f"{w[0][0]}-{MESES[w[0][1]]}-{w[0][2]}")
+    if m:
+        try:
+            return date(int(m[3]), int(m[2]), int(m[1]))
+        except ValueError:
+            return None
     for fmt in ("%Y-%m-%d", "%d/%m/%Y"):
         try:
             return datetime.strptime(s[:10], fmt).date()
         except ValueError:
             pass
     return None
+
+
+def clean_url(s):
+    """The BDNS form takes free text as the address of the electronic office ("PROCESA www.procesa.es", "INDUSTRIA.CAIB.ES",
+    "Oficina Virtual de Tràmits"). Return a working https address, or None when there is none."""
+    s = re.sub(r"\s+", " ", str(s or "")).strip()
+    m = re.search(r"https?://[^\s,;]+", s, re.I)
+    if m:
+        return m.group(0)
+    m = re.search(r"(?<![@\w.])((?:[a-z0-9-]+\.)+(?:es|eus|cat|gal|com|org|net|eu|info))(/[^\s,;]*)?(?![\w@])", s, re.I)
+    return f"https://{m.group(1).lower()}{m.group(2) or ''}" if m else None
+
+
+def clean_title(s):
+    """Some bodies register the title before the order has a number and a date: "Resolución EMT/ /, de de , por la que se
+    aprueba la convocatoria…". Drop that empty heading and start at what is being called."""
+    s = re.sub(r"\s+", " ", s or "").strip()
+    head = re.match(r"(?:resoluci[oó]n|orden|acuerdo|decreto)\b.{0,60}?,?\s*por (?:la|el) que se (?:aprueban?|abren?|convocan?|publican?|establecen?)\s+(?:(?:la|las|el|los)\s+)?", s, re.I)
+    if head and re.search(r"/\s*[/,…]|…|\bde de\b|\bde/del\b", head.group(0)) and len(s) - head.end() > 20:
+        rest = s[head.end():]
+        return rest[:1].upper() + rest[1:]
+    return s
+
+
+def closed_by_text(listing, cache, today):
+    """Calls without a closing date in the BDNS whose official text gives a deadline that has already passed.
+    Without this they stayed "open" for months next to their own past deadline. The decision is kept in spain_closed.json
+    with the document it was read from: if the body publishes a new text (an extension), the call comes back."""
+    from bdns_extract import pick_doc, shape
+    known = json.loads(CLOSED.read_text(encoding="utf-8")) if CLOSED.exists() else {}
+    xs = json.loads(EXTRACTED.read_text(encoding="utf-8")) if EXTRACTED.exists() else {}
+    out = {}
+    for num in listing:
+        d = cache.get(num)
+        if not d or pdate(d.get("fechaFinSolicitud")) or pdate(d.get("textFin")):
+            continue
+        doc = (pick_doc(detail(d).get("docs")) or {}).get("id")
+        x = xs.get(num) or {}
+        plazos = (shape(x.get("data")) or {}).get("plazos") or {}
+        end = pdate(plazos.get("solicitud_fin"))
+        if doc and x.get("doc") == doc and end:
+            # guard against a misread year: the deadline cannot be earlier than the call itself
+            first = min([v for v in (pdate(d.get("fechaRecepcion")), pdate(d.get("fechaInicioSolicitud"))) if v] or [end])
+            if first - timedelta(days=31) <= end < today:
+                out[num] = {"end": end.isoformat(), "doc": doc}
+        elif doc and known.get(num, {}).get("doc") == doc:
+            out[num] = known[num]
+    CLOSED.write_text(json.dumps(out, indent=0, sort_keys=True), encoding="utf-8")
+    return out
 
 
 def main():
@@ -122,10 +188,11 @@ def main():
     CACHE.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
     print(f"Fetched {fetched} new/updated details (cache {len(cache)})")
 
+    closed = closed_by_text(listing, cache, today)
     out = []
     for num, (c, fid) in listing.items():
         d = cache.get(num)
-        if not d:
+        if not d or num in closed:
             continue
         tipo = (d.get("tipoConvocatoria") or "").lower()
         if "concurrencia competitiva" not in tipo:
@@ -146,7 +213,7 @@ def main():
         except (TypeError, ValueError):
             budget = None
         out.append({
-            "id": num, "title": (d.get("descripcion") or c.get("descripcion") or "").strip(),
+            "id": num, "title": clean_title(d.get("descripcion") or c.get("descripcion")),
             "level": "State" if org.get("nivel1") == "ESTADO" else "Regional",
             "region": org.get("nivel2", "").title() if org.get("nivel1") != "ESTADO" else "Spain",
             "body": (org.get("nivel3") or org.get("nivel2") or "").title(),
@@ -154,7 +221,7 @@ def main():
             "start": start.isoformat() if start else None, "end": end.isoformat() if end else None,
             "budget": budget, "beneficiaries": [b.get("descripcion", "").capitalize() for b in (d.get("tiposBeneficiarios") or [])][:3],
             "funds": [f.get("descripcion", "") for f in (d.get("fondos") or [])][:2], "mrr": d.get("mrr") in (True, "true", "True"),
-            "url": d.get("sedeElectronica") if d.get("sedeElectronica") not in (None, "None", "") else None,
+            "url": clean_url(d.get("sedeElectronica")),
             "bdns": f"https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/{num}",
             "published": c.get("fechaRecepcion"),
             "detail": detail(d),  # used by scripts/fichas.py for the downloadable PDF factsheet
@@ -162,6 +229,7 @@ def main():
     out.sort(key=lambda x: (not x["open"], x["end"] or "9999"))
     OUT.write_text(json.dumps({"updated": today.isoformat(), "calls": out,
                                "source": "Sistema Nacional de Publicidad de Subvenciones y Ayudas Públicas (BDNS), IGAE"}, ensure_ascii=False), encoding="utf-8")
+    print(f"  closed by the deadline of their official text: {len(closed)}")
     print(f"Spain: {len(out)} competitive calls open or upcoming ({sum(1 for x in out if x['open'])} open)")
 
 

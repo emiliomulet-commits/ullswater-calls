@@ -58,12 +58,12 @@ nav.cats a:hover,nav.cats a[aria-current]{background:rgba(255,255,255,.12);color
 .hero{background:var(--bg);border-bottom:1px solid var(--line)}.hero .wrap{padding:40px 20px 32px}
 .kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#8a6a1c;margin:0 0 8px}
 h1{font-size:36px;line-height:1.2;margin:0 0 12px;color:var(--navy)}
-.lead{font-size:18px;color:var(--muted);margin:0;max-width:780px}
+.lead{font-size:18px;color:var(--muted);margin:0;max-width:780px}h1,.lead,.disc,.note,.kv td,.es-call{overflow-wrap:anywhere}
 .showmore{display:block;margin:4px auto 28px;padding:12px 20px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);font:inherit;font-weight:600;cursor:pointer}.showmore:hover{border-color:var(--navy)}
 .stats{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0;padding:0;list-style:none}
 .stats li{background:#fff;border:1px solid var(--line);border-radius:8px;font-size:14px;color:var(--muted)}.stats a{display:block;padding:10px 16px;color:inherit;text-decoration:none;border-radius:8px}.stats a:hover,.stats a:focus-visible{background:#f5f6f8;box-shadow:inset 0 0 0 1px var(--navy)}#filters,#programmes{scroll-margin-top:12px}.stats strong{display:block;font-size:22px;color:var(--navy);line-height:1.2}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;text-decoration:none;padding:10px 18px;border-radius:6px;white-space:nowrap;border:0;font:inherit;cursor:pointer}
+.btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;text-decoration:none;padding:10px 18px;border-radius:6px;max-width:100%;border:0;font:inherit;cursor:pointer}
 .btn.ghost{background:#fff;border:1px solid var(--line);font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}.chips a{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;text-decoration:none;background:#fff}
 .chips a b{color:var(--muted);font-weight:600;margin-left:4px}
@@ -106,6 +106,7 @@ h1{font-size:36px;line-height:1.2;margin:0 0 12px;color:var(--navy)}
 .bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:6px 0 6px}.bar span{display:block}.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted)}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .disc{font-size:13px;color:var(--muted);background:var(--bg);border-radius:8px;padding:12px 16px;margin-top:14px}
 @media(max-width:860px){.grid3{grid-template-columns:1fr}}
+.ficha-pv:empty{min-height:900px;margin:8px 0 24px;padding:0;border-radius:12px;background:var(--bg)}@media(max-width:640px){.ficha-pv:empty{min-height:1000px}}
 footer.site{background:var(--navy);color:#dbe2f5;font-size:14px;margin-top:40px}footer.site .wrap{padding:28px 20px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}footer.site a{color:#fff}
 @media(max-width:860px){.filters .wrap{grid-template-columns:1fr 1fr}.filters .q{grid-column:1/-1}.filters{position:static}}
 @media(max-width:640px){h1{font-size:28px}.top-links{display:flex;overflow-x:auto;width:100%;padding-bottom:6px}.top-links a{margin:0 14px 0 0;white-space:nowrap}.call{grid-template-columns:72px 1fr;gap:12px;padding:14px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stats a{padding:10px 12px}.date b{font-size:18px}}
@@ -361,13 +362,13 @@ def page(title, desc, path, body, jsonld=None, lang="en"):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23233567'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='%23c9a646'%3EU%3C/text%3E%3C/svg%3E">
 {FONT_HEAD}
 <link rel="alternate" type="application/json" href="/data/calls.json" title="EU funding calls (JSON)">
-<style>{CSS}</style>{ld}</head><body>
+<style>{CSS}</style><noscript><style>.ficha-pv{{display:none}}</style></noscript>{ld}</head><body>
 <header class="site"><div class="wrap"><a class="brand" href="/">Ullswater Investments <span>· EU Funding Calls</span></a>
 <nav class="top-links" aria-label="Ullswater Investments sites">{NETWORK_HTML}</nav></div></header>
 {body}
 <footer class="site"><div class="wrap"><div><strong>Ullswater Investments · EU Funding Advisors</strong><br>Madrid: Calle Ramírez de Arellano 17, 28043 Madrid · Brussels: Square de Meeûs 37, 1000 Brussels</div>
 <div>Data: <a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home" target="_blank" rel="noopener">EU Funding &amp; Tenders Portal</a> (European Commission), refreshed every day.<br>Always check the official call page before applying.</div>
-<div><a href="{MAIN}">ullswaterinvestments.com</a> · <a href="https://www.linkedin.com/company/ullswater-investments" target="_blank" rel="noopener me">LinkedIn</a> · <a href="https://www.youtube.com/@ullswaterinvestments" target="_blank" rel="noopener me">YouTube</a> · <a href="/data/calls.json">JSON</a> · © {date.today().year}</div></div></footer>
+<div><a href="{MAIN}">ullswaterinvestments.com</a> · <a href="{MAIN}/legal/">Legal notice</a> · <a href="{MAIN}/privacy/">Privacy</a> · <a href="{MAIN}/accessibility/">Accessibility</a> · <a href="https://www.linkedin.com/company/ullswater-investments" target="_blank" rel="noopener me">LinkedIn</a> · <a href="https://www.youtube.com/@ullswaterinvestments" target="_blank" rel="noopener me">YouTube</a> · <a href="/data/calls.json">JSON</a> · © {date.today().year}</div></div></footer>
 <script src="/assets/ficha.js" defer></script><script src="/assets/app.js" defer></script>{ai_pages.CHAT_WIDGET}</body></html>"""
 
 
@@ -404,7 +405,7 @@ def listing(calls):
     return (f'<div class="wrap"><div class="resbar"><span><strong id="count">{len(calls)}</strong> funding opportunities match your filters</span>'
             f'<button class="linkbtn" id="reset" type="button">Reset filters</button></div><div id="list">'
             + "".join(card(c) for c in calls)
-            + '</div><button class="showmore" id="more" type="button" hidden></button><div class="empty" id="empty" hidden>No calls match these filters. Try “Open + forthcoming” or a broader keyword.</div>'
+            + '</div><button class="showmore" id="more" type="button" hidden>Show more</button><div class="empty" id="empty" hidden>No calls match these filters. Try “Open + forthcoming” or a broader keyword.</div>'
             f'<div class="cta"><div><strong>Not sure which call fits your project?</strong><p>Ullswater Investments matches your company with the right EU instrument and builds the proposal with you.</p></div><a class="btn" href="{MAIN}/eu-fund-matching">EU Fund Matching →</a></div>')
 
 
@@ -512,7 +513,7 @@ def main():
 <ul class="stats"><li><a href="/open/"><strong>{stats['open']}</strong>calls open now</a></li><li><a href="/forthcoming/"><strong>{stats['forthcoming']}</strong>forthcoming calls</a></li><li><a href="/closing-soon/"><strong>{len(soon30)}</strong>closing in 30 days</a></li><li><a href="/programmes/"><strong>{stats['programmes']}</strong>EU programmes</a></li></ul>
 <div class="actions"><a class="btn" href="{MAIN}/eu-fund-matching">Find the right call for my project</a><a class="btn ghost" href="/closing-soon/">Deadlines in the next 30 days</a></div>
 <p style="margin:22px 0 0;font-size:14px;color:var(--muted)">Calls per programme, open and forthcoming together:</p><nav class="chips" id="programmes" aria-label="Programmes">{chips}</nav></div></section>"""
-    about = """<section class="about"><h2>About this list</h2><p>The list is built from the European Commission's public Funding &amp; Tenders Portal search service and refreshed every Monday. Calls whose deadlines have passed are removed automatically, even if the portal still flags them as open. “Open” means you can submit now; “forthcoming” means the call has been announced but is not yet open. Budgets are the indicative topic budgets published by the Commission. Always read the official call documents before applying.</p></section></div></main>"""
+    about = """<section class="about"><h2>About this list</h2><p>The list is built from the European Commission's public Funding &amp; Tenders Portal search service and refreshed every day. Calls whose deadlines have passed are removed automatically, even if the portal still flags them as open. “Open” means you can submit now; “forthcoming” means the call has been announced but is not yet open. Budgets are the indicative topic budgets published by the Commission. Always read the official call documents before applying.</p></section></div></main>"""
 
     title = f"Open EU funding calls {upd.year}–{upd.year + 1}: {stats['open']} open, {stats['forthcoming']} forthcoming | Ullswater Investments"
     desc = f"Search {stats['total']} open and forthcoming EU funding calls (Horizon Europe, Digital Europe, EDF, LIFE, EU4Health, cascade funding). Deadlines and budgets, updated {upd_s}."

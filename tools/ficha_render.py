@@ -46,7 +46,7 @@ def rows(items, docs_url, pdf=False):
 LOGO = "data:image/svg+xml;base64," + __import__("base64").b64encode((Path(__file__).resolve().parent.parent / "scripts" / "fichas_assets" / "logo_white.svg").read_bytes()).decode()
 
 
-COLORS = ["#c9a227", "#4f7cff", "#22b07d", "#e46a4f", "#8b5cf6", "#0ea5e9"]
+COLORS = ["#c9a227", "#5c87ff", "#22b07d", "#e46a4f", "#9a70f7", "#0ea5e9"]  # all ≥ 4.5:1 with the dark figures of .stack
 ICON = {
     "target": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
     "crane": '<path d="M4 21V5h14M4 5l6 6M18 5v5M15 10h6M8 21h-4"/>',
@@ -433,7 +433,7 @@ def body(f, idx, pdf=False, local=None, logo=True, pdf_url=None, today=None, rul
  <section><h2>{e(risk['h'])}</h2><div class="rgs">{risk_html}</div></section>
  {f'<section class="errs" id="incoherencias"><h2>{e(err["h"])}</h2><dl>{rows(err["items"], docs_url, pdf)}</dl><p class="note">{e(err.get("advice") or "")}</p></section>' if err.get("items") else ''}
  <section><h2>Documentos oficiales</h2><p class="note">{DOCS_NOTE_IT if f.get("country") == "it" else DOCS_NOTE_PT if f.get("country") == "pt" else DOCS_NOTE_ES}</p>
-  <div class="tw"><table class="files"><thead><tr><th>Documento</th><th>Formato</th><th class="num">Tamaño</th>{'' if pdf else '<th></th>'}</tr></thead><tbody>{files}</tbody></table></div>
+  <div class="tw"><table class="files docs"><thead><tr><th>Documento</th><th>Formato</th><th class="num">Tamaño</th>{'' if pdf else '<th></th>'}</tr></thead><tbody>{files}</tbody></table></div>
   <p class="note">Anuncio, pliegos y rectificaciones en la <a href="{e(f['official_url'])}" target="_blank" rel="noopener">ficha oficial de la licitación</a>{f' y en la <a href="{e(f["platform_url"])}" target="_blank" rel="noopener">plataforma de contratación</a>' if f.get("platform_url") else ""}.</p>{(ONLY_NOTICE_PT if f.get("country") == "pt" else ONLY_NOTICE) if f.get("only_notice") else ""}</section>
  {envelopes_section(f.get("pro"), docs_url, pdf)}
  {memoria_section(f.get("pro"), docs_url, pdf)}
@@ -488,7 +488,7 @@ main .exk{background:var(--soft);border-color:var(--line)}main .exk span{color:v
 .est{background:var(--mid-bg);color:var(--mid);border-radius:4px;padding:1px 6px;font-size:12px;font-weight:600}
 @media (max-width:760px){.ti-g,.ti-g2{grid-template-columns:1fr}}
 :root{--navy:#233567;--navy2:#1a2850;--gold:#c9a646;--ink:#1f2937;--muted:#5b6475;--line:#e3e6ec;--bg:#ffffff;--soft:#f4f6f9;--chip:#eef1f7;
- --hi:#1f7a4d;--hi-bg:#e4f4ea;--mid:#9a6a00;--mid-bg:#fbf1d9;--lo:#b42318;--lo-bg:#fde8e6;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+ --hi:#1f7a4d;--hi-bg:#e4f4ea;--mid:#8a5f00;--mid-bg:#fbf1d9;--lo:#b42318;--lo-bg:#fde8e6;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#e7eaf0;--muted:#a3abba;--line:#2c3446;--bg:#12161f;--soft:#1a2030;--chip:#232b3d;
  --hi:#6fd39d;--hi-bg:#143324;--mid:#e9c15a;--mid-bg:#3a2e10;--lo:#ff8f85;--lo-bg:#3d1714;color-scheme:dark}}
 :root[data-theme="dark"]{--ink:#e7eaf0;--muted:#a3abba;--line:#2c3446;--bg:#12161f;--soft:#1a2030;--chip:#232b3d;
@@ -546,10 +546,10 @@ td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}td.n{font-
 .now{position:absolute;top:-6px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#e46a4f;box-shadow:0 0 0 6px rgba(228,106,79,.22);z-index:2}
 .evl{display:none}
 main section.sec0{border-bottom:0;padding-top:34px}.sec0 h2{font-size:clamp(24px,3vw,30px);font-weight:900;letter-spacing:-.02em;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 20px}
-.stack{display:flex;height:60px;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(15,26,51,.10)}.stack div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:21px;min-width:0}
+.stack{display:flex;height:60px;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(15,26,51,.10)}.stack div{display:flex;align-items:center;justify-content:center;color:#0f1a33;font-weight:900;font-size:21px;min-width:0}
 .leg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}.leg div{background:var(--soft);border-radius:12px;padding:14px;border-top:5px solid}.leg b{display:block;font-size:14.5px;margin-bottom:4px}.leg span{font-size:13.5px;color:var(--muted);line-height:1.45}
 .lots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.lot{background:var(--bg);border-radius:14px;padding:16px;border:1px solid var(--line);box-shadow:0 2px 8px rgba(15,26,51,.04)}
-.lot .lk{font-size:12px;font-weight:800;color:#9a7a12;letter-spacing:.1em}.lot b{display:block;font-size:22px;font-weight:900;margin:4px 0 6px;white-space:nowrap}.lot .c{font-size:13px;color:var(--muted);line-height:1.4;min-height:54px}
+.lot .lk{font-size:12px;font-weight:800;color:#86690c;letter-spacing:.1em}.lot b{display:block;font-size:22px;font-weight:900;margin:4px 0 6px;white-space:nowrap}.lot .c{font-size:13px;color:var(--muted);line-height:1.4;min-height:54px}
 .lot .h{height:6px;background:var(--chip);border-radius:9px;margin-top:10px}.lot .h i{display:block;height:100%;background:#4f7cff;border-radius:9px}.lot .m{margin-top:8px;font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center}
 .alert{margin:30px 0 8px;background:#fff4f1;border:1px solid #f6cfc5;border-radius:16px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start;color:#8f2f1c}.alert b{color:#0f1a33}.alert svg{flex:none}.alert a{color:#8f2f1c;font-weight:700}
 .verd .lights{flex-direction:row;flex-wrap:wrap;margin:0 0 10px}.verd p{max-width:80ch;margin:0}
@@ -569,6 +569,10 @@ main section.sec0{border-bottom:0;padding-top:34px}.sec0 h2{font-size:clamp(24px
 .dbtn:hover{transform:translateY(-2px)}.dbtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .dr1 p{margin:14px 0 0;font-size:14px;line-height:1.5}.dr1 .durl{display:none}
 @media (max-width:820px){.dg{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:26px;padding-bottom:26px}.dr1{padding:20px}}
+/* phones: long file names break, one document per block, lots in two columns whatever their number */
+@media screen and (max-width:820px){h1,h2,h3,p,li,dd,td:first-child,.leg div{overflow-wrap:anywhere}.cite{white-space:normal}.lots{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media screen and (max-width:640px){.lot b{font-size:18px}.leg{grid-template-columns:minmax(0,1fr)}.docs thead{display:none}.docs,.docs tbody{display:block}.docs tr{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.docs td{border:0;padding:0}.docs td:first-child{grid-column:1/-1;font-weight:600}.docs .num{text-align:left}}
 """
 
 PDF_CSS = """

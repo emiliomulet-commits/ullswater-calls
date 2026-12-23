@@ -43,7 +43,7 @@ def tools_html(MAIN):
 <div id="b-rows"></div>
 <button class="btn ghost" type="button" id="b-add">+ Add partner</button>
 <ul class="res" id="b-res"></ul>
-<div class="scroll" style="margin-top:14px"><table class="tbl" id="b-tbl"></table></div>
+<div class="scroll" style="margin-top:14px" tabindex="0" role="region" aria-label="Results table"><table class="tbl" id="b-tbl"></table></div>
 <p class="disc">Indicative estimate. Many 2026–2027 topics use lump-sum funding, where the budget is fixed in the proposal and paid against completed work packages; the cost logic is the same. Always check the call conditions and the Model Grant Agreement.</p></section>
 
 <section class="tool" id="consortium"><h2>Consortium eligibility checker</h2>

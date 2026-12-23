@@ -43,6 +43,9 @@ DAYS_BACK = int(os.environ.get("SPAIN_DAYS_BACK", "75"))     # first run: how fa
 MAX_PAGES = int(os.environ.get("SPAIN_MAX_PAGES", "4000"))   # per feed and run
 TIME_BUDGET = int(os.environ.get("SPAIN_TIME_BUDGET", "2400"))  # seconds per feed and run
 OVERLAP = timedelta(hours=6)
+GAP_BUDGET = int(os.environ.get("SPAIN_GAP_BUDGET", "1200"))  # seconds per run to read what a slow run left unread
+RUN_LIMIT = 95 * 60  # the first walk of a feed ends before this point of the run
+GAP_LATEST = 75 * 60  # do not start on a gap when the run is already this long (the workflow stops this step at 120 min)
 PROBE = os.environ.get("SPAIN_PROBE") == "1"
 PROBE_NO_ZIP = os.environ.get("SPAIN_NO_ZIP") == "1"
 # The full Atom entry of each open works tender, kept across runs (actions cache) and published next to spain.json
@@ -329,6 +332,9 @@ def rec(entry, today):
     return eid, upd, r
 
 
+STALE = timedelta(days=5)
+
+
 def get(url, retries=5):
     for attempt in range(retries):
         try:
@@ -342,12 +348,12 @@ def get(url, retries=5):
             time.sleep(5 * (attempt + 1))
 
 
-def walk(name, url, today, stop_at, cache, gone):
+def walk(name, url, today, stop_at, cache, gone, budget=None):
     """Read pages newest → oldest until an entry older than stop_at. First sight of an id = its latest state.
     gone: ids already seen closed (and, when resuming a deep walk, every id read so far), never overwritten by an older state."""
-    seen, pages, n_entries, t0 = set(), 0, 0, time.time()
+    seen, pages, n_entries, t0, nxt = set(), 0, 0, time.time(), None
     newest, oldest = None, None
-    while url and pages < MAX_PAGES and time.time() - t0 < TIME_BUDGET:
+    while url and pages < MAX_PAGES and time.time() - t0 < (budget or TIME_BUDGET):
         raw = get(url)
         pages += 1
         root = ET.fromstring(raw)
@@ -363,7 +369,9 @@ def walk(name, url, today, stop_at, cache, gone):
                 ref = el.get("ref") or ""
                 if ref and ref not in seen:
                     seen.add(ref)
-                    cache.pop(ref, None)
+                    if ref not in gone and cache.get(ref, {}).get("_upd", "") <= (el.get("when") or "9"):
+                        cache.pop(ref, None)
+                        gone.add(ref)
                 continue
             if tag != "entry":
                 continue
@@ -376,6 +384,8 @@ def walk(name, url, today, stop_at, cache, gone):
                 stop = True
                 continue
             if not eid or eid in seen or eid in gone:
+                continue
+            if cache.get(eid, {}).get("_upd", "") > upd:  # reading a pending stretch: a newer state is already kept
                 continue
             seen.add(eid)
             if r:
@@ -390,10 +400,11 @@ def walk(name, url, today, stop_at, cache, gone):
             print(f"  {name} page {pages}: {n_entries:,} entries, back to {oldest}, open kept {len(cache):,} ({time.time() - t0:.0f}s)")
         if stop or nxt == url:
             break
-        url = nxt
+        url, nxt = nxt, None
         time.sleep(0.3)
     complete = stop or not url
-    print(f"  {name}: {pages} pages, {n_entries:,} entries, {newest} → {oldest}, complete={complete}")
+    print(f"  {name}: {pages} pages, {n_entries:,} entries, {newest} → {oldest}, complete={complete} ({time.time() - t0:.0f}s)"
+          + ("" if complete else f"; goes on at {url[-70:]}" + (" (the page links to itself)" if nxt == url else "")))
     return newest, complete, (None if complete else url)
 
 
@@ -456,10 +467,11 @@ def backfill(name, url, today, now):
 
 def main():
     now = datetime.now(timezone.utc)
+    t_run = time.time()
     today = now.date().isoformat()
     CACHE.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
-    allrecs = {}
+    allrecs, newest_entry = {}, {}
     if RAW_F.exists():
         try:
             import gzip
@@ -475,7 +487,9 @@ def main():
             # first run (no cache): read the monthly zips of the last DAYS_BACK days, much faster than paging the feed
             try:
                 cache, newest = backfill(name, url, today, now)
-                st = {"records": cache, "newest": newest, "complete": True, "resume": None, "gone": []}
+                st = {"records": cache, "newest": newest, "complete": True, "resume": None, "gone": [], "gaps": [], "closed": []}
+                if not PROBE:  # over an hour of work on a slow day: keep it even if the workflow stops this step later
+                    cf.write_text(json.dumps(st, ensure_ascii=False), encoding="utf-8")
             except Exception as e:
                 print(f"::warning::{name}: monthly zips failed ({e}); paging the feed instead")
         # resume an unfinished deep walk from where it stopped; otherwise walk back to the last newest entry read
@@ -490,14 +504,40 @@ def main():
             was_complete = bool(st.get("complete"))
             # resuming a deep walk: ids read in earlier runs already hold a newer state
             gone = set(st.get("gone", [])) | (set(cache) if not was_complete and st.get("resume") else set())
-            newest, complete, resume = walk(name, start, today, stop_at, cache, gone)
-            complete = complete or was_complete
+            # stretches of the feed that a slow run could not reach: [address to go on from, date to stop at]. Before 23 Dec 2026 they were
+            # lost (14 to 17 Dec, a day with 2.5 min per page), so a state without the list goes over the last 14 days once
+            gaps = st.get("gaps", [[url, (now - timedelta(days=14)).isoformat()]] if was_complete else [])
+            closed = set(st.get("closed", []))
+            newest, complete, resume = walk(name, start, today, stop_at, cache, gone, max(300, min(TIME_BUDGET, RUN_LIMIT - (time.time() - t_run))))
+            if was_complete:
+                closed |= gone
+                if not complete:
+                    gaps.append([resume, stop_at])
+                complete, resume = True, None
             st = {"records": cache, "newest": max(filter(None, [newest, st.get("newest")]), default=None),
-                  "complete": complete, "resume": resume, "gone": [] if complete else sorted(gone)}
+                  "complete": complete, "resume": resume, "gone": [] if complete else sorted(gone), "gaps": gaps, "closed": sorted(closed)}
+            while gaps and time.time() - t_run < GAP_LATEST:
+                g_url, g_stop = gaps[0]
+                print(f"Reading a pending stretch of {name} (stop at {g_stop[:16]})…")
+                _, done, g_resume = walk(name, g_url, today, g_stop, cache, closed, GAP_BUDGET)  # "closed": ids whose last state is not open
+                if done:
+                    gaps.pop(0)
+                else:
+                    gaps[0] = [g_resume, g_stop]
+                st["closed"] = sorted(closed) if gaps else []
+                if not done:
+                    break
+            if gaps:
+                print(f"::warning title=Pending entries::{name}: {len(gaps)} stretch(es) of the feed not read yet; the next run goes on")
+            else:
+                st["closed"] = []
         except Exception as e:
             print(f"::warning::{name} feed failed ({e}); using the cache of the previous run")
         cache = {k: v for k, v in cache.items() if v.get("deadline", "") >= today}
         st["records"] = cache
+        newest_entry[name] = st.get("newest")
+        if st.get("newest") and now - datetime.fromisoformat(st["newest"]) > STALE:
+            print(f"::warning title=Stale source::{name}: the newest entry of the feed is from {st['newest'][:16]}; the source is not publishing")
         if not PROBE:
             cf.write_text(json.dumps(st, ensure_ascii=False), encoding="utf-8")
         for k, v in cache.items():
@@ -531,6 +571,7 @@ def main():
         "splitIntoLots": sum(1 for x in recs if (x.get("lots") or 0) > 1),
         "concessions": sum(1 for x in recs if x.get("concession")),
         "duplicatesDropped": dup,
+        "newestEntry": newest_entry,  # per feed; read by the daily monitor of ullswater-www (a feed can answer 200 and be stopped)
         "source": "Plataforma de Contratación del Sector Público (Ministerio de Hacienda), incl. plataformas autonómicas agregadas",
     }
     print(json.dumps({k: v for k, v in stats.items() if k not in ("provinces", "regionLevels")}, ensure_ascii=False, indent=1))

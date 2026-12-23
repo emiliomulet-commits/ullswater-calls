@@ -129,7 +129,10 @@ def post(data, tries=6):
         try:
             req = urllib.request.Request(URL, data=urllib.parse.urlencode(data).encode(), headers=HEADERS)
             with urllib.request.urlopen(req, timeout=90) as r:
-                return json.loads(r.read().decode("utf-8"))
+                d = json.loads(r.read().decode("utf-8"))
+            if not isinstance(d, dict):  # BASE sometimes answers "null" with status 200: same treatment as an error, retry
+                raise ValueError("empty answer from Portal BASE")
+            return d
         except Exception as e:  # noqa: BLE001
             if k == tries - 1 or getattr(e, "code", None) == 999:  # 999 = blocked by the firewall: stop, do not insist
                 raise

@@ -1,7 +1,8 @@
 """Front-end of the email-verified PDF factsheet download (written to site/assets/ficha.js by build_site.py).
 
 Any element with data-ficha="<call id>" (and optional data-title, data-lang="es|en") becomes a download button.
-Buttons whose factsheet does not exist in /fichas/index.json are hidden.
+Buttons whose factsheet does not exist in /fichas/index.json are hidden. Until the answer arrives the button and the
+preview keep their space (visibility:hidden, .ficha-pv:empty in build_site.CSS), so the page does not jump (CLS 0.26 on 22 Dec 2026).
 
 Any element with data-ficha-preview="<call id>" shows pages 1 and 2 of the factsheet (public images) with a call to
 action: the full PDF (all pages) and its download need the email check.
@@ -13,14 +14,14 @@ PRIVACY = "https://www.ullswaterinvestments.com/privacy/"
 def preview(call_id, title, lang="en"):
     from html import escape
     return (f'<section class="sec ficha-pv" data-ficha-preview="{escape(call_id)}" data-title="{escape(title[:220])}" '
-            f'data-lang="{lang}" hidden></section>')
+            f'data-lang="{lang}"></section>')
 
 
 def button(call_id, title, lang="en", cls="btn ghost"):
     from html import escape
     label = "📄 Descargar ficha PDF" if lang == "es" else "📄 Download factsheet (PDF)"
     return (f'<button type="button" class="{cls}" data-ficha="{escape(call_id)}" data-title="{escape(title[:220])}" '
-            f'data-lang="{lang}" hidden>{label}</button>')
+            f'data-lang="{lang}" style="visibility:hidden">{label}</button>')
 
 
 JS = r"""(function(){
@@ -96,15 +97,15 @@ function init(){
  if(!ps.length&&!document.querySelector('[data-ficha]'))return;
  fetch('/fichas/index.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{fichas:{}}}).then(function(ix){
   var F=ix.fichas||{};
-  ps.forEach(function(p){var id=p.dataset.fichaPreview,x=F[id];if(!x||!x.pv)return;var L=T[p.dataset.lang==='es'?'es':'en'],n=x.pg||x.pv,h='';
+  ps.forEach(function(p){var id=p.dataset.fichaPreview,x=F[id];if(!x||!x.pv){p.hidden=true;return}var L=T[p.dataset.lang==='es'?'es':'en'],n=x.pg||x.pv,h='';
    for(var i=1;i<=x.pv;i++)h+='<a class="f'+i+'" href="/fichas/p/'+x.f+'-'+i+'.jpg" target="_blank" rel="noopener"><img loading="lazy" width="893" height="1263" src="/fichas/p/'+x.f+'-'+i+'.jpg" alt=""></a>';
    p.innerHTML='<div class="uf-pvw"><h2></h2><p class="s"></p><div class="uf-pages">'+h+'</div>'+(x.dl!==0?'<div class="uf-cta"><div><b></b><span></span></div><button type="button"></button></div>':'')+'</div>';
    p.querySelector('h2').textContent=L.ph;p.querySelector('.s').textContent=L.pp.replace('{n}',n);
    [].forEach.call(p.querySelectorAll('img'),function(im,i){im.alt=L.pa.replace('{i}',i+1)+(p.dataset.title?' · '+p.dataset.title:'')});
    var c=p.querySelector('.uf-cta');if(c){c.querySelector('b').textContent=L.pc.replace('{n}',n);c.querySelector('span').textContent=L.pd;var bt=c.querySelector('button');bt.textContent=L.pb;
     bt.dataset.ficha=id;bt.dataset.lang=p.dataset.lang;bt.dataset.title=p.dataset.title||''}
-   p.hidden=false});
-  [].slice.call(document.querySelectorAll('[data-ficha]')).forEach(function(b){var x=F[b.dataset.ficha];if(x&&x.dl!==0){b.hidden=false;b.addEventListener('click',function(e){e.preventDefault();click(b)})}})}).catch(function(){});
+   });
+  [].slice.call(document.querySelectorAll('[data-ficha]')).forEach(function(b){var x=F[b.dataset.ficha];if(x&&x.dl!==0){b.style.visibility='';b.addEventListener('click',function(e){e.preventDefault();click(b)})}else b.style.display='none'})}).catch(function(){ps.forEach(function(p){if(!p.firstChild)p.hidden=true})});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

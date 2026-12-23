@@ -541,8 +541,10 @@ def es_ficha_full(c, x, today):
     d, X = c.get("detail") or {}, x["data"]
     q, pl = X.get("cuantia") or {}, X.get("plazos") or {}
     region = c.get("region") or ""
-    end = pl.get("solicitud_fin") or c.get("end")
+    end = c.get("end") or pl.get("solicitud_fin")  # the official BDNS date first, as on the page of the call
     start = pl.get("solicitud_inicio") or c.get("start")
+    if c.get("end") and pl.get("solicitud_fin") != c["end"]:
+        pl = {**pl, "hora_fin": None}  # the time read from the text belongs to another date
     budget = q.get("presupuesto_total") or c.get("budget")
     ints = [i for i in q.get("intensidad") or [] if isinstance(i.get("porcentaje"), (int, float)) and 0 < i["porcentaje"] <= 100]
     irange = ""

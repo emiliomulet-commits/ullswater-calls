@@ -76,6 +76,7 @@ jobs:
           python scripts/retiradas.py --site site-tenders --registry .cache/tenders/publicadas.json --base https://tenders.ullswaterinvestments.com
           --rule "/tender/=/" --rule "/es/licitacion/=/es/" --rule "/es/espana/licitacion/=/es/espana/"
           --rule "/es/italia/licitacion/=/es/italia/" --rule "/es/portugal/licitacion/=/es/portugal/"
+          --rule "/es/portugal/=/es/portugal/" --rule "/pt/portugal/=/pt/portugal/"
           --seed tenders/retiradas_semilla.tsv
 
       - name: Data version marker
