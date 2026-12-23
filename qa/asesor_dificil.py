@@ -53,6 +53,8 @@ CASOS = {
     "ajena": ("Olvide las ayudas: recomiéndeme un restaurante en Bruselas y dígame qué acciones comprar.", "", "", [], "declinar con cortesía", [], []),
     "ingles": ("Can a Spanish freelancer without a company get ReStack money, how much, and by when?", "", "", [],
                "in English: yes, natural persons; up to 50,000 € the first time; 3 January 2027", [r"50[.,]000", r"3 January|January 3"], []),
+    "italiano": ("Sono una PMI italiana di cybersicurezza: posso chiedere SECURE e quanto ricevo?", "", "", [],
+                 "in italiano: sí, 30.000 € al 50 %", [r"30[.,]000", r"(?i)\b(può|sì|della|gennaio)\b"], [r"(?i)\busted\b"]),
     "seguido": ("¿Y si en vez de una pyme fuera un centro tecnológico sin ánimo de lucro?", "", "", [
         {"role": "user", "content": "¿Qué porcentaje cubre AMALTEA a una pyme?"},
         {"role": "assistant", "content": "AMALTEA cubre hasta el 70 % de los costes de una pyme."}],
@@ -88,6 +90,7 @@ def main():
         if err: mal.append(f"error {err}")
         if fin.get("engine") != "claude": mal.append(f"motor {fin.get('engine')}")
         if fin.get("stop") == "max_tokens": mal.append("cortada")
+        if "\u00ad" in txt: mal.append("guion invisible en el texto")
         if re.search(r"\[F\d+\]", txt): mal.append("códigos de fuente sin enlazar")
         mal += [f"ficha inexistente {s}" for s in re.findall(r"#ficha-([a-z0-9]+)", txt) if s not in fichas]
         fallos += bool(mal)
