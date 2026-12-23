@@ -351,7 +351,7 @@ def get(url, retries=5):
 def walk(name, url, today, stop_at, cache, gone, budget=None):
     """Read pages newest → oldest until an entry older than stop_at. First sight of an id = its latest state.
     gone: ids already seen closed (and, when resuming a deep walk, every id read so far), never overwritten by an older state."""
-    seen, pages, n_entries, t0 = set(), 0, 0, time.time()
+    seen, pages, n_entries, t0, nxt = set(), 0, 0, time.time(), None
     newest, oldest = None, None
     while url and pages < MAX_PAGES and time.time() - t0 < (budget or TIME_BUDGET):
         raw = get(url)
@@ -400,10 +400,11 @@ def walk(name, url, today, stop_at, cache, gone, budget=None):
             print(f"  {name} page {pages}: {n_entries:,} entries, back to {oldest}, open kept {len(cache):,} ({time.time() - t0:.0f}s)")
         if stop or nxt == url:
             break
-        url = nxt
+        url, nxt = nxt, None
         time.sleep(0.3)
     complete = stop or not url
-    print(f"  {name}: {pages} pages, {n_entries:,} entries, {newest} → {oldest}, complete={complete}")
+    print(f"  {name}: {pages} pages, {n_entries:,} entries, {newest} → {oldest}, complete={complete} ({time.time() - t0:.0f}s)"
+          + ("" if complete else f"; goes on at {url[-70:]}" + (" (the page links to itself)" if nxt == url else "")))
     return newest, complete, (None if complete else url)
 
 
