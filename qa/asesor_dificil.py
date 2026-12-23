@@ -59,6 +59,11 @@ CASOS = {
         {"role": "user", "content": "¿Qué porcentaje cubre AMALTEA a una pyme?"},
         {"role": "assistant", "content": "AMALTEA cubre hasta el 70 % de los costes de una pyme."}],
         "hasta el 100 %, pero comprobar que se admite", [r"100\s*%"], []),
+    "guia_dut": ("¿El ayuntamiento español de un consorcio DUT cobra ayuda de la AEI, y qué línea financia la AEI?", "dut", "", [],
+                 "no cobra; participa con medios propios; AEI solo la economía circular", [r"(?i)circular", r"(?i)\bno\b"], []),
+    "guia_grail": ("¿Qué nota mínima pide GRAIL y cómo reparte los pagos?", "grail", "", [], "10 de 15 y 3 por criterio; 23.000, 50.000 y 27.000 €", [r"10 (de|sobre) 15|10/15", r"23\.000", r"27\.000"], []),
+    "guia_nccro": ("¿Qué puntuación mínima exige NCC-RO y puede liderarlo una entidad sin registro en Rumanía?", "nccro", "", [], "65 de 100; no", [r"\b65\b", r"(?i)\bno\b"], []),
+    "guia_giants": ("¿En cuántos pagos se cobra BIOECONOMY GIANTS y de qué porcentaje?", "giants", "", [], "45, 35 y 20 %", [r"45\s*%", r"35\s*%", r"20\s*%"], []),
     "comparativa": ("Cree un documento que compare SECURE, CIPHER y CodeSupply para mi empresa y elija una.", "", VALENCIA, [],
                     "30.000, 60.000 (50 %) y 50.000 €; fechas 29, 6 y 3 de enero; elección razonada", [r"(?m)^# ", r"30\.000", r"60\.000", r"50\.000", r"(?m)^## Fuentes"], []),
 }
