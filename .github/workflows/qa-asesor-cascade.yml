@@ -6,12 +6,21 @@ on:
     workflows: ["Deploy the ullswater-ai Worker (chat assistant, AI pre-check, Fund Finder search)"]
     types: [completed]
   workflow_dispatch:
+    inputs:
+      prueba:
+        description: "fijas = 8 preguntas; dificiles = preguntas con trampa y cálculos; web = Chrome real (ventana, Word, PDF y vídeos)"
+        type: choice
+        options: [fijas, dificiles, web]
+        default: fijas
+      solo:
+        description: "Solo en dificiles: nombres de los casos, separados por comas"
+        default: ""
 
 permissions:
   contents: read
 
 concurrency:
-  group: qa-asesor-cascade
+  group: qa-asesor-cascade-${{ inputs.prueba || 'fijas' }}
   cancel-in-progress: true
 
 jobs:
@@ -25,12 +34,25 @@ jobs:
         with:
           python-version: "3.12"
       - name: Preguntar al asesor
+        if: inputs.prueba != 'web'
         env:
           QA_KEY: ${{ secrets.QA_KEY }}
+          SOLO: ${{ inputs.solo }}
+          PRUEBA: ${{ inputs.prueba }}
         run: |
-          python qa/asesor_cascade.py --salida qa/salida || rc=$?
-          cat qa/salida/asesor_cascade.md >> "$GITHUB_STEP_SUMMARY" || true
+          if [ "$PRUEBA" = dificiles ]; then python qa/asesor_dificil.py --solo "$SOLO" --salida qa/salida || rc=$?
+          else python qa/asesor_cascade.py --salida qa/salida || rc=$?; fi
+          cat qa/salida/*.md >> "$GITHUB_STEP_SUMMARY" || true
           exit ${rc:-0}
       - name: Mostrar las respuestas en el registro
-        if: always()
-        run: cat qa/salida/asesor_cascade.md
+        if: always() && inputs.prueba != 'web'
+        run: cat qa/salida/*.md
+      - name: Probar la web con Chrome
+        if: inputs.prueba == 'web'
+        run: npm i --no-save --silent playwright-core && node qa/web_cascade.js
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.prueba == 'web'
+        with:
+          name: capturas
+          path: qa/salida
+          retention-days: 3
