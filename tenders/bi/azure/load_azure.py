@@ -173,7 +173,7 @@ def main(dbp, catp, extract, textos=None):
         ("v_perfiles_ia", f"SELECT t.*, {L} FROM dbo.ia_perfil t JOIN dbo.licitacion l ON l.id = t.licitacion"),
         ("v_precios_ganador_ia", f"SELECT t.*, {L} FROM dbo.ia_precio_ganador t JOIN dbo.licitacion l ON l.id = t.licitacion"),
         ("v_puntos_criterio_ia", f"SELECT t.*, {L} FROM dbo.ia_puntos_criterio t JOIN dbo.licitacion l ON l.id = t.licitacion"),
-        ("v_necesidad_ia", f"SELECT t.*, {L} FROM dbo.ia_necesidad t JOIN dbo.licitacion l ON l.id = t.licitacion"),
+        ("v_necesidad_ia", f"SELECT t.*, {L.replace('l.fecha_publicacion, ', '')} FROM dbo.ia_necesidad t JOIN dbo.licitacion l ON l.id = t.licitacion"),
         # 2019-2026 together (history tables h_* from load_hist.py; skipped with a message if they are not there yet)
         ("v_licitadores_ia_todas", "SELECT t.*, l.titulo, l.organismo, l.comunidad, l.fecha_publicacion, l.origen FROM dbo.ia_licitador t "
                                    "JOIN dbo.v_licitacion_todas l ON l.id = t.licitacion"),
