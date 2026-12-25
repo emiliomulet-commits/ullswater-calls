@@ -354,6 +354,36 @@ async function review(req, env) {
   return json({ call: { id: t.id, title: t.title, url: t.url, deadline: t.deadline }, result: data }, req);
 }
 
+// Calendar lines for the fallback assistant (no tools there): the period, tenders filter and topic are read from the question.
+const AG_MONTHS = [["january", "enero", "gennaio", "janeiro"], ["february", "febrero", "febbraio", "fevereiro"], ["march", "marzo", "marco"], ["april", "abril", "aprile"], ["may", "mayo", "maggio", "maio"], ["june", "junio", "giugno", "junho"],
+  ["july", "julio", "luglio", "julho"], ["august", "agosto"], ["september", "septiembre", "settembre", "setembro"], ["october", "octubre", "ottobre", "outubro"], ["november", "noviembre", "novembre", "novembro"], ["december", "diciembre", "dicembre", "dezembro"]];
+const AG_WORDS = /\b(agenda|calendar\w*|events?|eventos?|eventi|citas?|jornadas?|info days?|webinars?|webinarios?|conferen\w*|congres\w*|brokerage|cuando|when|quando|feria|cumbre|summit|forum|foro|reunion\w*|meetings?|pleno|plenary)\b/;
+const AG_NOISE = new Set("que cual cuales cuando donde hay habra tiene tienen proximo proximos proxima proximas proximamente mes semana ano fecha fechas cita citas evento eventos agenda calendario calendar event events dates date when where which what upcoming coming next month week year is are there the in on en el la los las de del y do does sobre about celebra sera esta este 2026 2027 2028 tender tenders licitacion licitaciones cierran cierra close closes closing".split(" "));
+function agendaContext(d, q, lang) {
+  if (!d || !d.agenda) return { text: "", focus: false };
+  const n = norm(q), today = new Date().toISOString().slice(0, 10), a = { limit: 8 };
+  const m = AG_MONTHS.findIndex(ws => ws.some(w => new RegExp("\\b" + w + "\\b").test(n) && (w !== "may" || /\b(in|of|this) may\b/.test(n))));
+  if (m >= 0) {
+    const y = (n.match(/\b20\d\d\b/) || [])[0] || String(+today.slice(0, 4) + (m + 1 < +today.slice(5, 7) ? 1 : 0)), mm = String(m + 1).padStart(2, "0");
+    a.from = `${y}-${mm}-01`; a.to = `${y}-${mm}-${new Date(Date.UTC(+y, m + 1, 0)).getUTCDate()}`;
+  }
+  const ten = /\btenders?\b|licitacion|contratacion publica|procurement|appalt|concursos? publicos?/.test(n), asks = AG_WORDS.test(n);
+  if (ten && asks) a.tenders_only = true;
+  if (/\bconsultas? (publicas?|normativas?|sobre)|consultations?\b/.test(n)) a.type = "rules";
+  const names = AG_MONTHS.flat();
+  a.query = n.split(/[^a-z0-9+]+/).filter(w => w.length > 2 && !AG_NOISE.has(w) && !names.includes(w) && !(a.type && /^(consult|public|normativ|rules|normas)/.test(w)) && !(a.tenders_only && /^(contratacion|publica|procurement|public)/.test(w))).join(" ");
+  if (!asks && !a.type) return { text: "", focus: false };
+  // "when does this call close?" is about a call, not about the calendar
+  const only = (n.match(new RegExp(AG_WORDS.source, "g")) || []).every(w => w === "cuando" || w === "when" || w === "quando");
+  if (only && !a.type && /convocatoria|\bcalls?\b|ayudas?\b|subvenc|grants?\b|plazo|deadline|bando|candidatura|horizon-/.test(n)) return { text: "", focus: false };
+  if (a.to && a.to < today) return { text: "", focus: false };
+  const es = lang === "es" || /[¿ñ]|\b(que|cual|cuando|donde|hay|sobre)\b/.test(n), L = es ? "es" : "en";
+  let r = searchAgenda(d, a, L);
+  if (!r.events.length && a.query && (m >= 0 || a.type || a.tenders_only)) r = searchAgenda(d, { ...a, query: "" }, L);
+  if (only && !a.type && m < 0 && !r.events.length) return { text: "", focus: false };
+  const lines = r.events.map(e => `- ${e.start}${e.end ? " to " + e.end : ""} | ${e.type} | ${e.title} | ${e.place} | ${e.url}`).join("\n") || "- no date matched";
+  return { focus: true, text: `EU AGENDA CALENDAR (${r.total_matches} dates match; calendar page: ${r.calendar_page}):\n${lines}\n\n` };
+}
 async function legacyAnswer(env, b) {
   if (isCascade(b)) return cascadeFallback(b);
   const q = String(b.q || "").slice(0, 600).trim();
@@ -378,13 +408,16 @@ async function legacyAnswer(env, b) {
   const calls = finder.map(c => ({ c, s: score(c.t, null, c.w) * (c.s === "open" ? 1.1 : 1) })).filter(x => x.s > 1).sort((a, b) => b.s - a.s).slice(0, 8);
   const es = (spain.calls || []).map(c => ({ c, s: score(c.title + " " + c.body + " " + c.region) })).filter(x => x.s >= 4).sort((a, b) => b.s - a.s).slice(0, 4);
   const ev = (events.events || []).map(e => ({ e, s: score(e.title + " " + e.summary + " " + e.programme) })).filter(x => x.s >= 2).sort((a, b) => b.s - a.s).slice(0, 3);
-  let ctx = "EU CALLS (open or forthcoming):\n" + (calls.map(({ c }) =>
+  const ag = agendaContext(await loadData().catch(() => null), q, (b.page && b.page.lang) || "");
+  if (ag.focus) calls.length = 0; // a question about dates or events: the calls would only distract the small model
+  let ctx = ag.text + (ag.focus ? "" : "EU CALLS (open or forthcoming):\n") + (ag.focus ? "" : calls.map(({ c }) =>
     `- ${c.id} | ${c.t} | ${c.s === "open" ? "open" : "forthcoming"} | deadline ${c.d || "n/a"} | ${SITE}/call/${slug(c.id)}/`).join("\n") || "- none matched");
-  if (es.length) ctx += "\n\nSPANISH NATIONAL/REGIONAL CALLS:\n" + es.map(({ c }) => `- ${c.title.slice(0, 160)} | ${c.body} | until ${c.end || "n/a"} | ${c.bdns}`).join("\n");
-  if (ev.length) ctx += "\n\nEVENTS:\n" + ev.map(({ e }) => `- ${e.start} | ${e.title} | ${e.url}`).join("\n");
+  if (es.length && !ag.focus) ctx += "\n\nSPANISH NATIONAL/REGIONAL CALLS:\n" + es.map(({ c }) => `- ${c.title.slice(0, 160)} | ${c.body} | until ${c.end || "n/a"} | ${c.bdns}`).join("\n");
+  if (ev.length && !ag.text) ctx += "\n\nEVENTS:\n" + ev.map(({ e }) => `- ${e.start} | ${e.title} | ${e.url}`).join("\n");
   ctx += `\n\nUSEFUL PAGES: Fund Finder ${SITE}/finder/ · Partner board ${SITE}/partners/ · Tools (budget, consortium) ${SITE}/tools/ · AI pre-check ${SITE}/review/ · Alerts ${SITE}/alerts/ · Spanish grants ${WWW}/es/ayudas/ · Ullswater services ${WWW}/eu-fund-matching/ · Book a meeting with an expert ${BOOK}`;
   const system = "You are the 'Asistente de ayudas' (Funding Assistant), the assistant of Ullswater Investments (EU funding advisors, Madrid and Brussels). In Spanish use 'tú'. " +
     "Answer briefly (max 150 words) in the user's language, using ONLY the context below for any call, date or link. Never invent call IDs, dates, budgets or URLs. " +
+    (ag.focus ? "Today is " + new Date().toISOString().slice(0, 10) + ". Answer from the EU AGENDA CALENDAR below: give date, title and place of up to 5 dates, each title as a [title](link), and end with the calendar page link. If it says that no date matched, say that our calendar has no date for that yet. " : "") +
     "Mention the 1–4 most relevant items with their links. If the context does not answer the question, say so and point to the Fund Finder or to an expert consultation. " +
     "General explanations of how EU funding works are fine if you are sure. Use plain text, with short bullet lines starting with '- '.\n\nCONTEXT:\n" + ctx;
   const answer = await llm(env, system, q, 500);
