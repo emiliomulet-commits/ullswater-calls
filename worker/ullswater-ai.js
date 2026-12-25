@@ -1798,10 +1798,12 @@ async function runAgent(env, b, emit) {
   const userCodes = new Set((JSON.stringify([b.q, b.history || []]).toUpperCase().match(CODE_RE) || []));
   const onRaw = (t, flush) => { // hold back the follow-up block (text from SUGGEST_MARK on) and a code that may still be growing
     raw += (t || "").replace(/\u00ad/g, ""); // the model sometimes puts a soft hyphen inside a link
+    if (cascade) raw = raw.replace(flush ? /[ \t]*\[F\d+(?:[ ,;]*F\d+)*\](?!\()/g : /[ \t]*\[F\d+(?:[ ,;]*F\d+)*\](?=[^(])/g, ""); // bare factsheet source codes ([F6][F8]) mean nothing to the reader
     const i = raw.indexOf(SUGGEST_MARK);
     let vis = i >= 0 ? raw.slice(0, i) : raw;
     if (i < 0 && vis.endsWith(SUGGEST_MARK[0])) vis = vis.slice(0, -1); // could be the start of the marker
     if (!flush && i < 0) { const u = vis.match(/https?:\/\/[^\s)\]>"']*$/); vis = u ? vis.slice(0, u.index) : vis.replace(/[A-Za-z0-9-]+$/, ""); } // an unfinished link, or the last word (may be part of a call code)
+    if (cascade && !flush && i < 0) vis = vis.replace(/[ \t]*(?:\[(?:F[\dF,; ]*\]?)?)?$/, ""); // could be the start of a source code
     if (vis.length > shown) { const seg = vis.slice(shown); shown = vis.length; onText(fixGrantLinks(d, fixCodes(d, fixHosts(seg), userCodes))); }
   };
   const onText = t => {
