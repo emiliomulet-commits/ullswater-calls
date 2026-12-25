@@ -16,6 +16,7 @@ const SITE = "https://calls.ullswaterinvestments.com";
 const WWW = "https://www.ullswaterinvestments.com";
 const TENDERS = "https://tenders.ullswaterinvestments.com"; // EU-institution tenders (eu.json) + TED national tenders (ted/<ISO3>.json)
 const EVENTS = "https://events.ullswaterinvestments.com/events.json";
+const AGENDA = "https://events.ullswaterinvestments.com/agenda.json"; // EU Agenda calendar (/calendar/): every date, English and Spanish
 // AI fichas of the Spanish grants (FAQ + official text by article): /es/ayudas/convocatoria/<id>/ia.json on www; before a grant page is
 // deployed, the committed copy in the www repo (override with the AYUDAS_IA_RAW var, e.g. to test a draft branch).
 const AYUDAS_IA_RAW = "https://raw.githubusercontent.com/emiliomulet-commits/ullswater-www/main/content/ayudas_ia";
@@ -433,10 +434,11 @@ async function loadData() {
   const changed = ["c", "w", "e"].some(k => ver[k] && ver[k] !== old[k]); // a marker that cannot be read counts as unchanged
   if (DATA.calls && !changed && now - DATA.at < 1800e3) return DATA;
   const v = ver.c || old.c || null, vq = vparam(v), wq = vparam(ver.w || old.w), eq = vparam(ver.e || old.e);
-  const [cj, finder, words, spain, events] = await Promise.all([
+  const [cj, finder, words, spain, events, agenda] = await Promise.all([
     getJSON(`${SITE}/data/calls.json${vq}`, 1800), getJSON(`${SITE}/data/finder.json${vq}`, 1800).catch(() => []),
     getJSON(`${SITE}/data/words.json${vq}`, 1800).catch(() => ({})),
-    getJSON(`${SITE}/data/spain.json${vq}`, 1800).catch(() => ({ calls: [] })), getJSON(`${EVENTS}${eq}`, 1800).catch(() => ({ events: [] }))]);
+    getJSON(`${SITE}/data/spain.json${vq}`, 1800).catch(() => ({ calls: [] })), getJSON(`${EVENTS}${eq}`, 1800).catch(() => ({ events: [] })),
+    getJSON(`${AGENDA}${eq}`, 1800).catch(() => null)]);
   const fx = new Map(finder.map(f => [f.id, f]));
   DATA.calls = cj.calls.map(c => {
     const f = fx.get(c.id) || {};
@@ -448,6 +450,12 @@ async function loadData() {
   for (const c of DATA.calls) { DATA.byKey.set(c.id.toLowerCase(), c); DATA.byKey.set(c.slug, c); }
   DATA.spain = spain.calls || [];
   DATA.events = events.events || [];
+  DATA.agenda = null;
+  if (agenda && agenda.items) {
+    const sum = new Map(DATA.events.map(e => [e.url, e]));
+    DATA.agenda = { checked: agenda.checked, items: agenda.items.map(x => { const e = sum.get(x.page) || {};
+      return { ...x, e, hay: norm([x.en.title, x.en.programme, x.en.topic, x.en.place, x.type_en, x.es.title, x.es.programme, x.es.topic, x.es.place, x.type_es, x.tender !== "no" ? "tenders procurement licitaciones contratacion publica" : "", e.summary, e.organiser].join(" ")) }; }) };
+  }
   DATA.stats = cj.stats || {};
   DATA.vec = null;
   try { // semantic index built daily by scripts/embed_calls.py; keyword search still works without it
@@ -531,6 +539,20 @@ async function searchKb(env, d, a) {
   const hits = [...best.entries()].sort((x, y) => y[1].score - x[1].score).slice(0, lim);
   return { search_mode: q ? "hybrid (semantic + keyword)" : "keyword only", total_matches: best.size,
     pages: hits.map(([i, h]) => { const doc = kb.docs[i]; return { title: doc.t, url: doc.u, site: doc.s, date: doc.d || undefined, relevance: Math.round(h.score * 100) / 100, passage: h.x.slice(0, 700) }; }) };
+}
+// Dates of the EU Agenda calendar. Pages of ours come first as the link; the rest link to the official source.
+function searchAgenda(d, a, lang) {
+  const iso = x => /^\d{4}-\d{2}-\d{2}$/.test(String(x || "")) ? x : null, today = new Date().toISOString().slice(0, 10);
+  const from = [iso(a.from) || today, today].sort()[1], to = iso(a.to), terms = tokens(a.query || ""), lim = Math.min(Math.max(a.limit || 8, 1), 20), L = lang === "es" ? "es" : "en";
+  const pool = d.agenda.items.filter(x => x.end >= from && (!to || x.start <= to) && (!a.type || x.type === a.type) && (!a.tenders_only || x.tender !== "no"));
+  let hits = pool.map(x => { const title = norm(x.en.title + " " + x.es.title); return { x, s: terms.reduce((s, w) => s + (title.includes(w) ? 2 : x.hay.includes(w) ? 1 : 0), 0), n: terms.filter(w => x.hay.includes(w)).length }; });
+  if (terms.length) { const best = Math.max(0, ...hits.map(h => h.n)); hits = hits.filter(h => h.n > 0 && h.n >= Math.ceil(best * 0.67)); }
+  hits.sort((p, q) => q.n - p.n || q.s - p.s || p.x.start.localeCompare(q.x.start));
+  const cal = "https://events.ullswaterinvestments.com" + (L === "es" ? "/es" : "") + "/calendar/";
+  return { period: { from, to: to || "end of the calendar" }, total_matches: hits.length, calendar_page: cal + (to && from.slice(0, 7) === to.slice(0, 7) ? "#" + from.slice(0, 7) : a.tenders_only ? "#tenders" : ""), sources_checked: d.agenda.checked,
+    events: hits.slice(0, lim).map(({ x }) => ({ start: x.start, end: x.end !== x.start ? x.end : undefined, type: L === "es" ? x.type_es : x.type_en, title: x[L].title, programme: x[L].programme, topic: x[L].topic, place: x[L].place,
+      public_procurement: x.tender !== "no" ? x.tender : undefined, status: x.e.status && x.e.status !== "scheduled" ? x.e.status : undefined, summary: x.e.summary ? String((L === "es" && x.e.summary_es) || x.e.summary).slice(0, 220) : undefined,
+      url: x.page ? (L === "es" ? x.page.replace(".com/", ".com/es/") : x.page) : x.url, official_source: x.page ? x.url : undefined })) };
 }
 function getPage(d, url) {
   const kb = d.kb, u = String(url || "").trim();
@@ -1191,8 +1213,10 @@ const TOOLS = [
     input_schema: { type: "object", properties: { ids: { type: "array", items: { type: "string" }, minItems: 2, maxItems: 4 } }, required: ["ids"] } },
   { name: "search_spain_calls", description: "Spanish national and regional competitive calls (R&D&I, industry, energy, digital) from the official BDNS database. Query in Spanish or English.",
     input_schema: { type: "object", properties: { query: { type: "string" }, region: { type: "string", description: "Autonomous community, e.g. Madrid, Cataluña, País Vasco, Andalucía." }, open_only: { type: "boolean", description: "Default true." }, limit: { type: "integer" } } } },
-  { name: "search_events", description: "Upcoming EU funding events: info days, brokerage and matchmaking events, webinars.",
-    input_schema: { type: "object", properties: { query: { type: "string" }, limit: { type: "integer" } } } },
+  { name: "search_events", description: "Dates of the EU Agenda calendar (events.ullswaterinvestments.com/calendar/): info days, brokerage, webinars, training, conferences, closing dates of consultations on EU rules, meetings of the EU institutions and Commission committees, supplier days, market consultations, and openings or deadlines of selected public tenders and PCP calls. Use it for any question about what is on, when something takes place or what is coming up in a period. For 'this month', 'in February' or 'next week' fill from and to. Leave query empty to list everything in a period.",
+    input_schema: { type: "object", properties: { query: { type: "string", description: "Topic, programme, rule, place or title, in English or Spanish. Few words." }, from: { type: "string", description: "First day, YYYY-MM-DD." }, to: { type: "string", description: "Last day, YYYY-MM-DD." },
+      type: { type: "string", enum: ["rules", "policy", "committee", "info-day", "webinar", "training", "call", "tender", "market", "supplier", "conference", "brokerage", "business"], description: "rules = consultation on an EU rule closes; policy = institutions; market = market consultation by a public buyer; supplier = supplier day; business = business meeting." },
+      tenders_only: { type: "boolean", description: "Only dates about public procurement or related to it." }, limit: { type: "integer", description: "Default 8, max 20." } } } },
   { name: "search_site", description: "Search the pages of the Ullswater network: Ullswater's services (EU Fund Matching, Investment Readiness, Strategic Positioning), executive courses, about us, offices, privacy, data-driven funding guides (www); EU funding news articles with Ullswater's analysis (news); upcoming events and the webinars library (events); and Ullswater's European R&D projects (project landings: ProAct-Edge, HOSKIT, SAMBA, CogniGENE, EHDS-JUNGLE, DR-MBANK). Hybrid semantic + keyword search; write the query in English. Use it for anything about Ullswater itself, its news and events, or general EU funding topics covered on the sites.",
     input_schema: { type: "object", properties: { query: { type: "string" }, site: { type: "string", enum: ["www", "news", "events", "project", "any"], description: "Default any." }, limit: { type: "integer", description: "Default 6, max 12." } }, required: ["query"] } },
   { name: "get_page", description: "Full text of one page of the Ullswater network found with search_site (or the page the user is viewing). Use it before giving details of a service, course, article, event or project.",
@@ -1296,6 +1320,7 @@ async function runTool(name, a, d, seen, env, lang, base = TENDERS, advisor = fa
     return { total_in_dataset: d.spain.length, calls: hits.map(({ c }) => ({ title: c.title, level: c.level, region: c.region, body: c.body, purpose: c.purpose, open: c.open,
       start: c.start, end: c.end, budget_eur: c.budget, beneficiaries: c.beneficiaries, url: c.url, bdns: c.bdns })), page: `${SITE}/spain/` };
   }
+  if (name === "search_events" && d.agenda) return searchAgenda(d, a, lang);
   if (name === "search_events") {
     const terms = tokens(a.query || ""), lim = Math.min(a.limit || 6, 12);
     const hits = d.events.map(e => { const h = norm([e.title, e.summary, e.programme].join(" ")); return { e, s: terms.length ? terms.reduce((s, t) => s + (h.includes(t) ? 1 : 0), 0) : 1 }; })
@@ -1386,6 +1411,7 @@ How to work:
 - Grants and EU funds in Portugal (Portugal 2030 notices): search_apoios_pt (query in Portuguese). For projects with Spanish partners, also mention Interreg Spain-Portugal (POCTEP).
 - Grants and subsidies in Spain (State or regional, any sector): search_ayudas (query in Spanish). search_spain_calls only covers competitive R&D and industry calls.
 - Questions about one specific Spanish grant (eligibility, costs, amount, deadlines, documents, evaluation, obligations): get_ayuda with its BDNS code and the question. Answer from the official texts it returns and cite the article (e.g. «según la base 5 de las bases reguladoras»).
+- Events, dates, info days, conferences, consultations on EU rules, meetings of the EU institutions and what is coming up («agenda», «calendario», «qué hay en febrero», «cuándo es»): search_events, with from and to for a period. Say the date, the place and what it is, link each one with the url returned, and link calendar_page for the rest. «To be confirmed» means that the organiser has not published the place. If an event is not returned, say it is not in our calendar, not that it does not exist. The calendar holds selected tender dates only: for open tenders use search_tenders.
 - Ullswater, its services, courses, projects, news articles and events: search_site (query in English), then get_page for details. get_projects lists the projects.
 - When the user wants help to apply, a proposal, partners, a quote or to talk to someone, use contact_expert and give the booking link. Do not ask for their email, phone or other personal data in the chat.
 - "This call", "this article", "este evento", "esta ayuda" and similar refer to the page the user is viewing (given below). On a news, event or project page, read it with get_page when the question is about it.
@@ -1788,7 +1814,7 @@ async function runAgent(env, b, emit) {
     else if (ay) sources.push({ id: ay.titulo.slice(0, 48), title: ay.titulo, url: u });
     else if (!/^https:\/\/(www\.)?ullswaterinvestments\.com\/(es\/)?(|ayudas\/.*|eu-fund-matching\/|investment-readiness\/|strategic-positioning\/|courses\/|projects\/|about\/|privacy\/|legal\/|guides\/.*)$/.test(base)
       && !/^https:\/\/calls\.ullswaterinvestments\.com\/(finder|review|partners|tools|alerts|spain|directory|theme|programme|cascade-board)?/.test(base)
-      && !/^https:\/\/(news|events)\.ullswaterinvestments\.com\/(es\/)?$/.test(base)) bad.push(u);
+      && !/^https:\/\/(news|events)\.ullswaterinvestments\.com\/(es\/)?(calendar\/)?$/.test(base)) bad.push(u);
   }
   console.log(JSON.stringify({ ask: q.slice(0, 200), page: page.path, tools: used, usage: total, bad_links: bad }));
   return { answer, sources, suggest, engine: "claude", stop: resp && resp.stop_reason, tools: used, usage: total, error: bad.length ? ("unknown links: " + bad.join(" ")).slice(0, 200) : undefined };
@@ -2011,7 +2037,7 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
            call: ['Explain this call in plain words', 'Can SMEs apply to this call?', 'Similar calls with a later deadline'],
            news: ['What are the latest EU funding news?', 'News about funding in Spain this month', 'What changes in the next EU budget (2028-2034)?'],
            article: ['Explain this news and what it means for a company', 'Which open calls are related to this?', 'What are the latest EU funding news?'],
-           events: ['Which info days are coming up this month?', 'Brokerage events to find consortium partners', 'Is there a webinar on writing a proposal?'],
+           events: ['Which tender events are coming up?', 'Which info days are coming up this month?', 'Brokerage events to find consortium partners', 'Is there a webinar on writing a proposal?'],
            event: ['Is this event worth attending for my organisation?', 'Which calls does this event cover?', 'Other events on the same programme'],
            project: ['What is this project about?', 'How can my organisation join the consortium?', 'Which other projects does Ullswater run?'] } },
     es: { name: 'Asistente de ayudas', open: 'Pregunta por ayudas', ai: 'Estás hablando con un asistente de IA.', ph: 'Tu pregunta…', send: 'Enviar', expert: 'Hablar con un experto',
@@ -2025,7 +2051,7 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
            call: ['Explícame esta convocatoria en palabras sencillas', '¿Pueden presentarse pymes a esta convocatoria?', 'Convocatorias parecidas con plazo más tarde'],
            news: ['¿Cuáles son las últimas noticias de financiación europea?', 'Noticias de ayudas en España este mes', '¿Qué cambia en el próximo presupuesto de la UE (2028-2034)?'],
            article: ['Explícame esta noticia y qué supone para una empresa', '¿Qué convocatorias abiertas tienen relación con esto?', '¿Cuáles son las últimas noticias de financiación europea?'],
-           events: ['¿Qué jornadas informativas hay este mes?', 'Eventos de brokerage para encontrar socios', '¿Hay algún webinar sobre cómo escribir una propuesta?'],
+           events: ['¿Qué citas de tenders hay próximamente?', '¿Qué jornadas informativas hay este mes?', 'Eventos de brokerage para encontrar socios', '¿Hay algún webinar sobre cómo escribir una propuesta?'],
            event: ['¿Merece la pena este evento para mi organización?', '¿Qué convocatorias cubre este evento?', 'Otros eventos del mismo programa'],
            project: ['¿De qué trata este proyecto?', '¿Cómo puede mi organización unirse al consorcio?', '¿Qué otros proyectos tiene Ullswater?'] } },
     it: { name: 'Assistente finanziamenti', open: 'Chiedi sui finanziamenti', ai: 'Stai parlando con un assistente di IA.', ph: 'La tua domanda…', send: 'Invia', expert: 'Parla con un esperto',
@@ -2039,7 +2065,7 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
            call: ['Spiegami questo bando in parole semplici', 'Le PMI possono partecipare a questo bando?', 'Bandi simili con scadenza più avanti'],
            news: ['Quali sono le ultime notizie sui finanziamenti UE?', 'Notizie sui fondi europei di questo mese', 'Cosa cambia nel prossimo bilancio UE (2028-2034)?'],
            article: ['Spiegami questa notizia e cosa significa per un\u2019impresa', 'Quali bandi aperti sono collegati a questo?', 'Quali sono le ultime notizie sui finanziamenti UE?'],
-           events: ['Quali info day ci sono questo mese?', 'Eventi di brokerage per trovare partner', 'C\u2019è un webinar su come scrivere una proposta?'],
+           events: ['Quali eventi sugli appalti sono in arrivo?', 'Quali info day ci sono questo mese?', 'Eventi di brokerage per trovare partner', 'C\u2019è un webinar su come scrivere una proposta?'],
            event: ['Vale la pena partecipare a questo evento?', 'Quali bandi copre questo evento?', 'Altri eventi dello stesso programma'],
            project: ['Di cosa tratta questo progetto?', 'Come può la mia organizzazione entrare nel consorzio?', 'Quali altri progetti gestisce Ullswater?'] } },
     pt: { name: 'Assistente de financiamento', open: 'Pergunte sobre financiamento', ai: 'Está a falar com um assistente de IA.', ph: 'A sua pergunta…', send: 'Enviar', expert: 'Falar com um especialista',
@@ -2053,7 +2079,7 @@ const WIDGET_JS = String.raw`/* "Asistente de ayudas" chat widget for the Ullswa
            call: ['Explique-me este concurso em palavras simples', 'As PME podem candidatar-se a este concurso?', 'Concursos semelhantes com prazo mais tarde'],
            news: ['Quais são as últimas notícias de financiamento da UE?', 'Notícias sobre fundos europeus este mês', 'O que muda no próximo orçamento da UE (2028-2034)?'],
            article: ['Explique-me esta notícia e o que significa para uma empresa', 'Que concursos abertos estão relacionados?', 'Quais são as últimas notícias de financiamento da UE?'],
-           events: ['Que dias de informação há este mês?', 'Eventos de brokerage para encontrar parceiros', 'Há algum webinar sobre como escrever uma candidatura?'],
+           events: ['Que eventos sobre concursos públicos há em breve?', 'Que dias de informação há este mês?', 'Eventos de brokerage para encontrar parceiros', 'Há algum webinar sobre como escrever uma candidatura?'],
            event: ['Vale a pena participar neste evento?', 'Que concursos abrange este evento?', 'Outros eventos do mesmo programa'],
            project: ['De que trata este projeto?', 'Como pode a minha organização entrar no consórcio?', 'Que outros projetos gere a Ullswater?'] } }
   }[lang];
