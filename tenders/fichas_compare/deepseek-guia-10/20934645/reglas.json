@@ -1,0 +1,318 @@
+{
+ "schema": 1,
+ "id": "20934645",
+ "reviewed": "2026-12-05",
+ "title": "Subestación eléctrica de 66 kV y línea en Montalbo (Cuenca)",
+ "buyer": "Diputación Provincial de Cuenca",
+ "buyer_key": "Presidencia de la Diputación Provincial de Cuenca",
+ "province": "Cuenca",
+ "cpv": "45232220",
+ "ref": "1935501X",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=VIKm6NIvJwPN3k3tjedSGw%3D%3D",
+ "deadline": "2026-12-14",
+ "deadline_time": "14:00",
+ "questions_until": null,
+ "questions_cite": "El pliego no fija fecha límite para preguntar en las páginas recibidas",
+ "opening_days": 7,
+ "opening_cite": "PCAP p.31",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 3,
+ "judgement_pts": 20,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Nueva subestación de 66 kV y línea de doble circuito hasta el punto de conexión, en Montalbo (Cuenca)",
+   "budget": 4883280.85,
+   "months": 15
+  }
+ ],
+ "lots_cite": "PCAP p.2 · PCAP p.95",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: se oferta el contrato completo.",
+ "lots_rule_cite": "PCAP p.2",
+ "requirements": [
+  {
+   "id": "habilitation",
+   "kind": "yesno",
+   "label": "Habilitación AT-2",
+   "rule": "Ser empresa instaladora de alta tensión categoría AT-2 (RD 337/2014, modificado por RD 298/2021), para montaje y mantenimiento; no se puede acreditar con medios de un tercero",
+   "question": "¿Tu empresa es instaladora de alta tensión con habilitación AT-2 en vigor, propia?",
+   "cite": "PCAP p.90",
+   "proof": "Certificado o documento acreditativo de la habilitación AT-2"
+  },
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación",
+   "rule": "Clasificación I-4 categoría 4 (subestaciones), I-3 categoría 3 (líneas eléctricas de transporte) y C-2 categoría 4 (estructuras de fábrica u hormigón), obligatoria por ser obra de valor estimado igual o superior a 500.000 €",
+   "question": "¿Tienes las clasificaciones I-4 categoría 4, I-3 categoría 3 y C-2 categoría 4, o puedes sumarlas con un socio en UTE?",
+   "cite": "PCAP p.87 · PCAP p.90",
+   "proof": "Certificado de clasificación en vigor del registro oficial"
+  },
+  {
+   "id": "team",
+   "kind": "yesno",
+   "label": "Equipo mínimo",
+   "rule": "Responsable del contrato (ingeniero industrial o técnico industrial eléctrico colegiado, 10 años y una subestación similar, dedicación parcial) y jefe de obra (misma titulación, 5 años, dedicación completa)",
+   "question": "¿Tienes un responsable del contrato con 10 años de experiencia en electrificación y un jefe de obra con 5, ambos ingenieros eléctricos colegiados?",
+   "cite": "PPT p.18",
+   "proof": "Títulos, colegiación, currículums y certificados de subestaciones similares"
+  }
+ ],
+ "classification": {
+  "group": "I",
+  "subgroup": "4",
+  "category": "4",
+  "required": true,
+  "cite": "PCAP p.87 · PCAP p.90",
+  "note": "Se exigen además I-3 categoría 3 (líneas eléctricas de transporte) y C-2 categoría 4 (estructuras de fábrica u hormigón). En UTE se acumulan si todas las empresas están clasificadas como empresa de obras."
+ },
+ "roles": [],
+ "roles_question": "",
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Menor precio ofertado",
+   "pts": 60,
+   "formula": "linear_min",
+   "how": "Ley triangular: 0 puntos si ofreces el presupuesto base y 60 para la oferta más baja no considerada anormal; el resto, proporcional: (PBL − OFi) / (PBL − OFmin) × 60, con redondeo a 4 decimales",
+   "cite": "PCAP p.95–96"
+  },
+  {
+   "id": "plazo",
+   "kind": "choice",
+   "name": "Reducción del plazo de ejecución",
+   "pts": 10,
+   "question": "¿Cuántos meses puedes reducir el plazo de ejecución?",
+   "options": [
+    {
+     "label": "No reduzco el plazo",
+     "pts": 0
+    },
+    {
+     "label": "1 mes",
+     "pts": 3
+    },
+    {
+     "label": "2 meses",
+     "pts": 5
+    },
+    {
+     "label": "3 meses",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.96",
+   "note": "Solo puntúa con compromiso escrito y firmado de suministro de equipos, fundamentalmente transformadores; sin él, 0 puntos"
+  },
+  {
+   "id": "garantia",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía de los equipos",
+   "pts": 10,
+   "question": "¿Cuántos meses amplías la garantía de los equipos sobre los 24 meses de base?",
+   "options": [
+    {
+     "label": "Sin ampliación",
+     "pts": 0
+    },
+    {
+     "label": "6 meses adicionales",
+     "pts": 3
+    },
+    {
+     "label": "12 meses adicionales",
+     "pts": 6
+    },
+    {
+     "label": "24 meses adicionales",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.96–97"
+  },
+  {
+   "id": "memoria",
+   "kind": "judgement",
+   "name": "Memoria técnica con la descripción de los trabajos a realizar",
+   "pts": 12,
+   "how": "Entre 7 y 12 puntos si aporta información técnica o gráfica adicional particularizada para Montalbo; entre 3 y 6 si es coherente pero genérica; 0 si es incoherente con el PPT",
+   "cite": "PCAP p.97–98"
+  },
+  {
+   "id": "equipo_tecnicos",
+   "kind": "judgement",
+   "name": "Perfil y experiencia adicional de los perfiles técnicos",
+   "pts": 6,
+   "how": "Perfiles senior, certificaciones oficiales, postgrados y experiencia acreditada por encima del mínimo del PPT, con organigrama, currículums y titulaciones",
+   "cite": "PCAP p.99"
+  },
+  {
+   "id": "encargado",
+   "kind": "judgement",
+   "name": "Perfil y experiencia adicional del encargado de obra",
+   "pts": 2,
+   "how": "Experiencia en subestaciones de alta o muy alta tensión por encima del mínimo, con certificados que indiquen subestación, tensión (kV) y rol de encargado",
+   "cite": "PCAP p.99"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": null,
+  "single_pct": null,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.33",
+  "note": "El Anexo III no fija parámetros propios de anormalidad: se aplican los del artículo 149 de la LCSP y los artículos 85 y 86 del RGLCAP, por referencia al conjunto de ofertas válidas. Por eso la hoja no puede dar un porcentaje exacto: el pliego no lo fija. Hay trámite de audiencia antes de excluir."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 200,
+  "note": "Estimación: estudio de precios de transformadores y celdas, memoria técnica con planos y procedimientos, currículums del equipo y parte administrativa (sin límite de páginas fijado en el pliego)"
+ },
+ "guarantee": {
+  "definitive_pct": null,
+  "abnormal_extra_pct": null,
+  "provisional_pct": 3,
+  "cite": "PCAP p.26–27",
+  "note": "La garantía provisional podrá ser de hasta el 3 % del presupuesto base sin IVA, y solo si lo exige el apartado M.1) del Anexo I, que no viene en las páginas recibidas. La garantía definitiva y la complementaria para bajas anómalas no constan en las páginas recibidas."
+ },
+ "risk_flags": [
+  {
+   "id": "proyecto",
+   "label": "Asumes la redacción del proyecto y los errores de la memoria valorada sin compensación económica",
+   "cite": "PPT p.30 · PPT p.32",
+   "weight": 3
+  },
+  {
+   "id": "presupuesto",
+   "label": "El presupuesto del PPT no cuadra: 4.870.774,67 € frente a 4.883.280,85 € sin IVA y 5.908.769,83 € con IVA",
+   "cite": "PPT p.14–15",
+   "weight": 2
+  },
+  {
+   "id": "plazo",
+   "label": "Plazo contradictorio: 15 meses en el Anexo III frente a 9 más 4 meses de la memoria valorada",
+   "cite": "PCAP p.96 · ANX5 p.16",
+   "weight": 2
+  },
+  {
+   "id": "revision",
+   "label": "Revisión de precios dudosa: el PCAP la excluye salvo Anexo I y el PPT exige fórmula de revisión",
+   "cite": "PCAP p.10 · PPT p.24",
+   "weight": 2
+  },
+  {
+   "id": "suministro",
+   "label": "Para puntuar por plazo hace falta compromiso firmado de suministro de transformadores",
+   "cite": "PCAP p.96",
+   "weight": 2
+  },
+  {
+   "id": "prtr",
+   "label": "Declaraciones del PRTR (titular real, DNSH, cesión de datos, DACI) también de los subcontratistas",
+   "cite": "PCAP p.41",
+   "weight": 1
+  },
+  {
+   "id": "subcontratas",
+   "label": "Los subcontratistas y proveedores deben ser aprobados por el Director de obra",
+   "cite": "PPT p.34",
+   "weight": 1
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite con compromiso escrito del modelo del Anexo VIII y DEUC separado de la entidad, pero no sirve para la habilitación AT-2, que no se puede acreditar con medios externos",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.15–16 · PCAP p.37 · PCAP p.90"
+ },
+ "specific_checks": [
+  {
+   "text": "La habilitación AT-2 no se puede acreditar con medios de un tercero; en UTE solo la aporta el miembro que ejecute la instalación eléctrica",
+   "cite": "PCAP p.90"
+  },
+  {
+   "text": "Incluir precio o datos de los criterios de fórmula en el sobre B es causa de exclusión",
+   "cite": "PCAP p.28"
+  },
+  {
+   "text": "Si no presentas la documentación en 10 días hábiles tras ser propuesto, se entiende que retiras la oferta y te pueden exigir el 3 % del presupuesto base sin IVA",
+   "cite": "PCAP p.41"
+  },
+  {
+   "text": "Hay que indicar en el sobre B la parte del contrato que se prevé subcontratar, con su importe y el perfil del subcontratista",
+   "cite": "PCAP p.28"
+  },
+  {
+   "text": "La oferta no puede superar el presupuesto base de licitación",
+   "cite": "PCAP p.32"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -9,
+   "task": "Comprobar la habilitación AT-2 y las clasificaciones I-4 cat. 4, I-3 cat. 3 y C-2 cat. 4",
+   "cite": "PCAP p.87 · PCAP p.90",
+   "help": "Requisitos de este diagnóstico"
+  },
+  {
+   "when": -7,
+   "task": "Pedir precios y compromiso escrito de suministro a transformadores y celdas",
+   "cite": "PCAP p.96",
+   "help": "Lista de socios sugeridos"
+  },
+  {
+   "when": -6,
+   "task": "Rellenar el DEUC, el Anexo VI y, si hay UTE, el compromiso de constitución (sobre A)",
+   "cite": "PCAP p.22–23 · ANX4 p.1",
+   "help": "Borrador del DEUC (próximamente)"
+  },
+  {
+   "when": -4,
+   "task": "Cerrar la memoria técnica con planos y procedimientos y los currículums del equipo (sobre B)",
+   "cite": "PCAP p.97–99",
+   "help": "Guía de la memoria técnica"
+  },
+  {
+   "when": -2,
+   "task": "Rellenar el Anexo V con precio, reducción de plazo y ampliación de garantía (sobre C)",
+   "cite": "ANX3 p.2",
+   "help": "Baja recomendada"
+  },
+  {
+   "when": -1,
+   "task": "Firmar y presentar los tres sobres electrónicos en la Plataforma",
+   "cite": "PCAP p.20",
+   "help": ""
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El PPT declara un presupuesto de 4.870.774,67 € con IVA incluido, pero sus tablas suman 4.883.280,85 € sin IVA y 5.908.769,83 € con IVA",
+   "cite": "PPT p.14–15"
+  },
+  {
+   "text": "El plazo es de 15 meses según el Anexo III y de 9 más 4 meses según la memoria valorada",
+   "cite": "PCAP p.96 · ANX5 p.16"
+  },
+  {
+   "text": "El PCAP excluye la revisión de precios salvo que lo diga el Anexo I, y el PPT exige incluir una fórmula de revisión",
+   "cite": "PCAP p.10 · PPT p.24"
+  },
+  {
+   "text": "El título habla de 20.000 kW y el PPT y la memoria repiten «20.000 W»",
+   "cite": "PPT p.14 · ANX5 p.2"
+  },
+  {
+   "text": "El PPT pide el levantamiento topográfico de la parcela «donde se ubicará la depuradora»: es texto de otro pliego",
+   "cite": "PPT p.24"
+  },
+  {
+   "text": "El Anexo I del PCAP (división en lotes, plazo, garantías y trabajos críticos) no viene en las páginas recibidas",
+   "cite": "PCAP p.2"
+  }
+ ]
+}

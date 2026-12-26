@@ -20,6 +20,7 @@ import tempfile
 import time
 import traceback
 import xml.etree.ElementTree as ET
+import shutil
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
@@ -214,7 +215,7 @@ if (PATRON / "cinco_formas.md").exists():
 OBRAS_HINT_WORDS = {  # page selection: words that make a page worth sending (lower case, no accents)
     "budget": r"resumen (general )?de(l)? presupuesto|presupuesto de ejecucion material|ejecucion material|resumen por capitulos|capitulo [0-9ivx]+|total capitulo|p\.?e\.?m\b|gastos generales|beneficio industrial",
     "capacity": r"clasificacion|grupo [a-k]\b|subgrupo|categoria [1-6]\b|solvencia|volumen anual de negocios|obras (de igual o similar|similares)|jefe de obra|subcontrat",
-    "award": r"criterios? de adjudicacion|puntuacion|puntos|formula|oferta anormal|desproporcionad|mejoras",
+    "award": r"criterios? de adjudicacion|criteris d.adjudicacio|puntuacion|puntuacio\b|puntos|punts\b|formula|oferta anormal|desproporcionad|mejoras",
     "funds": r"next ?generation|prtr|mrr|plan de recuperacion|feder|feader|fondos europeos|dnsh|danos significativos|etiquetado (verde|digital)",
     "green": r"calificacion energetica|certificado de eficiencia|demanda energetica|emisiones|co2|kwh|residuos de construccion|economia circular",
     "tech": r"domotic|bms\b|gestion tecnica|cableado estructurado|red de datos|wifi|fibra optica|videovigilancia|cctv|control de accesos|intrusion|megafonia|\bbim\b|sensor|telegestion|scada|knx|ict\b",
@@ -222,7 +223,7 @@ OBRAS_HINT_WORDS = {  # page selection: words that make a page worth sending (lo
     "time": r"plazo de ejecucion|plazo de garantia|programa de trabajo|revision de precios|penalidad|visita",
 }
 
-AWARD_STRONG = r"criterios? de (adjudicacion|valoracion)|ponderacion|juicio de valor|xuizo de valor|cuantificables? (automaticamente|mediante formula)|\b[0-9]+(,[0-9]+)?\)? puntos\b(?! porcentua)"
+AWARD_STRONG = r"criterios? de (adjudicacion|valoracion)|criteris? d.(adjudicacio|valoracio)|criterios? de adxudicacion|ponderacion|ponderacio\b|juicio de valor|judici de valor|xuizo de valor|cuantificables? (automaticamente|mediante formula)|\b[0-9]+(,[0-9]+)?\)? (puntos|punts)\b(?! porcentua)"  # Catalan/Galician too (6-12: a Barcelona PCAP lost its «Annex 3. Criteris d'adjudicació»)
 CORE_NAME = r"anexo i\b|anexo 1\b|cuadro (resumen|de caracteristicas)|caratula|clausulas administrativas|\bpcap\b|administrativ"
 
 
@@ -392,10 +393,27 @@ def pdf_pages(data):
         p = Path(t) / "d.pdf"
         p.write_bytes(data)
         out = subprocess.run(["pdftotext", "-layout", str(p), "-"], capture_output=True).stdout.decode("utf-8", "replace")
-    pages = out.split("\f")
-    if pages and not pages[-1].strip():
-        pages = pages[:-1]
+        pages = out.split("\f")
+        if pages and not pages[-1].strip():
+            pages = pages[:-1]
+        if pages and sum(len(x.strip()) for x in pages) < 40 * len(pages) and shutil.which("tesseract"):
+            pages = ocr_pages(p, len(pages), t) or pages  # no text layer (scanned or «Print to PDF»): read it with OCR (7-12: a 25 M€ Valencia PCAP had none)
     return pages
+
+
+def ocr_pages(pdf, n, tmp, limit=int(os.environ.get("FICHA_OCR_PAGES") or 80)):
+    """Text of an image-only PDF with tesseract (Spanish + Catalan), page by page, at most `limit` pages."""
+    res = []
+    for i in range(1, min(n, limit) + 1):
+        base = Path(tmp) / f"o{i}"
+        subprocess.run(["pdftoppm", "-r", "200", "-gray", "-png", "-f", str(i), "-l", str(i), "-singlefile", str(pdf), str(base)], capture_output=True)
+        img = base.with_suffix(".png")
+        if not img.exists():
+            res.append(""); continue
+        r = subprocess.run(["tesseract", str(img), "-", "-l", "spa+cat", "--psm", "4"], capture_output=True, timeout=120)
+        res.append(r.stdout.decode("utf-8", "replace")); img.unlink()
+    print(f"ocr: {len(res)} of {n} pages", flush=True)
+    return res if any(x.strip() for x in res) else None
 
 
 def office_text(data):
@@ -616,7 +634,15 @@ lots[].budget sin IVA y que cuadre con la ficha, deadline igual que en la ficha.
 
 === EJEMPLO: reglas.json de la licitación 20957771 ===
 {ex_r}
-""" + (TI_PROMPT if TI else "") + (OBRAS_PROMPT if OBRAS else "") + (PRO_PROMPT if PRO else "") + (rich_block() if RICH else "")
+""" + (TI_PROMPT if TI else "") + (OBRAS_PROMPT if OBRAS else "") + (PRO_PROMPT if PRO else "") + (rich_block() if RICH else guide_block())
+
+
+def guide_block():
+    """5-12: the corrective guide alone, without the long Ávila example that left DeepSeek's answer empty (FICHA_GUIA=yes)."""
+    g = PATRON / "guia_correctiva.md"
+    if not (OBRAS and os.environ.get("FICHA_GUIA", "") == "yes" and g.exists()):
+        return ""
+    return "\n=== GUÍA CORRECTIVA (errores que cometiste antes en fichas de obras: NO los repitas) ===\n" + g.read_text(encoding="utf-8") + "\n"
 
 
 def rich_block():
@@ -758,12 +784,14 @@ def call_kimi(system, messages, usage):
     req_body = {"model": model_id, "messages": flat, "max_tokens": max_out, "stream": True, "stream_options": {"include_usage": True}}
     if "kimi" in model_id.lower() and os.environ.get("KIMI_THINKING", "no") != "yes":
         req_body["thinking"] = {"type": "disabled"}  # Kimi K3 thinks by default and the thinking ate the whole answer (29-11 test: empty JSON, stop=length)
+    if "deepseek" in model_id.lower() and os.environ.get("DEEPSEEK_THINKING", "") == "no":
+        req_body["thinking"] = {"type": "disabled"}  # 5-12: with the long works prompt DeepSeek thought ~7k tokens and answered nothing (8 of 10)
     req_body.update(json.loads(os.environ.get("OA_EXTRA") or "{}"))
     body = json.dumps(req_body).encode()
     for attempt in range(8):
         try:
             req = urllib.request.Request(base + "/chat/completions", data=body, headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
-            text, u, stop = [], {}, "end"
+            text, u, stop, think = [], {}, "end", []
             with urllib.request.urlopen(req, timeout=1800) as r:
                 for line in r:
                     line = line.decode("utf-8", "replace").strip()
@@ -777,6 +805,7 @@ def call_kimi(system, messages, usage):
                         rc = (ch.get("delta") or {}).get("reasoning_content") or (ch.get("delta") or {}).get("reasoning")
                         if rc:
                             usage["reasoning_chars"] = usage.get("reasoning_chars", 0) + len(str(rc))
+                            think.append(str(rc))
                         if ch.get("finish_reason"):
                             stop = ch["finish_reason"]
                             u = ch.get("usage") or u
@@ -806,6 +835,10 @@ def call_kimi(system, messages, usage):
     if u.get("cost") is not None:  # some OpenAI-compatible routers report the charged amount
         usage["usd_reported"] = round(usage.get("usd_reported", 0) + float(u.get("cost") or 0), 6)
     print(name, "answer:", len("".join(text)), "characters, stop =", stop, "usage =", u, "reasoning chars =", usage.get("reasoning_chars", 0), flush=True)
+    if not "".join(text).strip() and '{"' in "".join(think):  # 5-12: DeepSeek sometimes leaves the JSON inside its reasoning and an empty answer
+        t = "".join(think)
+        print(name, "empty answer: using the JSON written in the reasoning", flush=True)
+        return t[t.find('{"'):], ("max_tokens" if stop == "length" else stop)
     return "".join(text), ("max_tokens" if stop == "length" else stop)
 
 
@@ -1095,7 +1128,8 @@ def process(client, system, item):
         msgs = [{"role": "user", "content": user}]
         out, stop = call(client, system, msgs, usage)
         problems = []
-        for rnd in range(2):
+        rounds = int(os.environ.get("FICHA_ROUNDS") or (4 if "deepseek" in MODEL.lower() else 2))  # 5-12 Emilio: DeepSeek up to 3 retries
+        for rnd in range(rounds):
             try:
                 j = parse(out)
                 if j.pop("_repaired", False):
@@ -1126,10 +1160,14 @@ def process(client, system, item):
                     usage["rules_check"] = log
                     if not ok:
                         problems = ["la hoja de reglas no pasa el control automático: " + log]
-            if not problems or rnd == 1:
+            if not problems or rnd == rounds - 1:
                 break
             print(eid, "repair:", problems, flush=True)
             usage["correction_rounds"] = usage.get("correction_rounds", 0) + 1
+            if f is None and "deepseek" in MODEL.lower():  # empty or broken JSON: ask again from scratch (sending the broken text back did not help)
+                usage["fresh_retries"] = usage.get("fresh_retries", 0) + 1
+                out, stop = call(client, system, msgs[:1], usage)
+                continue
             msgs = msgs[:1] + [{"role": "assistant", "content": out},
                                {"role": "user", "content": "Corrige estos problemas y devuelve el JSON completo otra vez, igual de detallado:\n- " + "\n- ".join(problems)}]
             out, stop = call(client, system, msgs, usage)

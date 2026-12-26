@@ -1,0 +1,232 @@
+{
+ "schema": 1,
+ "id": "21017442",
+ "reviewed": "2026-12-08",
+ "title": "Reparación de la calle Isabel Montaner en Porto Cristo (Manacor)",
+ "buyer": "Ayuntamiento de Manacor",
+ "buyer_key": "Alcaldía del Ayuntamiento de Manacor",
+ "province": "Illes Balears",
+ "cpv": "45233200",
+ "ref": "2026-6265",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=SqBMVLGVtjDjHF5qKI4aaw%3D%3D",
+ "deadline": "2026-12-18",
+ "deadline_time": "12:00",
+ "questions_until": null,
+ "opening_days": null,
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Reparación de la calle Isabel Montaner (Porto Cristo)",
+   "budget": 232123.17,
+   "months": 3
+  }
+ ],
+ "lots_cite": "PCAP p.4 · ANX p.128",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes.",
+ "lots_rule_cite": "PCAP p.4",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación",
+   "rule": "Grupo G, subgrupo 4, categoría 2; grupo E, subgrupo 1, categoría 2",
+   "question": "¿Tienes la clasificación G4-2 y E1-2, o puedes acreditar la solvencia económica y técnica equivalente?",
+   "cite": "PCAP p.4 · PCAP p.19",
+   "proof": "Certificado de clasificación o cuentas y certificados de obras"
+  },
+  {
+   "id": "turnover",
+   "kind": "number_min",
+   "min": 420320.22,
+   "label": "Volumen de negocio",
+   "rule": "Facturación del mejor de los 3 últimos años de al menos 420.320,22 €",
+   "question": "¿Cuál fue tu facturación en tu mejor año entre 2023 y 2025?",
+   "unit": "€",
+   "cite": "PCAP p.18",
+   "proof": "Cuentas anuales depositadas en el Registro Mercantil"
+  },
+  {
+   "id": "net_worth",
+   "kind": "number_min",
+   "min": 67642.73,
+   "label": "Patrimonio neto",
+   "rule": "Patrimonio neto o ratio activos/pasivos de al menos 67.642,73 €",
+   "question": "¿Tu patrimonio neto al cierre del último ejercicio es de al menos 67.642,73 €?",
+   "unit": "€",
+   "cite": "PCAP p.5 · PCAP p.18",
+   "proof": "Cuentas anuales depositadas"
+  },
+  {
+   "id": "similar",
+   "kind": "number_min",
+   "min": 196149.43,
+   "label": "Obras similares",
+   "rule": "Obras ejecutadas en los últimos 5 años por importe acumulado en el año de mayor ejecución de al menos 196.149,43 €",
+   "question": "¿Cuánto has facturado en obras similares en tu mejor año de los últimos 5?",
+   "unit": "€",
+   "cite": "PCAP p.19",
+   "proof": "Certificados de buena ejecución"
+  },
+  {
+   "id": "adscripcion",
+   "kind": "yesno",
+   "label": "Adscripción de medios",
+   "rule": "El PCAP marca «SÍ» a la adscripción de medios personales y materiales, pero no detalla cuáles en las páginas leídas",
+   "question": "¿Puedes comprometer los medios personales y materiales que exige el pliego?",
+   "cite": "PCAP p.5",
+   "proof": "Declaración de adscripción"
+  }
+ ],
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Rebaja del precio máximo de licitación",
+   "pts": 85,
+   "formula": "linear_min",
+   "how": "85 puntos a la oferta más baja; 0 a las ofertas sin rebaja. Resto: (precio licitación − precio oferta) × 85 / (precio licitación − precio de la oferta más baja)",
+   "cite": "PCAP p.9-10"
+  },
+  {
+   "id": "guarantee",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 15,
+   "question": "¿Cuántos años de garantía ofreces por encima de los 2 mínimos?",
+   "options": [
+    {
+     "label": "2 años (mínimo)",
+     "pts": 0
+    },
+    {
+     "label": "3 años",
+     "pts": 5
+    },
+    {
+     "label": "4 años",
+     "pts": 10
+    },
+    {
+     "label": "5 años o más",
+     "pts": 15
+    }
+   ],
+   "how": "15 puntos a la mayor ampliación; el resto, proporcional a la mejor oferta. Los puntos de las opciones son orientativos: el reparto real es proporcional.",
+   "cite": "PCAP p.10"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 15,
+  "single_pct": 25,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.29",
+  "note": "Se aplica la regla del 15 % sobre la media; la del 10 % con valoración técnica superior no opera porque no hay criterios técnicos."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 150,
+  "note": "Estimación de horas para preparar la oferta y el plan de seguridad y salud; no incluye el coste de la visita."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 0,
+  "cite": "PCAP p.34"
+ },
+ "risk_flags": [
+  {
+   "id": "fibrociment",
+   "label": "Retirada de red de fibrociment y gestión de residuos con amianto",
+   "cite": "PPT p.12",
+   "weight": 3
+  },
+  {
+   "id": "serveis",
+   "label": "Servicios existentes: hay que salvaguardarlos, repararlos o reponerlos",
+   "cite": "PPT p.7",
+   "weight": 2
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades de hasta el 10 % del precio por defectos y hasta el 50 % por subcontratación irregular",
+   "cite": "PCAP p.50",
+   "weight": 2
+  },
+  {
+   "id": "seguretat",
+   "label": "Penalizaciones del ESS de hasta el 100 % del beneficio industrial y pérdida de homologación",
+   "cite": "ANX3 p.75",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Se admite acudir a medios externos del art. 75 LCSP con compromiso formal y prueba efectiva",
+  "ute": true,
+  "subcontracting": true,
+  "cite": "PCAP p.20-21 · PCAP p.50"
+ },
+ "specific_checks": [
+  {
+   "text": "La clasificación G4-2 y E1-2 se exige como alternativa a la solvencia; si no la tienes, debes acreditar la solvencia económica y técnica",
+   "cite": "PCAP p.4 · PCAP p.19"
+  },
+  {
+   "text": "El fibrociment exige un plan específico de gestión de residuos",
+   "cite": "PPT p.12"
+  },
+  {
+   "text": "Los trabajos de entroncamiento eléctrico y de estesa de telecomunicaciones quedan fuera del contrato",
+   "cite": "PPT p.7"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -10,
+   "task": "Prepara la declaración responsable (Anexo I) y la proposición económica (Anexo II)",
+   "cite": "PCAP p.26-28",
+   "help": "Modelos del PCAP"
+  },
+  {
+   "when": -5,
+   "task": "Revisa la clasificación o la solvencia económica y técnica",
+   "cite": "PCAP p.19",
+   "help": "Certificado de clasificación o cuentas y certificados"
+  },
+  {
+   "when": -3,
+   "task": "Prepara el Plan de Seguridad y Salud y la oferta de ampliación de garantía",
+   "cite": "ANX3 p.165 · PCAP p.63",
+   "help": "Modelo del ESS"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "El anuncio indica 280.231,48 € sin IVA, pero el PCAP y el presupuesto dan 232.123,17 € sin IVA (280.869,04 € con IVA)",
+   "cite": "Anuncio · PCAP p.10 · ANX p.128"
+  },
+  {
+   "text": "El PCAP dice que la clasificación es obligatoria para contratos de valor estimado igual o superior a 500.000 €, pero aquí el valor estimado es inferior y el cuadro F.1 marca «SÍ»",
+   "cite": "PCAP p.4"
+  },
+  {
+   "text": "El volumen de negocio exigido (420.320,22 €) no es 1,5 veces el valor estimado (232.123,17 €)",
+   "cite": "PCAP p.18"
+  },
+  {
+   "text": "El patrimonio neto exigido (67.642,73 €) no es el 20 % del importe del contrato (232.123,17 €)",
+   "cite": "PCAP p.5 · PCAP p.18"
+  },
+  {
+   "text": "La altura de las columnas de alumbrado es de 5 m en un apartado y de 6 m en el anexo",
+   "cite": "PPT p.12 · PPT p.80"
+  }
+ ]
+}

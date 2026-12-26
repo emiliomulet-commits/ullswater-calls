@@ -244,22 +244,28 @@
      "name": "Oferta económica",
      "pts": 75,
      "kind": "fórmula",
-     "how": "Proporción directa lineal: 0 puntos si ofreces el tipo de licitación; máximo de 75 puntos a la oferta con la mayor baja admitida (no desproporcionada). Fórmula: P = (BOf × 75) / Bmax."
+     "how": "Proporción directa lineal: 0 puntos al tipo de licitación; máximo 75 puntos a la mayor baja admitida no desproporcionada. P = (BOf × 75) / Bmax."
     },
     {
      "name": "Memoria medioambiental",
      "pts": 5,
      "kind": "juicio de valor",
-     "how": "Hasta 5 puntos. Puntuación mínima: 3 puntos; si no llegas, quedas excluido. Máximo 7 páginas A4 a una cara."
+     "how": "Hasta 5 puntos; mínimo 3; máximo 7 páginas A4 a una cara."
     },
     {
-     "name": "Memoria plan de obra",
-     "pts": 20,
+     "name": "Memoria plan de obra: alcance y contenido del programa de trabajo",
+     "pts": 10,
      "kind": "juicio de valor",
-     "how": "Hasta 20 puntos: 10 por alcance y contenido del programa de trabajo (coherencia y racionalidad) y 10 por grado de conocimiento del proyecto, del emplazamiento y de las circunstancias. Puntuación mínima: 10 puntos. Máximo 10 páginas A4 a una cara."
+     "how": "Hasta 10 puntos por alcance y contenido del programa de trabajo; dentro del plan de obra, mínimo total de 10 puntos."
+    },
+    {
+     "name": "Memoria plan de obra: conocimiento del proyecto, del emplazamiento y de las circunstancias",
+     "pts": 10,
+     "kind": "juicio de valor",
+     "how": "Hasta 10 puntos por conocimiento del proyecto, emplazamiento y circunstancias; dentro del plan de obra, mínimo total de 10 puntos."
     }
    ],
-   "cite": "PCAP 3–6",
+   "cite": "PCAP p.3–5",
    "items": [
     [
      "Juicio de valor",
@@ -727,8 +733,8 @@
    "why": "Es un contrato pequeño (172.252,63 € sin IVA, 2 meses) pero con 25 puntos de memorias técnicas que exigen trabajo. El umbral de baja anormal con 4 o más ofertas es muy estrecho (3 puntos sobre la media), lo que favorece que las bajas se agrupen y que la diferencia la marquen las memorias. El riesgo principal es el incremento del 50 % del capítulo de seguridad y salud y las penalidades por demora.",
    "bid_cost": {
     "eur_min": 1500,
-    "eur_max": 3000,
-    "text": "Estimación: unas 30–60 horas de técnicos para preparar las dos memorias (7 y 10 páginas), estudiar los costes y visitar el emplazamiento."
+    "eur_max": 5000,
+    "text": "Estimación: 17 páginas totales de memoria (7 + 10), visita y estudio de precios. Tramo de 11–30 páginas: 1.500–5.000 €; orientativamente 40–80 horas de técnico a 40–60 €/h."
    },
    "margin": {
     "pct_min": 5,
@@ -912,31 +918,45 @@
      "Relación y tamaño de los contenedores previstos",
      "Maquinaria con etiqueta de emisiones",
      "Ficha de los materiales de relleno"
-    ],
-    "tips": "El pliego pide compromisos concretos, no declaraciones genéricas: cada práctica debe llevar una medida y un responsable. El mínimo de 3 sobre 5 es exigente.",
-    "cite": "PCAP 5"
+    ]
    },
    {
-    "criterion": "Plan de obra",
-    "pts": 20,
-    "limit": "10 páginas A4 a una cara",
+    "criterion": "Memoria plan de obra: alcance y contenido del programa de trabajo",
+    "pts": 10,
+    "limit": "10 páginas A4 a una cara (comparte límite con el otro subcriterio del plan de obra)",
     "outline": [
-     "Alcance y contenido del programa de trabajo, con coherencia técnica y racionalidad de las previsiones",
-     "Conocimiento del proyecto y de las unidades de obra principales",
-     "Conocimiento del emplazamiento y de las circunstancias del casco histórico",
-     "Organización de los trabajos, medios humanos y materiales",
-     "Apeos, apuntalamientos y protección de las medianerías",
-     "Gestión de residuos y coordinación con el gestor autorizado",
-     "Plazos semanales y programa de ejecución"
+     "Programa de trabajo y secuencia de demolición",
+     "Coherencia técnica y racionalidad de las previsiones",
+     "Plazos semanales e hitos para los 2 meses de ejecución",
+     "Medios humanos y materiales previstos",
+     "Coordinación con gestor de RCD y reposición de pavimentos",
+     "Previsión de apeos y trabajos en casco histórico"
     ],
     "evidence": [
-     "Diagrama de Gantt semanal para los 2 meses de plazo",
-     "Plano de situación y fotos del emplazamiento",
+     "Diagrama de Gantt semanal",
      "Relación de maquinaria y medios auxiliares",
-     "Plan de apeos y apuntalamientos"
+     "Plan de apeos y apuntalamientos",
+     "Programa de gestión de RCD"
+    ]
+   },
+   {
+    "criterion": "Memoria plan de obra: conocimiento del proyecto, del emplazamiento y de las circunstancias",
+    "pts": 10,
+    "limit": "10 páginas A4 a una cara (comparte límite con el otro subcriterio del plan de obra)",
+    "outline": [
+     "Conocimiento del proyecto y de las unidades de obra principales",
+     "Conocimiento del emplazamiento y del casco histórico",
+     "Circunstancias técnicas y económicas que concurren",
+     "Protección de medianerías y colindantes",
+     "Riesgos de la demolición y medidas preventivas",
+     "Organización de la obra y coordinación con la GMU"
     ],
-    "tips": "El plan de obra vale 20 puntos: 10 por el programa de trabajo y 10 por el conocimiento del proyecto y del emplazamiento. No basta con copiar el proyecto; hay que demostrar que se conoce el casco histórico y cómo se va a derribar sin dañar a los colindantes.",
-    "cite": "PCAP 5"
+    "evidence": [
+     "Plano de situación y reportaje fotográfico",
+     "Análisis de la edificación y de los apeos",
+     "Identificación de riesgos y medidas",
+     "Ficha de coordinación con la dirección facultativa"
+    ]
    }
   ],
   "partners": {
@@ -968,7 +988,7 @@
    }
   }
  },
- "reviewed": "2026-12-02",
+ "reviewed": "2026-12-05",
  "updated": "2026-11-30",
  "files": [
   {

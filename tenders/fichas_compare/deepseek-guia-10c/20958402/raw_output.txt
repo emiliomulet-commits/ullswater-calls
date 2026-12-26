@@ -1,0 +1,41 @@
+{"kind":"hours","hours":40,"note":"Estimación de preparación de oferta (sin memoria técnica; solo estudio de precios y documentación)"} But "effort" maybe for execution? Hmm. Use 40. Cite? no. It's estimate. Fine.
+
+Guarantee: definitive_pct 5, abnormal_extra_pct 5, cite PCAP p.12. Also guarantee extension offered changes? no.
+
+Risk_flags: classification, abnormal, penalties, no price review, guarantee extension maintenance, critical tasks subcontracting. Weights sum? They rest from 15 points. Need weights. Use weight 3,2 etc. There are 5. Fine.
+
+solvency_paths: integration true (art 75), ute true, subcontracting true; cite PCAP 4-6, 29-30. Note critical tasks direct. Good.
+
+specific_checks: ROLECE registration mandatory; compliance with special execution condition; classification; no paper; critical tasks; ban on price in other envelope? Only one envelope. Include.
+
+docs_envelopes: -? Deadline 2026-12-16. Tasks when days before. Use when -10 etc. Need 4 tasks. But they require in reglas docs_envelopes. Use -8, -5, -3, -1. Must be days before. For pro plan dates calculate. Good.
+
+known_issues: price formula malformed; PCAP p.7 says urgent but cuadro/informe ordinary; PCAP p.33 "ORZAMENTO BASE TOTAL 798,670.77" vs "B.I. 660,058.49" maybe not issue, but clarify? Maybe not. Another issue: criteria table "FASE II FASE ÚNICA" and guarantee criterion described as "Aumento de garantía" under "CRITERIOS AVALIABLES MEDIANTE FÓRMULAS"; okay. Another: PCAP p.1 says "procedemento aberto simplificado" but p.9 "A adxudicación ... criterios ..." okay. Another issue: "anexo VIII" referenced for critical tasks but not in provided docs. Known issue. Also "anexo V" referenced but not included. Good.
+
+Now ficha detailed. Need id "20958402". ref "757/2026". official_url. reviewed? Example has reviewed. We can set reviewed "2026-12-05" (today). Updated? Not required but example. Use published? Could be "2026-11-17"? The announcement maybe after Pleno. The ficha could use published "2026-11-17"? But deadline 16 Dec; 20 days from publication would be 7 Dec? Wait 20 days from publication next day; deadline 16 Dec implies publication around 26 Nov. But Pleno 17 Nov. We don't know announcement date. Better "published": null. But JSON maybe expects string. Hmm. They gave "Fecha de hoy: 2026-12-05. Datos del anuncio: plazo 2026-12-16..." no publication date. Use null. But example has published. The schema says published. They said if a dato not appears, say "El pliego no lo indica" and not suppose. For a field, null is okay? We can set "published": null. We can also include "published_note"? Not in structure. Better null. But might break? Not. Use null.
+
+deadline "2026-12-16", time "23:59". questions_until null. place "Muras, Lugo (Galicia)"? They want "Ciudad (Comunidad)" so "Muras (Galicia)". But Lugo is province. Use "Muras, Lugo (Galicia)" maybe.
+
+docs: codes PCAP, ANX, ANX2. Need labels:
+PCAP: "Pliego de cláusulas administrativas particulares (PCAP)"
+ANX: "Certificado del acuerdo del Pleno (expediente 757/2026)"
+ANX2: "Informe justificativo de la necesidad del contrato"
+No PPT. Need cite docs. For budget use ANX2 and PCAP. For objeto use PCAP 1. For classification PCAP 33 and ANX2 7. For criteria PCAP 38. Good.
+
+Headline <70 chars. "Muras licita 660.000 € de asfaltado en 20 caminos rurales" Count: M(1) maybe 61. Headline_em "asfaltado en 20 caminos rurales" literal. Lede 1-2 frases. crumbs "Licitaciones › España › Obras › Galicia" (nivel en plural). Level "Concello". For tags "level": "Concello". where "Muras, Lugo, Galicia". contract "Obras". sector "Carreteras y pavimentación (CPV 45233222)". size "Mediano (500.000 € – 1 M€)". deadline "16 dic 2026". procedure "Abierto simplificado". funds "Fondos propios". lots "1 lote". award "Precio y garantía (todo con fórmula)".
+
+Verdict: opportunity media? amount 660k, only one contract, classification restricts. For road companies good. difficulty media. text: Good for constructora with G-4-3. 90 price, 10 guarantee extension. No provisional guarantee. Risks: classification, abnormal, 72 months. Need honest.
+
+Summary 4-6 frases. Include exact amounts and dates. Need no relative days. "El Concello de Muras..." "Presupuesto base 660.058,49 € sin IVA (798.670,77 € con IVA), valor estimado igual." "Plazo 6 meses, sin prórrogas, sin revisión." "Exige clasificación G-4-3." "Puntúa precio 90 and guarantee extension 10." "Cierre 16 dic 2026 23:59." Good.
+
+Max_lots_per_bidder 1.
+
+Sections order what, lots, money, can, win, when, risk, errors. Each items [label, text, cite]. Need all required subsections. Let's build.
+
+what:
+- Objeto: "Mejora de pavimento y drenaje en 20 treitos de caminos y estradas municipales, más 2 pasos canadienses en As Bouzas y Navalla de Arriba." cite PCAP 1 · ANX2 2. Include 20? ANX2 lists 20 actuaciones. Yes.
+- Tipo: "Obra de pavimentación y asfaltado (CPV 45233222), con trabajos de mantenimiento y reparación de estradas (45233141 y 45233142)." cite PCAP 33 · ANX2 2.
+- Órgano: "Pleno del Concello de Muras." cite ANX 1.
+- Lugar: "Muras (Lugo, Galicia)." cite PCAP 33? No. ANX2 1.
+- Finalidad: "Mejorar seguridad vial y conservación de la red municipal; también facilitar movilidad rural." cite ANX2 1.
+- No lot

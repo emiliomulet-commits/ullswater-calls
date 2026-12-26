@@ -77,7 +77,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - run: |
-          sudo apt-get install -y -q poppler-utils libpango-1.0-0 libpangoft2-1.0-0 fonts-inter >/dev/null || sudo apt-get install -y -q poppler-utils libpango-1.0-0 libpangoft2-1.0-0 >/dev/null
+          sudo apt-get install -y -q poppler-utils tesseract-ocr tesseract-ocr-spa tesseract-ocr-cat libpango-1.0-0 libpangoft2-1.0-0 fonts-inter >/dev/null || sudo apt-get install -y -q poppler-utils libpango-1.0-0 libpangoft2-1.0-0 >/dev/null
           pip install -q "anthropic>=1.0" weasyprint json_repair || pip install -q anthropic weasyprint json_repair
       - name: Free-model comparison only - deploy a temporary Worker with the Workers AI binding
         if: startsWith(github.event.inputs.model, '@cf/')
@@ -106,6 +106,7 @@ jobs:
           FICHA_TI: ${{ github.event.inputs.ti || 'no' }}
           FICHA_OBRAS: ${{ github.event.inputs.obras || 'no' }}
           FICHA_RICH: ${{ github.event.inputs.rich || 'no' }}
+          FICHA_GUIA: ${{ github.event.inputs.rich == 'guia' && 'yes' || '' }}  # rich=guia: only the corrective guide (5-12)
           ASESOR_TEST: ${{ github.event.inputs.asesor || 'no' }}
           FICHA_REVISAR: ${{ github.event.inputs.revisar || 'no' }}
           FICHA_REDO: ${{ github.event.inputs.redo || 'no' }}

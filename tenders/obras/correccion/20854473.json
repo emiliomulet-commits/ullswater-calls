@@ -1,0 +1,53 @@
+{
+ "id": "20854473",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 24,
+ "diagnostico": [
+  {
+   "campo": "criteria[0].how / win_criteria[0].how",
+   "antes": "Mezclaba puntos del bloque automático con finales y decía 85 × 60/100 = 51 puntos sin convertirlo a la escala final",
+   "ahora": "30 puntos finales; Bref = 25,5 finales; Bmax = 30 finales; fórmula B explicada en puntos finales",
+   "error": "E4",
+   "cita": "PCAP p.23–25"
+  },
+  {
+   "campo": "criteria[1].how",
+   "antes": "Opciones 0/6/12 meses sin explicar la puntuación proporcional entre rangos",
+   "ahora": "Se añade how con proporcional entre 0-6 y 6-12 meses",
+   "error": "E4",
+   "cita": "PCAP p.25"
+  },
+  {
+   "campo": "criteria names",
+   "antes": "Características técnicas y metodología; Apoyos técnicos; Medidas medioambientales; Programa de trabajo y plazo",
+   "ahora": "Nombres ajustados a las líneas del pliego",
+   "error": "E5",
+   "cita": "PCAP p.20–23"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "12000–25000 €",
+   "ahora": "5000–9500 €",
+   "error": "E6",
+   "cita": "PCAP p.20–23"
+  },
+  {
+   "campo": "textos.verdict.text",
+   "antes": "Se gana en la memoria técnica (50 puntos) y en el precio (60 puntos sobre 100 de la parte automática)",
+   "ahora": "Se gana en el juicio de valor (50 puntos finales; la memoria técnica aporta 22,5) y en el precio (30 puntos finales; 60 sobre 100 de la parte automática)",
+   "error": "E4",
+   "cita": "PCAP p.20"
+  },
+  {
+   "campo": "textos.sections.4.items.3.1",
+   "antes": "cada punto extra de baja solo suma 15/(Bmax - Bref) del 60 % restante",
+   "ahora": "cada punto extra de baja solo suma 15/(Bmax - Bref) puntos del bloque (7,5/(Bmax - Bref) finales)",
+   "error": "E4",
+   "cita": "PCAP p.23–25"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "20854473: OK · revisar: 4 contradicción(es) entre documentos: revisar",
+ "status": "corregida",
+ "cost_usd": 0.0019
+}
