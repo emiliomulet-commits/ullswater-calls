@@ -16,7 +16,7 @@ import argparse, collections, datetime, json, os, random, statistics, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import agente_qa as A
-from observaciones import observe
+from observaciones import observe, objetivo
 
 # Fallos ya corregidos y casos delicados: se repiten siempre
 REGRESION = {
@@ -94,7 +94,7 @@ def main():
     md = [f"# Prueba del Asistente de ayudas — {now}", "",
           f"- Preguntas: **{len(ids)}** ({len(REGRESION)} fijas de regresión + {a.por_bloque} al azar por bloque; semilla {a.semilla})",
           f"- Respondidas: **{len(ok)}** · motor: {dict(collections.Counter(r['motor'] for r in R.values()))}",
-          f"- Palabras: mediana **{statistics.median(w):.0f}**, máx. {max(w)}, más de 150: {sum(x > 150 for x in w)}",
+          f"- Palabras: mediana **{statistics.median(w):.0f}**, máx. {max(w)}, por encima de su objetivo (150; 200 en casos reales): {sum(r['palabras'] > objetivo(QI[i]) for i, r in R.items() if r['estado'] == 'respondida')}",
           f"- Tiempo: mediana {statistics.median([r['segundos'] for r in R.values()]):.1f} s",
           f"- Incidencias graves: **{len(inc)}**", ""]
     if inc:
