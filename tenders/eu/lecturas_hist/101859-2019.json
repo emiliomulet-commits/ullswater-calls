@@ -1,0 +1,170 @@
+{
+ "n": "101859-2019",
+ "version_metodo": "v2.5.1",
+ "ft_id": "4409",
+ "titulo": "Belgium-Brussels: Retail Broadband Prices in Europe, 2019-2021 – SMART 2019/0018",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "4409_57540_EN-SMART 2019_0018 Invitation to tender_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1389,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "4409_57541_EN-SMART 2019_0018 Tender Specifications_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 18661,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "4409_57543_EN-Annexes_ENG_V1.docx",
+   "tipo": "Annexes",
+   "tokens": 881,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "4409_60295_EN-SMART 2019_0018 Model Service Contract_002_ENG_V3.pdf",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 23357,
+ "tokens_etapa1_est": 2207,
+ "datos": {
+  "alcance": {
+   "clase_ti": "estudio_digital",
+   "familia_ti": null,
+   "motivo": "Es un estudio económico de recogida y análisis de precios minoristas de banda ancha; la base de datos y el portal son entregables accesorios del estudio, no el objeto principal.",
+   "votos": [
+    "no_ti"
+   ],
+   "clase_etapa1": "no_ti",
+   "resuelto_en_etapa2": true,
+   "frontera": true
+  },
+  "objeto": {
+   "es": "Estudio para recopilar y analizar de forma estandarizada los precios minoristas de banda ancha fija, móvil y paquetes convergentes (voz y TV) en la UE, Noruega, Islandia y países seleccionados (EEUU, Corea del Sur, Japón) durante 2019-2021. Se producen informes anuales, bases de datos y metodología comparable para el Digital Scoreboard.",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "subfamilias": [
+    "web_portales_contenidos"
+   ],
+   "lugar": "Bruselas",
+   "volumen": [
+    {
+     "concepto": "países analizados como máximo",
+     "cantidad": 34,
+     "c": "D2 §2.2.2"
+    },
+    {
+     "concepto": "años de recogida de datos (2019, 2020, 2021)",
+     "cantidad": 3,
+     "c": "D2 §2.2.2"
+    },
+    {
+     "concepto": "reuniones anuales",
+     "cantidad": 3,
+     "c": "D2 §2.4.3"
+    }
+   ]
+  },
+  "valor": {
+   "moneda": "EUR",
+   "forma": "contrato_directo",
+   "precio": "precio_fijo",
+   "c": "D2 §2.3"
+  },
+  "contexto": {
+   "organo": "Comisión Europea",
+   "unidad": "DG CNECT, Dirección F: Mercado Único Digital, Unidad F4: Economía y Competencias Digitales",
+   "nivel": "contrato_aislado",
+   "c": "D1; D2 §2.1"
+  },
+  "seleccion": {
+   "facturacion": 100000,
+   "anios": 2,
+   "c": "D2 §4.2.3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 100,
+   "precio": 0,
+   "subcriterios": [
+    {
+     "nombre": "Understanding of broadband markets",
+     "puntos": 15
+    },
+    {
+     "nombre": "Quality of the proposed methodology and tools for performing the tasks",
+     "puntos": 70
+    },
+    {
+     "nombre": "Organisation of the work, resources and quality control",
+     "puntos": 15
+    }
+   ],
+   "umbral_criterio": 50,
+   "umbral_total": 60,
+   "formula_precio": "cheapest price / price of tender X * total quality score",
+   "c": "D2 §4.3; D2 §4.4"
+  },
+  "ejecucion": {
+   "presencia": true,
+   "idioma": "inglés",
+   "subcontratacion": true,
+   "subcontratacion_max_pct": 10
+  },
+  "seguridad": {
+   "ia": false
+  },
+  "otros": [
+   [
+    "Estudio sucesor de estudios previos de precios de banda ancha fija y móvil",
+    "D2 §2.2.2"
+   ],
+   [
+    "Reuniones en Bruselas y conferencias mensuales",
+    "D2 §2.4.3"
+   ],
+   [
+    "Datos publicados en el Open Data Portal",
+    "D2 §2.4.2"
+   ],
+   [
+    "Workshop con NRAs y BEREC en el mes 5",
+    "D2 §2.4.3"
+   ],
+   [
+    "Informes finales en meses 11, 23 y 35",
+    "D2 §2.4.2"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "El CPV 79310000 corresponde a servicios de investigación de mercado, no TI"
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 22565,
+  "output_tokens": 862,
+  "usd": 0.001,
+  "usd_lista": 0.00059,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 2061,
+   "out": 66
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 9,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

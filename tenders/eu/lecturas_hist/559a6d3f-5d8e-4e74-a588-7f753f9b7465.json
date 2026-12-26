@@ -1,0 +1,460 @@
+{
+ "n": "559a6d3f-5d8e-4e74-a588-7f753f9b7465",
+ "version_metodo": "v2.5",
+ "ft_id": "559a6d3f-5d8e-4e74-a588-7f753f9b7465-CN",
+ "titulo": "Netherlands – Machines and apparatus for testing and measuring – NL-Petten: Supply test machines for small size test pieces (small punch) in the nuclear fields and related services of maintenance.",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "Invitation to tender letter_V1.pdf",
+   "tipo": "Invitation letter",
+   "tokens": 1187,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "Annex I - Part 2 - Technical specifications_V1.pdf",
+   "tipo": "Technical specifications",
+   "tokens": 9822,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "Annex I - Part 1 - Administrative annex_V1.pdf",
+   "tipo": "Tender specifications - adm. part",
+   "tokens": 12391,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "Annex 6 - Scenario Price form_V1.xlsx",
+   "tipo": "Financial offer form",
+   "tokens": 255,
+   "recortado": false
+  },
+  {
+   "doc": "D5",
+   "fichero": "Annex 3-4-5_V1.docx",
+   "tipo": "Other invitation to tender document",
+   "tokens": 1778,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "Draft Framework contract for supplies_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "Annex III - Safety regulations for third parties_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "Annex V - Certificate of maintenance and acceptance form_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "Annex 2 - Declaration on honour_V1.docx",
+   "plantilla"
+  ],
+  [
+   "Appendix 2 Security requirements 2025_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "Annex IV- Order form model_V1.pdf",
+   "plantilla"
+  ]
+ ],
+ "tokens_entrada_est": 27927,
+ "tokens_etapa1_est": 3018,
+ "datos": {
+  "alcance": {
+   "clase_ti": "no_ti",
+   "familia_ti": null,
+   "motivo": "El objeto es el suministro y mantenimiento de máquinas de ensayo mecánico (creep/small punch) para materiales nucleares, no un entregable de software, sistemas o infraestructura TI.",
+   "votos": [
+    "no_ti"
+   ],
+   "clase_etapa1": "no_ti",
+   "resuelto_en_etapa2": true,
+   "frontera": true
+  },
+  "objeto": {
+   "es": "Suministro de cuatro máquinas de ensayo de fluencia Small Punch para materiales nucleares, con servicios de mantenimiento, calibración y formación. Incluye catálogo de canal de suministro para repuestos y mejoras.",
+   "modalidad": "mixto",
+   "familia": "suministro_hardware",
+   "subfamilias": [
+    "soporte_usuarios"
+   ],
+   "lugar": "JRC Petten, Westerduinweg 3, 1755 LE Petten, Países Bajos",
+   "volumen": [
+    {
+     "concepto": "máquinas de ensayo nuevas",
+     "cantidad": 4,
+     "c": "D2 §1"
+    },
+    {
+     "concepto": "mantenimiento preventivo (escenario 5 años)",
+     "cantidad": 4,
+     "c": "D4 fila 3"
+    },
+    {
+     "concepto": "calibración/verificación (escenario 5 años)",
+     "cantidad": 4,
+     "c": "D4 fila 4"
+    },
+    {
+     "concepto": "mantenimiento correctivo 8 h (escenario)",
+     "cantidad": 2,
+     "c": "D4 fila 5"
+    },
+    {
+     "concepto": "visitas correctivas con viaje (escenario)",
+     "cantidad": 2,
+     "c": "D4 fila 6"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 480000,
+   "moneda": "EUR",
+   "forma": "marco_unico",
+   "max_adjudicatarios": 1,
+   "precio": "mixto",
+   "meses": 60,
+   "meses_max": 60,
+   "forma_texto": "The single framework contract will be concluded with one contractor",
+   "c": "D3 §1.6; D3 §1.8; TED valor_ted"
+  },
+  "contexto": {
+   "organo": "European Commission, DG JRC - Joint Research Centre",
+   "unidad": "JRC.G - Nuclear Safety and Security, Reactor Safety and Components",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "c": "D1; D3 §1.1"
+  },
+  "seleccion": {
+   "facturacion": 150000,
+   "anios": 2,
+   "referencias": {
+    "numero": 5,
+    "importe": 60000,
+    "anios": 3,
+    "texto": "At least 5 similar (in scope and complexity) projects completed in the last 3 years preceding the deadline for submission of tenders, with a minimum value for each of them € 60 000."
+   },
+   "c": "D3 §3.2.2 F1; D3 §3.2.3 T1"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 35,
+   "precio": 65,
+   "subcriterios": [
+    {
+     "nombre": "Performed a demonstration of a Small Punch Creep test until rupture",
+     "puntos": 20
+    },
+    {
+     "nombre": "Type of thermocouples for monitoring/controlling the temperature of the test piece (S-type)",
+     "puntos": 5
+    },
+    {
+     "nombre": "5kN load cell with the same precision as 2kN load cell can be offered",
+     "puntos": 10
+    }
+   ],
+   "formula_precio": "PS = K*(Price of given tender) + N; K = (10-65)/(Offer_max-Offer_min); N = 10 - K*Offer_max",
+   "c": "D3 §3.4"
+  },
+  "ejecucion": {
+   "presencia": true,
+   "horario": "Monday-Friday, 8.30 hrs to 17.00 hours, excluding holidays",
+   "idioma": "inglés",
+   "sla": "respuesta a solicitud de mantenimiento en 1 día laborable; técnico en sitio en 30 días laborables",
+   "subcontratacion": true,
+   "subcontratacion_max_pct": 0
+  },
+  "productos": [
+   {
+    "producto": "Precision Creep Test Machine (Small Punch Creep)",
+    "tipo": "otro",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "duración ensayo",
+      "6",
+      "meses"
+     ],
+     [
+      "capacidad carga estática",
+      "10",
+      "kN"
+     ],
+     [
+      "rigidez",
+      "250",
+      "kN/mm"
+     ],
+     [
+      "recorrido cabezal",
+      "200",
+      "mm"
+     ],
+     [
+      "resolución control posición",
+      "0.001",
+      "mm"
+     ],
+     [
+      "velocidad mínima",
+      "0.001",
+      "mm/h"
+     ],
+     [
+      "velocidad máxima",
+      "100",
+      "mm/min"
+     ],
+     [
+      "marcado CE",
+      "sí",
+      ""
+     ]
+    ],
+    "cantidad": 4,
+    "unidad": "unidad",
+    "rol": "exigido",
+    "garantia": "24 meses",
+    "c": "D2 Table 3.1 A.1; D2 §4.3.1"
+   },
+   {
+    "producto": "Load cell",
+    "tipo": "otro",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "capacidad estática",
+      "2.5",
+      "kN"
+     ],
+     [
+      "precisión ISO 7500-1 clase 1 desde",
+      "0.2",
+      "% capacidad"
+     ],
+     [
+      "precisión ISO 7500-1 clase 0.5 desde",
+      "1",
+      "% capacidad"
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "unidad",
+    "rol": "exigido",
+    "c": "D2 Table 3.1 A.1.3"
+   },
+   {
+    "producto": "Load cell 5kN",
+    "tipo": "otro",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "capacidad",
+      "5",
+      "kN"
+     ]
+    ],
+    "rol": "preferido",
+    "c": "D2 §4.7; D3 §3.4"
+   },
+   {
+    "producto": "Horno de alta temperatura para atmósfera de Argon",
+    "tipo": "otro",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "rango temperatura",
+      "400-800",
+      "°C"
+     ],
+     [
+      "precisión en probeta",
+      "±2",
+      "°C"
+     ],
+     [
+      "diámetro interior calentado",
+      "90",
+      "mm"
+     ],
+     [
+      "altura interior calentada",
+      "300",
+      "mm"
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 Table 3.1 B.1"
+   },
+   {
+    "producto": "Termopar tipo S",
+    "tipo": "otro",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "norma",
+      "ASTM E220",
+      ""
+     ]
+    ],
+    "rol": "preferido",
+    "c": "D2 Table 3.1 B.2.5; D3 §3.4"
+   },
+   {
+    "producto": "High precision contact length gauge/LVDT/extensometer/Clip gauge",
+    "tipo": "otro",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "rango",
+      "5",
+      "mm"
+     ],
+     [
+      "resolución",
+      "0.001",
+      "mm"
+     ],
+     [
+      "precisión",
+      "ISO 9513 clase 0.5",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 Table 3.1 C.1"
+   },
+   {
+    "producto": "PC de operación",
+    "tipo": "sobremesa",
+    "familia": "suministro_hardware",
+    "rol": "exigido",
+    "c": "D2 Table 3.1 D.1.1"
+   },
+   {
+    "producto": "Software integrado de control de ensayos",
+    "tipo": "software_aplicacion",
+    "familia": "licencias_software",
+    "specs": [
+     [
+      "frecuencia de muestreo",
+      "100",
+      "Hz"
+     ],
+     [
+      "exportación",
+      "CSV 1-100 Hz",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 Table 3.1 A.2.5"
+   },
+   {
+    "producto": "Displacement transducer",
+    "tipo": "otro",
+    "familia": "suministro_hardware",
+    "rol": "mencionado",
+    "c": "D2 §4.7 Table 4.2"
+   },
+   {
+    "producto": "Grips",
+    "tipo": "otro",
+    "familia": "suministro_hardware",
+    "rol": "mencionado",
+    "c": "D2 §4.7 Table 4.2"
+   },
+   {
+    "producto": "Extensometer",
+    "tipo": "otro",
+    "familia": "suministro_hardware",
+    "rol": "mencionado",
+    "c": "D2 §4.7 Table 4.2"
+   },
+   {
+    "producto": "FB 30 H5",
+    "fabricante": "TCM",
+    "tipo": "otro",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "capacidad de carga",
+      "3",
+      "t"
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §5.1.2"
+   }
+  ],
+  "seguridad": {
+   "habilitacion": "security clearance y permisos de entrada requeridos para el personal del contratista",
+   "ia": false
+  },
+  "otros": [
+   [
+    "Sustituye cuatro máquinas de ensayo Small Punch Creep actuales, dos de ellas prototipos inmaduros",
+    "D2 §1"
+   ],
+   [
+    "Plazo de puesta en servicio indicativo no superior a 3 meses tras la entrega",
+    "D2 §5.1.3"
+   ],
+   [
+    "La demostración de capacidades corre a cargo del licitador",
+    "D2 §4.2 NOTE7"
+   ],
+   [
+    "El techo del marco está en la sección 5.1.5 del anuncio de contrato",
+    "D3 §1.7"
+   ],
+   [
+    "Posible procedimiento negociado hasta 50% del techo inicial en 3 años",
+    "D3 §1.7"
+   ],
+   [
+    "Subcontratistas con cuota >20% deben identificarse",
+    "D3 §2.4.2"
+   ],
+   [
+    "Variantes no permitidas",
+    "D3 §1.4"
+   ],
+   [
+    "Precios sin IVA, en euros",
+    "D3 §4.2"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "El valor 480000 proviene de TED; el techo del marco se remite al anuncio de contrato no incluido.",
+   "La duración de 60 meses es el máximo del marco; el desglose inicial/renovaciones está en el borrador de contrato no incluido.",
+   "No se especifican marcas ni modelos de las máquinas de ensayo."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 28194,
+  "output_tokens": 2446,
+  "usd": 0.00095,
+  "etapa1": {
+   "in": 2755,
+   "out": 71
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 3328,
+  "segundos": 559,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

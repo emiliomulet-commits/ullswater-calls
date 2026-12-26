@@ -1,0 +1,144 @@
+{
+ "n": "267170-2019",
+ "version_metodo": "v2.5.1",
+ "ft_id": "4915",
+ "titulo": "Belgium-Brussels: Supply of Electronic Data Related to Worldwide Flight Schedules",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "4915_62650_EN-invitation-to-tender-Schedules 2019_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1424,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "4915_62652_EN-Specifications Schedules 2019_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 8680,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "4915_65839_EN-Draft contract Schedules 2019_ENG_V1.docx",
+   "contrato_tipo"
+  ],
+  [
+   "4915_62655_EN-Draft contract Schedules 2019_ENG_V1.pdf",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 12476,
+ "tokens_etapa1_est": 1520,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "datos_analitica_ia",
+   "motivo": "El objeto es el suministro de datos electrónicos de horarios de vuelos mundiales para alimentar una base de datos interna, lo que constituye suministro de datos digitales.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Suministro de datos electrónicos de horarios mundiales de vuelos (schedules) con datos de referencia de compañías y localizaciones, para actualizar la base de datos interna de vuelos programados de la DG MOVE. Incluye soporte para decodificar códigos de aerolíneas, aeronaves, aeropuertos y ciudades.",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "subfamilias": [
+    "soporte_usuarios"
+   ],
+   "beneficiario": "European Commission — DG Mobility and Transport",
+   "lugar": "Bruselas",
+   "volumen": [
+    {
+     "concepto": "años cubiertos (2020-2022)",
+     "cantidad": 3,
+     "c": "D2 §2"
+    },
+    {
+     "concepto": "periodos por año (enero, abril, julio, octubre)",
+     "cantidad": 4,
+     "c": "D2 §2"
+    }
+   ]
+  },
+  "valor": {
+   "forma": "contrato_directo",
+   "max_adjudicatarios": 1,
+   "precio": "precio_fijo",
+   "meses": 36,
+   "meses_max": 36,
+   "c": "D2 §2 Duration"
+  },
+  "contexto": {
+   "organo": "European Commission",
+   "unidad": "Directorate-General for Mobility and Transport, Directorate E - Aviation",
+   "nivel": "contrato_aislado",
+   "c": "D1 encabezado; D2 §2"
+  },
+  "seleccion": {
+   "facturacion": 500000,
+   "anios": 2,
+   "c": "D2 §3.2.3 Criterion F1"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 70,
+   "precio": 30,
+   "umbral_total": 70,
+   "umbral_criterio": 50,
+   "subcriterios": [
+    {
+     "nombre": "Quality of the proposed methodology",
+     "puntos": 40,
+     "umbral": 50
+    },
+    {
+     "nombre": "Scope and structure of data",
+     "puntos": 40,
+     "umbral": 50
+    },
+    {
+     "nombre": "Quality control measures",
+     "puntos": 20,
+     "umbral": 50
+    }
+   ],
+   "formula_precio": "Score for tender X = (cheapest price / price of tender X) * 100 * price weighting (in %) + total quality score (out of 100) * quality criteria weighting (in %)",
+   "c": "D2 §3.3 y §3.4"
+  },
+  "otros": [
+   {
+    "dato": "Datos deben importarse a Oracle o MS Access",
+    "c": "D2 §2 Details on deliverables"
+   },
+   {
+    "dato": "Commission tiene 60 días para aprobar los datos 2020-2021 y 2022 y pagar tras la factura",
+    "c": "D2 §2 Intermediate outputs"
+   }
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "No se indica importe del contrato en los documentos."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 13093,
+  "output_tokens": 749,
+  "usd": 0.00065,
+  "usd_lista": 0.00038,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 1468,
+   "out": 75
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 10,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

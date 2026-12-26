@@ -1,0 +1,318 @@
+{
+ "n": "108221ce-5611-4be7-83ce-8567e62d3133",
+ "version_metodo": "v2.5",
+ "ft_id": "108221ce-5611-4be7-83ce-8567e62d3133-CN",
+ "titulo": "Belgium – Data collection and collation services – Web-based data on aircraft fleets, news, O&D traffic, fares and other information",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "Invitation_to_tender_EC-MOVE2025OP0043_Web-based data related to air transport_V1.pdf",
+   "tipo": "Invitation letter",
+   "tokens": 1156,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "Annex I - Tender Specifications EC-MOVE-2025-OP-0043 Web-based data related to air transport_V1.pdf",
+   "tipo": "Tender specifications",
+   "tokens": 16542,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "Annex IV - Security requirements 2025_V1.pdf",
+   "tipo": "Other invitation to tender document",
+   "tokens": 1605,
+   "recortado": true
+  },
+  {
+   "doc": "D4",
+   "fichero": "Annex VI - Financial Form_MOVE-2025-OP-0043_V1.xlsx",
+   "tipo": "Financial offer form",
+   "tokens": 373,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "Annex V - VAT declaration_V1.pdf",
+   "plantilla"
+  ],
+  [
+   "Annex II - Draft_Direct_Service_Contract_EC-MOVE-2025-OP-0043_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "Annex III - declaration-of-honour-tenders_Web-based data related to air transport_EC-MOVE2025OP0043_V1.docx",
+   "plantilla"
+  ],
+  [
+   "Annex VII - Declaration on the list of pre-existing rights_V1.pdf",
+   "plantilla"
+  ]
+ ],
+ "tokens_entrada_est": 22145,
+ "tokens_etapa1_est": 2197,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "datos_analitica_ia",
+   "motivo": "El objeto es el acceso/licencia a una base de datos web de datos de aviación con interfaz y exportaciones, un servicio de datos digitales.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Acceso a datos electrónicos vía web o aplicación de escritorio/servidor sobre el sector del transporte aéreo: noticias, flotas de aeronaves, tráfico O&D y tarifas aéreas. Sirve para monitorizar tráfico, tarifas, flotas y resultados financieros en apoyo de las políticas de aviación de la DG MOVE.",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "subfamilias": [],
+   "beneficiario": "European Commission, DG MOVE",
+   "lugar": "acceso digital en línea",
+   "volumen": [
+    {
+     "concepto": "usuarios simultáneos Task 1 (sector aéreo)",
+     "cantidad": 40,
+     "c": "D2 §1.4.2"
+    },
+    {
+     "concepto": "usuarios simultáneos Task 2 (flotas)",
+     "cantidad": 2,
+     "c": "D2 §1.4.2"
+    },
+    {
+     "concepto": "usuarios simultáneos Task 3 (O&D)",
+     "cantidad": 10,
+     "c": "D2 §1.4.2"
+    },
+    {
+     "concepto": "usuarios simultáneos Task 4 (tarifas)",
+     "cantidad": 10,
+     "c": "D2 §1.4.2"
+    },
+    {
+     "concepto": "usuarios simultáneos en prueba (trial)",
+     "cantidad": 3,
+     "c": "D2 §1.4.2"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 425000,
+   "moneda": "EUR",
+   "forma": "contrato_directo",
+   "max_adjudicatarios": 1,
+   "precio": "precio_fijo",
+   "meses": 36,
+   "meses_max": 36,
+   "forma_texto": "The procedure will result in the conclusion of a direct contract",
+   "c": "D2 §1.6, §1.8; METADATOS valor_ted"
+  },
+  "contexto": {
+   "organo": "European Commission",
+   "unidad": "DG MOVE - Mobility and Transport, Directorate E – Aviation",
+   "nivel": "contrato_aislado",
+   "c": "D1; D2 §1.1"
+  },
+  "seleccion": {
+   "facturacion": 200000,
+   "anios": 2,
+   "referencias": {
+    "numero": 10,
+    "anios": 5,
+    "texto": "At least 10 clients that have been continuously using a service, similar to the lot the tenderer applied for, in the last five years"
+   },
+   "c": "D2 §3.2.2 F1; §3.2.3 T1"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 70,
+   "precio": 30,
+   "umbral_total": 70,
+   "umbral_criterio": 50,
+   "subcriterios": [
+    {
+     "nombre": "Quality of the proposed methodology and of the quality control system",
+     "puntos": 30
+    },
+    {
+     "nombre": "Scope and structure of data",
+     "puntos": 40
+    },
+    {
+     "nombre": "Design features, functions and support of the service/product",
+     "puntos": 30
+    }
+   ],
+   "formula_precio": "Score = cheapest price / price of tender X * 100 * 30% + total quality score (out of 100) * 70%",
+   "c": "D2 §3.4, §3.5"
+  },
+  "ejecucion": {
+   "presencia": false,
+   "horario": "9:00-17:00 Brussels time",
+   "idioma": "inglés",
+   "sla": "resolución de incidencias en 10 días; notificación de cambios con 2 meses de antelación; acceso a datos en 2 días desde solicitud",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "producto": "Web-based data on air transport sector",
+    "tipo": "plataforma_nube",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "actualización",
+      "diaria",
+      ""
+     ],
+     [
+      "usuarios simultáneos",
+      "40",
+      ""
+     ],
+     [
+      "idioma",
+      "inglés",
+      ""
+     ],
+     [
+      "exportación",
+      "Excel Workbook",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §1.4.2 Task 1"
+   },
+   {
+    "producto": "Web-based data on aircraft fleets",
+    "tipo": "plataforma_nube",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "actualización",
+      "mensual",
+      ""
+     ],
+     [
+      "usuarios simultáneos",
+      "2",
+      ""
+     ],
+     [
+      "idioma",
+      "inglés",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §1.4.2 Task 2"
+   },
+   {
+    "producto": "Web-based data on Origin & Destination (O&D) traffic",
+    "tipo": "plataforma_nube",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "actualización",
+      "mensual",
+      ""
+     ],
+     [
+      "usuarios simultáneos",
+      "10",
+      ""
+     ],
+     [
+      "idioma",
+      "inglés",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §1.4.2 Task 3"
+   },
+   {
+    "producto": "Web-based data on air fares",
+    "tipo": "plataforma_nube",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "actualización",
+      "mensual",
+      ""
+     ],
+     [
+      "usuarios simultáneos",
+      "10",
+      ""
+     ],
+     [
+      "idioma",
+      "inglés",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §1.4.2 Task 4"
+   }
+  ],
+  "seguridad": {
+   "cloud": "cualquier sitio remoto de prestación de servicio debe estar en un Estado miembro de la UE",
+   "ia": false
+  },
+  "otros": [
+   [
+    "Acceso de prueba (trial) obligatorio de 3 a 4 semanas para tres usuarios simultáneos tras la apertura de ofertas",
+    "D2 §1.4.2"
+   ],
+   [
+    "Entrada en vigor prevista 01/11/2025; fin de contrato 02/11/2028",
+    "D2 §1.4.3"
+   ],
+   [
+    "Dos renovaciones anuales previstas (02/11/2026 y 02/11/2027)",
+    "D2 §1.4.3"
+   ],
+   [
+    "El licitador debe indicar en el formulario financiero el tipo de licencia (por grupo de datos, por número de usuarios o ambos)",
+    "D2 §1.4.3"
+   ],
+   [
+    "Plazo de conformidad de 30 días laborables tras entrada en vigor o renovación; subsanación en 10 días",
+    "D2 §1.4.3"
+   ],
+   [
+    "Subcontratación permitida; identificar subcontratistas con cuota superior al 20%",
+    "D2 §2.4.2"
+   ],
+   [
+    "No se admiten variantes",
+    "D2 §1.4"
+   ],
+   [
+    "Los datos exportados pueden compartirse con terceros para desarrollo de políticas",
+    "D2 §1.4.3"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "El valor 425000 EUR procede de los metadatos TED; el pliego remite el importe máximo a la sección 2.1.3 del anuncio de contrato, no incluido en los documentos."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 21366,
+  "output_tokens": 1729,
+  "usd": 0.0007,
+  "etapa1": {
+   "in": 2023,
+   "out": 68
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 3328,
+  "segundos": 14,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

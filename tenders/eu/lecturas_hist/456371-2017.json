@@ -1,0 +1,374 @@
+{
+ "n": "456371-2017",
+ "version_metodo": "v2.5.1",
+ "ft_id": "3055",
+ "titulo": "Denmark-Copenhagen: Framework service contract for the provision of IT consultancy services in the area of Java software development and dataflow implementation to the European Environment Agency",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "3055_37852_EN-EEA.IDM.17.013_Invitation to tender_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1216,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "3055_37853_EN-EEA.IDM.17.013_Annex 1_Tender specifications_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 8656,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "3055_37855_EN-EEA.IDM.17.013_Annex 5 to TS_Price quotation_ENG_V1.docx",
+   "tipo": "Price Schedule",
+   "tokens": 207,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "3055_37858_EN-EEA.IDM.17.013_Annex 9 to TS_Overview of professional and technical experience_ENG_V1.xlsx",
+   "tipo": "Annexes",
+   "tokens": 441,
+   "recortado": false
+  },
+  {
+   "doc": "D5",
+   "fichero": "Annex 7 to TS_Reimbursement of travel expenses.pdf",
+   "tipo": "Annexes",
+   "tokens": 436,
+   "recortado": false
+  },
+  {
+   "doc": "D6",
+   "fichero": "Annex 8 to TS_Simplified financial statement.xlsx",
+   "tipo": "Annexes",
+   "tokens": 1276,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "3055_37857_EN-EEA.IDM.17.013_Annex 6 to TS_Model Framework service contract and draft specific contract_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "~$Annex 8 to TS_Simplified financial statement.xlsx",
+   "sin_texto"
+  ]
+ ],
+ "tokens_entrada_est": 14807,
+ "tokens_etapa1_est": 2694,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "desarrollo_aplicaciones",
+   "motivo": "Contrato marco de servicios de consultoría TI para desarrollo de software Java, aplicaciones web y soporte de segundo nivel.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Contrato marco de servicios de consultoría TI para el desarrollo de software en Java (principalmente aplicaciones web), implementación de dataflow (cuestionarios web, esquemas XML, scripts QA) y soporte de segundo nivel al helpdesk de la AEMA. Se articula mediante contratos específicos según la demanda de la Agencia.",
+   "modalidad": "servicios",
+   "familia": "desarrollo_aplicaciones",
+   "subfamilias": [
+    "soporte_usuarios",
+    "datos_analitica_ia"
+   ],
+   "lugar": "Copenhagen y locales del contratista",
+   "volumen": [
+    {
+     "concepto": "Java developers a tiempo completo",
+     "cantidad": 3,
+     "c": "D2 §7.1"
+    },
+    {
+     "concepto": "dataflow implementers a tiempo completo",
+     "cantidad": 3,
+     "c": "D2 §7.1"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 2000000,
+   "moneda": "EUR",
+   "forma": "marco_cascada",
+   "max_adjudicatarios": 3,
+   "precio": "precios_unitarios",
+   "meses": 24,
+   "renovaciones": 2,
+   "meses_renovacion": 12,
+   "meses_max": 48,
+   "forma_texto": "This multiple framework contract follows the “cascade” system",
+   "c": "D2 §6, §9"
+  },
+  "contexto": {
+   "organo": "European Environment Agency (EEA)",
+   "unidad": "ICT and data management",
+   "nivel": "crea_marco",
+   "tipo_marco": "cascada",
+   "c": "D1 p.4, D2 §6"
+  },
+  "seleccion": {
+   "facturacion": 500000,
+   "anios": 2,
+   "ratios": [
+    [
+     "General liquidity ratio (short-term assets/short-term debts)",
+     ">= 1",
+     "D6"
+    ],
+    [
+     "Financial independence ratio (own funds/total liabilities)",
+     ">= 0.1",
+     "D6"
+    ],
+    [
+     "Net profit should be positive",
+     "positivo",
+     "D6"
+    ]
+   ],
+   "equipo": "1 CV de personal directivo con ≥5 años de experiencia; mínimo 6 CVs de consultores senior con ≥3 años de experiencia relevante; CVs de 2 consultores adicionales y de especialistas de apoyo; total acumulado mínimo: 8 años Java en al menos 4 CVs, 6 años UI (HTML, CSS, JQuery) en al menos 3 CVs, 2 años SEO, 2 años diseño centrado en usuario, 2 años XML (XSL-T, XML Schema, XPath), 1 año bases de datos relacionales, 1 año despliegue Tomcat/Linux, 1 año testing (Jenkins), 1 año gestión Agile",
+   "c": "D2 §11.2.2, §11.2.3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 70,
+   "precio": 30,
+   "pesos_en_reapertura": false,
+   "umbral_total": 35,
+   "subcriterios": [
+    {
+     "nombre": "Understanding of the objectives of the contract and the complexities of the work to be carried out",
+     "puntos": 10,
+     "umbral": 5
+    },
+    {
+     "nombre": "Quality of the work",
+     "puntos": 20,
+     "umbral": 10
+    }
+   ],
+   "formula_precio": "PS = (PSmin/PS0) x 30 x weighting factor (P1 intramural 5%, P2 extramural 95%)",
+   "c": "D2 §11.3.1, §11.3.2"
+  },
+  "perfiles": [
+   {
+    "original": "senior consultants (Java developers)",
+    "norm": "desarrollador",
+    "seniority": "senior",
+    "anios": 3,
+    "unidad": "persona",
+    "cantidad": 6,
+    "lugar": "mixto",
+    "c": "D2 §7.1, §11.2.3"
+   },
+   {
+    "original": "dataflow implementers",
+    "norm": "desarrollador",
+    "seniority": "senior",
+    "unidad": "persona",
+    "cantidad": 3,
+    "lugar": "mixto",
+    "c": "D2 §7.1"
+   },
+   {
+    "original": "firm's managerial staff",
+    "norm": "jefe_proyecto",
+    "seniority": "senior",
+    "anios": 5,
+    "unidad": "persona",
+    "cantidad": 1,
+    "c": "D2 §11.2.3"
+   }
+  ],
+  "ejecucion": {
+   "presencia": true,
+   "idioma": "inglés preferentemente",
+   "sla": "respuesta a peticiones derivadas del helpdesk de primer nivel en un día laborable",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "producto": "Data Dictionary",
+    "tipo": "software_aplicacion",
+    "familia": "desarrollo_aplicaciones",
+    "rol": "entorno_actual",
+    "c": "D2 §7.1"
+   },
+   {
+    "producto": "Reporting Obligations Database",
+    "tipo": "software_aplicacion",
+    "familia": "desarrollo_aplicaciones",
+    "rol": "entorno_actual",
+    "c": "D2 §7.1"
+   },
+   {
+    "producto": "Content Registry",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 §7.1"
+   },
+   {
+    "producto": "Conversion service",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 §7.1"
+   },
+   {
+    "producto": "Single Signon",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 §7.1"
+   },
+   {
+    "producto": "Web-questionnaire service",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 §7.1"
+   },
+   {
+    "producto": "Climate Change Adaptation portal",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 §7.1"
+   },
+   {
+    "producto": "EUNIS",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 §7.1"
+   },
+   {
+    "producto": "SDF Manager",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 §7.1"
+   },
+   {
+    "fabricante": "Apache",
+    "inferido": true,
+    "producto": "Tomcat",
+    "tipo": "software_sistema",
+    "rol": "mencionado",
+    "c": "D2 §11.2.3"
+   },
+   {
+    "fabricante": "Pivotal",
+    "inferido": true,
+    "producto": "Spring Framework / Spring MVC",
+    "tipo": "herramienta_desarrollo",
+    "rol": "mencionado",
+    "c": "D2 §11.2.3"
+   },
+   {
+    "producto": "Hibernate",
+    "tipo": "herramienta_desarrollo",
+    "rol": "mencionado",
+    "c": "D2 §11.2.3"
+   },
+   {
+    "producto": "Stripes",
+    "tipo": "herramienta_desarrollo",
+    "rol": "mencionado",
+    "c": "D2 §11.2.3"
+   },
+   {
+    "producto": "Swing",
+    "tipo": "herramienta_desarrollo",
+    "rol": "mencionado",
+    "c": "D2 §11.2.3"
+   },
+   {
+    "fabricante": "Elastic",
+    "inferido": true,
+    "producto": "Elasticsearch",
+    "tipo": "base_datos",
+    "rol": "mencionado",
+    "c": "D2 §11.2.3"
+   },
+   {
+    "fabricante": "Jenkins",
+    "inferido": true,
+    "producto": "Jenkins",
+    "tipo": "herramienta_desarrollo",
+    "rol": "mencionado",
+    "c": "D2 §11.2.3"
+   },
+   {
+    "producto": "AngularJS",
+    "tipo": "herramienta_desarrollo",
+    "rol": "mencionado",
+    "c": "D2 §7.1"
+   },
+   {
+    "producto": "XForms",
+    "tipo": "herramienta_desarrollo",
+    "rol": "mencionado",
+    "c": "D2 §7.1"
+   },
+   {
+    "fabricante": "Docker",
+    "inferido": true,
+    "producto": "Docker (Tomcat dockerizado)",
+    "tipo": "software_sistema",
+    "rol": "mencionado",
+    "c": "D2 §11.3.1"
+   }
+  ],
+  "seguridad": {
+   "ia": false
+  },
+  "otros": [
+   [
+    "Los derechos de propiedad intelectual del software desarrollado revierten en la EEA; normalmente se publica bajo licencias open source",
+    "D2 §5"
+   ],
+   [
+    "El contratista debe poder ofrecer consultores en 20 días desde la oferta del contrato específico",
+    "D2 §11.3.3"
+   ],
+   [
+    "No se exige garantía financiera",
+    "D2 §5"
+   ],
+   [
+    "Precios fijos el primer año; revisables anualmente previa solicitud antes del 31 de julio",
+    "D2 §10"
+   ],
+   [
+    "Sistema EMAS: el contratista debe considerar las directrices ambientales de la EEA",
+    "D2 §11.4"
+   ],
+   [
+    "Los licitadores deben acreditar políticas de calidad y gestión ambiental",
+    "D2 §11.2.3"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "El reparto de CVs entre Java developers y dataflow implementers no está detallado por perfil en los documentos."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 16950,
+  "output_tokens": 2242,
+  "usd": 0.00118,
+  "usd_lista": 0.00069,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 2644,
+   "out": 57
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 24,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

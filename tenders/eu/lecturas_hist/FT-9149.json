@@ -1,0 +1,182 @@
+{
+ "n": "FT-9149",
+ "version_metodo": "v2.5",
+ "ft_id": "9149",
+ "titulo": "Autonomous vehicle image annotation",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "9149_113547_EN-DRAFT Technical Specifications_Autonomous vehicle image annotation_ENG_V1.pdf",
+   "tipo": "Draft technical specifications",
+   "tokens": 3050,
+   "recortado": false
+  }
+ ],
+ "saltados": [],
+ "tokens_entrada_est": 5344,
+ "tokens_etapa1_est": 1500,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "datos_analitica_ia",
+   "motivo": "El contrato tiene por objeto la anotación manual de datos de imagen para IA y la entrega de ficheros JSON, un servicio de datos digitales.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Anotación manual de atributos (sexo, edad, tono de piel, grupo, medio de transporte, tipo y color de vehículo) de usuarios de la vía en datasets de percepción para conducción autónoma, entregando ficheros JSON con las etiquetas y análisis estadísticos. Incluye el despliegue en servidores propios del contratista de una herramienta de etiquetado web proporcionada por el equipo HUMAINT.",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "beneficiario": "",
+   "lugar": "",
+   "volumen": [
+    {
+     "concepto": "agentes mínimos anotados",
+     "cantidad": 150000,
+     "c": "D1 §1.2"
+    },
+    {
+     "concepto": "agentes anotados por al menos tres anotadores (10%)",
+     "cantidad": 15000,
+     "c": "D1 §1.2"
+    },
+    {
+     "concepto": "total de agentes anotados incluyendo cross-annotation",
+     "cantidad": 180000,
+     "c": "D1 §1.2"
+    },
+    {
+     "concepto": "capacidad de almacenamiento requerida",
+     "cantidad": 2,
+     "c": "D1 §1.2"
+    }
+   ]
+  },
+  "valor": {
+   "moneda": "EUR",
+   "meses": 12,
+   "c": "D1 §4"
+  },
+  "contexto": {
+   "organo": "Comisión Europea – Dirección General del Centro Común de Investigación (JRC)",
+   "unidad": "Dirección Growth and Innovation, Digital Economy Unit (B6), JRC-Sevilla",
+   "programa": "presupuesto_funcionamiento",
+   "programa_texto": "The HUMAINT project is an institutional project within the Digital Economy Unit (B6)",
+   "nivel": "contrato_aislado",
+   "c": "D1 Introduction"
+  },
+  "perfiles": [
+   {
+    "original": "annotator",
+    "norm": "otro",
+    "cantidad": 3,
+    "c": "D1 §1.2"
+   }
+  ],
+  "ejecucion": {
+   "idioma": "",
+   "sla": ""
+  },
+  "productos": [
+   {
+    "producto": "Herramienta de etiquetado HUMAINT",
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "interfaz",
+      "aplicación web HTML/CSS",
+      ""
+     ],
+     [
+      "lógica",
+      "JavaScript",
+      ""
+     ],
+     [
+      "acceso",
+      "usuario y contraseña por anotador",
+      ""
+     ],
+     [
+      "anotación simultánea",
+      "sí, para validación de concordancia inter-anotador",
+      ""
+     ],
+     [
+      "almacenamiento",
+      "1-2",
+      "TB"
+     ],
+     [
+      "despliegue",
+      "servidores propios del contratista",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "lote": 1,
+    "c": "D1 §1.2"
+   }
+  ],
+  "seguridad": {
+   "ia": true
+  },
+  "otros": [
+   [
+    "La metodología de anotación (material, taxonomía, formatos, instrucciones) se acuerda con el equipo HUMAINT",
+    "D1 §1.2"
+   ],
+   [
+    "Los anotadores del 10% cross-anotado deben tener experiencia en percepción para vehículos autónomos",
+    "D1 §1.2"
+   ],
+   [
+    "Se exige un correo mensual de progreso e incidencias",
+    "D1 §3"
+   ],
+   [
+    "El JRC dispone de 30 días para revisar cada entregable y el contratista de otros 30 para la versión final",
+    "D1 §3"
+   ],
+   [
+    "El contratista puede ser invitado a presentar los informes en el JRC",
+    "D1 §3"
+   ],
+   [
+    "Hitos: D1 herramienta operativa T0+1m; D2 metodología T0+2m; D3 anotaciones de peatones T0+7m; D4 anotaciones de vehículos T0+12m",
+    "D1 §4"
+   ],
+   [
+    "Datasets de referencia: KITTI, Cityscapes, EuroCity Persons, Waymo Open, Lyft Level 5 AV, nuScenes, ApolloScape",
+    "D1 §1.1"
+   ],
+   [
+    "Los datasets pueden ser de fotograma único o secuencias cortas",
+    "D1 §1.2"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "Solo hay especificaciones técnicas en borrador: no constan importe, criterios de adjudicación ni condiciones de selección.",
+   "No se indica el lugar de ejecución ni el número total de anotadores requerido.",
+   "No se especifica forma de contrato ni precio (fijo, unitario o por tiempo medios)."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 6981,
+  "output_tokens": 6123,
+  "usd": 0.00111,
+  "etapa1": {
+   "in": 1479,
+   "out": 2436
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 50,
+  "segundos": 32,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

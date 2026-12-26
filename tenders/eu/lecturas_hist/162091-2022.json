@@ -1,0 +1,362 @@
+{
+ "n": "162091-2022",
+ "version_metodo": "v2.5",
+ "ft_id": "10455",
+ "titulo": "Belgium-Brussels: Information System on Commercial Designations for Fishery and Aquaculture Products",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "10455_127973_EN-Invitation to tender MARE2022OP0002 Fish Commercial Names.docx_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1121,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "10455_127974_EN-ComDes - Tender Specifications.docx_ENG_V1.pdf",
+   "tipo": "Tender specifications",
+   "tokens": 15200,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "10455_127977_EN-ComDes - TS - An 6 _ENG_V1.xlsx",
+   "tipo": "Annexes",
+   "tokens": 302,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "10455_127976_EN-ComDes - TS - An 2_ENG_V1.docx",
+   "plantilla"
+  ],
+  [
+   "10455_127975_EN-ComDes - Draft contrat.docx_ENG_V1.pdf",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 19049,
+ "tokens_etapa1_est": 2602,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "infraestructura_operaciones",
+   "motivo": "El objeto principal es la operación y mantenimiento de un sistema de información, base de datos y aplicación web/móvil, con alojamiento y soporte TI.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Running and maintenance of an information system on commercial designations of fishery and aquaculture products, including content management, database maintenance, website and mobile app development, and migration to the DG MARE AWS tenant. The system supports transparency and accuracy of FAP labelling for consumers and stakeholders.",
+   "modalidad": "servicios",
+   "familia": "desarrollo_aplicaciones",
+   "subfamilias": [
+    "infraestructura_operaciones",
+    "web_portales_contenidos"
+   ],
+   "lugar": "contractor's premises; later DG MARE tenant in AWS",
+   "volumen": [
+    {
+     "concepto": "designaciones comerciales en España",
+     "cantidad": 2900,
+     "c": "D2 §1.4.1"
+    },
+    {
+     "concepto": "designaciones comerciales en Letonia",
+     "cantidad": 150,
+     "c": "D2 §1.4.1"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 1000000,
+   "moneda": "EUR",
+   "forma": "contrato_directo",
+   "max_adjudicatarios": 1,
+   "precio": "precio_fijo",
+   "meses": 12,
+   "renovaciones": 3,
+   "meses_renovacion": 12,
+   "meses_max": 48,
+   "forma_texto": "The procedure will result in the conclusion of a direct contract.",
+   "c": "D2 §1.6, §1.7, §1.8; D3 Annex 6"
+  },
+  "contexto": {
+   "organo": "DG MARE",
+   "unidad": "Maritime Policy and Blue Economy; Economic Analysis, Markets and Impact Assessment",
+   "politica": "Common Fisheries Policy (CFP); common organisation of the markets (CMO) in fishery and aquaculture products",
+   "nivel": "contrato_aislado",
+   "contrato_saliente": "MARE/2016/16 and MARE/2020/17",
+   "c": "D2 §1.1, §1.4.1, §1.4.2, §1.6"
+  },
+  "seleccion": {
+   "facturacion": 250000,
+   "anios": 2,
+   "referencias": {
+    "numero": 4,
+    "importe": 50000,
+    "anios": 3,
+    "texto": "T1: 4 proyectos similares; T2: 4 proyectos en campos TI; T3: 1 informe de al menos 25 páginas en inglés; cada proyecto T1/T2 con valor mínimo EUR 50.000."
+   },
+   "equipo": "CVs del personal que prestará el servicio y del equipo directivo, con función prevista; no se fija número mínimo",
+   "c": "D2 §3.2.2, §3.2.3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 70,
+   "precio": 30,
+   "umbral_total": 50,
+   "subcriterios": [
+    {
+     "nombre": "Quality, relevance and added value of the methodology proposed",
+     "puntos": 30,
+     "umbral": 15
+    },
+    {
+     "nombre": "Quality and implementation plan",
+     "puntos": 40,
+     "umbral": 20
+    },
+    {
+     "nombre": "Relevance and completeness of the proposed organisation",
+     "puntos": 15,
+     "umbral": 7.5
+    },
+    {
+     "nombre": "Efficiency",
+     "puntos": 15,
+     "umbral": 7.5
+    }
+   ],
+   "formula_precio": "(Lowest price tender / Price of the tender in question) X 100; final = (Quality score x 0.70) + (Price index x 0.30)",
+   "prueba": "Solo las ofertas con al menos 50/100 en calidad pasan a evaluación financiera.",
+   "c": "D2 §3.4, §3.5"
+  },
+  "ejecucion": {
+   "presencia": false,
+   "idioma": "English for deliverables; tenders in any official EU language",
+   "sla": "system downtime less than 2 hours each time it goes down, especially in working hours",
+   "subcontratacion": true,
+   "c": "D2 §1.4.2, §1.4.3, §1.5"
+  },
+  "productos": [
+   {
+    "producto": "Information System on Commercial Designations for Fishery and Aquaculture Products",
+    "tipo": "base_datos",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "contenido",
+      "todas las designaciones comerciales aceptadas de productos de pesca y acuicultura comercializados en la UE",
+      "texto"
+     ],
+     [
+      "función",
+      "sistema experto para analizar consistencia y extraer datos en todas las lenguas comunitarias",
+      "texto"
+     ],
+     [
+      "fuente",
+      "única fuente de información de las listas de designaciones comerciales de los Estados miembros",
+      "texto"
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §1.4.1"
+   },
+   {
+    "producto": "fish-commercial-names.ec.europa.eu",
+    "tipo": "software_aplicacion",
+    "familia": "web_portales_contenidos",
+    "specs": [
+     [
+      "URL",
+      "https://fish-commercial-names.ec.europa.eu/fish-names/home_en",
+      "texto"
+     ],
+     [
+      "alojamiento",
+      "repatriado en el dominio UE",
+      "texto"
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §1.4.1, §1.4.2"
+   },
+   {
+    "producto": "Mobile application alpha version",
+    "tipo": "software_aplicacion",
+    "familia": "desarrollo_aplicaciones",
+    "specs": [
+     [
+      "plataforma",
+      "Android",
+      "texto"
+     ],
+     [
+      "versión",
+      "alpha",
+      "texto"
+     ],
+     [
+      "arquitectura",
+      "wrapper de un sitio web responsive",
+      "texto"
+     ],
+     [
+      "función",
+      "escaneo de códigos QR",
+      "texto"
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §1.4.2"
+   },
+   {
+    "producto": "iOS version of mobile application",
+    "tipo": "software_aplicacion",
+    "familia": "desarrollo_aplicaciones",
+    "specs": [
+     [
+      "plataforma",
+      "iOS",
+      "texto"
+     ],
+     [
+      "fase",
+      "segunda etapa; equivalente a la versión Android",
+      "texto"
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §1.4.2"
+   },
+   {
+    "fabricante": "Amazon Web Services",
+    "producto": "DG MARE tenant in AWS",
+    "tipo": "plataforma_nube",
+    "familia": "cloud_alojamiento",
+    "specs": [
+     [
+      "fase inicial",
+      "instalaciones del contratista",
+      "texto"
+     ],
+     [
+      "fase segunda",
+      "migración a AWS",
+      "texto"
+     ],
+     [
+      "migración",
+      "lift & shift",
+      "texto"
+     ],
+     [
+      "requisito",
+      "integración con el sistema de autenticación corporativo de la CE",
+      "texto"
+     ],
+     [
+      "requisito",
+      "mecanismo de actualización de datos para segregar responsabilidades",
+      "texto"
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §1.4.2",
+    "inferido": true
+   },
+   {
+    "producto": "Corporate EC authentication system",
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "requisito",
+      "integración con el sistema de autenticación corporativo de la CE",
+      "texto"
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §1.4.2"
+   },
+   {
+    "producto": "Linked Open Data dataset",
+    "tipo": "otro",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "base",
+      "Directive (EU) 2019/1024",
+      "texto"
+     ],
+     [
+      "formato",
+      "Linked Open Data",
+      "texto"
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §1.4.2"
+   }
+  ],
+  "seguridad": {
+   "cloud": "DG MARE tenant en AWS; sitio web repatriado en dominio UE",
+   "c": "D2 §1.4.2"
+  },
+  "otros": [
+   [
+    "Contratos salientes MARE/2016/16 y MARE/2020/17; el sistema actual será transferido al nuevo contratista",
+    "D2 §1.4.2"
+   ],
+   [
+    "Periodo de traspaso y pruebas de los primeros seis meses; kick-off a más tardar dos semanas tras la firma; informe inicial tras un mes",
+    "D2 §1.4.3"
+   ],
+   [
+    "Procedimiento negociado posible hasta EUR 95.000 anuales adicionales por nuevos estándares de comercialización",
+    "D2 §1.7"
+   ],
+   [
+    "No se admiten variantes",
+    "D2 §1.4"
+   ],
+   [
+    "SEO previo a la promoción del sitio web",
+    "D2 §1.4.2"
+   ],
+   [
+    "Entregables deben cumplir PM²",
+    "D2 §1.4.3"
+   ],
+   [
+    "Ofertas conjuntas y subcontratación autorizadas",
+    "D2 §1.4.1"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "No se detallan perfiles, número de personas ni tarifas.",
+   "El importe de 1.000.000 se obtiene de 250.000 inicial + tres renovaciones de 250.000; el TED lo confirma.",
+   "No se especifica si el procedimiento negociado de hasta 95.000 anuales se suma al valor máximo.",
+   "Familia principal asignada por el objeto de mantenimiento/desarrollo del sistema; no hay lotes que permitan ponderar."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 19917,
+  "output_tokens": 12560,
+  "usd": 0.00238,
+  "etapa1": {
+   "in": 2486,
+   "out": 308
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 2816,
+  "segundos": 65,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

@@ -1,0 +1,242 @@
+{
+ "n": "FT-1261",
+ "version_metodo": "v2.5.1",
+ "ft_id": "1261",
+ "titulo": "Service contract for access to a database for acquisition of detailed business information.",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "1261_15784_EN-Tender_Specifications_Business data_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 11894,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "1261_15811_EN-Questionnaire for qualitative award criteria_ENG_V1.docx",
+   "tipo": "Annexes",
+   "tokens": 675,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "1261_15790_EN-Annex - Evaluation grid_ENG_V1.pdf",
+   "tipo": "Annexes",
+   "tokens": 483,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "1261_15791_EN-annex_4-2-4-2_Finofferform_ENG_V1.doc",
+   "tipo": "Annexes",
+   "tokens": 120,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "1261_15788_EN-declaration-honour-en2016_ENG_V1.docx",
+   "plantilla"
+  ],
+  [
+   "1261_15787_EN-Power of attorneyECHA201610_ENG_V1.doc",
+   "plantilla"
+  ],
+  [
+   "1261_15808_EN-Annex 4211LEF_ENG_V1.pdf",
+   "plantilla"
+  ],
+  [
+   "1261_15786_EN-Subcontractor letter of intent201610_ENG_V1.doc",
+   "plantilla"
+  ],
+  [
+   "1261_15785_EN-servicecontratECHA201610_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "1261_15783_EN-Invitation to tender102016_ENG_V1.pdf",
+   "sin_texto"
+  ],
+  [
+   "1261_15809_EN-Annex 4.2.1.2.BAF_ENG_V1.pdf",
+   "sin_texto"
+  ]
+ ],
+ "tokens_entrada_est": 15580,
+ "tokens_etapa1_est": 2138,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "datos_analitica_ia",
+   "motivo": "El objeto es la suscripción/acceso a una base de datos de información empresarial, con soporte y helpdesk incluidos, lo que constituye suministro de datos/licencias digitales.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Contrato de servicios para dar acceso ilimitado a una base de datos de información empresarial detallada (titularidad, cuentas financieras, plantilla y filiales) para verificar el estatus PYME de las empresas. Incluye helpdesk y formación para un usuario corporativo.",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "subfamilias": [
+    "soporte_usuarios"
+   ],
+   "beneficiario": "ECHA",
+   "lugar": "Helsinki (Finlandia)",
+   "volumen": [
+    {
+     "concepto": "usuario corporativo (licencia)",
+     "cantidad": 1,
+     "c": "D1 §1.2"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 240000,
+   "moneda": "EUR",
+   "ampliacion_pct": 50,
+   "forma": "contrato_directo",
+   "max_adjudicatarios": 1,
+   "precio": "precio_fijo",
+   "meses": 12,
+   "renovaciones": 3,
+   "meses_renovacion": 12,
+   "meses_max": 48,
+   "forma_texto": "will sign a single service contract with the successful tenderer",
+   "c": "D1 Summary; D1 §2.1; D1 §2.2"
+  },
+  "contexto": {
+   "organo": "Agencia Europea de Sustancias y Mezclas Químicas (ECHA)",
+   "unidad": "ECHA",
+   "nivel": "contrato_aislado",
+   "c": "D1 Summary"
+  },
+  "seleccion": {
+   "facturacion": 100000,
+   "anios": 3,
+   "referencias": {
+    "numero": 3,
+    "importe": 30000,
+    "anios": 3,
+    "texto": "minimum of three (3) contract references for the provision of data on companies similar in scope... over the last 3 years with a minimum value per contract of EUR 30,000"
+   },
+   "c": "D1 §3.4.2"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 100,
+   "precio": 0,
+   "pesos_en_reapertura": false,
+   "umbral_total": 60,
+   "umbral_criterio": 50,
+   "subcriterios": [
+    {
+     "nombre": "Quality of the offered data source (content, geographical coverage, update frequency)",
+     "puntos": 80
+    },
+    {
+     "nombre": "Presentation, functionality and user friendliness of the database and quality of helpdesk services and training",
+     "puntos": 20
+    }
+   ],
+   "formula_precio": "Score tender X = (Cheapest price / Price tender X) x Total quality score (out of 100)",
+   "prueba": "acceso gratuito al sistema en vivo para máximo 3 personas durante mínimo dos semanas",
+   "c": "D1 §3.4.3"
+  },
+  "ejecucion": {
+   "presencia": false,
+   "horario": "lunes a viernes 9h00-17h00 EET",
+   "idioma": "inglés",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "producto": "Base de datos de información empresarial (acceso online)",
+    "tipo": "plataforma_nube",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "histórico datos titulares",
+      "7",
+      "años"
+     ],
+     [
+      "histórico datos financieros",
+      "9",
+      "años"
+     ],
+     [
+      "histórico plantilla",
+      "9",
+      "años"
+     ],
+     [
+      "histórico filiales",
+      "7",
+      "años"
+     ],
+     [
+      "frecuencia actualización",
+      "anual mínimo",
+      ""
+     ],
+     [
+      "acceso",
+      "web",
+      ""
+     ],
+     [
+      "compatible",
+      "Windows 7",
+      ""
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "licencia",
+    "rol": "exigido",
+    "c": "D1 §1.2"
+   }
+  ],
+  "otros": [
+   [
+    "Posibilidad de procedimiento negociado para servicios similares durante 3 años tras la firma, hasta 50% del valor inicial",
+    "D1 Summary"
+   ],
+   [
+    "Formación: media jornada por videoconferencia",
+    "D1 §1.2"
+   ],
+   [
+    "Precio fijo sin revisión el primer año; revisión desde el segundo año",
+    "D1 §3.1"
+   ],
+   [
+    "Subcontratistas deben firmar declaración si subcontratación ≥30% del valor",
+    "D1 §3.1"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "El objeto es acceso a base de datos de información empresarial; se clasifica como datos_analitica_ia por ser servicio de datos, aunque no es TI pura."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 16456,
+  "output_tokens": 1127,
+  "usd": 0.00086,
+  "usd_lista": 0.00051,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 1857,
+   "out": 77
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 12,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

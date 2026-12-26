@@ -1,0 +1,866 @@
+{
+ "n": "525404-2022",
+ "version_metodo": "v2.5",
+ "ft_id": "12290",
+ "titulo": "Spain-Torrejón de Ardoz: Data Storage Devices and Maintenance Service",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "12290_143301_EN-Invitation to tender (SatCen OP-02-22)_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1495,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "12290_143304_EN-Annex I - Tender Specifications (OP-02-22)_ENG_V1.pdf",
+   "tipo": "Tender specifications",
+   "tokens": 10248,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "12290_143298_EN-Appendix I.3 - Statement of Average Annual Turnover (OP-02-22)_ENG_V1.docx",
+   "tipo": "Annexes",
+   "tokens": 216,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "12290_143302_EN-Annex II - Draft Contract (SatCen OP-02-22)_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "12290_143299_EN-Appendix I.4 - Template of power of attorney in favour of consortium leader (OP-02-22)_ENG_V1.docx",
+   "plantilla"
+  ],
+  [
+   "12290_143297_EN-Appendix I.2 - Tender Submission Form (OP-02-22)_ENG_V1.docx",
+   "plantilla"
+  ],
+  [
+   "12290_143295_EN-Appendix I.1 - Declaration on Honour (OP-02-22)_ENG_V1.docx",
+   "plantilla"
+  ]
+ ],
+ "tokens_entrada_est": 14366,
+ "tokens_etapa1_est": 2463,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "suministro_hardware",
+   "motivo": "El objeto principal es el suministro, instalación, configuración y mantenimiento de dispositivos de almacenamiento de datos y estanterías de discos para las redes de SatCen.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Adquisición de dispositivos de almacenamiento de datos NetApp (controladores FAS8700, estanterías de discos y componentes) para las redes clasificada y no clasificada del SatCen, junto con servicios de instalación, configuración, hot-swap y mantenimiento. El objetivo es renovar y mantener la infraestructura de almacenamiento compatible con el entorno NetApp y Commvault existente.",
+   "modalidad": "mixto",
+   "familia": "suministro_hardware",
+   "subfamilias": [
+    "infraestructura_operaciones",
+    "licencias_software"
+   ],
+   "lugar": "Torrejón de Ardoz, Madrid, España",
+   "volumen": [
+    {
+     "concepto": "Pares de controladores FAS8700 HA (uno por red)",
+     "cantidad": 2,
+     "c": "D2 §1.2.1.a y b p.5-6"
+    },
+    {
+     "concepto": "Años de mantenimiento de los nuevos controladores FAS8700",
+     "cantidad": 3,
+     "c": "D2 §1.2.2 p.6"
+    },
+    {
+     "concepto": "Años de mantenimiento de los sistemas FAS8200 y estanterías existentes",
+     "cantidad": 1,
+     "c": "D2 §1.2.3 p.6-7"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 600000,
+   "moneda": "EUR",
+   "forma": "contrato_directo",
+   "max_adjudicatarios": 1,
+   "precio": "precio_fijo",
+   "meses": 36,
+   "renovaciones": 0,
+   "meses_max": 36,
+   "forma_texto": "The contract shall be awarded through an open procurement procedure",
+   "c": "D2 §2.1 p.8; §2.2 p.8; §3.8 p.13-15; §4.1 p.15"
+  },
+  "contexto": {
+   "nivel": "contrato_aislado",
+   "c": "D2 §4.1 p.15"
+  },
+  "seleccion": {
+   "facturacion": 1000000,
+   "anios": 3,
+   "equipo": "Técnico(s) certificado(s) para la instalación, configuración y puesta en marcha in situ de los nuevos dispositivos",
+   "certificaciones": [
+    "Certified partner/distributor of the original system provider"
+   ],
+   "c": "D2 §3.6 p.12; §3.7 p.13"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 60,
+   "precio": 40,
+   "umbral_total": 50,
+   "subcriterios": [
+    {
+     "nombre": "Hardware delivery",
+     "puntos": 25
+    },
+    {
+     "nombre": "Hardware installation",
+     "puntos": 55
+    },
+    {
+     "nombre": "Terms of the proposed onsite support and maintenance service over and above the minimum service level required",
+     "puntos": 20
+    }
+   ],
+   "formula_precio": "FS = Pmin / Ptender × 100",
+   "c": "D2 §3.8 p.13-15"
+  },
+  "perfiles": [
+   {
+    "original": "Technician(s) proposed for the onsite installation, configuration and start-up of the new data storage devices",
+    "norm": "otro",
+    "certificados": [
+     "Certified by the original system provider"
+    ],
+    "lugar": "intramuros",
+    "c": "D2 §3.7 p.13"
+   }
+  ],
+  "ejecucion": {
+   "presencia": true,
+   "horario": "Hot-swap red no clasificada: sábados 9:00-18:00; red clasificada: días laborables; mantenimiento 24x7",
+   "guardias_24x7": true,
+   "sla": "Support Edge Advisor 4 hours Parts Replacement 24x7; Support Edge Standard Part Replace 4 hours Onsite",
+   "subcontratacion": true,
+   "c": "D2 §1.2.2 p.6; §1.2.3 p.6-7; §4.5 p.16"
+  },
+  "productos": [
+   {
+    "fabricante": "NetApp",
+    "producto": "FAS8700 HA System, Ethernet Bundle",
+    "modelo": "FAS8700",
+    "tipo": "almacenamiento",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "configuración",
+      "High Availability",
+      ""
+     ],
+     [
+      "bundle",
+      "Ethernet",
+      ""
+     ],
+     [
+      "red",
+      "clasificada y no clasificada",
+      ""
+     ]
+    ],
+    "cantidad": 4,
+    "unidad": "unidad",
+    "rol": "exigido",
+    "garantia": "at least 2 years from delivery",
+    "c": "D2 §1.2.1.a.i y b.i p.5-6; §2.6 p.9"
+   },
+   {
+    "fabricante": "NetApp",
+    "producto": "Data at Rest Encryption Capable Operating Sys",
+    "tipo": "software_sistema",
+    "familia": "licencias_software",
+    "specs": [
+     [
+      "función",
+      "Data at Rest Encryption",
+      ""
+     ]
+    ],
+    "cantidad": 4,
+    "unidad": "licencia",
+    "rol": "exigido",
+    "c": "D2 §1.2.1.a.ii y b.ii p.5-6"
+   },
+   {
+    "fabricante": "NetApp",
+    "producto": "Chassis,AFF-A400,FAS8300/8700,AC PS,-C",
+    "modelo": "AFF-A400",
+    "tipo": "almacenamiento",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "tipo",
+      "chasis",
+      ""
+     ],
+     [
+      "alimentación",
+      "AC",
+      ""
+     ]
+    ],
+    "cantidad": 2,
+    "unidad": "unidad",
+    "rol": "exigido",
+    "c": "D2 §1.2.1.a.iv y b.iv p.5-6"
+   },
+   {
+    "fabricante": "NetApp",
+    "producto": "Flash Cache Upgrade,2TB,-C",
+    "tipo": "almacenamiento",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "capacidad",
+      "2",
+      "TB"
+     ]
+    ],
+    "cantidad": 4,
+    "unidad": "unidad",
+    "rol": "exigido",
+    "c": "D2 §1.2.1.a.xii y b.xii p.5-6"
+   },
+   {
+    "fabricante": "NetApp",
+    "producto": "MEZZANINE,4-Pt,25G,CX5,-C",
+    "tipo": "red",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "puertos",
+      "4",
+      ""
+     ],
+     [
+      "velocidad",
+      "25",
+      "GbE"
+     ]
+    ],
+    "cantidad": 4,
+    "unidad": "unidad",
+    "rol": "exigido",
+    "c": "D2 §1.2.1.a.xiii y b.xiii p.5-6"
+   },
+   {
+    "producto": "HBA,4-port FCP Targt-Init 32Gb PCIe w/SFP+,-C",
+    "tipo": "periferico",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "puertos",
+      "4",
+      ""
+     ],
+     [
+      "interfaz",
+      "FCP",
+      ""
+     ],
+     [
+      "velocidad",
+      "32",
+      "Gb"
+     ],
+     [
+      "bus",
+      "PCIe",
+      ""
+     ]
+    ],
+    "cantidad": 4,
+    "unidad": "unidad",
+    "rol": "exigido",
+    "c": "D2 §1.2.1.a HBA.i y b HBA.i p.5-6"
+   },
+   {
+    "producto": "NIC 2-Pt Bare Cage 25GbE RoCE SFP28 PCIe,-C",
+    "tipo": "red",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "puertos",
+      "2",
+      ""
+     ],
+     [
+      "velocidad",
+      "25",
+      "GbE"
+     ],
+     [
+      "protocolo",
+      "RoCE",
+      ""
+     ],
+     [
+      "bus",
+      "PCIe",
+      ""
+     ]
+    ],
+    "cantidad": 4,
+    "unidad": "unidad",
+    "rol": "exigido",
+    "c": "D2 §1.2.1.a HBA.ii y b HBA.ii p.5-6"
+   },
+   {
+    "fabricante": "NetApp",
+    "producto": "SW, Core Bundle,Per-0.1TB,NLSAS,F04,-C",
+    "tipo": "licencia_suscripcion",
+    "familia": "licencias_software",
+    "specs": [
+     [
+      "unidad",
+      "0.1",
+      "TB"
+     ],
+     [
+      "tipo",
+      "NLSAS",
+      ""
+     ],
+     [
+      "código",
+      "F04",
+      ""
+     ]
+    ],
+    "cantidad": 2400,
+    "unidad": "unidad de 0.1 TB",
+    "rol": "exigido",
+    "c": "D2 §1.2.1.a Software.i y b Software.i p.5-6"
+   },
+   {
+    "fabricante": "NetApp",
+    "producto": "SSD Shelf,12G,24x3.8TB,-C",
+    "tipo": "almacenamiento",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "interfaz",
+      "12G",
+      ""
+     ],
+     [
+      "bahías",
+      "24",
+      ""
+     ],
+     [
+      "capacidad por SSD",
+      "3.8",
+      "TB"
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "unidad",
+    "rol": "exigido",
+    "c": "D2 §1.2.1.b Software.ii p.6"
+   },
+   {
+    "fabricante": "NetApp",
+    "producto": "SSD Shelf,12G,24x3.8TB,-C",
+    "tipo": "almacenamiento",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "interfaz",
+      "12G",
+      ""
+     ],
+     [
+      "bahías",
+      "24",
+      ""
+     ],
+     [
+      "capacidad por SSD",
+      "3.8",
+      "TB"
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "unidad",
+    "rol": "entorno_actual",
+    "c": "D2 §1.2.3.b FAS8200.ii p.7"
+   },
+   {
+    "fabricante": "NetApp",
+    "producto": "Disk Shelf,24x8TB,7.2K,-QS",
+    "tipo": "almacenamiento",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "bahías",
+      "24",
+      ""
+     ],
+     [
+      "capacidad",
+      "8",
+      "TB"
+     ],
+     [
+      "rpm",
+      "7200",
+      ""
+     ]
+    ],
+    "cantidad": 4,
+    "unidad": "unidad",
+    "rol": "entorno_actual",
+    "c": "D2 §1.2.3.a y b p.6-7"
+   },
+   {
+    "fabricante": "NetApp",
+    "producto": "Disk Shelf,24x6.0TB,7.2K,6G,QS",
+    "tipo": "almacenamiento",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "bahías",
+      "24",
+      ""
+     ],
+     [
+      "capacidad",
+      "6.0",
+      "TB"
+     ],
+     [
+      "rpm",
+      "7200",
+      ""
+     ],
+     [
+      "interfaz",
+      "6G",
+      ""
+     ]
+    ],
+    "cantidad": 5,
+    "unidad": "unidad",
+    "rol": "entorno_actual",
+    "c": "D2 §1.2.3.a y b p.6-7"
+   },
+   {
+    "fabricante": "NetApp",
+    "producto": "SSD Shelf,12G,24x960GB,-C",
+    "tipo": "almacenamiento",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "interfaz",
+      "12G",
+      ""
+     ],
+     [
+      "bahías",
+      "24",
+      ""
+     ],
+     [
+      "capacidad",
+      "960",
+      "GB"
+     ]
+    ],
+    "cantidad": 4,
+    "unidad": "unidad",
+    "rol": "entorno_actual",
+    "c": "D2 §1.2.3.a.i y b.v p.7"
+   },
+   {
+    "fabricante": "NetApp",
+    "producto": "Disk Shelf,12G,12x8TB,7.2K,2P,-C",
+    "tipo": "almacenamiento",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "interfaz",
+      "12G",
+      ""
+     ],
+     [
+      "bahías",
+      "12",
+      ""
+     ],
+     [
+      "capacidad",
+      "8",
+      "TB"
+     ],
+     [
+      "rpm",
+      "7200",
+      ""
+     ]
+    ],
+    "cantidad": 4,
+    "unidad": "unidad",
+    "rol": "entorno_actual",
+    "c": "D2 §1.2.3.a.ii y b.iii p.7"
+   },
+   {
+    "fabricante": "NetApp",
+    "producto": "FAS8200,HA,Controller,-C",
+    "modelo": "FAS8200",
+    "tipo": "almacenamiento",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "configuración",
+      "High Availability",
+      ""
+     ]
+    ],
+    "cantidad": 2,
+    "unidad": "unidad",
+    "rol": "entorno_actual",
+    "c": "D2 §1.2.3.b.i p.7"
+   },
+   {
+    "fabricante": "NetApp",
+    "producto": "Disk Shelf,24x8TB,7.2K,2P,-C",
+    "tipo": "almacenamiento",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "bahías",
+      "24",
+      ""
+     ],
+     [
+      "capacidad",
+      "8",
+      "TB"
+     ],
+     [
+      "rpm",
+      "7200",
+      ""
+     ],
+     [
+      "tipo",
+      "2P",
+      ""
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "unidad",
+    "rol": "entorno_actual",
+    "c": "D2 §1.2.3.b.iv p.7"
+   },
+   {
+    "fabricante": "NetApp",
+    "producto": "Software Premium Protocol",
+    "tipo": "licencia_suscripcion",
+    "familia": "licencias_software",
+    "rol": "entorno_actual",
+    "c": "D2 §1.2.3.a.iii y b.vi p.7"
+   },
+   {
+    "fabricante": "NetApp",
+    "producto": "FAS8020 High Availability System",
+    "modelo": "FAS8020",
+    "tipo": "almacenamiento",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "configuración",
+      "High Availability",
+      ""
+     ]
+    ],
+    "cantidad": 2,
+    "unidad": "sistema",
+    "rol": "entorno_actual",
+    "c": "D2 §1.2.3.a y b p.6-7"
+   },
+   {
+    "fabricante": "NetApp",
+    "producto": "FAS8200 High Availability System",
+    "modelo": "FAS8200",
+    "tipo": "almacenamiento",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "configuración",
+      "High Availability",
+      ""
+     ]
+    ],
+    "cantidad": 2,
+    "unidad": "sistema",
+    "rol": "entorno_actual",
+    "c": "D2 §1.2.3.a y b p.7"
+   },
+   {
+    "fabricante": "NetApp",
+    "producto": "ONTAP",
+    "tipo": "software_sistema",
+    "familia": "licencias_software",
+    "rol": "entorno_actual",
+    "c": "D2 §1.2.2 p.6"
+   },
+   {
+    "fabricante": "Commvault",
+    "producto": "Commvault backup and recovery software",
+    "tipo": "backup",
+    "familia": "licencias_software",
+    "rol": "entorno_actual",
+    "c": "D2 §1.3 p.7"
+   },
+   {
+    "fabricante": "NetApp",
+    "producto": "Jumper Crd,In-Cab,C13-C14,-C",
+    "tipo": "periferico",
+    "familia": "suministro_hardware",
+    "cantidad": 12,
+    "unidad": "unidad",
+    "rol": "exigido",
+    "c": "D2 §1.2.1.a.iii y b.iii p.5-6"
+   },
+   {
+    "fabricante": "NetApp",
+    "producto": "Rail Kit, Thin, Rnd/Sq-Hole,4-Post,Adj,24-32,-C",
+    "tipo": "periferico",
+    "familia": "suministro_hardware",
+    "cantidad": 2,
+    "unidad": "unidad",
+    "rol": "exigido",
+    "c": "D2 §1.2.1.a.vi y b.vi p.5-6"
+   },
+   {
+    "fabricante": "NetApp",
+    "producto": "Rail Kit,4-Post,Rnd/Sq-Hole,Adj,24-32,-C",
+    "tipo": "periferico",
+    "familia": "suministro_hardware",
+    "cantidad": 2,
+    "unidad": "unidad",
+    "rol": "exigido",
+    "c": "D2 §1.2.1.a.vii y b.vii p.5-6"
+   },
+   {
+    "fabricante": "NetApp",
+    "producto": "Cable,25GbE,SFP28-SFP28,Cu,0.5m,-C",
+    "tipo": "periferico",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "interfaz",
+      "25GbE",
+      ""
+     ],
+     [
+      "longitud",
+      "0.5",
+      "m"
+     ]
+    ],
+    "cantidad": 4,
+    "unidad": "unidad",
+    "rol": "exigido",
+    "c": "D2 §1.2.1.a.viii y b.viii p.5-6"
+   },
+   {
+    "fabricante": "NetApp",
+    "producto": "Cable,LC-LC,OM4,5m,-C",
+    "tipo": "periferico",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "tipo",
+      "LC-LC OM4",
+      ""
+     ],
+     [
+      "longitud",
+      "5",
+      "m"
+     ]
+    ],
+    "cantidad": 40,
+    "unidad": "unidad",
+    "rol": "exigido",
+    "c": "D2 §1.2.1.a.ix y b.ix p.5-6"
+   },
+   {
+    "fabricante": "NetApp",
+    "producto": "Cable,100GbE,QSFP28-QSFP28,Cu,0.5m,-C",
+    "tipo": "periferico",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "interfaz",
+      "100GbE",
+      ""
+     ],
+     [
+      "longitud",
+      "0.5",
+      "m"
+     ]
+    ],
+    "cantidad": 4,
+    "unidad": "unidad",
+    "rol": "exigido",
+    "c": "D2 §1.2.1.a.x y b.x p.5-6"
+   },
+   {
+    "fabricante": "NetApp",
+    "producto": "SFP+Optical 10Gb Shortwave,-C",
+    "tipo": "periferico",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "velocidad",
+      "10",
+      "Gb"
+     ],
+     [
+      "tipo",
+      "Shortwave",
+      ""
+     ]
+    ],
+    "cantidad": 24,
+    "unidad": "unidad",
+    "rol": "exigido",
+    "c": "D2 §1.2.1.a.xi y b.xi p.5-6"
+   },
+   {
+    "fabricante": "NetApp",
+    "producto": "X66021A-R6 Cable, 6/12 Gb, Mini SAS HD/QSFP, 2m",
+    "tipo": "periferico",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "interfaz",
+      "6/12 Gb",
+      ""
+     ],
+     [
+      "longitud",
+      "2",
+      "m"
+     ]
+    ],
+    "cantidad": 4,
+    "unidad": "unidad",
+    "rol": "exigido",
+    "c": "D2 §1.2.1.a Software.i y b Cables p.5-6"
+   },
+   {
+    "fabricante": "NetApp",
+    "producto": "Cable,12Gb,Mini SAS HD,1m,-C",
+    "tipo": "periferico",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "interfaz",
+      "12Gb",
+      ""
+     ],
+     [
+      "longitud",
+      "1",
+      "m"
+     ]
+    ],
+    "cantidad": 4,
+    "unidad": "unidad",
+    "rol": "exigido",
+    "c": "D2 §1.2.1.b Software.i p.6"
+   },
+   {
+    "fabricante": "NetApp",
+    "producto": "Documents,FAS8700,-C",
+    "tipo": "otro",
+    "familia": "suministro_hardware",
+    "cantidad": 2,
+    "unidad": "unidad",
+    "rol": "exigido",
+    "c": "D2 §1.2.1.a.v y b.v p.5-6"
+   }
+  ],
+  "seguridad": {
+   "clasificada": "red clasificada",
+   "restriccion_origen": "Tenderers must be established in the EU/EEA; subcontractors may be from any country",
+   "c": "D2 §1.2.1 p.5-6; §3.2 p.10"
+  },
+  "otros": [
+   [
+    "Entorno existente NetApp FAS y Commvault; compatibilidad obligatoria con la solución propuesta",
+    "D2 §1.3 p.7"
+   ],
+   [
+    "Entrega de controladores, estanterías y módulos en 6 semanas desde la firma; instalación antes del 31-01-2023",
+    "D2 §2.2 p.8"
+   ],
+   [
+    "Contrato no renovable",
+    "D2 §2.2 p.8"
+   ],
+   [
+    "Garantía mínima de 2 años desde la entrega para los suministros",
+    "D2 §2.6 p.9"
+   ],
+   [
+    "Seguro de responsabilidad por daños a la propiedad del SatCen de al menos 300000 EUR",
+    "D2 §3.6 p.12"
+   ],
+   [
+    "El licitador debe ser partner/distribuidor certificado del proveedor original del sistema",
+    "D2 §3.7 p.13"
+   ],
+   [
+    "Subcontratación permitida con identificación previa y autorización escrita del SatCen",
+    "D2 §4.5 p.16"
+   ],
+   [
+    "Precios DDP Incoterms 2000, todo incluido y sin IVA",
+    "D2 §2.4-2.5 p.8-9"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "La duración global del contrato no se fija expresamente; se ha tomado 36 meses por el mantenimiento de 3 años de los FAS8700.",
+   "No se detallan perfiles ni tarifas; solo se exige técnico(s) certificado(s) para la instalación.",
+   "No hay lote ni valores por lote.",
+   "La cantidad de Software Premium Protocol no se especifica."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 16210,
+  "output_tokens": 24810,
+  "usd": 0.00425,
+  "etapa1": {
+   "in": 2380,
+   "out": 74
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 512,
+  "segundos": 94,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

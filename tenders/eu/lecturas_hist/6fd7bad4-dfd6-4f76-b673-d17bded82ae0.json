@@ -1,0 +1,260 @@
+{
+ "n": "6fd7bad4-dfd6-4f76-b673-d17bded82ae0",
+ "version_metodo": "v2.5",
+ "ft_id": "6fd7bad4-dfd6-4f76-b673-d17bded82ae0-CN",
+ "titulo": "Italy – Data supply services – High Resolution Hot Spot Monitoring (HSM) - Phase 2",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "1. OP0010_Invitation to tender_V1.pdf",
+   "tipo": "Invitation letter",
+   "tokens": 1167,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "3. OP0010_Annex I_Part 2_Technical specs_V1.pdf",
+   "tipo": "Technical specifications",
+   "tokens": 20016,
+   "recortado": true
+  },
+  {
+   "doc": "D3",
+   "fichero": "2. OP0010_Annex I_Part 1_Administrative specs_V1.pdf",
+   "tipo": "Tender specifications - adm. part",
+   "tokens": 2495,
+   "recortado": true
+  },
+  {
+   "doc": "D4",
+   "fichero": "2.b OP0010_Annex I_Part 1_Annex 6_Financial offer form_V1.xlsx",
+   "tipo": "Financial offer form",
+   "tokens": 2870,
+   "recortado": false
+  },
+  {
+   "doc": "D5",
+   "fichero": "4.a OP0010_Draft Contract_Part III_V1.pdf",
+   "tipo": "Draft contract: special conditions",
+   "tokens": 278,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "2.a OP0010_Annex I_Part 1_Annex 2_Declaration of honour_V1.docx",
+   "plantilla"
+  ],
+  [
+   "4. OP0010_Annex II_Draft FWC_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "4.b OP0010_Annex II_Draft FWC_Annex IV_IPR_V1.pdf",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 29367,
+ "tokens_etapa1_est": 2856,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "datos_analitica_ia",
+   "motivo": "El objeto principal es la producción y validación de productos de datos de cobertura terrestre (datos geoespaciales) con base de datos y portal web asociados, un servicio de datos digitales.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Prestación de servicios de producción y validación independiente de datos de cobertura del suelo y cambio de cobertura (Land Cover/Land Cover Change) de alta resolución para áreas de interés, con un módulo de sistema de alertas casi en tiempo real. Se enmarca en el componente Global Land del servicio Copernicus Land (Hot Spot Monitoring).",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "beneficiario": "European Commission, DG JRC - Joint Research Centre",
+   "lugar": "Instalaciones del contratista",
+   "volumen": [
+    {
+     "concepto": "áreas de interés procesables simultáneamente (máx.)",
+     "cantidad": 6,
+     "c": "D2 §1.5"
+    },
+    {
+     "concepto": "tamaño de área por AOI en Module 3 (km2, rango 7000-265000)",
+     "cantidad": 265000,
+     "c": "D2 §4.1"
+    },
+    {
+     "concepto": "superficie total escenario hipotético 4 años (km2)",
+     "cantidad": 1001353,
+     "c": "D4 hoja 4A"
+    }
+   ],
+   "lotes": []
+  },
+  "valor": {
+   "importe": 7000000,
+   "moneda": "EUR",
+   "forma": "marco_unico",
+   "forma_texto": "framework contract will be concluded with one contractor",
+   "max_adjudicatarios": 1,
+   "precio": "precios_unitarios",
+   "meses": 24,
+   "renovaciones": 1,
+   "meses_renovacion": 24,
+   "meses_max": 48,
+   "c": "D2 §1.5; D3 §1.8; D4; METADATOS TED"
+  },
+  "contexto": {
+   "organo": "DG JRC - Joint Research Centre",
+   "unidad": "JRC.D - Sustainable Resources, Nature Conservation and Observations",
+   "en_nombre_de": "Unión Europea",
+   "programa": "Programa Espacial de la UE",
+   "programa_texto": "under the Copernicus 2.0 phase of the Copernicus programme",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "contrato_saliente": "First FWC High Resolution Hot Spot Monitoring (2016-2020)",
+   "relacionadas": [
+    "High Resolution Hot Spot Monitoring Phase 1 (2016-2020)",
+    "Copernicus Global Land component"
+   ],
+   "c": "D1 p.1; D2 §1.1; D3 §1.8"
+  },
+  "seleccion": {
+   "facturacion": 3000000,
+   "anios": 2,
+   "c": "D3 §3.2.2 (Criterion F1)"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 60,
+   "precio": 40,
+   "formula_precio": "P = (Pmin/Po) x 40",
+   "c": "D3 §3.4"
+  },
+  "ejecucion": {
+   "presencia": false,
+   "subcontratacion": true,
+   "idioma": "inglés",
+   "c": "D3 §1.5; D5"
+  },
+  "productos": [
+   {
+    "fabricante": "",
+    "producto": "Copernicus Data Space Ecosystem",
+    "tipo": "plataforma_nube",
+    "familia": "cloud_alojamiento",
+    "rol": "entorno_actual",
+    "specs": [
+     [
+      "procesamiento",
+      "Sentinel data en entorno cloud",
+      ""
+     ]
+    ],
+    "c": "D2 §1.2"
+   },
+   {
+    "fabricante": "",
+    "producto": "WEkEO",
+    "tipo": "plataforma_nube",
+    "familia": "cloud_alojamiento",
+    "rol": "entorno_actual",
+    "specs": [
+     [
+      "servicios",
+      "datos Copernicus y servicios cloud",
+      ""
+     ]
+    ],
+    "c": "D2 §1.2"
+   },
+   {
+    "fabricante": "",
+    "producto": "Sentinel-1",
+    "tipo": "otro",
+    "rol": "mencionado",
+    "specs": [
+     [
+      "resolución pixel",
+      "10",
+      "m"
+     ]
+    ],
+    "c": "D2 §1.5, §2.4.3"
+   },
+   {
+    "fabricante": "",
+    "producto": "Sentinel-2",
+    "tipo": "otro",
+    "rol": "mencionado",
+    "specs": [
+     [
+      "resolución rejilla salida (máx.)",
+      "10",
+      "m"
+     ]
+    ],
+    "c": "D2 §2.4.3"
+   }
+  ],
+  "seguridad": {
+   "cloud": "procesamiento y entrega en nube (CDSE/WEkEO)",
+   "ia": true
+  },
+  "otros": [
+   [
+    "Set-up period máximo de 3 meses tras la entrada en vigor",
+    "D2 §1.5"
+   ],
+   [
+    "Module 3 (Alert System) incluye prueba de concepto; JRC puede terminarlo si no alcanza precisión",
+    "D2 §1.5"
+   ],
+   [
+    "Procedimiento negociado con el contratista hasta 50% del techo del marco en 3 años",
+    "D3 §1.7"
+   ],
+   [
+    "Plazo Module 1: máximo 60 días laborables",
+    "D2 §2.2"
+   ],
+   [
+    "Plazo Module 2: 4 meses",
+    "D2 §3.2"
+   ],
+   [
+    "Alerta en menos de 72 horas tras primera detección",
+    "D2 §4.2"
+   ],
+   [
+    "Precios unitarios por km2 según franjas de superficie (<10000, 10000-60000, 60000-120000, >120000)",
+    "D4 hoja 2"
+   ],
+   [
+    "Productos deben ser conformes a INSPIRE y entregarse en vector (Shapefile) y raster (Cloud Optimized GeoTIFF)",
+    "D2 §2.4.3"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "El desglose de los criterios de calidad (60%) no consta en el extracto; solo se detalla el precio (40%).",
+   "Duración inicial vs renovación se interpreta como 24+24 meses (máx. 48) según D2 §1.5 y D3 §1.8.",
+   "El importe 7.000.000 procede de TED; el techo del marco está en el anuncio (§5.1.5), no aportado.",
+   "No hay lista de productos comerciales de TI; los productos son datos geoespaciales producidos."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 29908,
+  "output_tokens": 7592,
+  "usd": 0.0018,
+  "etapa1": {
+   "in": 2612,
+   "out": 78
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 512,
+  "segundos": 36,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

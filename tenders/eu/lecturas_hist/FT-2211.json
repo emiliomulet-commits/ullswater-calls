@@ -1,0 +1,273 @@
+{
+ "n": "FT-2211",
+ "version_metodo": "v2.5.1",
+ "ft_id": "2211",
+ "titulo": "Assignments to perform inspections and provide technical opinions in the context of construction works, projects and purchases at the European Parliament in Brussels.",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "2211_33167_FR-QUESTIONS-REPONSES_FRA_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 616,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "2211_31357_FR-L.INV._FRA_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 937,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "2211_31362_FR-C.ENG_FRA_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 3040,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "2211_31359_FR-CA_FRA_V1.pdf",
+   "tipo": "Other Document",
+   "tokens": 18065,
+   "recortado": false
+  },
+  {
+   "doc": "D5",
+   "fichero": "2211_31364_FR-BRDX_FRA_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 379,
+   "recortado": false
+  },
+  {
+   "doc": "D6",
+   "fichero": "2211_31358_FR-COND._FRA_V1.pdf",
+   "tipo": "Other Document",
+   "tokens": 4554,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "2211_31360_FR-CNT_FRA_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "2211_31361_FR-C.ENG_FRA_V1.docx",
+   "version_antigua"
+  ],
+  [
+   "2211_31363_FR-BRDX_FRA_V1.xlsx",
+   "version_antigua"
+  ]
+ ],
+ "tokens_entrada_est": 29997,
+ "tokens_etapa1_est": 721,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_parcial",
+   "familia_ti": null,
+   "motivo": "El objeto es inspección y dictámenes técnicos sobre obras, proyectos y compras del Parlamento; la mención a software es incidental en el inventario de equipos, no un entregable TI.",
+   "votos": [
+    "no_ti"
+   ],
+   "clase_etapa1": "no_ti",
+   "resuelto_en_etapa2": true,
+   "frontera": true
+  },
+  "objeto": {
+   "es": "Contratación de servicios de control técnico y emisión de dictámenes técnicos en el marco de adquisiciones, proyectos y obras inmobiliarias del Parlamento Europeo en Bruselas. El adjudicatario verifica la conformidad técnica y reglamentaria de estudios y obras y limita riesgos de vicios ocultos.",
+   "modalidad": "servicios",
+   "familia": "infraestructura_operaciones",
+   "subfamilias": [],
+   "beneficiario": "Parlamento Europeo",
+   "lugar": "Bruselas",
+   "volumen": [
+    {
+     "concepto": "días de misión por ingeniero (junior/senior, estudios/trabajos) en 4 años",
+     "cantidad": 320,
+     "c": "D1 Q3"
+    },
+    {
+     "concepto": "visitas de control semanales mínimas por obra",
+     "cantidad": 1,
+     "c": "D4 §3.2.1"
+    }
+   ]
+  },
+  "valor": {
+   "moneda": "EUR",
+   "forma": "marco_unico",
+   "max_adjudicatarios": 1,
+   "precio": "mixto",
+   "meses": 12,
+   "meses_max": 12,
+   "forma_texto": "Les contrats-cadres seront exécutés à l'aide de bons de commande",
+   "c": "D4 §12; D4 §3"
+  },
+  "contexto": {
+   "organo": "Dirección General de Infraestructuras y Logística (DG INLO)",
+   "unidad": "Dirección D - Proyectos Inmobiliarios",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "c": "D4 §3; D4 §12"
+  },
+  "seleccion": {
+   "facturacion": 600000,
+   "anios": 3,
+   "referencias": {
+    "numero": 5,
+    "anios": 3,
+    "texto": "al menos cinco contratos similares en edificios profesionales de superficie igual o superior a 5.000 m2, o al menos dos contratos en edificios de 10.000 m2 o más"
+   },
+   "c": "D4 §14.2; D4 §14.3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 60,
+   "precio": 40,
+   "formula_precio": "Np = (PMin/Po)*40",
+   "subcriterios": [
+    {
+     "nombre": "calidad del seguimiento en fase de estudios",
+     "puntos": 15
+    },
+    {
+     "nombre": "calidad del seguimiento en fase de ejecución de obras",
+     "puntos": 15
+    },
+    {
+     "nombre": "calidad del seguimiento en fase de recepción provisional",
+     "puntos": 15
+    },
+    {
+     "nombre": "calidad de los documentos e informes entregados",
+     "puntos": 15
+    },
+    {
+     "nombre": "calidad de la coherencia entre las distintas técnicas",
+     "puntos": 15
+    },
+    {
+     "nombre": "calidad de la ejecución de misiones en contexto BIM",
+     "puntos": 15
+    },
+    {
+     "nombre": "exhaustividad, estructuración, concisión, claridad y legibilidad de la nota",
+     "puntos": 10
+    }
+   ],
+   "c": "D4 §15"
+  },
+  "perfiles": [
+   {
+    "original": "Ingénieur junior en phase d'études",
+    "norm": "otro",
+    "seniority": "junior",
+    "anios": 3,
+    "titulacion": "ingeniero civil en construcción o ingeniero industrial o equivalente",
+    "unidad": "día",
+    "cantidad": 320,
+    "c": "D5; D4 §1.3"
+   },
+   {
+    "original": "Ingénieur senior en phase d'études",
+    "norm": "otro",
+    "seniority": "senior",
+    "anios": 10,
+    "titulacion": "ingeniero civil en construcción o ingeniero industrial o equivalente",
+    "unidad": "día",
+    "cantidad": 320,
+    "c": "D5; D4 §1.3"
+   },
+   {
+    "original": "Ingénieur junior en phase de travaux",
+    "norm": "otro",
+    "seniority": "junior",
+    "anios": 3,
+    "titulacion": "ingeniero civil en construcción o ingeniero industrial o equivalente",
+    "unidad": "día",
+    "cantidad": 320,
+    "c": "D5; D4 §1.3"
+   },
+   {
+    "original": "Ingénieur senior en phase de travaux",
+    "norm": "otro",
+    "seniority": "senior",
+    "anios": 10,
+    "titulacion": "ingeniero civil en construcción o ingeniero industrial o equivalente",
+    "unidad": "día",
+    "cantidad": 320,
+    "c": "D5; D4 §1.3"
+   }
+  ],
+  "ejecucion": {
+   "presencia": true,
+   "guardias_24x7": true,
+   "idioma": "francés",
+   "subcontratacion": false
+  },
+  "seguridad": {
+   "ia": false
+  },
+  "otros": [
+   [
+    "La subcontratación no está autorizada",
+    "D4 §6"
+   ],
+   [
+    "Las variantes no están autorizadas",
+    "D4 §7"
+   ],
+   [
+    "Precios firmes y revisables según el contrato",
+    "D4 §8"
+   ],
+   [
+    "No se exige garantía financiera",
+    "D4 §9"
+   ],
+   [
+    "Intervención de un ingeniero senior en 24 horas para urgencias y permanencia telefónica 24h/24 y 365 días al año",
+    "D4 §4"
+   ],
+   [
+    "Informe de visita en 2 días hábiles; informe de estudios en 10 días hábiles; informe informal urgente en 6 horas",
+    "D4 §4"
+   ],
+   [
+    "Sistema de gestión de la calidad EN ISO 9001 a implantar en un mes tras la firma",
+    "D4 §4"
+   ],
+   [
+    "El Parlamento no aporta ningún equipo ni medio logístico; hardware y software a cargo del contratista",
+    "D4 §1.2"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "La licitación es de servicios de control técnico de obras inmobiliarias, no de tecnología; se clasifica como TI de forma dudosa.",
+   "No se indica el importe estimado del contrato en los documentos.",
+   "La duración inicial es de un año, renovable según el proyecto de contrato, pero no se detalla el número de renovaciones."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 33862,
+  "output_tokens": 1504,
+  "usd": 0.00156,
+  "usd_lista": 0.00092,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 811,
+   "out": 70
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 13,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}
