@@ -168,7 +168,8 @@ def base_css(shell):
         return B.CSS
     import re as _re
     return _re.sub(r"[^{}]+\{[^{}]*\}", lambda m: "" if any(k in m.group(0).split("{")[0] for k in OWN_CHROME) else m.group(0), B.CSS)
-EXTRA_CSS = """/* navy hero, same scheme as the www home */
+EXTRA_CSS = """.similar{margin:30px 0 10px}.similar h2{font-size:20px;margin:0 0 6px}
+/* navy hero, same scheme as the www home */
 .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .orient{font-size:13px;opacity:.8;margin:8px 0 0}.dl-urgent{background:#b91c1c!important;color:#fff!important;border-color:#b91c1c!important}.dl-closed{background:#4b5563!important;color:#fff!important}dd .dl-urgent,dd .dl-closed{padding:2px 8px;border-radius:4px;font-weight:600}
 .dl-live{display:inline-block;font-size:12px;font-weight:800;border-radius:4px;padding:2px 8px;margin-right:8px}.dl-live[hidden],.dl-banner[hidden]{display:none}
@@ -501,7 +502,31 @@ def summary_block(x, lang):
     return f'<section class="sec"><h2>{t["summary"]}</h2><p lang="{"en" if lang == "es" else lang}">{escape(x["summary"])}</p>{note}</section>'
 
 
-def tender_page(x, lang):
+def _cpv_of(x):
+    c = x.get("cpv")
+    return str((c[0] if isinstance(c, list) and c else c) or "")
+
+
+def similar(x, pool, lang, n=4):
+    """Audit item 48: other open tenders of the same kind (same 4-digit CPV group, else the same 2-digit division),
+    closest deadline first, so the visitor keeps browsing instead of leaving."""
+    cp = _cpv_of(x)
+    if len(cp) < 2:
+        return ""
+    others = [o for o in pool if o is not x and o.get("id") != x.get("id")]
+    picks = [o for o in others if len(cp) >= 4 and _cpv_of(o)[:4] == cp[:4]]
+    if len(picks) < n:
+        picks += [o for o in others if _cpv_of(o)[:2] == cp[:2] and o not in picks]
+    picks = sorted(picks, key=lambda o: o.get("deadline") or "9999")[:n]
+    if not picks:
+        return ""
+    t = T[lang]
+    head = "Licitaciones parecidas" if lang == "es" else "Similar tenders"
+    more = f'<p><a class="more" href="{t["home"]}?cpv={cp[:2]}">{t["cpv_more"]}</a></p>' if cp[:2] in CPV else ""
+    return f'<section class="similar"><h2>{head}</h2>' + "".join(card(o, lang) for o in picks) + more + "</section>"
+
+
+def tender_page(x, lang, pool=()):
     t = T[lang]
     path, alt = f'{t["tender"]}{x["id"]}/', f'{T["es" if lang == "en" else "en"]["tender"]}{x["id"]}/'
     rows = [(t["buyer"], escape(x.get("buyer") or "")), (t["ref"], f'<span class="code">{escape(x.get("ref") or x["id"])}</span>')]
@@ -525,6 +550,8 @@ def tender_page(x, lang):
         rows.append((t["cpvl"], f'<abbr title="{t["cpv_abbr"]}">{escape(x["cpv"])}</abbr> · {escape(cpv_label(x["cpv"], lang))}{more}'))
     if x.get("value"):
         rows.append((t["value"], money(x["value"], x.get("currency"))))
+    else:  # audit item 44: the field is always there, with the reason when the notice gives no figure
+        rows.append((t["value"], "No publicado en el anuncio; consulta los pliegos" if lang == "es" else "Not published in the notice; see the tender documents"))
     if x.get("lots"):
         rows.append((t["lots"].capitalize(), str(x["lots"])))
     rows.append((t["source"], f'<a href="{escape(x["url"])}" target="_blank" rel="noopener">{t["b_eu"]} ↗</a>'))
@@ -536,7 +563,7 @@ def tender_page(x, lang):
 <div class="actions"><a class="btn" data-presentate href="{escape(hu)}" target="_blank" rel="noopener">{t['help']}</a><a class="btn ghost" href="{escape(x['url'])}" target="_blank" rel="noopener">{t['portal']}</a></div>
 <p class="help-next">{t['help_next']}</p><p class="orient">{t['orient']}</p></div></section>
 <div class="wrap"><dl class="dl">{dl}</dl>{summary_block(x, lang)}
-{why_box(lang)}<p class="disc">{t['about']}</p></div></main>"""
+{similar(x, pool, lang)}{why_box(lang)}<p class="disc">{t['about']}</p></div></main>"""
     desc = f'{etitle[:120]} – {x.get("buyer") or ""}. ' + (f'{t["deadline"]}: {fdate(x["deadline"], lang)}.' if x.get("deadline") else "")
     ld = {"@context": "https://schema.org", "@type": "Demand", "name": x["title"], "description": x.get("summary") or x["title"], "url": BASE + path,
           "seeks": {"@type": "Service", "name": x["title"]}, "areaServed": "EU",
@@ -642,7 +669,7 @@ def main():
         soon = sorted(eu_soon + ted_soon, key=lambda x: x["deadline"])
         write(t["soon"], list_page(lang, soon, t["soon_h1"], t["soon_lead"].format(n=f"{len(soon):,}"), t["soon"], other["soon"], upd_s, "EU"))
         for x in eu:
-            path, alt, html = tender_page(x, lang)
+            path, alt, html = tender_page(x, lang, eu)
             write(path, html)
         # one 404.html serves every path: English and Spanish text, the script keeps the visitor's language and the right finder
         nf_body = ('<main><section class="hero"><div class="wrap">'
