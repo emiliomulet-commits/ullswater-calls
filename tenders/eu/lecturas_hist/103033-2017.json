@@ -1,0 +1,244 @@
+{
+ "n": "103033-2017",
+ "version_metodo": "v2.5.1",
+ "ft_id": "2118",
+ "titulo": "Netherlands-Petten: Framework contract for the supply of mobile telephony and related data services for the JRC Petten (Netherlands)",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "2118_27434_EN-1-Invitation_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1433,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "2118_27440_EN-7-Technical Specifications_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 10198,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "2118_27435_EN-2-Administrative Annex_ENG_V1.pdf",
+   "tipo": "Annexes",
+   "tokens": 6521,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "2118_27437_EN-Annex B to AA - Price list_ENG_V1.xlsx",
+   "tipo": "Price Schedule",
+   "tokens": 36,
+   "recortado": true
+  },
+  {
+   "doc": "D5",
+   "fichero": "2118_27442_EN-9-Annex IV to contract_ENG_V1.pdf",
+   "tipo": "Annexes",
+   "tokens": 556,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "2118_27439_EN-6-Contract_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "2118_27438_EN-5-Annex C to AA_ENG_V1.pdf",
+   "plantilla"
+  ],
+  [
+   "2118_27441_EN-8-Annex II - SLA_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "2118_27436_EN-002-declaration-honour-en-sel_ENG_V1.docx",
+   "plantilla"
+  ]
+ ],
+ "tokens_entrada_est": 21215,
+ "tokens_etapa1_est": 2173,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "telecomunicaciones_redes",
+   "motivo": "El objeto principal es un contrato marco de servicios de telefonía móvil y datos, con suministro/alquiler de dispositivos, lo que constituye un servicio de telecomunicaciones.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Contrato marco para el suministro de telefonía móvil y servicios de datos asociados para el JRC Petten (Países Bajos), incluyendo voz, SMS, datos, gestión de SIM y, opcionalmente, alquiler o compra de dispositivos.",
+   "modalidad": "mixto",
+   "familia": "telecomunicaciones_redes",
+   "subfamilias": [
+    "suministro_hardware"
+   ],
+   "lugar": "Petten (Países Bajos)",
+   "volumen": [
+    {
+     "concepto": "stock de reserva de tarjetas SIM",
+     "cantidad": 20,
+     "c": ""
+    },
+    {
+     "concepto": "perfiles de usuario personalizados mínimos",
+     "cantidad": 4,
+     "c": "D2 §4.5"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 250000,
+   "moneda": "EUR",
+   "forma": "marco_otro",
+   "max_adjudicatarios": 1,
+   "precio": "precios_unitarios",
+   "c": "METADATOS valor_ted; D3 §2.5"
+  },
+  "contexto": {
+   "organo": "Comisión Europea, Centro Común de Investigación (JRC)",
+   "unidad": "Dirección R — Recursos, Gestión de Recursos Petten (JRC.R.2)",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "c": "D1; D2 portada"
+  },
+  "seleccion": {
+   "facturacion": 125000,
+   "anios": 2,
+   "referencias": {
+    "numero": 3,
+    "anios": 3,
+    "texto": "Al menos 3 contratos/proyectos similares en valor, alcance y complejidad en los últimos tres años; al menos 2 deben cubrir servicios de telecomunicaciones móviles."
+   },
+   "certificaciones": [
+    "ETSI GSM quality assurance (o equivalente)"
+   ],
+   "c": "D3 §2.3.2 F1; D3 §2.3.3 T1, T3"
+  },
+  "adjudicacion": {
+   "criterio": "precio_mas_bajo",
+   "calidad": 0,
+   "precio": 100,
+   "c": "D3 §2.5"
+  },
+  "ejecucion": {
+   "presencia": true,
+   "guardias_24x7": true,
+   "sla": "",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "producto": "SIM cards",
+    "tipo": "otro",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "stock de reserva",
+      "20",
+      "unidades"
+     ]
+    ],
+    "cantidad": 0,
+    "unidad": "",
+    "rol": "exigido",
+    "c": "D2 §2.2.1; D2 §4.19"
+   },
+   {
+    "producto": "Virtual SIM",
+    "tipo": "otro",
+    "familia": "telecomunicaciones_redes",
+    "rol": "mencionado",
+    "c": "D2 §4.19"
+   },
+   {
+    "producto": "Iridium",
+    "tipo": "otro",
+    "familia": "telecomunicaciones_redes",
+    "rol": "exigido",
+    "c": "D2 §4.17"
+   },
+   {
+    "producto": "Thuraya",
+    "tipo": "otro",
+    "familia": "telecomunicaciones_redes",
+    "rol": "preferido",
+    "c": "D2 §4.17"
+   },
+   {
+    "producto": "Inmarsat",
+    "tipo": "otro",
+    "familia": "telecomunicaciones_redes",
+    "rol": "preferido",
+    "c": "D2 §4.17"
+   }
+  ],
+  "seguridad": {
+   "cloud": "",
+   "ia": false
+  },
+  "otros": [
+   [
+    "La portabilidad de todos los números GSM en uso es obligatoria para el nuevo contrato marco.",
+    "D2 §4.9"
+   ],
+   [
+    "El suministro de dispositivos se estima inferior al 10 % del valor del contrato.",
+    "D2 §2.2.2"
+   ],
+   [
+    "Periodo de transición (phase-in) sin coste adicional: hasta 3 meses para hotline/service desk, 3 meses para migración de números y SIM, 6 meses para funcionalidades personalizadas.",
+    "D2 §4.20"
+   ],
+   [
+    "Periodo de salida (exit management) sin coste adicional: hasta 3 meses para migración de números y SIM.",
+    "D2 §4.21"
+   ],
+   [
+    "El precio total se calcula sobre un escenario anual del Anexo B (lista de precios).",
+    "D3 §2.5"
+   ],
+   [
+    "No se admiten variantes respecto a las especificaciones técnicas.",
+    "D3 §2.4"
+   ],
+   [
+    "El licitador debe poseer licencia de telefonía móvil (2G, 3G y 4G) en los Países Bajos.",
+    "D3 §2.3.3 T2"
+   ],
+   [
+    "Los informes deben entregarse en formato compatible con Microsoft Excel 2010, Microsoft Access o CSV; adicionalmente puede exigirse PDF.",
+    "D2 §4.14"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "El Anexo B (lista de precios) no contiene datos legibles más allá del título; no se han podido extraer tarifas ni volúmenes de tráfico.",
+   "No se indica en los documentos la duración del contrato marco ni el número de renovaciones.",
+   "No se especifican modelos ni marcas de dispositivos móviles; el suministro se hará del catálogo público del contratista.",
+   "No consta el SLA detallado (Parte 3) entre los documentos facilitados."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 20777,
+  "output_tokens": 1218,
+  "usd": 0.00103,
+  "usd_lista": 0.00061,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 2151,
+   "out": 73
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 15,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

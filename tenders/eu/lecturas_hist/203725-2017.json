@@ -1,0 +1,398 @@
+{
+ "n": "203725-2017",
+ "version_metodo": "v2.5.1",
+ "ft_id": "2539",
+ "titulo": "Italy-Turin: Telecommunication services",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "2539_29936_EN-CFT17ETF0006 Invitation letter_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 267,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "2539_29939_EN-CFT17ETF0006 Tender specifications EN_ENG_V1.docx",
+   "tipo": "Technical Specifications",
+   "tokens": 14759,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "2539_31084_IT-CFT17ETF0006 Capitolato d'oneri in italiano_ITA_V1.docx",
+   "tipo": "Technical Specifications",
+   "tokens": 16305,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "2539_29943_EN-CFT17ETF0006 Draft contract document EN_ENG_V1.docx",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 33725,
+ "tokens_etapa1_est": 2930,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "telecomunicaciones_redes",
+   "motivo": "Contrato marco cuyo objeto principal son servicios de telecomunicaciones (Internet, ISDN, PBX IP en cloud, telefonía fija y móvil) y suministro de equipos telefónicos.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Contrato marco único para servicios de telecomunicaciones de la ETF en Turín y para su personal: Internet, ISDN, IP PBX alojado, teléfonos fijos/cordless y telefonía móvil voz y datos. Sustituye y mejora los servicios actuales con mayor ancho de banda, redundancia y gestión unificada.",
+   "modalidad": "servicios",
+   "familia": "telecomunicaciones_redes",
+   "subfamilias": [
+    "soporte_usuarios"
+   ],
+   "beneficiario": "European Training Foundation",
+   "lugar": "Turín, Italia",
+   "volumen": [
+    {
+     "concepto": "SIMs en uso",
+     "cantidad": 72,
+     "c": "D2 §1.1"
+    },
+    {
+     "concepto": "extensiones IP PBX actuales",
+     "cantidad": 150,
+     "c": "D2 §1.1"
+    },
+    {
+     "concepto": "extensiones mínimas requeridas",
+     "cantidad": 200,
+     "c": "D2 M22"
+    },
+    {
+     "concepto": "llamadas concurrentes soportadas",
+     "cantidad": 50,
+     "c": "D2 M21"
+    },
+    {
+     "concepto": "direcciones IP públicas",
+     "cantidad": 32,
+     "c": "D2 M10"
+    },
+    {
+     "concepto": "líneas ISDN BRI videoconferencia",
+     "cantidad": 4,
+     "c": "D2 M13"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 1000000,
+   "moneda": "EUR",
+   "forma": "marco_unico",
+   "precio": "mixto",
+   "meses": 48,
+   "meses_max": 48,
+   "forma_texto": "The ETF can issue order forms for specific services under the framework contract",
+   "c": "D2 §3.4 y §4"
+  },
+  "contexto": {
+   "organo": "European Training Foundation",
+   "unidad": "Finance and Procurement Unit",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "c": "D2 §3.4"
+  },
+  "seleccion": {
+   "facturacion": 250000,
+   "anios": 2,
+   "ratios": [
+    "activo corriente/pasivo corriente >= 1",
+    "patrimonio/pasivo total >= 0,1",
+    "beneficio neto positivo"
+   ],
+   "referencias": {
+    "numero": 3,
+    "anios": 2,
+    "texto": "Internet Services en Italia con al menos 100 usuarios; Hosted IP PBX en Italia con al menos 100 usuarios; Mobile Services con al menos 50 usuarios con SIM italianas"
+   },
+   "c": "D2 §5.2"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 40,
+   "precio": 60,
+   "umbral_total": 20,
+   "subcriterios": [
+    {
+     "nombre": "NM01",
+     "puntos": 2
+    },
+    {
+     "nombre": "NM02",
+     "puntos": 4
+    },
+    {
+     "nombre": "NM03",
+     "puntos": 4
+    },
+    {
+     "nombre": "NM04-NM16 Internet",
+     "puntos": 9
+    },
+    {
+     "nombre": "NM17-NM18 ISDN",
+     "puntos": 1
+    },
+    {
+     "nombre": "NM19-NM27 Hosted IP PBX",
+     "puntos": 10
+    },
+    {
+     "nombre": "NM28-NM39 Mobile",
+     "puntos": 10
+    }
+   ],
+   "formula_precio": "Evaluación exclusivamente sobre el total del escenario (TCO primer año)",
+   "c": "D2 §6"
+  },
+  "ejecucion": {
+   "presencia": true,
+   "guardias_24x7": true,
+   "sla": "4 horas tiempo de reparación 24/7/365; intervención en 4 horas para fallos graves 9:00-18:00 L-V",
+   "subcontratacion": true,
+   "subcontratacion_max_pct": 10
+  },
+  "productos": [
+   {
+    "fabricante": "Avaya",
+    "producto": "Aura IP PBX",
+    "tipo": "software_sistema",
+    "familia": "telecomunicaciones_redes",
+    "rol": "entorno_actual",
+    "cantidad": 1,
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Avaya",
+    "producto": "3725 DECT",
+    "tipo": "periferico",
+    "familia": "telecomunicaciones_redes",
+    "rol": "entorno_actual",
+    "c": "D2 M17"
+   },
+   {
+    "fabricante": "Avaya",
+    "producto": "9608 IP Deskphone",
+    "tipo": "periferico",
+    "familia": "telecomunicaciones_redes",
+    "rol": "entorno_actual",
+    "c": "D2 M17"
+   },
+   {
+    "fabricante": "Avaya",
+    "producto": "9611 IP Deskphone",
+    "tipo": "periferico",
+    "familia": "telecomunicaciones_redes",
+    "rol": "entorno_actual",
+    "c": "D2 M17"
+   },
+   {
+    "fabricante": "Apple",
+    "producto": "iPhone",
+    "tipo": "movil",
+    "familia": "telecomunicaciones_redes",
+    "rol": "entorno_actual",
+    "cantidad": 60,
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Samsung",
+    "producto": "Galaxy S5 mini",
+    "tipo": "movil",
+    "familia": "telecomunicaciones_redes",
+    "rol": "entorno_actual",
+    "cantidad": 11,
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "HP",
+    "producto": "LaserJet Pro M426fdn",
+    "tipo": "impresora",
+    "familia": "telecomunicaciones_redes",
+    "rol": "entorno_actual",
+    "cantidad": 5,
+    "c": "D2 NM23"
+   },
+   {
+    "producto": "Basic IP Desk Phone",
+    "tipo": "periferico",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "líneas",
+      "2",
+      ""
+     ],
+     [
+      "PoE",
+      "integrado",
+      ""
+     ],
+     [
+      "teclas programables",
+      "4",
+      ""
+     ],
+     [
+      "pantalla",
+      "LCD dos líneas",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 M49"
+   },
+   {
+    "producto": "Advanced IP Desk Phone",
+    "tipo": "periferico",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "líneas",
+      "4",
+      ""
+     ],
+     [
+      "teclas programables",
+      "8",
+      ""
+     ],
+     [
+      "voz",
+      "HD",
+      ""
+     ],
+     [
+      "pantalla",
+      "LCD gráfica retroiluminada",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 M50"
+   },
+   {
+    "producto": "IP Desk Phone receptionist",
+    "tipo": "periferico",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "líneas",
+      "6",
+      ""
+     ],
+     [
+      "teclas programables",
+      "16",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 M51"
+   },
+   {
+    "producto": "Cordless Phone",
+    "tipo": "periferico",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "peso máximo con baterías",
+      "140",
+      "g"
+     ],
+     [
+      "autonomía conversación",
+      "12",
+      "h"
+     ],
+     [
+      "standby",
+      "120",
+      "h"
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 M52"
+   },
+   {
+    "fabricante": "Cisco",
+    "inferido": true,
+    "producto": "router",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "rol": "o_equivalente",
+    "c": "D2 NM05"
+   }
+  ],
+  "seguridad": {
+   "cloud": "IP PBX alojado en la nube del contratista"
+  },
+  "otros": [
+   [
+    "Proveedor saliente Internet/ISDN/voz: Telecom Italia",
+    "D2 §1.1"
+   ],
+   [
+    "Proveedor saliente IP PBX: Vitrociset S.p.A.",
+    "D2 §1.1"
+   ],
+   [
+    "Proveedor saliente móvil: TIM",
+    "D2 §1.1"
+   ],
+   [
+    "Migración de todos los servicios en 6 meses desde la firma del order form",
+    "D2 M02"
+   ],
+   [
+    "Entrega de teléfonos en máximo 10 días laborables",
+    "D2 M53"
+   ],
+   [
+    "Revisión de precios al menos cada 2 años a la baja",
+    "D2 M03"
+   ],
+   [
+    "Dominio a mantener: qualificationsplatform.net",
+    "D2 NM14"
+   ],
+   [
+    "Duración prevista noviembre 2017 - octubre 2021",
+    "D2 §4"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "El pliego no detalla el modelo de router exigido, solo 'CISCO or equivalent'."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 35700,
+  "output_tokens": 2076,
+  "usd": 0.00177,
+  "usd_lista": 0.00104,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 2610,
+   "out": 76
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 25,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

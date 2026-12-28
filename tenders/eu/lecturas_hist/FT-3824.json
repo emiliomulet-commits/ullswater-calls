@@ -1,0 +1,165 @@
+{
+ "n": "FT-3824",
+ "version_metodo": "v2.5",
+ "ft_id": "3824",
+ "titulo": "Hotel rooms in 3, 4 and 5 star hotels in The Hague",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "3824_50171_EN-Invitation to tender & Tender Specifications_001_ENG_V2.DOC",
+   "tipo": "Invitation",
+   "tokens": 1422,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "3824_48302_EN-Annex C Pricing form_ENG_V1.XLSX",
+   "tipo": "Price Schedule",
+   "tokens": 1199,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "3824_48297_EN-Annex 1 - General Guidance on Europol Procurement Procedures_ENG_V1.DOC",
+   "tipo": "Annexes",
+   "tokens": 0,
+   "recortado": true
+  }
+ ],
+ "saltados": [
+  [
+   "3824_48301_EN-Annex B_Technical Tender Form_ENG_V1.DOC",
+   "plantilla"
+  ],
+  [
+   "3824_48300_EN-Annex A_Administrative Forms_ENG_V1.DOC",
+   "plantilla"
+  ],
+  [
+   "3824_48299_EN-Annex 3 Draft Mandatory Contractual Requirements_ENG_V1.DOCX",
+   "contrato_tipo"
+  ],
+  [
+   "3824_50455_EN-Annex 2 Technical Specifications_002_ENG_V3.DOCX",
+   "sin_texto"
+  ]
+ ],
+ "tokens_entrada_est": 5034,
+ "tokens_etapa1_est": 2932,
+ "datos": {
+  "alcance": {
+   "clase_ti": "no_ti",
+   "familia_ti": null,
+   "motivo": "El objeto es la contratación de plazas hoteleras en La Haya; las menciones a web, base de datos y portal son solo canales administrativos de la licitación, no entregables TI.",
+   "votos": [
+    "no_ti"
+   ],
+   "clase_etapa1": "no_ti",
+   "resuelto_en_etapa2": true,
+   "frontera": true
+  },
+  "objeto": {
+   "es": "Contrato marco para el alojamiento en habitaciones de hotel de 3, 4 y 5 estrellas en La Haya para Europol. Se configura una lista de hoteles adjudicatarios con tarifas de habitación individual y descuentos por grupos.",
+   "modalidad": "servicios",
+   "familia": "otros",
+   "subfamilias": [],
+   "beneficiario": "Europol",
+   "lugar": "La Haya, Países Bajos",
+   "lotes": [],
+   "volumen": [
+    {
+     "concepto": "habitaciones mínimas por hotel",
+     "cantidad": 20,
+     "c": "D1 §2.7"
+    }
+   ]
+  },
+  "valor": {
+   "moneda": "EUR",
+   "forma": "marco_otro",
+   "max_adjudicatarios": 0,
+   "precio": "precios_unitarios",
+   "c": "D1 §2.10"
+  },
+  "contexto": {
+   "organo": "Europol",
+   "unidad": "Europol Premises, Eisenhowerlaan 73, La Haya",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "c": "D1 §2.7"
+  },
+  "seleccion": {
+   "facturacion": 500000,
+   "anios": 2,
+   "referencias": {
+    "numero": 0,
+    "anios": 2,
+    "texto": "experiencia mínima de 2 años en provisión de habitaciones de hotel y servicios relacionados"
+   },
+   "certificaciones": [],
+   "c": "D1 §2.7"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "subcriterios": [],
+   "c": "D1 §2.9"
+  },
+  "productos": [],
+  "seguridad": {},
+  "otros": [
+   [
+    "Seguro de responsabilidad civil exigido: cobertura mínima de 100000 EUR por incidente, mínimo dos incidentes al año",
+    "D1 §2.7"
+   ],
+   [
+    "Distancia máxima a Europol: 3 estrellas 20 min a pie o 30 min en transporte público; 4 estrellas 10 min a pie o 30 min en transporte; 5 estrellas 10 min a pie o 20 min en transporte sin transbordos",
+    "D1 §2.7"
+   ],
+   [
+    "Clasificación mínima de tres estrellas según Europese Hotel Classificatie",
+    "D1 §2.7"
+   ],
+   [
+    "Precio escenario calculado como media de habitación individual con y sin desayuno",
+    "D2 Prices 1.1-1.2"
+   ],
+   [
+    "Descuento por grupos opcional y no evaluado",
+    "D2 Prices 2.1"
+   ],
+   [
+    "Servicios adicionales (parking, gimnasio) opcionales y no evaluados en el precio escenario",
+    "D2 Prices 3"
+   ],
+   [
+    "Precios sin IVA; Europol exento de impuestos",
+    "D2 Instructions (iii)"
+   ],
+   [
+    "Referencia del expediente: 1811/C5/D",
+    "D2 Instructions"
+   ]
+  ],
+  "confianza": "baja",
+  "dudas": [
+   "El objeto es alojamiento hotelero, no un servicio TI; la clasificación como licitación TI es dudosa.",
+   "No se especifican importes de contrato ni duración en los documentos disponibles.",
+   "No se detallan los criterios de calidad ni sus pesos."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 8921,
+  "output_tokens": 839,
+  "usd": 0.00031,
+  "etapa1": {
+   "in": 3430,
+   "out": 72
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 3328,
+  "segundos": 17,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

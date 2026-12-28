@@ -1,0 +1,266 @@
+{
+ "n": "397616-2020",
+ "version_metodo": "v2.5",
+ "ft_id": "6989",
+ "titulo": "France-Paris: Fund Portfolio Holdings Data",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "6989_86297_EN-Annex III - Cover letter_ENG_V1.docx",
+   "tipo": "Annexes",
+   "tokens": 1497,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "6989_86301_EN-Invitation to tender letter_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 968,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "6989_86300_EN-PROC-2020-07_Tender specifications_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 9693,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "6989_86295_EN-Annex V - Financial offer form_ENG_V1.docx",
+   "tipo": "Annexes",
+   "tokens": 158,
+   "recortado": false
+  },
+  {
+   "doc": "D5",
+   "fichero": "6989_86294_EN-Annex VI - Technical offer form_ENG_V1.docx",
+   "tipo": "Annexes",
+   "tokens": 339,
+   "recortado": false
+  },
+  {
+   "doc": "D6",
+   "fichero": "6989_86296_EN-Annex IV - Administrative information table_ENG_V1.docx",
+   "tipo": "Annexes",
+   "tokens": 148,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "6989_86298_EN-Annex II - Declaration on honour_ENG_V1.docx",
+   "plantilla"
+  ],
+  [
+   "6989_86299_EN-Annex I - Draft contract_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "6989_86293_EN-Annex VII - Tender submission form_ENG_V1.docx",
+   "plantilla"
+  ],
+  [
+   "6989_86292_EN-Annex VIII – e-Submission Guidelines_ENG_V1.pdf",
+   "plantilla"
+  ]
+ ],
+ "tokens_entrada_est": 15260,
+ "tokens_etapa1_est": 2902,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "datos_analitica_ia",
+   "motivo": "El objeto principal es el suministro y licencia de datos de carteras de fondos con acceso vía interfaz/software estadístico, lo que constituye un servicio de datos digitales.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "ESMA quiere contratar el suministro de datos granulares de carteras de fondos de inversión (posiciones, ISIN, valor de mercado, moneda, ESG) con cobertura EEA y Reino Unido, actualización mensual y acceso vía API. Se formaliza mediante un contrato marco con contratos específicos u órdenes de pedido.",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "subfamilias": [
+    "soporte_usuarios"
+   ],
+   "beneficiario": "ESMA",
+   "lugar": "Paris",
+   "volumen": [
+    {
+     "concepto": "usuarios previstos",
+     "cantidad": 4,
+     "c": "D3 §3.1"
+    },
+    {
+     "concepto": "precio por 4 usuarios y año (bloques de la lista de precios)",
+     "cantidad": 4,
+     "c": "D4"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 340000,
+   "moneda": "EUR",
+   "ampliacion_pct": 50,
+   "forma": "marco_unico",
+   "max_adjudicatarios": 1,
+   "precio": "precio_fijo",
+   "meses": 12,
+   "renovaciones": 3,
+   "meses_renovacion": 12,
+   "meses_max": 48,
+   "forma_texto": "ESMA would like to sign a framework contract for the services described in the terms of reference",
+   "c": "D3 §1.4"
+  },
+  "contexto": {
+   "organo": "European Securities and Markets Authority (ESMA)",
+   "unidad": "ESMA Procurement Team",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "c": "D3 §1.4"
+  },
+  "seleccion": {
+   "facturacion": 170000,
+   "anios": 3,
+   "referencias": {
+    "numero": 3,
+    "anios": 3,
+    "texto": "At least three contracts in the last three years with comparable scope and customer (similar service provided with English speaking customers)"
+   },
+   "c": "D3 §4.3.2 y §4.3.3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 60,
+   "precio": 40,
+   "pesos_en_reapertura": false,
+   "umbral_total": 70,
+   "umbral_criterio": 60,
+   "subcriterios": [
+    {
+     "nombre": "Geographical coverage",
+     "puntos": 30
+    },
+    {
+     "nombre": "Type of data",
+     "puntos": 30
+    },
+    {
+     "nombre": "Quality of customer support",
+     "puntos": 10
+    },
+    {
+     "nombre": "Compliance with ESMA's advantageous usage requirements",
+     "puntos": 30
+    }
+   ],
+   "formula_precio": "Score for tender X = cheapest price / price of tender X x 40 + total quality score of tender X / 100 x 60",
+   "c": "D3 §4.5.1 y §4.5.3"
+  },
+  "ejecucion": {
+   "presencia": false,
+   "idioma": "inglés",
+   "sla": "respuesta del helpdesk en menos de 1 día laborable",
+   "subcontratacion": true,
+   "subcontratacion_max_pct": 20
+  },
+  "productos": [
+   {
+    "producto": "Fund portfolio holdings data",
+    "tipo": "servicio_gestionado",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "cobertura geográfica mínima",
+      "investment funds domiciled in the EEA plus United Kingdom",
+      ""
+     ],
+     [
+      "frecuencia de actualización",
+      "at least monthly",
+      ""
+     ],
+     [
+      "contenido",
+      "name and type description of the asset, number of securities, market value held and currency, ISIN, reporting date",
+      ""
+     ],
+     [
+      "histórico",
+      "historical information on fund portfolio holdings",
+      ""
+     ],
+     [
+      "ESG",
+      "asset-level ESG ratings and scores",
+      ""
+     ],
+     [
+      "interfaz",
+      "API or other interface for Python, R, Stata",
+      ""
+     ],
+     [
+      "documentación",
+      "free of charge",
+      ""
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "servicio",
+    "rol": "exigido",
+    "c": "D3 §3.1"
+   }
+  ],
+  "seguridad": {
+   "cloud": "datos pueden almacenarse en servidores de ESMA durante y tras el contrato",
+   "ia": false
+  },
+  "otros": [
+   [
+    "El contrato marco se ejecuta mediante contrato específico u orden de pedido",
+    "D3 §1.4"
+   ],
+   [
+    "ESMA puede aumentar el valor hasta un 50% mediante procedimiento negociado sin publicación previa",
+    "D3 §1.4"
+   ],
+   [
+    "Precios máximos y fijos, sin parte variable ligada al uso o consumo de recursos",
+    "D3 §5"
+   ],
+   [
+    "ESMA puede rescindir sin penalización si los datos dejan de cumplir los requisitos obligatorios o pasan a ser pay-to-access",
+    "D3 §2.6"
+   ],
+   [
+    "Subcontratistas con cuota superior al 20% deben identificarse y contar con aprobación escrita para cambios",
+    "D3 §2.3"
+   ],
+   [
+    "Oferta válida 6 meses desde la fecha de apertura",
+    "D2 §1.a"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "El objeto es principalmente suministro de datos financieros con requisitos TI (API, helpdesk); la clasificación como TI es parcial.",
+   "No se detallan tarifas ni modelos concretos de productos; la lista de precios está vacía."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 16158,
+  "output_tokens": 1173,
+  "usd": 0.00051,
+  "etapa1": {
+   "in": 2650,
+   "out": 77
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 3328,
+  "segundos": 283,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

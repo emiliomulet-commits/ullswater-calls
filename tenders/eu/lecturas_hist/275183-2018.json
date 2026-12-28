@@ -1,0 +1,170 @@
+{
+ "n": "275183-2018",
+ "version_metodo": "v2.5.1",
+ "ft_id": "3551",
+ "titulo": "Belgium-Brussels: Support Centre for data sharing - SMART 2018/1009",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "3551_46590_EN-Invitation_to_tender SMART 2018_1009_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1295,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "3551_46591_EN-Tender specifications SMART 2018_1009_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 19775,
+   "recortado": true
+  },
+  {
+   "doc": "D3",
+   "fichero": "3551_48226_EN-Annexes SMART 2018_1009_002_ENG_V3.docx",
+   "tipo": "Annexes",
+   "tokens": 590,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "3551_46592_EN-Model_service_contract SMART 2018_1009_ENG_V1.pdf",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 24144,
+ "tokens_etapa1_est": 2999,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "web_portales_contenidos",
+   "motivo": "El objeto principal es crear y operar un centro de apoyo con portal web propio, interfaz de usuario, helpdesk y licencia API, entregables TI propios.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Contrato de servicios para crear y operar un Centro de Apoyo para el intercambio de datos (Support Centre for data sharing), que incluye una interfaz web, contenidos, guías técnicas, un helpdesk y actividades de comunicación. Complementa la Core Service Platform del DSI 'Public Open Data' (European Data Portal) bajo CEF.",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "subfamilias": [
+    "web_portales_contenidos",
+    "soporte_usuarios"
+   ],
+   "lugar": "Luxemburgo/Bruselas",
+   "volumen": [
+    {
+     "concepto": "estudios de caso de prácticas de intercambio de datos",
+     "cantidad": 20,
+     "c": "D2 §2.2.2 Task 2"
+    },
+    {
+     "concepto": "versiones de la interfaz web (V1, V2, V3)",
+     "cantidad": 3,
+     "c": "D2 §2.4.1"
+    },
+    {
+     "concepto": "idiomas de contenido estático de la interfaz",
+     "cantidad": 6,
+     "c": "D2 §2.2.2 Task 1"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 1500000,
+   "moneda": "EUR",
+   "forma": "contrato_directo",
+   "precio": "precio_fijo",
+   "meses": 36,
+   "meses_max": 36,
+   "c": "METADATOS valor_ted; D2 §2.4.1 (M36)"
+  },
+  "contexto": {
+   "organo": "European Commission, DG Communications Networks, Content and Technology",
+   "unidad": "Directorate G: Data, Unit G1: Data Policy & Innovation",
+   "programa": "Mecanismo Conectar Europa",
+   "programa_texto": "funded under the CEF WP2018",
+   "nivel": "contrato_aislado",
+   "c": "D1; D2 §2.1"
+  },
+  "seleccion": {
+   "facturacion": 1000000,
+   "anios": 2,
+   "c": "D2 §4.2.3 Criterion F1"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 70,
+   "precio": 30,
+   "subcriterios": [
+    {
+     "nombre": "Quality of the proposed methodology and tools for performing the tasks",
+     "puntos": 60
+    },
+    {
+     "nombre": "Organisation of the work and resources",
+     "puntos": 25
+    },
+    {
+     "nombre": "Quality control measures",
+     "puntos": 15
+    }
+   ],
+   "umbral_total": 60,
+   "umbral_criterio": 50,
+   "formula_precio": "score = (cheapest price / price of tender X) * 30 + (total quality score / 100) * 70",
+   "c": "D2 §4.3, §4.4"
+  },
+  "ejecucion": {
+   "presencia": true,
+   "idioma": "inglés",
+   "subcontratacion": true,
+   "subcontratacion_max_pct": 0
+  },
+  "seguridad": {
+   "ia": false
+  },
+  "otros": [
+   [
+    "Reuniones en Luxemburgo; talleres en Bruselas con al menos 15 participantes externos",
+    "D2 §2.4.3"
+   ],
+   [
+    "Entregables con plazos mensuales (M3 a M37)",
+    "D2 §2.4.1"
+   ],
+   [
+    "Subcontratistas >10% del precio deben identificarse",
+    "D2 §1.5"
+   ],
+   [
+    "Penalizaciones por retraso según artículo II.15 del modelo de contrato",
+    "D2 §7"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "El valor de 1.500.000 EUR proviene de TED; no se detalla en los documentos.",
+   "No se especifican perfiles ni tarifas concretas."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 23969,
+  "output_tokens": 935,
+  "usd": 0.00107,
+  "usd_lista": 0.00063,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 2895,
+   "out": 68
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 11,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

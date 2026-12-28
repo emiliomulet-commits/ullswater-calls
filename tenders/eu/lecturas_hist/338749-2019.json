@@ -1,0 +1,685 @@
+{
+ "n": "338749-2019",
+ "version_metodo": "v2.5",
+ "ft_id": "3627",
+ "titulo": "Switzerland-Geneva: Provision of Information Technologies (IT) Support Services in Switzerland",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "3627_65112_EN-Invitation letter_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1047,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "3627_65114_EN-Technical specifications Part II_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 6735,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "3627_65113_EN-Tender specifications Part I_ENG_V1.pdf",
+   "tipo": "Annexes",
+   "tokens": 5171,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "3627_65116_EN-Request to participate form_ENG_V1.docx",
+   "tipo": "Annexes",
+   "tokens": 2641,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "3627_65117_EN-Declaration on honour_ENG_V1.docx",
+   "plantilla"
+  ],
+  [
+   "3627_65115_EN-Draft contract_ENG_V1.pdf",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 17976,
+ "tokens_etapa1_est": 2165,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "soporte_usuarios",
+   "motivo": "El objeto principal es un contrato de servicios de soporte IT (helpdesk de primer nivel, asistencia técnica en software/hardware y equipos TIC) bajo ITIL.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Contrato marco de servicios de soporte IT de proximidad (1er nivel) para la Misión Permanente de la UE ante la OMC y las Delegaciones de la UE en Ginebra y Berna. Incluye soporte a usuarios, asistencia técnica IMAC, asistencia administrativa TIC y soporte on-call fuera de horario.",
+   "modalidad": "servicios",
+   "familia": "soporte_usuarios",
+   "subfamilias": [
+    "infraestructura_operaciones"
+   ],
+   "lugar": "Ginebra (principal) y Berna (2 medios días al mes)",
+   "volumen": [
+    {
+     "concepto": "usuarios en Ginebra",
+     "cantidad": 78,
+     "c": "D2 §1.1"
+    },
+    {
+     "concepto": "usuarios en Berna",
+     "cantidad": 14,
+     "c": "D2 §1.1"
+    },
+    {
+     "concepto": "PC y portátiles en Ginebra",
+     "cantidad": 88,
+     "c": "D2 §1.1"
+    },
+    {
+     "concepto": "PC y portátiles en Berna",
+     "cantidad": 19,
+     "c": "D2 §1.1"
+    },
+    {
+     "concepto": "impresoras en Ginebra",
+     "cantidad": 36,
+     "c": "D2 §1.1"
+    },
+    {
+     "concepto": "impresoras en Berna",
+     "cantidad": 5,
+     "c": "D2 §1.1"
+    },
+    {
+     "concepto": "horas semanales de soporte onsite (media)",
+     "cantidad": 20,
+     "c": "D2 §1.2"
+    },
+    {
+     "concepto": "medios días onsite estimados en el escenario de precio",
+     "cantidad": 970,
+     "c": "D2 Annex B"
+    },
+    {
+     "concepto": "horas de soporte telefónico estimadas",
+     "cantidad": 8,
+     "c": "D2 Annex B"
+    },
+    {
+     "concepto": "horas de soporte ad-hoc estimadas",
+     "cantidad": 224,
+     "c": "D2 Annex B"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 435000,
+   "moneda": "EUR",
+   "ampliacion_pct": 50,
+   "forma": "marco_unico",
+   "precio": "precios_unitarios",
+   "forma_texto": "intends to conclude a framework services contract",
+   "c": "D3 §1; D3 §3 (ampliación 50%)"
+  },
+  "contexto": {
+   "organo": "Permanent Mission of the European Union to the World Trade Organization (WTO) in Geneva",
+   "unidad": "EEAS BA.BS.3 (Information Technology)",
+   "en_nombre_de": "UE (Misión Permanente ante la OMC, Delegación ante la ONU en Ginebra y Delegación ante Suiza y Liechtenstein en Berna)",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "c": "D1; D3 §1"
+  },
+  "seleccion": {
+   "facturacion": 30000,
+   "anios": 3,
+   "referencias": {
+    "numero": 2,
+    "importe": 30000,
+    "anios": 3,
+    "texto": "Al menos dos contratos de servicios de soporte IT de proximidad de 1er nivel en los últimos tres años; al menos uno de duración mínima de un año con servicios on-call; valor acumulado mínimo CHF 30000"
+   },
+   "equipo": "Al menos 4 personas en campos de soporte IT, de las cuales 50% personal fijo",
+   "certificaciones": [],
+   "c": "D3 §5.3.3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 60,
+   "precio": 40,
+   "umbral_total": 60,
+   "umbral_criterio": 50,
+   "subcriterios": [
+    {
+     "nombre": "Organisation of the services",
+     "puntos": 55,
+     "umbral": 50
+    },
+    {
+     "nombre": "Service Quality",
+     "puntos": 30,
+     "umbral": 50
+    },
+    {
+     "nombre": "Staff motivation policies",
+     "puntos": 15,
+     "umbral": 50
+    }
+   ],
+   "formula_precio": "Pi = Ti * 0.60 + Fi * 0.40; Fi = (cheapest total price for the scenario / price of the scenario of the tender) * 100",
+   "c": "D3 §6.2-6.4"
+  },
+  "perfiles": [
+   {
+    "original": "IT expert (ITSUP)",
+    "norm": "tecnico_soporte",
+    "seniority": "medio",
+    "anios": 5,
+    "certificados": [
+     "MS Windows 7 o MS Office 2010 (u otra certificación técnica relevante en los últimos 5 años)"
+    ],
+    "idiomas": [
+     "inglés B2",
+     "francés B2"
+    ],
+    "unidad": "persona",
+    "cantidad": 1,
+    "lugar": "mixto",
+    "c": "D2 §1.4.1"
+   }
+  ],
+  "ejecucion": {
+   "presencia": true,
+   "horario": "9:00-18:00 (17:00) lunes a viernes; media de 20 h/semana en 5 medios días de 4 h",
+   "guardias_24x7": false,
+   "idioma": "inglés y francés",
+   "sla": "Intervención local on-call en máximo 1 hora (Ginebra) y 4 horas (Berna)",
+   "subcontratacion": true,
+   "subcontratacion_max_pct": 0
+  },
+  "productos": [
+   {
+    "fabricante": "HP",
+    "producto": "Impresoras",
+    "tipo": "impresora",
+    "rol": "entorno_actual",
+    "cantidad": 36,
+    "unidad": "unidades (Ginebra, junto con Brother y Xerox)",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Brother",
+    "producto": "Impresoras",
+    "tipo": "impresora",
+    "rol": "entorno_actual",
+    "cantidad": 36,
+    "unidad": "unidades (Ginebra, junto con HP y Xerox)",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Xerox",
+    "producto": "Impresoras",
+    "tipo": "impresora",
+    "rol": "entorno_actual",
+    "cantidad": 36,
+    "unidad": "unidades (Ginebra, junto con HP y Brother)",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Ricoh",
+    "producto": "Impresoras",
+    "tipo": "impresora",
+    "rol": "entorno_actual",
+    "cantidad": 5,
+    "unidad": "unidades (Berna, junto con Brother y HP)",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Brother",
+    "producto": "Impresoras",
+    "tipo": "impresora",
+    "rol": "entorno_actual",
+    "cantidad": 5,
+    "unidad": "unidades (Berna, junto con Ricoh y HP)",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "HP",
+    "producto": "Impresoras",
+    "tipo": "impresora",
+    "rol": "entorno_actual",
+    "cantidad": 5,
+    "unidad": "unidades (Berna, junto con Ricoh y Brother)",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Dell",
+    "producto": "PC y portátiles",
+    "tipo": "sobremesa",
+    "rol": "entorno_actual",
+    "cantidad": 88,
+    "unidad": "unidades (Ginebra, junto con HP y Fujitsu)",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "HP",
+    "producto": "PC y portátiles",
+    "tipo": "sobremesa",
+    "rol": "entorno_actual",
+    "cantidad": 88,
+    "unidad": "unidades (Ginebra, junto con Dell y Fujitsu)",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Fujitsu",
+    "producto": "PC y portátiles",
+    "tipo": "sobremesa",
+    "rol": "entorno_actual",
+    "cantidad": 88,
+    "unidad": "unidades (Ginebra, junto con Dell y HP)",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Dell",
+    "producto": "PC y portátiles",
+    "tipo": "sobremesa",
+    "rol": "entorno_actual",
+    "cantidad": 19,
+    "unidad": "unidades (Berna, junto con HP y Fujitsu)",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "HP",
+    "producto": "PC y portátiles",
+    "tipo": "sobremesa",
+    "rol": "entorno_actual",
+    "cantidad": 19,
+    "unidad": "unidades (Berna, junto con Dell y Fujitsu)",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Fujitsu",
+    "producto": "PC y portátiles",
+    "tipo": "sobremesa",
+    "rol": "entorno_actual",
+    "cantidad": 19,
+    "unidad": "unidades (Berna, junto con Dell y HP)",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Siemens",
+    "producto": "PABX Hipath 3800",
+    "modelo": "Hipath 3800",
+    "tipo": "otro",
+    "rol": "entorno_actual",
+    "cantidad": 2,
+    "unidad": "unidades (Ginebra)",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Siemens",
+    "producto": "Open Stage",
+    "modelo": "Open Stage",
+    "tipo": "otro",
+    "rol": "entorno_actual",
+    "cantidad": 115,
+    "unidad": "unidades (Ginebra)",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Alcatel",
+    "producto": "PABX y teléfonos fijos",
+    "tipo": "otro",
+    "rol": "entorno_actual",
+    "unidad": "Berna",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Cisco",
+    "producto": "Routers LAN",
+    "tipo": "red",
+    "rol": "entorno_actual",
+    "unidad": "Ginebra y Berna",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "HP",
+    "producto": "Switches",
+    "tipo": "red",
+    "rol": "entorno_actual",
+    "unidad": "Ginebra y Berna",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "BT",
+    "producto": "Dispositivos WAN",
+    "tipo": "red",
+    "rol": "entorno_actual",
+    "unidad": "Ginebra y Berna",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "Windows",
+    "modelo": "7 / 10",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "Internet Explorer / Edge",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Mozilla",
+    "inferido": true,
+    "producto": "Firefox",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "MS Office Professional Plus",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "MS Office Proofing Tools Kit",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "MS Office Visio",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "MS Word Style Add-ins",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "DIaLOGIKa",
+    "producto": "Eurolook",
+    "modelo": "4.6",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Adobe",
+    "producto": "Reader",
+    "modelo": "2017",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "Silverlight",
+    "modelo": "5.1.5",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "Windows Media Player",
+    "modelo": "12.07",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "VideoLAN",
+    "inferido": true,
+    "producto": "VLC Media Player",
+    "modelo": "3.0.4",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Adobe",
+    "producto": "Flash Player",
+    "modelo": "31",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Adobe",
+    "producto": "Shockwave Player",
+    "modelo": "12.3",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Oracle",
+    "inferido": true,
+    "producto": "Java Runtime Environment",
+    "modelo": "7 Update 151",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "CURL",
+    "producto": "CURL Runtime Environment",
+    "modelo": "6.0.7",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Appeon",
+    "inferido": true,
+    "producto": "Power Builder Client Full Version",
+    "modelo": "2.0.0",
+    "tipo": "herramienta_desarrollo",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "MS .NET Framework",
+    "modelo": "4.03",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "Visual C++ 2005 Runtime",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "Visual C++ 2008 Runtime",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "Visual C++ 2010 Runtime",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "McAfee",
+    "producto": "Endpoint Security",
+    "modelo": "10.5.3",
+    "tipo": "herramienta_seguridad",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "McAfee",
+    "producto": "McAfee Agent",
+    "tipo": "herramienta_seguridad",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "7-Zip",
+    "producto": "7-Zip",
+    "modelo": "18.05",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "PDF Creator",
+    "producto": "PDF Creator",
+    "modelo": "1.6.2",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Cisco",
+    "producto": "Webex Recorder and Player",
+    "modelo": "32.15",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "PuTTY",
+    "producto": "PuTTY",
+    "tipo": "herramienta_desarrollo",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Ivanti",
+    "inferido": true,
+    "producto": "Landesk Management Suite",
+    "modelo": "2016 V/10.0",
+    "tipo": "software_gestion",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Splunk",
+    "producto": "Splunk",
+    "tipo": "datos_analitica_ia",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "Remote Desktop Connection",
+    "modelo": "8.0",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Apple",
+    "producto": "Apple Application Support",
+    "modelo": "2.3.6",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "Windows Powershell",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Dymo",
+    "producto": "Labelwriter",
+    "tipo": "periferico",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "fabricante": "Siemens",
+    "producto": "Hipath 3000 Manager C 8 E",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   }
+  ],
+  "seguridad": {
+   "ia": false
+  },
+  "otros": [
+   [
+    "El contrato puede ampliarse hasta un 50% del importe inicial mediante procedimiento negociado sin publicación (aumento de necesidades IT o traslado de Delegaciones)",
+    "D3 §3"
+   ],
+   [
+    "Precios en CHF, sin IVA (exención UE) y no revisables durante la licitación; indexación según art. I.5.2 del contrato marco",
+    "D3 §6.3"
+   ],
+   [
+    "Gastos reembolsables con tope de 10000 CHF",
+    "D2 Annex A/B"
+   ],
+   [
+    "Soporte on-call con cuota mensual fija; intervenciones locales facturadas por tramos de 15 minutos",
+    "D2 §1.3.4"
+   ],
+   [
+    "El contratista debe garantizar actualizaciones/upgrades de productos sin coste para la autoridad contratante",
+    "D2 §1.1"
+   ],
+   [
+    "Uso obligatorio de la herramienta de ticketing y procesos ITIL (Incident Management, Request Fulfilment)",
+    "D2 §1.5"
+   ],
+   [
+    "Sustitución del experto con perfil equivalente en un mes o posible terminación del contrato",
+    "D2 §1.4.1"
+   ],
+   [
+    "Periodo de hand-over de 10 días de servicio incluido en el precio",
+    "D2 §1.4.1"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "El valor TED (435000 EUR) no aparece en los documentos; el pliego solo da el escenario de precios en CHF.",
+   "No se especifica el número de renovaciones ni la duración inicial del contrato marco en los documentos leídos.",
+   "El reparto de cantidades de impresoras y PC por fabricante en Ginebra/Berna no se detalla; se ha repetido el total por marca."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 18361,
+  "output_tokens": 4881,
+  "usd": 0.00114,
+  "etapa1": {
+   "in": 2057,
+   "out": 72
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 3328,
+  "segundos": 29,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

@@ -1,0 +1,179 @@
+{
+ "n": "FT-3572",
+ "version_metodo": "v2.5.1",
+ "ft_id": "3572",
+ "titulo": "VECTO: Extension to hybrids and further technical support",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "3572_44534_EN-InvitationLetter_2018_0002_ENG_V1.docx",
+   "tipo": "Invitation",
+   "tokens": 0,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "3572_44530_EN-0002_ENG_V1.docx",
+   "tipo": "Technical Specifications",
+   "tokens": 12269,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "3572_44531_EN-0002 C4 VECTO Contr_ENG_V1.docx",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 14576,
+ "tokens_etapa1_est": 2960,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "desarrollo_aplicaciones",
+   "motivo": "El objeto principal es actualizar y ampliar el software VECTO para vehículos híbridos, con desarrollo y soporte técnico de la herramienta.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Desarrollo y ampliación de la herramienta de simulación VECTO para incluir trenes de potencia híbridos y eléctricos, con pruebas, verificación de software, documentación y soporte técnico continuo. Incluye un prototipo forward-looking para simulaciones SIL/HIL.",
+   "modalidad": "servicios",
+   "familia": "desarrollo_aplicaciones",
+   "subfamilias": [
+    "datos_analitica_ia"
+   ],
+   "lugar": "Instalaciones del contratista (Bruselas o Ispra para reuniones)",
+   "volumen": [
+    {
+     "concepto": "días de trabajo reservados para soporte técnico",
+     "cantidad": 150,
+     "c": "D2 §3.4 Task 4"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 600000,
+   "moneda": "EUR",
+   "forma": "contrato_directo",
+   "max_adjudicatarios": 1,
+   "precio": "precio_fijo",
+   "meses": 36,
+   "meses_max": 36,
+   "c": "D2 §2.6, §3.7"
+  },
+  "contexto": {
+   "organo": "Comisión Europea",
+   "unidad": "DG CLIMA (Dirección General de Acción por el Clima)",
+   "nivel": "contrato_aislado",
+   "c": "D2 portada, §3.7"
+  },
+  "seleccion": {
+   "c": "D2 §2.3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 100,
+   "precio": 0,
+   "umbral_total": 65,
+   "subcriterios": [
+    {
+     "nombre": "Quality of the proposed methodology",
+     "puntos": 50,
+     "umbral": 50
+    },
+    {
+     "nombre": "Organisation of the work and allocation of resources",
+     "puntos": 20,
+     "umbral": 50
+    },
+    {
+     "nombre": "Quality control measures",
+     "puntos": 30,
+     "umbral": 50
+    }
+   ],
+   "formula_precio": "precio dividido por el total de puntos técnicos; se adjudica al ratio más bajo",
+   "c": "D2 §2.5"
+  },
+  "ejecucion": {
+   "presencia": false,
+   "idioma": "inglés",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "producto": "VECTO (Vehicle Energy consumption Calculation TOol)",
+    "tipo": "software_aplicacion",
+    "familia": "desarrollo_aplicaciones",
+    "rol": "entorno_actual",
+    "c": "D2 §3.1"
+   },
+   {
+    "producto": "VECTO forward-looking prototype (SIL/HIL)",
+    "tipo": "software_aplicacion",
+    "familia": "desarrollo_aplicaciones",
+    "rol": "exigido",
+    "c": "D2 §3.4 Task 3"
+   }
+  ],
+  "otros": [
+   [
+    "Código desarrollado bajo licencia EUPL",
+    "D2 §3.4 Task 2"
+   ],
+   [
+    "Comunicaciones de desarrollo vía CITnet",
+    "D2 §3.4 Task 2"
+   ],
+   [
+    "Release funcional de VECTO híbrido en 12 meses desde firma",
+    "D2 §3.4 Subtask 1.1"
+   ],
+   [
+    "Versión validada para certificación en 22 meses",
+    "D2 §3.4 Subtask 1.2"
+   ],
+   [
+    "Demostrador forward-looking en 34 meses",
+    "D2 §3.4 Task 3"
+   ],
+   [
+    "Informe inicial en 2 semanas; informe final en 34 meses",
+    "D2 §3.5"
+   ],
+   [
+    "Reuniones en Bruselas o Ispra sin reembolso de viaje",
+    "D2 §3.6"
+   ],
+   [
+    "Ofertas que superen 600000 EUR excluidas automáticamente",
+    "D2 §2.6"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "No se detallan criterios de selección económica/financiera ni técnica en el documento extractado",
+   "No se especifican perfiles ni tarifas del equipo"
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 15659,
+  "output_tokens": 972,
+  "usd": 0.00079,
+  "usd_lista": 0.00047,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 2807,
+   "out": 66
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 13,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

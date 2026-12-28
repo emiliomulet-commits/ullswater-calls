@@ -1,0 +1,436 @@
+{
+ "n": "118418-2019",
+ "version_metodo": "v2.5",
+ "ft_id": "4594",
+ "titulo": "Sweden-Solna: Telecommunication Services",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "4594_58633_EN-1. OJ_2019_ICT_11065_Invitation to tender Telecommunications_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1328,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "4594_58634_EN-2. OJ_2019_ICT_11065_Tender Specifications Telecommunications_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 10748,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "4594_58638_EN-6. OJ_2019_ICT_11065_Annex VIII Technical Evaluation_ENG_V1.docx",
+   "tipo": "Annexes",
+   "tokens": 1618,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "4594_58637_EN-5. OJ_2019_ICT_11065_Annex VIII Technical Evaluation_ENG_V1.pdf",
+   "tipo": "Annexes",
+   "tokens": 1818,
+   "recortado": false
+  },
+  {
+   "doc": "D5",
+   "fichero": "4594_58636_EN-4. OJ_2019_ICT_11065_Annex II - Financial Proposal_ENG_V1.xlsx",
+   "tipo": "Price Schedule",
+   "tokens": 2579,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "4594_58635_EN-3. OJ_2019_ICT_11065 Annex I Mandatory contractual clauses_ENG_V1.pdf",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 20549,
+ "tokens_etapa1_est": 1535,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "telecomunicaciones_redes",
+   "motivo": "El objeto principal es la prestación de servicios de telecomunicaciones: conexión a Internet redundante, protección DDoS, voz fija SIP, servicios móviles y pasarela SMS.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Contratación de servicios de telecomunicaciones para el ECDC: transmisión de Internet con protección DDoS, voz fija IP sobre fibra (SIP) y servicios móviles con SMS. Se formaliza mediante un contrato marco de suministro con pedidos posteriores.",
+   "modalidad": "servicios",
+   "familia": "telecomunicaciones_redes",
+   "subfamilias": [
+    "ciberseguridad",
+    "soporte_usuarios"
+   ],
+   "beneficiario": "European Centre for Disease Prevention and Control",
+   "lugar": "Solna, Suecia",
+   "volumen": [
+    {
+     "concepto": "ancho de banda de Internet garantizado (2x500 Mbps redundante)",
+     "cantidad": 500,
+     "c": "D2 §2.1"
+    },
+    {
+     "concepto": "direcciones IPv4 mínimas asignadas",
+     "cantidad": 128,
+     "c": "D2 §2.2.2"
+    },
+    {
+     "concepto": "llamadas concurrentes SIP",
+     "cantidad": 50,
+     "c": "D2 §2.2.2"
+    },
+    {
+     "concepto": "SIMs en uso actualmente",
+     "cantidad": 132,
+     "c": "D2 §2.1"
+    },
+    {
+     "concepto": "suscripciones de banda ancha móvil (hasta 50 GB)",
+     "cantidad": 30,
+     "c": "D2 §2.1.1"
+    },
+    {
+     "concepto": "suscripciones móviles con datos (escenario de evaluación, 50GB)",
+     "cantidad": 100,
+     "c": "D5 Mobile Services"
+    },
+    {
+     "concepto": "suscripciones móviles sin datos (escenario de evaluación)",
+     "cantidad": 50,
+     "c": "D5 Mobile Services"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 4500000,
+   "moneda": "EUR",
+   "forma": "marco_unico",
+   "max_adjudicatarios": 1,
+   "precio": "precios_unitarios",
+   "meses": 24,
+   "renovaciones": 1,
+   "meses_renovacion": 24,
+   "meses_max": 48,
+   "forma_texto": "The future Framework Contract shall cover in this area as a minimum",
+   "c": "D5 Price Summary; D2 §2.2.4"
+  },
+  "contexto": {
+   "organo": "European Centre for Disease Prevention and Control (ECDC)",
+   "unidad": "",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "contrato_saliente": "",
+   "c": "D2 §1.1, §2.2.4"
+  },
+  "seleccion": {
+   "facturacion": 250000,
+   "anios": 3,
+   "referencias": {
+    "numero": 0,
+    "anios": 3,
+    "texto": "Presence in the market for at least the last 3 years; technical and geographical coverage in at least 50 countries with 80% coverage in Sweden; redundancy with at least 2 independent fibre lines; service management capability"
+   },
+   "equipo": "",
+   "certificaciones": [],
+   "c": "D2 §3.2.2, §3.2.3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 40,
+   "precio": 60,
+   "pesos_en_reapertura": false,
+   "umbral_total": 60,
+   "umbral_criterio": 50,
+   "subcriterios": [
+    {
+     "nombre": "Internet Transmission (solución técnica, DDoS, SLA, ventajosos)",
+     "puntos": 85
+    },
+    {
+     "nombre": "Fixed Voice Communications (SIP)",
+     "puntos": 45
+    },
+    {
+     "nombre": "Mobile Services including SMS",
+     "puntos": 60
+    },
+    {
+     "nombre": "Contractual clauses",
+     "puntos": 10
+    }
+   ],
+   "formula_precio": "Score = (cheapest price / price of tender X) x 60% + (total quality score / 200) x 40%",
+   "prueba": "Solo se evalúa la propuesta financiera con >=120 de 200 puntos técnicos; <50% en un criterio principal elimina",
+   "c": "D2 §4.2, §4.4"
+  },
+  "perfiles": [],
+  "ejecucion": {
+   "presencia": true,
+   "horario": "24/7/365",
+   "guardias_24x7": true,
+   "idioma": "inglés (hotline)",
+   "sla": "Disponibilidad >=99.5%; tiempo de restauración <=1 hora; recuperación de servicio <=15 min en enlace actual; 4G >=95% en condado de Estocolmo",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "producto": "Fibre 500 Mbs",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "ancho de banda",
+      "500",
+      "Mbps"
+     ],
+     [
+      "redundancia",
+      "hot standby",
+      ""
+     ],
+     [
+      "fibra",
+      "STOKAB",
+      ""
+     ]
+    ],
+    "cantidad": 2,
+    "unidad": "línea",
+    "rol": "exigido",
+    "c": "D2 §2.2.2; D5 Internet Transmission"
+   },
+   {
+    "producto": "QoS 6Mbs",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "ancho de banda reservado",
+      "6",
+      "Mbps"
+     ],
+     [
+      "uso",
+      "voz tiempo real",
+      ""
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "servicio",
+    "rol": "exigido",
+    "c": "D2 §2.1; D5 Internet Transmission"
+   },
+   {
+    "producto": "DDoS Protection",
+    "tipo": "cortafuegos_seguridad_red",
+    "familia": "ciberseguridad",
+    "specs": [
+     [
+      "activación",
+      "automática",
+      ""
+     ],
+     [
+      "operación",
+      "24/7",
+      ""
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "servicio",
+    "rol": "exigido",
+    "c": "D2 §2.2.2; D5 Internet Transmission"
+   },
+   {
+    "producto": "SIP (60 concurrent calls)",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "llamadas concurrentes",
+      "60",
+      ""
+     ],
+     [
+      "transporte",
+      "fibra",
+      ""
+     ],
+     [
+      "segregación de tráfico Internet",
+      "sí",
+      ""
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "servicio",
+    "rol": "exigido",
+    "c": "D2 §2.2.2; D5 Fixed Voice"
+   },
+   {
+    "producto": "1000 number series",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "rango",
+      "08 5860 1000-1999",
+      ""
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "serie",
+    "rol": "exigido",
+    "c": "D2 §2.2.2; D5 Fixed Voice"
+   },
+   {
+    "producto": "SMS Send Gateway",
+    "tipo": "software_aplicacion",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "protocolo",
+      "HTTPS y/o email",
+      ""
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "servicio",
+    "rol": "exigido",
+    "c": "D2 §2.2.2; D5 Mobile Services"
+   },
+   {
+    "producto": "Mobile subscriptions (50GB data)",
+    "tipo": "servicio_gestionado",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "datos",
+      "50",
+      "GB"
+     ]
+    ],
+    "cantidad": 100,
+    "unidad": "suscripción",
+    "rol": "exigido",
+    "c": "D5 Mobile Services"
+   },
+   {
+    "producto": "Mobile subscriptions (no data)",
+    "tipo": "servicio_gestionado",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "datos",
+      "0",
+      "GB"
+     ]
+    ],
+    "cantidad": 50,
+    "unidad": "suscripción",
+    "rol": "exigido",
+    "c": "D5 Mobile Services"
+   },
+   {
+    "producto": "500 number series",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [],
+    "cantidad": 1,
+    "unidad": "serie",
+    "rol": "exigido",
+    "c": "D5 Mobile Services"
+   },
+   {
+    "fabricante": "Cisco",
+    "inferido": true,
+    "producto": "CUBE/UCM",
+    "version": "v12 o posterior",
+    "tipo": "software_sistema",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "compatibilidad",
+      "SIP",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D3 §1.2.3; D4 §1.2.3"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "Office 365 Direct Routing PSTN",
+    "tipo": "servicio_nube",
+    "familia": "telecomunicaciones_redes",
+    "specs": [],
+    "rol": "preferido",
+    "c": "D2 §2.2.2; D4 §2.2.3.1"
+   }
+  ],
+  "seguridad": {
+   "cloud": "",
+   "ia": false
+  },
+  "otros": [
+   [
+    "El contrato marco no obliga a ECDC a realizar pedidos individuales",
+    "D2 §1.11"
+   ],
+   [
+    "Posible procedimiento negociado para servicios similares durante 3 años tras la firma",
+    "D2 §1.13"
+   ],
+   [
+    "Precios en EUR o SEK, sin revisión por tipo de cambio; IVA exento",
+    "D2 §2.3.1"
+   ],
+   [
+    "Precios deben seguir la tendencia a la baja del mercado",
+    "D2 §2.3.3"
+   ],
+   [
+    "Subcontratistas con cuota >10% deben identificarse; cambios requieren aprobación previa",
+    "D2 §1.5"
+   ],
+   [
+    "Penalizaciones a proponer por el licitador en cada SLA",
+    "D3 §1.1.10, §1.2.9, §1.3.10"
+   ],
+   [
+    "Catálogos y listas de precios oficiales exigidos en la propuesta financiera",
+    "D2 §4.1, §4.3"
+   ],
+   [
+    "Facturación electrónica obligatoria; posible exigencia de GLN",
+    "D2 §1.14"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "El valor 4500000 aparece como presupuesto máximo estimado en la hoja de precios, no como importe comprometido.",
+   "No se detallan modelos concretos de equipos CPE ni de telefonía móvil.",
+   "La forma se deduce de 'Framework supply contract' y pedidos posteriores; no hay frase literal de 'single contractor'."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 21080,
+  "output_tokens": 2214,
+  "usd": 0.00077,
+  "etapa1": {
+   "in": 1553,
+   "out": 74
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 512,
+  "segundos": 23,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

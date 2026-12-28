@@ -1,0 +1,244 @@
+{
+ "n": "221271-2021",
+ "version_metodo": "v2.5",
+ "ft_id": "8355",
+ "titulo": "Portugal-Lisbon: Provision of Ship and Company Data to the Equasis Database",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "8355_104821_EN-Annex B.01 Invitation to tender_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 0,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "8355_104828_EN-Annex B.02 Tender Specifications_ENG_V1.pdf",
+   "tipo": "Tender specifications",
+   "tokens": 10972,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "8355_104829_EN-Appendix II Equasis Core Ships and Companies_ENG_V1.pdf",
+   "tipo": "Annexes",
+   "tokens": 16082,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "8355_104823_EN-Annex A.02 Statement of Subcontracting_Joint Offer_ENG_V1.pdf",
+   "tipo": "Annexes",
+   "tokens": 492,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "8355_104827_EN-Annex I.02 Framework Service Contract_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "8355_104822_EN-Annex A.01 Tenderer's (Candidate's) Checklist_ENG_V1.pdf",
+   "plantilla"
+  ],
+  [
+   "8355_104825_EN-Annex B.03 Appendix I e-submission guidelines_ENG_V1.pdf",
+   "plantilla"
+  ]
+ ],
+ "tokens_entrada_est": 29923,
+ "tokens_etapa1_est": 2513,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "datos_analitica_ia",
+   "motivo": "El objeto principal es el suministro periódico de datos marítimos y de empresas en formato electrónico para la base de datos Equasis, un entregable de datos digitales/TI, no una mera consultoría o estudio.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Provisión de datos actualizados de buques y de empresas del sector marítimo mundial para la base de datos Equasis, en dos lotes: datos de buques (Lote 1) y datos de empresas y relaciones con buques (Lote 2). El fin es mantener actualizado el servicio público Equasis, accesible gratuitamente por Internet.",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "beneficiario": "Equasis",
+   "lugar": "Saint-Malo (France)",
+   "lotes": [
+    {
+     "n": 1,
+     "titulo": "Ship data",
+     "es": "Datos de buques: particularidades actuales e históricas de buques mercantes y de pesca con número IMO, incluidos nombres, pabellón, tipo, arqueo bruto, clase y estado.",
+     "familia": "datos_analitica_ia",
+     "valor": 595000,
+     "c": "D2 §2.2.1, §6"
+    },
+    {
+     "n": 2,
+     "titulo": "Companies data",
+     "es": "Datos de empresas: diccionario de empresas con número IMO, direcciones, país y relaciones históricas con buques desde el 1 de enero de 2000.",
+     "familia": "datos_analitica_ia",
+     "valor": 400000,
+     "c": "D2 §2.2.2, §6"
+    }
+   ],
+   "volumen": [
+    {
+     "concepto": "lotes",
+     "cantidad": 2,
+     "c": "D2 §2.2"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 995000,
+   "moneda": "EUR",
+   "forma": "marco_unico",
+   "precio": "precio_fijo",
+   "meses": 48,
+   "meses_max": 48,
+   "forma_texto": "Each Lot will have a separate framework contract",
+   "c": "D2 §2.2, §6, §13"
+  },
+  "contexto": {
+   "organo": "European Maritime Safety Agency (EMSA)",
+   "unidad": "Unit 2.1, in charge of Safety & Security",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "c": "D2 §3, §2.2"
+  },
+  "seleccion": {
+   "referencias": {
+    "numero": 3,
+    "anios": 5,
+    "texto": "at least 3 similar contracts performed in the last 5 years in collecting and delivering comprehensive reliable data on marine information and data worldwide"
+   },
+   "equipo": "one resource with a University degree(s) in Information Technology or Computer Science and at least 3 years of experience in collecting and delivering maritime data worldwide from a technical perspective; one resource with qualification as navigation officer, marine engineer or naval architect with at least 3 years in the maritime sector; one single resource may cover both",
+   "c": "D2 §15.5.1"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 70,
+   "precio": 30,
+   "pesos_en_reapertura": false,
+   "umbral_total": 70,
+   "umbral_criterio": 60,
+   "subcriterios": [
+    {
+     "nombre": "Quality criterion 1 - Completeness and quality of the source data based on the provided statistics sample",
+     "puntos": 20,
+     "umbral": 60
+    },
+    {
+     "nombre": "Quality criterion 2 - Quality and comprehensiveness of the data model of the source database",
+     "puntos": 15,
+     "umbral": 60
+    },
+    {
+     "nombre": "Quality criterion 3 - Level of the quality control to ensure correct and up-to-date information",
+     "puntos": 15,
+     "umbral": 60
+    },
+    {
+     "nombre": "Quality criterion 4 - Presence and relevance of possible additional data proposed for enhancement of the Equasis database",
+     "puntos": 10
+    },
+    {
+     "nombre": "Quality criterion 5 - Quality of the organisation and procedure (project plan) put in place to effectively adapt to Equasis format and needs",
+     "puntos": 10,
+     "umbral": 60
+    }
+   ],
+   "formula_precio": "S = SQ + SP; SP = Σ (lowest Price_i / Price_i × 100 × WPrice_i)",
+   "c": "D2 §16"
+  },
+  "perfiles": [
+   {
+    "original": "one resource with a University degree(s) in Information Technology or Computer Science and at least 3 years of experience in collecting and delivering comprehensive reliable data on maritime information and data worldwide from a technical perspective",
+    "norm": "otro",
+    "seniority": "medio",
+    "anios": 3,
+    "titulacion": "University degree(s) in Information Technology or Computer Science",
+    "idiomas": [
+     "English B1"
+    ],
+    "cantidad": 1,
+    "c": "D2 §15.5.1"
+   },
+   {
+    "original": "one resource with a qualification as a navigation officer, marine engineer or naval architect with a minimum of 3 years’ experience in the maritime sector",
+    "norm": "otro",
+    "seniority": "medio",
+    "anios": 3,
+    "titulacion": "navigation officer, marine engineer or naval architect",
+    "idiomas": [
+     "English B1"
+    ],
+    "cantidad": 1,
+    "c": "D2 §15.5.1"
+   }
+  ],
+  "ejecucion": {
+   "idioma": "English",
+   "sla": "Delivery procedures in place within 25 working days after signature; documented explanations and/or corrections within 8 working days after notification of a data issue",
+   "subcontratacion": true
+  },
+  "otros": [
+   [
+    "Dos lotes con contrato marco separado: Lote 1 datos de buques y Lote 2 datos de empresas; se puede licitar por uno o ambos.",
+    "D2 §2.2"
+   ],
+   [
+    "Entregas previstas con frecuencia semanal, aunque pueden variar durante los 4 años.",
+    "D2 §2.2"
+   ],
+   [
+    "Una entrega completa al inicio y después una vez al año; el resto incrementales.",
+    "D2 §2.5"
+   ],
+   [
+    "Procedimientos de entrega operativos en 25 días hábiles desde la firma del contrato.",
+    "D2 §4"
+   ],
+   [
+    "El contratista debe conservar copia de al menos los últimos cuatro archivos entregados.",
+    "D2 §2.5.4"
+   ],
+   [
+    "Respuesta documentada a incidencias de datos en 8 días hábiles desde la notificación.",
+    "D2 §2.4"
+   ],
+   [
+    "El precio por entrega es el mismo para entregas completas e incrementales.",
+    "D2 §13"
+   ],
+   [
+    "EMSA puede aumentar el valor estimado mediante procedimiento negociado con el adjudicatario.",
+    "D2 §19"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "La licitación es un servicio de provisión de datos, no un desarrollo o suministro TI clásico.",
+   "No se especifica facturación mínima ni certificaciones.",
+   "No hay productos comerciales ni modelos que inventariar.",
+   "El lugar de ejecución es difuso: gestión en Lisboa y entregas electrónicas a SDSI Saint-Malo.",
+   "La forma marco_unico se deduce de contratos marco separados sin cascada ni reapertura."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 28453,
+  "output_tokens": 8854,
+  "usd": 0.00197,
+  "etapa1": {
+   "in": 2421,
+   "out": 2330
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 2816,
+  "segundos": 82,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

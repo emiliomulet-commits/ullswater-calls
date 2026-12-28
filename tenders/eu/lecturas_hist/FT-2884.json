@@ -1,0 +1,164 @@
+{
+ "n": "FT-2884",
+ "version_metodo": "v2.5.1",
+ "ft_id": "2884",
+ "titulo": "Provision of travel agency services.",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "2884_35233_EN-ENISA_Invitation to tender_F.SRAD.17.T39_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 478,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "2884_35665_EN-Tender Specifications_F.SRAD.17.T39_001_ENG_V2.docx",
+   "tipo": "Technical Specifications",
+   "tokens": 19763,
+   "recortado": true
+  },
+  {
+   "doc": "D3",
+   "fichero": "2884_35237_EN-Annex IX_Guide to Missions_ENG_V1.pdf",
+   "tipo": "Annexes",
+   "tokens": 2498,
+   "recortado": true
+  },
+  {
+   "doc": "D4",
+   "fichero": "2884_35236_EN-Annex IV - Draft framework service contract_ENG_V1.pdf",
+   "tipo": "Annexes",
+   "tokens": 2493,
+   "recortado": true
+  }
+ ],
+ "saltados": [],
+ "tokens_entrada_est": 27691,
+ "tokens_etapa1_est": 1773,
+ "datos": {
+  "alcance": {
+   "clase_ti": "no_ti",
+   "familia_ti": null,
+   "motivo": "El objeto es un contrato marco de servicios de agencia de viajes (billetes, alojamiento, visados), no un entregable TI; las menciones a web, software o licencias son del portal de licitación o cláusulas administrativas.",
+   "votos": [
+    "no_ti"
+   ],
+   "clase_etapa1": "no_ti",
+   "resuelto_en_etapa2": true,
+   "frontera": true
+  },
+  "objeto": {
+   "es": "Contratación de una agencia de viajes para gestionar los desplazamientos y alojamientos del personal y expertos externos de ENISA. Incluye reserva y emisión de billetes, hoteles, visados, alquiler de coches y asistencia 24/7.",
+   "modalidad": "servicios",
+   "familia": "otro",
+   "lugar": "Heraklion y Atenas (Grecia)"
+  },
+  "valor": {
+   "importe": 2000000,
+   "moneda": "EUR",
+   "forma": "marco_otro",
+   "precio": "precios_unitarios",
+   "meses": 12,
+   "renovaciones": 3,
+   "meses_renovacion": 12,
+   "meses_max": 48,
+   "forma_texto": "The tender will conclude, valid as of the date of signature, with a one-year Framework Service contract, tacitly renewable on a yearly basis for a maximum of four years.",
+   "c": "D1 §3; D2 Part2 §14"
+  },
+  "contexto": {
+   "organo": "ENISA - European Union Agency for Network and Information Security"
+  },
+  "seleccion": {
+   "facturacion": 500000,
+   "anios": 2,
+   "referencias": {
+    "numero": 5,
+    "anios": 3,
+    "texto": "list of references (minimum 5, public or private) and the main services provided over the last three years for similar contracts"
+   },
+   "certificaciones": [
+    "IATA License"
+   ],
+   "c": "D2 Part3 §3.2-3.3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 50,
+   "precio": 50,
+   "umbral_total": 60,
+   "umbral_criterio": 50,
+   "formula_precio": "PP = [(PCS / PST) x 70] + [(PCH / PHT) x 30]",
+   "c": "D2 Part3 §4.1-4.2, §5"
+  },
+  "ejecucion": {
+   "horario": "Monday to Friday 9.00 – 18.30, CET +1",
+   "guardias_24x7": true,
+   "idioma": "inglés",
+   "subcontratacion": true,
+   "c": "D2 Part2 §2.7, §3.3"
+  },
+  "seguridad": {
+   "ia": false
+  },
+  "otros": [
+   [
+    "Volumen indicativo 2015: 575 misiones, 915 noches de hotel, 357000 EUR gastados",
+    "D2 Part2 §2 tabla"
+   ],
+   [
+    "Volumen indicativo 2016: 680 misiones, 1000 noches de hotel, 423500 EUR gastados",
+    "D2 Part2 §2 tabla"
+   ],
+   [
+    "Presupuesto anual estimado 500000 EUR",
+    "D2 Part2 §7"
+   ],
+   [
+    "Pago basado exclusivamente en transaction fees, sin margen sobre costes de terceros",
+    "D2 Part2 §4.2"
+   ],
+   [
+    "Precios fijos primer año; revisión posterior por IPC de Grecia",
+    "D2 Part2 §9"
+   ],
+   [
+    "Respuesta a consultas de tarifas en 3 horas (1 hora en casos excepcionales)",
+    "D2 Part2 §2.1"
+   ],
+   [
+    "Se exige agente IATA con acceso a CRS AMADEUS, SABRE o GALILEO",
+    "D2 Part3 §3.1"
+   ],
+   [
+    "La dirección del contrato puede terminar con un mes de preaviso",
+    "D2 Part2 §14"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "Los metadatos indican clase_dudosa pero el objeto es un servicio de agencia de viajes, no TI.",
+   "Los precios unitarios por transacción no vienen cumplimentados en el pliego.",
+   "No se especifican perfiles de personal con tarifas."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 25941,
+  "output_tokens": 1042,
+  "usd": 0.00116,
+  "usd_lista": 0.00068,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 1672,
+   "out": 83
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 11,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

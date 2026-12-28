@@ -1,0 +1,372 @@
+{
+ "n": "FT-1653",
+ "version_metodo": "v2.5.1",
+ "ft_id": "1653",
+ "titulo": "Study on EU integrated policy assessment for the freshwater and marine environment, on the economic benefits of EU water policy and on the costs of its non-implementation.",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "1653_18973_EN-0030 Invitation_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1358,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "1653_18974_EN-0030 Specs_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 19999,
+   "recortado": true
+  }
+ ],
+ "saltados": [
+  [
+   "1653_18975_EN-0030 C2 C1 SocioEconom AssessCONT_ENG_V1.pdf",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 23691,
+ "tokens_etapa1_est": 2602,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_parcial",
+   "familia_ti": "datos_analitica_ia",
+   "motivo": "El estudio incluye un entregable propio de software (herramientas para escenarios y evaluación socioeconómica, publicadas bajo EUPL) junto a la recogida y preparación de datos, aunque el núcleo sea un estudio de política.",
+   "votos": [
+    "ti_parcial"
+   ]
+  },
+  "objeto": {
+   "es": "Estudio sobre la evaluación integrada de la política de la UE para aguas dulces y medio marino, los beneficios económicos de la política del agua y los costes de su no aplicación (BLUE² Study). Incluye análisis económicos, bases de datos de presiones y medidas y desarrollo de software de valoración de beneficios vinculado a los modelos del JRC.",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "subfamilias": [
+    "desarrollo_aplicaciones"
+   ],
+   "lugar": "locales del contratista (no en la Comisión); reuniones/talleres en Bruselas",
+   "volumen": [
+    {
+     "concepto": "presupuesto máximo del contrato",
+     "cantidad": 1650000,
+     "c": "D2 §2.6"
+    },
+    {
+     "concepto": "bases (sub) de cuenca seleccionadas en Task A3",
+     "cantidad": 8,
+     "c": "D2 §3 Task A3"
+    },
+    {
+     "concepto": "cuencas en Task A4 (mismas que A3)",
+     "cantidad": 8,
+     "c": "D2 §3 Task A4"
+    },
+    {
+     "concepto": "masas de agua para análisis de tarifas",
+     "cantidad": 4,
+     "c": "D2 §3 Task A4"
+    },
+    {
+     "concepto": "visitas a países para consulta (Task B1)",
+     "cantidad": 14,
+     "c": "D2 §3 Task B1"
+    },
+    {
+     "concepto": "talleres de 1 día en Part A",
+     "cantidad": 2,
+     "c": "D2 §3 Task A5"
+    },
+    {
+     "concepto": "asistentes previstos por taller",
+     "cantidad": 25,
+     "c": "D2 §3 Task A5"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 1650000,
+   "moneda": "EUR",
+   "forma": "contrato_directo",
+   "max_adjudicatarios": 1,
+   "precio": "precio_fijo",
+   "meses": 24,
+   "meses_max": 24,
+   "c": "D2 §2.6; D2 §3 Duration of the tasks"
+  },
+  "contexto": {
+   "organo": "Comisión Europea",
+   "unidad": "DG ENV, Directorate C - Quality of Life, Water & Air, ENV.C.2 - Marine Environment & Water Industry",
+   "nivel": "contrato_aislado",
+   "programa": "presupuesto_funcionamiento",
+   "c": "D1; D2 portada"
+  },
+  "seleccion": {
+   "c": "D2 §2.3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 100,
+   "precio": 0,
+   "subcriterios": [
+    {
+     "nombre": "Quality of the proposed methodology",
+     "puntos": 60,
+     "umbral": 30
+    },
+    {
+     "nombre": "1.1 Water as a key resource for economic growth in the EU",
+     "puntos": 6,
+     "umbral": 3
+    },
+    {
+     "nombre": "1.2 Assessment of the costs and benefits of the proper implementation of the EU water acquis, and of modelling scenarios",
+     "puntos": 23,
+     "umbral": 12
+    },
+    {
+     "nombre": "1.3 Improving the competitiveness of the EU water sector and promoting a more efficient use of water",
+     "puntos": 8,
+     "umbral": 4
+    },
+    {
+     "nombre": "1.4 Stock-taking, gap filling, collecting and preparing data",
+     "puntos": 18,
+     "umbral": 9
+    },
+    {
+     "nombre": "1.5 Modelling scenario development concept and practice",
+     "puntos": 5,
+     "umbral": 3
+    },
+    {
+     "nombre": "Organisation of the work and allocation of resources",
+     "puntos": 30,
+     "umbral": 15
+    },
+    {
+     "nombre": "Quality control measures",
+     "puntos": 10,
+     "umbral": 5
+    }
+   ],
+   "umbral_total": 65,
+   "formula_precio": "precio dividido por el total de puntos técnicos obtenidos (price-quality ratio); se adjudica al ratio más bajo",
+   "c": "D2 §2.5; D2 §2.5.1"
+  },
+  "ejecucion": {
+   "presencia": true,
+   "idioma": "inglés",
+   "subcontratacion": true,
+   "c": "D2 §1.5; D2 §3 Place of performance; D2 §4"
+  },
+  "productos": [
+   {
+    "producto": "Benefits software (valoración de beneficios)",
+    "tipo": "herramienta_desarrollo",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "lenguaje",
+      "Python o R",
+      ""
+     ],
+     [
+      "licencia",
+      "EUPL",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "licencia": "EUPL, salvo partes con licencias de terceros",
+    "c": "D2 §3 Task B4; D2 §3 Intellectual property rights"
+   },
+   {
+    "producto": "Software de generación de escenarios (input a los modelos)",
+    "tipo": "herramienta_desarrollo",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "función",
+      "convertir supuestos y conocimiento en ficheros de datos para los modelos",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §3 Developing an integrated assessment capability: upstream part"
+   },
+   {
+    "producto": "Pressure inventory (base de datos georreferenciada)",
+    "tipo": "base_datos",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "formato",
+      "Access 2010 y/o ficheros de datos",
+      ""
+     ],
+     [
+      "rejilla",
+      "EEA reference grid",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §3 Task B1"
+   },
+   {
+    "producto": "EU water and marine measures database",
+    "tipo": "base_datos",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "formato",
+      "Access 2010",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §3 Task B2"
+   },
+   {
+    "fabricante": "",
+    "producto": "JRC Marine Modelling Framework - modelos hidrodinámicos y biogeoquímicos",
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "modelos",
+      "GETM/GOTM, FABM, BSSM, ERGOM, ERSEM, MedERGOM, MEDEM",
+      ""
+     ],
+     [
+      "cuencas",
+      "Atlantic NW European Shelf, Baltic Sea, North Sea, Black Sea, Mediterranean Sea",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §3 Table 1"
+   },
+   {
+    "fabricante": "",
+    "producto": "JRC freshwater models",
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "modelos",
+      "LISFLOOD, EPIC, SWAT, GREEN",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §3"
+   },
+   {
+    "producto": "Access 2010",
+    "tipo": "base_datos",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "uso",
+      "formato de entrega de bases de datos",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §3 Details on deliverables"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "MS-Word",
+    "version": "2010",
+    "tipo": "software_sistema",
+    "familia": "datos_analitica_ia",
+    "rol": "exigido",
+    "c": "D2 §3 Details on deliverables"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "Excel",
+    "version": "2010",
+    "tipo": "software_sistema",
+    "familia": "datos_analitica_ia",
+    "rol": "exigido",
+    "c": "D2 §3 Details on deliverables"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "Powerpoint",
+    "version": "2010",
+    "tipo": "software_sistema",
+    "familia": "datos_analitica_ia",
+    "rol": "exigido",
+    "c": "D2 §3 Details on deliverables"
+   }
+  ],
+  "seguridad": {
+   "ia": false
+  },
+  "otros": [
+   [
+    "El contrato se divide en Part A (18 meses) y Part B (24 meses); tareas globales completadas en 24 meses",
+    "D2 §3"
+   ],
+   [
+    "Task B4 (software de valoración de beneficios) ~18% del presupuesto; Task A3 ~20%; Task A2 ~10%; Task B1 ~12%; Task A4 ~12%; Task A1 ≤2%; Task A5 ≤1%",
+    "D2 §3"
+   ],
+   [
+    "Las ofertas que superen 1.650.000 EUR (sin IVA) quedan excluidas automáticamente",
+    "D2 §2.6"
+   ],
+   [
+    "Viajes y dietas deben incluirse en el lump sum, sin reembolso separado",
+    "D2 §2.6"
+   ],
+   [
+    "Subcontratación permitida con responsabilidad plena del contratista; cambios requieren aprobación escrita previa",
+    "D2 §1.5"
+   ],
+   [
+    "Todos los informes, presentaciones y datos pasan a ser propiedad de la Comisión; software bajo EUPL",
+    "D2 §3 Intellectual property rights"
+   ],
+   [
+    "Los datos georreferenciados deben usar la rejilla de referencia de la EEA",
+    "D2 §3 Details on deliverables"
+   ],
+   [
+    "Validez de la oferta: 9 meses desde el plazo de presentación (22-08-2016)",
+    "D1 §5"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "El pliego está clasificado como TI pero el objeto es principalmente un estudio económico; el desarrollo de software es un entregable parcial (Task B3/B4).",
+   "No se detallan criterios de selección económica/financiera ni facturación mínima en el texto extraído (D2 §2.3 aparece truncado).",
+   "No se especifican perfiles ni tarifas en los documentos."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 22933,
+  "output_tokens": 2396,
+  "usd": 0.00142,
+  "usd_lista": 0.00084,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 2506,
+   "out": 88
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 24,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

@@ -1,0 +1,284 @@
+{
+ "n": "FT-1919",
+ "version_metodo": "v2.5.1",
+ "ft_id": "1919",
+ "titulo": "Purchase of the digital surface model along the EU borders.",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "1919_22813_EN-Inviatation to tender_OP_625_2016_RS_for publication_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 2176,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "1919_23262_EN-Inviatation to tender_OP_625_2016_RS_amended_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 2177,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "1919_22808_EN-Annex II_Terms of Reference_OP_625_2016_RS_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 1554,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "1919_22807_EN-Annex I_Tender specifications_OP_625_2016_RS_ENG_V1.pdf",
+   "tipo": "Other Document",
+   "tokens": 4062,
+   "recortado": false
+  },
+  {
+   "doc": "D5",
+   "fichero": "1919_22810_EN-Annex IV_Financial offer_OP_625_2016_RS_ENG_V1.pdf",
+   "tipo": "Price Schedule",
+   "tokens": 102,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "1919_22812_EN-Annex VI_draft contract_OP_625_2016_RS_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "1919_22811_EN-Annex V_Tender Submission Form_OP_625_2016_RS_ENG_V1.pdf",
+   "plantilla"
+  ],
+  [
+   "1919_22809_EN-Annex III_Declaration of honour _OP_625_2016_RS_ENG_V1.pdf",
+   "plantilla"
+  ]
+ ],
+ "tokens_entrada_est": 12478,
+ "tokens_etapa1_est": 1543,
+ "datos": {
+  "alcance": {
+   "clase_ti": "estudio_digital",
+   "familia_ti": null,
+   "motivo": "El objeto es la compra de datos geoespaciales (modelo digital de superficies) para análisis, no un entregable de software, sistemas o infraestructura TI.",
+   "votos": [
+    "no_ti"
+   ],
+   "clase_etapa1": "no_ti",
+   "resuelto_en_etapa2": true,
+   "frontera": true
+  },
+  "objeto": {
+   "es": "Compra de un conjunto de datos espaciales Digital Surface Model (DSM) de la franja de 10 km a lo largo de las fronteras exteriores de la UE, para análisis y visualización sobre mapas en los sistemas GIS de Frontex. El DSM debe cubrir unos 57150 km2 con resolución máxima ~12 m y entregarse como servicio de descarga.",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "subfamilias": [],
+   "beneficiario": "Frontex",
+   "lugar": "Frontex, Plac Europejski 6, 00-844 Varsovia (Polonia)",
+   "volumen": [
+    {
+     "concepto": "superficie total estimada del área de interés (ETRS89/LAEA Europe EPSG:3035)",
+     "cantidad": 57150,
+     "c": "D3 §1.2.1"
+    },
+    {
+     "concepto": "anchura de la franja (2 km dentro del país UE + 8 km en el país tercero)",
+     "cantidad": 10,
+     "c": "D3 §1.2.1"
+    }
+   ]
+  },
+  "valor": {
+   "moneda": "EUR",
+   "forma": "contrato_directo",
+   "max_adjudicatarios": 1,
+   "precio": "precio_fijo",
+   "forma_texto": "The envisaged contract is a service lump sum contract",
+   "c": "D4 §II.1.2"
+  },
+  "contexto": {
+   "organo": "Frontex",
+   "unidad": "Procurement Sector",
+   "nivel": "contrato_aislado",
+   "c": "D1 §1, §3; D4 §II.1.2"
+  },
+  "seleccion": {
+   "referencias": {
+    "numero": 2,
+    "importe": 300000,
+    "anios": 3,
+    "texto": "list of contracts similar to the subject of this tender of the net value above 300 000 EUR performed in the past three years (in 2013, 2014 or 2015)"
+   },
+   "c": "D4 §III.2"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 40,
+   "precio": 60,
+   "subcriterios": [
+    {
+     "nombre": "DSM approximate resolution less than 6 m",
+     "puntos": 20
+    },
+    {
+     "nombre": "DSM approximate resolution 8 m",
+     "puntos": 16
+    },
+    {
+     "nombre": "DSM approximate resolution 10 m",
+     "puntos": 12
+    },
+    {
+     "nombre": "DSM approximate resolution 12 m",
+     "puntos": 8
+    },
+    {
+     "nombre": "Percent of the data which doesn't exceed 4 years: 100 %",
+     "puntos": 20
+    },
+    {
+     "nombre": "Percent of the data which doesn't exceed 4 years: 90 % ≤ DSM < 100 %",
+     "puntos": 16
+    },
+    {
+     "nombre": "Percent of the data which doesn't exceed 4 years: 80 % ≤ DSM < 90 %",
+     "puntos": 12
+    },
+    {
+     "nombre": "Percent of the data which doesn't exceed 4 years: 70 % ≤ DSM < 80 %",
+     "puntos": 8
+    }
+   ],
+   "formula_precio": "Individual Financial Score = (lowest price offer / price of the tender being considered) x 60",
+   "c": "D4 §III.3, §III.4, §III.4.1, §III.4.2"
+  },
+  "productos": [
+   {
+    "producto": "Digital Surface Model (DSM)",
+    "tipo": "otro",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "resolución ráster máxima",
+      "12",
+      "m"
+     ],
+     [
+      "exactitud horizontal absoluta",
+      "10",
+      "m"
+     ],
+     [
+      "exactitud vertical absoluta",
+      "10",
+      "m"
+     ],
+     [
+      "formato de entrega",
+      "GeoTIFF o ESRI File Geodatabase raster",
+      ""
+     ],
+     [
+      "sistema de coordenadas",
+      "WGS 1984 (EPSG:4326)",
+      ""
+     ],
+     [
+      "unidades de altura",
+      "metros",
+      ""
+     ],
+     [
+      "metadatos",
+      "XML conforme a ISO 19115",
+      ""
+     ],
+     [
+      "antigüedad máxima de la fuente (70% de los datos)",
+      "4",
+      "años"
+     ],
+     [
+      "consistencia hidrológica",
+      "sí (aplanamiento de masas de agua, flujo consistente de ríos)",
+      ""
+     ],
+     [
+      "entrega",
+      "servicio de descarga",
+      ""
+     ],
+     [
+      "plazo de entrega",
+      "10",
+      "semanas"
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D3 §1.2.1, §1.4"
+   }
+  ],
+  "seguridad": {
+   "ia": false
+  },
+  "otros": [
+   [
+    "El DSM debe cumplir todos los requisitos o la oferta será rechazada",
+    "D3 §1.2"
+   ],
+   [
+    "Los datos deben entregarse en 10 semanas desde la entrada en vigor del contrato, ampliable por permisos nacionales mediante acuerdo escrito",
+    "D3 §1.4"
+   ],
+   [
+    "La cobertura exacta solo se revela al adjudicatario",
+    "D3 §1.2.1"
+   ],
+   [
+    "Se exigen derechos de redistribución para imágenes estáticas y electrónicas derivadas del DSM",
+    "D3 §1.2.1"
+   ],
+   [
+    "Sistemas de Frontex basados principalmente en Microsoft y ESRI, con soluciones open source",
+    "D3 §1.1"
+   ],
+   [
+    "Subcontratación permitida indicando subcontratistas y alcance",
+    "D4 §I.6"
+   ],
+   [
+    "Pago a 30 días desde la recepción de la factura",
+    "D4 §II.1.4"
+   ],
+   [
+    "Oferta válida 4 meses desde el plazo de presentación",
+    "D1 §8"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "El objeto es un producto de datos geoespaciales (DSM), no un servicio TI clásico; la clasificación como TI es dudosa.",
+   "No se indica importe ni duración del contrato en los documentos.",
+   "No se especifican perfiles ni equipo mínimo."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 13686,
+  "output_tokens": 1436,
+  "usd": 0.00085,
+  "usd_lista": 0.0005,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 1612,
+   "out": 62
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 16,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

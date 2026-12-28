@@ -1,0 +1,246 @@
+{
+ "n": "228498-2019",
+ "version_metodo": "v2.5",
+ "ft_id": "4867",
+ "titulo": "Italy-Ispra: CAP Agricultural Aid Check Based on Monitoring — High High Resolution Satellite (HHR) “Time Stacks” Product or Service Access",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "4867_61857_EN-Invitation to tender 16.05.2019.pdf_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1056,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "4867_62386_EN-Technical Specifications 16.05.pdf_001_ENG_V2.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 8794,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "4867_61852_EN-Administrative Annex 16.05.pdf_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 9500,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "4867_61856_EN-Annex V_Safety contractual clauses (LIGHT version) JRC Ispra (1).pdf_ENG_V1.pdf",
+   "plantilla"
+  ],
+  [
+   "4867_61855_EN-Draft contract 16.05.pdf_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "4867_61854_EN-Declaration on honour_ENG_V1.docx",
+   "plantilla"
+  ],
+  [
+   "BE_FL_2019.zip",
+   "sin_texto"
+  ],
+  [
+   "DK_2019.zip",
+   "sin_texto"
+  ],
+  [
+   "ES_2019.zip",
+   "sin_texto"
+  ],
+  [
+   "IT_2019.zip",
+   "sin_texto"
+  ],
+  [
+   "MT_2019.zip",
+   "sin_texto"
+  ]
+ ],
+ "tokens_entrada_est": 21853,
+ "tokens_etapa1_est": 2940,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "datos_analitica_ia",
+   "motivo": "El objeto principal es la compra de acceso a series temporales de datos satelitales HHR, entregadas como tabla de datos o mediante portal de extracción.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Acceso a series temporales (Time Stacks) de observaciones de imágenes satelitales ópticas de muy alta resolución (HHR) para parcelas agrícolas donde Sentinel no es concluyente, en el marco de los controles de ayudas de la PAC (checks by monitoring). No se compra una imagen ni un producto georreferenciado, solo el acceso a series de observaciones del archivo existente.",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "subfamilias": [],
+   "lugar": "Instalaciones del contratista o JRC-Ispra (reuniones)",
+   "volumen": [
+    {
+     "concepto": "parcelas a monitorizar (escenario de evaluación)",
+     "cantidad": 10000,
+     "c": "D3 §2.5"
+    },
+    {
+     "concepto": "imagettes incluidas (porcentaje de parcelas observadas)",
+     "cantidad": 5,
+     "c": "D2 §2.2.4"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 1300000,
+   "moneda": "EUR",
+   "forma": "marco_reapertura",
+   "max_adjudicatarios": 5,
+   "precio": "precios_unitarios",
+   "forma_texto": "multiple framework contracts with reopening of competition",
+   "c": "D3 §2.1; D3 §2.5"
+  },
+  "contexto": {
+   "organo": "European Commission, Joint Research Centre (JRC)",
+   "unidad": "Directorate D - Sustainable Resources, Unit D.5 - Food Security",
+   "nivel": "crea_marco",
+   "tipo_marco": "reapertura",
+   "c": "D1 §; D2 §1.1.3"
+  },
+  "seleccion": {
+   "facturacion": 600000,
+   "anios": 2,
+   "referencias": {
+    "numero": 3,
+    "anios": 3,
+    "texto": "Experiencia en captación y acceso a series temporales de imágenes sobre área mínima 400 km2: más de 10 imágenes HHR que cubran al menos 400 km2 durante al menos 3 meses; imágenes HHR en intervalos bisemanales durante al menos 1 mes; producción de TS coherentes bisemanales durante al menos 1 mes",
+    "c": "D3 §2.3.3"
+   },
+   "c": "D3 §2.3.2; D3 §2.3.3"
+  },
+  "adjudicacion": {
+   "criterio": "precio_mas_bajo",
+   "precio": 100,
+   "pesos_en_reapertura": true,
+   "subcriterios": [
+    {
+     "nombre": "Technical quality (TQ)",
+     "puntos": 80,
+     "umbral": 0
+    },
+    {
+     "nombre": "Price (P)",
+     "puntos": 20,
+     "umbral": 0
+    }
+   ],
+   "formula_precio": "P = (Pmin/Po) x 20",
+   "prueba": "TQ = [(área monitorizable por el sensor HHR propuesto)/(área no monitorizable por Sentinel)] * 80",
+   "c": "D3 §2.5; D2 §4.3"
+  },
+  "productos": [
+   {
+    "producto": "HHR multispectral sensor (Time Stacks)",
+    "tipo": "otro",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "GSD",
+      "2.5-5.0",
+      "m"
+     ],
+     [
+      "bandas espectrales",
+      "B2, B3, B4, B8 (Sentinel-2)",
+      ""
+     ],
+     [
+      "ancho de banda mínimo",
+      "40",
+      "nm"
+     ],
+     [
+      "resolución radiométrica",
+      "8",
+      "bits"
+     ],
+     [
+      "cobertura temporal",
+      "2 veces por semana (mitades A/B)",
+      ""
+     ],
+     [
+      "puntos por parcela",
+      "8",
+      "puntos"
+     ]
+    ],
+    "normas": [
+     "Sentinel-2 B2/B3/B4/B8"
+    ],
+    "rol": "exigido",
+    "c": "D2 §2.2.1; D2 §2.2.2"
+   },
+   {
+    "fabricante": "ESA/Copernicus",
+    "inferido": true,
+    "producto": "Copernicus Sentinel-2",
+    "tipo": "otro",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "GSD",
+      "10",
+      "m"
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §1.3; D2 §1.2"
+   }
+  ],
+  "seguridad": {
+   "ia": false
+  },
+  "otros": [
+   [
+    "Subcontratación permitida; identificar subcontratistas con cuota >20%",
+    "D3 §1.3.2"
+   ],
+   [
+    "Procedimiento negociado posterior hasta el 50% del techo inicial del FWC para servicios similares",
+    "D3 §3.4"
+   ],
+   [
+    "Entrega de TS en 10 días laborables desde firma del contrato específico y entrega de datos de referencia",
+    "D2 §2.2.3"
+   ],
+   [
+    "Precio unitario máximo por parcela y ciclo de cultivo fijado en la oferta FWC",
+    "D3 §2.5"
+   ],
+   [
+    "Se pueden añadir nuevas teselas territoriales en 2020",
+    "D2 §2.2.3"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "No se indica en los documentos el importe exacto por contrato específico ni la duración inicial/renovaciones del FWC.",
+   "El programa no figura como 'Copernicus' en la lista cerrada; se cita la constelación Sentinel."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 22218,
+  "output_tokens": 3195,
+  "usd": 0.00095,
+  "etapa1": {
+   "in": 2670,
+   "out": 365
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 3456,
+  "segundos": 32,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

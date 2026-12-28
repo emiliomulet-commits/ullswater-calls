@@ -1,0 +1,293 @@
+{
+ "n": "FT-1774",
+ "version_metodo": "v2.5.1",
+ "ft_id": "1774",
+ "titulo": "Database management and research activities related to the production of principal European economic indicators (PEEIs).",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "1774_22426_EN-Invitation_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1413,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "1774_22428_EN-PEEI 2016 Annexes to tender specifications_ENG_V1.docx",
+   "tipo": "Annexes",
+   "tokens": 7641,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "1774_22427_EN-Tender Specifications_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 18796,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "1774_22429_EN-Template of Contract_ENG_V1.pdf",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 30199,
+ "tokens_etapa1_est": 1989,
+ "datos": {
+  "alcance": {
+   "clase_ti": "estudio_digital",
+   "familia_ti": null,
+   "motivo": "El objeto es gestión de bases de datos y actividades estadísticas de indicadores económicos, con señales de base de datos, portal y sistema IT interno que podrían constituir un entregable TI propio.",
+   "votos": [
+    "dudoso"
+   ],
+   "resuelto_en_etapa2": true,
+   "frontera": true
+  },
+  "objeto": {
+   "es": "Gestión y mejora de la base de datos de vintages de los Indicadores Económicos Principales Europeos (PEEIs) y actividades de investigación estadística asociadas, incluyendo la actualización de datos, tablas y gráficos y la producción mensual de la publicación Eurostatistics.",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "subfamilias": [
+    "desarrollo_aplicaciones",
+    "web_portales_contenidos"
+   ],
+   "beneficiario": "Eurostat (Comisión Europea)",
+   "lugar": "",
+   "volumen": [
+    {
+     "concepto": "person-days por año",
+     "cantidad": 400,
+     "c": "D3 §2.2"
+    },
+    {
+     "concepto": "duración total en meses",
+     "cantidad": 36,
+     "c": "D3 §2.2"
+    },
+    {
+     "concepto": "tamaño actual base de datos vintages PEEIs (GB)",
+     "cantidad": 140,
+     "c": "D3 §2.3"
+    }
+   ],
+   "lotes": []
+  },
+  "valor": {
+   "importe": 678000,
+   "moneda": "EUR",
+   "forma": "contrato_directo",
+   "precio": "precio_fijo",
+   "meses": 12,
+   "renovaciones": 2,
+   "meses_renovacion": 12,
+   "meses_max": 36,
+   "c": "D3 §2.2; §2.5"
+  },
+  "contexto": {
+   "organo": "Comisión Europea - Eurostat",
+   "unidad": "Directorate C: National Accounts, Prices and Key Indicators; Unit C1: National accounts methodology/Indicators",
+   "en_nombre_de": "Comisión Europea",
+   "programa": "presupuesto_funcionamiento",
+   "programa_texto": "Eurostat carries out some of its activities by awarding contracts for the provision of services",
+   "nivel": "contrato_aislado",
+   "c": "D1 portada; D3 §1.1; D3 §1.2"
+  },
+  "seleccion": {
+   "referencias": {
+    "numero": 0,
+    "anios": 3,
+    "texto": "List of the principal services provided in the past three years, with the amounts, dates and recipients"
+   },
+   "equipo": "CV de todo el personal implicado directamente, con cualificaciones y experiencia, indicando si es empleado o subcontratado y competencia lingüística",
+   "c": "D3 §4.4.3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 50,
+   "precio": 50,
+   "pesos_en_reapertura": false,
+   "umbral_total": 50,
+   "umbral_criterio": 50,
+   "subcriterios": [
+    {
+     "nombre": "Technical approach and methodology",
+     "puntos": 50
+    },
+    {
+     "nombre": "Work plan and timetable - overall planning",
+     "puntos": 10
+    },
+    {
+     "nombre": "Management arrangements - Organization of the work and resources",
+     "puntos": 25
+    },
+    {
+     "nombre": "Quality arrangements - Quality control measure",
+     "puntos": 15
+    }
+   ],
+   "formula_precio": "R = (Pmin/P)*100*0.50 + Q*0.50",
+   "prueba": "Oferta con mejor relación calidad-precio según fórmula; se exige mínimo 50% en cada criterio y 50 puntos en total",
+   "c": "D3 §4.5.3"
+  },
+  "ejecucion": {
+   "presencia": true,
+   "idioma": "inglés",
+   "sla": "",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "producto": "MDT",
+    "tipo": "base_datos",
+    "familia": "base_datos",
+    "specs": [
+     [
+      "volumen actual base de datos vintages PEEIs",
+      "140",
+      "GB"
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D3 §1.3; §2.3"
+   },
+   {
+    "fabricante": "Oracle",
+    "inferido": true,
+    "producto": "Oracle Database",
+    "tipo": "base_datos",
+    "familia": "base_datos",
+    "rol": "entorno_actual",
+    "c": "D3 §1.3"
+   },
+   {
+    "fabricante": "Fame",
+    "inferido": true,
+    "producto": "Fame",
+    "tipo": "software_sistema",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "uso",
+      "almacenamiento y gestión de series temporales en tiempo real y de alto volumen",
+      ""
+     ]
+    ],
+    "rol": "mencionado",
+    "c": "D3 §1.3"
+   },
+   {
+    "fabricante": "MathWorks",
+    "inferido": true,
+    "producto": "Matlab",
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "rol": "preferido",
+    "c": "D3 §2.9"
+   },
+   {
+    "fabricante": "Aptech Systems",
+    "inferido": true,
+    "producto": "Gauss",
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "rol": "preferido",
+    "c": "D3 §2.9"
+   },
+   {
+    "fabricante": "OxMetrics",
+    "inferido": true,
+    "producto": "Ox metrics",
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "rol": "preferido",
+    "c": "D3 §2.9"
+   },
+   {
+    "fabricante": "Adobe",
+    "inferido": true,
+    "producto": "Adobe InDesign",
+    "tipo": "software_aplicacion",
+    "familia": "web_portales_contenidos",
+    "rol": "exigido",
+    "c": "D3 §2.3; §2.9"
+   },
+   {
+    "producto": "LaTeX",
+    "tipo": "software_aplicacion",
+    "familia": "web_portales_contenidos",
+    "rol": "exigido",
+    "c": "D3 §2.9"
+   },
+   {
+    "producto": "Scientific WorkPlace",
+    "tipo": "software_aplicacion",
+    "familia": "web_portales_contenidos",
+    "rol": "o_equivalente",
+    "c": "D3 §2.9"
+   }
+  ],
+  "seguridad": {
+   "ia": false
+  },
+  "otros": [
+   [
+    "El contrato se divide en 3 contratos de 12 meses cada uno; la renovación depende de las restricciones presupuestarias y la satisfacción con la calidad del servicio",
+    "D3 §2.5"
+   ],
+   [
+    "La fecha de inicio de ejecución es 3/01/2017",
+    "D3 §2.5"
+   ],
+   [
+    "Acceder al entorno informático de Eurostat requiere firmar una convención de seguridad que puede tardar hasta 2 meses",
+    "D3 §2.9"
+   ],
+   [
+    "El lugar de trabajo será el domicilio habitual del contratista, salvo indicación en §2.9",
+    "D3 §3.1"
+   ],
+   [
+    "Se exigen reuniones: kick-off en Luxemburgo, reuniones trimestrales de progreso y reunión final a los 11 meses",
+    "D3 §2.4"
+   ],
+   [
+    "Eurostat puede solicitar la implementación del sistema EMAS durante la ejecución del contrato",
+    "D3 §4.4.4"
+   ],
+   [
+    "La publicación Eurostatistics tiene aproximadamente 90 páginas mensuales y se entrega en Adobe InDesign y PDF",
+    "D3 §2.3"
+   ],
+   [
+    "La oferta económica debe cubrir todos los costes, incluidos viajes y overheads; no se admiten costes variables reembolsables",
+    "D3 §4.4.5"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "La documentación no fija un importe de facturación mínima; solo se pide el conjunto completo de cuentas anuales de los dos últimos años."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 28272,
+  "output_tokens": 1862,
+  "usd": 0.00146,
+  "usd_lista": 0.00086,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 1841,
+   "out": 67
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 15,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

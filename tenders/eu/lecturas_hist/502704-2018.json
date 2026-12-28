@@ -1,0 +1,383 @@
+{
+ "n": "502704-2018",
+ "version_metodo": "v2.5",
+ "ft_id": "4186",
+ "titulo": "Poland-Warsaw: Purchase of the Transportation Network Spatial Vector Data along the EU external borders",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "4186_53530_EN-Inviatation to tender_OP_1262_2018_RS_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1763,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "4186_53525_EN-Annex II_Terms of Reference_OP_1262_2018_RS_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 4877,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "4186_53524_EN-Annex I_Tender specifications_OP_1262_2018_RS_ENG_V1.pdf",
+   "tipo": "Other Document",
+   "tokens": 6888,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "4186_53526_EN-Annex IV_Financial proposal_OP_1262_2018_RS_ENG_V1.pdf",
+   "tipo": "Price Schedule",
+   "tokens": 106,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "4186_53529_EN-Annex VII_declaration on honour_OP_1262_2018_RS_ENG_V1.pdf",
+   "plantilla"
+  ],
+  [
+   "4186_53528_EN-Annex VI_Tender Submission Form_OP_1262_2018_RS_ENG_V1.pdf",
+   "plantilla"
+  ],
+  [
+   "4186_53527_EN-Annex V_draft contract_OP_1262_2018_RS_ENG_V1.pdf",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 16013,
+ "tokens_etapa1_est": 2838,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "datos_analitica_ia",
+   "motivo": "El objeto principal es el suministro de datos vectoriales geoespaciales y una base de datos de red de transporte, un entregable de datos digitales.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Compra de un conjunto de datos vectoriales de red de transporte (carreteras, ferrocarriles y conexiones de ferry) de alta resolución para las fronteras exteriores de la UE. Se destina a análisis GIS, evaluación de riesgos, vigilancia y visualización en los sistemas de Frontex.",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "beneficiario": "Frontex",
+   "lugar": "Fronteras exteriores de la UE",
+   "volumen": [
+    {
+     "concepto": "set de Transportation Network Spatial Vector Data",
+     "cantidad": 1,
+     "c": "D4"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 300000,
+   "moneda": "EUR",
+   "forma": "contrato_directo",
+   "max_adjudicatarios": 1,
+   "precio": "precio_fijo",
+   "forma_texto": "The envisaged contract is a service lump sum contract",
+   "c": "D3 II.1.2; METADATOS valor_ted"
+  },
+  "contexto": {
+   "organo": "Frontex (European Border and Coast Guard Agency)",
+   "unidad": "Procurement Sector",
+   "nivel": "contrato_aislado",
+   "c": "D1 p.1; D3 I.1, II.1.2"
+  },
+  "seleccion": {
+   "facturacion": 800000,
+   "anios": 3,
+   "referencias": {
+    "numero": 3,
+    "importe": 150000,
+    "anios": 3,
+    "texto": "list of similar contracts in scope and volume of the net value above 150,000 EUR each performed in the last three years; at least three reference letters required"
+   },
+   "c": "D3 III.2.1, III.2.2"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 45,
+   "precio": 55,
+   "pesos_en_reapertura": false,
+   "umbral_criterio": 9,
+   "subcriterios": [
+    {
+     "nombre": "Age of data by category more recent than 1 January 2016",
+     "puntos": 15,
+     "umbral": 9
+    },
+    {
+     "nombre": "Completeness of attributes",
+     "puntos": 15,
+     "umbral": 9
+    },
+    {
+     "nombre": "Total Km of data by category",
+     "puntos": 10
+    },
+    {
+     "nombre": "Network Dataset created and built",
+     "puntos": 5
+    }
+   ],
+   "formula_precio": "Individual Financial Score = (lowest price offer / price of the tender being considered) x 55",
+   "c": "D3 III.4, III.4.1, III.4.2"
+  },
+  "ejecucion": {
+   "idioma": "English transliteration for non-Latin characters; UTF-8",
+   "sla": "Quality data report based on ISO 19115; acceptance by Frontex Project Manager",
+   "subcontratacion": true,
+   "c": "D2 §1.2.1.4, §1.2.2, §1.4; D3 I.6"
+  },
+  "productos": [
+   {
+    "producto": "Transportation Network Spatial Vector Data",
+    "tipo": "otro",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "contenido",
+      "Roads, historical traffic data, railways, ferry connections",
+      ""
+     ],
+     [
+      "cobertura",
+      "Europe continent including 25 km buffer outside EU external land border",
+      ""
+     ],
+     [
+      "escala",
+      "1:5 000 or more detailed",
+      ""
+     ],
+     [
+      "precisión horizontal absoluta",
+      "5",
+      "m"
+     ],
+     [
+      "sistema de coordenadas",
+      "ETRS89 or WGS84",
+      ""
+     ],
+     [
+      "formato de entrega",
+      "ESRI File Geodatabase with Network Dataset created and built; Mobile Map Package (MMPK)",
+      ""
+     ],
+     [
+      "metadatos",
+      "XML compliant with ISO 19115",
+      ""
+     ],
+     [
+      "antigüedad máxima",
+      "at least 60% of source data more recent than 1 January 2016",
+      ""
+     ],
+     [
+      "atributos viales mínimos",
+      "length, name, road/route number, functional road class, one way, direction of traffic flow, manoeuvres, trucking restrictions, speed class, average driving travel time, historical travel time speeds, surface type, construction status, ferry connections, public road, special restrictions, vehicle type-specific restrictions",
+      ""
+     ],
+     [
+      "atributos ferroviarios",
+      "length, official railway name/number, railway type, construction information",
+      ""
+     ],
+     [
+      "atributos ferry",
+      "length, connection name or number, allowed vehicles or passengers only",
+      ""
+     ],
+     [
+      "histórico de tráfico",
+      "by day of the week and time of day in 15 minutes time bins",
+      ""
+     ],
+     [
+      "topología",
+      "free of topological errors; endpoints of adjacent polylines coincident if connected on the ground",
+      ""
+     ],
+     [
+      "red de análisis",
+      "quickest, shortest, optimal route; service areas; closest facilities; multi-vehicle routing; location allocation; origin destination matrices",
+      ""
+     ],
+     [
+      "derechos de redistribución",
+      "static and dynamic electronic maps; GIS feature services; GIS map services; geoprocessing network analysis services; editing by indefinite Frontex staff; hardcopy renditions; interactive products",
+      ""
+     ]
+    ],
+    "normas": [
+     "ISO 19115",
+     "MGCP TRD4 v4.0 (advisable)"
+    ],
+    "cantidad": 1,
+    "unidad": "set",
+    "rol": "exigido",
+    "c": "D2 §1.2; D4"
+   },
+   {
+    "fabricante": "ESRI",
+    "producto": "ArcGIS Desktop",
+    "modelo": "10.5.1",
+    "version": "10.5.1",
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "uso",
+      "displaying and routing",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §1.2.1.5"
+   },
+   {
+    "fabricante": "ESRI",
+    "producto": "ArcGIS Pro",
+    "modelo": "2.2",
+    "version": "2.2",
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "uso",
+      "displaying and routing",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §1.2.1.5"
+   },
+   {
+    "fabricante": "ESRI",
+    "producto": "ArcGIS Enterprise",
+    "modelo": "10.5.1",
+    "version": "10.5.1",
+    "tipo": "software_sistema",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "Network Analyst extension",
+      "enabled",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §1.2.1.5"
+   },
+   {
+    "fabricante": "ESRI",
+    "inferido": true,
+    "producto": "Network Analyst",
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "función",
+      "network analysis and routing",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §1.2.1.5"
+   },
+   {
+    "fabricante": "ESRI",
+    "producto": "ArcGIS Server",
+    "tipo": "software_sistema",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "servicio",
+      "geoprocessing routing service",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §1.2.1.5"
+   },
+   {
+    "fabricante": "ESRI",
+    "producto": "ArcGIS API for Silverlight",
+    "tipo": "herramienta_desarrollo",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "uso",
+      "aplicaciones principales de Frontex",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D3 I.1"
+   }
+  ],
+  "otros": [
+   [
+    "Contrato de servicio a tanto alzado (lump sum)",
+    "D3 II.1.2"
+   ],
+   [
+    "Entrega en 20 semanas desde la entrada en vigor",
+    "D2 §1.3; D3 II.1.3"
+   ],
+   [
+    "Subcontratación permitida con identificación de subcontratistas y alcance",
+    "D3 I.6"
+   ],
+   [
+    "Cobertura: Europa continental y buffer de 25 km fuera de la frontera terrestre exterior de la UE",
+    "D2 §1.2.1.2"
+   ],
+   [
+    "Al menos 60% de los datos fuente deben ser posteriores al 1 de enero de 2016",
+    "D2 §1.2.1.8"
+   ],
+   [
+    "Derechos mínimos de redistribución exigidos por Frontex",
+    "D2 §1.2.1.9"
+   ],
+   [
+    "Informe de calidad de datos basado en ISO 19115",
+    "D2 §1.2.2"
+   ],
+   [
+    "Elegibilidad limitada a licitadores registrados en la UE y países asociados Schengen",
+    "D3 I.3"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "No hay lotes definidos; la mención a 'each lot' es genérica.",
+   "El importe 300000 procede de metadatos TED, no de los documentos.",
+   "La duración se expresa en 20 semanas, no en meses.",
+   "Familia asignada por aproximación: es compra de datos geoespaciales, no desarrollo de software.",
+   "No se especifican perfiles ni tarifas."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 18270,
+  "output_tokens": 15504,
+  "usd": 0.00282,
+  "etapa1": {
+   "in": 2644,
+   "out": 390
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 72,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

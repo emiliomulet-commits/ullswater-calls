@@ -1,0 +1,411 @@
+{
+ "n": "278241-2017",
+ "version_metodo": "v2.5",
+ "ft_id": "2563",
+ "titulo": "Luxembourg-Luxembourg: Maintenance and development of the PPP database and related tools",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "2563_32210_EN-ESTATC2017021_Invitation to tender_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1458,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "2563_33295_EN-ESTATC2017021_Tender specifications v1_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 19958,
+   "recortado": true
+  },
+  {
+   "doc": "D3",
+   "fichero": "2563_32212_EN-ESTATC2017021_Annexes_Tender specifications_ENG_V1.docx",
+   "tipo": "Annexes",
+   "tokens": 7211,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "2563_32211_EN-ESTATC2017021_Tender specifications_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 16325,
+   "recortado": true
+  }
+ ],
+ "saltados": [
+  [
+   "2563_32213_EN-ESTATC2017021_Draft contract_ENG_V1.pdf",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 47329,
+ "tokens_etapa1_est": 2799,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "datos_analitica_ia",
+   "motivo": "El objeto es el mantenimiento y desarrollo de una base de datos y herramientas informáticas (Java, web, helpdesk) para el cálculo de paridades de poder adquisitivo.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Mantenimiento y desarrollo de la base de datos de Paridades de Poder Adquisitivo (PPP) de Eurostat y sus herramientas asociadas, incluyendo un helpdesk para usuarios. El contrato cubre mantenimiento, nuevas versiones, mejoras funcionales y soporte a los usuarios de las herramientas PPP de 37 países.",
+   "modalidad": "servicios",
+   "familia": "desarrollo_aplicaciones",
+   "subfamilias": [
+    "soporte_usuarios"
+   ],
+   "beneficiario": "Eurostat",
+   "lugar": "Lugar habitual del contratista; reuniones en Luxemburgo",
+   "volumen": [
+    {
+     "concepto": "volumen total de trabajo",
+     "cantidad": 4.6,
+     "c": "D2 §2.2"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 470000,
+   "moneda": "EUR",
+   "forma": "contrato_directo",
+   "precio": "precio_fijo",
+   "meses": 48,
+   "renovaciones": 3,
+   "meses_renovacion": 12,
+   "meses_max": 48,
+   "forma_texto": "divided into 4 contracts (original + up to 3 optional renewal)",
+   "c": "D2 §2.2, §2.5, §4.4.5"
+  },
+  "contexto": {
+   "organo": "European Commission, Eurostat",
+   "unidad": "Directorate C: National Accounts, Prices and Key Indicators; Unit C.4: Price statistics; Purchasing Power Parities. Housing statistics",
+   "nivel": "contrato_aislado",
+   "c": "D2 portada, §2.5"
+  },
+  "seleccion": {
+   "referencias": {
+    "anios": 3,
+    "texto": "lista de los principales servicios prestados en los últimos tres años, con importes, fechas y destinatarios"
+   },
+   "equipo": "CV de todo el personal implicado directamente, incluidos subcontratistas, con cualificaciones, experiencia e idiomas",
+   "c": "D2 §4.4.3"
+  },
+  "adjudicacion": {
+   "subcriterios": [
+    {
+     "nombre": "Technical approach and methodology",
+     "puntos": 40
+    },
+    {
+     "nombre": "Work plan and timetable - overall planning",
+     "puntos": 15
+    }
+   ],
+   "c": "D2 §4.5.3"
+  },
+  "ejecucion": {
+   "presencia": false,
+   "horario": "Office hours from 8H00 to 18H00",
+   "guardias_24x7": false,
+   "idioma": "English",
+   "sla": "reaction within 24 hours",
+   "subcontratacion": true,
+   "c": "D2 §2.3, §2.9, §3.1"
+  },
+  "productos": [
+   {
+    "fabricante": "Oracle",
+    "producto": "Oracle Database",
+    "modelo": "10",
+    "tipo": "base_datos",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "tipo",
+      "relacional",
+      ""
+     ],
+     [
+      "versión",
+      "10",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §2.1.1"
+   },
+   {
+    "producto": "PPP database",
+    "tipo": "base_datos",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "desarrollado con",
+      "Java",
+      ""
+     ],
+     [
+      "módulos de cálculo y gestión de datos",
+      "Oracle PL/SQL",
+      ""
+     ],
+     [
+      "alojamiento",
+      "Commission servers",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §2.1.1, §2.1.2"
+   },
+   {
+    "producto": "Item List Management Tool (ILMT)",
+    "tipo": "software_aplicacion",
+    "familia": "desarrollo_aplicaciones",
+    "specs": [
+     [
+      "tipo",
+      "web application",
+      ""
+     ],
+     [
+      "funciones",
+      "creación de listas, pre-encuestas, listas borrador y finales, traducción",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §2.1.1"
+   },
+   {
+    "producto": "Data Entry Tool (DET)",
+    "tipo": "software_aplicacion",
+    "familia": "desarrollo_aplicaciones",
+    "specs": [
+     [
+      "tipo",
+      "off-line Java application",
+      ""
+     ],
+     [
+      "funciones",
+      "entrada y validación de precios; comunicación con ILMT",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §2.1.1"
+   },
+   {
+    "producto": "Validation Tool (VT)",
+    "tipo": "software_aplicacion",
+    "familia": "desarrollo_aplicaciones",
+    "specs": [
+     [
+      "tipo",
+      "web application",
+      ""
+     ],
+     [
+      "funciones",
+      "visualización y validación de observaciones de precios; Quaranta Tables; comunicación con países",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §2.1.1"
+   },
+   {
+    "producto": "Aggregation Tool (AT)",
+    "tipo": "software_aplicacion",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "tipo",
+      "web application",
+      ""
+     ],
+     [
+      "funciones",
+      "agregación de resultados de encuestas a categorías analíticas hasta PIB; salidas para base de difusión",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §2.1.1"
+   },
+   {
+    "producto": "National account tool",
+    "tipo": "software_aplicacion",
+    "familia": "desarrollo_aplicaciones",
+    "specs": [
+     [
+      "tipo",
+      "web application",
+      ""
+     ],
+     [
+      "funciones",
+      "entrada y validación de datos de cuentas nacionales",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §2.1.1"
+   },
+   {
+    "producto": "Auxiliary tool",
+    "tipo": "software_aplicacion",
+    "familia": "desarrollo_aplicaciones",
+    "specs": [
+     [
+      "tipo",
+      "web application",
+      ""
+     ],
+     [
+      "funciones",
+      "entrada y validación de población, tipos de cambio y deflactores",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §2.1.1"
+   },
+   {
+    "producto": "Metadata Editing Tool (MET)",
+    "tipo": "software_aplicacion",
+    "familia": "desarrollo_aplicaciones",
+    "specs": [
+     [
+      "tipo",
+      "web application",
+      ""
+     ],
+     [
+      "funciones",
+      "reporting y edición de Survey Reports y otros metadatos",
+      ""
+     ],
+     [
+      "estado",
+      "en desarrollo; se finalizará durante el contrato",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §1.3, §2.1.1"
+   },
+   {
+    "producto": "eDAMIS",
+    "tipo": "software_aplicacion",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "función",
+      "Single Entry Point para transmisión segura de datos",
+      ""
+     ],
+     [
+      "estándar",
+      "SDMX-ML",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §2.1.1"
+   },
+   {
+    "producto": "CIRCABC",
+    "tipo": "software_aplicacion",
+    "familia": "web_portales_contenidos",
+    "specs": [
+     [
+      "función",
+      "espacios de trabajo colaborativos para compartir inventarios y survey reports",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §2.1.1"
+   },
+   {
+    "producto": "CITnet",
+    "tipo": "software_aplicacion",
+    "familia": "soporte_usuarios",
+    "specs": [
+     [
+      "uso",
+      "helpdesk actual de los usuarios de las herramientas PPP",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §2.3"
+   }
+  ],
+  "seguridad": {
+   "cloud": "Commission servers",
+   "ia": false
+  },
+  "otros": [
+   [
+    "Inicio de ejecución: 1 de abril de 2018",
+    "D2 §2.5"
+   ],
+   [
+    "4 contratos de 12 meses (original + hasta 3 renovaciones opcionales)",
+    "D2 §2.5"
+   ],
+   [
+    "Reuniones trimestrales de progreso en Luxemburgo",
+    "D2 §2.4"
+   ],
+   [
+    "Helpdesk en inglés, horario 8:00-18:00, reacción en 24 horas",
+    "D2 §2.3"
+   ],
+   [
+    "Precio fijo global sin costes variables reembolsables",
+    "D2 §4.4.5"
+   ],
+   [
+    "No se admiten variantes",
+    "D2 §3.1"
+   ],
+   [
+    "Acceso al entorno seguro puede tardar hasta 2 meses",
+    "D2 §2.9"
+   ],
+   [
+    "Oferta en papel: 1 original, 4 copias y 1 USB",
+    "D1 §3"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "No consta la ponderación completa precio/calidad ni la fórmula de precio en el extracto de D2 §4.5.3.",
+   "No se especifica facturación mínima ni número mínimo de perfiles.",
+   "No hay lotes en los documentos; se trata de un contrato único.",
+   "No se indica un nivel formal de habilitación de seguridad, solo convenios de acceso."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 43292,
+  "output_tokens": 10069,
+  "usd": 0.00246,
+  "etapa1": {
+   "in": 2695,
+   "out": 73
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 2816,
+  "segundos": 93,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

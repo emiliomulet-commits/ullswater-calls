@@ -1,0 +1,585 @@
+{
+ "n": "634263-2021",
+ "version_metodo": "v2.5",
+ "ft_id": "9802",
+ "titulo": "Austria-Vienna: Web Application Hosting Services",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "9802_124252_EN-Q&A-II_Answers to question 2 incl. Network Diagram and Drupal licences_ENG_V1.pdf",
+   "tipo": "Other Document",
+   "tokens": 817,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "9802_123795_EN-Q&A-I_Answers to questions 1,3 and 4 incl. Tables_ENG_V1.pdf",
+   "tipo": "Other Document",
+   "tokens": 1567,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "9802_121909_EN-Invitation Letter_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1373,
+   "recortado": true
+  },
+  {
+   "doc": "D4",
+   "fichero": "9802_121920_EN-Annex A_Part 1-Administrative Specifications_F-SE-21-T02_updated final_ENG_V1.pdf",
+   "tipo": "Tender specifications",
+   "tokens": 13938,
+   "recortado": false
+  },
+  {
+   "doc": "D5",
+   "fichero": "9802_121911_EN-Annex A_Part 2-Technical Specifications_F-SE-21-T02_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 10282,
+   "recortado": false
+  },
+  {
+   "doc": "D6",
+   "fichero": "9802_121922_EN-Annex C  Form 11 - Financial offer form_ENG_V1.xlsx",
+   "tipo": "Price Schedule",
+   "tokens": 1260,
+   "recortado": false
+  },
+  {
+   "doc": "D7",
+   "fichero": "9802_121921_EN-Annex C - Standard Submission Form_ENG_V1.docx",
+   "tipo": "Other Document",
+   "tokens": 837,
+   "recortado": true
+  }
+ ],
+ "saltados": [
+  [
+   "9802_121912_EN-Annex B - Framework service contract_F-SE-21-T02_ENG_V1.pdf",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 32625,
+ "tokens_etapa1_est": 1992,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "cloud_alojamiento",
+   "motivo": "El objeto principal es la prestación de servicios gestionados de alojamiento de aplicaciones web, con backups, logs y virtualización.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Servicios de alojamiento de aplicaciones web para la FRA, incluyendo producción y staging, backup, seguridad y soporte. Se contrata mediante contratos marco en cascada con hasta tres contratistas.",
+   "modalidad": "servicios",
+   "familia": "cloud_alojamiento",
+   "subfamilias": [
+    "hosting_aplicaciones_web"
+   ],
+   "beneficiario": "FRA",
+   "lugar": "Vienna, Austria",
+   "volumen": [
+    {
+     "concepto": "máquinas virtuales actuales",
+     "cantidad": 18,
+     "c": "D5 §4.1"
+    },
+    {
+     "concepto": "disco total actual (TB)",
+     "cantidad": 1.1,
+     "c": "D5 §5.3.1"
+    },
+    {
+     "concepto": "RAM total actual (GB)",
+     "cantidad": 107,
+     "c": "D5 §5.3.1"
+    },
+    {
+     "concepto": "páginas vistas en noviembre de 2021",
+     "cantidad": 1300000,
+     "c": "D5 §5.3.1"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 220000,
+   "moneda": "EUR",
+   "ampliacion_pct": 50,
+   "forma": "marco_cascada",
+   "max_adjudicatarios": 3,
+   "precio": "mixto",
+   "meses": 12,
+   "renovaciones": 3,
+   "meses_renovacion": 12,
+   "meses_max": 48,
+   "forma_texto": "multiple framework contracts in cascade",
+   "c": "D4 §1.6-1.8"
+  },
+  "contexto": {
+   "organo": "European Union Agency for Fundamental Rights (FRA)",
+   "unidad": "FRA",
+   "en_nombre_de": "FRA",
+   "nivel": "crea_marco",
+   "tipo_marco": "cascada",
+   "relacionadas": [
+    "F-SE-21-T02"
+   ],
+   "c": "D3; D4 §1.1, §1.6"
+  },
+  "seleccion": {
+   "facturacion": 100000,
+   "anios": 2,
+   "referencias": {
+    "numero": 3,
+    "importe": 25000,
+    "anios": 5,
+    "texto": "Al menos tres proyectos similares en el ámbito de servicios web, completados en los últimos cinco años, con importe mínimo de 25.000 EUR cada uno"
+   },
+   "equipo": "Project Manager; Database Administrator; Web Application Administrator",
+   "c": "D4 §3.3.2, §3.3.3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 60,
+   "precio": 40,
+   "pesos_en_reapertura": false,
+   "umbral_total": 60,
+   "umbral_criterio": 50,
+   "subcriterios": [
+    {
+     "nombre": "A1. Minimum hardware and software infrastructure requirements",
+     "puntos": 10,
+     "umbral": 50
+    },
+    {
+     "nombre": "A2. Organisation of hosting operations",
+     "puntos": 40,
+     "umbral": 50
+    },
+    {
+     "nombre": "B. Back-ups",
+     "puntos": 15,
+     "umbral": 50
+    },
+    {
+     "nombre": "C. Security and data protection",
+     "puntos": 20,
+     "umbral": 50
+    },
+    {
+     "nombre": "D. Take-over and hand-over",
+     "puntos": 15,
+     "umbral": 50
+    }
+   ],
+   "formula_precio": "financial score for tender X = (lowest price / price of tender X) * 100",
+   "c": "D4 §3.5, §3.6"
+  },
+  "perfiles": [
+   {
+    "original": "Project Manager",
+    "norm": "jefe_proyecto",
+    "anios": 8,
+    "titulacion": "University degree in a relevant discipline such as IT, technology management or similar, or secondary education followed by a minimum of 8 years of relevant professional experience",
+    "idiomas": [
+     "English C1"
+    ],
+    "cantidad": 1,
+    "c": "D5 §7.1"
+   },
+   {
+    "original": "Database Administrator",
+    "norm": "administrador_bd",
+    "anios": 7,
+    "titulacion": "University degree in a relevant discipline such as IT, technology management or similar, or secondary education followed by a minimum of 7 years of relevant professional experience",
+    "idiomas": [
+     "English B2"
+    ],
+    "cantidad": 1,
+    "c": "D5 §7.2"
+   },
+   {
+    "original": "Web Application Administrator",
+    "norm": "administrador_sistemas",
+    "anios": 7,
+    "titulacion": "University degree in a relevant discipline such as IT, technology management or similar, or secondary education followed by a minimum of 7 years of relevant professional experience",
+    "idiomas": [
+     "English B2"
+    ],
+    "cantidad": 1,
+    "c": "D5 §7.3"
+   }
+  ],
+  "ejecucion": {
+   "presencia": true,
+   "horario": "24x7 para disponibilidad; horario laboral 08:30-17:30 CET para cambios",
+   "guardias_24x7": true,
+   "idioma": "English",
+   "sla": "Disponibilidad 99.8%-99.999%; tiempo de respuesta <5 s; disponibilidad del servidor 98%-99.95%; restauración crítica 90% en 1 hora",
+   "subcontratacion": true,
+   "c": "D5 §5.2; D4 §2.4"
+  },
+  "productos": [
+   {
+    "producto": "Drupal",
+    "version": "9.2.9",
+    "tipo": "software_aplicacion",
+    "familia": "CMS",
+    "specs": [
+     [
+      "versión",
+      "9.2.9",
+      ""
+     ],
+     [
+      "función",
+      "gestión de contenido",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "licencia": "open source",
+    "c": "D2 §4.3; D5 §4.1"
+   },
+   {
+    "producto": "Moodle",
+    "version": "3.9.2",
+    "tipo": "software_aplicacion",
+    "familia": "e-learning",
+    "specs": [
+     [
+      "versión",
+      "3.9.2",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "licencia": "open source",
+    "c": "D2 §4.3; D5 §4.1"
+   },
+   {
+    "producto": "Matomo",
+    "version": "3.11.0",
+    "tipo": "software_aplicacion",
+    "familia": "estadísticas web",
+    "specs": [
+     [
+      "versión",
+      "3.11.0",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "licencia": "open source",
+    "c": "D2 §4.3; D5 §4.1"
+   },
+   {
+    "producto": "LimeSurvey",
+    "version": "3.27.19",
+    "tipo": "software_aplicacion",
+    "familia": "encuestas",
+    "specs": [
+     [
+      "versión",
+      "3.27.19",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "licencia": "open source",
+    "c": "D2 §4.3; D5 §4.1"
+   },
+   {
+    "producto": "SuiteCRM",
+    "version": "7.11.23",
+    "tipo": "software_aplicacion",
+    "familia": "CRM",
+    "specs": [
+     [
+      "versión",
+      "7.11.23",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "licencia": "open source",
+    "c": "D2 §4.3; D5 §4.1"
+   },
+   {
+    "producto": "MySQL/MariaDB",
+    "version": "5.6.40 / 10.3.31",
+    "tipo": "base_datos",
+    "familia": "base de datos",
+    "specs": [
+     [
+      "versión MySQL",
+      "5.6.40",
+      ""
+     ],
+     [
+      "versión MariaDB",
+      "10.3.31",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "licencia": "open source",
+    "c": "D2 Tabla 2; D5 §4.2"
+   },
+   {
+    "producto": "Apache",
+    "tipo": "software_sistema",
+    "familia": "servidor web",
+    "specs": [
+     [
+      "función",
+      "servidor web",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "licencia": "open source",
+    "c": "D5 §4.2"
+   },
+   {
+    "producto": "Linux",
+    "version": "Debian 10.11 / CentOS 7.9",
+    "tipo": "software_sistema",
+    "familia": "sistema operativo",
+    "specs": [
+     [
+      "distribuciones",
+      "Debian 10.11; CentOS 7.9",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "licencia": "open source",
+    "c": "D2 Tabla 2; D5 §4.2"
+   },
+   {
+    "producto": "PHP",
+    "version": "7.4.27",
+    "tipo": "software_sistema",
+    "familia": "lenguaje de programación",
+    "specs": [
+     [
+      "versión",
+      "7.4.27",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "licencia": "open source",
+    "c": "D2 Tabla 2; D5 §4.2"
+   },
+   {
+    "producto": "Varnish",
+    "version": "4.0.5 / 6.1.1",
+    "tipo": "software_sistema",
+    "familia": "caché web",
+    "specs": [
+     [
+      "versión",
+      "4.0.5 / 6.1.1",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "licencia": "open source",
+    "c": "D2 Tabla 2; D5 §4.2"
+   },
+   {
+    "producto": "Elastic Search",
+    "version": "6.8.22 / 6.7.2",
+    "tipo": "software_sistema",
+    "familia": "motor de búsqueda",
+    "specs": [
+     [
+      "versión",
+      "6.8.22 / 6.7.2",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "licencia": "open source",
+    "c": "D2 Tabla 2; D5 §4.2"
+   },
+   {
+    "producto": "R",
+    "tipo": "software_sistema",
+    "familia": "análisis estadístico",
+    "specs": [
+     [
+      "función",
+      "lenguaje estadístico",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "licencia": "open source",
+    "c": "D5 §4.2"
+   },
+   {
+    "producto": "Cairo",
+    "version": "1.8.10-2 or higher",
+    "tipo": "software_sistema",
+    "familia": "gráficos",
+    "specs": [
+     [
+      "versión mínima",
+      "1.8.10-2",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "licencia": "open source",
+    "c": "D5 §4.2"
+   },
+   {
+    "producto": "HOST-1",
+    "tipo": "servidor",
+    "familia": "hardware",
+    "specs": [
+     [
+      "CPU",
+      "16",
+      ""
+     ],
+     [
+      "RAM",
+      "128",
+      "GB"
+     ],
+     [
+      "disco",
+      "6 x 500 GB",
+      ""
+     ],
+     [
+      "capacidad",
+      "2",
+      "TB"
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 Tabla 1"
+   },
+   {
+    "producto": "HOST-2",
+    "tipo": "servidor",
+    "familia": "hardware",
+    "specs": [
+     [
+      "CPU",
+      "16",
+      ""
+     ],
+     [
+      "RAM",
+      "128",
+      "GB"
+     ],
+     [
+      "disco",
+      "6 x 500 GB",
+      ""
+     ],
+     [
+      "capacidad",
+      "2",
+      "TB"
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 Tabla 1"
+   },
+   {
+    "producto": "BACKUP SERVER",
+    "tipo": "backup",
+    "familia": "hardware",
+    "specs": [
+     [
+      "CPU",
+      "4",
+      ""
+     ],
+     [
+      "RAM",
+      "32",
+      "GB"
+     ],
+     [
+      "disco",
+      "12 x 4 TB",
+      ""
+     ],
+     [
+      "capacidad",
+      "24",
+      "TB"
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 Tabla 1"
+   }
+  ],
+  "seguridad": {
+   "cloud": "UE/EEE",
+   "restriccion_origen": "UE/EEE",
+   "c": "D5 §4.2"
+  },
+  "otros": [
+   [
+    "Contrato marco en cascada con hasta tres contratistas",
+    "D4 §1.6"
+   ],
+   [
+    "Duración inicial de 12 meses, renovable automáticamente 3 veces por 12 meses",
+    "D4 §1.8"
+   ],
+   [
+    "Techo del contrato marco: 220000 EUR",
+    "D4 §1.7"
+   ],
+   [
+    "Posible contratación de servicios similares hasta el 50% del techo inicial",
+    "D4 §1.7"
+   ],
+   [
+    "18 máquinas virtuales en uso para el sitio web y aplicaciones",
+    "D5 §4.1"
+   ],
+   [
+    "Disco total actual: 1.1 TB; RAM: 107 GB",
+    "D5 §5.3.1"
+   ],
+   [
+    "Tráfico de noviembre de 2021: 1.3 millones de páginas vistas",
+    "D5 §5.3.1"
+   ],
+   [
+    "Mayoría de software open source; el servicio de correo SMTP es proporcionado por la Agencia",
+    "D2 §4.3"
+   ]
+  ],
+  "confianza": "alta"
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 31490,
+  "output_tokens": 18376,
+  "usd": 0.00354,
+  "etapa1": {
+   "in": 1943,
+   "out": 267
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 3328,
+  "segundos": 81,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

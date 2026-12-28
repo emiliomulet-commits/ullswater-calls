@@ -1,0 +1,202 @@
+{
+ "n": "FT-4528",
+ "version_metodo": "v2.5.1",
+ "ft_id": "4528",
+ "titulo": "FL/TM19-RO",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "4528_57188_EN-Invitation_letter_TM19-RO_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1241,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "4528_57189_EN-Tender_Specifications_TM19-RO_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 10898,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "4528_58674_EN-Standard CV TM19_ENG_V1.doc",
+   "tipo": "Other Document",
+   "tokens": 600,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "4528_57439_EN-Draft _Contract_TM19_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "4528_57231_EN-Tender_Submission_Form_TM19-RO_ENG_V1.doc",
+   "plantilla"
+  ],
+  [
+   "4528_58283_EN-Corrigendum_Tender Specifications_TM19-RO_ENG_V1.pdf",
+   "version_antigua"
+  ],
+  [
+   "4528_59291_EN-Corrigendum No 2_Tender Specifications_TM19-RO_ENG_V1.pdf",
+   "version_antigua"
+  ],
+  [
+   "4528_59292_EN-Corrigendum_Invitation letter_TM19-RO_ENG_V1.pdf",
+   "version_antigua"
+  ]
+ ],
+ "tokens_entrada_est": 15066,
+ "tokens_etapa1_est": 2898,
+ "datos": {
+  "alcance": {
+   "clase_ti": "no_ti",
+   "familia_ti": null,
+   "motivo": "El objeto es un contrato marco de servicios de traducción de textos técnicos; el software y el portal solo se mencionan como herramientas o canales administrativos, no como entregable.",
+   "votos": [
+    "no_ti"
+   ],
+   "clase_etapa1": "no_ti",
+   "resuelto_en_etapa2": true,
+   "frontera": true
+  },
+  "objeto": {
+   "es": "Contratación de servicios de traducción de textos técnicos normalizados en el ámbito de la propiedad intelectual desde 22 lenguas de origen hacia el rumano. Se prevé la conclusión de contratos marco por lotes (uno por lengua de origen) con pedidos específicos posteriores.",
+   "modalidad": "servicios",
+   "familia": "soporte_usuarios",
+   "subfamilias": [],
+   "lugar": "Luxemburgo",
+   "lotes": [
+    {
+     "n": 1,
+     "titulo": "Lengua de origen (uno por cada una de las 22 lenguas)",
+     "es": "Traducción de textos técnicos normalizados de propiedad intelectual hacia el rumano",
+     "familia": "soporte_usuarios",
+     "c": "D2 §1.2"
+    }
+   ],
+   "volumen": [
+    {
+     "concepto": "archivos por semana (previsión)",
+     "cantidad": 1500,
+     "c": "D2 §1.6.2"
+    },
+    {
+     "concepto": "longitud media de un archivo en caracteres",
+     "cantidad": 500,
+     "c": "D2 §1.6.2"
+    }
+   ]
+  },
+  "valor": {
+   "moneda": "EUR",
+   "forma": "marco_otro",
+   "precio": "precios_unitarios",
+   "meses": 12,
+   "renovaciones": 3,
+   "meses_renovacion": 12,
+   "meses_max": 48,
+   "forma_texto": "framework contracts for the translation of standardised technical texts",
+   "c": "D2 §1.4, §1.5"
+  },
+  "contexto": {
+   "organo": "Centre de Traduction des Organes de l'Union Européenne (CdT)",
+   "unidad": "Legal Affairs Section",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "c": "D1; D2 §1.4"
+  },
+  "seleccion": {
+   "referencias": {
+    "numero": 0,
+    "texto": "experiencia de traducción equivalente a 15000 páginas en propiedad intelectual hacia la lengua destino",
+    "c": "D2 §3.2.4"
+   },
+   "equipo": "capacidad mínima diaria por lengua: EN 32, DE 16, ES/FR/IT/NL/PL 8, resto 4 páginas/día; mínimo 12 lotes",
+   "c": "D2 §3.2.3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 70,
+   "precio": 30,
+   "umbral_total": 60,
+   "subcriterios": [
+    {
+     "nombre": "Experiencia y cualificación del equipo; procedimientos de control de calidad y métodos de trabajo",
+     "puntos": 45
+    },
+    {
+     "nombre": "Capacidad de traducción y amplitud de cobertura lingüística",
+     "puntos": 25
+    },
+    {
+     "nombre": "Competencia técnica: equipamiento (hardware) y herramientas de traducción (memorias, bases terminológicas)",
+     "puntos": 30
+    }
+   ],
+   "formula_precio": "[(NQ * 0.7) + (NP * 0.3)] * 100",
+   "c": "D2 §3.3, §4"
+  },
+  "ejecucion": {
+   "presencia": false,
+   "idioma": "rumano",
+   "sla": "plazo de entrega de 3 a 5 días laborables desde el envío de archivos",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "producto": "software de traducción asistida por ordenador (CAT) y memoria de traducción",
+    "tipo": "herramienta_desarrollo",
+    "rol": "entorno_actual",
+    "c": "D2 §1.6.4"
+   }
+  ],
+  "seguridad": {
+   "ia": false
+  },
+  "otros": [
+   [
+    "El CdT proporciona el software de traducción y formación inicial y help-desk",
+    "D2 §1.6.4"
+   ],
+   [
+    "Se permite lengua pivote para la traducción",
+    "D2 §1.2"
+   ],
+   [
+    "Facturación electrónica prevista en el futuro",
+    "D2 §1.6.6"
+   ],
+   [
+    "Precio por página estándar de 1500 caracteres sin espacios",
+    "D2 §1.6.6"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "La licitación es de servicios de traducción, no de TI; clase_dudosa probablemente no_ti.",
+   "No se especifican importes ni valores del contrato."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 18113,
+  "output_tokens": 1158,
+  "usd": 0.00093,
+  "usd_lista": 0.00055,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 2821,
+   "out": 64
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 12,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

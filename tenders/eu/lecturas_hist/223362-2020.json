@@ -1,0 +1,227 @@
+{
+ "n": "223362-2020",
+ "version_metodo": "v2.5.1",
+ "ft_id": "6385",
+ "titulo": "Portugal-Lisbon: Procurement of Supplementary SAT-AIS Data Services",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "6385_79402_EN-01 - Invitation to tender_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 0,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "6385_79391_EN-04 - Tender Specifications Appendix II - STAR Streaming Ecosystem Interface Guide_ENG_V1.pdf",
+   "tipo": "Annexes",
+   "tokens": 20045,
+   "recortado": true
+  },
+  {
+   "doc": "D3",
+   "fichero": "6385_79386_EN-02 - Tender Specifications_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 16393,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "6385_79397_EN-08 - Statement of Subcontracting_joint offer_ENG_V1.pdf",
+   "tipo": "Other Document",
+   "tokens": 482,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "6385_79396_EN-07 - Tenderer’s Check list_ENG_V1.pdf",
+   "plantilla"
+  ],
+  [
+   "6385_79395_EN-06 - Draft Framework Service Contract_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "6385_79389_EN-03 - Tender Specification Appendix I - e-submission guidelines_ENG_V1.pdf",
+   "plantilla"
+  ],
+  [
+   "05 - Tender Specifications Appendix III - data sample file.csv",
+   "sin_texto"
+  ]
+ ],
+ "tokens_entrada_est": 39342,
+ "tokens_etapa1_est": 3086,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "datos_analitica_ia",
+   "motivo": "El objeto es la prestación de servicios de datos SAT-AIS con infraestructura de procesamiento, Kafka, bases de datos y portal web, lo que constituye un servicio TI nuclear de datos.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Contratación de un feed global complementario de datos SAT-AIS en tiempo real (y licencia de datos históricos) para servir de respaldo y complementar los flujos SAT-AIS que procesa EMSA. Incluye soporte técnico: puesta en marcha, pruebas, validación, mantenimiento y reporting.",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "subfamilias": [
+    "infraestructura_operaciones"
+   ],
+   "beneficiario": "EMSA y usuarios (autoridades UE/EFTA, instituciones UE, países candidatos y ENP)",
+   "lugar": "Lisboa (Portugal)",
+   "volumen": [
+    {
+     "concepto": "Cobertura global: latitud -90 a 90, longitud -180 a 180",
+     "cantidad": 1,
+     "c": "D3 §2.1.5"
+    },
+    {
+     "concepto": "Tipos de mensaje AIS sin restricción",
+     "cantidad": 27,
+     "c": "D3 §2.2.4"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 2025000,
+   "moneda": "EUR",
+   "forma": "marco_otro",
+   "max_adjudicatarios": 1,
+   "precio": "precio_fijo",
+   "meses": 48,
+   "meses_max": 48,
+   "forma_texto": "The Contract resulting from this procurement procedure will be a Framework Service Contract valid for a period of 48 calendar months",
+   "c": "D3 §6.1, §5.1"
+  },
+  "contexto": {
+   "organo": "European Maritime Safety Agency (EMSA)",
+   "unidad": "Unit 2.2, Surveillance",
+   "programa": "IPA III",
+   "programa_texto": "Instrument for Pre-accession Assistance (IPA)",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "c": "D3 §3, §2.1.2"
+  },
+  "seleccion": {
+   "referencias": {
+    "numero": 0,
+    "texto": "experiencia profesional en un servicio similar en relación con servicios de datos SAT-AIS y capacidad de trabajar con socios del sector"
+   },
+   "c": "D3 §15.5.1"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 70,
+   "precio": 30,
+   "subcriterios": [
+    {
+     "nombre": "Q1 Fulfilment of technical requirements (service performance)",
+     "puntos": 30,
+     "umbral": 60
+    },
+    {
+     "nombre": "Q2 Quality assurance of services",
+     "puntos": 5,
+     "umbral": 60
+    },
+    {
+     "nombre": "Q3 Quality of Project Management",
+     "puntos": 5,
+     "umbral": 60
+    },
+    {
+     "nombre": "Q4 Completeness and quality of the Data Sample",
+     "puntos": 30
+    },
+    {
+     "nombre": "Q4.1 Number of position reports delivered per day",
+     "puntos": 10
+    },
+    {
+     "nombre": "Q4.2 Number of unique MMSIs reported per day",
+     "puntos": 5
+    },
+    {
+     "nombre": "Q4.3 Average of latency of messages per day",
+     "puntos": 15
+    }
+   ],
+   "umbral_total": 70,
+   "formula_precio": "W Price total = (P1 x 0.10) + (P2 x 0.90)",
+   "c": "D3 §16.1.2, §16.1.8, §16.1.9, §16.3.3"
+  },
+  "ejecucion": {
+   "presencia": true,
+   "guardias_24x7": true,
+   "idioma": "inglés",
+   "sla": "mínimo 95% disponibilidad del servicio sobre 12 meses y mejor que 95% por día; respuesta a incidentes en menos de una hora; timeliness máximo 30 minutos por mensaje detectado para el 98% de mensajes diarios",
+   "subcontratacion": true
+  },
+  "seguridad": {
+   "cloud": "el contratista debe alojar la solución EMSA en sus propias instalaciones (hosting infrastructure hardware/OS/network)",
+   "ia": false
+  },
+  "otros": [
+   [
+    "Presupuesto máximo P1 (set-up, testing, validación, mantenimiento y reporting): 25000 EUR",
+    "D3 §6.2, §16.3.4"
+   ],
+   [
+    "Presupuesto máximo P2 (feed global tiempo real + licencia un año): 500000 EUR",
+    "D3 §16.3.4"
+   ],
+   [
+    "Inicio del feed global previsto el 1 de diciembre de 2020",
+    "D3 §5.4"
+   ],
+   [
+    "Firma del contrato prevista julio 2020",
+    "D3 §5.2"
+   ],
+   [
+    "Los activos orbitales ofertados no deben formar parte de los contratos SAT-AIS actuales de EMSA en diciembre 2020",
+    "D3 §2.3.10"
+   ],
+   [
+    "Muestra de datos obligatoria: backlog de position reports del 8 de junio de 2020 en CSV tab-delimited",
+    "D3 §16.2.7"
+   ],
+   [
+    "Precios fijos, no revisables, en EUR, sin IVA",
+    "D3 §13.6, §13.7"
+   ],
+   [
+    "Se exige instalar la solución de streaming de EMSA y sus actualizaciones en las instalaciones del contratista",
+    "D3 §2.5.3, §2.5.4"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "El pliego menciona 'Framework Service Contract' con contratos específicos, pero no usa términos de marco único/cascada/reapertura; forma asignada por señales indirectas.",
+   "No se especifican criterios de facturación mínima ni ratios financieros concretos.",
+   "El programa IPA aparece solo como ejemplo de países beneficiarios, no como programa de financiación de la licitación.",
+   "No hay perfiles profesionales ni tarifas definidas en los documentos."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 43391,
+  "output_tokens": 1400,
+  "usd": 0.00185,
+  "usd_lista": 0.00109,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 3475,
+   "out": 75
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 15,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

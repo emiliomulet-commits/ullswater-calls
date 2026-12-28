@@ -1,0 +1,465 @@
+{
+ "n": "76205-2017",
+ "version_metodo": "v2.5.1",
+ "ft_id": "2240",
+ "titulo": "Italy-Ispra: Copernicus Sentinel-2 Global Mosaic",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "2240_26842_EN-1. Invitation to tender_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1501,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "2240_27366_EN-3. Tender specifications Part 2- Technical specifications_001_ENG_V2.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 12733,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "2240_26838_EN-2. Tender specifications Part 1- Administrative annex_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 10817,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "2240_27368_EN-2.3 C-GL_SGM_LOT2_tenderer-name_001_ENG_V2.xlsx",
+   "tipo": "Price Schedule",
+   "tokens": 875,
+   "recortado": false
+  },
+  {
+   "doc": "D5",
+   "fichero": "2240_27367_EN-2.2 C-GL_SGM_LOT1_tenderer-name_001_ENG_V2.xlsx",
+   "tipo": "Price Schedule",
+   "tokens": 2374,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "2240_26844_EN-4. Draft framework contract_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "2240_26839_EN-2.1 Declaration-honour-en_ENG_V1.docx",
+   "plantilla"
+  ]
+ ],
+ "tokens_entrada_est": 30877,
+ "tokens_etapa1_est": 3209,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "datos_analitica_ia",
+   "motivo": "El contrato tiene por objeto producir y distribuir el servicio Sentinel-2 Global Mosaic, incluyendo archivo en servidor, base de datos y desarrollo de una interfaz web de distribución.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Producción y distribución del mosaico global Sentinel-2 (S2GM) en el marco del componente Global Land del servicio Copernicus, con imágenes de reflectancia superficial a escala global y por AOI. Incluye un lote de validación independiente y control de calidad de los productos y del sistema de distribución.",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "subfamilias": [
+    "desarrollo_aplicaciones",
+    "infraestructura_operaciones"
+   ],
+   "lugar": "Ispra (VA), Italia",
+   "lotes": [
+    {
+     "n": 1,
+     "titulo": "Production and distribution of the Sentinel-2 Global Mosaic",
+     "es": "Producción de mosaicos Sentinel-2 (diario, 10 días, mensual, estacional, anual) a 10/20/60 m y distribución vía web y ftp con archivo espejo.",
+     "familia": "datos_analitica_ia",
+     "c": "D2 §2.3"
+    },
+    {
+     "n": 2,
+     "titulo": "Independent validation and quality assurance assessment",
+     "es": "Validación independiente y control de calidad de los productos del lote 1 y del sistema web de distribución.",
+     "familia": "datos_analitica_ia",
+     "c": "D2 §2.4"
+    }
+   ],
+   "volumen": [
+    {
+     "concepto": "regiones de validación (40x40 deg) por año y resolución en escenario lote 2",
+     "cantidad": 80,
+     "c": "D4 Scenario"
+    },
+    {
+     "concepto": "años de operación por producto en escenario lote 1 (Europa)",
+     "cantidad": 4,
+     "c": "D5 Scenario"
+    },
+    {
+     "concepto": "años de operación por producto en escenario lote 1 (global excl. Europa)",
+     "cantidad": 3,
+     "c": "D5 Scenario"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 12880000,
+   "moneda": "EUR",
+   "forma": "marco_otro",
+   "precio": "precios_unitarios",
+   "forma_texto": "Framework contracts involve no direct commitment",
+   "c": "D2 §3; D3 §3.4"
+  },
+  "contexto": {
+   "organo": "European Commission, Joint Research Centre (JRC)",
+   "unidad": "Directorate D - Sustainable Resources, D.6 Knowledge for Sustainable Development & Food Security",
+   "en_nombre_de": "DG Internal Market, Industry, Entrepreneurship and SMEs (GROW)",
+   "programa": "presupuesto_funcionamiento",
+   "programa_texto": "Copernicus Sentinel-2 Global Mosaic (S2GM) within the Global Land Component of the Copernicus Land Service",
+   "nivel": "crea_marco",
+   "tipo_marco": "otro",
+   "c": "D1; D2 §1.3"
+  },
+  "seleccion": {
+   "facturacion": 2400000,
+   "facturacion_por_lote": [
+    {
+     "lote": 1,
+     "importe": 2400000
+    },
+    {
+     "lote": 2,
+     "importe": 800000
+    }
+   ],
+   "anios": 2,
+   "referencias": {
+    "numero": 1,
+    "anios": 3,
+    "texto": "At least one similar (in scope and complexity) contracts/projects completed in the last three years"
+   },
+   "equipo": "Lot 1: Project Manager, Data quality manager (min. 2), Senior Hardware and Software Engineer (min. 3), Senior Expert(s) (min. 4). Lot 2: Project Manager, Data quality manager (min. 2), Senior scientist (min. 4)",
+   "c": "D3 §2.3.2, §2.3.3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 50,
+   "precio": 50,
+   "umbral_total": 30,
+   "subcriterios": [
+    {
+     "nombre": "TQ1 Metodología/riesgos/control de calidad (Lote 1)",
+     "puntos": 20
+    },
+    {
+     "nombre": "TQ2 Adecuación de soluciones espectrales/espaciales (Lote 1)",
+     "puntos": 15
+    },
+    {
+     "nombre": "TQ3 Diseño web, ftp espejo y archivo (Lote 1)",
+     "puntos": 15
+    },
+    {
+     "nombre": "TQ1 Metodología control calidad productos y sistema web (Lote 2)",
+     "puntos": 30
+    },
+    {
+     "nombre": "TQ2 Pasos de control de calidad (Lote 2)",
+     "puntos": 20
+    }
+   ],
+   "formula_precio": "P = (Pmin/Po) x 50",
+   "c": "D3 §2.5"
+  },
+  "perfiles": [
+   {
+    "original": "Project Manager",
+    "norm": "jefe_proyecto",
+    "seniority": "senior",
+    "anios": 5,
+    "titulacion": "university degree giving access to PhD degree",
+    "unidad": "persona",
+    "cantidad": 1,
+    "lote": 1,
+    "c": "D3 §2.3.3"
+   },
+   {
+    "original": "Data quality manager",
+    "norm": "otro",
+    "seniority": "senior",
+    "anios": 5,
+    "titulacion": "university degree giving access to PhD degree",
+    "unidad": "persona",
+    "cantidad": 2,
+    "lote": 1,
+    "c": "D3 §2.3.3"
+   },
+   {
+    "original": "Senior Hardware and Software Engineer",
+    "norm": "desarrollador",
+    "seniority": "senior",
+    "anios": 5,
+    "titulacion": "university degree giving access to PhD degree",
+    "unidad": "persona",
+    "cantidad": 3,
+    "lote": 1,
+    "c": "D3 §2.3.3"
+   },
+   {
+    "original": "Senior Expert(s)",
+    "norm": "otro",
+    "seniority": "experto",
+    "anios": 10,
+    "titulacion": "PhD degree with >5 years or university degree with >10 years",
+    "unidad": "persona",
+    "cantidad": 4,
+    "lote": 1,
+    "c": "D3 §2.3.3"
+   },
+   {
+    "original": "Project Manager",
+    "norm": "jefe_proyecto",
+    "seniority": "senior",
+    "anios": 5,
+    "titulacion": "university degree giving access to PhD degree",
+    "unidad": "persona",
+    "cantidad": 1,
+    "lote": 2,
+    "c": "D3 §2.3.3"
+   },
+   {
+    "original": "Data quality manager",
+    "norm": "otro",
+    "seniority": "senior",
+    "anios": 5,
+    "titulacion": "university degree giving access to PhD degree",
+    "unidad": "persona",
+    "cantidad": 2,
+    "lote": 2,
+    "c": "D3 §2.3.3"
+   },
+   {
+    "original": "Senior scientist",
+    "norm": "cientifico_datos",
+    "seniority": "experto",
+    "anios": 10,
+    "titulacion": "PhD degree with >5 years or university degree with >10 years",
+    "unidad": "persona",
+    "cantidad": 4,
+    "lote": 2,
+    "c": "D3 §2.3.3"
+   }
+  ],
+  "ejecucion": {
+   "presencia": false,
+   "idioma": "inglés",
+   "subcontratacion": true,
+   "subcontratacion_max_pct": 20
+  },
+  "productos": [
+   {
+    "producto": "Sentinel-2 MSI",
+    "tipo": "otro",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "bandas espectrales",
+      "13",
+      ""
+     ],
+     [
+      "ancho de barrido orbital",
+      "290",
+      "km"
+     ],
+     [
+      "resolución espacial",
+      "10/20/60",
+      "m"
+     ],
+     [
+      "ciclo de repetición",
+      "10",
+      "días"
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "producto": "Sentinel-2A",
+    "tipo": "otro",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "lanzamiento",
+      "2015-06-23",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "producto": "Sentinel-2B",
+    "tipo": "otro",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "lanzamiento previsto",
+      "2017-04",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D2 §1.1"
+   },
+   {
+    "producto": "Landsat 8 Operational Land Imager",
+    "tipo": "otro",
+    "familia": "datos_analitica_ia",
+    "rol": "mencionado",
+    "c": "D2 §1.1"
+   },
+   {
+    "producto": "Landsat 7 Enhanced Thematic Mapper Plus",
+    "tipo": "otro",
+    "familia": "datos_analitica_ia",
+    "rol": "mencionado",
+    "c": "D2 §1.1"
+   },
+   {
+    "producto": "Copernicus Data Warehouse phase 2",
+    "tipo": "plataforma_nube",
+    "familia": "cloud_alojamiento",
+    "rol": "entorno_actual",
+    "c": "D2 §2.3.1"
+   },
+   {
+    "producto": "GeoTIFF / Big TIFF",
+    "tipo": "otro",
+    "familia": "datos_analitica_ia",
+    "specs": [
+     [
+      "tamaño",
+      ">4",
+      "Gb"
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §2.3.3"
+   },
+   {
+    "producto": "NetCDF",
+    "tipo": "otro",
+    "familia": "datos_analitica_ia",
+    "rol": "exigido",
+    "c": "D2 §2.3.3"
+   },
+   {
+    "producto": "geoserver",
+    "tipo": "software_sistema",
+    "familia": "web_portales_contenidos",
+    "rol": "exigido",
+    "c": "D2 §2.3.2"
+   },
+   {
+    "producto": "workstation/server quad-core",
+    "tipo": "servidor",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "procesador",
+      "quad-core o superior multi-core",
+      ""
+     ],
+     [
+      "RAM",
+      "32",
+      "GB"
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D3 §2.3.3"
+   },
+   {
+    "producto": "high availability network storage",
+    "tipo": "almacenamiento",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "capacidad",
+      ">1",
+      "PB"
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D3 §2.3.3"
+   }
+  ],
+  "seguridad": {
+   "ia": false
+  },
+  "otros": [
+   [
+    "Lotes 1 y 2 no pueden adjudicarse a empresas del mismo grupo; un operador solo puede obtener un lote",
+    "D3 §1.1"
+   ],
+   [
+    "Transferencia mínima garantizada de 100 Mbps en subida y bajada (Lote 1)",
+    "D3 §2.3.3"
+   ],
+   [
+    "Garantía de un año desde la aceptación escrita de cada resultado",
+    "D2 §7.1"
+   ],
+   [
+    "Productos disponibles como máximo 10 días (preferencia 5) tras la última fecha de medición",
+    "D2 §2.3.2"
+   ],
+   [
+    "Sitio web en dominio copernicus.eu con registro de usuarios y espejo en ubicación geográfica distinta",
+    "D2 §2.3.2"
+   ],
+   [
+    "Datos conservados en línea durante el marco y 12 meses adicionales",
+    "D2 §2.3.3"
+   ],
+   [
+    "Validación del Lote 2 en máximo 4 meses sobre al menos 5 regiones",
+    "D2 §2.4.2"
+   ],
+   [
+    "Precio fijo, sin IVA, todo incluido y en euros",
+    "D3 §3.4"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "El valor 12880000 EUR procede de TED (II.2.6) y no se detalla en los documentos.",
+   "No se indica duración del marco ni número de renovaciones en los documentos.",
+   "El programa Copernicus no figura en la lista cerrada; se ha marcado presupuesto_funcionamiento."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 30919,
+  "output_tokens": 2897,
+  "usd": 0.00183,
+  "usd_lista": 0.00108,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 2878,
+   "out": 75
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 19,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

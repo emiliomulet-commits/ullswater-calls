@@ -1,0 +1,254 @@
+{
+ "n": "198053-2020",
+ "version_metodo": "v2.5",
+ "ft_id": "5865",
+ "titulo": "Luxembourg-Luxembourg: AO 10783 ‘Provision of services related to the Business Continuity Plan for Publications Office Managed Services’",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "5865_78708_EN-1 - AO 10783 - Invitation letter - 220378-23042020_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 0,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "5865_78740_EN-2 - AO 10783 -  Specifications BCP_ENG_V1.docx",
+   "tipo": "Technical Specifications",
+   "tokens": 13620,
+   "recortado": true
+  },
+  {
+   "doc": "D3",
+   "fichero": "5865_78713_EN-2c - AO 10783 - Tech Annex III - OP Minimum Security Requirements - v3.3_ENG_V1.pdf",
+   "tipo": "Annexes",
+   "tokens": 2500,
+   "recortado": true
+  },
+  {
+   "doc": "D4",
+   "fichero": "5865_78712_EN-2b - AO 10783 - Tech Annex II - Subversion delivery integration - v2.2_ENG_V1.pdf",
+   "tipo": "Annexes",
+   "tokens": 2499,
+   "recortado": true
+  },
+  {
+   "doc": "D5",
+   "fichero": "5865_78711_EN-2a - AO 10783 - Tech Annex I - Recording Tracking System_ENG_V1.pdf",
+   "tipo": "Annexes",
+   "tokens": 2087,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "5865_78710_EN-3 - AO 10783 - Draft contract_ENG_V1.docx",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 23347,
+ "tokens_etapa1_est": 3306,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "infraestructura_operaciones",
+   "motivo": "El objeto es la prestación de servicios gestionados de continuidad de negocio para los sistemas de información y servicios TI de la Oficina de Publicaciones (OP PORTAL, TED, CORDIS), incluyendo migración a cloud y gestión de infraestructura.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Contratación de servicios relacionados con el Plan de Continuidad de Negocio para los Servicios Gestionados de la Oficina de Publicaciones. Incluye servicios de continuidad de negocio, proyectos, configuración de BC y traspaso.",
+   "modalidad": "servicios",
+   "familia": "infraestructura_operaciones",
+   "beneficiario": "Publications Office of the European Union",
+   "lugar": "Luxembourg",
+   "lotes": [
+    {
+     "n": 1,
+     "titulo": "Provision of services related to the Business Continuity Plan for Publications Office Managed Services",
+     "es": "Servicios relacionados con el Plan de Continuidad de Negocio para los Servicios Gestionados de la Oficina de Publicaciones",
+     "familia": "infraestructura_operaciones",
+     "valor": 4900000,
+     "c": "D2 §1.4; METADATOS"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 4900000,
+   "moneda": "EUR",
+   "forma": "marco_unico",
+   "max_adjudicatarios": 1,
+   "forma_texto": "selection of one economic operator for the provision of managed business continuity services",
+   "c": "D2 §1.4; D2 §1.2.1; METADATOS"
+  },
+  "contexto": {
+   "organo": "Publications Office of the European Union",
+   "unidad": "Publications Office",
+   "en_nombre_de": "European Union",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "c": "D2 §1.1; D2 §1.2.1"
+  },
+  "seleccion": {
+   "facturacion": 2000000,
+   "anios": 3,
+   "certificaciones": [
+    "ISO 27001",
+    "ISO 22301"
+   ],
+   "c": "D2 §2.5.2; D2 §2.6.1"
+  },
+  "ejecucion": {
+   "presencia": true,
+   "guardias_24x7": true,
+   "subcontratacion": true,
+   "c": "D2 §3.1.2; D2 §4.4.1; D3 §6.1"
+  },
+  "productos": [
+   {
+    "producto": "OP Portal",
+    "tipo": "software_aplicacion",
+    "familia": "web_portales_contenidos",
+    "rol": "entorno_actual",
+    "specs": [
+     [
+      "plataforma",
+      "MS Azure cloud",
+      ""
+     ],
+     [
+      "repositorio",
+      "CELLAR",
+      ""
+     ]
+    ],
+    "lote": 1,
+    "c": "D2 Annex 10B"
+   },
+   {
+    "producto": "CORDIS",
+    "tipo": "software_aplicacion",
+    "familia": "web_portales_contenidos",
+    "rol": "entorno_actual",
+    "specs": [
+     [
+      "entorno",
+      "traditional data centre",
+      ""
+     ],
+     [
+      "componentes",
+      "CORDIS Portal; CORDIS Search and Index (ICA+IDOL); CORDIS Data Processing Tools suite (DPT); CORDIS Data Extraction Tool (DET); CORDIS Semi-Automatic Classification System (SACS); CORDIS Curation Tool (DCT); DATALAB",
+      ""
+     ]
+    ],
+    "lote": 1,
+    "c": "D2 Annex 10B"
+   },
+   {
+    "producto": "TED",
+    "tipo": "software_aplicacion",
+    "familia": "web_portales_contenidos",
+    "rol": "entorno_actual",
+    "specs": [
+     [
+      "entorno",
+      "traditional data centre",
+      ""
+     ],
+     [
+      "volumen",
+      "620 000 procurement notices a year",
+      ""
+     ]
+    ],
+    "lote": 1,
+    "c": "D2 Annex 10B"
+   },
+   {
+    "producto": "JIRA",
+    "tipo": "herramienta_desarrollo",
+    "rol": "mencionado",
+    "specs": [
+     [
+      "uso",
+      "issue tracking system (ITS)",
+      ""
+     ],
+     [
+      "acceso",
+      "web",
+      ""
+     ]
+    ],
+    "lote": 1,
+    "c": "D5 §1-2"
+   },
+   {
+    "producto": "Apache™ Subversion® (SVN)",
+    "tipo": "herramienta_desarrollo",
+    "rol": "mencionado",
+    "specs": [
+     [
+      "uso",
+      "version control system",
+      ""
+     ],
+     [
+      "integración",
+      "Jira DMT/DMP",
+      ""
+     ]
+    ],
+    "lote": 1,
+    "c": "D4 §1"
+   }
+  ],
+  "seguridad": {
+   "clasificada": "Sensitive Non Classified (SNC)",
+   "cloud": "MS Azure cloud; SNC hosted within EU",
+   "ia": false,
+   "c": "D3 §1.4; D2 Annex 10B"
+  },
+  "otros": [
+   [
+    "Excluidas de participar las empresas que ejecutan los contratos 10659, 10666 y 10704",
+    "D2 (exclusiones)"
+   ],
+   [
+    "Se exige ISO 27001 de empresa y al menos una persona con ISO 22301",
+    "D2 §2.6.1"
+   ],
+   [
+    "PARFs: mínimo 3 y máximo 7, ejecutados entre 10/06/2017 y 10/06/2020",
+    "D2 §2.6.1"
+   ],
+   [
+    "Se permite subcontratación/freelancing con declaración y carta de intención",
+    "D2 §3.1.2; D2 Annex 4A/4C"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "No consta duración ni meses máximos del FWC.",
+   "No consta criterio de adjudicación ni fórmula de precio.",
+   "No consta desglose del valor por lote."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 32281,
+  "output_tokens": 12667,
+  "usd": 0.00265,
+  "etapa1": {
+   "in": 12744,
+   "out": 90
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 3328,
+  "segundos": 62,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

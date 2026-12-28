@@ -1,0 +1,487 @@
+{
+ "n": "df9a896c-fcb9-4c31-ac77-e65f70ed6e90",
+ "version_metodo": "v2.5",
+ "ft_id": "df9a896c-fcb9-4c31-ac77-e65f70ed6e90-CN",
+ "titulo": "Portugal – Internet service providers ISP – Telecommunication Services",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "B.01 Invitation to tender_V1.pdf",
+   "tipo": "Invitation to tender (request for offer)",
+   "tokens": 0,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "B.02 Tender Specifications_V1.pdf",
+   "tipo": "Tender specifications",
+   "tokens": 13488,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "Copy of Appendix B - Price Calculation_V1.xlsx",
+   "tipo": "Other invitation to tender document",
+   "tokens": 4035,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "A.42 List of documents to be submitted by tenderers_V1.pdf",
+   "tipo": "Other invitation to tender document",
+   "tokens": 709,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "A.01 Tenderer Checklist_V1.pdf",
+   "plantilla"
+  ],
+  [
+   "I.02 Framework Service Contract_V1.pdf",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 20617,
+ "tokens_etapa1_est": 1625,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "telecomunicaciones_redes",
+   "motivo": "El objeto principal es la contratación de servicios de telecomunicaciones (conexiones a internet, fibra y voz) para los datacentres de EMSA y EUDA.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Contratación de servicios de telecomunicaciones (acceso a Internet redundante por fibra, fibra directa entre sedes y datacentros, conexiones dedicadas a Azure y OVHcloud y servicios gestionados de consultoría) para los datacentros de EMSA y EUDA en Lisboa y Estrasburgo. El objetivo es concluir un contrato marco que cubra todas las necesidades de servicios de datos de ambas agencias y de otras entidades alojadas en las instalaciones de EMSA.",
+   "modalidad": "servicios",
+   "familia": "telecomunicaciones_redes",
+   "subfamilias": [
+    "cloud_alojamiento",
+    "infraestructura_operaciones"
+   ],
+   "beneficiario": "EMSA y EUDA",
+   "lugar": "Lisboa (Portugal) y Estrasburgo (Francia)",
+   "volumen": [
+    {
+     "concepto": "presupuesto máximo del contrato",
+     "cantidad": 1400000,
+     "c": "D2 §6"
+    },
+    {
+     "concepto": "direcciones IPv4 públicas y estáticas (/27) para EUDA",
+     "cantidad": 64,
+     "c": "D2 §2.1.2"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 1400000,
+   "moneda": "EUR",
+   "ampliacion_pct": 50,
+   "forma": "marco_otro",
+   "precio": "mixto",
+   "forma_texto": "The objective is to conclude a Framework Contract covering all needs of data services of the Agencies",
+   "c": "D2 §2, §6, §20"
+  },
+  "contexto": {
+   "organo": "European Maritime Safety Agency (EMSA)",
+   "unidad": "Unit 3.3, Horizontal Digital Services",
+   "compra_conjunta": "EMSA (gestión del contrato) y EUDA (ejecuta sus propios pedidos)",
+   "en_nombre_de": "EMSA y EUDA",
+   "nivel": "crea_marco",
+   "tipo_marco": "otro",
+   "c": "D2 §3"
+  },
+  "seleccion": {
+   "facturacion": 140000,
+   "anios": 3,
+   "equipo": "contract manager con al menos 2 años gestionando contratos con administraciones públicas, 2 años de antigüedad en la empresa y nivel B2 de inglés; personal autorizado para acceder y operar en el datacentro de eu-LISA en Estrasburgo",
+   "c": "D2 §15.4.1, §15.5.1"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 50,
+   "precio": 50,
+   "umbral_criterio": 70,
+   "subcriterios": [
+    {
+     "nombre": "Quality of the proposed solution and plan to implement the Redundant Internet access for the EMSA premises in Lisbon",
+     "puntos": 20
+    },
+    {
+     "nombre": "Quality of the proposed consultancy services",
+     "puntos": 30
+    }
+   ],
+   "formula_precio": "SP = (lowest Price of all bids / Price_i) × 100 × W_Price; S = SQ + SP",
+   "prueba": "marcas de 0 a 10 (medios puntos posibles) por cada criterio de calidad; solo se consideran las ofertas con al menos 70% en cada criterio de calidad",
+   "c": "D2 §16"
+  },
+  "perfiles": [
+   {
+    "original": "senior engineer",
+    "norm": "otro",
+    "seniority": "senior",
+    "unidad": "día",
+    "c": "D3 EMSA Price calculation, Consultancy services; D3 EUDA Price calculation, Consultancy services"
+   },
+   {
+    "original": "contract manager",
+    "norm": "jefe_proyecto",
+    "seniority": "senior",
+    "anios": 2,
+    "idiomas": [
+     "inglés B2"
+    ],
+    "c": "D2 §15.5.1"
+   }
+  ],
+  "ejecucion": {
+   "presencia": true,
+   "idioma": "inglés",
+   "sla": "disponibilidad de red >= 99.9%",
+   "subcontratacion": true,
+   "subcontratacion_max_pct": 20
+  },
+  "productos": [
+   {
+    "fabricante": "Microsoft",
+    "producto": "Azure ExpressRoute",
+    "tipo": "servicio_nube",
+    "familia": "cloud_alojamiento",
+    "specs": [
+     [
+      "ancho de banda",
+      "500",
+      "Megabit/sec"
+     ],
+     [
+      "ancho de banda",
+      "1",
+      "Gigabit/sec"
+     ],
+     [
+      "datacentros",
+      "Germany West Central, Sweden Central, France Central, West Europe, North Europe, Italy North",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §2.1.1 Service 6, §2.1.2 Service 5; D3 EMSA/EUDA Price calculation"
+   },
+   {
+    "fabricante": "OVHcloud",
+    "producto": "OVHcloud Connect",
+    "tipo": "servicio_nube",
+    "familia": "cloud_alojamiento",
+    "specs": [
+     [
+      "ancho de banda",
+      "1",
+      "Gigabit/sec"
+     ],
+     [
+      "datacentros",
+      "Limburg (eu-west-lim), Paris (eu-west-par), Roubaix (eu-west-rbx), Gravelines (eu-west-gra), Strasbourg (eu-west-sbg), Warsaw (eu-central-waw)",
+      ""
+     ],
+     [
+      "modalidad",
+      "OVHcloud Connect Provider o OVHcloud Connect Direct",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 §2.1.1 Service 7, §2.1.2 Service 6; D3 EMSA/EUDA Price calculation"
+   },
+   {
+    "producto": "Redundant Internet access (fibra óptica simétrica de baja latencia, active-active, dos operadores y dos puntos de entrada)",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "ancho de banda",
+      "1",
+      "Gigabit/sec"
+     ],
+     [
+      "ancho de banda",
+      "2",
+      "Gigabit/sec"
+     ],
+     [
+      "ancho de banda",
+      "5",
+      "Gigabit/sec"
+     ],
+     [
+      "disponibilidad",
+      ">= 99.9",
+      "%"
+     ],
+     [
+      "opción",
+      "Anti-DDoS 1 Gigabit/sec",
+      ""
+     ],
+     [
+      "opción",
+      "Anti-DDoS 2 Gigabit/sec",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 Appendix A1 Service 1, Appendix A2 Service 1; D3"
+   },
+   {
+    "producto": "Direct fibre EMSA Lisbon - FCCN Datacentre Lisbon",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "velocidad",
+      "1",
+      "Gbps bidireccional"
+     ],
+     [
+      "tecnología",
+      "dark fibre, MetroLAN Layer 2 o equivalente",
+      ""
+     ],
+     [
+      "disponibilidad",
+      ">= 99,9",
+      "%"
+     ],
+     [
+      "conexión lado EMSA",
+      "1 Gigabit RJ-45",
+      ""
+     ],
+     [
+      "conexión lado FCCN",
+      "1000Base-LX single-mode, conector LC/PC",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 Appendix A1 Service 2"
+   },
+   {
+    "producto": "Leased line EMSA Lisbon - EMSA BCF Strasbourg",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "ancho de banda",
+      "2",
+      "Gbps"
+     ],
+     [
+      "ancho de banda",
+      "5",
+      "Gbps"
+     ],
+     [
+      "ancho de banda",
+      "10",
+      "Gbps"
+     ],
+     [
+      "opción",
+      "Anti-DDoS 1 Gigabit/sec",
+      ""
+     ],
+     [
+      "opción",
+      "Anti-DDoS 2 Gigabit/sec",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 Appendix A1 Service 5"
+   },
+   {
+    "producto": "Leased line EUDA Lisbon - EUDA BCF Strasbourg",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "ancho de banda",
+      "2",
+      "Gbps"
+     ],
+     [
+      "ancho de banda",
+      "5",
+      "Gbps"
+     ],
+     [
+      "ancho de banda",
+      "10",
+      "Gbps"
+     ],
+     [
+      "opción",
+      "Anti-DDoS 1 Gigabit/sec",
+      ""
+     ],
+     [
+      "opción",
+      "Anti-DDoS 2 Gigabit/sec",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 Appendix A2 Service 4"
+   },
+   {
+    "producto": "Redundant Internet access EMSA BCF Strasbourg (eu-LISA)",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "ancho de banda",
+      "1",
+      "Gigabit/sec"
+     ],
+     [
+      "ancho de banda",
+      "2",
+      "Gigabit/sec"
+     ],
+     [
+      "ancho de banda",
+      "5",
+      "Gigabit/sec"
+     ],
+     [
+      "cable",
+      "1 x 12-core Single-Mode Fiber (SMF), 25 m y 60 m",
+      ""
+     ],
+     [
+      "patch cords",
+      "single-mode duplex LC-to-LC",
+      "10"
+     ],
+     [
+      "protección",
+      "tubo protector de fibra",
+      "10 m"
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 Appendix A1 Service 4"
+   },
+   {
+    "producto": "Redundant Internet access EUDA BCF Strasbourg (eu-LISA)",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "specs": [
+     [
+      "ancho de banda",
+      "1",
+      "Gigabit/sec"
+     ],
+     [
+      "ancho de banda",
+      "2",
+      "Gigabit/sec"
+     ],
+     [
+      "ancho de banda",
+      "5",
+      "Gigabit/sec"
+     ],
+     [
+      "cable",
+      "1 x 12-core Single-Mode Fiber (SMF), 25 m y 60 m",
+      ""
+     ],
+     [
+      "patch cords",
+      "single-mode duplex LC-to-LC",
+      "10"
+     ],
+     [
+      "protección",
+      "tubo protector de fibra",
+      "10 m"
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 Appendix A2 Service 3"
+   },
+   {
+    "producto": "Equipamiento de red para EUDA (routers, NTUs y configuración como servicio gestionado)",
+    "tipo": "red",
+    "familia": "telecomunicaciones_redes",
+    "rol": "exigido",
+    "c": "D2 §2.1.2, Appendix A2 Service 1"
+   }
+  ],
+  "seguridad": {
+   "cloud": "datacentros públicos europeos de Azure y OVHcloud",
+   "ia": false
+  },
+  "otros": [
+   [
+    "Los servicios principales deben estar operativos a más tardar el 1 de julio de 2027",
+    "D2 §5"
+   ],
+   [
+    "Firma del contrato prevista para finales de marzo/principios de abril de 2027",
+    "D2 §5"
+   ],
+   [
+    "EMSA puede usar el procedimiento negociado del punto 11.1(e) del Anexo I del Reglamento Financiero hasta un máximo del 50% del valor inicial del contrato",
+    "D2 §20"
+   ],
+   [
+    "Los precios deben ser importes fijos, no revisables y válidos durante toda la duración del contrato",
+    "D2 §14"
+   ],
+   [
+    "EMSA está exenta de IVA",
+    "D2 §14"
+   ],
+   [
+    "El contract manager debe tener al menos 2 años de experiencia en gestión de contratos con administraciones públicas y 2 años de antigüedad en la empresa",
+    "D2 §15.5.1"
+   ],
+   [
+    "El personal debe estar autorizado para acceder y operar en el datacentro de eu-LISA en Estrasburgo",
+    "D2 §15.5.1"
+   ],
+   [
+    "Los servicios de consultoría se facturan como tarifa diaria todo incluido para un ingeniero senior, sin gastos de viaje ni subsistencia",
+    "D3"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "El pliego menciona Appendix B con pestañas EMSA y EUDA, pero la hoja de precios incluye referencias a servicios móviles, voz y roaming no descritos en el pliego.",
+   "No se especifica la duración del contrato marco ni el número de renovaciones.",
+   "No se detalla el modelo ni la marca del equipamiento de red que debe suministrarse a EUDA."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 20993,
+  "output_tokens": 2780,
+  "usd": 0.00086,
+  "etapa1": {
+   "in": 1585,
+   "out": 70
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 17,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

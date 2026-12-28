@@ -1,0 +1,521 @@
+{
+ "n": "615398-2023",
+ "version_metodo": "v2.5",
+ "ft_id": "15733",
+ "titulo": "Luxembourg-Luxembourg: Acquisition, Delivery, Installation and Hardware and Software Maintenance to Upgrade the Discoverer Supercomputer",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "15733_176223_EN-CORRIGENDUM_Tender specifications_part 2 technical specifications_ENG_V1.docx",
+   "tipo": "Other Document",
+   "tokens": 597,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "15733_174367_EN-Disk+_invitation-to-tender_ENG_V1.docx",
+   "tipo": "Invitation",
+   "tokens": 936,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "15733_174366_EN-Disk+_draft tender specifications part2_technical_ENG_V1.docx",
+   "tipo": "Technical Specifications",
+   "tokens": 19672,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "15733_174365_EN-Disk+_draft tender specifications part1_administrative_ENG_V1.docx",
+   "tipo": "Technical Specifications",
+   "tokens": 12916,
+   "recortado": false
+  },
+  {
+   "doc": "D5",
+   "fichero": "15733_174369_EN-Annex-06-Financial_Reponse_ENG_V1.xlsx",
+   "tipo": "Other Document",
+   "tokens": 1117,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "15733_174455_EN-Disk+ model contract_ENG_V1.docx",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 37736,
+ "tokens_etapa1_est": 2223,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "suministro_hardware",
+   "motivo": "El objeto principal es adquirir, entregar e instalar componentes de supercomputación y mantener su hardware y software, con servidores, red y licencias como entregables TI.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Adquisición, entrega, instalación y mantenimiento de hardware y software para la actualización del supercomputador Discoverer+ en el centro de supercomputación de Sofía. Se divide en tres lotes: partición GPU HPC, dos nuevos sistemas de almacenamiento y un sistema UPS adicional.",
+   "modalidad": "mixto",
+   "familia": "infraestructura_operaciones",
+   "subfamilias": [
+    "suministro_hardware",
+    "almacenamiento",
+    "soporte_usuarios"
+   ],
+   "beneficiario": "EuroHPC JU y Sofia Petascale Supercomputing Centre",
+   "lugar": "Sofia Tech Park, 111 Tsarigradsko shose blvd., Sofia, Bulgaria",
+   "lotes": [
+    {
+     "n": 1,
+     "titulo": "GPU HPC Partition",
+     "es": "Cuatro nodos de cómputo homogéneos con 8 GPU cada uno, interconexión InfiniBand, racks con refrigeración líquida e integración con el clúster Discoverer existente.",
+     "familia": "infraestructura_operaciones",
+     "valor": 1300000,
+     "c": "D3 §2.5"
+    },
+    {
+     "n": 2,
+     "titulo": "Two new Storages",
+     "es": "Sistema de almacenamiento HPC Lustre de al menos 5 PB y sistema de almacenamiento multiprotocolo NVMe de alta disponibilidad.",
+     "familia": "infraestructura_operaciones",
+     "valor": 1500000,
+     "c": "D3 §2.6"
+    },
+    {
+     "n": 3,
+     "titulo": "Additional UPS system",
+     "es": "UPS modular trifásico de 300kW (250kW+50kW), N+1, hot-swap, ampliable a 600kW.",
+     "familia": "infraestructura_operaciones",
+     "valor": 240000,
+     "c": "D3 §2.7"
+    }
+   ],
+   "volumen": [
+    {
+     "concepto": "nodos de cómputo GPU",
+     "cantidad": 4,
+     "c": "D3 §2.5"
+    },
+    {
+     "concepto": "GPU por nodo de cómputo",
+     "cantidad": 8,
+     "c": "D3 §2.5"
+    },
+    {
+     "concepto": "capacidad física almacenamiento Lustre (PB)",
+     "cantidad": 5,
+     "c": "D3 §2.6.1"
+    },
+    {
+     "concepto": "capacidad usable almacenamiento multiprotocolo (TB)",
+     "cantidad": 430,
+     "c": "D3 §2.6.2"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 3040000,
+   "moneda": "EUR",
+   "forma": "contrato_directo",
+   "precio": "precio_fijo",
+   "meses": 36,
+   "meses_max": 36,
+   "forma_texto": "a direct contract",
+   "c": "D4 §1.6, §1.8"
+  },
+  "contexto": {
+   "organo": "European High-Performance Computing Joint Undertaking (EuroHPC JU)",
+   "unidad": "EUROHPC.JUDIR.PROG.INFR – Infrastructure",
+   "en_nombre_de": "Sofia Petascale Supercomputing Centre (Bulgaria)",
+   "nivel": "contrato_aislado",
+   "c": "D4 §1.1"
+  },
+  "seleccion": {
+   "facturacion": 650000,
+   "facturacion_por_lote": [
+    {
+     "lote": 1,
+     "importe": 650000
+    },
+    {
+     "lote": 2,
+     "importe": 750000
+    },
+    {
+     "lote": 3,
+     "importe": 120000
+    }
+   ],
+   "anios": 2,
+   "referencias": {
+    "numero": 3,
+    "importe": 3000000,
+    "anios": 3,
+    "texto": "three (3) contracts or relevant services ... in the past three years with a minimum value for each contract of EUR 3 million"
+   },
+   "equipo": "al menos un centro de soporte operativo en un Estado miembro de la UE que atienda a 3 clientes con al menos 6 personas que hablen inglés",
+   "c": "D4 §3.2"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 70,
+   "precio": 30,
+   "umbral_total": 120,
+   "subcriterios": [
+    {
+     "nombre": "Criterion 1: Technical value of the system design",
+     "puntos": 80,
+     "umbral": 40
+    },
+    {
+     "nombre": "Criterion 2: Cost performance analysis based on the performance evaluation and the TCO evaluation",
+     "puntos": 70,
+     "umbral": 35
+    },
+    {
+     "nombre": "Criterion 3: Quality of services",
+     "puntos": 20,
+     "umbral": 10
+    },
+    {
+     "nombre": "Criterion 4: Collaboration",
+     "puntos": 10,
+     "umbral": 5
+    },
+    {
+     "nombre": "Criterion 5: EU Added value",
+     "puntos": 20,
+     "umbral": 10
+    }
+   ],
+   "c": "D4 §3.4"
+  },
+  "ejecucion": {
+   "presencia": true,
+   "horario": "call centre weekdays 09:00-18:00 EEST/EEDT",
+   "guardias_24x7": true,
+   "sla": "intervención <30 min fallo bloqueante; recuperación <1 día laborable; fallo no bloqueante <2 días laborables; repuestos <2 días laborables",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "producto": "GPU HPC compute node",
+    "tipo": "servidor",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "GPU por nodo",
+      "8",
+      "unidades"
+     ],
+     [
+      "RAM",
+      "2",
+      "TB"
+     ],
+     [
+      "NVMe OS",
+      "2 x 1,9",
+      "TB"
+     ],
+     [
+      "NVMe scratch",
+      "8 x 1,9",
+      "TB"
+     ],
+     [
+      "interconexión GPU",
+      "900",
+      "GB/s"
+     ],
+     [
+      "puertos 400G",
+      "2",
+      "puertos"
+     ],
+     [
+      "CPU",
+      "2 x 32 cores x86-64",
+      "unidades"
+     ],
+     [
+      "potencia máx. sistema",
+      "50",
+      "kW"
+     ]
+    ],
+    "cantidad": 4,
+    "unidad": "nodos",
+    "rol": "exigido",
+    "lote": 1,
+    "c": "D3 §2.5, §3.3"
+   },
+   {
+    "producto": "InfiniBand switch",
+    "tipo": "red",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "throughput",
+      "51",
+      "Tb/s"
+     ],
+     [
+      "puertos libres",
+      "50",
+      "%"
+     ],
+     [
+      "velocidad interfaz",
+      "400",
+      "Gb/s"
+     ]
+    ],
+    "rol": "exigido",
+    "lote": 1,
+    "c": "D3 §2.5"
+   },
+   {
+    "producto": "Lustre HPC storage system",
+    "tipo": "almacenamiento",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "capacidad física",
+      "5",
+      "PB"
+     ],
+     [
+      "IOPS",
+      "1000000",
+      "IOPS"
+     ],
+     [
+      "RRW",
+      "24",
+      "GBps"
+     ],
+     [
+      "NVMe flash pool",
+      "500",
+      "TB"
+     ],
+     [
+      "puertos InfiniBand HDR",
+      "8 x 200",
+      "Gbps"
+     ],
+     [
+      "garantía",
+      "36",
+      "meses"
+     ]
+    ],
+    "rol": "exigido",
+    "lote": 2,
+    "c": "D3 §2.6.1"
+   },
+   {
+    "producto": "Multi-protocol NVMe storage system",
+    "tipo": "almacenamiento",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "capacidad usable",
+      "430",
+      "TB"
+     ],
+     [
+      "nodos cluster",
+      "8",
+      "nodos"
+     ],
+     [
+      "escalado máx.",
+      "128",
+      "nodos"
+     ],
+     [
+      "snapshots",
+      "15000",
+      "unidades"
+     ],
+     [
+      "tamaño archivo máx.",
+      "2",
+      "PB"
+     ],
+     [
+      "puertos InfiniBand HDR",
+      "2 x 200",
+      "Gb/s por nodo"
+     ],
+     [
+      "puertos Ethernet",
+      "4 x 1",
+      "Gb/s por nodo"
+     ],
+     [
+      "garantía",
+      "36",
+      "meses"
+     ]
+    ],
+    "rol": "exigido",
+    "lote": 2,
+    "c": "D3 §2.6.2"
+   },
+   {
+    "producto": "Modular 3-phase UPS",
+    "tipo": "otro",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "potencia",
+      "300",
+      "kW"
+     ],
+     [
+      "configuración",
+      "250kW+50kW N+1",
+      "unidades"
+     ],
+     [
+      "ampliable",
+      "600",
+      "kW"
+     ],
+     [
+      "backup a 200kW",
+      "25",
+      "min"
+     ]
+    ],
+    "rol": "exigido",
+    "lote": 3,
+    "c": "D3 §2.7"
+   },
+   {
+    "fabricante": "DDN",
+    "producto": "DDN distributed file system storage",
+    "tipo": "almacenamiento",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "capacidad",
+      "2",
+      "PB"
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D3 §2.6.1"
+   },
+   {
+    "fabricante": "Bull",
+    "producto": "Sequana XH2000 DLC racks",
+    "tipo": "servidor",
+    "familia": "infraestructura_operaciones",
+    "rol": "entorno_actual",
+    "c": "D3 §2.7"
+   },
+   {
+    "fabricante": "Schneider Electric",
+    "inferido": true,
+    "producto": "Galaxy VX UPS",
+    "tipo": "otro",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "potencia",
+      "1000",
+      "kVA"
+     ],
+     [
+      "tensión",
+      "400",
+      "V"
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D3 §2.7"
+   },
+   {
+    "fabricante": "Riello",
+    "inferido": true,
+    "producto": "INGENIO PLUS UPS",
+    "tipo": "otro",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "potencia",
+      "160",
+      "kVA"
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D3 §2.7"
+   }
+  ],
+  "seguridad": {
+   "ia": true
+  },
+  "otros": [
+   [
+    "El sistema actual Discoverer tiene 2PB DDN de almacenamiento distribuido",
+    "D3 §2.6.1"
+   ],
+   [
+    "La partición GPU debe integrarse con el clúster Discoverer existente (SLURM, nodos de gestión y login)",
+    "D3 §2.5"
+   ],
+   [
+    "Instalación prevista en el centro para marzo de 2024",
+    "D3 §1"
+   ],
+   [
+    "Se exige cooperación I+D con Sofia Petascale Supercomputing Centre durante la vida del sistema",
+    "D1 §7"
+   ],
+   [
+    "Los lotes son independientes; no es obligatorio ofertar todos",
+    "D3 §2.5"
+   ],
+   [
+    "Se requiere documentación y formación para administradores y usuarios",
+    "D3 §6"
+   ],
+   [
+    "Penalizaciones por incumplimiento de SLA (liquidated damages)",
+    "D3 §5.2.7"
+   ],
+   [
+    "Sistema operativo de referencia RHEL 8.7 o superior, sin suscripción activa",
+    "D3 §3.3"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "El importe 3040000 proviene de TED; la suma de presupuestos máximos por lote (1300000+1500000+240000) es 3040000.",
+   "No se detallan tarifas ni perfiles profesionales en los documentos."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 34281,
+  "output_tokens": 2865,
+  "usd": 0.00114,
+  "etapa1": {
+   "in": 2137,
+   "out": 223
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 3328,
+  "segundos": 21,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

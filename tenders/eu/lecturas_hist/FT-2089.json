@@ -1,0 +1,373 @@
+{
+ "n": "FT-2089",
+ "version_metodo": "v2.5.1",
+ "ft_id": "2089",
+ "titulo": "Interagencies e-learning language courses.",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "2089_25037_EN-PROC-2016-20 Tender specifications_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 13865,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "2089_25021_EN-PROC-2016 20 Annex V_Financial proposal_ENG_V1.xls",
+   "tipo": "Price Schedule",
+   "tokens": 788,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "2089_25020_EN-PROC-2016-20 Annex VI_Consumption report_ENG_V1.xlsx",
+   "tipo": "Annexes",
+   "tokens": 194,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "2089_25019_EN-PROC-2016-20 Annex II_Declaration of Honour_ENG_V1.pdf",
+   "plantilla"
+  ],
+  [
+   "2089_26265_EN-PROC-2016-20 Annex_I Framework Service Contract_001_ENG_V2.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "2089_25016_EN-PROC-2016-20 Invitation to tender_ENG_V1.pdf",
+   "sin_texto"
+  ]
+ ],
+ "tokens_entrada_est": 17192,
+ "tokens_etapa1_est": 1826,
+ "datos": {
+  "alcance": {
+   "clase_ti": "no_ti",
+   "familia_ti": null,
+   "motivo": "El objeto es la organización e impartición de formación online de idiomas; la plataforma y licencias son medios del proveedor, no un entregable TI propio.",
+   "votos": [
+    "no_ti"
+   ],
+   "clase_etapa1": "no_ti",
+   "resuelto_en_etapa2": true,
+   "frontera": true
+  },
+  "objeto": {
+   "es": "Contrato marco de servicios para la organización e impartición de formación online de idiomas (cursos e-learning con y sin tutoría, tests de nivel y pruebas de competencia lingüística) para el personal de ESMA y otras agencias e instituciones de la UE. Incluye la plataforma, la gestión administrativa y el seguimiento de licencias.",
+   "modalidad": "servicios",
+   "familia": "soporte_usuarios",
+   "subfamilias": [
+    "web_portales_contenidos"
+   ],
+   "beneficiario": "ESMA y otras agencias e instituciones de la UE",
+   "lugar": "Paris (France)",
+   "volumen": [
+    {
+     "concepto": "licencias medias previstas por año",
+     "cantidad": 3400,
+     "c": "D1 §2.6.1"
+    },
+    {
+     "concepto": "horas anuales de gestión y organización de cursos",
+     "cantidad": 400,
+     "c": "D1 §2.3 B)"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 2500000,
+   "moneda": "EUR",
+   "forma": "marco_unico",
+   "max_adjudicatarios": 1,
+   "precio": "precios_unitarios",
+   "meses": 12,
+   "renovaciones": 3,
+   "meses_renovacion": 12,
+   "meses_max": 48,
+   "forma_texto": "framework service contract for the organization and implementation of online language training",
+   "c": "D1 §1.1"
+  },
+  "contexto": {
+   "organo": "European Securities and Markets Authority (ESMA)",
+   "unidad": "training department",
+   "compra_conjunta": "ESMA como leading institution y las agencias e instituciones designadas en el contrato (I/A)",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "c": "D1 §1.1"
+  },
+  "seleccion": {
+   "anios": 3,
+   "referencias": {
+    "numero": 3,
+    "anios": 3,
+    "texto": "3 largest contracts in the past 3 years (2013, 2014, 2015) in provision of online (e-learning) off-the-shelf language courses"
+   },
+   "equipo": "al menos 2 administrative coordinators; 1 CV por idioma de tutor con 3 años (min. 2400 horas) de experiencia; personal con EN CEFR C1",
+   "c": "D1 §3.1.2"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 60,
+   "precio": 40,
+   "umbral_total": 70,
+   "subcriterios": [
+    {
+     "nombre": "Quality of the proposed courses",
+     "puntos": 40,
+     "umbral": 28
+    },
+    {
+     "nombre": "Quality of the tuition method",
+     "puntos": 20,
+     "umbral": 14
+    },
+    {
+     "nombre": "Quality of the technology",
+     "puntos": 20,
+     "umbral": 14
+    },
+    {
+     "nombre": "Quality control and work monitoring",
+     "puntos": 20,
+     "umbral": 14
+    }
+   ],
+   "formula_precio": "Score = (cheapest price / price of tender X) x 40 + (total quality score of tender X / 100) x 60",
+   "c": "D1 §3.4"
+  },
+  "ejecucion": {
+   "presencia": false,
+   "horario": "tutoría síncrona mínimo 1h/día de 9:00 a 16:00 (GMT+1) L-V; tutoría asíncrona respuesta en 24h; tutoría telefónica 8:00-18:00 L-V",
+   "guardias_24x7": true,
+   "idioma": "EN (interfaz mínima)",
+   "sla": "plataforma disponible 99,99%; soporte técnico responde en 2 días laborables",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "producto": "plataforma de e-learning de idiomas",
+    "tipo": "plataforma_nube",
+    "familia": "web_portales_contenidos",
+    "specs": [
+     [
+      "disponibilidad",
+      "99.99",
+      "%"
+     ],
+     [
+      "usuarios simultáneos",
+      "1000",
+      "usuarios"
+     ],
+     [
+      "ubicación del servidor",
+      "Europe",
+      ""
+     ],
+     [
+      "acceso",
+      "24x7",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D1 §2.4.3, §3.1.2 b)"
+   },
+   {
+    "producto": "cursos online de idiomas CEFR",
+    "tipo": "software_aplicacion",
+    "familia": "web_portales_contenidos",
+    "specs": [
+     [
+      "EN y FR",
+      "A1-C1",
+      ""
+     ],
+     [
+      "DE, ES, IT",
+      "A1-B2",
+      ""
+     ],
+     [
+      "licencias",
+      "3, 6 y 12 meses",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D1 §2.3.1"
+   },
+   {
+    "producto": "SCORM",
+    "tipo": "otro",
+    "familia": "web_portales_contenidos",
+    "specs": [
+     [
+      "estándares",
+      "AICC, SCORM 1.1, SCORM 1.2, SCORM 2004 2nd-4th Edition",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D1 §2.5.5"
+   },
+   {
+    "producto": "Windows 7+",
+    "tipo": "software_sistema",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "versión",
+      "7 o superior",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D1 §2.5.5"
+   },
+   {
+    "producto": "Office 2010+",
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "tipo": "software_aplicacion",
+    "familia": "licencias_software",
+    "specs": [
+     [
+      "versión",
+      "2010 o superior",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D1 §2.5.5"
+   },
+   {
+    "producto": "Flash player",
+    "tipo": "software_sistema",
+    "specs": [
+     [
+      "versión",
+      "15",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D1 §2.5.5"
+   },
+   {
+    "producto": "Java",
+    "tipo": "software_sistema",
+    "specs": [
+     [
+      "versión",
+      "1.6",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D1 §2.5.5"
+   },
+   {
+    "producto": "Firefox ESR",
+    "fabricante": "Mozilla",
+    "inferido": true,
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D1 §2.5.5"
+   },
+   {
+    "producto": "Google Chrome",
+    "fabricante": "Google",
+    "inferido": true,
+    "tipo": "software_aplicacion",
+    "specs": [
+     [
+      "versión",
+      "14 o superior",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D1 §2.5.5"
+   },
+   {
+    "producto": "Internet Explorer",
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "tipo": "software_aplicacion",
+    "specs": [
+     [
+      "versión",
+      "9 o superior",
+      ""
+     ]
+    ],
+    "rol": "entorno_actual",
+    "c": "D1 §2.5.5"
+   },
+   {
+    "producto": "Edge for Windows 10",
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D1 §2.5.5"
+   }
+  ],
+  "seguridad": {
+   "cloud": "servidor ubicado en Europa",
+   "ia": false
+  },
+  "otros": [
+   [
+    "penalización 25% del importe de licencias en uso por interrupción >1 semana; 50% si >2 semanas",
+    "D1 §2.4.13"
+   ],
+   [
+    "penalización 100% del precio del servicio por ausencia o retraso >30 min del tutor",
+    "D1 §2.4.14"
+   ],
+   [
+    "plataforma operativa en un mes desde la implementación del contrato",
+    "D1 §2.4.3"
+   ],
+   [
+    "precios fijos sin revisión el primer año",
+    "D1 §3.3"
+   ],
+   [
+    "acceso a la plataforma para test de nivel en 3 días laborables",
+    "D1 §2.4.4"
+   ],
+   [
+    "informes semestrales y mensuales en inglés a cargo del contratista",
+    "D1 §2.4.7"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "El objeto es formación lingüística online; la plataforma e-learning es un medio, no el entregable principal."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 17507,
+  "output_tokens": 2175,
+  "usd": 0.00118,
+  "usd_lista": 0.00069,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 1726,
+   "out": 60
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 19,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

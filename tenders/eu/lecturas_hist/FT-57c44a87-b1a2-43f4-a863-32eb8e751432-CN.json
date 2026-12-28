@@ -1,0 +1,239 @@
+{
+ "n": "FT-57c44a87-b1a2-43f4-a863-32eb8e751432-CN",
+ "version_metodo": "v2.5",
+ "ft_id": "57c44a87-b1a2-43f4-a863-32eb8e751432-CN",
+ "titulo": "Supply of equipment necessary for establishing Integrated Administration and Control System (IACS) (I phase)",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "c4a_invit_en_V1.pdf",
+   "tipo": "Invitation letter",
+   "tokens": 530,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "QA No.1 - EC-ENESTBEG2025EA-OP0090_V1.pdf",
+   "tipo": "Published Q&A(tender period)",
+   "tokens": 1251,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "a5f_additional_information_contract_notice_en_V1.pdf",
+   "tipo": "Information for candidates and tenderers",
+   "tokens": 3833,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "Full Tender Dossier PPMT_V1.7z",
+   "plantilla"
+  ]
+ ],
+ "tokens_entrada_est": 8048,
+ "tokens_etapa1_est": 804,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "suministro_hardware",
+   "motivo": "El objeto es el suministro de equipos informáticos (hardware, servidores, almacenamiento, tablet GPS) para el sistema IACS.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Suministro de equipos para establecer el Sistema Integrado de Administración y Control (IACS) en Serbia, fase I. Incluye equipos informáticos, GPS y servidores/almacenamiento en tres lotes.",
+   "modalidad": "suministro",
+   "familia": "suministro_hardware",
+   "subfamilias": [
+    "infraestructura_operaciones"
+   ],
+   "beneficiario": "República de Serbia",
+   "lugar": "República de Serbia",
+   "lotes": [
+    {
+     "n": 1,
+     "titulo": "Lot no. 1",
+     "es": "Equipos informáticos y otros equipos IT relacionados",
+     "familia": "suministro_hardware",
+     "c": "D3 §16"
+    },
+    {
+     "n": 2,
+     "titulo": "Lot no. 2",
+     "es": "Equipos GPS",
+     "familia": "suministro_hardware",
+     "c": "D3 §16"
+    },
+    {
+     "n": 3,
+     "titulo": "Lot no. 3",
+     "es": "Servidores y almacenamiento",
+     "familia": "infraestructura_operaciones",
+     "c": "D3 §16"
+    }
+   ]
+  },
+  "valor": {
+   "moneda": "EUR",
+   "forma": "contrato_directo",
+   "precio": "precios_unitarios",
+   "meses": 6,
+   "c": "D3 §1, §13"
+  },
+  "contexto": {
+   "organo": "Ministerio de Finanzas de la República de Serbia",
+   "unidad": "Department for Contracting and Financing of EU Funded Programmes (CFCU)",
+   "en_nombre_de": "República de Serbia",
+   "programa": "IPA III",
+   "programa_texto": "Instrument for Pre-accession assistance (IPA HI) 2021-2027",
+   "nivel": "contrato_aislado",
+   "c": "D1; D3 §3"
+  },
+  "seleccion": {
+   "facturacion_por_lote": [
+    {
+     "lote": 1,
+     "importe": 800000
+    },
+    {
+     "lote": 2,
+     "importe": 200000
+    },
+    {
+     "lote": 3,
+     "importe": 340000
+    }
+   ],
+   "anios": 3,
+   "ratios": [
+    "Current ratio (current assets/current liabilities) >= 1"
+   ],
+   "referencias": {
+    "numero": 2,
+    "anios": 4,
+    "texto": "Al menos 2 contratos de suministro; valor mínimo por contrato: 200000 EUR (lote 1), 50000 EUR (lote 2), 85000 EUR (lote 3); dominio IT (lote 1), GPS (lote 2), servidores y almacenamiento (lote 3)"
+   },
+   "equipo": "Al menos 5 personas en áreas de conocimiento especializado relacionadas con el contrato",
+   "c": "D3 §16"
+  },
+  "ejecucion": {
+   "idioma": "inglés",
+   "subcontratacion": false
+  },
+  "productos": [
+   {
+    "producto": "Servidor",
+    "tipo": "servidor",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "Network adapter",
+      "1x 16G FC 2-port adapter, 2x 10/25GbE SFP28-port PCIe Ethernet Adapter with SFP module",
+      ""
+     ],
+     [
+      "Sistemas operativos soportados",
+      "Windows Server 2016, VMware ESXi 7.0 U2, 8.0",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "lote": 3,
+    "c": "D2 Q4, Q5"
+   },
+   {
+    "producto": "Almacenamiento all-flash",
+    "tipo": "almacenamiento",
+    "familia": "infraestructura_operaciones",
+    "specs": [
+     [
+      "CPU cores",
+      "64",
+      "cores"
+     ],
+     [
+      "Memoria de controladora",
+      "192",
+      "GB"
+     ],
+     [
+      "RAID",
+      "RAID 50 y todas las opciones listadas",
+      ""
+     ],
+     [
+      "Escalabilidad",
+      "hasta 72 unidades",
+      ""
+     ],
+     [
+      "Disponibilidad",
+      "99,9999",
+      "%"
+     ]
+    ],
+    "rol": "exigido",
+    "lote": 3,
+    "c": "D2 Q1, Q2, Q3"
+   },
+   {
+    "producto": "Equipos GPS",
+    "tipo": "otro",
+    "familia": "suministro_hardware",
+    "rol": "exigido",
+    "lote": 2,
+    "c": "D3 §16"
+   }
+  ],
+  "otros": [
+   [
+    "Contrato de precio unitario",
+    "D3 §1"
+   ],
+   [
+    "Plazo de ejecución 180 días por lote",
+    "D3 §13"
+   ],
+   [
+    "Participación abierta a países IPA III y UE; suministros de cualquier origen",
+    "D3 §4"
+   ],
+   [
+    "No se permite subcontratación",
+    "D3 §8"
+   ],
+   [
+    "Comunicaciones en inglés",
+    "D3 §14"
+   ],
+   [
+    "Conversión a EUR según InforEuro de agosto 2025",
+    "D3 §15"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "No se detallan especificaciones de los lotes 1 y 2 en los documentos disponibles.",
+   "No se indica el importe del contrato ni el presupuesto por lote.",
+   "No se especifican criterios de adjudicación ni pesos en los documentos."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 8920,
+  "output_tokens": 1257,
+  "usd": 0.00038,
+  "etapa1": {
+   "in": 903,
+   "out": 65
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 3328,
+  "segundos": 12,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

@@ -1,0 +1,296 @@
+{
+ "n": "FT-1695",
+ "version_metodo": "v2.5.1",
+ "ft_id": "1695",
+ "titulo": "16.CAT.OP.131: Design of a standard architecture for soldier systems with focus on data management and infrastructure (STASS II).",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "1695_19680_EN-16.CAT.OP.131  Invitation Letter_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 612,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "1695_19681_EN-16.CAT.OP.131 Tender Specifications_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 17528,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "1695_19682_EN-Annexes_ENG_V1.docx",
+   "tipo": "Annexes",
+   "tokens": 0,
+   "recortado": true
+  }
+ ],
+ "saltados": [
+  [
+   "1695_19683_EN-16.CAT.OP.131 Direct Service Contract_ENG_V1.pdf",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 20495,
+ "tokens_etapa1_est": 1577,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_parcial",
+   "familia_ti": null,
+   "motivo": "El objeto es diseñar una arquitectura estándar para sistemas de soldado con gestión de datos e infraestructura, lo que puede incluir entregables TI, pero no está claro si el contrato es un estudio de arquitectura o un desarrollo TI propio.",
+   "votos": [
+    "dudoso"
+   ],
+   "resuelto_en_etapa2": true,
+   "frontera": true
+  },
+  "objeto": {
+   "es": "Diseño de una arquitectura estándar de referencia abierta para sistemas de soldado desmontado (STASS II), centrada en gestión de datos e infraestructura (electrónica, comunicaciones voz/datos, software, interfaces hombre-máquina y sensores). Estudio que complementa STASS I (potencia) y debe integrarse en el repositorio de arquitecturas de la EDA.",
+   "modalidad": "servicios",
+   "familia": "datos_analitica_ia",
+   "subfamilias": [
+    "infraestructura_operaciones",
+    "telecomunicaciones_redes"
+   ],
+   "lugar": "Instalaciones del contratista e instalaciones de la EDA (Bruselas)",
+   "volumen": [
+    {
+     "concepto": "entregables de diseño STASS II (v1, v2, v3)",
+     "cantidad": 3,
+     "c": "D2 §1.1 Delivery schedule"
+    },
+    {
+     "concepto": "reuniones (kick-off y 4 reuniones/workshops)",
+     "cantidad": 5,
+     "c": "D2 §1.2 Meeting schedule"
+    },
+    {
+     "concepto": "CD-ROMs del entregable final",
+     "cantidad": 30,
+     "c": "D2 §1.1 Formal Requirements"
+    },
+    {
+     "concepto": "copias en papel del informe final y del resumen ejecutivo",
+     "cantidad": 2,
+     "c": "D2 §1.1 Formal Requirements"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 246500,
+   "moneda": "EUR",
+   "forma": "contrato_directo",
+   "max_adjudicatarios": 1,
+   "precio": "precio_fijo",
+   "meses": 12,
+   "meses_max": 12,
+   "forma_texto": "The contract to be awarded is a -direct contract for the provision of services.",
+   "c": "D2 §2.1, §2.3, §2.4"
+  },
+  "contexto": {
+   "organo": "European Defence Agency (EDA)",
+   "unidad": "Deputy Chief Executive",
+   "en_nombre_de": "European Defence Agency",
+   "nivel": "contrato_aislado",
+   "edicion": "STASS II, continuación del estudio STASS I (15.CAT.OP.071)",
+   "contrato_saliente": "STASS I (15.CAT.OP.071)",
+   "c": "D1; D2 §1.1 Complementarity with STASS I"
+  },
+  "seleccion": {
+   "facturacion": 250000,
+   "anios": 3,
+   "c": "D2 §3.5.3 Selection criteria 1.1"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 70,
+   "precio": 30,
+   "umbral_total": 70,
+   "umbral_criterio": 50,
+   "subcriterios": [
+    {
+     "nombre": "Quality of the proposed methodology",
+     "puntos": 70
+    },
+    {
+     "nombre": "Quality of the proposed project management",
+     "puntos": 10
+    },
+    {
+     "nombre": "Quality of the proposed resource management",
+     "puntos": 10
+    },
+    {
+     "nombre": "Quality of the proposed quality management",
+     "puntos": 5
+    },
+    {
+     "nombre": "Quality of the proposed risk management",
+     "puntos": 5
+    }
+   ],
+   "formula_precio": "Financial score: Price of the lowest admissible tender received / Price of your tender x 100; Final Score: (Technical quality score x 0.7) + (financial score x 0.3)",
+   "prueba": "Tenders scoring less than 70 % in the overall points total and less than 50 % in the points awarded for a single criterion will be excluded",
+   "c": "D2 §3.5.4 Stage 4"
+  },
+  "perfiles": [
+   {
+    "original": "Project Representative",
+    "norm": "jefe_proyecto",
+    "unidad": "",
+    "cantidad": 1,
+    "lugar": "mixto",
+    "c": "D2 §1.2 Coordination"
+   }
+  ],
+  "ejecucion": {
+   "presencia": true,
+   "idioma": "inglés",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "fabricante": "IBM",
+    "inferido": true,
+    "producto": "Rational System Architect",
+    "tipo": "herramienta_desarrollo",
+    "familia": "desarrollo_aplicaciones",
+    "rol": "preferido",
+    "c": "D2 §1.1 Standardisation and harmonisation"
+   },
+   {
+    "producto": "NAF v3.0",
+    "tipo": "otro",
+    "familia": "desarrollo_aplicaciones",
+    "rol": "exigido",
+    "c": "D2 §1.1 Standardisation and harmonisation"
+   },
+   {
+    "producto": "EDA Architecture Repository",
+    "tipo": "plataforma_nube",
+    "familia": "datos_analitica_ia",
+    "rol": "exigido",
+    "c": "D2 §1.1 Standardisation and harmonisation"
+   },
+   {
+    "producto": "UK Generic Soldier Architecture",
+    "tipo": "otro",
+    "familia": "desarrollo_aplicaciones",
+    "rol": "mencionado",
+    "c": "D2 §1.1 Standardisation and harmonisation"
+   },
+   {
+    "producto": "NATO STANAGs",
+    "tipo": "otro",
+    "familia": "desarrollo_aplicaciones",
+    "rol": "mencionado",
+    "c": "D2 §1.1 Standardisation and harmonisation"
+   },
+   {
+    "producto": "FELIN",
+    "tipo": "otro",
+    "familia": "desarrollo_aplicaciones",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1 Standardisation and harmonisation"
+   },
+   {
+    "producto": "IDZ-ES",
+    "tipo": "otro",
+    "familia": "desarrollo_aplicaciones",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1 Standardisation and harmonisation"
+   },
+   {
+    "producto": "Soldato Futuro",
+    "tipo": "otro",
+    "familia": "desarrollo_aplicaciones",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1 Standardisation and harmonisation"
+   },
+   {
+    "producto": "TITAN",
+    "tipo": "otro",
+    "familia": "desarrollo_aplicaciones",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1 Standardisation and harmonisation"
+   },
+   {
+    "producto": "COMFUT",
+    "tipo": "otro",
+    "familia": "desarrollo_aplicaciones",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1 Standardisation and harmonisation"
+   },
+   {
+    "producto": "FIST",
+    "tipo": "otro",
+    "familia": "desarrollo_aplicaciones",
+    "rol": "entorno_actual",
+    "c": "D2 §1.1 Standardisation and harmonisation"
+   }
+  ],
+  "seguridad": {
+   "clasificada": "UNCLASSIFIED",
+   "ia": false
+  },
+  "otros": [
+   [
+    "Pagos: 20% a la aceptación de v1, 20% a la aceptación de v2 y 60% a la aceptación de v3",
+    "D2 §2.4"
+   ],
+   [
+    "La EDA puede recurrir a procedimiento negociado sin publicación para contratos adicionales de servicios similares",
+    "D2 §2.3"
+   ],
+   [
+    "Plazo de presentación de ofertas: 27/09/2016 a las 17h00 (Bruselas)",
+    "D2 §3.2"
+   ],
+   [
+    "Validez de la oferta: 6 meses",
+    "D2 §3.2"
+   ],
+   [
+    "Kick-off previsto en el cuarto trimestre de 2016",
+    "D2 §1.1"
+   ],
+   [
+    "Documentación de reuniones: a la EDA 6 semanas antes, a participantes 4 semanas antes; actas 1 semana después y a participantes 2 semanas después",
+    "D2 §1.2 Consultation"
+   ],
+   [
+    "No se admiten variantes",
+    "D2 §3.1"
+   ],
+   [
+    "Precios fijos, sin revisión, libres de IVA",
+    "D2 §3.5.4"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "La clase_dudosa se resuelve como ti_parcial: el objeto es un estudio de arquitectura de sistemas de soldado con foco en datos e infraestructura, no un contrato TI puro.",
+   "No se detallan certificaciones ni equipo mínimo en los criterios de selección más allá de conocimiento y experiencia."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 18946,
+  "output_tokens": 1990,
+  "usd": 0.00118,
+  "usd_lista": 0.00069,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 1,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 1521,
+   "out": 79
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 35,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

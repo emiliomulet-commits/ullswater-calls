@@ -1,0 +1,333 @@
+{
+ "n": "FT-3844",
+ "version_metodo": "v2.5.1",
+ "ft_id": "3844",
+ "titulo": "Securing the fire and safety control station (PCI/PCS)",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "3844_47699_FR-180424_AO18-007_pci-pcs_CAD_00000_FRA_V1.docx",
+   "tipo": "Invitation",
+   "tokens": 3070,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "3844_47700_FR-180403_CdC_AO18-007_Pci-pcs_CAD_00000_FRA_V1.docx",
+   "tipo": "Technical Specifications",
+   "tokens": 20008,
+   "recortado": true
+  }
+ ],
+ "saltados": [
+  [
+   "3844_47701_FR-Contrat PCI-PCS_FRA_V1.docx",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 25395,
+ "tokens_etapa1_est": 2759,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_parcial",
+   "familia_ti": "ciberseguridad",
+   "motivo": "El objeto principal son obras de compartimentación física, pero incluye un lote/entregable de seguridad electrónica (cámaras de vigilancia, lectores de badges, sistema SAS y programación de accesos) que constituye un sistema TI de control de accesos.",
+   "votos": [
+    "ti_parcial"
+   ]
+  },
+  "objeto": {
+   "es": "Trabajos de refuerzo de seguridad del puesto de control de incendios y seguridad (PCI/PCS) de la Cour de Justice: cloisons y puertas antieffracción RC2, creación de un sas, cámaras IP, lectores de badges y programación de accesos. Incluye suministro, instalación, cableado, configuración y formación.",
+   "modalidad": "mixto",
+   "familia": "ciberseguridad",
+   "subfamilias": [
+    "suministro_hardware",
+    "infraestructura_operaciones"
+   ],
+   "lugar": "Luxemburgo, sede de la Cour de Justice (Tour B, planta baja del zócalo)",
+   "volumen": [
+    {
+     "concepto": "valor estimado del contrato",
+     "cantidad": 250000,
+     "c": "D2 §2.4"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 250000,
+   "moneda": "EUR",
+   "forma": "contrato_directo",
+   "max_adjudicatarios": 1,
+   "precio": "precio_fijo",
+   "c": "D2 §2.4, §4.3"
+  },
+  "contexto": {
+   "organo": "Cour de Justice de l'Union européenne",
+   "unidad": "Unité Gestion des Bâtiments",
+   "nivel": "contrato_aislado",
+   "c": "D1, D2 §2.1"
+  },
+  "seleccion": {
+   "facturacion": 1000000,
+   "anios": 3,
+   "referencias": {
+    "numero": 3,
+    "anios": 5,
+    "texto": "3 prestaciones similares (cloisons spécifiques et travaux d'installation techniques de bâtiments) en los últimos 5 años con certificado de buena ejecución"
+   },
+   "equipo": "10 técnicos con al menos 5 años de experiencia en el ámbito del contrato",
+   "c": "D2 §5.4.2, §5.4.3"
+  },
+  "adjudicacion": {
+   "criterio": "precio_mas_bajo",
+   "calidad": 0,
+   "precio": 100,
+   "c": "D2 §5.6"
+  },
+  "productos": [
+   {
+    "fabricante": "EAL",
+    "producto": "Vossessor",
+    "modelo": "version 5",
+    "tipo": "cortafuegos_seguridad_red",
+    "familia": "control de acceso",
+    "specs": [
+     [
+      "tipo",
+      "contrôleur de portes IP",
+      ""
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "unidad",
+    "rol": "exigido",
+    "c": "D2 Annexe 1 §1.5.4"
+   },
+   {
+    "fabricante": "NICE",
+    "producto": "SVR 9420",
+    "tipo": "almacenamiento",
+    "familia": "videovigilancia",
+    "specs": [
+     [
+      "tipo",
+      "enregistreur vidéo NVR",
+      ""
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "unidad",
+    "rol": "entorno_actual",
+    "c": "D2 Annexe 1 §1.5.5"
+   },
+   {
+    "producto": "Caméra IP couleur fixe intérieure",
+    "tipo": "audiovisual",
+    "familia": "videovigilancia",
+    "specs": [
+     [
+      "capteur",
+      "CMOS ou CCD",
+      ""
+     ],
+     [
+      "résolution",
+      "Full HD 1080p minimum",
+      ""
+     ],
+     [
+      "codec",
+      "H264",
+      ""
+     ],
+     [
+      "interface",
+      "Ethernet TCP/IP 100Mbps full duplex",
+      ""
+     ],
+     [
+      "alimentation",
+      "Power Over Ethernet",
+      ""
+     ],
+     [
+      "objectif",
+      "varifocale à réglage manuel",
+      ""
+     ],
+     [
+      "mode",
+      "jour/nuit automatique",
+      ""
+     ],
+     [
+      "filtre",
+      "infrarouge à retrait automatique",
+      ""
+     ],
+     [
+      "WDR",
+      "compensation de contre-jour et balance des blancs",
+      ""
+     ],
+     [
+      "LED",
+      "infrarouges à commutation automatique",
+      ""
+     ],
+     [
+      "indice de protection",
+      "IP-64",
+      ""
+     ],
+     [
+      "indice de protection",
+      "IK07",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 Annexe 1 §1.5.3"
+   },
+   {
+    "producto": "Lecteur de badges",
+    "modelo": "Mifare DESfire EV1",
+    "tipo": "periferico",
+    "familia": "control de acceso",
+    "rol": "exigido",
+    "c": "D2 Annexe 1 §1.5.1"
+   },
+   {
+    "producto": "Contact magnétique de détection d'ouverture",
+    "tipo": "periferico",
+    "familia": "control de acceso",
+    "rol": "exigido",
+    "c": "D2 Annexe 1 §1.5.1"
+   },
+   {
+    "producto": "Serrure électromécanique",
+    "tipo": "periferico",
+    "familia": "control de acceso",
+    "rol": "exigido",
+    "c": "D2 Annexe 1 §1.5.1"
+   },
+   {
+    "producto": "Switch PoE",
+    "tipo": "red",
+    "familia": "red",
+    "rol": "entorno_actual",
+    "c": "D2 Annexe 1 §1.5.6"
+   },
+   {
+    "producto": "Cloison antieffraction",
+    "tipo": "otro",
+    "familia": "obra",
+    "specs": [
+     [
+      "classe",
+      "RC2",
+      ""
+     ],
+     [
+      "norme",
+      "EN 1627",
+      ""
+     ],
+     [
+      "ossature",
+      "profilés aluminium 60/60/2",
+      ""
+     ],
+     [
+      "pose",
+      "de dalle à dalle",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 Annexe 1 §1.4"
+   },
+   {
+    "producto": "Porte blindée",
+    "tipo": "otro",
+    "familia": "obra",
+    "specs": [
+     [
+      "classe",
+      "RC2",
+      ""
+     ],
+     [
+      "norme",
+      "EN 1627",
+      ""
+     ]
+    ],
+    "rol": "exigido",
+    "c": "D2 Annexe 1 §1.6"
+   }
+  ],
+  "seguridad": {
+   "ia": false
+  },
+  "otros": [
+   [
+    "Visita obligatoria a las instalaciones el 5 de septiembre de 2018; las ofertas sin visita se rechazan",
+    "D2 §2.6"
+   ],
+   [
+    "Pago intermedio tras el primer mes y pago del saldo tras recepción definitiva",
+    "D2 §2.9"
+   ],
+   [
+    "Garantía no aplicable",
+    "D2 §2.12"
+   ],
+   [
+    "Modificaciones contractuales limitadas al 50% del valor inicial",
+    "D2 §2.14"
+   ],
+   [
+    "Sanción financiera del 2% al 10% del valor del contrato por falsas declaraciones",
+    "D2 §5.3.5"
+   ],
+   [
+    "Inicio de ejecución estimado el 1 de noviembre de 2018",
+    "D2 §1.3.5"
+   ],
+   [
+    "Oferta en una de las lenguas oficiales de la UE; presentación en papel con dos copias en CD-ROM",
+    "D1"
+   ],
+   [
+    "Sistema de gestión ambiental EMAS aplicable al contratista",
+    "D2 §2.13"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "El título y el objeto mezclan obra (cloisons, portes) con suministro e instalación de equipos de seguridad; clasificado como mixto con familia ciberseguridad por el componente de control de acceso y videovigilancia.",
+   "No se detalla la duración del contrato en los documentos.",
+   "El pliego menciona un 'nouveau Vossessor' y un NVR NICE SVR 9420 como equipos existentes/compartidos; el alcance exacto de suministro no queda cerrado."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 31143,
+  "output_tokens": 1828,
+  "usd": 0.00155,
+  "usd_lista": 0.00091,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 3440,
+   "out": 94
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 13,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

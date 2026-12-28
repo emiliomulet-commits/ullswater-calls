@@ -1,0 +1,517 @@
+{
+ "n": "128247-2023",
+ "version_metodo": "v2.5",
+ "ft_id": "13542",
+ "titulo": "Greece-Athens: Web Development Services",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "13542_154812_EN-1. Tender Specification_F-EDO-23-T06_ENG_V1.pdf",
+   "tipo": "Tender specifications",
+   "tokens": 20003,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "13542_154813_EN-5. Annex IV_Financial offer_ENG_V1.xlsx",
+   "tipo": "Price Schedule",
+   "tokens": 1446,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "3. Annex II_Simplified Financial Statement.xlsx",
+   "tipo": "Annexes",
+   "tokens": 889,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "13542_154814_EN-6. Annex V Draft Framework Service Contract_ENG_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "13542_154811_EN-01. Invitation to Tender e-submission_ENG_V1.pdf",
+   "plantilla"
+  ]
+ ],
+ "tokens_entrada_est": 24795,
+ "tokens_etapa1_est": 3227,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "web_portales_contenidos",
+   "motivo": "El contrato marco tiene por objeto el desarrollo, mantenimiento y alojamiento (migración a Azure) del sitio web principal y portales de ENISA, un entregable TI propio.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "ENISA contrata un único contrato marco de servicios para el desarrollo web de su sitio principal y portales (Plone, con migración prevista a Drupal), incluyendo soporte, mantenimiento y gestión del alojamiento. Incluye además el plan y la ejecución de la migración de los sitios desde la infraestructura actual en Rumanía a una nueva infraestructura cloud en Microsoft Azure propiedad de ENISA.",
+   "modalidad": "servicios",
+   "familia": "desarrollo_aplicaciones",
+   "subfamilias": [
+    "cloud_alojamiento",
+    "infraestructura_operaciones",
+    "web_portales_contenidos"
+   ],
+   "lugar": "locales del contratista; reunión inicial presencial opcional en Atenas o Heraklion",
+   "volumen": [
+    {
+     "concepto": "sitios web en alcance",
+     "cantidad": 11,
+     "c": "D1 §1 p.9"
+    },
+    {
+     "concepto": "portales en alcance",
+     "cantidad": 7,
+     "c": "D1 §1 p.9"
+    },
+    {
+     "concepto": "herramientas web publicadas",
+     "cantidad": 21,
+     "c": "D1 §1 p.10"
+    },
+    {
+     "concepto": "servidores host de producción",
+     "cantidad": 2,
+     "c": "D1 §1 p.10"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 2400000,
+   "moneda": "EUR",
+   "ampliacion_pct": 50,
+   "forma": "marco_unico",
+   "max_adjudicatarios": 1,
+   "precio": "mixto",
+   "meses": 48,
+   "meses_max": 48,
+   "forma_texto": "concludes with a single Framework service contract",
+   "c": "D1 p.1 y §10 p.33; D2 Group 1"
+  },
+  "contexto": {
+   "organo": "European Union Agency for Cybersecurity (ENISA)",
+   "unidad": "ENISA.ED.EDO – Executive Director's Office",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "c": "D1 p.1 y §10 p.33"
+  },
+  "seleccion": {
+   "facturacion": 600000,
+   "anios": 2,
+   "c": "D1 §3.2"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 70,
+   "precio": 30,
+   "subcriterios": [
+    {
+     "nombre": "Scenario 1",
+     "puntos": 15
+    }
+   ],
+   "formula_precio": "PP = [(PMC / PM) x 20] + [(PSC / PST) x 40] + [(PDC / PD) x 40)]; TWP = (QP x 0.7) + (PP x 0.3)",
+   "c": "D1 §3.3.2-3.3.3 p.45"
+  },
+  "perfiles": [
+   {
+    "original": "Project Manager",
+    "norm": "jefe_proyecto",
+    "seniority": "senior",
+    "anios": 4,
+    "titulacion": "estudios universitarios de al menos 4 años",
+    "idiomas": [
+     "inglés C1"
+    ],
+    "unidad": "CV",
+    "cantidad": 2,
+    "lugar": "extramuros",
+    "c": "D1 §4.2 p.20 y p.26"
+   },
+   {
+    "original": "Business Analyst",
+    "norm": "analista_negocio",
+    "seniority": "senior",
+    "anios": 4,
+    "titulacion": "estudios universitarios de al menos 4 años",
+    "idiomas": [
+     "inglés C1"
+    ],
+    "unidad": "CV",
+    "cantidad": 1,
+    "lugar": "extramuros",
+    "c": "D1 §4.2 p.21 y p.26"
+   },
+   {
+    "original": "Developer (Plone)",
+    "norm": "desarrollador",
+    "seniority": "senior",
+    "anios": 5,
+    "titulacion": "titulación universitaria o postsecundaria más 5 años",
+    "idiomas": [
+     "inglés B2"
+    ],
+    "unidad": "CV",
+    "cantidad": 5,
+    "lugar": "extramuros",
+    "c": "D1 §4.2 p.22 y p.26"
+   },
+   {
+    "original": "Drupal Developer",
+    "norm": "desarrollador",
+    "seniority": "senior",
+    "anios": 5,
+    "titulacion": "titulación universitaria o postsecundaria más 5 años",
+    "idiomas": [
+     "inglés B2"
+    ],
+    "unidad": "CV",
+    "cantidad": 2,
+    "lugar": "extramuros",
+    "c": "D1 §4.2 p.23 y p.26"
+   },
+   {
+    "original": "Graphical Interface Designer",
+    "norm": "otro",
+    "seniority": "medio",
+    "anios": 3,
+    "titulacion": "curso de diseño web universitario o de escuela especializada",
+    "idiomas": [
+     "inglés B2"
+    ],
+    "unidad": "CV",
+    "cantidad": 2,
+    "lugar": "extramuros",
+    "c": "D1 §4.2 p.24 y p.26"
+   },
+   {
+    "original": "Quality Assurance / Tester / Devops",
+    "norm": "tester",
+    "seniority": "medio",
+    "anios": 3,
+    "titulacion": "titulación universitaria o postsecundaria más 5 años",
+    "idiomas": [
+     "inglés B2"
+    ],
+    "unidad": "CV",
+    "cantidad": 2,
+    "lugar": "extramuros",
+    "c": "D1 §4.2 p.25 y p.26"
+   },
+   {
+    "original": "System Administrator/Engineer",
+    "norm": "administrador_sistemas",
+    "seniority": "medio",
+    "anios": 3,
+    "titulacion": "titulación universitaria o postsecundaria más 5 años",
+    "idiomas": [
+     "inglés B2"
+    ],
+    "unidad": "CV",
+    "cantidad": 2,
+    "lugar": "extramuros",
+    "c": "D1 §4.2 p.26"
+   }
+  ],
+  "ejecucion": {
+   "presencia": false,
+   "idioma": "inglés",
+   "sla": "disponibilidad mínima 99% mensual; respuesta media del servidor <1 s (first byte); tiempo de red <=3 s; paradas planificadas <=2 h/mes entre 20:00 y 06:00 CET",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "fabricante": "Fortinet",
+    "producto": "FortiWeb",
+    "modelo": "400D",
+    "tipo": "cortafuegos_seguridad_red",
+    "familia": "ciberseguridad",
+    "rol": "entorno_actual",
+    "c": "D1 §1 p.10"
+   },
+   {
+    "producto": "Plone",
+    "version": "5.2.4",
+    "tipo": "software_sistema",
+    "familia": "web_portales_contenidos",
+    "rol": "entorno_actual",
+    "c": "D1 §1 p.11"
+   },
+   {
+    "producto": "Zope",
+    "version": "4.5.5",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D1 §1 p.10"
+   },
+   {
+    "producto": "ZODB",
+    "tipo": "base_datos",
+    "rol": "entorno_actual",
+    "c": "D1 §1 p.11"
+   },
+   {
+    "producto": "ZEO",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D1 §1 p.10"
+   },
+   {
+    "producto": "CentOS Linux",
+    "version": "7.7.1908 (Core)",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D1 §1 p.10"
+   },
+   {
+    "producto": "Apache",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D1 §1 p.10"
+   },
+   {
+    "producto": "MariaDB",
+    "tipo": "base_datos",
+    "rol": "entorno_actual",
+    "c": "D1 §1 p.11"
+   },
+   {
+    "producto": "Matomo",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D1 §1 p.10"
+   },
+   {
+    "producto": "Splunk",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D1 §1 p.11"
+   },
+   {
+    "producto": "Docker",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D1 §1 p.11"
+   },
+   {
+    "producto": "KVM",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D1 §1 p.10"
+   },
+   {
+    "fabricante": "VMware",
+    "producto": "VMware",
+    "tipo": "software_sistema",
+    "rol": "entorno_actual",
+    "c": "D1 §1 p.10"
+   },
+   {
+    "producto": "Icinga2",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D1 §1 p.10"
+   },
+   {
+    "producto": "nrpe",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D1 §1 p.10"
+   },
+   {
+    "producto": "Amavis",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D1 §1 p.10"
+   },
+   {
+    "producto": "ClamAV",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D1 §1 p.10"
+   },
+   {
+    "producto": "Jenkins",
+    "tipo": "herramienta_desarrollo",
+    "rol": "entorno_actual",
+    "c": "D1 §1 p.11"
+   },
+   {
+    "producto": "ElasticSearch/Logstash/Kibana (ELK stack)",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D1 §1 p.11"
+   },
+   {
+    "producto": "Angular",
+    "tipo": "herramienta_desarrollo",
+    "rol": "entorno_actual",
+    "c": "D1 §1 p.11"
+   },
+   {
+    "producto": "NodeJs",
+    "tipo": "herramienta_desarrollo",
+    "rol": "entorno_actual",
+    "c": "D1 §1 p.11"
+   },
+   {
+    "producto": "Flask",
+    "tipo": "herramienta_desarrollo",
+    "rol": "entorno_actual",
+    "c": "D1 §1 p.11"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "Microsoft Azure",
+    "tipo": "plataforma_nube",
+    "familia": "cloud_alojamiento",
+    "rol": "exigido",
+    "c": "D1 §2.1 p.11"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "Azure Application Gateway with WAF",
+    "tipo": "cortafuegos_seguridad_red",
+    "rol": "exigido",
+    "c": "D1 §2.1 p.11"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "Azure Firewall",
+    "tipo": "cortafuegos_seguridad_red",
+    "rol": "exigido",
+    "c": "D1 §2.1 p.11"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "Azure Backup",
+    "tipo": "backup",
+    "rol": "exigido",
+    "c": "D1 §2.1 p.11"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "Microsoft Sentinel",
+    "tipo": "herramienta_seguridad",
+    "rol": "mencionado",
+    "c": "D1 §2.7 p.15"
+   },
+   {
+    "fabricante": "Microsoft",
+    "producto": "MS Defender",
+    "tipo": "herramienta_seguridad",
+    "rol": "mencionado",
+    "c": "D1 §2.7 p.15"
+   },
+   {
+    "producto": "Drupal",
+    "version": "9",
+    "tipo": "software_sistema",
+    "familia": "web_portales_contenidos",
+    "rol": "exigido",
+    "c": "D1 §4.1 p.19"
+   },
+   {
+    "producto": "servidor host de producción",
+    "tipo": "servidor",
+    "specs": [
+     [
+      "procesadores",
+      "2 x 16 Core 3.0Ghz, 155W, 64bit",
+      ""
+     ],
+     [
+      "RAM",
+      "128",
+      "GB DDR4"
+     ],
+     [
+      "discos",
+      "4 x SSD 2 TB",
+      ""
+     ],
+     [
+      "red",
+      "2 x Quad Gigabit LAN",
+      ""
+     ],
+     [
+      "alimentación",
+      "1000W Redundant (1+1)",
+      ""
+     ]
+    ],
+    "cantidad": 2,
+    "unidad": "servidor",
+    "rol": "entorno_actual",
+    "c": "D1 §1 p.10"
+   }
+  ],
+  "seguridad": {
+   "cloud": "Microsoft Azure; la infraestructura y los datos deben alojarse en la suscripción Azure de ENISA",
+   "ia": true,
+   "restriccion_origen": "limitado a licitadores establecidos en la UE/EEE o países SAA; no se aceptan entidades del Reino Unido ni de terceros países (la subcontratación a terceros países sí se permite)",
+   "c": "D1 p.7-8 y §2.1 p.11"
+  },
+  "otros": [
+   [
+    "El contratista saliente aloja los sitios en un datacenter de Bucarest (Rumanía); la migración a Azure debe completarse en un mes",
+    "D1 §1 p.10 y §6.6 p.28"
+   ],
+   [
+    "La migración se factura como precio fijo único (lump sum) y el hosting como cuota anual",
+    "D2 Group 1(a)"
+   ],
+   [
+    "Precios fijos el primer año; revisables desde el inicio del segundo año (Art. I.3.3 del contrato marco)",
+    "D1 §14 p.34"
+   ],
+   [
+    "Posible procedimiento negociado sin publicación para ampliar el importe máximo hasta un 50%",
+    "D1 p.7 y §10 p.33"
+   ],
+   [
+    "Obligatorio presentar descripción técnica y estimación de precio de los dos escenarios; si no, la oferta es inválida",
+    "D1 §8.2 p.30"
+   ],
+   [
+    "Oferta técnica limitada a 30 páginas Arial 11 (sin contar CVs ni escenarios)",
+    "D1 §8.1 p.29"
+   ],
+   [
+    "Se exige sistema de ticketing (p. ej. Redmine, Flow) y facturación bimensual o trimestral sugerida",
+    "D1 §6.1 p.27"
+   ],
+   [
+    "Plazos de respuesta a incidencias: crítica 2 h, alta mismo día, normal 2 días, baja 3 días",
+    "D1 §6.2 p.27-28"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "La tabla de criterios de adjudicación está truncada: solo consta 'Scenario 1 (max 15 points)'; no se leen los puntos de Scenario 2 ni del resto de subcriterios.",
+   "No se indica el número de renovaciones ni su duración; solo el periodo máximo de 4 años.",
+   "El pliego menciona certificaciones Azure (Azure Administrator Associate, etc.) y ISO 27001 como ventajosas, no como obligatorias.",
+   "No se especifican tarifas ni horas de los escenarios: la lista de precios está vacía en el anexo financiero."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 112421,
+  "output_tokens": 36493,
+  "usd": 0.00802,
+  "etapa1": {
+   "in": 2248,
+   "out": 239
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 7680,
+  "segundos": 408,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

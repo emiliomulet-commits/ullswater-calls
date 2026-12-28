@@ -1,0 +1,237 @@
+{
+ "n": "FT-2132",
+ "version_metodo": "v2.5.1",
+ "ft_id": "2132",
+ "titulo": "Supply and maintenance of NGS platform for DNA sequencing.",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "2132_28347_IT-1. Lettera d'invito_ITA_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1463,
+   "recortado": true
+  },
+  {
+   "doc": "D2",
+   "fichero": "2132_28301_EN-2.2 Tender specifications_Part 2 Technical Annex_001_ENG_V2.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 3235,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "2132_27643_EN-2.1 Tender specifications_Part 1 Administrative Annex_ENG_V1.pdf",
+   "tipo": "Annexes",
+   "tokens": 7185,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "2132_28351_IT-3. Bozza di Contratto di Fornitura e allegati_ITA_V1.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "2132_27644_EN-2.1.1 Declaration on honour_ENG_V1.docx",
+   "plantilla"
+  ]
+ ],
+ "tokens_entrada_est": 14282,
+ "tokens_etapa1_est": 2890,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "suministro_hardware",
+   "motivo": "El objeto es el suministro y mantenimiento de una plataforma NGS (equipamiento de laboratorio con hardware y software asociado), por lo que el entregable principal es suministro de equipos TI.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Suministro, instalación, formación y garantía de una plataforma de secuenciación de ADN de nueva generación (NGS), seguido de mantenimiento preventivo y correctivo. Se destina a las actividades genómicas de las Unidades F.4 y F.5 (EURL-GMFF) del JRC en Ispra.",
+   "modalidad": "mixto",
+   "familia": "suministro_hardware",
+   "subfamilias": [
+    "soporte_usuarios"
+   ],
+   "beneficiario": "JRC Ispra - Unidades F.4 y F.5 (EURL-GMFF)",
+   "lugar": "Ispra (VA), Italia",
+   "volumen": [
+    {
+     "concepto": "reagents and consumables",
+     "cantidad": 50000,
+     "c": "D2 §7"
+    }
+   ]
+  },
+  "valor": {
+   "moneda": "EUR",
+   "forma": "contrato_directo",
+   "precio": "precio_fijo",
+   "meses": 12,
+   "renovaciones": 2,
+   "meses_renovacion": 12,
+   "meses_max": 36,
+   "c": "D2 Introduction; D3 §3.4"
+  },
+  "contexto": {
+   "organo": "Comisión Europea - Joint Research Centre",
+   "unidad": "Directorate Health, Consumers and Reference Materials - Fraud Detection and Prevention Unit (F.4)",
+   "nivel": "contrato_aislado",
+   "c": "D2 Introduction"
+  },
+  "seleccion": {
+   "facturacion": 440000,
+   "anios": 2,
+   "referencias": {
+    "numero": 5,
+    "anios": 3,
+    "texto": "At least 5 similar (in scope and complexity) supplies in the last three years preceding the tender deadline"
+   },
+   "certificaciones": [
+    "ISO 9001",
+    "ISO 17025"
+   ],
+   "c": "D3 §2.3.2; D3 §2.3.3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 50,
+   "precio": 50,
+   "umbral_total": 5,
+   "subcriterios": [
+    {
+     "nombre": "Million reads/run",
+     "puntos": 10
+    },
+    {
+     "nombre": "Read length",
+     "puntos": 10
+    },
+    {
+     "nombre": "Throughput (Yield million bases/run)",
+     "puntos": 20
+    },
+    {
+     "nombre": "Error rate wrong bp in % of all read bp",
+     "puntos": 10
+    }
+   ],
+   "formula_precio": "P = (Pmin/Po) x 50",
+   "c": "D3 §2.5"
+  },
+  "ejecucion": {
+   "presencia": true,
+   "idioma": "inglés",
+   "sla": "Corrective maintenance response no more than 5 working days; remote support within 24 hours",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "producto": "Next Generation Sequencer",
+    "tipo": "otro",
+    "familia": "suministro_hardware",
+    "specs": [
+     [
+      "Read length",
+      "≥150",
+      "bp"
+     ],
+     [
+      "Throughput",
+      "≥5",
+      "Gb"
+     ],
+     [
+      "Million reads/Run",
+      "≥10",
+      "Mln"
+     ],
+     [
+      "Error rate",
+      "≤1",
+      "%"
+     ],
+     [
+      "Run time",
+      "≤30",
+      "hours"
+     ],
+     [
+      "Sample input",
+      "Genomic DNA, cDNA, plasmids",
+      ""
+     ]
+    ],
+    "cantidad": 1,
+    "unidad": "equipo",
+    "rol": "exigido",
+    "garantia": "24 meses",
+    "c": "D2 §1"
+   },
+   {
+    "producto": "control computer",
+    "tipo": "sobremesa",
+    "familia": "suministro_hardware",
+    "rol": "exigido",
+    "c": "D2 §1"
+   },
+   {
+    "producto": "reagents and consumables",
+    "tipo": "otro",
+    "familia": "suministro_hardware",
+    "rol": "exigido",
+    "c": "D2 §7"
+   }
+  ],
+  "otros": [
+   [
+    "Plazo de suministro, instalación, formación y documentación: 4 meses desde la firma del contrato",
+    "D2 §1"
+   ],
+   [
+    "Garantía de 24 meses desde la aceptación mediante Certificate of Conformity",
+    "D2 §1"
+   ],
+   [
+    "Mantenimiento preventivo una vez al año",
+    "D2 §5"
+   ],
+   [
+    "Formación presencial para tres personas",
+    "D2 §1"
+   ],
+   [
+    "Se exige catálogo y lista de precios oficial de consumibles y reactivos",
+    "D2 §7"
+   ],
+   [
+    "Los costes de medidas de seguridad y salud laboral deben incluirse en el precio",
+    "D2 §8.1"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "No se indica el importe máximo ni el presupuesto del contrato en los documentos."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 16888,
+  "output_tokens": 1153,
+  "usd": 0.00088,
+  "usd_lista": 0.00052,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 0,
+  "etapa1": {
+   "in": 3205,
+   "out": 78
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 20,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

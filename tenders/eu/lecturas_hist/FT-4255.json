@@ -1,0 +1,312 @@
+{
+ "n": "FT-4255",
+ "version_metodo": "v2.5",
+ "ft_id": "4255",
+ "titulo": "Returns by Scheduled Flights Supported by Frontex",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "4255_54679_EN-Inviatation to tender_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 2251,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "4255_54681_EN-Annex II Terms of Reference_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 8188,
+   "recortado": false
+  },
+  {
+   "doc": "D3",
+   "fichero": "4255_54680_EN-Annex I Tender Specifications_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 5677,
+   "recortado": false
+  },
+  {
+   "doc": "D4",
+   "fichero": "4255_54683_EN-Annex IV Financial offer_ENG_V1.xlsx",
+   "tipo": "Price Schedule",
+   "tokens": 727,
+   "recortado": false
+  },
+  {
+   "doc": "D5",
+   "fichero": "4255_55060_EN-Annex VIII Statement of intent_ENG_V1.pdf",
+   "tipo": "Annexes",
+   "tokens": 256,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "4255_54684_EN-Annex V declaration-honour_ENG_V1.docx",
+   "plantilla"
+  ],
+  [
+   "4255_55062_EN-Annex III Draft Contract_001_ENG_V2.pdf",
+   "contrato_tipo"
+  ],
+  [
+   "4255_54685_EN-Annex VI Tender submission form_ENG_V1.doc",
+   "plantilla"
+  ]
+ ],
+ "tokens_entrada_est": 19529,
+ "tokens_etapa1_est": 1880,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_parcial",
+   "familia_ti": "desarrollo_aplicaciones",
+   "motivo": "El contrato es principalmente servicios de agencia de viajes, pero incluye un entregable TI separado: el desarrollo de la interfaz entre los sistemas de la agencia y el sistema RSF de Frontex, con servidores y desarrolladores de software.",
+   "votos": [
+    "ti_parcial"
+   ]
+  },
+  "objeto": {
+   "es": "Contratación de servicios de agencia de viajes para la reserva y emisión de billetes de vuelos regulares en operaciones de retorno apoyadas por Frontex. Incluye el desarrollo e integración de la interfaz entre la plataforma de reservas de la agencia y el módulo FAR de Frontex, servidores dedicados y helpdesk.",
+   "modalidad": "servicios",
+   "familia": "desarrollo_aplicaciones",
+   "subfamilias": [
+    "infraestructura_operaciones",
+    "soporte_usuarios"
+   ],
+   "beneficiario": "Estados miembros y países asociados Schengen (operaciones de retorno)",
+   "lugar": "Varsovia, Polonia (sede de Frontex, Plac Europejski 6)",
+   "volumen": [
+    {
+     "concepto": "Reservas (para cálculo del precio de referencia)",
+     "cantidad": 1000,
+     "c": "D4"
+    },
+    {
+     "concepto": "Horas de agentes de viaje permanentes L-V 08:00-19:00",
+     "cantidad": 3000,
+     "c": "D4"
+    },
+    {
+     "concepto": "Horas de desarrolladores de software permanentes L-V 08:00-19:00",
+     "cantidad": 2000,
+     "c": "D4"
+    },
+    {
+     "concepto": "Servidores dedicados puestos a disposición de FAR",
+     "cantidad": 3,
+     "c": "D2 §2.2"
+    }
+   ]
+  },
+  "valor": {
+   "importe": 30000000,
+   "moneda": "EUR",
+   "forma": "marco_unico",
+   "max_adjudicatarios": 1,
+   "precio": "mixto",
+   "meses": 24,
+   "renovaciones": 1,
+   "meses_renovacion": 24,
+   "meses_max": 48,
+   "forma_texto": "Frontex will conclude a framework contract with the selected candidate",
+   "c": "D3 II.1.2; D3 II.1.3; D3 II.1.4"
+  },
+  "contexto": {
+   "organo": "Frontex (Agencia Europea de la Guardia de Fronteras y Costas)",
+   "unidad": "European Centre for Returns (ECRet)",
+   "programa": "presupuesto_funcionamiento",
+   "programa_texto": "financing with its own budget",
+   "nivel": "crea_marco",
+   "tipo_marco": "unico",
+   "contrato_saliente": "Pilot Project on returns by scheduled flights (extended until 30 June 2019)",
+   "c": "D2 §1.1; D3 II.1.2"
+  },
+  "seleccion": {
+   "facturacion": 5000000,
+   "anios": 3,
+   "referencias": {
+    "numero": 3,
+    "anios": 3,
+    "texto": "lista de contratos de los últimos 3 años; al menos uno debe probar la organización de al menos 1000 viajes al año; al menos 3 cartas de referencia"
+   },
+   "equipo": "Implant office: 2 agentes de viaje permanentes + 1 desarrollador de software; personal estacional disponible",
+   "c": "D3 III.4.2; D3 III.4.3"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "calidad": 60,
+   "precio": 40,
+   "pesos_en_reapertura": false,
+   "umbral_criterio": 60,
+   "subcriterios": [
+    {
+     "nombre": "System proposed for helpdesk services",
+     "puntos": 40
+    },
+    {
+     "nombre": "Composition and suitability of the proposed team",
+     "puntos": 30
+    },
+    {
+     "nombre": "Tenderer's approach proposed for organisation and management of the work",
+     "puntos": 30
+    }
+   ],
+   "formula_precio": "Individual Financial score = (Lowest reference price of an eligible offer / Reference price of the evaluated proposal) x 100",
+   "c": "D3 III.5"
+  },
+  "perfiles": [
+   {
+    "original": "permanent travel agent",
+    "norm": "otro",
+    "seniority": "medio",
+    "anios": 2,
+    "idiomas": [
+     "inglés C1"
+    ],
+    "unidad": "",
+    "cantidad": 2,
+    "lugar": "intramuros",
+    "c": "D2 §2.3.4; D3 III.4.3"
+   },
+   {
+    "original": "software developer",
+    "norm": "desarrollador",
+    "seniority": "medio",
+    "anios": 1,
+    "idiomas": [
+     "inglés B2"
+    ],
+    "unidad": "",
+    "cantidad": 1,
+    "lugar": "intramuros",
+    "c": "D2 §2.3.4"
+   }
+  ],
+  "ejecucion": {
+   "presencia": true,
+   "horario": "L-V 08:00-19:00 (turnos 08:00-16:00 y 11:00-19:00); desarrollador L-V 09:00-17:00",
+   "guardias_24x7": true,
+   "idioma": "inglés",
+   "sla": "Tiempo de respuesta de reservas inferior a 1 hora; helpdesk 7 días a la semana",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "producto": "Frontex Application for Returns (FAR)",
+    "tipo": "software_aplicacion",
+    "familia": "desarrollo_aplicaciones",
+    "rol": "entorno_actual",
+    "specs": [
+     [
+      "base",
+      "Microsoft SharePoint",
+      ""
+     ],
+     [
+      "módulo",
+      "Returns by Scheduled Flights (RSF)",
+      ""
+     ]
+    ],
+    "c": "D2 §2.2"
+   },
+   {
+    "fabricante": "Microsoft",
+    "inferido": true,
+    "producto": "SharePoint",
+    "tipo": "software_aplicacion",
+    "rol": "entorno_actual",
+    "c": "D2 §2.2"
+   },
+   {
+    "producto": "Integrated Return Management Application (IRMA)",
+    "tipo": "software_aplicacion",
+    "rol": "mencionado",
+    "specs": [
+     [
+      "desarrollado por",
+      "European Commission",
+      ""
+     ]
+    ],
+    "c": "D2 §2.2"
+   },
+   {
+    "producto": "Servidores dedicados para FAR",
+    "tipo": "servidor",
+    "cantidad": 3,
+    "unidad": "servidores",
+    "rol": "exigido",
+    "specs": [
+     [
+      "entornos",
+      "producción, formación, desarrolladores",
+      ""
+     ],
+     [
+      "opcional",
+      "stage/UAT",
+      ""
+     ]
+    ],
+    "c": "D2 §2.2"
+   }
+  ],
+  "otros": [
+   [
+    "Proyecto piloto previo de retornos en vuelos regulares, extendido hasta el 30 de junio de 2019",
+    "D2 §1.1"
+   ],
+   [
+    "Penalizaciones por retraso reiterado o fallo en el mantenimiento de servidores e interfaz (art. II.15 y II.16 del contrato marco)",
+    "D2 §2.2"
+   ],
+   [
+    "Posibilidad de procedimiento negociado excepcional para aumentar el techo (art. 134.1.e RAP)",
+    "D3 II.1.4"
+   ],
+   [
+    "Pago a 30 días desde la recepción de la factura",
+    "D2 §2.6"
+   ],
+   [
+    "Subcontratación permitida con consentimiento previo por escrito de Frontex",
+    "D3 I.6"
+   ],
+   [
+    "Oferta válida 6 meses",
+    "D1 §8"
+   ],
+   [
+    "Cumplimiento del RGPD (Reglamento UE 2016/679) exigido al contratista",
+    "D2 §3.13"
+   ],
+   [
+    "El contratista debe firmar acuerdos con aerolíneas para tarifas especiales tras autorización de Frontex",
+    "D2 §1.2"
+   ]
+  ],
+  "confianza": "media",
+  "dudas": [
+   "El objeto es principalmente un servicio de agencia de viajes; el componente TI (interfaz FAR, servidores, helpdesk) es secundario.",
+   "Hay contradicción en los pesos: III.5 y la fórmula indican 60/40, mientras III.5.3 menciona 70/30; se aplica la fórmula 0,6/0,4.",
+   "No se especifica el importe de las referencias ni los modelos exactos de los servidores."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 34081,
+  "output_tokens": 13333,
+  "usd": 0.00279,
+  "etapa1": {
+   "in": 1764,
+   "out": 87
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 512,
+  "segundos": 58,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}

@@ -1,0 +1,188 @@
+{
+ "n": "FT-3085",
+ "version_metodo": "v2.5.1",
+ "ft_id": "3085",
+ "titulo": "Further development of VECTO.",
+ "docs": [
+  {
+   "doc": "D1",
+   "fichero": "3085_38055_EN-0016 Invitation_ENG_V1.pdf",
+   "tipo": "Invitation",
+   "tokens": 1365,
+   "recortado": false
+  },
+  {
+   "doc": "D2",
+   "fichero": "3085_38056_EN-CLIMA 0016 Specs_ENG_V1.pdf",
+   "tipo": "Technical Specifications",
+   "tokens": 13330,
+   "recortado": false
+  }
+ ],
+ "saltados": [
+  [
+   "3085_38057_EN-CLIMA 0016 DrCONTR_ENG_V1.pdf",
+   "contrato_tipo"
+  ]
+ ],
+ "tokens_entrada_est": 16995,
+ "tokens_etapa1_est": 2452,
+ "datos": {
+  "alcance": {
+   "clase_ti": "ti_nucleo",
+   "familia_ti": "desarrollo_aplicaciones",
+   "motivo": "El objeto principal es el desarrollo y actualización del software de simulación VECTO para certificación de emisiones de vehículos.",
+   "votos": [
+    "ti_nucleo"
+   ]
+  },
+  "objeto": {
+   "es": "Contratación de servicios para el desarrollo y actualización del software VECTO, herramienta de simulación del consumo de combustible y emisiones de CO2 de vehículos pesados. Incluye revisar y modelizar transmisiones AT/AMT, PCC, sistemas de recuperación de calor y motores de gas/dual-fuel, y entregar una versión certificable con documentación y pruebas.",
+   "modalidad": "servicios",
+   "familia": "desarrollo_aplicaciones",
+   "beneficiario": "Comisión Europea – DG CLIMA",
+   "lugar": "Instalaciones del contratista; reuniones en Bruselas o Ispra"
+  },
+  "valor": {
+   "importe": 250000,
+   "moneda": "EUR",
+   "max_adjudicatarios": 1,
+   "precio": "precio_fijo",
+   "meses": 18,
+   "meses_max": 18,
+   "c": "D2 §2.6 p.12; D2 §3.7 p.20"
+  },
+  "contexto": {
+   "organo": "Comisión Europea",
+   "unidad": "DG CLIMA, Unit C4 – Road Transport",
+   "nivel": "contrato_aislado",
+   "c": "D1 p.1; D2 p.1"
+  },
+  "adjudicacion": {
+   "criterio": "calidad_precio",
+   "umbral_total": 65,
+   "umbral_criterio": 50,
+   "subcriterios": [
+    {
+     "nombre": "Quality of the proposed methodology",
+     "puntos": 50,
+     "umbral": 50
+    },
+    {
+     "nombre": "Organisation of the work and allocation of resources",
+     "puntos": 20,
+     "umbral": 50
+    },
+    {
+     "nombre": "Quality control measures",
+     "puntos": 30,
+     "umbral": 50
+    }
+   ],
+   "formula_precio": "precio dividido por el total de puntos técnicos; se adjudica al ratio más bajo",
+   "c": "D2 §2.5 p.11; D2 §2.5.1 p.12"
+  },
+  "ejecucion": {
+   "presencia": false,
+   "idioma": "inglés",
+   "subcontratacion": true
+  },
+  "productos": [
+   {
+    "producto": "Vehicle Energy consumption Calculation TOol (VECTO)",
+    "tipo": "software_aplicacion",
+    "familia": "desarrollo_aplicaciones",
+    "specs": [
+     [
+      "función",
+      "simulación de emisiones de CO2 y consumo de combustible de vehículos pesados",
+      "texto"
+     ],
+     [
+      "entradas",
+      "propiedades técnicas de motor, transmisión, neumáticos y resistencia aerodinámica",
+      "texto"
+     ],
+     [
+      "categorías",
+      "camiones long-haul, regional delivery y city, autocares y autobuses",
+      "texto"
+     ],
+     [
+      "auxiliares",
+      "alternadores, compresores de aire, bombas de dirección, ventiladores de refrigeración y sistemas de calefacción/ventilación",
+      "texto"
+     ],
+     [
+      "inicio de desarrollo",
+      "2010",
+      "año"
+     ]
+    ],
+    "rol": "entorno_actual",
+    "licencia": "EUPL para el código desarrollado en la tarea 5",
+    "c": "D2 §3.1 p.12-13; D2 §3.4 Task 5 p.18"
+   }
+  ],
+  "otros": [
+   [
+    "El código desarrollado en la tarea 5 se licenciará bajo EUPL",
+    "D2 §3.4 Task 5 p.18"
+   ],
+   [
+    "CITnet se utilizará para las comunicaciones de desarrollo de código",
+    "D2 §3.4 Task 5 p.18"
+   ],
+   [
+    "Informes en inglés, con fuentes y datos en formatos abiertos; tres copias impresas del informe final",
+    "D2 §3.5 p.19"
+   ],
+   [
+    "Reuniones presenciales en Bruselas o Ispra; viajes y dietas incluidos en el lump sum",
+    "D2 §3.6 p.19; D2 §2.6 p.12"
+   ],
+   [
+    "Subcontratación permitida, con identificación de subcontratistas y aprobación previa de cambios",
+    "D2 §1.5 p.5"
+   ],
+   [
+    "Oferta exclusivamente en papel, original y 2 copias; plazo 16-01-2018",
+    "D1 §3 p.1"
+   ],
+   [
+    "Se exige acceso a toda la familia VECTO y sus fuentes",
+    "D2 §3.4 p.15"
+   ],
+   [
+    "La Comisión puede rechazar ofertas anormalmente bajas",
+    "D2 §2.1 p.6"
+   ]
+  ],
+  "confianza": "alta",
+  "dudas": [
+   "No se detallan en el texto disponible los criterios de selección económica/financiera ni facturación mínima.",
+   "No se especifican perfiles, número de personas ni equipo mínimo.",
+   "No se identifican productos comerciales de TI; solo la herramienta VECTO y tecnologías automotrices a modelizar.",
+   "La forma contractual no se explicita con una frase literal tipo 'service contract'."
+  ]
+ },
+ "checks": [],
+ "uso": {
+  "input_tokens": 17646,
+  "output_tokens": 13668,
+  "usd": 0.00427,
+  "usd_lista": 0.00251,
+  "factor_coste": 1.7,
+  "reintentos_fluence": 0,
+  "razonamiento_chars": 47225,
+  "etapa1": {
+   "in": 2400,
+   "out": 59
+  },
+  "usd_fluence": 0,
+  "cache_tokens": 0,
+  "segundos": 95,
+  "stop": "stop",
+  "modelo": "fluence:deepseek/deepseek-v4.1-flash"
+ }
+}
