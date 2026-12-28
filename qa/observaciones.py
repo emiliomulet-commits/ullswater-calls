@@ -9,6 +9,14 @@ BOT_BLOCKED = ("outlook.office.com/bookwithme", "acelerapyme.gob.es", "linkedin.
 ES_WORDS = {"que", "para", "las", "los", "una", "convocatoria", "ayudas", "puedes", "está"}
 EN_WORDS = {"the", "and", "for", "you", "calls", "funding", "which", "your", "can"}
 
+# Objetivo de longitud por bloque: los casos reales piden varias opciones, avisos y pasos,
+# así que se les permite algo más. El resto sigue con 150 palabras.
+OBJETIVO_LARGO = {"14 Casos reales": 200}
+OBJETIVO = 150
+
+def objetivo(q):
+    return OBJETIVO_LARGO.get(q["bloque"], OBJETIVO)
+
 def lang_of(t):
     w = re.findall(r"[a-záéíóúñ]+", t.lower())
     es = sum(x in ES_WORDS for x in w); en = sum(x in EN_WORDS for x in w)
@@ -33,8 +41,9 @@ def observe(q, r):
         lg = lang_of(re.sub(r"\[[^\]]*\]\([^)]*\)|\*\*[^*]+\*\*", " ", txt))
         if lg != "?" and lg != q["idioma"]:
             notes.append(f"Pregunta en {q['idioma']} pero la respuesta parece en {lg}.")
-    if r["palabras"] > 160:
-        notes.append(f"Respuesta larga ({r["palabras"]} palabras; objetivo máx. 150).")
+    obj = objetivo(q)
+    if r["palabras"] > obj + 10:
+        notes.append(f"Respuesta larga ({r["palabras"]} palabras; objetivo máx. {obj}).")
     if q["bloque"].startswith(("07", "08")) and not r["enlaces"]:
         notes.append("Pregunta sobre una convocatoria concreta sin ningún enlace.")
     if q["bloque"].startswith("07") and q["subtema"] not in txt:
