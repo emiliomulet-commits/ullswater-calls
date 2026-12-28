@@ -1,0 +1,258 @@
+{
+ "schema": 1,
+ "id": "20958402",
+ "reviewed": "2026-12-06",
+ "title": "Mejora de pavimento en estradas de Muras",
+ "buyer": "Concello de Muras",
+ "buyer_key": "Pleno del Concello de Muras",
+ "province": "Lugo",
+ "cpv": "45233222",
+ "ref": "757/2026",
+ "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Xy8BSSvXyW%2FzAq95uGTrDQ%3D%3D",
+ "deadline": "2026-12-16",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": null,
+ "opening_days": null,
+ "opening_cite": "PCAP p.8",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [
+  {
+   "n": 1,
+   "label": "Mejora de trechos de estradas y caminos, drenaje y dos pasos canadienses",
+   "budget": 660058.49,
+   "months": 6
+  }
+ ],
+ "lots_cite": "PCAP p.33 · ANX2 p.2",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "No hay lotes: un único contrato para todas las actuaciones.",
+ "lots_rule_cite": "ANX2 p.2",
+ "requirements": [
+  {
+   "id": "classification",
+   "kind": "yesno",
+   "label": "Clasificación G4-3",
+   "rule": "Grupo G, subgrupo 4, categoría 3 (firmes con mezclas bituminosas; más de 360.000 hasta 840.000 €). Es obligatoria para empresas españolas porque el valor estimado supera 500.000 €.",
+   "question": "¿Tu empresa tiene clasificación de contratista de obras en el grupo G, subgrupo 4, categoría 3?",
+   "cite": "PCAP p.33 · ANX2 p.6–7",
+   "proof": "Certificado de clasificación y ROLECE"
+  },
+  {
+   "id": "turnover",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.25,
+   "label": "Solvencia económica",
+   "rule": "Solo si no estás clasificada o eres empresa no española: volumen de negocios del mejor de los últimos 3 años de al menos el 25 % del valor estimado",
+   "question": "¿Cuál fue tu volumen de negocios en tu mejor año de los últimos 3?",
+   "unit": "€",
+   "cite": "PCAP p.4 · ANX2 p.5",
+   "proof": "Cuentas anuales depositadas"
+  },
+  {
+   "id": "similar",
+   "kind": "number_vs_lot",
+   "basis": "budget",
+   "factor": 0.7,
+   "label": "Solvencia técnica",
+   "rule": "Obras similares en los últimos 5 años: importe anual acumulado en el año de mayor ejecución de al menos el 70 % del valor estimado",
+   "question": "¿Cuánto has ejecutado en obras similares en tu mejor año de los últimos 5?",
+   "unit": "€",
+   "cite": "PCAP p.5 · ANX2 p.6",
+   "proof": "Certificados de buena ejecución"
+  },
+  {
+   "id": "staff",
+   "kind": "yesno",
+   "label": "Personal mínimo",
+   "rule": "Oficial 1ª de construcción, peón especializado y recurso preventivo; títulos del responsable de la obra",
+   "question": "¿Dispones de oficial 1ª de construcción, peón especializado y recurso preventivo para adscribir a la obra?",
+   "cite": "PCAP p.5–6 · ANX2 p.6",
+   "proof": "Contratos, RNT y títulos"
+  },
+  {
+   "id": "rolece",
+   "kind": "yesno",
+   "label": "Inscripción en ROLECE",
+   "rule": "Inscripción en el ROLECE o registro autonómico equivalente al cierre del plazo",
+   "question": "¿Estás inscrito en el ROLECE o en el registro autonómico equivalente al cierre?",
+   "cite": "PCAP p.7 · PCAP p.34",
+   "proof": "Certificado de inscripción"
+  }
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [
+  {
+   "id": "price",
+   "kind": "price",
+   "name": "Oferta económica",
+   "pts": 90,
+   "formula": "proportional",
+   "how": "90 puntos a la baja más alta; el resto, proporcional entre el presupuesto (0) y la mejor oferta (90). La fórmula publicada tiene una errata: multiplica por 90 dos veces.",
+   "cite": "PCAP p.38 · ANX2 p.4"
+  },
+  {
+   "id": "guarantee",
+   "kind": "choice",
+   "name": "Ampliación del plazo de garantía",
+   "pts": 10,
+   "question": "¿Qué plazo de garantía ofreces?",
+   "options": [
+    {
+     "label": "1 año (base)",
+     "pts": 0
+    },
+    {
+     "label": "60 meses",
+     "pts": 5
+    },
+    {
+     "label": "72 meses",
+     "pts": 10
+    }
+   ],
+   "cite": "PCAP p.31 · PCAP p.38 · ANX2 p.4"
+  }
+ ],
+ "abnormal": {
+  "kind": "below_mean_pp",
+  "pp": 2,
+  "single_pct": 4,
+  "accept_rate": 0.5,
+  "cite": "PCAP p.9–10 · ANX2 p.4–5",
+  "note": "Con 2 ofertas, una es anormal si es más de un 3 % inferior a la otra. Con 4 o más, el umbral es más de un 1 % por debajo de la media y se recalcula excluyendo las ofertas que superen la media en más de un 6,67 %. Con 1 oferta, baja superior al 4 %."
+ },
+ "effort": {
+  "kind": "hours",
+  "hours": 20,
+  "note": "Oferta sin memoria técnica: solo sobre C con precio y plazo de garantía. 15–25 h de técnico y administración; 600–1.500 € a 40–60 €/h."
+ },
+ "guarantee": {
+  "definitive_pct": 5,
+  "abnormal_extra_pct": 5,
+  "cite": "PCAP p.12 · PCAP p.34"
+ },
+ "risk_flags": [
+  {
+   "id": "classification",
+   "label": "Clasificación G4-3 obligatoria: sin ella no puedes presentarte sola",
+   "cite": "PCAP p.33 · ANX2 p.6–7",
+   "weight": 4
+  },
+  {
+   "id": "formula",
+   "label": "Fórmula del precio con errata: puede dar puntos distintos a los esperados",
+   "cite": "PCAP p.38 · ANX2 p.4",
+   "weight": 3
+  },
+  {
+   "id": "abnormal",
+   "label": "Baja anormal: con 4 o más ofertas basta bajar más de un 1 % de la media",
+   "cite": "PCAP p.9–10",
+   "weight": 3
+  },
+  {
+   "id": "penalties",
+   "label": "Penalidades diarias y por condiciones especiales; cada 5 % acumulado permite resolver",
+   "cite": "PCAP p.24 · PCAP p.19–20",
+   "weight": 3
+  },
+  {
+   "id": "payment",
+   "label": "Cobro por certificaciones mensuales: 30 días para aprobar y 30 para pagar",
+   "cite": "PCAP p.20–21",
+   "weight": 2
+  },
+  {
+   "id": "missing",
+   "label": "No se aporta proyecto, presupuesto por capítulos ni Anexo VIII de tareas críticas",
+   "cite": "PCAP p.31",
+   "weight": 2
+  }
+ ],
+ "solvency_paths": {
+  "integration": true,
+  "integration_note": "Art. 75 LCSP: puedes usar medios de otra entidad si demuestras disponibilidad durante toda la ejecución y no está incursa en prohibición.",
+  "ute": true,
+  "ute_note": "Se admite; se acumula la solvencia de los miembros y, si gana, debe formalizarse en 15 días.",
+  "subcontracting": true,
+  "subcontracting_note": "No se fija porcentaje máximo; hay que comunicar y acreditar la aptitud del subcontratista. El PCAP remite a un Anexo VIII de tareas críticas no incluido.",
+  "cite": "PCAP p.6 · PCAP p.29–31 · PCAP p.34"
+ },
+ "specific_checks": [
+  {
+   "text": "Inscripción en ROLECE o registro autonómico antes del cierre; sin ella la oferta puede quedar fuera.",
+   "cite": "PCAP p.7 · PCAP p.34"
+  },
+  {
+   "text": "Solo hay un sobre C; no se exige DEUC, pero sí el modelo del Anexo II con el precio en números.",
+   "cite": "PCAP p.7–8 · PCAP p.34"
+  },
+  {
+   "text": "La fórmula del precio del Anexo IV está mal transcrita; conviene preguntar antes de calcular la baja.",
+   "cite": "PCAP p.38 · ANX2 p.4"
+  },
+  {
+   "text": "El Anexo VIII de tareas no subcontratables no está en los documentos leídos; pídelo si piensas subcontratar.",
+   "cite": "PCAP p.31"
+  },
+  {
+   "text": "Ofertar 72 meses de garantía suma 10 puntos, pero puede exigir aval o coste financiero; valora el coste.",
+   "cite": "PCAP p.31 · PCAP p.38"
+  }
+ ],
+ "docs_envelopes": [
+  {
+   "when": -7,
+   "task": "Comprueba la clasificación G4-3 y la inscripción en ROLECE",
+   "cite": "PCAP p.33 · PCAP p.7"
+  },
+  {
+   "when": -5,
+   "task": "Prepara el Anexo II con precio sin IVA, IVA y total",
+   "cite": "PCAP p.35–36"
+  },
+  {
+   "when": -3,
+   "task": "Decide el plazo de garantía (1 año, 60 o 72 meses) y firma electrónicamente",
+   "cite": "PCAP p.31 · PCAP p.38"
+  },
+  {
+   "when": -1,
+   "task": "Sube el sobre C a la Plataforma antes de las 23:59",
+   "cite": "PCAP p.7–8"
+  }
+ ],
+ "known_issues": [
+  {
+   "text": "La fórmula del precio del Anexo IV y del informe multiplica por 90 dos veces y no es coherente tal como está escrita.",
+   "cite": "PCAP p.38 · ANX2 p.4"
+  },
+  {
+   "text": "El criterio se titula «Aumento de garantía», pero el texto habla de «aumento del plazo de garantía» y da puntos por 60 o 72 meses.",
+   "cite": "PCAP p.31 · PCAP p.38 · ANX2 p.4"
+  },
+  {
+   "text": "El informe dice que no se prevén modificaciones; el PCAP regula hasta un 20 % y remite al Anexo VI, que no está en los documentos.",
+   "cite": "ANX2 p.7 · PCAP p.25"
+  },
+  {
+   "text": "El informe incluye la «Mellora da estrada da Curiscada», que no aparece en el título oficial del PCAP ni del anuncio.",
+   "cite": "PCAP p.1 · ANX2 p.2"
+  },
+  {
+   "text": "El PCAP remite a un Anexo VIII de tareas críticas no subcontratables que no se ha aportado.",
+   "cite": "PCAP p.31"
+  },
+  {
+   "text": "No se aporta el proyecto técnico ni el presupuesto por capítulos; solo el PEM global y el resumen del valor estimado.",
+   "cite": "PCAP p.1 · ANX2 p.2"
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{"ficha":..., "reglas":...}. Need detailed but not insanely huge? User demands equal detail. We need include all required keys, especially extra obras, faq, pro. Need fill based on docs. Let's reason thoroughly.
+
+We need produce a full valid JSON, no markdown. Must include ficha and reglas. Let's assemble from documents.
+
+Key facts from docs:
+
+Licitación id PLACSP 21017445. Ref expediente 1743/2026. Title official: "Prolongación y reforma de avenida de Lepanto y renovación de servicios en calle Villa María". Órgano: Alcaldía del Ayuntamiento de Moixent. Place Moixent (Valencia / Comunidad Valenciana). Published? Not given; announcement date? Data says "Fecha de hoy: 2026-12-05" and deadline 2026-12-17 23:59. Need published maybe not in docs. Could set published null? The schema expects published; if not appears, say? Ficha keys: published. In example it's date. We have no publication date. Could put "2026-11-27"? No, not in docs. The 20 natural days from day after publication; deadline 17 Dec suggests published 27 Nov? Let's calculate: If deadline 17 Dec 23:59, 20 días naturales from day after publication: publication day + 1 start; if publication 27 Nov, day 1 = 28 Nov; day 20 = 17 Dec. Yes, published 2026-11-27 likely. But docs don't state. We shouldn't invent. Could set published null? The structure says published. In ficha example always date. If data not appears, "El pliego no lo indica". But key likely date. I could set "published": null and not cite. But user asks exact. Better set null and mention in errors? Hmm. The doc says "Fecha de hoy: 2026-12-05" from system, not publication. The tender id and anuncio data maybe not official page. We can infer announcement deadline only. I'd set "published": null. But tags? "deadline" tag human phrase "Cierra el 17 de diciembre de 2026". Use absolute. Questions_until: not fixed; "consultas ... antelación indicada en el anuncio" (PCAP p.10). We don't have announcement. Set null. deadline 2026-12-17, time 23:59. Note: PCAP says 20 días naturales from publication; the system says plazo 2026-12-17 23:59. Good.
+
+Docs: PCAP.pdf 43 pages (30 included; rest planos/portadas). PPT 396 pages (23 included). Need codes in citations: PCAP p.N and PPT p.N. No other docs. Could docs entries:
+PCAP label "Pliego de cláusulas administrativas particulares (PCAP)" file "PCAP.pdf" pages 43.
+PPT label "Proyecto y pliego de prescripciones técnicas (PPT), con presupuesto por capítulos" file "PROY AV LEPANTO Y C VILLA MARIA MOIXENT.pdf" pages 396.
+Maybe no ANX separate; annexes are within PCAP. Could include "PCAP" only and "PPT". The ficha docs object "un objeto por código de documento citado". We cite PCAP and PPT. Good.
+
+Now detailed sections.
+
+what items 5-8:
+- Objeto: "Ejecución completa de las obras de prolongación y reforma de la avenida de Lepanto y renovación de servicios en la calle Villa María: reurbanización, aceras, aparcamiento, pasos accesibles, mobiliario, jardinería, señalización, saneamiento pluvial, abastecimiento y alumbrado." cite PCAP 1.
+- Actuaciones/bloques: 4 bloques: reurbanización Avda Lepanto; saneamiento pluvial en Avda Lepanto; prolongación Avda Lepanto; actuación integral C/ Villa María. Superficie 4.072,40 m² (3.357,40 + 715,00). cite PCAP 1.
+- Órgano: Alcaldía del Ayuntamiento de Moixent; unidades Urbanismo, Secretaría e Intervención. cite PCAP 3 · PCAP 1? PCAP 3.
+- Lugar: Moixent (Valencia), casco urbano, suelo urbano vial público. cite PCAP 3 · PPT 18.
+- Naturaleza: contrato de obras, administrativo, procedimiento abierto simplificado art. 159 LCSP, tramitación ordinaria, licitación electrónica. No SARA por cuantía. cite PCAP 1 · PCAP 10.
+- CPV: principal 45233140-2 (obras viales); proyecto lista otros CPV. cite PCAP 2 · PPT 16.
+- Financiación: Pla Obert d'Inversions 2024-2027 Diputació de València, financiación externa por importe subvencionable; Ayuntamiento responsable; contratista colabora en trazabilidad. cite PCAP 5.
+- No lotes: justificación. cite PCAP 5.
+Maybe enough.
+
+lots: no lots. lots array one n=1 label "Reurbanización y prolongación de la avenida Lepanto y renovación de servicios en la calle Villa María" fee 366585.45? But `fee` in ficha example is "importe sin IVA" for service. Here budget base with IVA? In lots array for obra, fee should be budget without IVA (366,585.45). months 6. Note no lotes. cite PCAP 5 · PCAP 4. The `fee` is 366585.45.
+
+money:
+- Presupuesto base: 443.568,39 € IVA incluido; base imponible 366.585,45 €; IVA 21% 76.982,94 €. cite PCAP 3 · PPT 15.
+- PEM: 308.055,00 €; GG 13% 40.047,15 €; BI 6% 18.483,30 €. cite PPT 15.
+- Valor estimado: 366.585,45 € sin IVA, igual al presupuesto; no prórrogas ni modificaciones previstas. cite PCAP 4.
+- Precio fijo: no hay baja; factor coste no es objeto de competencia; se acepta precio fijo; oferta solo sobre mejoras. cite PCAP 4 · PCAP 15.
+- Duración: 6 meses desde acta de comprobación del replanteo; sin prórrogas ordinarias. cite PCAP 5.
+- Revisión de precios: no procede por duración. cite PCAP 4.
+- Modificaciones: no previstas con cuantía determinada. cite PCAP 4.
+- Subrogación de personal: no se menciona; el pliego no la indica. cite PCAP 27? Need specific. There is no "subrogación" clause. Could say "El pliego no la indica." cite maybe ""? The instruction: if not appears, say and don't suppose. But cite? We can cite PCAP 27 (personal obligations) maybe not subrogation. Better "No consta en el pliego." with cite "PCAP 27" (where labor obligations are listed, no subrogation). But that's not proof. Could use "PCAP 27" as nearest. The example says no procede with cite. Here no mention. We'll write "El pliego no lo indica; no hay referencia a subrogación de personal." cite "PCAP 27".
+- Garantía provisional: no se exige (art. 159.4.b). cite PCAP 4.
+- Garantía definitiva: 5% del precio sin IVA = 18.329,27 €. cite PCAP 23.
+- Financiación: external subvención Diputación. Already.
+- Anualidades: 2026, aplicación 15320-61900, operación 100, ref 22026002079. cite PCAP 5.
+- Abonos: certificaciones de obra sobre unidades realmente ejecutadas; IVA partida independiente. cite PCAP 4.
+Maybe 10 items.
+
+can:
+- Clasificación: no obligatoria por valor estimado <500.000; puede usarse como medio alternativo de solvencia. cite PCAP 8.
+- Solvencia económica: volumen anual de negocios >= 549.878,18 € (1,5 × valor estimado) en el mejor de los 3 últimos ejercicios; cuentas anuales o registros. cite PCAP 7–8.
+- Solvencia técnica: obras similares (urbanización/reurbanización de viales, pavimentación, redes, drenaje, servicios urbanos, accesibilidad, obra civil urbana) en los 5 últimos años; importe anual acumulado en el año de mayor ejecución >= 256.609,82 € (70% del valor estimado); certificados de buena ejecución. cite PCAP 8.
+- Empresas nuevas: medios alternativos del art. 88.2. cite PCAP 8.
+- Integración de solvencia: se admite art. 75; compromiso escrito anexo IV; el licitador mejor clasificado aporta. cite PCAP 8–9.
+- UTE: se admiten; solvencia se acumula; cada empresa acredita capacidad y no prohibiciones. cite PCAP 6 · PCAP 9.
+- Inscripción registral: ROLECE o registro autonómico en fecha final; o solicitud de inscripción con documentación. cite PCAP 9.
+- Medios personales mínimos: jefe de obra con titulación técnica adecuada y encargado con presencia efectiva; se identifica y acredita el mejor clasificado. cite PCAP 9 · PCAP 13.
+- Seguros: no se mencionan seguros específicos? PCAP 11 says taxes, no insurance. Project may require. The pliego doesn't indicate. We can say "El pliego no exige un seguro específico." cite PCAP 9? Better omit or include "Seguros: el pliego no lo indica" in can? Maybe not needed. But expert structure requires habilitaciones. "Habilitación: no se exige habilitación especial; la empresa debe tener objeto social que comprenda la prestación." cite PCAP 6 · PCAP 11.
+- Prohibiciones: art. 71, declaración responsable. cite PCAP 7.
+
+win criteria: Points total 100:
+M1 bancos y sillas 24.90
+M2 papeleras 7.97
+M3 Celtis 17.09
+M4 Sophora 1.00
+M5 Ginko 7.29
+M6 aceras: levels 100m2 5.44, 200 10.88, 300 16.32, 400 21.76 (max 21.76)
+M7 sellos: 3 points per seal, max 12 (4 seals) — criteria name M7 environmental certificates, pts 12, kind formula (?? choice? but this is not choice exactly; it's formula? Actually 3 points per certificate up to 4. Could represent as "fórmula" with how "3 puntos por cada sello; máximo 12". It's automatic. In reglas kind must be price | role_excess | choice | judgement. For criteria, for M7 we could use `choice` with options for 0-4 certificates? But 4 certificates ×3 =12. Could make choice options [0,3,6,9,12]. That fits. For M8 social formula P=8*(N/Nmax). That's not formula available; could use `choice` with options? The number of workers is open. Could use `choice` with options e.g., 0,1,2,3,4,5+ and points? But formula relative to max, not fixed. Could use `judgement`? No, it's automatic. Maybe use `choice` options with "0, 1, 2, 3, 4, 5" but points depend on competition. In ficha criteria kind can be "fórmula" for both; rules only allowed kind choice or judgement. REGLAS says criteria.kind ∈ price | role_excess | choice | judgement. If a criterion doesn't fit, use choice with reasonable options or judgement and explain in note. For M8, use `choice` with options representing number of contracts and points based on formula? Points cannot be fixed without max offer. Could set options with `pts`: e.g., "0" 0, "1" 2, "2" 4, "3" 6, "4 o más" 8 (as an approximation). But that would be inventing points. The formula max 8 if best offer. The engine needs numeric points. Could set as `choice` with options 0→0, 1→? Instead perhaps set kind `judgement` and note: "Fórmula automática P=8×(N oferta/N máx oferta); no se puede convertir a puntos fijos. Se puntúa con 8 si eres la mejor oferta." But judgement_pts would count it as juicio de valor incorrectly (but can set judgement_pts separately). Better in reglas criteria use `judgement` for M8? That would make judgement_pts include 8 even though it's automatic, and check may fail? Hmm. The `judgement_pts` should sum points of judgement criteria. If we use judgement kind, then set judgement_pts=8? But the pliego says all criteria are automatic/quantitative; M8 is automatic formula. So using judgement is wrong. Maybe use `choice` with options and clearly note. The points options can be 0, 2, 4, 6, 8 for 0,1,2,3,4+ workers? But this is an approximation. The instructions allow "choice" with reasonable options if no kind. For M8 the formula is relative; we can make options with labels "0", "1", "2", "3", "4 o más" and points 0,2,4,6,8. It approximates if max offer 4. But max offer unknown. Maybe better options: "0" 0, "1" 2, "2" 4, "3" 6, "4" 8. But then if max offer 2, offering 1 gets 4 not 2. Hmm. But in diagnostic context, it's a self-assessment. Could note "puntos orientativos; el pliego reparte 8 × (N/Nmax)". The instructions say if not fit use choice with reasonable options and explain in note. We'll do that.
+
+M1–M6 are binary/levels, not price. For rules, criteria.kind could be `choice`. For each M1 etc. we can use choice with options "no ofertada" 0 and "oferta completa" points. M6 levels. That works. For M7 choice with options 0,1,2,3,4 seals. M8 choice. Then no price criterion? The rules require always a price criterion. But here price is fixed and not scored. The guide says "reglas.criteria debe tener siempre un criterio con 'kind': 'price'". However this tender has no price scoring. This is a conflict. We need include a price criterion with 0 points? But G8 says no criterion 0 points. But here price is fixed and not scored. Could include `{"id":"price","kind":"price","name":"Precio (fijo, no puntúa)","pts":0,...}` — but G8 says no 0. However the tender truly gives 0 points to price. The check may expect price criterion. The user says "Los puntos de criteria deben sumar 100". If we include price 0, sum still 100. G8 says no criterion can be 0. But there's no alternative. Could set price 0 and explain. In example of Ávila price 54. For a fixed-price tender, I'd include price 0 with note. But they warn "Ningún criterio puede valer 0 puntos". Hmm. Maybe better set price 0 because it's the truth. But check might mark dudoso. The instructions: "Si un criterio no encaja en ningún kind, usa choice..." Here price criterion with 0 is required by schema. We can set 0 and in `how`: "El precio es fijo: no se puntúa; 0 puntos." That is honest. The total sums to 100 with other criteria. I think valid.
+
+Need total exactly 100. M1 24.90 + M2 7.97 = 32.87; M3 17.09 = 49.96; M4 1.00 = 50.96; M5 7.29 = 58.25; M6 max 21.76 = 80.01; M7 12 = 92.01; M8 8 = 100.01? Wait sum: 24.90+7.97=32.87; +17.09=49.96; +1.00=50.96; +7.29=58.25; +21.76=80.01; +12=92.01; +8=100.01. The pliego says 80.00 for M1-M6 but the individual points sum to 80.01 due to rounding. Let's check given: 24,90+7,97+17,09+1,00+7,29+21,76 = 80,01. Then 12 + 8 = 100,01. The pliego says "80,00 puntos corresponden a las mejoras M1 a M6; 12,00 ambiental; 8,00 social" total 100. But components sum 80.01. We need criteria sum 100 per user. Could adjust M6 max to 21.75? But must copy exact points. Or adjust some minor? The pliego itself has rounding inconsistency. We can include exact points and put error. For reglas, the check requires sum 100. We can set M6 max 21.75 to make 80.00? But that's not exact. Or set M1 to 24.89? No. Better include exact points and in `known_issues` mention sum 100.01. But check might fail. The user said "Los puntos de criteria deben sumar 100". They also say copy exact. Contradiction in source. We need resolve. Could use M6 max 21.75 in reglas to sum 100, and note in `known_issues` that the pliego's components sum 100.01; we adjust 0.01 in M6 max for the calculator. In ficha win.criteria, we could show exact: M6 "hasta 21,76" and total note. But user wants sum 100. For ficha criteria, `pts` should sum total. If we show 21.75 for M6, that's inaccurate. Maybe better to show M6 21.76 and set M7 11.99? But exact says 12.00. Hmm.
+
+Let's compute exact points with more decimals? The pliego gives 24.90, 7.97, 17.09, 1.00, 7.29, and M6 5.44/10.88/16.32/21.76. Sum = 80.01. Maybe M1 24.89 if exact cost ratio? Let's verify by cost: total M1-M6 cost PEM = 10,746.47+3,991.91+7,374.72+431.88+3,148.48+9,388.00 = 35,081.46. Each points = 80 × cost / 35,081.46? M1: 10,746.47/35,081.46=30.63% ×80? 24.50, not 24.90. Maybe base 100? Hmm. The individual points sum 80.01. Could be rounding. The total 80.00 is the controlling. For the calculator, we can set M1 24.89 (round down) to make 80.00; but that's not exact. Alternatively set M6 max 21.75 (since levels: 100m2 5.44, 200 10.88, 300 16.32, 400 21.75), but the pliego says 21.76. Need cite.
+
+The user explicitly: "Los puntos de criteria deben sumar 100". And "Copia importes, porcentajes ... EXACTOS". For source inconsistency, put in errors and known_issues. For reglas, maybe use exact and note the sum is 100.01. But check may fail. Since they asked "Corrige estos problemas", maybe they care about JSON validity more than sum. I should ensure sum 100 by adjusting M6 to 21.75 and note. But then exactness issue. We can include in ficha win.criteria M6 pts 21.75 with how "hasta 21,76 en el pliego; ajustamos 0,01 para que la suma sea 100". Hmm.
+
+Maybe better: in ficha win.criteria include M6 with pts 21.76 and add a separate criterion "Ajuste de redondeo" -0.01? No. Can't have negative. Could include M6 as 21.76 and M1 as 24.89 with note "el pliego dice 24,90; ajuste de redondeo". That preserves M6 exact. But M1 exact is 24.90. Either way one point off.
+
+Could set M7 11.99? Then sum 100.00 with M1-M6 80.01 + M8 8 = 99.99? Wait 80.01 + 11.99 + 8 = 100.00. M7 exact 12.00. But M7 is 3 per certificate, max 12, so 11.99 weird.
+
+I think use M6 21.75 and note. But the "trade" budget sums exact. We'll handle.
+
+Also in win criteria, M1-M6 are "fórmula" automatic? They are fixed optional improvements; could call "fórmula" (simple choice/quantitative). M7 "fórmula". M8 "fórmula". No juicio de valor. judgement_pts=0.
+
+`win.cite`: "PCAP 15–20". `win.items`: "Juicio de valor: ninguno..." (PCAP 15), "Baja anormal: no hay baja; precio fijo..." (PCAP 20–21), "Desempate: PCAP 28 (inside clause 28) and PCAP 30. Need explain. There are two desempates: within clause 28 (specific tie-break by improvement percentage, certificates, number of unemployed) and clause 30 (social criteria art.147.2). Actually PCAP 28 has a "desempate" paragraphs after improvements: 1. Major percentage of improvements; 2. more environmental certificates; 3. more long-term unemployed. Then PCAP 30 states "Una vegada aplicats tots els criteris ... si ... empat ... article 147.2 ... social criteria: disability, temporary contracts, women, lottery." So there are two layers. That's a contradiction/duplication? Could be specific tie-break first, then general. We should mention both. In ficha win.items: "Desempate: primero por mayor porcentaje de mejoras M1–M6, luego más sellos ambientales y luego más contratos de parados (PCAP 20); si persiste, criterios sociales del art. 147.2 y sorteo (PCAP 21–22)." That's detailed.
+- `insight`: "El precio no puntúa: todo se decide en cuántas mejoras gratuitas ofreces (hasta 80 puntos), los sellos ambientales (12) y los contratos de parados (8). El que ofrezca el paquete completo M1–M6 asume 49.720,54 € de obra gratis (13,6% del contrato): gana quien pueda hacerlo con margen."
+
+when:
+- Plazo: 17 Dec 2026 23:59, electronic via PLACSP.
+- Preguntas: via PLACSP with antelación indicated in announcement; exact date not in PCAP. No questions_until.
+- Único archivo electrónico: Annex I declaración responsable, Annex II oferta criterios, ROLECE certificate, Annex III UTE if applicable; all signed electronically. (PCAP 11–12)
+- No Annex IV initial; only best bidder. (PCAP 12)
+- Garantías: provisional no; definitiva 5% = 18,329.27. (PCAP 4 · PCAP 23)
+- Apertura: Mesa opens single file; no public? "obertura ... per Mesa" not public. Could say no public. (PCAP 14)
+- Formalización: 15 días hábiles from notification; no recurso especial because <3M? It says "no susceptible de recurs especial per quantia" (PCAP 24). For works <3M no recurso especial. So risk/recurso: no procede.
+- Visita: pliego no prevé visita.
+- Plazo de presentación: 20 días naturales from day after announcement; exact in anuncio. (PCAP 13)
+- Replanteo: within 1 month from formalization; works start after acta. (PCAP 25)
+
+risk groups:
+- Cobro: Certificaciones de obra, no abonos a cuenta? No mention of abonos. Payment according to LCSP? The pliego says payment by certifications of units executed. It doesn't mention plazo. Could say "El pliego no fija plazo de pago; se aplica la LCSP." Cite PCAP 4. Retención garantía option. "Puedes sustituir aval por retención en precio, sobre primera certificación." PCAP 23–24. "Sin revisión de precios" risk.
+- Ejecución y penalidades: Penalties for improvements not executed: "incompliment tindrà efectes previstos en clàusules de penalitats i resolució" but we don't have penalty clauses in included pages (PCAP 28–29? Actually not included). So cite PCAP 20. Need not invent amounts. "El pliego remite a las cláusulas de penalidades, que no están entre las páginas recibidas." That's a known issue. Penalty for program? Clause 40 no penalty specified. "Plazo 6 meses; programa dentro de 30 días; desviaciones exigen reprogramación." PCAP 26. "Riesgo y ventura: dificultades ordinarias no indemnizables." PCAP 25.
+- Obligaciones: mejoras gratuitas, sociales, ambientales; son parte del contrato. PCAP 19–20. "Sellos ambientales y contratos de parados son condiciones especiales de ejecución." PCAP 18–19, 41? The document says "Otras 7" as criterio y condición especial; "Otras 8" likewise. So they are both scoring and special condition. cite PCAP 18–19.
+- Personal: contratar parados larga duración, mínimo oficial 1ª, mantener hasta recepción; justificar antes del inicio. PCAP 18–19.
+- Subcontratación: Not detailed in included pages. The PCAP has no subcontracting clause in excerpts. Could say "El pliego no lo limita en las páginas recibidas; falta la cláusula de subcontratación." But careful: PCAP 21 mentions subcontracting in justification of abnormal offers. No limits. Need maybe risk "Subcontratación: no se fija límite en las páginas recibidas; hay que revisar el pliego completo." Cite PCAP 21.
+- Mejoras: If offered, free and cannot reduce project. PCAP 13.
+
+errors:
+- Suma de puntos M1–M6: 80.01 vs 80.00 total. PCAP 15–19.
+- Dos sistemas de desempate: PCAP 20 (specific) and PCAP 21–22 (art.147.2). They don't say order between them. Could be error.
+- "Otras 7" y "Otras 8" se presentan como criterios y condiciones especiales de ejecución; el PCAP no concreta cómo se acreditan en la oferta ni el seguimiento. PCAP 18–19.
+- Mejora M1: proyecto inicial 13 bancos y 24 sillas, pero mediciones del PPT dan 8 bancos y 19 sillas en Cap.1 (and maybe more in Cap.3/4?). The improvement report says 13 bancos y 24 sillas. Need check PPT 284: 1.3.1 8 uds, 1.3.2 19 uds; plus maybe Cap.4? Need search for bancos in PPT 302? Not included maybe. But the report says "Conforme mediciones en el proyecto se incluyen 13 bancos y 24 sillas." PPT 284 shows 8 + 19 = 27; but maybe other chapters include 5 bancos and 5 sillas? We don't see. Could be consistent if there are more in Cap.4. So not error.
+- M2: report 12 papeleras; PPT 284 shows 9 papeleras. Could be more in other chapters. PPT 4? Not sure. There is Cap.4 mobiliario maybe. PPT 302 not include. Could be 3 more in Cap.4. So not necessarily error.
+- M3: report 24 árboles Celtis; PPT 284 shows 20 in Cap.1 and PPT 295 shows 4 in Cap.3 = 24. Correct.
+- M4: 6 Sophora; PPT 284 shows 6. Correct.
+- M5: 8 Ginko; not seen in excerpts. Maybe elsewhere.
+- M6: 400 m² max; okay.
+- Budget Cap.4: In PPT 15 and 144, CAP. 4 header says 8.556,74 € but subchapters sum 79.906,94? Let's calculate: 12,652.73+10,881.47+10,752.89+6,293.06+7,095.51+25,228.58+7,002.70 = 79,907? Let's sum: 12,652.73+10,881.47=23,534.20; +10,752.89=34,287.09; +6,293.06=40,580.15; +7,095.51=47,675.66; +25,228.58=72,904.24; +7,002.70=79,906.94. The header says 8,556.74 likely typo. PPT 309 shows Cap.4 79,906.94. So error: PCAP? PPT 15 and 144 show 8.556,74, but PPT 309 gives 79.906,94. This is important. Add to errors. Also in PPT 15 the CAP.4 total 8.556,74 but subitems sum 79.906,94. In PCAP p.3? The total PEM 308,055 uses Cap.4? Let's check sum: Cap1 113,387.50 + Cap2 79,642.80 = 193,030.30; + Cap3 25,229.81 = 218,260.11; + Cap4 79,906.94 = 298,167.05; + Cap5 7,124.04 = 305,291.09; + Cap6 2,763.91 = 308,055.00. Yes, Cap4 must be 79,906.94. So the 8,556.74 is typo. Add.
+- PCAP says "CPV principal 45233140" and PPT lists many CPVs.
+- The "mejora 6" says price per m2 23.47, max 400m2 -> PEM 9,388.00. Correct.
+- M1 cost: 13×307.07=3,991.91; 24×281.44=6,754.56; total 10,746.47. Good.
+- M2 12×286.75=3,441.00 not 3,991.91? Wait 12 × 286.75 = 3,441.00. But report says 3,991.91. That's an error! Let's check: 286,75 × 12 = 3,441,00. They wrote PEM 3.991,91. That's inconsistent. Maybe 12 papeleras but overcost 286.75, total 3,441.00. The "presupuesto de contrata" 4,094.79 (13%+6%? 3,441×1.19=4,095? 3,441×1.19=4,094.79 yes). So PEM should be 3,441.00, not 3,991.91. The 3,991.91 maybe typo. This affects points M2: 7.97 based on 3,991.91 maybe. If correct 3,441, points lower. Add to errors. This is big.
+
+Check M1: 10,746.47 ×1.19=12,788.30 (yes). M2: 3,441×1.19=4,094.79 (yes). So PEM 3,991.91 is wrong. Good catch. M3: 24×307.28=7,374.72. M4: 6×71.98=431.88. M5: 8×393.56=3,148.48. M6: 400×23.47=9,388.00. Total correct M1-M6 = 10,746.47 + 3,441.00 + 7,374.72 + 431.88 + 3,148.48 + 9,388.00 = 34,530.55. The report total says 35,081.46 (includes M2 3,991.91). So sum with correct M2 = 34,530.55. Points sum based on 35,081.46? The

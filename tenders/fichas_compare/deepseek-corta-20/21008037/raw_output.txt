@@ -1,0 +1,360 @@
+{"definitive_pct": null, "note": "El PCAP remite al Anexo I; en las páginas recibidas no consta el porcentaje", "cite": "PCAP p.23"}.
+
+Hmm, but risk of check failing. I'll go with null and explain. Actually, let me reconsider — the ficha should be useful. I could put "definitive_pct": 5 with cite "PCAP p.23" — no, that's inventing.
+
+I'll use null.
+
+Plazo de ejecución: PPT p.76: "El plazo de ejecución previsto desde la iniciación hasta su terminación completa es de 3 semanas (21 días)." Also "plazo de permanencia de la instalación del medio auxiliar será de tres semanas".
+
+Revisión de precios: PCAP clause 10 — not in the provided pages. PPT p.97 mentions "En caso de plantearse una revisión de precios..." Hmm. Say "El PCAP remite al Anexo I; no consta en las páginas recibidas". Actually clause 10 is listed in index but the page isn't included. I'll say not indicated.
+
+Modificaciones: PCAP clause 40, not included. Say not indicated.
+
+Subrogación: no personal subrogation mentioned — for a works contract with 3 operarios. Not indicated. Say "El pliego no lo indica" (no hay mención).
+
+Penalidades: PCAP 35 refers to Apartado T of Anexo I — not provided. So penalidades not specified. Hmm, that's a gap. I'll note "El PCAP remite al Apartado T del Anexo I, que no se ha incluido en la documentación recibida". There is a penalidad of 3% of presupuesto base for not formalizing (PCAP 26.2, 30.4).
+
+Subcontratación: PCAP clause 45 not included. PPT p.70 mentions "La Empresa Constructora comunicará por escrito a la Dirección Facultativa la relación de los nombres y actividades de todas las posibles industrias auxiliares con las que tenga previsto subcontratar". So subcontracting is contemplated; the LCSP art. 215 limits (60% for obras? Actually for obras, subcontracting can't exceed 60% of the price... Art 215.2 a): "en el caso de contratos de obras... el contratista podrá subcontratar hasta un porcentaje que no exceda del 60 por ciento del importe del contrato"). But we shouldn't state that as from the pliego. I'll cite PPT p.70 for the obligation to communicate subcontractors, and say the pliego doesn't limit the percentage (in the pages received).
+
+Forma de pago: PCAP clause 38 not included. Say not indicated. Hmm, that's a lot of "no consta". That's fine and honest.
+
+Actually wait — maybe I should be careful. The PCAP pages provided are: 1,2,3,6,7,8,9,10,11,15,16,17,18,19,20,21,23,24,26,27,28,30,44,46,52,58,59,63,64. So we're missing 4,5,12,13,14,22,25,29,31-43,45,47-51,53-57,60-62.
+
+So clauses 8 (presupuesto), 9, 10, 11, 12, 13 are missing. Clause 25.1-25.7 missing.
+
+OK. For the presupuesto we rely on PPT and the anuncio.
+
+Now let's build the ficha.
+
+id: "21008037"
+ref: expediente number — PCAP Anexo I apartado A is blank. The announcement doesn't give ref. Hmm. ANX2 doesn't give expediente either. Let me look... ANX2 p.3 mentions "Anexo I PASS 2306". No expediente number. So ref: "No consta en la documentación recibida" — but ref field expects a string. I could use "No consta". Hmm. Maybe "PASS 2306" from the file name? That's a filename, not the expediente. I'll put "No consta en los documentos recibidos".
+
+Actually let me reconsider: the file is "Anexo I PASS 2306.pdf" — PASS 2306 could be an internal reference. Risky. I'll put "No consta".
+
+title: "Reparación de las grietas de la fachada del Centro de Salud de Paiporta"
+title_official: "Realización de obras de reparación de la grieta perimetral de fachada del CSI Paiporta, perteneciente al Departamento de Salud Valencia Hospital General Universitario."
+
+buyer: "Consorcio Hospital General Universitario de Valencia"
+unit: "Departamento de Salud Valencia – Hospital General (Dirección Económica)"
+place: "Paiporta (Comunidad Valenciana)"
+deadline: "2026-12-11"
+deadline_time: "23:59"
+questions_until: null
+published: not given in the documents. The anuncio doesn't give publication date. PPT signed 2026-10-06. I'll set published null? The schema wants "published". I'll use null.
+
+Hmm, example has published as date. I'll set null.
+
+docs: PCAP, ANX2 (Anexo I PASS), PPT, ANX (planos). Let me define:
+- "PCAP": {"label": "Pliego de cláusulas administrativas particulares (PCAP)"}
+- "ANX2": {"label": "Anexo I del PCAP con las características particulares (PASS 2306)"}
+- "PPT": {"label": "Proyecto, memoria, presupuesto y estudio de seguridad (PPT)"}
+- "ANX": {"label": "Planos del proyecto"}
+
+tags:
+- level: "Consorcio / Generalitat" — hmm, "nivel". The buyer is a consortium dependent on the Generalitat Valenciana. Let me use "Comunidad Autónoma" or "Consorcio". I'll use "Consorcio (Generalitat Valenciana)".
+- where: "Paiporta, Comunidad Valenciana"
+- contract: "Obras"
+- sector: "Rehabilitación de fachadas (CPV 45262520)"
+- size: "Pequeño (< 100.000 €)" — 42.173 €. Use "Pequeño (< 100.000 €)".
+- deadline: "Cierra el 11 de diciembre de 2026" — the tag should be short like "Cierra en 12 días" but we're forbidden from relative days. So "Cierra el 11 dic 2026".
+- procedure: "Abierto simplificado"
+- funds: "Sin fondos europeos" — no mention of EU funds. Say "No consta".
+- lots: "1 lote" (no lotes; lote único)
+- award: "Solo precio"
+
+crumbs: "Licitaciones › España › Obras › Comunidad Valenciana"
+
+headline: <70 chars: "Paiporta repara las grietas de la fachada de su centro de salud" (62 chars). headline_em: "las grietas de la fachada".
+
+lede: "El Consorcio Hospital General Universitario de Valencia contrata por 42.173 € (sin IVA) el picado y reenfoscado de 330 m² de fachada del centro de salud de Paiporta. Solo puntúa el precio y la visita a la obra es obligatoria."
+
+verdict: opportunity media? For a small works contract of 42k with only price, no solvency required — easy to bid but low margin, high competition. Difficulty: baja (few requirements) but competition high. I'd say opportunity "baja" (small contract, price-only, margin tight) and difficulty "baja". Hmm. "difficulty" refers to how hard it is to win/execute? In the example, difficulty media. I'd say difficulty "baja" (no solvency, no classification, only price) but the price war is fierce. Let me put opportunity "baja", difficulty "baja", with text explaining.
+
+Actually for a small builder, a 42k € job 3 weeks, no solvency required, that's easy to execute. Opportunity media? It's a tiny job. I'd say "baja" opportunity because margin and size, but easy. Let me go: opportunity "baja", difficulty "baja".
+
+Hmm, but "dificultad" — winning is hard because price-only competition with 20% abnormal threshold. I'll say difficulty "media" and explain: easy to qualify, but everything depends on price.
+
+Let me set: opportunity "baja", difficulty "media".
+
+summary: 4-6 frases.
+
+max_lots_per_bidder: 1.
+
+sections:
+
+what:
+- Objeto: "Picado del mortero de cemento agrietado y abombado del peto de la terraza y las esquinas, colocación de malla geotextil, reenfoscado con mortero de cemento y pintura de todo el paño afectado, con ajuste de color. 330,48 m² de fachada." cite "PPT 4–5"
+- Alcance: "No afecta a la estructura ni a las instalaciones. Se ejecuta con plataforma articulada desde la acera, con vallado y malla de protección para evitar desprendimientos." PPT 4–5
+- Órgano: Consorcio Hospital General Universitario de Valencia; lo tramita la Dirección Económica del Departamento de Salud Valencia–Hospital General. ANX2 3
+- Lugar: "C/ Catarroja nº 30, 46200 Paiporta (Valencia). Centro Sanitario Integrado de Paiporta, edificio de 2010 de tres plantas." PPT 3
+- Por qué: "El enfoscado monocapa presenta grietas y zonas abombadas por dilataciones de la cubierta." PPT 4
+
+lots: single lot n=1, label "Reparación de grietas en fachada del CSI Paiporta", fee 42173.14, months 1 (3 semanas ≈ 0,7 meses). Hmm "months" number. 3 semanas = 0.7 months. I'd put months: 1? Better: use 0.7. Hmm. The example uses integer months. I'll put months: 1 and note "3 semanas (21 días)". Actually better to be precise: months: 0.7? Let me use 1 with the note explaining 3 semanas. Hmm, could be misleading. I'll put months: 1 and in lots.note say "Plazo de ejecución de 3 semanas (21 días) según PPT 76". Hmm, but fee is the presupuesto base 42.173,14 which includes GG+BI. Yes fee = importe sin IVA.
+
+Actually maybe better: months: 0.7. I'll go with 1 to avoid weird numbers? The instructions say "months (si se sabe)". It is known: 3 semanas. I'll put 0.7... Hmm, a JSON with 0.7 is fine. Let me use 0.7. Hmm, actually for consistency with reglas lots months, I'd put 1. Let me just put 1 and explain in note. Ugh. I'll put 0.7 — no. Decision: months: 1, note says "3 semanas (21 días)". That could be read as ~1 month, which is right.
+
+money:
+- Presupuesto base: "42.173,14 € sin IVA (51.029,50 € con IVA del 21 %). Coincide con el valor estimado." cite "PPT 55 · ANX2 3" — hmm, the anuncio data. Use "PPT 55". Actually the valor estimado 42.173,14 comes from the announcement data given in the prompt, not from a document page. I'll cite "PPT 55".
+- Desglose: "PEM 35.439,61 € + gastos generales 13 % (4.607,15 €) + beneficio industrial 6 % (2.126,38 €) = 42.173,14 €." cite "PPT 55"
+- Duración: "3 semanas (21 días) desde el acta de comprobación del replanteo." cite "PPT 76 · PCAP 27"
+- Prórrogas: no consta.
+- Revisión de precios: no consta (cláusula 10 del PCAP no incluida).
+- Modificaciones: no consta.
+- Subrogación: no procede / no consta.
+- Financiación: no consta.
+- IVA: 21 %.
+
+can (solvencia):
+- Clasificación: "No se exige." ANX2 6 (L.5 "No procede")
+- Solvencia económica: "No se exige (art. 159.6.b LCSP, valor estimado inferior a 80.000 €)." ANX2 6
+- Solvencia técnica: "No se exige." ANX2 6
+- Habilitación: "No se exige habilitación empresarial específica." ANX2 6
+- Adscripción de medios: "No se exige compromiso de adscripción de medios." ANX2 6
+- ROLECE: "Hay que estar inscrito en el ROLECE o acreditar haber presentado la solicitud antes del cierre." PCAP 6–7 · ANX2 3
+- UTE: "Se admiten UTEs (art. 69 LCSP); hay que presentar el compromiso del Anexo VII." PCAP 7
+- Visita obligatoria: "Sí, es obligatoria; sin justificante de asistencia te excluyen." ANX2 3
+
+win:
+criteria: [{"name": "Importe de la oferta", "pts": 100, "kind": "fórmula", "how": "P = 100 − 100 × (Oi − Ofmín) / (Oftipo − Ofmín). La oferta más baja se lleva 100 puntos; la que ofrezca el presupuesto base, 0. Redondeo al alza al segundo decimal."}]
+cite: "ANX2 7"
+items:
+- Juicio de valor: "Ninguno: la oferta se presenta en un solo sobre y todo se valora con fórmula." ANX2 3 · ANX2 7
+- Baja anormal: "Bajas superiores a 20 puntos porcentuales sobre la media de las bajas. Si solo hay una oferta, más de un 30 % por debajo del presupuesto base." ANX2 7
+- Desempate: "El Anexo I remite a los criterios del art. 147.1 LCSP; no consta la lista concreta en las páginas recibidas." PCAP 21
+insight: "Todo se decide en el precio: la oferta más baja se lleva los 100 puntos y cada euro cuenta. Conviene afinar el precio sin bajar del umbral de baja anormal (20 puntos sobre la media)."
+
+Hmm, note the formula: the lowest offer gets 100, the offer at Oftipo gets 0. Note that "Aquellas ofertas económicas que no presenten baja sobre el importe base de licitación obtendrán 0 puntos."
+
+when:
+- Plazo: "Hasta el 11 de diciembre de 2026 a las 23:59, por la Plataforma de Contratación del Sector Público." cite "ANX2 3"
+- Preguntas: "Por la Plataforma; la fecha límite se publica en ella y las respuestas son vinculantes." ANX2 3
+- Visita: "Obligatoria. La fecha se publica con antelación; hay que presentar el justificante de asistencia con la documentación." ANX2 3
+- Sobre único: "Declaración responsable (Anexo III), certificado ROLECE o solicitud de inscripción, oferta económica y el Excel del Anexo al PPT con precios unitarios." ANX2 3
+- Garantía provisional: "No." PCAP 18
+- Garantía definitiva: "El PCAP remite al Anexo I; en las páginas recibidas no consta el porcentaje." PCAP 23
+- Apertura: "No hay acto público: al ser un solo sobre y solo precio, la valoración puede ser automática." PCAP 20–21
+- Recurso especial: "Sí procede (art. 44 LCSP), al superar los 15.000 €." Hmm — the PCAP clause 47 not included. Art 44.1.a) LCSP: contratos de obras de valor estimado superior a 3.000.000 €. Wait! For obras, recurso especial only if valor estimado ≥ 3.000.000 €. For suministros y servicios ≥ 100.000 €. So for a 42k obras contract, NO cabe recurso especial. Let me be careful.
+
+Art. 44.1.a) LCSP: "Contratos de obras cuyo valor estimado sea superior a 3.000.000 de euros, y de suministro y servicios que superen 100.000 euros". So 42.173 € obras → no recurso especial. Good — I'll say "No procede: al ser un contrato de obras de 42.173 € (por debajo de 3 M€) no cabe recurso especial ante el Tribunal Central (art. 44 LCSP)."
+
+Hmm, but I should be careful about citing article — it's legal knowledge, not from the pliego. I'll phrase as "No procede (art. 44 LCSP: solo obras de más de 3 M€)". That's fine as general knowledge.
+
+Also SARA: not applicable, VE < 5.538.000 €.
+
+risk groups:
+- Cobro: "El PCAP no incluye la cláusula de pago en las páginas recibidas; el abono será por certificaciones de obra a 30 días según la LCSP." Hmm — careful. I'll say "No consta la forma de pago: la cláusula 38 del PCAP no está entre las páginas recibidas." cite "PCAP 2".
+- Ejecución: "Plazo de 3 semanas (21 días) para 330 m² de fachada con plataforma articulada; los trabajos en altura dependen del viento." PPT 76 · PPT 5.
+- Penalidades: "El PCAP remite al Apartado T del Anexo I, que no se ha incluido; sí consta una penalidad del 3 % del presupuesto base (1.265,19 €) si no formalizas o no presentas la garantía." PCAP 24 · PCAP 26
+- Visita obligatoria: "Si no asistes a la visita te excluyen." ANX2 3
+- Seguros: "Seguro de todo riesgo a la construcción durante la obra y un año más; exigible también a las subcontratas." PPT 96
+- Residuos y seguridad: "La gestión de residuos (2 % del PEM) y la seguridad y salud (4 %) van en capítulos aparte y hay que justificarlos." PPT 53–55
+- Personal: 3 operarios previstos. PPT 76.
+
+errors:
+- "El PCAP es un pliego tipo con el Anexo I casi vacío (apartados A, B, D, LL sin rellenar); los datos concretos están en el Anexo I del expediente (PASS 2306)." PCAP 44–52 · ANX2 3
+- "El Anexo I del expediente habla de «Criterios LOTE único» y de un solo criterio, mientras que el PCAP tipo describe sobres 1 y 2 con juicio de valor: prevalece el Anexo I." ANX2 7 · PCAP 17
+- "No consta el número de expediente ni el importe en el Anexo I del expediente; el importe se toma del anuncio y del resumen de presupuesto del proyecto." PPT 55
+- "El PPT cita un «nuevo forjado» y probetas de hormigón en el plan de control, pero la memoria dice que la obra no afecta a la estructura." PPT 50 · PPT 4
+advice: "Conviene preguntar por la Plataforma: el porcentaje de garantía definitiva, la forma de pago, las penalidades y la fecha de la visita obligatoria."
+
+obras section:
+who: ["Constructora pequeña con experiencia en rehabilitación de fachadas", "Empresa especializada en revestimientos y pintura exterior", "Empresa de trabajos verticales o con plataforma articulada", "Alquilador de plataformas articuladas y medios auxiliares", "Gestor de residuos de construcción"]
+
+budget_source: "Resumen de capítulos, PPT 55 (mediciones y presupuesto, PPT 52–54)"
+
+pem: 35439.61, pem_cite "PPT 55"
+
+trades: by chapter:
+1. "Reparación grietas fachada" 33.313,25 € 94,00 % → key "fachadas" (picado, malla, reenfoscado, pintura). 
+2. "Gestión de residuos" 708,80 € 2,00 % → key "otros"? Hmm, there's no "residuos" key. Options: tierras? No. Use "otros" with label "Gestión de residuos". Actually maybe "tierras": "Movimiento de tierras y demoliciones" — the picado is demolition. But chapter 1 includes picado. I'll use "otros" for residuos.
+3. "Seguridad y salud" 1.417,56 € 4,00 % → "otros".
+
+Hmm, the trades list requires keys from the given set or "otros". Chapter 1 = fachadas (revestimientos). Good.
+
+Should I break chapter 1 down further? The measurement pages only show partida 1.4 (transporte de escombros 1.017,98) and total capítulo 1 = 33.313,25. We don't have the full breakdown. So I'll give one trade "fachadas" 33.313,25 (94%) with text "Picado y saneado del enfoscado, malla geotextil, reenfoscado con mortero y pintura; incluye transporte de escombros a vertedero (1.017,98 €)."
+
+materials: max 10 products. From the documents: mortero de cemento monocapa, malla geotextil, pintura de fachada (ajuste de color), plataforma articulada (medio auxiliar, not a material), vallado de seguridad, malla de protección anti-desprendimientos. Quantities: 330,48 m² de fachada. No brands cited → empty lists.
+
+Let me list:
+- {"label": "Mortero de cemento para reenfoscado", "qty": "330,48 m² de fachada (paños afectados)", "eur": null, "spec": "Enfoscado de mortero de cemento, ajuste de color al existente", "brands": [], "cite": "PPT 4"}
+- {"label": "Malla geotextil antiproyección", "qty": "", "eur": null, "spec": "Colocada en la zona de grietas antes del reenfoscado", "brands": [], "cite": "PPT 4"}
+- {"label": "Pintura de fachada ajustada al color existente", "qty": "Todo el paño afectado", "eur": null, "spec": "Ajuste de color al existente, hasta la junta del enfoscado", "brands": [], "cite": "PPT 4"}
+- {"label": "Malla de protección de desprendimientos", "qty": "", "eur": null, "spec": "Instalada de arriba abajo en la zona de trabajo", "brands": [], "cite": "PPT 4"}
+- {"label": "Vallado de seguridad de 2 m de altura", "qty": "", "eur": null, "spec": "2 m de altura con señalización de obra y prohibición de paso", "brands": [], "cite": "PPT 76"}
+- {"label": "Plataforma articulada (alquiler)", "qty": "3 semanas", "eur": null, "spec": "Posicionada en acera y parte de la zona de aparcamiento", "brands": [], "cite": "PPT 5"}
+
+capacity:
+classification: [] (no se exige)
+classification_required: false
+solvency: [["Solvencia económica", "No se exige (art. 159.6.b LCSP por valor estimado inferior a 80.000 €).", "ANX2 6"], ["Solvencia técnica", "No se exige.", "ANX2 6"], ["Clasificación", "No procede.", "ANX2 6"], ["Inscripción", "Hay que estar inscrito en el ROLECE o acreditar la solicitud antes del cierre.", "PCAP 6–7"]]
+routes: 
+- solo: fit "sí", text "Cabe con una empresa pequeña: no se exige solvencia ni clasificación, solo la visita y el ROLECE."
+- UTE: fit "depende", "Se admiten UTEs, pero para 42.173 € y 3 semanas aporta poco; suma trámites."
+- subcontrata: fit "sí", "Puedes subcontratar el alquiler de la plataforma o la gestión de residuos; hay que comunicar las industrias auxiliares a la dirección facultativa."
+subcontracting: "El PPT obliga a comunicar por escrito a la dirección facultativa las industrias auxiliares; el PCAP no limita el porcentaje en las páginas recibidas." cite PPT 70 · PCAP 2.
+
+kind: main "reforma"? It's a repair of facade — "rehabilitacion" or "reforma". I'd say "reforma". tags: ["sanitario", "eficiencia"? no]. tags: ["sanitario"]. Maybe "adaptacion_climatica" no. Keep ["sanitario"].
+funds: {"source": "No consta", "text": "No se mencionan fondos europeos en la documentación.", "cite": "PPT 3"}
+green: [["Residuos", "Estudio de gestión de residuos con separación por fracciones y valoración del 2 % del PEM.", "PPT 46 · PPT 53"], ["Economía circular", "Los residuos se destinarán preferentemente a reutilización, reciclado o valorización.", "PPT 24"]]
+text: "Obra de mantenimiento de fachada sin mejora energética: no hay criterios ambientales que puntúen, solo el cumplimiento del estudio de residuos."
+
+tech: score 0. items []. text "No hay instalaciones ni tecnología: la obra se limita a picado, revestimiento y pintura de fachada; no se toca ninguna instalación."
+
+faq: 8-10 questions.
+
+1. "¿Me puedo presentar sin clasificación ni solvencia?" — "Sí. El Anexo I no exige solvencia económica ni técnica ni clasificación (art. 159.6.b LCSP, valor estimado inferior a 80.000 €). Solo hay que estar inscrito en el ROLECE o acreditar la solicitud." ANX2 6
+2. "¿Cuánto dinero hay por capítulo?" — "PEM 35.439,61 €: 33.313,25 € de reparación de fachada (94 %), 708,80 € de gestión de residuos (2 %) y 1.417,56 € de seguridad y salud (4 %)." PPT 55
+3. "¿Cuánto tiempo tengo para ejecutar?" — "3 semanas (21 días) desde el inicio, con un máximo previsto de 3 operarios." PPT 76
+4. "¿Es obligatorio visitar la obra?" — "Sí. La fecha se publica en la Plataforma; quien no asista queda excluido y hay que presentar el justificante con la documentación." ANX2 3
+5. "¿Cómo se puntúa?" — "Solo por precio, 100 puntos. La oferta más baja se lleva 100 y la que ofrezca el presupuesto base, 0." ANX2 7
+6. "¿Qué es una baja anormal aquí?" — "Más de 20 puntos porcentuales por debajo de la media de las bajas; si solo hay una oferta, más del 30 % sobre el presupuesto base." ANX2 7
+7. "¿Puedo subcontratar?" — "Sí, pero hay que comunicar por escrito a la dirección facultativa las industrias auxiliares con las que se prevé subcontratar." PPT 70
+8. "¿Qué garantía definitiva tengo que depositar?" — "El PCAP remite al Anexo I y en las páginas recibidas no consta el porcentaje; hay que preguntarlo." PCAP 23
+9. "¿Hay penalidades por retraso?" — "El PCAP remite al Apartado T del Anexo I, no incluido. Sí consta el 3 % del presupuesto base (1.265,19 €) si no se formaliza el contrato." PCAP 24
+10. "¿Qué seguro necesito?" — "Seguro de todo riesgo a la construcción durante la obra y un año de mantenimiento, exigible también a las subcontratas." PPT 96
+
+That's 10.
+
+Now reglas.json.
+
+{
+ "schema": 1,
+ "id": "21008037",
+ "reviewed": "2026-12-08",
+ "title": "Reparación de grietas en la fachada del Centro de Salud de Paiporta",
+ "buyer": "Consorcio Hospital General Universitario de Valencia",
+ "buyer_key": "Consorcio Hospital General Universitario de Valencia",
+ "province": "Valencia",
+ "cpv": "45262520",
+ "ref": "No consta",
+ "official_url": "...",
+ "deadline": "2026-12-11",
+ "deadline_time": "23:59",
+ "questions_until": null,
+ "questions_cite": "ANX2 p.3",
+ "opening_days": 20,
+ "opening_cite": "PCAP p.20",
+ "platform": "Plataforma de Contratación del Sector Público",
+ "envelopes": 1,
+ "judgement_pts": 0,
+ "lots": [{"n":1,"label":"Reparación de grietas en la fachada del CSI Paiporta","budget":42173.14,"months":1}],
+ "lots_cite": "ANX2 p.3 · PPT p.55",
+ "max_lots_award": 1,
+ "max_lots_per_team": 1,
+ "lots_rule": "Lote único: no hay lotes ni límites.",
+ "lots_rule_cite": "PCAP p.44",
+ "requirements": [
+   {"id":"rolece","kind":"yesno","label":"Inscripción en el ROLECE","rule":"...","question":"¿Estás inscrito en el ROLECE o has presentado la solicitud antes del cierre?","cite":"PCAP p.6–7","proof":"Certificado de inscripción o acuse de recibo"},
+   {"id":"visit","kind":"yesno","label":"Visita obligatoria","rule":"...","question":"¿Puedes asistir a la visita obligatoria a la obra?","cite":"ANX2 p.3","proof":"Justificante de asistencia que se entrega al final de la visita"}
+ ],
+ "classification": null,
+ "roles": [],
+ "roles_question": null,
+ "criteria": [{"id":"price","kind":"price","name":"Importe de la oferta","pts":100,"formula":"proportional","how":"...","cite":"ANX2 p.7"}],
+ ...
+}
+
+Hmm, formula kinds allowed: mean_k, proportional, linear_min… The formula here: lowest offer gets 100, offer at Oftipo gets 0, linear. That's "linear_min" maybe: proportional from minimum to type budget. Let's use "linear_min" — hmm, in the example only mean_k used. The listed examples: `mean_k`, `proportional`, `linear_min`. I'll use "linear_min" meaning linear between the lowest offer and the type budget. Hmm, actually "proportional" would be points proportional to price reduction. Let me use "linear_min" with a note. Actually safest: "proportional" since P is proportional to the rebaja: P = 100 × (Oftipo − Oi)/(Oftipo − Ofmín). That's exactly proportional to the discount relative to the max discount. So "proportional" is accurate. I'll use "proportional".
+
+abnormal: {"kind":"below_mean_pp","pp":20,"single_pct":30,"accept_rate":0.5,"cite":"ANX2 p.7","note":"El pliego dice «bajas superiores al 20 % de la media de las bajas»; lo interpretamos como 20 puntos porcentuales sobre la media."}
+
+effort: {"kind":"hours","hours":60,"note":"..."} — hmm, effort schema: presence (semanas × horas) o hours fijas. No memory required; only the Excel of precios unitarios and the visit. Preparation: small. Let me use {"kind":"hours","hours":24,"note":"Visita a la obra, mediciones sobre planos y cumplimentación del Excel de precios unitarios; sin memoria técnica."}
+
+guarantee: {"definitive_pct": null, "abnormal_extra_pct": null, "cite":"PCAP p.23","note":"El PCAP remite al Anexo I del expediente, que no incluye el apartado de garantía definitiva en las páginas recibidas."}
+
+risk_flags: 
+- {"id":"visit","label":"Visita obligatoria: si no asistes quedas excluido","cite":"ANX2 p.3","weight":3}
+- {"id":"price_only","label":"Solo puntúa el precio: la adjudicación se decide por céntimos","cite":"ANX2 p.7","weight":3}
+- {"id":"short_term","label":"Plazo de 3 semanas con trabajos en altura y plataforma articulada","cite":"PPT p.76","weight":2}
+- {"id":"unknown_terms","label":"Garantía definitiva, forma de pago y penalidades no constan en las páginas recibidas","cite":"PCAP p.23","weight":2}
+- {"id":"insurance","label":"Seguro todo riesgo a la construcción exigible también a las subcontratas","cite":"PPT p.96","weight":1}
+
+solvency_paths: {"integration": false, "integration_note":"No se exige solvencia, así que no hace falta integrarla","ute": true, "subcontracting": true, "cite":"ANX2 p.6 · PCAP p.7 · PPT p.70"}
+
+specific_checks…cite":"ANX2 p.6 · PCAP p.7 · PPT p.70"}
+
+specific_checks
+,
+
+"docs_envelopes": [
+  {"when": -10, "task": "Solicita plaza para la visita obligatoria a la obra y guarda el justificante", "cite": "ANX2 p.3", "help": "Checklist de la visita"},
+  {"when": -7, "task": "Comprueba tu inscripción en el ROLECE o el acuse de la solicitud", "cite": "PCAP p.6–7", "help": "Qué mirar en el ROLECE"},
+  {"when": -5, "task": "Mide sobre los planos y rellena el Excel del Anexo al PPT con los precios unitarios", "cite": "ANX2 p.3 · PPT p.52–55", "help": "Plantilla de precios unitarios"},
+  {"when": -3, "task": "Firma el Anexo III (declaración responsable con oferta económica) y súbelo al sobre único", "cite": "ANX2 p.3", "help": "Borrador del Anexo III"}
+],
+
+Wait — I must output valid JSON. The structure requires "specific_checks" as a list, then docs_envelopes, known_issues. Let me write the full continuation properly, starting with the literal last 80 characters: `…cite":"ANX2 p.6 · PCAP p.7 · PPT p.70"}` — hmm, the last 80 characters of what I wrote. Let me count. The last text was:
+
+`solvency_paths: {"integration": false, "integration_note":"No se exige solvencia, así que no hace falta integrarla","ute": true, "subcontracting": true, "cite":"ANX2 p.6 · PCAP p.7 · PPT p.70"}`
+
+The last 80 characters: `"subcontracting": true, "cite":"ANX2 p.6 · PCAP p.7 · PPT p.70"}` — that's about 71 chars. Let me count precisely: 
+`"subcontracting": true, "cite":"ANX2 p.6 · PCAP p.7 · PPT p.70"}` 
+"subcontracting" = 16 chars with quotes (subcontracting=14 + 2 quotes = 16), then ": " = 2 → 18, "true" = 4 → 22, ", " = 2 → 24, `"cite"` = 6 → 30, ":" =1 →31, `"ANX2 p.6 · PCAP p.7 · PPT p.70"` = let's count: quote(1) ANX2(4)=5, space=6, p.6=9, space=10, ·=11, space=12, PCAP=16, space=17, p.7=20, space=21, ·=22, space=23, PPT=26, space=27, p.70=31, quote=32 → 32 chars → 63, then `}` = 64.
+
+So 64 chars. I need 80. Let me include a bit more: `true, "subcontracting": true, "cite":"ANX2 p.6 · PCAP p.7 · PPT p.70"}` 
+"true" =4, ", "=2 → 6, then the 64 = 70. Add `: true, ` → 78. Hmm.
+
+Let's just take: `"ute": true, "subcontracting": true, "cite":"ANX2 p.6 · PCAP p.7 · PPT p.70"}`
+`"ute"` =5, ": "=2 →7, "true"=4 →11, ", "=2 →13, then 64 → 77. 
+
+Add one more char: include the preceding space? ` "ute": true, ...` → 78. 
+
+Let me instead do: `false, "integration_note":...` no, too long.
+
+I'll write: `"ute": true, "subcontracting": true, "cite":"ANX2 p.6 · PCAP p.7 · PPT p.70"}` (77 chars) — close enough to 80. Good enough for splicing.
+
+Now continue with the rest of reglas: specific_checks, docs_envelopes, known_issues, and close.
+
+But wait — the whole response must be valid JSON: {"ficha": {...}, "reglas": {...}}. I was in the middle of the "reglas" object. But I never actually closed the ficha object! Hmm. In my previous message I wrote the ficha content in prose/JSON-ish form and it got cut. The user says continue from the last 80 characters, which is inside reglas. That's problematic — the JSON is incomplete overall.
+
+Given the instruction, I must continue from that point and produce the remaining reglas content, then close the braces. But the ficha part was never valid JSON. The output will be broken anyway. However, I should follow the instruction: repeat the last 80 chars and continue.
+
+Given constraints, I'll continue and close reglas properly, then close the outer object. The ficha part as written was partially JSON-like. I'll do my best: continue the reglas object and close it, then close outer.
+
+Actually, the cleanest: repeat the last chars, continue with remaining reglas keys, close reglas with `}`, close outer with `}`.
+
+Let me write specific_checks etc.
+
+Also I should include "ficha" content? No — it's already "written". Just continue.
+
+Let me produce.
+
+specific_checks:
+- {"text": "Hay que presentar el justificante de la visita obligatoria con la documentación; sin él quedas excluido", "cite": "ANX2 p.3"}
+- {"text": "El sobre único incluye el Excel del Anexo al PPT con los precios unitarios; si falta, la oferta no se valora", "cite": "ANX2 p.3"}
+- {"text": "Hay que estar inscrito en el ROLECE o acreditar la solicitud de inscripción antes del cierre", "cite": "PCAP p.6–7"}
+
+docs_envelopes: as above.
+
+known_issues:
+- {"text": "El Anexo I del expediente (PASS 2306) es el que fija sobres y criterios; el PCAP es un pliego tipo con los apartados A, B, D y LL sin rellenar", "cite": "PCAP p.44–52 · ANX2 p.3"}
+- {"text": "El plan de control habla de un «nuevo forjado» y probetas de hormigón, pero la memoria dice que la obra no afecta a la estructura", "cite": "PPT p.50 · PPT p.4"}
+- {"text": "No consta el porcentaje de garantía definitiva, la forma de pago ni las penalidades por retraso en las páginas recibidas", "cite": "PCAP p.23"}
+
+Then close.
+
+Now also add "classification": null was already... hmm, I didn't write it in the truncated part? I planned to. Since I'm continuing mid-object after solvency_paths, I can still add remaining keys. Fine.
+
+Let me write the continuation.`"ute": true, "subcontracting": true, "cite":"ANX2 p.6 · PCAP p.7 · PPT p.70"}`,
+
+  "specific_checks": [
+    {"text": "Hay que presentar el justificante de la visita obligatoria junto con la documentación; sin él quedas excluido", "cite": "ANX2 p.3"},
+    {"text": "El sobre único incluye el Excel del Anexo al PPT con los precios unitarios; si falta o está incompleto, la oferta no se valora", "cite": "ANX2 p.3"},
+    {"text": "Hay que estar inscrito en el ROLECE o acreditar la solicitud de inscripción antes del cierre de ofertas", "cite": "PCAP p.6–7"},
+    {"text": "Solo se admite una proposición por licitador y no se pueden presentar variantes", "cite": "PCAP p.16"}
+  ],
+
+  "docs_envelopes": [
+    {"when": -10, "task": "Reserva plaza para la visita obligatoria a la obra y guarda el justificante que entregan al final", "cite": "ANX2 p.3", "help": "Checklist de la visita"},
+    {"when": -7, "task": "Comprueba la inscripción en el ROLECE o el acuse de recibo de la solicitud", "cite": "PCAP p.6–7", "help": "Qué mirar en el ROLECE"},
+    {"when": -5, "task": "Mide sobre los planos y rellena el Excel del Anexo al PPT con los precios unitarios", "cite": "ANX2 p.3 · PPT p.52–55", "help": "Plantilla de precios unitarios"},
+    {"when": -3, "task": "Firma el Anexo III (declaración responsable con oferta económica) y súbelo al sobre único", "cite": "ANX2 p.3", "help": "Borrador del Anexo III"}
+  ],
+
+  "known_issues": [
+    {"text": "El PCAP es un pliego tipo con los apartados A, B, D y LL del Anexo I sin rellenar; los datos concretos están en el Anexo I del expediente (PASS 2306)", "cite": "PCAP p.44–52 · ANX2 p.3"},
+    {"text": "El plan de control cita un «nuevo forjado» y probetas de hormigón, pero la memoria dice que la obra no afecta a la estructura", "cite": "PPT p.50 · PPT p.4"},
+    {"text": "No consta en las páginas recibidas el porcentaje de garantía definitiva, la forma de pago ni las penalidades por retraso", "cite": "PCAP p.23 · PCAP p.28"},
+    {"text": "El número de expediente no aparece en ningún documento recibido", "cite": "PCAP p.44"}
+  ]
+}}

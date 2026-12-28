@@ -1,0 +1,61 @@
+{
+ "id": "20957100",
+ "model": "fluence:deepseek/deepseek-v4.1-flash",
+ "pages": 21,
+ "diagnostico": [
+  {
+   "campo": "criteria",
+   "antes": "8 criterios que sumaban 137 y mezclaban los dos lotes sin los siete preciarios económicos del lote 1 ni el precio del lote 2",
+   "ahora": "22 criterios normalizados a 100 puntos finales (50 por lote): lote 1 = 24,5 técnicos + 25,5 económicos; lote 2 = 25,5 técnicos + 24,5 económicos",
+   "error": "E4",
+   "cita": "PCAP p.116-121"
+  },
+  {
+   "campo": "criteria.experiencia_lote_1",
+   "antes": "Experiencia adicional del lote 1 en un solo criterio de 10 puntos",
+   "ahora": "Cuatro criterios: OKKEN 2, placa 3, instalaciones completas 3 y PLC/SCADA/OPC 2 (1, 1,5, 1,5 y 1 en escala final)",
+   "error": "E5",
+   "cita": "PCAP p.117"
+  },
+  {
+   "campo": "criteria.experiencia_lote_2",
+   "antes": "No aparecía",
+   "ahora": "Experiencia específica adicional del lote 2: 14 puntos (2 por trabajo, máximo 7) → 7 finales",
+   "error": "E5",
+   "cita": "PCAP p.118"
+  },
+  {
+   "campo": "criteria.precio",
+   "antes": "Un único precio de 51 puntos «sin fórmula conocida»",
+   "ahora": "Siete preciarios del lote 1 (15+9+8+7+5+4+3) y el preciario del lote 2 (49), con fórmula lineal al menor valor",
+   "error": "E4",
+   "cita": "PCAP p.119-121"
+  },
+  {
+   "campo": "judgement_pts",
+   "antes": "49",
+   "ahora": "50 (24,5 del lote 1 + 25,5 del lote 2)",
+   "error": "E4",
+   "cita": "PCAP p.116-118"
+  },
+  {
+   "campo": "bid_cost",
+   "antes": "6000–15000 €",
+   "ahora": "3000–8000 €",
+   "error": "E6",
+   "cita": "PCAP p.152"
+  },
+  {
+   "campo": "textos de puntos",
+   "antes": "Decían que no se conocía el cuadro de precios y daban 49/51 sin normalizar",
+   "ahora": "Cada lote sobre 100 (49+51 y 51+49) y ficha normalizada a 100 (50 por lote)",
+   "error": "E4",
+   "cita": "PCAP p.121"
+  }
+ ],
+ "sin_cambios": false,
+ "rules_check": "20957100: OK · revisar: 4 contradicción(es) entre documentos: revisar",
+ "segundo_intento": true,
+ "status": "corregida",
+ "cost_usd": 0.0055
+}
