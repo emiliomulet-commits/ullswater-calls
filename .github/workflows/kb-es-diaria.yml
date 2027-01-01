@@ -1,0 +1,81 @@
+name: KB - actualización diaria de las licitaciones de España (chat e histórico)
+
+# Añade cada día a la base D1 licitaciones-es-todo (la que usa el chat) las licitaciones y adjudicaciones nuevas de la Plataforma de
+# Contratación, sin rehacerla y sin IA: tools/kb_es/actualizar.py. Lee los zip mensuales desde la última carga (kb_meta.hasta).
+# La reconstrucción completa sigue siendo kb-es-todo.yml.
+on:
+  schedule:
+    - cron: "41 2 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tools/kb_es/actualizar.py", "tools/kb_es/lector/**", ".github/workflows/kb-es-diaria.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kb-es-todo
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      BI_YEARS: "2019-2035"
+      BI_LIGHT: "1"
+      DB: licitaciones-es-todo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Hasta dónde está leída la base
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/d1 /tmp/meses
+          printf 'name = "kb"\ncompatibility_date = "2026-11-01"\n[[d1_databases]]\nbinding = "KB"\ndatabase_name = "%s"\ndatabase_id = "%s"\n' "$DB" "$(cat tools/kb_es/d1_todo_id.txt)" > /tmp/d1/wrangler.toml
+          cd /tmp/d1
+          npx -y wrangler@4 d1 execute "$DB" --remote --json --command "SELECT (SELECT v FROM kb_meta WHERE k='hasta') AS hasta, (SELECT count(*) FROM kb_lic) AS lic, (SELECT count(*) FROM kb_adj) AS adj" > antes.json
+          python3 - <<'P' >> "$GITHUB_ENV"
+          import datetime as d, json
+          r = json.load(open("/tmp/d1/antes.json"))[0]["results"][0]
+          h = json.loads(r["hasta"]) if r["hasta"] else "2026-12-01"   # la carga completa del 5-12-2026 no guardaba la fecha
+          i = d.date.fromisoformat(h[:10]) - d.timedelta(days=2)       # dos días de solape: repetir no cambia nada
+          a, m, hoy = i.year, i.month, d.date.today()
+          ms = []
+          while (a, m) <= (hoy.year, hoy.month):
+              ms.append(f"{a}{m:02d}"); a, m = (a + 1, 1) if m == 12 else (a, m + 1)
+          print(f"DESDE={i}"); print("MESES=" + " ".join(ms)); print(f"ANTES_LIC={r['lic']}"); print(f"ANTES_ADJ={r['adj']}")
+          P
+      - name: Leer la Plataforma
+        run: |
+          set -euo pipefail
+          echo "desde $DESDE, meses $MESES"
+          for YM in $MESES; do for F in placsp agregadas; do
+            if ! python tools/kb_es/todo_month.py tools/kb_es/lector/bi/build_db_2026.py "$F" "$YM" "/tmp/meses/t-$F-$YM.json.gz"; then
+              # el fichero del mes en curso puede tardar unos días en aparecer
+              if [ "$YM" = "$(date +%Y%m)" ] && [ "$(date +%-d)" -le 5 ]; then echo "::notice::$F $YM todavía no está publicado"; else echo "::error title=KB España::No se ha podido leer $F $YM"; exit 1; fi
+            fi
+          done; done
+      - name: Preparar los cambios
+        run: python tools/kb_es/actualizar.py /tmp/meses "$DESDE" /tmp/inc.sql | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Guardar en D1
+        run: |
+          set -euo pipefail
+          cd /tmp/d1
+          ok=; for i in 1 2 3; do if npx -y wrangler@4 d1 execute "$DB" --remote --file /tmp/inc.sql -y > carga.log 2>&1; then ok=1; break; fi; tail -3 carga.log; echo "reintento $i"; sleep 60; done
+          [ -n "$ok" ] || { echo "::error title=KB España::No se ha podido guardar la actualización"; exit 1; }
+          npx -y wrangler@4 d1 execute "$DB" --remote --json --command "SELECT (SELECT v FROM kb_meta WHERE k='hasta') AS hasta, (SELECT count(*) FROM kb_lic) AS lic, (SELECT count(*) FROM kb_adj) AS adj" > despues.json
+          python3 - <<'P' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, os, sys
+          r = json.load(open("/tmp/d1/despues.json"))[0]["results"][0]
+          a, b = int(os.environ["ANTES_LIC"]), int(os.environ["ANTES_ADJ"])
+          print(f"Licitaciones {a:,} → {r['lic']:,} · lotes con resultado {b:,} → {r['adj']:,} · hasta {r['hasta']}")
+          if r["lic"] < a or r["adj"] < b * 0.999:
+              print("::error title=KB España::La base tiene menos datos que antes: revísala (D1 Time Travel permite volver atrás)"); sys.exit(1)
+          P

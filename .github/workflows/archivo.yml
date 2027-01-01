@@ -34,7 +34,7 @@ jobs:
         run: python archivo/prueba.py
       - name: Recoger (portal F&T, nuestras fichas y BDNS)
         run: python archivo/recoger.py /tmp/archivo
-      - name: Guardar en D1 (ullswater-archivo)
+      - name: Preparar la base D1 (se crea la primera vez)
         run: |
           set -euo pipefail
           mkdir -p /tmp/d1 && cd /tmp/d1
@@ -44,9 +44,27 @@ jobs:
           if [ -z "$ID" ]; then $W d1 create ullswater-archivo --jurisdiction eu; ID=$(id); fi
           [ -n "$ID" ] || { echo "::error title=Archivo::No se ha podido crear o encontrar la base ullswater-archivo"; exit 1; }
           printf 'name = "archivo"\ncompatibility_date = "2026-11-01"\n[[d1_databases]]\nbinding = "DB"\ndatabase_name = "ullswater-archivo"\ndatabase_id = "%s"\n' "$ID" > wrangler.toml
-          for F in /tmp/archivo/archivo_*.sql; do
+          $W d1 execute ullswater-archivo --remote --file "$GITHUB_WORKSPACE/archivo/esquema.sql" -y > /dev/null
+          $W d1 execute ullswater-archivo --remote --json --command "SELECT resumen AS p FROM ejecucion WHERE fecha='ted_hasta'" > ted.json
+          python3 -c "
+          import json,datetime as d
+          r=json.load(open('ted.json'))[0]['results']
+          print('TED_DESDE='+str(d.date.fromisoformat(r[0]['p'])-d.timedelta(days=10) if r else '2024-01-01'))" >> "$GITHUB_ENV"
+      - name: Adjudicaciones de TED (desde la última carga completa; la primera vez, desde 2024)
+        id: ted
+        continue-on-error: true   # si TED no responde, lo demás se guarda igual y mañana se recupera
+        run: python archivo/ted.py "$TED_DESDE" /tmp/archivo
+      - name: Guardar en D1 (ullswater-archivo)
+        run: |
+          set -euo pipefail
+          cd /tmp/d1
+          W="npx -y wrangler@4"
+          for F in $(ls /tmp/archivo/archivo_*.sql /tmp/archivo/ted_*.sql 2>/dev/null); do
             ok=; for i in 1 2 3; do if $W d1 execute ullswater-archivo --remote --file "$F" -y > carga.log 2>&1; then ok=1; break; fi; echo "reintento $i"; sleep 30; done
             [ -n "$ok" ] || { tail -5 carga.log; echo "::error title=Archivo::No se ha podido guardar $(basename "$F")"; exit 1; }
           done
-          $W d1 execute ullswater-archivo --remote --command "SELECT (SELECT count(*) FROM ayuda) AS ayudas, (SELECT count(*) FROM evaluacion WHERE ambito='topic') AS topics_con_cifras, (SELECT count(*) FROM concesion) AS concesiones"
+          $W d1 execute ullswater-archivo --remote --command "SELECT (SELECT count(*) FROM ayuda) AS ayudas, (SELECT count(*) FROM evaluacion WHERE ambito='topic') AS topics_con_cifras, (SELECT count(*) FROM concesion) AS concesiones, (SELECT count(*) FROM ted_adjudicacion) AS ted, (SELECT max(publicado) FROM ted_adjudicacion) AS ted_hasta"
           { echo '```json'; cat /tmp/archivo/resumen.json; echo; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Avisar si TED ha fallado
+        if: steps.ted.outcome == 'failure'
+        run: echo "::error title=Archivo::No se han podido leer las adjudicaciones de TED"; exit 1
