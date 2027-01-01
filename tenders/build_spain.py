@@ -726,7 +726,7 @@ function apply(){var w=norm(q.value).split(/\s+/).filter(Boolean),lv=lvl.value,r
 var u=new URLSearchParams(location.search);if(u.has('level'))lvl.value=u.get('level');if(u.has('region'))reg.value=u.get('region');if(u.get('q'))q.value=u.get('q');if(u.get('contract'))nat.value=u.get('contract');if(u.get('cpv'))cpv.value=u.get('cpv');if(u.get('closing'))dl.value=u.get('closing');if(u.get('size'))sz.value=u.get('size');if(u.get('procedure'))pr.value=u.get('procedure');if(u.get('funds'))fu.value=u.get('funds');if(u.get('lots'))lo.value=u.get('lots');if(u.get('award'))aw.value=u.get('award');
 q.addEventListener('input',apply);[lvl,reg,nat,cpv,dl,sz,pr,fu,lo,aw].forEach(function(e){e.addEventListener('change',apply)});more.addEventListener('click',function(){render(false)});
 $('reset').addEventListener('click',function(){lvl.value=lvl.getAttribute('data-default')||'';reg.value=reg.getAttribute('data-default')||'';q.value='';nat.value='';cpv.value='';dl.value='';[sz,pr,fu,lo,aw].forEach(function(e){e.value=''});apply()});
-fetch('/data/es/spain.json').then(function(r){return r.json()}).then(function(j){data=j;apply()}).catch(function(){data=[];apply()});})();"""
+fetch('/data/es/spain.json').then(function(r){return r.json()}).then(function(j){data=j.filter(function(x){return !x.deadline||days(x.deadline)>=0});apply()}).catch(function(){data=[];apply()});})();"""
 
 
 def js(CPV, MON, support):
