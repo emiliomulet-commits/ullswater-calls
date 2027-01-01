@@ -446,6 +446,7 @@ pt:['Termina hoje','Termina amanhã','Termina em {n} dias','Prazo encerrado',' �
 function run(){var t=new Date();t.setHours(0,0,0,0);document.querySelectorAll('[data-deadline]:not([data-dl])').forEach(function(el){el.setAttribute('data-dl','1');
 var v=(el.getAttribute('data-deadline')||'').slice(0,10);if(!/^\d{4}-\d\d-\d\d$/.test(v))return;var n=Math.round((new Date(v+'T00:00:00')-t)/864e5),x=null,c='dl-urgent';
 if(n<0){x=M[3];c='dl-closed'}else if(n===0)x=M[0];else if(n===1)x=M[1];else if(n<7)x=M[2].replace('{n}',n);if(!x)return;
+if(n<0){var cd=el.closest('article.call');if(cd&&!el.classList.contains('dl-banner')){cd.remove();return}}
 if(el.classList.contains('dl-banner'))x='⏰ '+x+(n>=0?M[4]:'');el.textContent=x;el.classList.add(c);el.hidden=false})}
 run();if(window.MutationObserver)new MutationObserver(run).observe(document.body,{childList:true,subtree:true})})();
 """
@@ -481,7 +482,7 @@ function apply(){var w=norm(q.value).split(/\s+/).filter(Boolean),n=nat.value,c=
  history.replaceState(null,'',u.toString()?'?'+u:location.pathname);}
 function load(){var s=src.value,url=s==='EU'?'/data/eu.json':'/data/ted/'+s+'.json';
  if(cache[s]){data=cache[s];apply();return}count.textContent='…';list.innerHTML='<p class="empty">…</p>';
- fetch(url).then(function(r){return r.json()}).then(function(j){cache[s]=data=j;apply()}).catch(function(){data=[];apply()});}
+ fetch(url).then(function(r){return r.json()}).then(function(j){cache[s]=data=j.filter(function(x){return !x.deadline||days(x.deadline)>=0});apply()}).catch(function(){data=[];apply()});}
 var u=new URLSearchParams(location.search);if(u.get('country'))src.value=u.get('country');else if(src.getAttribute('data-default'))src.value=src.getAttribute('data-default');if(u.get('q'))q.value=u.get('q');if(u.get('contract'))nat.value=u.get('contract');if(u.get('cpv'))cpv.value=u.get('cpv');if(u.get('closing'))dl.value=u.get('closing');if(u.get('value'))val.value=u.get('value');
 src.addEventListener('change',load);q.addEventListener('input',apply);[nat,cpv,dl,val].forEach(function(e){e.addEventListener('change',apply)});
 more.addEventListener('click',function(){render(false)});
@@ -640,6 +641,9 @@ def main():
             write(f'{t["ctry"]}{country_slug(cc)}/', list_page(lang, recs, t["ctry_h1"].format(c=c), t["ctry_lead"].format(n=f"{len(recs):,}", c=c),
                                                          f'{t["ctry"]}{country_slug(cc)}/', f'{other["ctry"]}{country_slug(cc)}/', upd_s, cc))
         soon = sorted(eu_soon + ted_soon, key=lambda x: x["deadline"])
+        # Hundreds close on the same day: without this the static list holds only today's and is empty tomorrow until the next build
+        hoy = [x for x in soon if x["deadline"][:10] <= date.today().isoformat()]
+        soon = hoy[:STATIC_CAP // 3] + [x for x in soon if x["deadline"][:10] > date.today().isoformat()] + hoy[STATIC_CAP // 3:]
         write(t["soon"], list_page(lang, soon, t["soon_h1"], t["soon_lead"].format(n=f"{len(soon):,}"), t["soon"], other["soon"], upd_s, "EU"))
         for x in eu:
             path, alt, html = tender_page(x, lang)
