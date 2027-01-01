@@ -19,7 +19,7 @@ import os
 import re
 import sys
 import time
-from datetime import date, datetime, timezone
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -27,30 +27,11 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import bdns  # noqa: E402
 import fetch_calls as fc  # noqa: E402
 from evaluacion import CAMPOS, evaluacion  # noqa: E402
+from sql import AHORA, partes as escribe, upsert  # noqa: E402
 
 CERRADA = "31094503"
 # Sin E (comunidades de bienes) ni J (sociedades civiles): su nombre suele ser el de sus socios
 JURIDICA = re.compile(r"^[ABCDFGHNPQRSUVW]\d{7}[0-9A-J]$")
-ESQUEMA = (Path(__file__).parent / "esquema.sql").read_text(encoding="utf-8")
-AHORA = datetime.now(timezone.utc).isoformat(timespec="seconds")
-
-
-def q(v):
-    if v is None or v == "":
-        return "NULL"
-    if isinstance(v, bool):
-        return str(int(v))
-    if isinstance(v, (int, float)):
-        return repr(v)
-    return "'" + str(v).replace("\0", "").replace("'", "''") + "'"
-
-
-def upsert(tabla, clave, fila, conservar=(), entera=False):
-    """INSERT … ON CONFLICT: un dato que hoy falta (NULL) nunca pisa el que ya se guardó. `conservar`: no cambia tras el alta."""
-    cols = list(fila)
-    sets = ", ".join((f"{c}=excluded.{c}" if entera else f"{c}=coalesce(excluded.{c},{tabla}.{c})") for c in cols if c not in clave and c not in conservar)
-    return f"INSERT INTO {tabla} ({','.join(cols)}) VALUES ({','.join(q(fila[c]) for c in cols)}) ON CONFLICT({','.join(clave)}) DO UPDATE SET {sets};"
-
 
 # ---------- evaluación UE ----------
 def ue():
@@ -197,14 +178,7 @@ def main():
     # las abiertas cuyo último plazo ya pasó quedan como cerradas
     partes.append(f"UPDATE ayuda SET estado='cerrada' WHERE estado='abierta' AND cierre < '{date.today().isoformat()}';")
     partes.append(upsert("ejecucion", ("fecha",), {"fecha": AHORA, "resumen": json.dumps(res, ensure_ascii=False)}))
-    lote, tam, i = [ESQUEMA], 0, 1
-    for s in partes:
-        if tam > 20e6:
-            (sal / f"archivo_{i:03d}.sql").write_text("\n".join(lote), encoding="utf-8")
-            lote, tam, i = [], 0, i + 1
-        lote.append(s)
-        tam += len(s.encode())
-    (sal / f"archivo_{i:03d}.sql").write_text("\n".join(lote), encoding="utf-8")
+    escribe(partes, sal, "archivo")
     (sal / "resumen.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(res, ensure_ascii=False, indent=1))
     if len([k for k in res if k.startswith("error_")]) == 3:
