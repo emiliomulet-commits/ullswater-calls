@@ -164,7 +164,8 @@ def archetype(a):
 
 def render_call(c, p, events, page, nav_html, fmt_date, money, label, slug, MAIN, board=None, directory=None):
     name = label(c["programme"], c["programmeName"])
-    st = '<span class="tag open">Open</span>' if c["status"] == "open" else '<span class="tag fc">Forthcoming</span>'
+    dl = (f' data-dl="{c["deadline"]}"' + (f' data-dls="{",".join(c["deadlines"])}"' if c.get("deadlines") else "")) if c.get("deadline") else ""
+    st = f'<span class="tag open"{dl}>Open</span>' if c["status"] == "open" else f'<span class="tag fc"{dl}>Forthcoming</span>'
     facts = []
     if c.get("deadline"): facts.append(f"<span>Deadline <b>{fmt_date(c['deadline'])}</b></span>")
     if c.get("opening") and c["status"] == "forthcoming": facts.append(f"<span>Opens <b>{fmt_date(c['opening'])}</b></span>")

@@ -217,6 +217,8 @@ def main():
             "opening": opening.date().isoformat() if opening else None,
             "deadline": deadline.date().isoformat() if deadline else None,
             "deadlineModel": first(m, "deadlineModel"),
+            # all cut-offs still ahead, so that readers can move on to the next one between two updates
+            **({"deadlines": sorted({d.date().isoformat() for d in upcoming})} if len(upcoming) > 1 else {}),
             "budget": budget,
             "grants": tb.get("grants"),
             "minEU": tb.get("minEU"),

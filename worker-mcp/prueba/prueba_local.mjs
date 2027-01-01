@@ -111,6 +111,17 @@ await adm("/admin/claves/revocar", { prefijo: nueva.clave.slice(0, 10) });
 const rev = await herr("buscar_licitaciones", { ambito: "PRT", limite: 1 }, "7.7.7.7", nueva.clave);
 ok(rev.isError && /ya no está activa/.test(rev.content[0].text), "clave revocada deja de funcionar al momento");
 
+// v1.2.1: los plazos se comprueban en cada consulta, aunque los datos no se hayan actualizado
+const real = globalThis.fetch, dia = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+const conv = (id, x) => ({ id, title: `Prueba ${id}`, programme: "TEST", programmeName: "Programa TEST", status: "open", summary: "", ...x });
+globalThis.fetch = async () => new Response(JSON.stringify({ calls: [conv("VENCIDA", { deadline: dia(-2) }), conv("VIVA", { deadline: dia(5) }), conv("SINPLAZO", { deadline: null }),
+  conv("CORTES", { deadline: dia(-2), deadlines: [dia(-2), dia(30)] }), conv("CORTESFIN", { deadline: dia(-9), deadlines: [dia(-9), dia(-2)] })] }));
+const ven = (await herr("buscar_convocatorias_ue", { programa: "TEST" }, "5.5.5.5")).content[0].text;
+ok(!/id: (VENCIDA|CORTESFIN) /.test(ven) && /id: VIVA /.test(ven) && /id: SINPLAZO /.test(ven) && /\(3 de 3\)/.test(ven), "las convocatorias con plazo vencido no salen en la búsqueda");
+ok(new RegExp(`id: CORTES [^]*cierre ${dia(30)}`).test(ven), "con varios cortes se muestra el siguiente");
+ok(/Estado: cerrada/.test((await herr("resumen_convocatoria_ue", { id: "VENCIDA" }, "5.5.5.5")).content[0].text), "el resumen de una vencida dice cerrada");
+globalThis.fetch = real;
+
 console.log("\nEjemplo de respuesta:\n" + lic.content[0].text.split("\n").slice(0, 9).join("\n"));
 if (fallos) { console.error(`\n${fallos} comprobación(es) fallida(s)`); process.exit(1); }
 console.log("\nTodas las comprobaciones han pasado.");

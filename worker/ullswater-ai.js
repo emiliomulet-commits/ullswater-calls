@@ -405,7 +405,8 @@ async function legacyAnswer(env, b) {
     else if (terms && norm(terms).includes(st)) v += 1;
     return s + v;
   }, 0);
-  const calls = finder.map(c => ({ c, s: score(c.t, null, c.w) * (c.s === "open" ? 1.1 : 1) })).filter(x => x.s > 1).sort((a, b) => b.s - a.s).slice(0, 8);
+  const t0 = brusselsToday();
+  const calls = finder.filter(c => !isPast(c.d, c.ds, t0)).map(c => ({ c: { ...c, d: nextDeadline(c.d, c.ds, t0) }, s: score(c.t, null, c.w) * (c.s === "open" ? 1.1 : 1) })).filter(x => x.s > 1).sort((a, b) => b.s - a.s).slice(0, 8);
   const es = (spain.calls || []).map(c => ({ c, s: score(c.title + " " + c.body + " " + c.region) })).filter(x => x.s >= 4).sort((a, b) => b.s - a.s).slice(0, 4);
   const ev = (events.events || []).map(e => ({ e, s: score(e.title + " " + e.summary + " " + e.programme) })).filter(x => x.s >= 2).sort((a, b) => b.s - a.s).slice(0, 3);
   const ag = agendaContext(await loadData().catch(() => null), q, (b.page && b.page.lang) || "");
@@ -516,11 +517,15 @@ async function loadData() {
   DATA.at = Date.now(); DATA.v = v; DATA.vq = vq; DATA.wq = wq; DATA.ver = ver;
   return DATA;
 }
+// The data can be hours old (days, if the EU portal is down): the deadline is checked again on every question.
+const brusselsToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Brussels", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+const nextDeadline = (d, all, t = brusselsToday()) => (all || (d ? [d] : [])).find(x => x >= t) || null;
+const isPast = (d, all, t) => !!d && !nextDeadline(d, all, t);
 const findCall = (d, id) => d.byKey.get(String(id || "").trim().toLowerCase()) || d.byKey.get(slug(String(id || "")));
 const pageUrl = c => `${SITE}/call/${c.slug}/`;
 const brief = c => ({
-  id: c.id, title: c.title, programme: c.programme, type: c.atype || c.kind, status: c.status,
-  opening: c.opening, deadline: c.deadline, deadline_model: c.deadlineModel, budget_eur: c.budget, indicative_grants: c.grants,
+  id: c.id, title: c.title, programme: c.programme, type: c.atype || c.kind, status: isPast(c.deadline, c.deadlines) ? "closed" : c.status,
+  opening: c.opening, deadline: nextDeadline(c.deadline, c.deadlines) || c.deadline, deadline_model: c.deadlineModel, budget_eur: c.budget, indicative_grants: c.grants,
   eu_contribution_per_project_eur: (c.minEU || c.maxEU) ? { min: c.minEU, max: c.maxEU } : null, page: pageUrl(c),
 });
 
@@ -636,8 +641,10 @@ function relevance(c, terms) {
   return s;
 }
 function applyFilters(list, a) {
-  const up = s => String(s || "").toUpperCase();
-  return list.filter(c =>
+  const up = s => String(s || "").toUpperCase(), t0 = brusselsToday();
+  const live = list.filter(c => !isPast(c.deadline, c.deadlines, t0));
+  for (const c of live) if (c.deadlines) c.deadline = nextDeadline(c.deadline, c.deadlines, t0); // in place: semanticScores looks calls up by object
+  return live.filter(c =>
     (!a.programme || norm(c.programme + " " + c.programmeName).includes(norm(a.programme))) &&
     (!a.id_prefix || up(c.id).startsWith(up(a.id_prefix))) &&
     (!a.status || a.status === "any" || c.status === a.status) &&
@@ -1835,7 +1842,7 @@ async function runAgent(env, b, emit) {
   answer = answer.trim() || "Sorry, I could not find an answer. Please try rephrasing the question.";
   for (const id of answer.match(/[A-Z0-9][A-Z0-9_]*(?:-[A-Z0-9_]+){2,}/g) || []) { const c = findCall(d, id); if (c) seen.add(c.id); }
   for (const s2 of answer.match(/\/call\/([a-z0-9-]+)\//g) || []) { const c = findCall(d, s2.split("/")[2]); if (c) seen.add(c.id); }
-  const sources = [...seen].slice(0, 6).map(id => { const c = findCall(d, id); return { id: c.id, title: c.title, url: pageUrl(c), deadline: c.deadline }; });
+  const sources = [...seen].slice(0, 6).map(id => { const c = findCall(d, id); return { id: c.id, title: c.title, url: pageUrl(c), deadline: nextDeadline(c.deadline, c.deadlines) || c.deadline }; });
   // other pages of the network cited in the answer become source chips too; unknown Ullswater links are logged for review
   const bad = [];
   for (const raw of answer.match(/https:\/\/[a-z0-9.-]*ullswaterinvestments\.com[^\s)\]>"']*/g) || []) {

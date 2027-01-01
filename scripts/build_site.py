@@ -112,11 +112,19 @@ footer.site{background:var(--navy);color:#dbe2f5;font-size:14px;margin-top:40px}
 @media(max-width:640px){h1{font-size:28px}.top-links{display:flex;overflow-x:auto;width:100%;padding-bottom:6px}.top-links a{margin:0 14px 0 0;white-space:nowrap}.call{grid-template-columns:72px 1fr;gap:12px;padding:14px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stats a{padding:10px 12px}.date b{font-size:18px}}
 """
 
-JS = r"""(function(){
+JS = r"""// First deadline today or later (d = "YYYY-MM-DD", all = every cut-off, comma separated); '' when all have passed.
+window.ullNext=function(d,all){var n=new Date(),t=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2);
+return (all?all.split(','):d?[d]:[]).filter(function(x){return x>=t})[0]||''};
+// Call page: the static "Open" label turns into "Closed" once the last deadline has passed.
+document.querySelectorAll('.callhead [data-dl]').forEach(function(e){if(!window.ullNext(e.getAttribute('data-dl'),e.getAttribute('data-dls'))){e.textContent='Closed';e.className='tag cas'}});
+(function(){
 var $=function(s){return document.querySelector(s)},cards=[].slice.call(document.querySelectorAll('.call')),
 q=$('#f-q'),st=$('#f-status'),pg=$('#f-prog'),dl=$('#f-dl'),tp=$('#f-type'),count=$('#count'),empty=$('#empty'),list=$('#list'),more=$('#more'),LIM=innerWidth<700?15:25,lim=LIM;
 if(!q)return;
 var today=new Date();today.setHours(0,0,0,0);
+// Calls whose last deadline has passed since the last data update are not listed (the data can be hours or days old).
+cards=cards.filter(function(c){var d=c.getAttribute('data-deadline'),x=window.ullNext(d,c.getAttribute('data-deadlines'));if(d&&!x){c.remove();return false}
+ if(d&&x!==d){c.setAttribute('data-deadline',x);var b=c.querySelector('.date');if(b){var p=x.split('-');b.querySelector('b').textContent=+p[2];b.querySelector('i').textContent=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][p[1]-1]+' '+p[0];}}return true});
 cards.forEach(function(c){var d=c.getAttribute('data-deadline');if(d){var days=Math.round((new Date(d+'T00:00:00')-today)/864e5);c.setAttribute('data-days',days);
  var b=c.querySelector('.left');if(b&&c.getAttribute('data-status')==='open'){b.textContent=days<=0?'Closes today':days===1?'Closes tomorrow':'Closes in '+days+' days';b.hidden=false;if(days<=15)b.classList.add('urg');}}});
 function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
@@ -241,7 +249,7 @@ def card(c):
     ident = c["id"] if c["kind"] == "topic" else c.get("call", "")
     return (
         f'<article class="call" data-status="{c["status"]}" data-prog="{escape(c["programme"])}" data-kind="{c["kind"]}" '
-        f'data-deadline="{c["deadline"] or ""}">{dbox}<div>'
+        f'data-deadline="{c["deadline"] or ""}"' + (f' data-deadlines="{",".join(c["deadlines"])}"' if c.get("deadlines") else "") + f'>{dbox}<div>'
         f'<div class="meta">{st_tag}<span class="tag left" hidden></span><a class="tag" href="/programme/{slug(c["programme"])}/">{escape(label(c["programme"], c["programmeName"]))}</a>'
         + (f'<span class="tag cas">{kind}</span>' if c["kind"] == "cascade" else "")
         + f'<span class="code">{escape(ident)}</span></div>'
