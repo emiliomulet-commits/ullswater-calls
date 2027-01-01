@@ -1,0 +1,52 @@
+name: Archivo - ayudas cerradas con resultados de evaluación y concesiones
+
+# Guarda cada día lo cerrado y lo completa con los resultados oficiales (archivo/README.md). Solo escribe en la base D1
+# privada ullswater-archivo (jurisdicción UE), que crea la primera vez. No toca la web ni las demás bases.
+on:
+  schedule:
+    - cron: "23 21 * * *"   # después de las cargas del día
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["archivo/**", ".github/workflows/archivo.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: archivo
+  cancel-in-progress: false
+
+jobs:
+  archivo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Pruebas del lector de resultados
+        run: python archivo/prueba.py
+      - name: Recoger (portal F&T, nuestras fichas y BDNS)
+        run: python archivo/recoger.py /tmp/archivo
+      - name: Guardar en D1 (ullswater-archivo)
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/d1 && cd /tmp/d1
+          W="npx -y wrangler@4"
+          id() { $W d1 list --json | python3 -c "import json,sys;print(next((d['uuid'] for d in json.load(sys.stdin) if d['name']=='ullswater-archivo'),''))"; }
+          ID=$(id)
+          if [ -z "$ID" ]; then $W d1 create ullswater-archivo --jurisdiction eu; ID=$(id); fi
+          [ -n "$ID" ] || { echo "::error title=Archivo::No se ha podido crear o encontrar la base ullswater-archivo"; exit 1; }
+          printf 'name = "archivo"\ncompatibility_date = "2026-11-01"\n[[d1_databases]]\nbinding = "DB"\ndatabase_name = "ullswater-archivo"\ndatabase_id = "%s"\n' "$ID" > wrangler.toml
+          for F in /tmp/archivo/archivo_*.sql; do
+            ok=; for i in 1 2 3; do if $W d1 execute ullswater-archivo --remote --file "$F" -y > carga.log 2>&1; then ok=1; break; fi; echo "reintento $i"; sleep 30; done
+            [ -n "$ok" ] || { tail -5 carga.log; echo "::error title=Archivo::No se ha podido guardar $(basename "$F")"; exit 1; }
+          done
+          $W d1 execute ullswater-archivo --remote --command "SELECT (SELECT count(*) FROM ayuda) AS ayudas, (SELECT count(*) FROM evaluacion WHERE ambito='topic') AS topics_con_cifras, (SELECT count(*) FROM concesion) AS concesiones"
+          { echo '```json'; cat /tmp/archivo/resumen.json; echo; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
