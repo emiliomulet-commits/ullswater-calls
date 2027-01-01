@@ -5,7 +5,7 @@
 
 const NOMBRE = "ullswater-funding-tenders";
 const TITULO = "Ullswater · Funding & Tenders";
-const VERSION = "1.2.0";
+const VERSION = "1.2.1";
 const PROTOCOLOS = ["2025-11-25", "2025-06-18", "2025-03-26"];
 
 const FUENTES = {
@@ -103,6 +103,14 @@ const HERRAMIENTAS = [
 // ---------- utilidades ----------
 const norm = (s) => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const hoy = () => new Date().toISOString().slice(0, 10);
+// Los datos se cargan una o dos veces al día y pueden tener horas (o días, si falla el portal de la UE): el plazo se comprueba en cada consulta.
+const hoyBruselas = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Brussels", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+// Convocatoria con su próximo plazo; status "closed" si ya han pasado todos. Sin plazo publicado no se toca.
+function alDia(c, h = hoyBruselas()) {
+  if (!c.deadline) return c;
+  const sig = (c.deadlines || [c.deadline]).find((d) => d >= h);
+  return sig ? { ...c, deadline: sig } : { ...c, status: "closed" };
+}
 const eur = (n) => (typeof n === "number" && n > 0 ? new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0 }).format(n) + " €" : "no indicado");
 const corta = (s, n = 400) => { s = String(s ?? "").replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
 const lim = (x, d = 10) => Math.max(1, Math.min(20, parseInt(x, 10) || d));
@@ -138,7 +146,8 @@ async function buscarUE(a) {
   const d = await datos(FUENTES.ue);
   const est = a.estado && a.estado !== "any" ? a.estado : null;
   const prog = a.programa ? norm(a.programa) : null;
-  const { total, items } = filtra(d.calls || [], (c) => [c.title, c.callTitle, c.programmeName, c.summary, (c.tags || []).join(" ")], a.texto,
+  const h = hoyBruselas();
+  const { total, items } = filtra((d.calls || []).map((c) => alDia(c, h)).filter((c) => c.status !== "closed"), (c) => [c.title, c.callTitle, c.programmeName, c.summary, (c.tags || []).join(" ")], a.texto,
     (c) => (!est || c.status === est) && (!prog || norm(c.programme).includes(prog) || norm(c.programmeName).includes(prog)) &&
       (!a.cierra_antes_de || (c.deadline && c.deadline <= a.cierra_antes_de)), lim(a.limite));
   if (!items.length) return `No he encontrado convocatorias europeas con esos criterios.\n\n${PIE}`;
@@ -149,12 +158,13 @@ const fichaUE = (c) => `https://calls.ullswaterinvestments.com/call/${String(c.i
 
 async function resumenUE(a) {
   const d = await datos(FUENTES.ue);
-  const c = (d.calls || []).find((x) => String(x.id) === String(a.id));
+  const enc = (d.calls || []).find((x) => String(x.id) === String(a.id));
+  const c = enc && alDia(enc);
   if (!c) return `No encuentro la convocatoria ${a.id}. Búscala primero con buscar_convocatorias_ue.`;
   const filas = [
     `${c.title}`,
     `Programa: ${c.programmeName || c.programme}${c.call ? ` · convocatoria ${c.call}` : ""}`,
-    `Estado: ${c.status} · apertura ${c.opening || "—"} · cierre ${c.deadline || "—"}${c.deadlineModel ? ` (${c.deadlineModel})` : ""}`,
+    `Estado: ${{ open: "abierta", forthcoming: "próxima", closed: "cerrada (plazo vencido)" }[c.status] || c.status} · apertura ${c.opening || "—"} · cierre ${c.deadline || "—"}${c.deadlineModel ? ` (${c.deadlineModel})` : ""}`,
     `Presupuesto: ${eur(c.budget)}${c.grants ? ` · nº de proyectos previsto: ${c.grants}` : ""}${c.minEU || c.maxEU ? ` · aportación UE por proyecto: ${eur(c.minEU)} – ${eur(c.maxEU)}` : ""}`,
     c.actions && c.actions.length ? `Tipos de acción: ${c.actions.join(", ")}` : "",
     `Resumen: ${corta(c.summary, 900)}`,
@@ -172,7 +182,8 @@ function normAyuda(pais, x) {
 async function listaAyudas(pais) {
   const d = await datos(pais === "ES" ? FUENTES.es : pais === "IT" ? FUENTES.it : FUENTES.pt);
   const l = pais === "ES" ? d.calls : pais === "IT" ? d.incentives : d.notices;
-  return (l || []).map((x) => normAyuda(pais, x));
+  const h = hoyBruselas();
+  return (l || []).map((x) => normAyuda(pais, x)).map((x) => (esFecha(x.fin) && x.fin < h ? { ...x, abierta: false } : x));
 }
 // ---------- búsqueda flexible de ayudas (v1.2) ----------
 // Palabras vacías de ES, IT y PT, y palabras demasiado comunes en las ayudas para decidir nada por sí solas.

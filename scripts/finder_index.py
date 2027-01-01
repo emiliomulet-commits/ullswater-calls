@@ -39,6 +39,7 @@ def main():
         pairs = sorted(zip(row.indices, row.data), key=lambda t: -t[1])[:40]
         out.append({
             "id": c["id"], "t": c["title"], "p": c["programme"], "s": c["status"], "d": c.get("deadline"), "k": c["kind"],
+            **({"ds": c["deadlines"]} if c.get("deadlines") else {}),
             "a": action_type(c), "b": c.get("budget"), "lo": c.get("minEU"), "hi": c.get("maxEU"),
             "w": {vocab[j]: round(float(v), 3) for j, v in pairs},
         })
