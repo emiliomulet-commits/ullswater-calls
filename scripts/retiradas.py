@@ -84,9 +84,9 @@ def stub(path, entry, base, official):
     return f"""<!doctype html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(t["title"])}{": " + escape(name[:80]) if name else ""} | Ullswater Investments</title><meta name="robots" content="noindex,follow"><meta {MARK} content="{escape(entry.get("r") or "")}">
 <link rel="canonical" href="{escape(base + listing)}"><meta http-equiv="refresh" content="8;url={escape(listing)}"><style>{CSS}</style></head>
-<body><main class="w"><div class="k"><a href="/" style="color:inherit">Ullswater Investments</a></div><h1>{t["h1"]}</h1>
+<body><main class="w"><div class="k"><a href="/" style="display:inline-block;background:#233567;padding:10px 14px;border-radius:6px"><img src="https://www.ullswaterinvestments.com/assets/logo.svg" alt="Ullswater Investments" width="212" height="28" style="display:block"></a></div><h1>{t["h1"]}</h1>
 <p>{"«" + escape(name) + "»" if name else t["anon"]} {t["p"]}</p><p>{t["go"]}</p>
-<div class="a"><a class="p" href="{escape(listing)}">{t["btn"]}</a>{off}</div></main></body></html>"""
+<div class="a"><a class="p" href="{escape(listing)}">{t["btn"]}</a>{off}</div><p><!--email_off--><a href="mailto:eufunding@ullswaterinvestments.com">eufunding@ullswaterinvestments.com</a><!--/email_off--></p></main></body></html>"""
 
 
 def main():

@@ -40,6 +40,7 @@ def copy_fonts(site_dir):
     dst.mkdir(parents=True, exist_ok=True)
     for f in (ROOT / "content" / "fonts").iterdir():
         shutil.copy(f, dst / f.name)
+    shutil.copy(ROOT / "content" / "logo.svg", Path(site_dir) / "assets" / "logo.svg")  # logo on every page (Emilio, 2 Jan 2027)
 BASE = "https://calls.ullswaterinvestments.com"
 MAIN = "https://www.ullswaterinvestments.com"
 
@@ -50,7 +51,9 @@ a{color:var(--navy)}a:hover{color:var(--navy2)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 header.site{background:var(--navy);color:#fff}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
-.brand{color:#fff;text-decoration:none;font-weight:800;font-size:18px;letter-spacing:.01em}.brand span{color:var(--gold);font-weight:600}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:#fff;text-decoration:none;font-weight:800;letter-spacing:.01em}.brand img{display:block;width:212px;height:auto}.brand span{color:var(--gold);font-weight:600;font-size:16px;border-left:1px solid rgba(255,255,255,.35);padding-left:12px}
+header.site>.wrap{padding-top:12px;padding-bottom:10px}
+.mailbar{border-top:1px solid rgba(255,255,255,.14);font-size:13px}header.site .mailbar .wrap{min-height:0;padding-top:5px;padding-bottom:5px;justify-content:flex-end}.mailbar a{color:#fff;text-decoration:none}.mailbar a:hover{text-decoration:underline}.flogo{display:block;width:212px;height:auto;margin-bottom:12px}
 nav.cats{background:var(--navy2)}nav.cats .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:6px;padding-bottom:6px}
 nav.cats a{color:#dbe2f5;text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px;white-space:nowrap}
 nav.cats a:hover,nav.cats a[aria-current]{background:rgba(255,255,255,.12);color:#fff}
@@ -109,7 +112,7 @@ h1{font-size:36px;line-height:1.2;margin:0 0 12px;color:var(--navy)}
 .ficha-pv:empty{min-height:900px;margin:8px 0 24px;padding:0;border-radius:12px;background:var(--bg)}@media(max-width:640px){.ficha-pv:empty{min-height:1000px}}
 footer.site{background:var(--navy);color:#dbe2f5;font-size:14px;margin-top:40px}footer.site .wrap{padding:28px 20px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}footer.site a{color:#fff}
 @media(max-width:860px){.filters .wrap{grid-template-columns:1fr 1fr}.filters .q{grid-column:1/-1}.filters{position:static}}
-@media(max-width:640px){h1{font-size:28px}.top-links{display:flex;overflow-x:auto;width:100%;padding-bottom:6px}.top-links a{margin:0 14px 0 0;white-space:nowrap}.call{grid-template-columns:72px 1fr;gap:12px;padding:14px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stats a{padding:10px 12px}.date b{font-size:18px}}
+@media(max-width:640px){header.site .mailbar .wrap{justify-content:flex-start}.brand{gap:4px 12px}.brand span{border:0;padding:0;width:100%}h1{font-size:28px}.top-links{display:flex;overflow-x:auto;width:100%;padding-bottom:6px}.top-links a{margin:0 14px 0 0;white-space:nowrap}.call{grid-template-columns:72px 1fr;gap:12px;padding:14px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stats a{padding:10px 12px}.date b{font-size:18px}}
 """
 
 JS = r"""// First deadline today or later (d = "YYYY-MM-DD", all = every cut-off, comma separated); '' when all have passed.
@@ -371,10 +374,11 @@ def page(title, desc, path, body, jsonld=None, lang="en"):
 {FONT_HEAD}
 <link rel="alternate" type="application/json" href="/data/calls.json" title="EU funding calls (JSON)">
 <style>{CSS}</style><noscript><style>.ficha-pv{{display:none}}</style></noscript>{ld}</head><body>
-<header class="site"><div class="wrap"><a class="brand" href="/">Ullswater Investments <span>· EU Funding Calls</span></a>
-<nav class="top-links" aria-label="Ullswater Investments sites">{NETWORK_HTML}</nav></div></header>
+<header class="site"><div class="wrap"><a class="brand" href="/" aria-label="Ullswater Investments · EU Funding Calls"><img src="/assets/logo.svg" alt="Ullswater Investments" width="212" height="28"><span>EU Funding Calls</span></a>
+<nav class="top-links" aria-label="Ullswater Investments sites">{NETWORK_HTML}</nav></div>
+<div class="mailbar"><div class="wrap"><!--email_off--><a href="mailto:eufunding@ullswaterinvestments.com">✉ eufunding@ullswaterinvestments.com</a><!--/email_off--></div></div></header>
 {body}
-<footer class="site"><div class="wrap"><div><strong>Ullswater Investments · EU Funding Advisors</strong><br>Madrid: Calle Ramírez de Arellano 17, 28043 Madrid · Brussels: Square de Meeûs 37, 1000 Brussels</div>
+<footer class="site"><div class="wrap"><div><img class="flogo" src="/assets/logo.svg" alt="Ullswater Investments" width="212" height="28" loading="lazy"><strong>Ullswater Investments · EU Funding Advisors</strong><br>Madrid: Calle Ramírez de Arellano 17, 28043 Madrid · Brussels: Square de Meeûs 37, 1000 Brussels<br><!--email_off--><a href="mailto:eufunding@ullswaterinvestments.com">eufunding@ullswaterinvestments.com</a><!--/email_off--></div>
 <div>Data: <a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home" target="_blank" rel="noopener">EU Funding &amp; Tenders Portal</a> (European Commission), refreshed every day.<br>Always check the official call page before applying.</div>
 <div><a href="{MAIN}">ullswaterinvestments.com</a> · <a href="{MAIN}/legal/">Legal notice</a> · <a href="{MAIN}/privacy/">Privacy</a> · <a href="{MAIN}/accessibility/">Accessibility</a> · <a href="https://www.linkedin.com/company/ullswater-investments" target="_blank" rel="noopener me">LinkedIn</a> · <a href="https://www.youtube.com/@ullswaterinvestments" target="_blank" rel="noopener me">YouTube</a> · <a href="/data/calls.json">JSON</a> · © {date.today().year}</div></div></footer>
 <script src="/assets/ficha.js" defer></script><script src="/assets/app.js" defer></script>{ai_pages.CHAT_WIDGET}</body></html>"""

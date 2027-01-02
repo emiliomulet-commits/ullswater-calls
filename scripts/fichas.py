@@ -211,7 +211,7 @@ def consortium(title, sub, a, fnd, lang, source):
 CSS = f"""
 @page {{ size: A4; margin: 20mm 18mm 18mm 18mm;
   @top-left {{ content: element(hdr); }}
-  @bottom-left {{ content: "Ullswater Investments · EU Funding Advisors · www.ullswaterinvestments.com"; font: 7.5pt Inter, sans-serif; color: {GREY}; }}
+  @bottom-left {{ content: "Ullswater Investments · eufunding@ullswaterinvestments.com · www.ullswaterinvestments.com"; font: 7.5pt Inter, sans-serif; color: {GREY}; }}
   @bottom-right {{ content: counter(page) " / " counter(pages); font: 700 7.5pt Inter, sans-serif; color: {NAVY}; }} }}
 @page :first {{ margin: 12mm 14mm 14mm 14mm; @top-left {{ content: none; }} @bottom-left {{ content: none; }} @bottom-right {{ content: none; }} }}
 html {{ font-family: Inter, "DejaVu Sans", sans-serif; font-size: 9.6pt; color: {INK}; line-height: 1.45; }}

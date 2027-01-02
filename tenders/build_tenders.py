@@ -160,7 +160,7 @@ T = {
 
 SHELL_FIX = ""
 # with the www shell, the calls. header and footer rules must not leak into the www header and footer
-OWN_CHROME = ("header.site", "footer.site", ".brand", ".lang", ".top-links")
+OWN_CHROME = ("header.site", "footer.site", ".brand", ".mailbar", ".flogo", ".lang", ".top-links")
 
 
 def base_css(shell):
